@@ -1,0 +1,55 @@
+# Pipeline de produção — Brawl Arcano
+
+## Estado e ferramentas
+Base auditada: `985b53334c9f5305c99cc413dbf2c529b00f2b67`. Godot 4.7.2 (Mobile, GDScript), Blender 4.3.2 (Blender Python API e GLTF exporter), Python 3.12 (NumPy, SciPy, Pillow), Node 24/Colyseus 0.18, FFmpeg 7.1.5. Godot, Blender CLI e os módulos Python foram realmente utilizados para gerar/importar a biblioteca. Sem GPU dedicada detectada neste ambiente. A revisão gráfica da nuvem usa Mesa por CPU; não representa o hardware do jogador.
+
+### Como reproduzir
+No diretório raiz do repositório (Linux/macOS com as ferramentas no PATH):
+
+```sh
+python3 tools/art_pipeline/pipeline.py preflight
+# Só se os módulos Python não estiverem instalados:
+python3 -m venv tools/art_pipeline/.venv
+# Ative a venv e instale tools/art_pipeline/requirements.txt nela.
+python3 -m pip install -r tools/art_pipeline/requirements.txt
+python3 tools/art_pipeline/pipeline.py generate all
+python3 tools/art_pipeline/pipeline.py validate
+npm --prefix server ci
+python3 tools/art_pipeline/pipeline.py check-game
+npm --prefix server test
+```
+
+Para capturas, use um desktop gráfico (ou display X11 virtual) e o driver desejado; Mobile é o renderer do projeto:
+
+```sh
+python3 tools/art_pipeline/pipeline.py review --arena island --view ground --output art-review/ground.png
+python3 tools/art_pipeline/pipeline.py review --arena island --view wide --output art-review/wide.png
+python3 tools/art_pipeline/pipeline.py review --arena island --view edge --output art-review/edge.png
+python3 tools/art_pipeline/pipeline.py review --arena island --view detail --output art-review/detail.png
+# Alternativa para máquinas sem Vulkan, explicitamente registrada:
+python3 tools/art_pipeline/pipeline.py review --renderer gl_compatibility --view ground
+```
+
+Para desenvolver no Windows, aponte os comandos para `python` e `blender`/`godot` no PATH; não é necessário o setup Windows de TripoSR. Se usar máquina sem áudio, o teste usa Dummy; não modifica opções do jogo. Não inclua caches `.godot`, `node_modules`, `art-review`, binários de ferramentas ou drivers de teste no Git.
+
+## Fluxo real
+1. Consultar Art Bible e escolher família de material, escala e envelope de colisão já existente. Adicionar um construtor original a `models.py`; formas e detalhes são gerados como malhas Blender através da API, pivô na base, normais recalculadas, UVs projetadas por face em metros. O `.blend` da biblioteca permite edição; o script é a fonte canônica determinística.
+2. `textures.py` cria albedo, normal (+Y) e roughness periódicos (seeds fixos), além da pintura panorâmica; ajusta base/normal antes de elevar resolução. `audio.py` gera WAV PCM 44,1 kHz, mono, sementes fixas e envelopes de ganho.
+3. Exportar GLBs com os nomes de superfície padronizados; verificar contagem de triângulos, UV e ausência de referências externas com `pipeline.py validate`. Godot integra via `CitadelArt.make_model()`, que preserva o material por nome e compartilha as texturas. A rotina antiga `Arena.fit_prop()` continua disponível para TripoSR; não usá-la para os modelos PBR do kit, pois ela sobrescreve materiais.
+4. Imports do Godot são gerados com `--editor --import --quit`; manter `.import` e `.uid` versionados, mas nunca `.godot`. Modelos visuais de estrutura entram sob `_visual`, usando `fit_to_footprint()`; respeitar física, os estados `break_apart` e `restore` e a autoridade do servidor. `CitadelArt` só é aplicado ao cenário `island` e o cajado é compartilhado.
+5. `pipeline.py validate --write-manifest` atualiza `docs/asset_manifest.json` com SHA-256, origem, dimensões e triângulos. Exigir manifesto atualizado; ele só cobre assets novos originais. `docs/ASSET_LICENSES.md` cobre dependências pré-existentes e restrições.
+6. Fazer captura da cena real, corrigir o que não atingir leitura e contraste, repetir. Testar mapas/efeitos, rodar server smoke e testar conexão com `net_probe.gd`. Com `npm --prefix server start` em outro terminal, use `godot --headless --path client res://tests/gameplay_probe.tscn` para exercitar Game + Net + bots reais. Não use captura do Blender ou imagem de conceito como se fosse screenshot do jogo.
+
+## Ferramentas avaliadas — o que adotar agora
+| Projeto | Avaliação e decisão |
+|---|---|
+| TheMarco/godot-game-skills e setcodes/gamedev-skills (MIT) | Referências para princípios e verificação; Skills próprias alinhadas à arquitetura, sem duplicar material externo. |
+| Coding-Solo/godot-mcp (MIT) | Abre editor, roda e depura. A CLI já executa tudo de forma estável neste chat; não instalar servidor MCP redundante. Considerar se edição interativa se tornar necessária. |
+| Blender MCP (GPL-3.0) | Integração interativa útil depois, mas Blender Python CLI verificado exporta GLB sem add-on nem serviço de fundo. Não adotado nesta versão. |
+| Material Maker (MIT), Godot demo projects (MIT) | Boa opção para materiais interativos; NumPy produz mapas repetíveis, e Godot já oferece shaders. Não é dependência da primeira entrega. |
+| ComfyUI (GPL-3.0), Hunyuan3D-2.1 (licença do modelo exige avaliação separada; metadado do repo NOASSERTION), TRELLIS (código MIT), TripoSR (MIT) | Não baixar pesos ou instalar stacks CUDA nessa máquina CPU; validar licença de pesos e requisitos separadamente caso projeto precise. TripoSR tem setup CPU Windows no repo, mantido. A malha procedural é mais controlável para este kit. |
+| Scenario skills (MIT) | Referência de processos, não chamar Scenario MCP nem serviço pago. |
+| Kenney, Quaternius, Poly Pizza, OpenGameArt, ambientCG, Poly Haven, itch.io, Freesound | Fontes para futuro: verificar licença **individual** e distribuição comercial; nesta entrega não foi baixado nenhum asset dessas bibliotecas. |
+
+## Automação e evolução
+As 18 Skills do projeto em `.agents/skills` usam os scripts e documentos desta pipeline. Para uma nova arena, criar um perfil de ambiente específico e catálogo distinto com o mesmo conjunto de materiais-base. Não alterar dados compartilhados por cliente/servidor para melhorar apenas a aparência. Geometry Nodes, rigging e modelos generativos são extensões futuras do pipeline, não dependências falsas da entrega atual.

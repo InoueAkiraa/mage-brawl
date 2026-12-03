@@ -27,6 +27,7 @@ var _stump: Node3D
 var _shape: CollisionShape3D
 var _chunk_mat: Material
 var _accent_mat: Material
+var _citadel_glow_mat: StandardMaterial3D
 var _damage_fx: GPUParticles3D
 var _light: OmniLight3D
 var _shake := 0.0
@@ -65,6 +66,12 @@ func setup(d: Dictionary) -> void:
 
 	_visual = Node3D.new()
 	add_child(_visual)
+	if CitadelArt.active() and kind in CitadelArt.STRUCTURES:
+		var art := CitadelArt.make_model(kind)
+		if art:
+			_build_citadel(art)
+			_build_stump()
+			return
 	var custom := _load_custom()
 	match kind:
 		"tower": _build_tower(custom)
@@ -80,6 +87,34 @@ func setup(d: Dictionary) -> void:
 		"obelisk": _build_obelisk(custom)
 		_: _build_column(custom)
 	_build_stump()
+
+
+## Only replace visuals. The StaticBody3D and Shape3D above are untouched.
+func _build_citadel(art: Node3D) -> void:
+	_visual.add_child(art)
+	var size := Vector3(def.get("w", def.get("r", 1.0) * 2.0), def.h, def.get("d", def.get("r", 1.0) * 2.0))
+	CitadelArt.fit_to_footprint(art, size)
+	_chunk_mat = CitadelArt.material("Sandstone")
+	if kind == "statue":
+		art.rotation.y = atan2(-float(def.x), -float(def.z))
+	if kind == "crystal":
+		var color := Color("55c9c2")
+		_chunk_mat = Vfx.energy_material(color, 1.4, 0.65, 1.0)
+		_accent_mat = _chunk_mat
+		# Animated emission is per crystal; all non-animated materials remain shared.
+		_citadel_glow_mat = CitadelArt.material("Crystal").duplicate() as StandardMaterial3D
+		for child in art.find_children("*", "MeshInstance3D", true, false):
+			var mesh := child as MeshInstance3D
+			for surface in mesh.mesh.get_surface_count():
+				var mat := mesh.get_surface_override_material(surface)
+				if mat and mat.resource_name == "Crystal":
+					mesh.set_surface_override_material(surface, _citadel_glow_mat)
+		_glow_light(color, 0.8, 3.0, float(def.h) * 0.65)
+		_visual.add_child(Vfx.particles({"amount": 7, "lifetime": 1.4, "radius": 0.45, "dir": Vector3.UP,
+			"vmin": 0.2, "vmax": 0.6, "smin": 0.04, "smax": 0.09,
+			"colors": [Color(0.4, 1.0, 0.9, 0), Color(0.45, 0.9, 0.8, 0.8), Color(0.3, 0.8, 0.6, 0)]}))
+	elif kind == "tower":
+		_glow_light(Color("66d0c7"), 0.65, 5.0, float(def.h) * 0.87)
 
 
 # ------------------------------------------------------------------ looks
@@ -485,6 +520,9 @@ func apply_hp(new_hp: float, new_max: float) -> void:
 
 func on_hit(amount: float) -> void:
 	_shake = clampf(0.12 + amount / 80.0, 0.12, 0.45)
+	if _citadel_glow_mat:
+		_citadel_glow_mat.emission_energy_multiplier = 1.5
+		create_tween().tween_property(_citadel_glow_mat, "emission_energy_multiplier", 0.65, 0.25)
 	if _accent_mat is ShaderMaterial:
 		var m := _accent_mat as ShaderMaterial
 		m.set_shader_parameter("intensity", 4.0)
@@ -515,6 +553,10 @@ func restore() -> void:
 	_shape.set_deferred("disabled", false)
 	_stump.visible = false
 	_visual.visible = true
+	if _light:
+		_light.visible = true
+	if _citadel_glow_mat:
+		_citadel_glow_mat.emission_energy_multiplier = 0.65
 	_visual.scale = Vector3(1, 0.02, 1)
 	var tw := create_tween()
 	tw.tween_property(_visual, "scale", Vector3.ONE, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)

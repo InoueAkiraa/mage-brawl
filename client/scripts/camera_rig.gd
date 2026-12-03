@@ -84,6 +84,7 @@ func right_flat() -> Vector3:
 func set_element(kind: String) -> void:
 	var c := Data.spell_color(kind)
 	_orb_mat.albedo_color = _orb_tint(c)
+	_orb_mat.emission = _orb_tint(c)
 	_orb_light.light_color = c
 
 
@@ -138,8 +139,8 @@ func _first_person(wiz: Wizard, dt: float) -> void:
 	_sway = _sway.lerp(Vector2.ZERO, 1.0 - exp(-8.0 * dt))
 	var thrust := sin(minf(_kick, 1.0) * PI * 0.5)
 	# Hand low on the right, staff leaning forward so the orb sits right of the crosshair.
-	_viewmodel.position = Vector3(0.3 - _sway.x * 0.6, -0.55 + _sway.y * 0.4 + sin(_bob * 2.0) * 0.012 * bob_amt,
-		-0.5 - thrust * 0.14)
+	_viewmodel.position = Vector3(0.51 - _sway.x * 0.6, -0.63 + _sway.y * 0.4 + sin(_bob * 2.0) * 0.012 * bob_amt,
+		-0.61 - thrust * 0.14)
 	_staff.rotation = Vector3(-0.43 - thrust * 0.5, 0.1, 0.1 + sin(_bob) * 0.03 * bob_amt)
 	_orb.scale = Vector3.ONE * (1.0 + thrust * 0.8)
 	_orb_light.light_energy = 0.4 + thrust * 1.5
@@ -162,17 +163,28 @@ func _build_viewmodel() -> void:
 	add_child(_viewmodel)
 	_staff = Node3D.new()
 	_viewmodel.add_child(_staff)
-	var skin := Vfx.lit_material(Color(0.93, 0.76, 0.63), 0.0, 0.9)
-	var wood := Vfx.lit_material(Color(0.36, 0.22, 0.12), 0.0, 1.0)
-	_vm_mesh(_ball(0.065), skin, Vector3(0, -0.02, 0.02), Vector3.ZERO)
-	_vm_mesh(_cyl(0.018, 0.024, 1.0), wood, Vector3(0, 0.2, 0), Vector3.ZERO)
-	_vm_mesh(_cyl(0.05, 0.012, 0.08), wood, Vector3(0, 0.6, 0), Vector3.ZERO)
+	var art := CitadelArt.make_model("staff")
+	if art:
+		_staff.add_child(art)
+		for mesh in art.find_children("*", "MeshInstance3D", true, false):
+			(mesh as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	else:
+		var skin := Vfx.lit_material(Color(0.93, 0.76, 0.63), 0.0, 0.9)
+		var wood := Vfx.lit_material(Color(0.36, 0.22, 0.12), 0.0, 1.0)
+		_vm_mesh(_ball(0.065), skin, Vector3(0, -0.02, 0.02), Vector3.ZERO)
+		_vm_mesh(_cyl(0.018, 0.024, 1.0), wood, Vector3(0, 0.2, 0), Vector3.ZERO)
+		_vm_mesh(_cyl(0.05, 0.012, 0.08), wood, Vector3(0, 0.6, 0), Vector3.ZERO)
 	# Plain unshaded color kept under the glow threshold: an HDR orb this close to the lens
 	# blooms into a blob that covers half the screen.
 	_orb_mat = StandardMaterial3D.new()
-	_orb_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_orb_mat.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
+	_orb_mat.roughness = 0.26
+	_orb_mat.emission_enabled = true
+	_orb_mat.emission = Color("a7ede3")
+	_orb_mat.emission_energy_multiplier = 0.28
 	_orb_mat.albedo_color = _orb_tint(Data.spell_color("fire"))
-	_orb = _vm_mesh(_ball(0.06), _orb_mat, Vector3(0, 0.67, 0), Vector3.ZERO)
+	var gem := _faceted_gem()
+	_orb = _vm_mesh(gem, _orb_mat, Vector3(0, 0.67, 0), Vector3.ZERO)
 	_orb_light = OmniLight3D.new()
 	_orb_light.light_energy = 0.4
 	_orb_light.omni_range = 2.0
@@ -222,3 +234,21 @@ func _ball(r: float) -> SphereMesh:
 	s.radial_segments = 10
 	s.rings = 5
 	return s
+
+
+## Flat-shaded, hexagonal crystal; its color remains driven by the equipped spell.
+func _faceted_gem() -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(-1)
+	for i in 6:
+		var a := TAU * i / 6.0
+		var b := TAU * (i + 1) / 6.0
+		var l := Vector3(cos(a)*0.052, -0.040, sin(a)*0.052)
+		var r := Vector3(cos(b)*0.052, -0.040, sin(b)*0.052)
+		var u := Vector3(cos(a)*0.045, 0.033, sin(a)*0.045)
+		var v := Vector3(cos(b)*0.045, 0.033, sin(b)*0.045)
+		for point in [Vector3.DOWN*0.085, r, l, l, r, v, l, v, u, u, v, Vector3.UP*0.092]:
+			st.add_vertex(point)
+	st.generate_normals()
+	return st.commit()

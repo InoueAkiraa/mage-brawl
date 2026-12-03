@@ -61,7 +61,7 @@ static func impact(parent: Node, id: String, pos: Vector3, dir: Vector3) -> bool
 	if not enabled:
 		return false
 	var replaced := false
-	if IMPACTS.has(id):
+	if IMPACTS.has(id) and ResourceLoader.exists(OBSSIDIAN + str(IMPACTS[id].scene) + ".tscn"):
 		var info: Dictionary = IMPACTS[id]
 		var fx := (load(OBSSIDIAN + info.scene + ".tscn") as PackedScene).instantiate() as Node3D
 		fx.set("auto_play", false)

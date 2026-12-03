@@ -1,0 +1,52 @@
+# Brawl Arcano — Art Bible v1: Cidadela Arcana
+
+## Identidade
+Um duelo em primeira pessoa entre magos num mundo de santuários flutuantes, civilizações antigas e fenômenos elementais. O tom é sério, misterioso e artesanal; humor pode vir das silhuetas e da ação, nunca de uma estética escolar infantil. Referência de gênero: fantasia estilizada com leitura de gameplay e expressividade; nenhum personagem, mapa, interface ou asset de um jogo de referência é reproduzido.
+
+**Três pilares:** arquitetura arcana monumental, materiais esculpidos coerentes, magia com contraste e leitura imediata. A narrativa ambiental deve ser expressa por símbolos originais, estruturas desgastadas, diferentes camadas de construção e artefatos; não por excesso de detalhe.
+
+**Referência de conceito aprovada:** [Cidadela Arcana](reference/citadel-concept.png). Imagem de direção artística, não render do jogo nem textura usada em runtime. A implementação deve respeitar os limites da arena real.
+
+## Linguagem de formas e proporção
+- Geometria primária robusta: octógonos, círculos celestes, pedras largas, bases e capitéis com diferentes massas, silhuetas legíveis contra o céu. Ornamentos em segundo plano: espirais de bronze, rosetas astrais, placas em relevo e incrustações de cristal.
+- Escala em metros, Godot Y+ para cima, Blender Z+ para cima. Pivô dos objetos está no centro da base; estruturas de jogo são ajustadas dentro do envelope da colisão original. Nenhuma soleira visual deve sugerir passagem se a colisão for sólida. Portas ornamentais são lacradas.
+- Personagens: escala humana estilizada, nariz e sobrancelhas expressivos, tecido pesado, chapéus assimétricos, mãos legíveis. O mago mantém cápsula de 0,45 m de raio/1,8 m de altura; câmera a 1,62 m. Distinção de equipes por contraste de cor e silhueta, sem confundir com a cor do feitiço. O cajado em primeira pessoa ocupa o quadrante inferior direito.
+- Criaturas futuras, quando houver mecânica aprovada, devem ter uma silhueta única e materiais do mesmo universo. Não acrescentar criaturas, salas, obstáculos ou sistemas de interação nesta entrega visual.
+
+## Paleta de materiais (sRGB, valores-base)
+| Material | Cor base | Leitura |
+|---|---|---|
+| Pedra de cantaria | `#918479` | bege mineral quente desgastado |
+| Ardósia | `#596573` | cinza azulado frio, base e contraforte |
+| Incrustação de bronze | `#AC7940` | metálico envelhecido, detalhes discretos |
+| Pátina | `#577E73` | cobre oxidado, quantidade moderada |
+| Madeira | `#78513B` | marrom entalhado, fibras longas |
+| Tecido | `#665162` | ameixa neutra, suporte às cores de equipe |
+| Musgo | `#626747` | verde mineral, apenas áreas protegidas |
+| Cristal arcano | `#55C9C2` | emissão seletiva, núcleo facetado |
+| Âmbar | `#FFBD6C` | iluminação localizada e metal quente |
+
+Use cantaria e ardósia em áreas grandes; metais e emissão em pequenas superfícies. Detalhe com variação de tom, chanfros, textura de granulação e veios suaves. Evitar preto absoluto, branco estourado, néon em toda a cena e texturas foto-realistas incompatíveis com o modelo.
+
+## Atmosfera por arena
+A identidade de materiais e formas é compartilhada; **o mood não é global**. Cada mapa define sua própria luz, céu, neblina, ambiente sonoro e cor secundária. O sistema atual carrega `theme` por arena. `CitadelArt.apply_environment()` é o perfil visual inaugural da Ilha, não uma mudança de defaults para os outros mapas.
+- Ilha Flutuante: hora dourada avançando para crepúsculo, pedra quente, sombras azuladas, céu amplo, luz recortando silhuetas. Marcadores e borda da arena sempre legíveis.
+- Geleira, Vulcão, Céu, Floresta e Santuário: serão reinterpretados depois da validação da Ilha, sem impor o céu ou materiais da Ilha a todos. Seus perfis/leitura de perigo continuam distintos.
+- Variações de dia/noite da mesma arena ficam para uma etapa posterior: trocar perfil sem mudar geometria, spawns ou física. Não implementar aleatoriedade de mood nesta versão.
+
+## Composição e leitura de combate
+A torre central é o marco de orientação. Estruturas existentes delimitam corredores, não devem ganhar volumes extras. O piso modular repete a textura contínua; anéis e selos gravados são decoração, nunca novos gatilhos. Musgo discreto nas bases/rima; ilhas e arcos distantes ficam fora da área jogável. Uma composição deve sobreviver a capturas de 1,62 m e vistas de longe.
+
+## Texturas/material
+Tileability via ruído periódico. Base color em sRGB; normal tangent-space +Y e roughness em dados lineares. Mapas 512² para superfícies comuns de props, 1024² para chão, panorama 2048×1024. Triplanar só se a UV não puder ser gerada. Evitar 4K e duplicar texturas por modelo; GLB usa nomes de materiais, e `CitadelArt` compartilha recursos de textura em runtime. Preservar arquivos fonte e permitir geração determinística.
+
+## Iluminação e VFX
+Renderer padrão Mobile. Um sol direcional com sombras, preenchimento frio, luzes locais sem sombra limitadas aos objetos importantes. Glow de baixa intensidade, emissão distinguível, contraste da magia preservado. Não depender de GI ou fog volumétrico exclusivos de Forward+. Preparo–lançamento–impacto–dissipação para futuras magias; usar eventos reais e não mudar hitboxes/timings. Evitar efeitos que cubram a mira.
+
+## UI e áudio
+Interface futura: placas escuras translúcidas, filetes de bronze, tipografia de leitura rápida, cores elementais já associadas aos feitiços. Não reescrever o HUD nesta etapa. Áudio da primeira entrega: vento em loop baixo, lançamento, impacto, pedra quebrada e cristal; áudio de impacto espacial e pool de 12 vozes. Ganho consistente, sem sons contínuos altos.
+
+## Orçamento e critérios
+- Kit inicial: torre até 18.000 tri, coluna repetida até 4.500, parede até 5.500, estátua até 5.000, cristal até 1.500, cajado até 4.500; total conservador de objetos da Ilha abaixo de 180.000 tri sem VFX/magos. Reuso, MultiMesh e material compartilhado para ornamentos repetidos. Ilhas distantes sombreadas sem projetar sombra.
+- Manter colisões/HP/posição, estado de destruição, legibilidade e gameplay; teste headless das seis arenas e smoke de servidor. Medir antes/depois com mesma resolução/renderer. A nuvem usa software rendering; FPS desta máquina **não** equivale ao FPS de um PC com GPU. Perfil em hardware alvo antes de distribuição.
+- Revisão visual: ground, edge e wide; comparar com baseline, observar repetição, exposição, materiais, escala e alinhamento visual/colisão. Asset sem origem ou divergente do limite não entra no catálogo.

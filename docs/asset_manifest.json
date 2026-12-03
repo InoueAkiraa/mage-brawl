@@ -1,0 +1,369 @@
+{
+  "version": 1,
+  "asset_root": "client/assets/art/citadel",
+  "source": "tools/art_pipeline",
+  "assets": [
+    {
+      "path": "audio/cast.wav",
+      "bytes": 50316,
+      "sha256": "367f017083eb9696a4e40f7ff4f27119531c70fcea537eaf34a419e45e3752fc",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "seconds": 0.57
+    },
+    {
+      "path": "audio/crystal.wav",
+      "bytes": 123522,
+      "sha256": "c05e0d9f8a886a7cbab71dfe402648ff08b76cc1110a76003ddb82e2d79aafe5",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "seconds": 1.4
+    },
+    {
+      "path": "audio/fracture.wav",
+      "bytes": 97064,
+      "sha256": "27d0ae398d1f92b49f1ab9ea5c594c4f914d55997dc5e7efe7a79da6020ea8c3",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "seconds": 1.1
+    },
+    {
+      "path": "audio/impact.wav",
+      "bytes": 57374,
+      "sha256": "0e313881180dc44511584eb6f1210d7642f0a752cd4819cb1d51f3ec1c3e4130",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "seconds": 0.65
+    },
+    {
+      "path": "audio/wind.wav",
+      "bytes": 1058444,
+      "sha256": "d947fec1e6903af22262cca4a3ccbb0fecef84baaf2c1fbe23ee5dc378c249e1",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "seconds": 12.0
+    },
+    {
+      "path": "models/column.glb",
+      "bytes": 256212,
+      "sha256": "8c42087cead22823901956b991869afa6ca28600406069bab94b8c8d4c1e0742",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 3644
+    },
+    {
+      "path": "models/crystal.glb",
+      "bytes": 45852,
+      "sha256": "9a1eba03a40c3b683a65bf24a2d9148facf9ee7673b7f43fdccda2b0d4ba01e9",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 618
+    },
+    {
+      "path": "models/island_cliff.glb",
+      "bytes": 279984,
+      "sha256": "ca9ff77c6851056fcb579b8088dbc83050671cd1ab0b31eb7e23a1705b9e4928",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 4040
+    },
+    {
+      "path": "models/moss_cluster.glb",
+      "bytes": 3404,
+      "sha256": "179d52b8b5275379248236f34aac8f6f0093dfa50742ded8fffccde854ca3430",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 27
+    },
+    {
+      "path": "models/sky_rock.glb",
+      "bytes": 21820,
+      "sha256": "7a6c02ad212d334da969f1c281c5507106d712c78ff66fce408fedd25e5aac6d",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 298
+    },
+    {
+      "path": "models/sky_ruin.glb",
+      "bytes": 53124,
+      "sha256": "5ac4aaf3e7473ab23e6d1c7213d8ebbcb02f02a38f8b2ea9ef5b54957799dc76",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 744
+    },
+    {
+      "path": "models/staff.glb",
+      "bytes": 206708,
+      "sha256": "52e291e53c04a46d888bd61880dbf41d71761820b9a422a77faaafdba33dc853",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 3220
+    },
+    {
+      "path": "models/statue.glb",
+      "bytes": 210124,
+      "sha256": "19e311aa2f729ae9ebec18a71bc6f93866242b89631dbd3960b75ad0f1022cc5",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 3060
+    },
+    {
+      "path": "models/tower.glb",
+      "bytes": 1006660,
+      "sha256": "5470a6b20f7bd1d20a9a03f485dec85d5b9d13d4d5e3d65a7c36bab5d17a6be5",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 14752
+    },
+    {
+      "path": "models/wall.glb",
+      "bytes": 330048,
+      "sha256": "cf79d2ceb1bd94da96fcb06d967b6d7a4ccbabd3e4d89488fc2e4a17e59d2d5f",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 4832
+    },
+    {
+      "path": "textures/bronze_albedo.png",
+      "bytes": 201641,
+      "sha256": "ab5c78d3c9ae0eb062dbec530e51eb8a36913539549661a443fa869ffce12f22",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "path": "textures/bronze_normal.png",
+      "bytes": 96256,
+      "sha256": "99b2ef626c6c8692d8630740185a028550dad41c017b8bff0f991abdc5eb69ae",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "path": "textures/bronze_roughness.png",
+      "bytes": 88402,
+      "sha256": "c95ff19d4c3f7ae7fe4a08c35296f8328db47bcd11d147110ded81a067066841",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "path": "textures/cloth_albedo.png",
+      "bytes": 128294,
+      "sha256": "4881d8bd5e87b3caf4c52ad32b78a0209067fdab5efb7fd4ac4facfe87540ad4",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "path": "textures/cloth_normal.png",
+      "bytes": 241395,
+      "sha256": "a44b88eb646ec9811512ef5ec88800e4d7006fefcede858693a551c96537ef31",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "path": "textures/cloth_roughness.png",
+      "bytes": 61889,
+      "sha256": "58ba901c41fb39ff82e78ef619ec90c9e8f6a7fe458548d07a81c407c7fb5ade",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "path": "textures/flagstone_albedo.png",
+      "bytes": 677878,
+      "sha256": "5b8ba966042925dba162ca977527fb4499e6f75960f1acf8a18b7e1472dc9adf",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "path": "textures/flagstone_normal.png",
+      "bytes": 1285304,
+      "sha256": "616933e7b60b8e01bd22b69b3ea80d7a8d93585f2891addb858a81f73e7aa269",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "path": "textures/flagstone_roughness.png",
+      "bytes": 176368,
+      "sha256": "c2c55fc69d68eb39ba81286fa31decd119d5611c2551e87d9cc8e291a7976891",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "path": "textures/moss_albedo.png",
+      "bytes": 115695,
+      "sha256": "034b60fe425330d3661a9caa5ac41a9d117d09463be527f787cf709ecba7bb0c",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "path": "textures/moss_normal.png",
+      "bytes": 218512,
+      "sha256": "b8b09c58f754bf2b55eaf1ccbbe69f563e282167bf23adbfbfbd42f507779ffc",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "path": "textures/moss_roughness.png",
+      "bytes": 61985,
+      "sha256": "78a4e2eea42b5433064c9252e2dba61efacdece89a868f15e292d52032567faa",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "path": "textures/sandstone_albedo.png",
+      "bytes": 112128,
+      "sha256": "6dac1b5642b46603d22c119c7d28ca633be5abf2070db0c91f7d17c33460ee1a",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "path": "textures/sandstone_normal.png",
+      "bytes": 213652,
+      "sha256": "cce1827f342bc104124eae717aee0dc05eb5a0de44ed50ccc7cdf9e8bcc70e63",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "path": "textures/sandstone_roughness.png",
+      "bytes": 61962,
+      "sha256": "5a64d8cc3ffbf14c4531ed7081d67c416321c629b07a7c4b9bb085b9fe6710f1",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "path": "textures/sky_citadel.png",
+      "bytes": 543030,
+      "sha256": "781fd3cdd92674dd32a6294e917ef4a55797cff02c1d6e0ad914672868949e34",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "dimensions": [
+        2048,
+        1024
+      ]
+    },
+    {
+      "path": "textures/slate_albedo.png",
+      "bytes": 111429,
+      "sha256": "4dd6091544094ca54854d2e45313a35b3984c9db7a79a829efd4950d1278f778",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "path": "textures/slate_normal.png",
+      "bytes": 212498,
+      "sha256": "d817622dd9ae39a3c247117fb8e2bc228a8f43afa6bbe951178cac05960b1ffa",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "path": "textures/slate_roughness.png",
+      "bytes": 61987,
+      "sha256": "55acf3264cff7beddad2e8dc630139c43e3fc6b3817da1936a18093db5fcddfc",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "path": "textures/wood_albedo.png",
+      "bytes": 129292,
+      "sha256": "f0c8e0da376bfc8da954f8b8eccd1337072260541eec5d4b3c95881e929f91ed",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "path": "textures/wood_normal.png",
+      "bytes": 301485,
+      "sha256": "0404db3dea9f2fd796327835202d5030825e22a2b4163a793a39be54a14e7759",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "path": "textures/wood_roughness.png",
+      "bytes": 61826,
+      "sha256": "77afddb1e7387c5e25020db9b39ceb52d007e521ea7d34858bbce960c326d67b",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "dimensions": [
+        512,
+        512
+      ]
+    }
+  ]
+}

@@ -11,3 +11,9 @@ tools/triposr/*.log
 build/
 # Colyseus Linux debug library, 92 MB: only for the Godot editor on Linux
 client/addons/colyseus/bin/libcolyseus_godot.linux.x86_64.debug.so
+# Optional Obssidian package is licensed for use in exported games, not public source redistribution.
+client/addons/obssidian_free_vfx/
+# Generated tool work and Blender backups
+tools/art_pipeline/.venv/
+tools/art_pipeline/source/*.blend1
+art-review/

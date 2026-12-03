@@ -3,10 +3,26 @@
 Brawl 3D de magos para até 4 jogadores, em dois modos: todos contra todos (FFA) ou 2x2 em equipe.
 A arena é uma ilha flutuante. Você vence causando dano ou jogando o adversário para fora dela.
 
-- **Cliente:** Godot 4.7, GDScript, renderer Mobile. Tudo é gerado em código: mago, arena, efeitos e HUD.
+- **Cliente:** Godot 4.7, GDScript, renderer Mobile. Arenas, magos, efeitos e HUD são montados em código; a Ilha Flutuante usa um kit artístico GLB/PBR original.
 - **Servidor:** Colyseus 0.18 (Node + TypeScript). É autoritativo para magias, dano, efeitos, placar e bots.
 - **Rede no cliente:** SDK oficial Colyseus para Godot (GDExtension 0.18.10), em `client/addons/colyseus`.
 - **Props 3D:** TripoSR (imagem para malha 3D) roda na CPU, em `tools/triposr`.
+
+## Estúdio artístico — Cidadela Arcana
+
+A Ilha Flutuante é a primeira arena da direção de arte original: modelos Blender GLB, materiais procedurais PBR, céu pintado, cajado em primeira pessoa e áudio local. A geometria/regras do servidor permanecem as mesmas. Os demais mapas mantêm seu próprio mood.
+
+- [Art Bible](docs/ART_BIBLE.md) — linguagem visual, paleta e orçamentos.
+- [Auditoria do projeto](docs/PROJECT_AUDIT.md) — base, escopo e revisão.
+- [Pipeline](docs/ART_PIPELINE.md) — geração, importação, revisão e testes, sem serviços pagos.
+- [Licenças](docs/ASSET_LICENSES.md) e [manifesto](docs/asset_manifest.json) — origem e rastreabilidade.
+- `.agents/skills/` — 18 Skills específicas da arquitetura existente.
+
+```sh
+python3 tools/art_pipeline/pipeline.py preflight
+python3 tools/art_pipeline/pipeline.py validate
+python3 tools/art_pipeline/pipeline.py check-game
+```
 
 ## Rodar
 
@@ -181,8 +197,7 @@ tools/triposr/          TripoSR: setup.ps1 e make_prop.ps1
 
 ### Efeitos de pacotes (VFX)
 
-Dois pacotes grátis estão integrados em `client/scripts/pack_fx.gd`, que diz qual efeito vai
-em qual feitiço:
+O pacote CC0 Binbun está integrado em `client/scripts/pack_fx.gd`; Obssidian é um pacote local opcional (não versionado), com fallback procedural automático:
 
 | Pacote | Pasta | Usado em |
 |---|---|---|
@@ -194,9 +209,7 @@ parte do contato, porque o voo é o nosso projétil. Eles montam a geometria na 
 por isso ficam fora dos feitiços de recarga curta. `--nopacks` desliga os pacotes, para
 comparar ou rodar num PC fraco. Numa partida com 4 magos o FPS médio foi o mesmo com e sem eles.
 
-A licença do Obssidian proíbe publicar o código-fonte do pacote: não suba
-`client/addons/obssidian_free_vfx/` para um repositório público. Dentro do jogo exportado, o uso
-é permitido. As cenas do Binbun tiveram os UIDs removidos das referências, porque os do pacote
+A licença do Obssidian proíbe publicar o código-fonte do pacote. A pasta `client/addons/obssidian_free_vfx/` não é distribuída nesta contribuição e está no `.gitignore`; quem possui licença pode instalá-la localmente. Se faltar, `PackFx` usa os efeitos procedurais nativos. O uso integrado no jogo exportado é permitido. A base histórica original ainda precisa de revisão do mantenedor antes de publicar um fork/PR. As cenas do Binbun tiveram os UIDs removidos das referências, porque os do pacote
 não batiam com os arquivos `.uid`.
 
 Uma cena de pacote também substitui o visual procedural de um feitiço quando existe em
@@ -208,7 +221,7 @@ o mesmo cuidado vale para eles.
 
 ## Props com TripoSR
 
-O TripoSR roda na CPU porque a MX350 tem 2 GB de VRAM, e ele pede cerca de 6 GB.
+O TripoSR roda na CPU porque a MX350 tem 2 GB de VRAM, e ele pede cerca de 6 GB. O kit da Ilha usa a pipeline procedural Blender, que tem prioridade sobre os props TripoSR apenas na arena `island`.
 
 ```powershell
 cd tools\triposr
@@ -234,7 +247,7 @@ sendo o cilindro ou a caixa do servidor, então o prop só muda o visual.
 
 - O movimento é decidido pelo cliente (o servidor só filtra valores absurdos). Isso basta
   para jogar entre amigos; para jogo público, seria preciso validar velocidade no servidor.
-- Ainda não há áudio.
+- Áudio inicial: vento na Ilha, lançamento, impactos e destruição; a biblioteca completa por superfície/elemento está para etapas futuras.
 - Não há lista de salas: a busca de partida junta quem escolheu o mesmo modo.
 - O SDK Colyseus para Godot é beta. O fechamento do processo mostra avisos
   `BUG: Unreferenced static string`, que vêm da extensão e não afetam o jogo.
@@ -244,4 +257,4 @@ sendo o cilindro ou a caixa do servidor, então o prop só muda o visual.
 Ícones das magias: [game-icons.net](https://game-icons.net) (Lorc, Delapouite e outros), licença CC BY 3.0.
 
 Efeitos visuais: [Binbun3D](https://binbun3d.itch.io/elemental-magic-fx) (Elemental Magic FX Free, CC0) e
-[Obssidian Art](https://obssidian-art.itch.io/) (Free Combat VFX).
+[Obssidian Art](https://obssidian-art.itch.io/) (Free Combat VFX, add-on local opcional).

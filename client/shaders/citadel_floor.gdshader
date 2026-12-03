@@ -1,0 +1,57 @@
+shader_type spatial;
+render_mode diffuse_burley, specular_schlick_ggx;
+// Original tileable material; coordinates remain on the floor body (moving floors can reuse it).
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform sampler2D rough_tex : filter_linear_mipmap, repeat_enable;
+uniform float arena_radius = 34.0;
+varying vec3 local_pos;
+varying vec3 local_normal;
+
+float ring(float r, float at, float width) {
+	return 1.0 - smoothstep(width * 0.55, width, abs(r-at));
+}
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+float value_noise(vec2 p) {
+	vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
+	return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);
+}
+void vertex() { local_pos=VERTEX; local_normal=NORMAL; }
+void fragment() {
+	vec2 p=local_pos.xz, uv=p/5.2;
+	vec3 base=texture(albedo_tex,uv).rgb;
+	float r=length(p), a=atan(p.y,p.x), turn=a/6.2831853+0.5;
+	float macro=0.5+0.5*sin(p.x*.28+sin(p.y*.19))*sin(p.y*.31);
+	base*=0.79+macro*0.24;
+	float rim=smoothstep(arena_radius-2.2,arena_radius-0.35,r);
+	float moss=0.0;
+	if (rim > 0.01) { moss=smoothstep(.59,.79,value_noise(p*1.8))*rim*.70; }
+	base=mix(base,vec3(.13,.16,.075),moss);
+	float center=ring(r,4.4,.095)+ring(r,4.72,.070)+ring(r,8.25,.10);
+	float edge=ring(r,arena_radius-0.64,.12)+ring(r,arena_radius-1.66,.075);
+	float belt=(smoothstep(8.0,8.11,r)-smoothstep(8.4,8.55,r))*0.38;
+	base=mix(base,base*vec3(.62,.66,.70),belt);
+	float a4=abs(sin(a*4.0));
+	float compass=(1.0-smoothstep(.047,.079,a4))*smoothstep(3.0,3.4,r)*(1.0-smoothstep(4.4,5.2,r));
+	float segment=fract(turn*32.0);
+	float mark=ring(r,arena_radius-1.13,.16)*smoothstep(.32,.37,segment)*(1.0-smoothstep(.64,.69,segment));
+	float radial_glyph=ring(r,8.25,.28)*(1.0-smoothstep(.04,.13,abs(sin(a*12.0))));
+	float seal=0.0;
+	// Four original engraved medallions, aligned with the existing 4 spawn quadrants.
+	if (abs(r-21.0)<2.1) {
+		float angle=0.35+round((a-0.35)/1.5707963)*1.5707963;
+		vec2 q=p-vec2(cos(angle),sin(angle))*21.0;
+		float d=length(q), g=atan(q.y,q.x);
+		float star=1.0-smoothstep(.04,.09,abs(sin(g*4.0)));
+		seal=ring(d,1.51,.065)+ring(d,1.72,.085)+star*smoothstep(.32,.44,d)*(1.0-smoothstep(1.12,1.42,d));
+	}
+	float inlay=clamp(center+edge+compass+seal,0.0,1.0);
+	float glyph=clamp(mark+radial_glyph,0.0,1.0);
+	if (local_normal.y < 0.6) { inlay=0.0; glyph=0.0; base*=0.62; }
+	ALBEDO=mix(mix(base,vec3(.26,.15,.065),inlay*.9),vec3(.08,.30,.24),glyph*.84);
+	ROUGHNESS=mix(texture(rough_tex,uv).r,.56,inlay*.8);
+	METALLIC=inlay*.34;
+	NORMAL_MAP=texture(normal_tex,uv).rgb;
+	NORMAL_MAP_DEPTH=0.34;
+	EMISSION=vec3(.09,.36,.31)*glyph*(.35+.1*sin(TIME*1.2));
+}

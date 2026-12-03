@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""One local, deterministic entry point for the art studio. No paid APIs or downloads."""
+from pathlib import Path
+import argparse, hashlib, json, os, shutil, struct, subprocess, sys, wave
+from PIL import Image
+
+ROOT=Path(__file__).resolve().parents[2]
+TOOL=Path(__file__).resolve().parent
+ART=ROOT/'client/assets/art/citadel'
+MODELS={'tower':18000,'column':4500,'wall':5500,'statue':5000,'crystal':1500,'staff':4500,'island_cliff':5500,'sky_rock':750,'sky_ruin':1200,'moss_cluster':200}
+SURFACES=['flagstone','sandstone','slate','bronze','wood','cloth','moss']
+AUDIO=['wind','cast','impact','fracture','crystal']
+
+def run(args,**kw):
+    print('+',' '.join(map(str,args)),flush=True);subprocess.run(list(map(str,args)),cwd=ROOT,check=True,**kw)
+
+def preflight():
+    for name in ['godot','blender','python3','node','npm','ffmpeg','git']:
+        path=shutil.which(name)
+        if not path: raise SystemExit(f'Missing tool: {name}')
+        print(f'{name}: {path}')
+    run(['godot','--version']);run(['blender','--version']);run(['node','--version'])
+    import numpy, scipy
+    print('NumPy',numpy.__version__,'SciPy',scipy.__version__,'Pillow',Image.__version__)
+    print('GPU device nodes:',list(Path('/dev/dri').glob('*')) if Path('/dev/dri').exists() else 'none detected')
+
+def glb_doc(p):
+    with p.open('rb') as f:
+        magic,version,total=struct.unpack('<4sII',f.read(12));size,kind=struct.unpack('<I4s',f.read(8));doc=json.loads(f.read(size))
+    if magic!=b'glTF' or version!=2 or kind!=b'JSON' or total!=p.stat().st_size:raise ValueError(f'Invalid GLB: {p}')
+    return doc
+
+def validate(write=False):
+    expected={f'models/{x}.glb' for x in MODELS}|{f'textures/{x}_{m}.png' for x in SURFACES for m in ['albedo','normal','roughness']}|{'textures/sky_citadel.png'}|{f'audio/{x}.wav' for x in AUDIO}
+    actual={p.relative_to(ART).as_posix() for p in ART.rglob('*') if p.is_file() and p.suffix in ['.glb','.png','.wav']}
+    assert actual==expected,f'Missing {expected-actual}; unexpected {actual-expected}'
+    result=[]; tris={}
+    for rel in sorted(actual):
+        p=ART/rel; record={'path':rel,'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'origin':'Original deterministic procedural production','license':'LicenseRef-Original-Project'}
+        if p.suffix=='.glb':
+            doc=glb_doc(p); assert not any('uri' in b for b in doc.get('buffers',[])),f'External buffer: {rel}'
+            assert not doc.get('images'),f'Textures are shared from Godot: {rel}'
+            tri=0
+            for mesh in doc['meshes']:
+                for primitive in mesh['primitives']:
+                    assert primitive.get('mode',4)==4,f'Non-triangle mesh: {rel}'
+                    assert 'TEXCOORD_0' in primitive['attributes'],f'Missing UV: {rel}'
+                    tri+=doc['accessors'][primitive['indices']]['count']//3
+            assert 0<tri<=MODELS[p.stem],f'Triangle budget exceeded: {rel} {tri}'
+            record['triangles']=tri;tris[p.stem]=tri
+        elif p.suffix=='.png':
+            with Image.open(p) as im:
+                assert im.size==((2048,1024) if p.stem=='sky_citadel' else ((1024,1024) if p.stem.startswith('flagstone_') else (512,512))),f'Bad resolution {rel}: {im.size}'
+                record['dimensions']=list(im.size)
+        else:
+            with wave.open(str(p),'rb') as w:
+                assert w.getnchannels()==1 and w.getframerate()==44100 and w.getsampwidth()==2
+                record['seconds']=round(w.getnframes()/w.getframerate(),3)
+        result.append(record)
+    registry={'version':1,'asset_root':'client/assets/art/citadel','source':'tools/art_pipeline','assets':result}
+    dest=ROOT/'docs/asset_manifest.json'
+    if write:
+        dest.write_text(json.dumps(registry,indent=2)+'\n')
+    else:
+        assert dest.exists() and json.loads(dest.read_text())==registry,'Asset manifest stale. Run validate --write-manifest after generation.'
+    island=json.loads((ROOT/'client/data/arenas/island.json').read_text())
+    total=sum(tris[s['kind']] for s in island['structures'])+tris['island_cliff']+17*tris['sky_ruin']+(3*sum(s['kind']!='crystal' for s in island['structures'])+40)*tris['moss_cluster']+tris['staff']
+    assert total<180000,f'Estimated arena triangle budget: {total}'
+    print(f'Validated {len(result)} original assets; estimated arena kit {total:,} triangles (conservative upper bound).')
+
+def generate(what):
+    if what in ('all','textures'):run([sys.executable,TOOL/'textures.py'])
+    if what in ('all','models'):run(['blender','--background','--factory-startup','--python',TOOL/'models.py'])
+    if what in ('all','audio'):run([sys.executable,TOOL/'audio.py'])
+    validate(True)
+
+def review(arena,view,output,renderer):
+    output=Path(output).resolve();output.parent.mkdir(parents=True,exist_ok=True)
+    run(['godot','--headless','--path','client','--editor','--import','--quit'])
+    run(['godot','--path','client','--rendering-method',renderer,'--audio-driver','Dummy','--resolution','1280x720','res://tests/visual_review.tscn','--',f'--arena={arena}',f'--view={view}',f'--output={output}'])
+
+def main():
+    ap=argparse.ArgumentParser(description=__doc__);sub=ap.add_subparsers(dest='cmd',required=True)
+    sub.add_parser('preflight');g=sub.add_parser('generate');g.add_argument('what',choices=['all','textures','models','audio'],default='all',nargs='?')
+    v=sub.add_parser('validate');v.add_argument('--write-manifest',action='store_true')
+    r=sub.add_parser('review');r.add_argument('--arena',default='island');r.add_argument('--view',choices=['ground','wide','edge','detail'],default='ground');r.add_argument('--output',default='art-review/ground.png');r.add_argument('--renderer',choices=['mobile','gl_compatibility','forward_plus'],default='mobile')
+    sub.add_parser('check-game')
+    a=ap.parse_args()
+    if a.cmd=='preflight':preflight()
+    elif a.cmd=='generate':generate(a.what)
+    elif a.cmd=='validate':validate(a.write_manifest)
+    elif a.cmd=='review':review(a.arena,a.view,a.output,a.renderer)
+    elif a.cmd=='check-game':
+        run(['godot','--headless','--path','client','--editor','--import','--quit']);run(['godot','--headless','--path','client','res://tests/art_regression.tscn']);run(['npm','--prefix','server','run','typecheck'])
+if __name__=='__main__':main()

@@ -46,6 +46,7 @@ class Crosshair extends Control:
 
 var arena: Arena
 var cam: CameraRig
+var audio: ArcaneAudio
 var hud: Hud
 var hud_layer: CanvasLayer
 var reticle: MeshInstance3D
@@ -74,6 +75,9 @@ func _ready() -> void:
 	add_child(arena)
 	cam = CameraRig.new()
 	add_child(cam)
+	audio = ArcaneAudio.new()
+	add_child(audio)
+	audio.set_arena(str(arena.def.id))
 
 	reticle = MeshInstance3D.new()
 	var plane := PlaneMesh.new()
@@ -165,6 +169,7 @@ func swap_arena(id: String) -> void:
 	arena = Arena.new()
 	add_child(arena)
 	move_child(arena, 0)
+	audio.set_arena(str(arena.def.id))
 
 
 func _sync_players(players: Dictionary) -> void:
@@ -275,6 +280,7 @@ func _on_message(type: String, data: Variant) -> void:
 			arena.arm_trap(str(data.id), float(data.get("t", 0.9)))
 		"impact":
 			var pos := Vector3(data.x, data.y, data.z)
+			audio.world("impact", pos)
 			# A blast at your own feet (nova, leap) would cover the first-person view: rings only.
 			var at_eye := cam.first_person and local != null and local.alive 				and pos.distance_to(local.global_position) < 2.5
 			if at_eye:
@@ -298,6 +304,7 @@ func _on_message(type: String, data: Variant) -> void:
 			if sb:
 				var origin := Vector3(data.x, data.y, data.z)
 				sb.break_apart(Data.element_of(data.kind), origin, Vector3(data.dx, 0, data.dz))
+				audio.world("crystal" if sb.kind == "crystal" else "fracture", sb.global_position)
 				print("[game] structure %s (%s) broken by %s" % [data.id, sb.kind, data.kind])
 				_trauma_at(sb.global_position, 0.3 + float(sb.def.h) * 0.04)
 		"hit":
@@ -411,6 +418,7 @@ func _try_cast() -> void:
 	local.facing_ry = atan2(aim_point.x - local.global_position.x, aim_point.z - local.global_position.z)
 	local.play_cast(spell.id)
 	cam.cast_kick()
+	audio.cast()
 	crosshair.kick()
 
 
@@ -512,3 +520,7 @@ func _animate_projectiles(dt: float) -> void:
 		if vel.length() > 0.1:
 			node.look_at(node.global_position + vel, Vector3.UP if absf(vel.normalized().y) < 0.99 else Vector3.FORWARD)
 			node.rotate_object_local(Vector3.UP, PI)     # look_at aims -Z; the visuals face +Z
+
+
+func _exit_tree() -> void:
+	CitadelArt.clear_cache()

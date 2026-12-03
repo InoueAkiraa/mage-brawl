@@ -1,0 +1,5 @@
+# Brawl Arcano contributed art workflow
+
+Read `docs/ART_BIBLE.md`, `docs/ART_PIPELINE.md`, and `docs/ASSET_LICENSES.md` before art changes. Project-specific Agent Skills are in `.agents/skills/<name>/SKILL.md`; choose the relevant skill(s), not all at once. Use the local CLI and procedural tools before adding dependencies. Never publish restricted add-ons or a history containing the restricted pack without confirmation from the maintainer. No paid API or temporary credit service.
+
+Preserve existing gameplay, server protocol, and shared arena/spell data unless the request explicitly changes mechanics. Art-only replacements go under visual nodes and preserve collision envelopes. Use `python3 tools/art_pipeline/pipeline.py validate`, `check-game`, and actual Godot review screenshots; run `npm --prefix server test` for changes affecting behavior. Keep generated assets and their source in the repo, not caches or build products. A distinct mood per arena is intentional: don't impose Citadel lighting on other maps.

@@ -44,6 +44,8 @@ func _ready() -> void:
 		_build_floor(f)
 	_build_hazards()
 	_build_structures()
+	if CitadelArt.active():
+		_build_citadel_greenery()
 	_build_below()
 	_build_sky_rocks()
 	_build_ambient()
@@ -85,6 +87,8 @@ func _build_environment() -> void:
 	env.fog_sky_affect = 0.25
 	env.adjustment_enabled = true
 	env.adjustment_saturation = 1.1
+	if CitadelArt.active():
+		CitadelArt.apply_environment(env)
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
@@ -95,11 +99,18 @@ func _build_environment() -> void:
 	sun.rotation_degrees = Vector3(-52, -38, 0)
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 95.0
+	if CitadelArt.active():
+		sun.light_color = Color("ffd4a8")
+		sun.light_energy = 0.86
+		sun.rotation_degrees = Vector3(-37, -35, 0)
 	add_child(sun)
 	var rim := DirectionalLight3D.new()
 	rim.light_color = _c("rim")
 	rim.light_energy = 0.35
 	rim.rotation_degrees = Vector3(-25, 150, 0)
+	if CitadelArt.active():
+		rim.light_color = Color("acc8ed")
+		rim.light_energy = 0.21
 	add_child(rim)
 
 
@@ -151,13 +162,20 @@ func _build_floor(f: Dictionary) -> void:
 		cyl.radius = radius
 		cyl.height = 0.6
 		shape.shape = cyl
-	top.material_override = floor_mat
+	top.material_override = CitadelArt.floor_material(radius) if CitadelArt.active() and not is_box else floor_mat
 	top.position.y = -0.3
 	top.layers = 1 | Vfx.FLOOR_LAYER      # decals (scorch, puddles, frost) only paint the floor
 	body.add_child(top)
 	shape.position.y = -0.3
 	body.add_child(shape)
-	_build_underside(body, is_box, radius, size)
+	if CitadelArt.active() and not is_box:
+		var cliff := CitadelArt.make_model("island_cliff")
+		if cliff:
+			body.add_child(cliff)
+		else:
+			_build_underside(body, is_box, radius, size)
+	else:
+		_build_underside(body, is_box, radius, size)
 
 
 ## Rock hanging under a floor: a cone (square for boxes) and spikes, sized to the piece.
@@ -392,6 +410,9 @@ func _build_below() -> void:
 
 
 func _build_sky_rocks() -> void:
+	if CitadelArt.active():
+		_build_citadel_backdrop()
+		return
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 42
 	var mat := Vfx.lit_material(_c("skyRock"), 0.0, 1.0)
@@ -427,6 +448,66 @@ func _build_sky_rocks() -> void:
 		rock.rotation.y = rng.randf() * TAU
 		_bobbers.append({"node": rock, "base_y": rock.position.y, "speed": rng.randf_range(0.2, 0.5),
 			"amp": rng.randf_range(0.3, 0.9), "phase": rng.randf() * TAU})
+
+
+## Small non-colliding details clustered at structure bases and along the stone rim.
+func _build_citadel_greenery() -> void:
+	var model := CitadelArt.make_model("moss_cluster")
+	if not model:
+		return
+	var parts := model.find_children("*", "MeshInstance3D", true, false)
+	if parts.is_empty():
+		model.free()
+		return
+	var mesh: Mesh = (parts[0] as MeshInstance3D).mesh
+	model.free()
+	var transforms: Array[Transform3D] = []
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 511
+	for d in def.get("structures", []):
+		if d.kind == "crystal": continue
+		for i in 3:
+			var a := rng.randf_range(0.0, TAU)
+			var reach := float(d.get("r", 0.7)) + rng.randf_range(0.04, 0.22)
+			var p := Vector3(d.x + cos(a) * reach, 0.013, d.z + sin(a) * reach)
+			var b := Basis(Vector3.UP, a).scaled(Vector3.ONE * rng.randf_range(0.7, 1.25))
+			transforms.append(Transform3D(b, p))
+	for i in 40:
+		var a := rng.randf_range(0.0, TAU)
+		var reach := float(def.radius) - rng.randf_range(0.3, 1.1)
+		var b := Basis(Vector3.UP, a).scaled(Vector3.ONE * rng.randf_range(0.65, 1.2))
+		transforms.append(Transform3D(b, Vector3(cos(a) * reach, 0.015, sin(a) * reach)))
+	var multi := MultiMesh.new()
+	multi.transform_format = MultiMesh.TRANSFORM_3D
+	multi.mesh = mesh
+	multi.instance_count = transforms.size()
+	for i in transforms.size():
+		multi.set_instance_transform(i, transforms[i])
+	var greenery := MultiMeshInstance3D.new()
+	greenery.multimesh = multi
+	greenery.material_override = CitadelArt.material("Moss")
+	greenery.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(greenery)
+
+
+## Silhouettes only, entirely outside the playable floor or its collision bounds.
+func _build_citadel_backdrop() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 844
+	for i in 17:
+		var angle := TAU * i / 17.0 + rng.randf_range(-0.15, 0.15)
+		var distance := rng.randf_range(52.0, 105.0)
+		var model := CitadelArt.make_model("sky_ruin" if i % 4 == 0 else "sky_rock")
+		if not model:
+			continue
+		var size := rng.randf_range(2.0, 5.8)
+		model.scale = Vector3.ONE * size
+		model.rotation.y = rng.randf() * TAU
+		model.position = Vector3(cos(angle) * distance, rng.randf_range(-1.0, 26.0), sin(angle) * distance)
+		for mesh in model.find_children("*", "MeshInstance3D", true, false):
+			(mesh as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(model)
+		_bobbers.append({"node": model, "base_y": model.position.y, "speed": 0.18, "amp": 0.35, "phase": angle})
 
 
 ## Weather over the whole arena: snow, rising embers, fireflies or arcane motes.
