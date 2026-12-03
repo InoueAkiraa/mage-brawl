@@ -26,6 +26,9 @@ python3 tools/art_pipeline/pipeline.py review --arena island --view ground --out
 python3 tools/art_pipeline/pipeline.py review --arena island --view wide --output art-review/wide.png
 python3 tools/art_pipeline/pipeline.py review --arena island --view edge --output art-review/edge.png
 python3 tools/art_pipeline/pipeline.py review --arena island --view detail --output art-review/detail.png
+python3 tools/art_pipeline/pipeline.py review --arena island --view reference --output art-review/reference.png
+python3 tools/art_pipeline/pipeline.py review --arena island --view character --output art-review/character.png
+godot --path client res://tests/vfx_review.tscn -- --dir=art-review
 # Alternativa para máquinas sem Vulkan, explicitamente registrada:
 python3 tools/art_pipeline/pipeline.py review --renderer gl_compatibility --view ground
 ```
@@ -34,10 +37,10 @@ Para desenvolver no Windows, aponte os comandos para `python` e `blender`/`godot
 
 ## Fluxo real
 1. Consultar Art Bible e escolher família de material, escala e envelope de colisão já existente. Adicionar um construtor original a `models.py`; formas e detalhes são gerados como malhas Blender através da API, pivô na base, normais recalculadas, UVs projetadas por face em metros. O `.blend` da biblioteca permite edição; o script é a fonte canônica determinística.
-2. `textures.py` cria albedo, normal (+Y) e roughness periódicos (seeds fixos), além da pintura panorâmica; ajusta base/normal antes de elevar resolução. `audio.py` gera WAV PCM 44,1 kHz, mono, sementes fixas e envelopes de ganho.
+2. `textures.py` cria albedo, normal (+Y) e roughness periódicos (seeds fixos); para pedra/piso/céu, processa as pinturas originais versionadas em `source/painted` (sem depender de API no momento da regeneração). Ajusta base/normal antes de elevar resolução. `audio.py` gera WAV PCM 44,1 kHz, mono, sementes fixas e envelopes de ganho.
 3. Exportar GLBs com os nomes de superfície padronizados; verificar contagem de triângulos, UV e ausência de referências externas com `pipeline.py validate`. Godot integra via `CitadelArt.make_model()`, que preserva o material por nome e compartilha as texturas. A rotina antiga `Arena.fit_prop()` continua disponível para TripoSR; não usá-la para os modelos PBR do kit, pois ela sobrescreve materiais.
-4. Imports do Godot são gerados com `--editor --import --quit`; manter `.import` e `.uid` versionados, mas nunca `.godot`. Modelos visuais de estrutura entram sob `_visual`, usando `fit_to_footprint()`; respeitar física, os estados `break_apart` e `restore` e a autoridade do servidor. `CitadelArt` só é aplicado ao cenário `island` e o cajado é compartilhado.
-5. `pipeline.py validate --write-manifest` atualiza `docs/asset_manifest.json` com SHA-256, origem, dimensões e triângulos. Exigir manifesto atualizado; ele só cobre assets novos originais. `docs/ASSET_LICENSES.md` cobre dependências pré-existentes e restrições.
+4. Imports do Godot são gerados com `--editor --import --quit`; manter `.import` e `.uid` versionados, mas nunca `.godot`. Modelos visuais de estrutura entram sob `_visual`, usando `fit_to_footprint()`; respeitar física, os estados `break_apart` e `restore` e a autoridade do servidor. O catálogo de estruturas cobre as seis arenas; o piso, panorama e perfil de atmosfera da Cidadela permanecem exclusivos de `island`. O mago e cajados são compartilhados.
+5. `pipeline.py validate --write-manifest` atualiza `docs/asset_manifest.json` com SHA-256, origem, dimensões, triângulos e hash das pinturas-fonte. Exigir manifesto atualizado; ele só cobre assets novos originais. `docs/ASSET_LICENSES.md` cobre dependências pré-existentes e restrições.
 6. Fazer captura da cena real, corrigir o que não atingir leitura e contraste, repetir. Testar mapas/efeitos, rodar server smoke e testar conexão com `net_probe.gd`. Com `npm --prefix server start` em outro terminal, use `godot --headless --path client res://tests/gameplay_probe.tscn` para exercitar Game + Net + bots reais. Não use captura do Blender ou imagem de conceito como se fosse screenshot do jogo.
 
 ## Ferramentas avaliadas — o que adotar agora

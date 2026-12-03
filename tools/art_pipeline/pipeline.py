@@ -7,8 +7,8 @@ from PIL import Image
 ROOT=Path(__file__).resolve().parents[2]
 TOOL=Path(__file__).resolve().parent
 ART=ROOT/'client/assets/art/citadel'
-MODELS={'tower':18000,'column':4500,'wall':5500,'statue':5000,'crystal':1500,'staff':4500,'island_cliff':5500,'sky_rock':750,'sky_ruin':1200,'moss_cluster':200}
-SURFACES=['flagstone','sandstone','slate','bronze','wood','cloth','moss']
+MODELS={'tower':20000,'tower_orrery':1400,'tower_core':150,'column':3500,'wall':5500,'statue':10500,'crystal':1800,'staff':5000,'staff_tassel':600,'island_cliff':7500,'sky_rock':1000,'sky_ruin':1600,'moss_cluster':200,'rubble_cluster':350,'wizard_torso':1800,'wizard_head':3200,'wizard_hat_tip':750,'wizard_cape':800,'wizard_upper_arm':350,'wizard_forearm':650,'wizard_leg':650,'wizard_staff':1500,'icepillar':900,'basalt':1100,'tree':2200,'bigtree':2200,'boulder':1000,'obelisk':3400}
+SURFACES=['flagstone','sandstone','slate','bronze','wood','cloth','robe','moss']
 AUDIO=['wind','cast','impact','fracture','crystal']
 
 def run(args,**kw):
@@ -37,6 +37,13 @@ def validate(write=False):
     result=[]; tris={}
     for rel in sorted(actual):
         p=ART/rel; record={'path':rel,'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'origin':'Original deterministic procedural production','license':'LicenseRef-Original-Project'}
+        paint_name=('sky' if p.stem=='sky_citadel' else 'flagstone' if p.stem.startswith('flagstone_') else 'sandstone' if p.stem.startswith('sandstone_') else None)
+        if paint_name:
+            source=TOOL/'source/painted'/(paint_name+'.png')
+            if source.exists():
+                record['origin']='Original AI-assisted painted source, processed locally into game-ready maps'
+                record['source_art']=source.relative_to(ROOT).as_posix()
+                record['source_sha256']=hashlib.sha256(source.read_bytes()).hexdigest()
         if p.suffix=='.glb':
             doc=glb_doc(p); assert not any('uri' in b for b in doc.get('buffers',[])),f'External buffer: {rel}'
             assert not doc.get('images'),f'Textures are shared from Godot: {rel}'
@@ -64,8 +71,11 @@ def validate(write=False):
     else:
         assert dest.exists() and json.loads(dest.read_text())==registry,'Asset manifest stale. Run validate --write-manifest after generation.'
     island=json.loads((ROOT/'client/data/arenas/island.json').read_text())
-    total=sum(tris[s['kind']] for s in island['structures'])+tris['island_cliff']+17*tris['sky_ruin']+(3*sum(s['kind']!='crystal' for s in island['structures'])+40)*tris['moss_cluster']+tris['staff']
-    assert total<180000,f'Estimated arena triangle budget: {total}'
+    total=sum(tris[s['kind']] for s in island['structures'])+tris['island_cliff']+17*tris['sky_ruin']+(sum(7 if s['kind']=='wall' else 6 if s['kind']=='tower' else 3 if s['kind']!='crystal' else 0 for s in island['structures'])+52)*tris['moss_cluster']+sum(4 if s['kind'] in ('wall','tower') else 2 if s['kind']=='statue' else 0 for s in island['structures'])*tris['rubble_cluster']+tris['staff']+tris['staff_tassel']+tris['tower_orrery']+tris['tower_core']
+    assert total<180000,f'Estimated island triangle budget: {total}'
+    wizard_tris=tris['wizard_torso']+tris['wizard_head']+tris['wizard_hat_tip']+tris['wizard_cape']+2*(tris['wizard_upper_arm']+tris['wizard_forearm']+tris['wizard_leg'])+tris['wizard_staff']
+    assert wizard_tris<8500,f'Wizard triangle budget: {wizard_tris}'
+    print(f'Articulated wizard mesh budget: {wizard_tris:,} triangles.')
     print(f'Validated {len(result)} original assets; estimated arena kit {total:,} triangles (conservative upper bound).')
 
 def generate(what):
@@ -83,7 +93,7 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__);sub=ap.add_subparsers(dest='cmd',required=True)
     sub.add_parser('preflight');g=sub.add_parser('generate');g.add_argument('what',choices=['all','textures','models','audio'],default='all',nargs='?')
     v=sub.add_parser('validate');v.add_argument('--write-manifest',action='store_true')
-    r=sub.add_parser('review');r.add_argument('--arena',default='island');r.add_argument('--view',choices=['ground','wide','edge','detail'],default='ground');r.add_argument('--output',default='art-review/ground.png');r.add_argument('--renderer',choices=['mobile','gl_compatibility','forward_plus'],default='mobile')
+    r=sub.add_parser('review');r.add_argument('--arena',default='island');r.add_argument('--view',choices=['ground','wide','edge','detail','character','reference','statue'],default='ground');r.add_argument('--output',default='art-review/ground.png');r.add_argument('--renderer',choices=['mobile','gl_compatibility','forward_plus'],default='mobile')
     sub.add_parser('check-game')
     a=ap.parse_args()
     if a.cmd=='preflight':preflight()
@@ -91,5 +101,5 @@ def main():
     elif a.cmd=='validate':validate(a.write_manifest)
     elif a.cmd=='review':review(a.arena,a.view,a.output,a.renderer)
     elif a.cmd=='check-game':
-        run(['godot','--headless','--path','client','--editor','--import','--quit']);run(['godot','--headless','--path','client','res://tests/art_regression.tscn']);run(['npm','--prefix','server','run','typecheck'])
+        run(['godot','--headless','--path','client','--editor','--import','--quit']);run(['godot','--headless','--path','client','res://tests/art_regression.tscn']);run(['godot','--headless','--path','client','res://tests/art_extended_regression.tscn']);run(['npm','--prefix','server','run','typecheck'])
 if __name__=='__main__':main()

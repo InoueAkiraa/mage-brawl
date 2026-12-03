@@ -1,20 +1,42 @@
 [
   {
     "name": "tower",
-    "vertices": 7966,
-    "triangles": 14752,
-    "materials": 10,
+    "vertices": 9952,
+    "triangles": 18344,
+    "materials": 9,
     "bounds": [
-      5.238842964172363,
-      5.238842964172363,
-      7.01625394821167
+      5.158773899078369,
+      5.158773899078369,
+      6.280206680297852
+    ]
+  },
+  {
+    "name": "tower_orrery",
+    "vertices": 532,
+    "triangles": 1008,
+    "materials": 3,
+    "bounds": [
+      1.6740000247955322,
+      1.3875499963760376,
+      1.649999976158142
+    ]
+  },
+  {
+    "name": "tower_core",
+    "vertices": 30,
+    "triangles": 56,
+    "materials": 1,
+    "bounds": [
+      0.5400000214576721,
+      0.46765372157096863,
+      0.8600000143051147
     ]
   },
   {
     "name": "column",
-    "vertices": 1942,
-    "triangles": 3644,
-    "materials": 7,
+    "vertices": 1462,
+    "triangles": 2744,
+    "materials": 5,
     "bounds": [
       1.7599999904632568,
       1.7599999904632568,
@@ -23,90 +45,266 @@
   },
   {
     "name": "wall",
-    "vertices": 2590,
-    "triangles": 4832,
+    "vertices": 2326,
+    "triangles": 4328,
     "materials": 6,
     "bounds": [
       6.940000057220459,
-      1.0440000295639038,
-      2.5799999237060547
+      1.055999994277954,
+      2.619999885559082
     ]
   },
   {
     "name": "statue",
-    "vertices": 1611,
-    "triangles": 3060,
+    "vertices": 5465,
+    "triangles": 10470,
     "materials": 6,
     "bounds": [
-      1.6260279417037964,
-      1.6260279417037964,
-      3.3132128715515137
+      1.6075503826141357,
+      1.6075503826141357,
+      3.3346004486083984
     ]
   },
   {
     "name": "crystal",
-    "vertices": 335,
-    "triangles": 618,
-    "materials": 4,
+    "vertices": 488,
+    "triangles": 892,
+    "materials": 5,
     "bounds": [
       1.559999942779541,
-      1.4836481809616089,
-      2.180000066757202
+      1.5,
+      2.1700000762939453
     ]
   },
   {
     "name": "staff",
-    "vertices": 1708,
-    "triangles": 3220,
-    "materials": 6,
+    "vertices": 2100,
+    "triangles": 3980,
+    "materials": 7,
     "bounds": [
-      0.3546057343482971,
-      0.22066715359687805,
-      1.1430433988571167
+      0.3835952877998352,
+      0.22708910703659058,
+      1.1641852855682373
+    ]
+  },
+  {
+    "name": "staff_tassel",
+    "vertices": 248,
+    "triangles": 456,
+    "materials": 3,
+    "bounds": [
+      0.059979427605867386,
+      0.024914955720305443,
+      0.2696516513824463
     ]
   },
   {
     "name": "island_cliff",
-    "vertices": 3344,
-    "triangles": 4040,
-    "materials": 4,
+    "vertices": 3356,
+    "triangles": 6180,
+    "materials": 6,
     "bounds": [
       68.05558776855469,
-      68.0714340209961,
+      68.25199890136719,
       20.53862953186035
     ]
   },
   {
     "name": "sky_rock",
-    "vertices": 163,
-    "triangles": 298,
-    "materials": 2,
+    "vertices": 212,
+    "triangles": 392,
+    "materials": 5,
     "bounds": [
-      2.2948524951934814,
-      2.160661458969116,
-      2.4599997997283936
+      2.3325862884521484,
+      2.0398755073547363,
+      2.319999933242798
     ]
   },
   {
     "name": "sky_ruin",
-    "vertices": 396,
-    "triangles": 744,
-    "materials": 4,
+    "vertices": 504,
+    "triangles": 948,
+    "materials": 6,
     "bounds": [
-      2.2948524951934814,
-      2.160661458969116,
-      3.7623672485351562
+      2.23152232170105,
+      2.02645206451416,
+      3.3206217288970947
     ]
   },
   {
     "name": "moss_cluster",
-    "vertices": 45,
-    "triangles": 27,
+    "vertices": 90,
+    "triangles": 75,
     "materials": 1,
     "bounds": [
-      0.27208805084228516,
-      0.32846972346305847,
-      0.17466384172439575
+      0.2708929777145386,
+      0.2721714675426483,
+      0.16355660557746887
+    ]
+  },
+  {
+    "name": "rubble_cluster",
+    "vertices": 160,
+    "triangles": 300,
+    "materials": 1,
+    "bounds": [
+      0.769278347492218,
+      0.5469658970832825,
+      0.11673862487077713
+    ]
+  },
+  {
+    "name": "wizard_torso",
+    "vertices": 648,
+    "triangles": 1236,
+    "materials": 6,
+    "bounds": [
+      0.8147320747375488,
+      0.6158668398857117,
+      1.149999976158142
+    ]
+  },
+  {
+    "name": "wizard_head",
+    "vertices": 1496,
+    "triangles": 2892,
+    "materials": 8,
+    "bounds": [
+      0.8759999871253967,
+      0.7796400189399719,
+      0.6079999804496765
+    ]
+  },
+  {
+    "name": "wizard_hat_tip",
+    "vertices": 234,
+    "triangles": 460,
+    "materials": 2,
+    "bounds": [
+      0.47200000286102295,
+      0.4648292660713196,
+      0.46154913306236267
+    ]
+  },
+  {
+    "name": "wizard_cape",
+    "vertices": 257,
+    "triangles": 498,
+    "materials": 3,
+    "bounds": [
+      0.8866286277770996,
+      0.31085270643234253,
+      0.9390473961830139
+    ]
+  },
+  {
+    "name": "wizard_upper_arm",
+    "vertices": 92,
+    "triangles": 176,
+    "materials": 2,
+    "bounds": [
+      0.2839999794960022,
+      0.2840000092983246,
+      0.3391236960887909
+    ]
+  },
+  {
+    "name": "wizard_forearm",
+    "vertices": 180,
+    "triangles": 348,
+    "materials": 3,
+    "bounds": [
+      0.21184632182121277,
+      0.23325783014297485,
+      0.41352978348731995
+    ]
+  },
+  {
+    "name": "wizard_leg",
+    "vertices": 212,
+    "triangles": 408,
+    "materials": 3,
+    "bounds": [
+      0.24400000274181366,
+      0.35391324758529663,
+      0.6080625653266907
+    ]
+  },
+  {
+    "name": "wizard_staff",
+    "vertices": 528,
+    "triangles": 1016,
+    "materials": 3,
+    "bounds": [
+      0.3549460172653198,
+      0.12600000202655792,
+      1.7933332920074463
+    ]
+  },
+  {
+    "name": "icepillar",
+    "vertices": 204,
+    "triangles": 372,
+    "materials": 4,
+    "bounds": [
+      1.673705816268921,
+      1.6178733110427856,
+      4.420000076293945
+    ]
+  },
+  {
+    "name": "basalt",
+    "vertices": 244,
+    "triangles": 444,
+    "materials": 2,
+    "bounds": [
+      1.9680309295654297,
+      1.853843331336975,
+      4.288985729217529
+    ]
+  },
+  {
+    "name": "tree",
+    "vertices": 1051,
+    "triangles": 1990,
+    "materials": 4,
+    "bounds": [
+      4.942112922668457,
+      4.284748077392578,
+      7.715143203735352
+    ]
+  },
+  {
+    "name": "bigtree",
+    "vertices": 991,
+    "triangles": 1882,
+    "materials": 3,
+    "bounds": [
+      12.699041366577148,
+      11.17201042175293,
+      15.270578384399414
+    ]
+  },
+  {
+    "name": "boulder",
+    "vertices": 247,
+    "triangles": 466,
+    "materials": 2,
+    "bounds": [
+      3.011293411254883,
+      2.2372381687164307,
+      2.2254796028137207
+    ]
+  },
+  {
+    "name": "obelisk",
+    "vertices": 1380,
+    "triangles": 2580,
+    "materials": 5,
+    "bounds": [
+      1.7599999904632568,
+      1.7599999904632568,
+      2.6131343841552734
     ]
   }
 ]

@@ -29,7 +29,7 @@ func _run() -> void:
 				check(collision.shape is BoxShape3D and (collision.shape as BoxShape3D).size.is_equal_approx(Vector3(d.w,d.h,d.d)), "%s/%s box changed" % [id,d.id])
 			else:
 				check(collision.shape is CylinderShape3D and is_equal_approx((collision.shape as CylinderShape3D).radius,float(d.r)) and is_equal_approx((collision.shape as CylinderShape3D).height,float(d.h)), "%s/%s cylinder changed" % [id,d.id])
-			if id == "island":
+			if d.kind in CitadelArt.STRUCTURES:
 				var imported := false
 				for child in st.find_children("*", "MeshInstance3D", true, false):
 					var mesh := (child as MeshInstance3D).mesh
@@ -37,6 +37,8 @@ func _run() -> void:
 						imported = true
 				check(imported, "%s is missing its generated GLB" % d.id)
 		if id == "island":
+			var tower: Structure = arena.structures["s0"]
+			check(tower._tower_orrery != null and tower._tower_core != null, "Tower celestial animation missing")
 			var st: Structure = arena.structures["s1"]
 			var collision := st._shape
 			st.break_apart("rock", st.global_position + Vector3.RIGHT, Vector3.RIGHT)

@@ -3,17 +3,19 @@
 Brawl 3D de magos para até 4 jogadores, em dois modos: todos contra todos (FFA) ou 2x2 em equipe.
 A arena é uma ilha flutuante. Você vence causando dano ou jogando o adversário para fora dela.
 
-- **Cliente:** Godot 4.7, GDScript, renderer Mobile. Arenas, magos, efeitos e HUD são montados em código; a Ilha Flutuante usa um kit artístico GLB/PBR original.
+- **Cliente:** Godot 4.7, GDScript, renderer Mobile. Arenas, magos, efeitos e HUD são montados em código; a Ilha Flutuante usa um kit artístico GLB/PBR original e as seis arenas compartilham modelos refinados de estruturas.
 - **Servidor:** Colyseus 0.18 (Node + TypeScript). É autoritativo para magias, dano, efeitos, placar e bots.
 - **Rede no cliente:** SDK oficial Colyseus para Godot (GDExtension 0.18.10), em `client/addons/colyseus`.
 - **Props 3D:** TripoSR (imagem para malha 3D) roda na CPU, em `tools/triposr`.
 
 ## Estúdio artístico — Cidadela Arcana
 
-A Ilha Flutuante é a primeira arena da direção de arte original: modelos Blender GLB, materiais procedurais PBR, céu pintado, cajado em primeira pessoa e áudio local. A geometria/regras do servidor permanecem as mesmas. Os demais mapas mantêm seu próprio mood.
+A Ilha Flutuante é a primeira arena integralmente reformulada: modelos Blender GLB, materiais PBR com pinturas originais, céu pintado, cajado em primeira pessoa, magos articulados, efeitos elementais e áudio local. Os demais mapas têm modelos de estruturas próprios e mantêm seu mood. A geometria/regras do servidor permanecem as mesmas. Menu base refinado, com integração exata do MenuKit pendente do pacote.
 
 - [Art Bible](docs/ART_BIBLE.md) — linguagem visual, paleta e orçamentos.
 - [Auditoria do projeto](docs/PROJECT_AUDIT.md) — base, escopo e revisão.
+- [Refinamento v2](docs/ART_REFINEMENT_V2.md) — segunda passagem, modelagem, animações e revisão.
+- [Integração do menu](docs/MENU_INTEGRATION.md) — estado do MenuKit e contrato funcional.
 - [Pipeline](docs/ART_PIPELINE.md) — geração, importação, revisão e testes, sem serviços pagos.
 - [Licenças](docs/ASSET_LICENSES.md) e [manifesto](docs/asset_manifest.json) — origem e rastreabilidade.
 - `.agents/skills/` — 18 Skills específicas da arquitetura existente.

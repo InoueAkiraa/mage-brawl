@@ -7,7 +7,7 @@ extends RefCounted
 
 const BASE := "res://assets/art/citadel/"
 const FLOOR := preload("res://shaders/citadel_floor.gdshader")
-const STRUCTURES := ["tower", "column", "wall", "statue", "crystal"]
+const STRUCTURES := ["tower", "column", "wall", "statue", "crystal", "icepillar", "basalt", "tree", "bigtree", "boulder", "obelisk"]
 static var _materials: Dictionary = {}
 static var _scenes: Dictionary = {}
 
@@ -27,14 +27,18 @@ static func material(key: String) -> StandardMaterial3D:
 	mat.resource_name = key
 	var map_name := ""
 	match key:
-		"Sandstone": map_name = "sandstone"
+		"Sandstone":
+			map_name = "sandstone"
+			mat.albedo_color = Color(0.86, 0.83, 0.83)
 		"StoneLight":
 			map_name = "sandstone"
-			mat.albedo_color = Color(1.0, 0.97, 0.89)
+			mat.albedo_color = Color(0.98, 0.94, 0.89)
 		"StoneDark":
 			map_name = "sandstone"
-			mat.albedo_color = Color(0.67, 0.65, 0.64)
-		"Slate": map_name = "slate"
+			mat.albedo_color = Color(0.67, 0.68, 0.72)
+		"Slate":
+			map_name = "slate"
+			mat.albedo_color = Color(0.77, 0.78, 0.84)
 		"Bronze":
 			map_name = "bronze"
 			mat.metallic = 0.65
@@ -48,7 +52,44 @@ static func material(key: String) -> StandardMaterial3D:
 			mat.roughness = 0.65
 		"Wood": map_name = "wood"
 		"Cloth": map_name = "cloth"
-		"Moss": map_name = "moss"
+		"TeamCloth", "TeamTrim": map_name = "robe"
+		"Leather":
+			map_name = "wood"
+			mat.albedo_color = Color(0.54, 0.48, 0.44)
+		"Hair":
+			mat.albedo_color = Color("d6cabc")
+			mat.roughness = 0.88
+		"Eye":
+			mat.albedo_color = Color("28262c")
+			mat.roughness = 0.44
+		"Sclera":
+			mat.albedo_color = Color("ded5bf")
+			mat.roughness = 0.68
+		"DarkTeal":
+			map_name = "bronze"
+			mat.albedo_color = Color("4d8f8c")
+			mat.metallic = 0.36
+		"Bark":
+			map_name = "wood"
+			mat.albedo_color = Color(0.67, 0.62, 0.55)
+		"Leaf", "LeafDark":
+			map_name = "moss"
+			mat.albedo_color = Color(0.55, 1.04, 0.65) if key == "Leaf" else Color(0.38, 0.73, 0.49)
+		"Basalt":
+			map_name = "slate"
+			mat.albedo_color = Color(0.53, 0.49, 0.47)
+		"Ice", "IceLight":
+			mat.albedo_color = Color("98c4db") if key == "Ice" else Color("d5eaf0")
+			mat.metallic = 0.16
+			mat.roughness = 0.25
+		"LavaRune":
+			mat.albedo_color = Color("f58b42")
+			mat.emission_enabled = true
+			mat.emission = Color("ff762a")
+			mat.emission_energy_multiplier = 0.75
+		"Moss":
+			map_name = "moss"
+			mat.albedo_color = Color(1.12, 1.15, 0.86)
 		"Skin":
 			mat.albedo_color = Color("b98c74")
 			mat.roughness = 0.86
@@ -75,7 +116,7 @@ static func material(key: String) -> StandardMaterial3D:
 	return mat
 
 
-static func make_model(kind: String) -> Node3D:
+static func make_model(kind: String, overrides: Dictionary = {}) -> Node3D:
 	if not _scenes.has(kind):
 		var path := BASE + "models/" + kind + ".glb"
 		if not ResourceLoader.exists(path):
@@ -91,13 +132,13 @@ static func make_model(kind: String) -> Node3D:
 		for i in mi.mesh.get_surface_count():
 			var source := mi.mesh.surface_get_material(i)
 			if source:
-				mi.set_surface_override_material(i, material(source.resource_name))
+				mi.set_surface_override_material(i, overrides.get(source.resource_name, material(source.resource_name)))
 	return model
 
 
 ## Fit a generated prop within the existing server footprint, retaining imported material names.
 ## The GLB root starts at ground level. Calculate ancestor transforms without needing a live tree.
-static func fit_to_footprint(model: Node3D, box: Vector3) -> void:
+static func fit_to_footprint(model: Node3D, box: Vector3, axis_fit := false) -> void:
 	var bounds := AABB()
 	var first := true
 	for m in model.find_children("*", "MeshInstance3D", true, false):
@@ -113,9 +154,12 @@ static func fit_to_footprint(model: Node3D, box: Vector3) -> void:
 	if first or bounds.size.y <= 0.0001:
 		return
 	var s := minf(box.y / bounds.size.y, minf(box.x / maxf(bounds.size.x, 0.001), box.z / maxf(bounds.size.z, 0.001)))
-	model.scale = Vector3.ONE * s
+	var scaling := Vector3.ONE * s
+	if axis_fit:
+		scaling = box / Vector3(maxf(bounds.size.x, 0.001), maxf(bounds.size.y, 0.001), maxf(bounds.size.z, 0.001))
+	model.scale = scaling
 	var center := bounds.get_center()
-	model.position = Vector3(-center.x * s, -bounds.position.y * s, -center.z * s)
+	model.position = Vector3(-center.x * scaling.x, -bounds.position.y * scaling.y, -center.z * scaling.z)
 
 
 static func floor_material(radius: float) -> ShaderMaterial:
@@ -139,17 +183,17 @@ static func apply_environment(env: Environment) -> void:
 	sky.sky_material = sky_mat
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color("acb8cf")
-	env.ambient_light_energy = 0.45
+	env.ambient_light_color = Color("a7b4d5")
+	env.ambient_light_energy = 0.35
 	env.ambient_light_sky_contribution = 0.15
-	env.tonemap_exposure = 0.85
+	env.tonemap_exposure = 0.89
 	env.glow_intensity = 0.45
 	env.glow_strength = 0.55
 	env.glow_bloom = 0.035
-	env.fog_light_color = Color("8998ac")
-	env.fog_density = 0.0045
+	env.fog_light_color = Color("777f9a")
+	env.fog_density = 0.0039
 	env.fog_sky_affect = 0.0
-	env.adjustment_saturation = 0.98
+	env.adjustment_saturation = 1.01
 
 
 static func clear_cache() -> void:

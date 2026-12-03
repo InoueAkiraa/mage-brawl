@@ -22,7 +22,7 @@ void fragment() {
 	vec3 base=texture(albedo_tex,uv).rgb;
 	float r=length(p), a=atan(p.y,p.x), turn=a/6.2831853+0.5;
 	float macro=0.5+0.5*sin(p.x*.28+sin(p.y*.19))*sin(p.y*.31);
-	base*=0.79+macro*0.24;
+	base*=vec3(.79,.78,.85)*(0.89+macro*0.16);
 	float rim=smoothstep(arena_radius-2.2,arena_radius-0.35,r);
 	float moss=0.0;
 	if (rim > 0.01) { moss=smoothstep(.59,.79,value_noise(p*1.8))*rim*.70; }
@@ -37,21 +37,26 @@ void fragment() {
 	float mark=ring(r,arena_radius-1.13,.16)*smoothstep(.32,.37,segment)*(1.0-smoothstep(.64,.69,segment));
 	float radial_glyph=ring(r,8.25,.28)*(1.0-smoothstep(.04,.13,abs(sin(a*12.0))));
 	float seal=0.0;
-	// Four original engraved medallions, aligned with the existing 4 spawn quadrants.
-	if (abs(r-21.0)<2.1) {
+	float seal_glyph=0.0;
+	// Decorative medallions on the inner approach and outer spawn quadrants. No gameplay effect.
+	float seal_radius = abs(r-11.0)<abs(r-21.0) ? 11.0 : 21.0;
+	if (abs(r-seal_radius)<2.1) {
 		float angle=0.35+round((a-0.35)/1.5707963)*1.5707963;
-		vec2 q=p-vec2(cos(angle),sin(angle))*21.0;
+		vec2 q=p-vec2(cos(angle),sin(angle))*seal_radius;
 		float d=length(q), g=atan(q.y,q.x);
 		float star=1.0-smoothstep(.04,.09,abs(sin(g*4.0)));
-		seal=ring(d,1.51,.065)+ring(d,1.72,.085)+star*smoothstep(.32,.44,d)*(1.0-smoothstep(1.12,1.42,d));
+		seal=ring(d,1.72,.085)+ring(d,1.62,.025);
+		float eye = ring(length(q*vec2(1.0,1.6)),0.39,.045);
+		float dots = 1.0-smoothstep(.03,.085,abs(sin(g*4.0)));
+		seal_glyph = ring(d,1.46,.032)+ring(d,.76,.031)+eye+star*smoothstep(.55,.67,d)*(1.0-smoothstep(1.1,1.40,d))+ring(d,1.30,.08)*dots;
 	}
 	float inlay=clamp(center+edge+compass+seal,0.0,1.0);
-	float glyph=clamp(mark+radial_glyph,0.0,1.0);
+	float glyph=clamp(mark+radial_glyph+seal_glyph,0.0,1.0);
 	if (local_normal.y < 0.6) { inlay=0.0; glyph=0.0; base*=0.62; }
-	ALBEDO=mix(mix(base,vec3(.26,.15,.065),inlay*.9),vec3(.08,.30,.24),glyph*.84);
+	ALBEDO=mix(mix(base,vec3(.26,.15,.065),inlay*.9),vec3(.16,.52,.41),glyph*.88);
 	ROUGHNESS=mix(texture(rough_tex,uv).r,.56,inlay*.8);
 	METALLIC=inlay*.34;
 	NORMAL_MAP=texture(normal_tex,uv).rgb;
-	NORMAL_MAP_DEPTH=0.34;
-	EMISSION=vec3(.09,.36,.31)*glyph*(.35+.1*sin(TIME*1.2));
+	NORMAL_MAP_DEPTH=0.45;
+	EMISSION=vec3(.09,.36,.31)*glyph*(.28+.075*sin(TIME*1.2));
 }

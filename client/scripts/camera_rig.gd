@@ -35,6 +35,7 @@ var _staff: Node3D
 var _orb_mat: StandardMaterial3D
 var _orb_light: OmniLight3D
 var _orb: MeshInstance3D
+var _tassel: Node3D
 var _kick := 0.0
 var _sway := Vector2.ZERO
 
@@ -139,11 +140,16 @@ func _first_person(wiz: Wizard, dt: float) -> void:
 	_sway = _sway.lerp(Vector2.ZERO, 1.0 - exp(-8.0 * dt))
 	var thrust := sin(minf(_kick, 1.0) * PI * 0.5)
 	# Hand low on the right, staff leaning forward so the orb sits right of the crosshair.
-	_viewmodel.position = Vector3(0.51 - _sway.x * 0.6, -0.63 + _sway.y * 0.4 + sin(_bob * 2.0) * 0.012 * bob_amt,
-		-0.61 - thrust * 0.14)
+	_viewmodel.position = Vector3(0.55 - _sway.x * 0.6, -0.74 + _sway.y * 0.4 + sin(_bob * 2.0) * 0.012 * bob_amt,
+		-0.65 - thrust * 0.14)
 	_staff.rotation = Vector3(-0.43 - thrust * 0.5, 0.1, 0.1 + sin(_bob) * 0.03 * bob_amt)
 	_orb.scale = Vector3.ONE * (1.0 + thrust * 0.8)
 	_orb_light.light_energy = 0.4 + thrust * 1.5
+	_orb.rotation.y += dt * (0.55 + thrust * 1.7)
+	_orb_mat.emission_energy_multiplier = 0.28 + thrust * 0.55
+	if _tassel:
+		_tassel.rotation.x = lerpf(_tassel.rotation.x, -thrust * 0.8 + sin(_bob * 1.2) * 0.23 * bob_amt, 1.0 - exp(-8.0 * dt))
+		_tassel.rotation.z = lerpf(_tassel.rotation.z, _sway.x * 2.0 + sin(_bob * 0.9) * 0.12, 1.0 - exp(-6.0 * dt))
 
 
 func _follow(dt: float) -> void:
@@ -166,6 +172,12 @@ func _build_viewmodel() -> void:
 	var art := CitadelArt.make_model("staff")
 	if art:
 		_staff.add_child(art)
+		_tassel = CitadelArt.make_model("staff_tassel")
+		if _tassel:
+			_staff.add_child(_tassel)
+			_tassel.position = Vector3(0.043, 0.417, 0.022)
+			for mesh in _tassel.find_children("*", "MeshInstance3D", true, false):
+				(mesh as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		for mesh in art.find_children("*", "MeshInstance3D", true, false):
 			(mesh as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	else:

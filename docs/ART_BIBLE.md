@@ -29,24 +29,24 @@ Um duelo em primeira pessoa entre magos num mundo de santuários flutuantes, civ
 Use cantaria e ardósia em áreas grandes; metais e emissão em pequenas superfícies. Detalhe com variação de tom, chanfros, textura de granulação e veios suaves. Evitar preto absoluto, branco estourado, néon em toda a cena e texturas foto-realistas incompatíveis com o modelo.
 
 ## Atmosfera por arena
-A identidade de materiais e formas é compartilhada; **o mood não é global**. Cada mapa define sua própria luz, céu, neblina, ambiente sonoro e cor secundária. O sistema atual carrega `theme` por arena. `CitadelArt.apply_environment()` é o perfil visual inaugural da Ilha, não uma mudança de defaults para os outros mapas.
+A identidade de materiais e formas é compartilhada; **o mood não é global**. Cada mapa define sua própria luz, céu, neblina, ambiente sonoro e cor secundária. O sistema atual carrega `theme` por arena. `CitadelArt.apply_environment()` é o perfil visual da Ilha, não uma mudança de defaults para os outros mapas. O catálogo de estruturas tem modelos próprios para gelo, basalto, floresta e obeliscos.
 - Ilha Flutuante: hora dourada avançando para crepúsculo, pedra quente, sombras azuladas, céu amplo, luz recortando silhuetas. Marcadores e borda da arena sempre legíveis.
-- Geleira, Vulcão, Céu, Floresta e Santuário: serão reinterpretados depois da validação da Ilha, sem impor o céu ou materiais da Ilha a todos. Seus perfis/leitura de perigo continuam distintos.
+- Geleira, Vulcão, Céu, Floresta e Santuário: modelos específicos já refinados, preservando perfis e leitura de perigo. Uma futura revisão completa dos respectivos pisos, atmosferas e decoração deve manter seus moods próprios.
 - Variações de dia/noite da mesma arena ficam para uma etapa posterior: trocar perfil sem mudar geometria, spawns ou física. Não implementar aleatoriedade de mood nesta versão.
 
 ## Composição e leitura de combate
-A torre central é o marco de orientação. Estruturas existentes delimitam corredores, não devem ganhar volumes extras. O piso modular repete a textura contínua; anéis e selos gravados são decoração, nunca novos gatilhos. Musgo discreto nas bases/rima; ilhas e arcos distantes ficam fora da área jogável. Uma composição deve sobreviver a capturas de 1,62 m e vistas de longe.
+A torre central é o marco de orientação. Estruturas existentes delimitam corredores, não devem ganhar volumes extras. O piso modular repete a textura contínua; anéis e selos gravados nas aproximações interna e externa são decoração, nunca novos gatilhos. Musgo e pequenos fragmentos instanciados nas bases/rima; ilhas e arcos distantes ficam fora da área jogável. Uma composição deve sobreviver a capturas de 1,62 m e vistas de longe.
 
 ## Texturas/material
-Tileability via ruído periódico. Base color em sRGB; normal tangent-space +Y e roughness em dados lineares. Mapas 512² para superfícies comuns de props, 1024² para chão, panorama 2048×1024. Triplanar só se a UV não puder ser gerada. Evitar 4K e duplicar texturas por modelo; GLB usa nomes de materiais, e `CitadelArt` compartilha recursos de textura em runtime. Preservar arquivos fonte e permitir geração determinística.
+Tileability via ruído periódico e pinturas originais com correção de borda. Base color em sRGB; normal tangent-space +Y e roughness em dados lineares. Mapas 512² para superfícies comuns de props, 1024² para chão, panorama 2048×1024. Triplanar só se a UV não puder ser gerada. Evitar 4K e duplicar texturas por modelo; GLB usa nomes de materiais, e `CitadelArt` compartilha recursos de textura em runtime. Preservar arquivos fonte e permitir geração determinística.
 
 ## Iluminação e VFX
 Renderer padrão Mobile. Um sol direcional com sombras, preenchimento frio, luzes locais sem sombra limitadas aos objetos importantes. Glow de baixa intensidade, emissão distinguível, contraste da magia preservado. Não depender de GI ou fog volumétrico exclusivos de Forward+. Preparo–lançamento–impacto–dissipação para futuras magias; usar eventos reais e não mudar hitboxes/timings. Evitar efeitos que cubram a mira.
 
 ## UI e áudio
-Interface futura: placas escuras translúcidas, filetes de bronze, tipografia de leitura rápida, cores elementais já associadas aos feitiços. Não reescrever o HUD nesta etapa. Áudio da primeira entrega: vento em loop baixo, lançamento, impacto, pedra quebrada e cristal; áudio de impacto espacial e pool de 12 vozes. Ganho consistente, sem sons contínuos altos.
+Menu com placas escuras, filetes de bronze, tipografia clara e acento elemental. O layout base foi refinado; a logo e shaders específicos do MenuKit ainda dependem do pacote fornecido. Não reescrever o HUD nesta etapa. Áudio da primeira entrega: vento em loop baixo, lançamento, impacto, pedra quebrada e cristal; áudio de impacto espacial e pool de 12 vozes. Ganho consistente, sem sons contínuos altos.
 
 ## Orçamento e critérios
-- Kit inicial: torre até 18.000 tri, coluna repetida até 4.500, parede até 5.500, estátua até 5.000, cristal até 1.500, cajado até 4.500; total conservador de objetos da Ilha abaixo de 180.000 tri sem VFX/magos. Reuso, MultiMesh e material compartilhado para ornamentos repetidos. Ilhas distantes sombreadas sem projetar sombra.
+- Kit inicial: torre até 20.000 tri (mais orrery separado), coluna repetida até 3.500, parede até 5.500, estátua até 10.500, cristal até 1.500, cajado até 5.000, mago articulado completo até 8.500; total conservador de objetos da Ilha abaixo de 180.000 tri sem VFX/magos. Reuso, MultiMesh e material compartilhado para ornamentos repetidos. Ilhas distantes sombreadas sem projetar sombra.
 - Manter colisões/HP/posição, estado de destruição, legibilidade e gameplay; teste headless das seis arenas e smoke de servidor. Medir antes/depois com mesma resolução/renderer. A nuvem usa software rendering; FPS desta máquina **não** equivale ao FPS de um PC com GPU. Perfil em hardware alvo antes de distribuição.
 - Revisão visual: ground, edge e wide; comparar com baseline, observar repetição, exposição, materiais, escala e alinhamento visual/colisão. Asset sem origem ou divergente do limite não entra no catálogo.

@@ -8,6 +8,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT = ROOT / 'client/assets/art/citadel/textures'
+PAINTED = ROOT / 'tools/art_pipeline/source/painted'
 
 def rgb(hexstr):
     return np.array([int(hexstr[i:i+2],16) for i in (0,2,4)], dtype=np.float32)/255
@@ -33,6 +34,63 @@ def maps(out,name,col,h,rough,strength=.8):
     norm=np.stack([-dx,dy,np.ones_like(dx)],-1)
     norm/=np.linalg.norm(norm,axis=-1,keepdims=True)
     save(out,name+'_albedo',col); save(out,name+'_normal',norm*.5+.5); save(out,name+'_roughness',rough)
+
+
+def periodize(a, axes=(0,1), band=36):
+    """Blend edge color discontinuities into narrow, symmetric bands; keep painted interior."""
+    a=a.copy()
+    for axis in axes:
+        v=np.moveaxis(a,axis,0); b=min(band,len(v)//4)
+        delta=(v[0]-v[-1])*.5
+        for i in range(b):
+            w=(1-i/max(b-1,1))**2
+            v[i]-=delta*w;v[-1-i]+=delta*w
+        a=np.moveaxis(v,0,axis)
+    return np.clip(a,0,1)
+
+
+def painted_surface(out,name,n=512,base_rough=.86):
+    src=PAINTED/(name+'.png')
+    if not src.exists(): return False
+    a=np.asarray(Image.open(src).convert('RGB').resize((n,n),Image.Resampling.LANCZOS),dtype=np.float32)/255
+    a=periodize(a,band=max(12,n//30))
+    luminance=a@np.array([.2126,.7152,.0722],np.float32)
+    # Derive bounded relief from painted crevices and surface microstructure. Color remains original.
+    local=gaussian_filter(luminance,1.25,mode='wrap')
+    broad=gaussian_filter(local,n/28,mode='wrap')
+    detail=local-broad
+    if name=='flagstone':
+        joints=smooth(.28,.48,local)
+        h=.007*joints+.0035*detail+.0018*noise(n,702,(24,59,101,211))
+        rough=np.clip(.86+(1-joints)*.11-detail*.12,.68,.99)
+    else:
+        # Stone faces are slightly muted so stone and bronze differentiate in sunset lighting.
+        mono=luminance[...,None]
+        a=(a*.87+mono*.13)*.94
+        h=.008*detail+.0011*noise(n,709,(21,51,89,197))
+        rough=np.clip(base_rough+detail*.24,.64,.98)
+    maps(out,name,a,h,rough,.7)
+    return True
+
+
+def painted_sky(out):
+    src=PAINTED/'sky.png'
+    if not src.exists():return False
+    im=Image.open(src).convert('RGB');w,h=2048,1024
+    # Painted horizon at ~56%; place it exactly at the spherical equator.
+    horizon=round(im.height*.562)
+    top=im.crop((0,0,im.width,horizon)).resize((w,h//2),Image.Resampling.LANCZOS)
+    bottom=im.crop((0,horizon,im.width,im.height)).resize((w,h//2),Image.Resampling.LANCZOS)
+    panorama=Image.new('RGB',(w,h));panorama.paste(top,(0,0));panorama.paste(bottom,(0,h//2))
+    a=np.asarray(panorama,dtype=np.float32)/255
+    a=periodize(a,axes=(1,),band=65)
+    # Align painted warm glow with actual shader sun, then soften pole singularities.
+    a=np.roll(a,round(w*.30),axis=1)
+    for i in range(38):
+        blend=(1-i/38)**2*.95
+        a[i]=a[i]*(1-blend)+a[i].mean(axis=0)*blend
+        a[-1-i]=a[-1-i]*(1-blend)+a[-1-i].mean(axis=0)*blend
+    save(out,'sky_citadel',a);return True
 
 def floor(out):
     n=1024; y,x=np.mgrid[:n,:n].astype(np.float32)/n; rng=np.random.default_rng(700)
@@ -116,9 +174,10 @@ def sky(out):
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,default=DEFAULT);a=ap.parse_args();out=a.output;out.mkdir(parents=True,exist_ok=True)
-    floor(out)
-    for spec in [('sandstone','918479',20,.88,'stone'),('slate','596573',33,.90,'stone'),('bronze','ac7940',45,.46,'metal'),('wood','78513b',57,.72,'wood'),('cloth','665162',69,.93,'cloth'),('moss','626747',81,.91,'stone')]:
+    if not painted_surface(out,"flagstone",1024): floor(out)
+    for spec in [('sandstone','918479',20,.88,'stone'),('slate','596573',33,.90,'stone'),('bronze','ac7940',45,.46,'metal'),('wood','78513b',57,.72,'wood'),('cloth','665162',69,.93,'cloth'),('robe','b2ada4',73,.89,'cloth'),('moss','626747',81,.91,'stone')]:
+        if spec[0]=="sandstone" and painted_surface(out,"sandstone",512):continue
         surface(out,*spec)
-    sky(out)
+    if not painted_sky(out): sky(out)
     print('Generated',len(list(out.glob('*.png'))),'original textures in',out)
 if __name__=='__main__':main()

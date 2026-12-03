@@ -53,6 +53,17 @@ var shield_bubble: MeshInstance3D   # Barreira: a golden shell while damage is r
 var shield := 0.0
 var ground_ring: MeshInstance3D
 var collider: CollisionShape3D
+var _art_rig := false
+var _art_orb: Node3D
+var _art_orb_mat: StandardMaterial3D
+var _head: Node3D
+var _cape: Node3D
+var _left_shoulder: Node3D
+var _right_shoulder: Node3D
+var _left_elbow: Node3D
+var _right_elbow: Node3D
+var _left_leg: Node3D
+var _right_leg: Node3D
 
 var _anim_t := 0.0
 var _cast_kick := 0.0
@@ -117,55 +128,8 @@ func _build_model() -> void:
 	body = Node3D.new()
 	model.add_child(body)
 
-	robe_mat = Vfx.lit_material(tc.darkened(0.45), 0.0, 0.9)
-	robe_mat.emission_enabled = true
-	robe_mat.emission = Color.WHITE
-	robe_mat.emission_energy_multiplier = 0.0
-	var trim_mat := Vfx.lit_material(tc, 0.25, 0.6)
-	var skin_mat := Vfx.lit_material(Color(0.93, 0.76, 0.63), 0.0, 0.9)
-	var beard_mat := Vfx.lit_material(Color(0.92, 0.92, 0.95) if seed_val % 2 == 0 else Color(0.45, 0.3, 0.2), 0.0, 1.0)
-	var hat_mat := Vfx.lit_material(tc, 0.12, 0.7)
-	var eye_mat := Vfx.lit_material(Color(0.05, 0.05, 0.08), 0.0, 0.3)
-	var wood_mat := Vfx.lit_material(Color(0.36, 0.22, 0.12), 0.0, 1.0)
-
-	_mesh(_cone(0.58, 0.26, 1.2, 14), robe_mat, Vector3(0, 0.6, 0), body)
-	_mesh(_cone(0.6, 0.6, 0.08, 14), trim_mat, Vector3(0, 0.04, 0), body)
-	_mesh(_cone(0.34, 0.34, 0.07, 12), trim_mat, Vector3(0, 0.95, 0), body)
-	_mesh(_ball(0.33), robe_mat, Vector3(0, 1.22, 0), body)
-	_mesh(_ball(0.23), skin_mat, Vector3(0, 1.56, 0.02), body)
-	_mesh(_ball(0.035, 6), eye_mat, Vector3(-0.08, 1.6, 0.21), body)
-	_mesh(_ball(0.035, 6), eye_mat, Vector3(0.08, 1.6, 0.21), body)
-	var beard := _mesh(_cone(0.03, 0.17, 0.42, 8), beard_mat, Vector3(0, 1.33, 0.15), body)
-	beard.rotation_degrees.x = 12
-	# Hat: brim, cone, and a bent tip that wobbles.
-	_mesh(_cone(0.48, 0.48, 0.05, 16), hat_mat, Vector3(0, 1.72, 0), body)
-	_mesh(_cone(0.3, 0.12, 0.5, 12), hat_mat, Vector3(0, 1.98, 0), body)
-	_mesh(_cone(0.31, 0.31, 0.06, 12), trim_mat, Vector3(0, 1.78, 0), body)
-	hat_tip = Node3D.new()
-	hat_tip.position = Vector3(0, 2.22, 0)
-	body.add_child(hat_tip)
-	var tip := _mesh(_cone(0.12, 0.0, 0.42, 10), hat_mat, Vector3(0, 0.2, 0), hat_tip)
-	tip.rotation_degrees.x = -8
-	hat_tip.rotation_degrees.x = -18.0 - float(seed_val % 20)
-	# Hands.
-	_mesh(_ball(0.09, 8), skin_mat, Vector3(-0.42, 1.0, 0.12), body)
-	# Staff on the right hand, pivoting at the hand.
-	staff_pivot = Node3D.new()
-	staff_pivot.position = Vector3(0.44, 1.0, 0.14)
-	body.add_child(staff_pivot)
-	_mesh(_ball(0.09, 8), skin_mat, Vector3.ZERO, staff_pivot)
-	_mesh(_cone(0.035, 0.045, 1.7, 6), wood_mat, Vector3(0, 0.0, 0), staff_pivot)
-	var claw := _mesh(_cone(0.02, 0.1, 0.14, 5), wood_mat, Vector3(0, 0.88, 0), staff_pivot)
-	claw.rotation_degrees.y = 36
-	orb_mat = Vfx.energy_material(Data.spell_color(element), 3.0, 0.8)
-	var orb := _mesh(_ball(0.13, 12), orb_mat, Vector3(0, 0.98, 0), staff_pivot)
-	orb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	orb_light = OmniLight3D.new()
-	orb_light.light_color = Data.spell_color(element)
-	orb_light.light_energy = 1.2
-	orb_light.omni_range = 3.0
-	orb_light.position = Vector3(0, 0.98, 0)
-	staff_pivot.add_child(orb_light)
+	if not _build_art_visual(tc, seed_val):
+		_build_legacy_visual(tc, seed_val)
 
 	# Team ring on the ground: the local player's is brighter.
 	ground_ring = MeshInstance3D.new()
@@ -227,6 +191,152 @@ func _build_model() -> void:
 	shield_bubble.visible = false
 
 
+func _build_legacy_visual(tc: Color, seed_val: int) -> void:
+	robe_mat = Vfx.lit_material(tc.darkened(0.45), 0.0, 0.9)
+	robe_mat.emission_enabled = true
+	robe_mat.emission = Color.WHITE
+	robe_mat.emission_energy_multiplier = 0.0
+	var trim_mat := Vfx.lit_material(tc, 0.25, 0.6)
+	var skin_mat := Vfx.lit_material(Color(0.93, 0.76, 0.63), 0.0, 0.9)
+	var beard_mat := Vfx.lit_material(Color(0.92, 0.92, 0.95) if seed_val % 2 == 0 else Color(0.45, 0.3, 0.2), 0.0, 1.0)
+	var hat_mat := Vfx.lit_material(tc, 0.12, 0.7)
+	var eye_mat := Vfx.lit_material(Color(0.05, 0.05, 0.08), 0.0, 0.3)
+	var wood_mat := Vfx.lit_material(Color(0.36, 0.22, 0.12), 0.0, 1.0)
+
+	_mesh(_cone(0.58, 0.26, 1.2, 14), robe_mat, Vector3(0, 0.6, 0), body)
+	_mesh(_cone(0.6, 0.6, 0.08, 14), trim_mat, Vector3(0, 0.04, 0), body)
+	_mesh(_cone(0.34, 0.34, 0.07, 12), trim_mat, Vector3(0, 0.95, 0), body)
+	_mesh(_ball(0.33), robe_mat, Vector3(0, 1.22, 0), body)
+	_mesh(_ball(0.23), skin_mat, Vector3(0, 1.56, 0.02), body)
+	_mesh(_ball(0.035, 6), eye_mat, Vector3(-0.08, 1.6, 0.21), body)
+	_mesh(_ball(0.035, 6), eye_mat, Vector3(0.08, 1.6, 0.21), body)
+	var beard := _mesh(_cone(0.03, 0.17, 0.42, 8), beard_mat, Vector3(0, 1.33, 0.15), body)
+	beard.rotation_degrees.x = 12
+	# Hat: brim, cone, and a bent tip that wobbles.
+	_mesh(_cone(0.48, 0.48, 0.05, 16), hat_mat, Vector3(0, 1.72, 0), body)
+	_mesh(_cone(0.3, 0.12, 0.5, 12), hat_mat, Vector3(0, 1.98, 0), body)
+	_mesh(_cone(0.31, 0.31, 0.06, 12), trim_mat, Vector3(0, 1.78, 0), body)
+	hat_tip = Node3D.new()
+	hat_tip.position = Vector3(0, 2.22, 0)
+	body.add_child(hat_tip)
+	var tip := _mesh(_cone(0.12, 0.0, 0.42, 10), hat_mat, Vector3(0, 0.2, 0), hat_tip)
+	tip.rotation_degrees.x = -8
+	hat_tip.rotation_degrees.x = -18.0 - float(seed_val % 20)
+	# Hands.
+	_mesh(_ball(0.09, 8), skin_mat, Vector3(-0.42, 1.0, 0.12), body)
+	# Staff on the right hand, pivoting at the hand.
+	staff_pivot = Node3D.new()
+	staff_pivot.position = Vector3(0.44, 1.0, 0.14)
+	body.add_child(staff_pivot)
+	_mesh(_ball(0.09, 8), skin_mat, Vector3.ZERO, staff_pivot)
+	_mesh(_cone(0.035, 0.045, 1.7, 6), wood_mat, Vector3(0, 0.0, 0), staff_pivot)
+	var claw := _mesh(_cone(0.02, 0.1, 0.14, 5), wood_mat, Vector3(0, 0.88, 0), staff_pivot)
+	claw.rotation_degrees.y = 36
+	orb_mat = Vfx.energy_material(Data.spell_color(element), 3.0, 0.8)
+	var orb := _mesh(_ball(0.13, 12), orb_mat, Vector3(0, 0.98, 0), staff_pivot)
+	orb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	orb_light = OmniLight3D.new()
+	orb_light.light_color = Data.spell_color(element)
+	orb_light.light_energy = 1.2
+	orb_light.omni_range = 3.0
+	orb_light.position = Vector3(0, 0.98, 0)
+	staff_pivot.add_child(orb_light)
+
+
+## Articulated original wizard: imported visual parts never affect CharacterBody3D, hitboxes or protocol.
+func _build_art_visual(tc: Color, seed_val: int) -> bool:
+	robe_mat = CitadelArt.material("TeamCloth").duplicate() as StandardMaterial3D
+	robe_mat.albedo_color = tc.lerp(Color("646057"), 0.44).darkened(0.18)
+	robe_mat.emission_enabled = true
+	robe_mat.emission = Color.WHITE
+	robe_mat.emission_energy_multiplier = 0.0
+	var trim_mat := CitadelArt.material("TeamTrim").duplicate() as StandardMaterial3D
+	trim_mat.albedo_color = tc.lerp(Color("b8a78c"), 0.45).darkened(0.09)
+	var hair_mat := CitadelArt.material("Hair").duplicate() as StandardMaterial3D
+	hair_mat.albedo_color = Color("ded3c3") if seed_val % 2 == 0 else Color("8f7b67")
+	var shared := {"TeamCloth": robe_mat, "TeamTrim": trim_mat, "Hair": hair_mat}
+	var specs := ["wizard_torso", "wizard_head", "wizard_hat_tip", "wizard_cape", "wizard_upper_arm", "wizard_upper_arm", "wizard_forearm", "wizard_forearm", "wizard_leg", "wizard_leg", "wizard_staff"]
+	var parts: Array[Node3D] = []
+	for spec in specs:
+		var part := CitadelArt.make_model(spec, shared)
+		if not part:
+			for previous in parts:
+				previous.free()
+			return false
+		parts.append(part)
+	body.add_child(parts[0])
+	_head = _joint(body, Vector3(0, 1.385, 0), parts[1])
+	hat_tip = _joint(_head, Vector3(0, 0.50, 0), parts[2])
+	_cape = _joint(body, Vector3(0, 1.28, 0), parts[3])
+	_left_shoulder = _joint(body, Vector3(-0.31, 1.27, 0), parts[4])
+	_right_shoulder = _joint(body, Vector3(0.31, 1.27, 0), parts[5])
+	_left_elbow = _joint(_left_shoulder, Vector3(0, -0.30, 0.025), parts[6])
+	_right_elbow = _joint(_right_shoulder, Vector3(0, -0.30, 0.025), parts[7])
+	_left_leg = _joint(body, Vector3(-0.14, 0.60, 0), parts[8])
+	_right_leg = _joint(body, Vector3(0.14, 0.60, 0), parts[9])
+	staff_pivot = _joint(_right_elbow, Vector3(0.01, -0.315, 0.035), parts[10])
+	_art_orb_mat = CitadelArt.material("Crystal").duplicate() as StandardMaterial3D
+	var orb_color := Data.spell_color(element)
+	_art_orb_mat.albedo_color = orb_color.lightened(0.15)
+	_art_orb_mat.emission = orb_color
+	_art_orb_mat.emission_energy_multiplier = 0.42
+	_art_orb = CitadelArt.make_model("tower_core", {"Crystal": _art_orb_mat})
+	if _art_orb:
+		_art_orb.scale = Vector3.ONE * 0.34
+		_art_orb.position = Vector3(0, 0.98, 0)
+		staff_pivot.add_child(_art_orb)
+		for part in _art_orb.find_children("*", "MeshInstance3D", true, false):
+			(part as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	else:
+		orb_mat = Vfx.energy_material(orb_color, 1.65, 0.5, 1.3)
+		var fallback := _mesh(_ball(0.12, 8), orb_mat, Vector3(0, 0.98, 0), staff_pivot)
+		fallback.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+	orb_light = OmniLight3D.new()
+	orb_light.light_color = Data.spell_color(element)
+	orb_light.light_energy = 0.8
+	orb_light.omni_range = 2.6
+	orb_light.shadow_enabled = false
+	orb_light.position = Vector3(0, 0.98, 0)
+	staff_pivot.add_child(orb_light)
+	_art_rig = true
+	return true
+
+
+func _joint(parent: Node3D, at: Vector3, part: Node3D) -> Node3D:
+	var pivot := Node3D.new()
+	parent.add_child(pivot)
+	pivot.position = at
+	pivot.add_child(part)
+	return pivot
+
+
+## State-driven animation: grounded gait/idle, air pose, cast anticipation and follow-through,
+## and separate cape/hat secondary motion. All transforms are purely visual.
+func _animate_art_rig(moving: bool, swing: float, dt: float) -> void:
+	var gait := clampf(_speed_visual / 7.0, 0.0, 1.0) if moving else 0.0
+	var stride := sin(_anim_t) * 0.58 * gait
+	var air := 0.0
+	if is_local:
+		air = 0.6 if not is_on_floor() else 0.0
+	var ease := 1.0 - exp(-12.0 * dt)
+	_left_leg.rotation.x = lerpf(_left_leg.rotation.x, stride - air * 0.35, ease)
+	_right_leg.rotation.x = lerpf(_right_leg.rotation.x, -stride + air * 0.20, ease)
+	_left_shoulder.rotation.x = lerpf(_left_shoulder.rotation.x, -0.15 - stride * 0.68 - swing * 0.65, ease)
+	_left_shoulder.rotation.z = lerpf(_left_shoulder.rotation.z, -0.23 - swing * 0.45, ease)
+	_left_elbow.rotation.x = lerpf(_left_elbow.rotation.x, -0.50 - swing * 0.35, ease)
+	_right_shoulder.rotation.x = lerpf(_right_shoulder.rotation.x, -0.35 + stride * 0.22 - swing * 0.65, ease)
+	_right_shoulder.rotation.z = lerpf(_right_shoulder.rotation.z, 0.32 + swing * 0.12, ease)
+	_right_elbow.rotation.x = lerpf(_right_elbow.rotation.x, -0.94 - swing * 0.35, ease)
+	if _right_elbow.is_inside_tree():
+		var relative := body.global_basis.inverse() * _right_elbow.global_basis
+		staff_pivot.basis = relative.inverse() * Basis.from_euler(Vector3(swing * 1.1, 0, -0.06))
+	_head.rotation.x = lerpf(_head.rotation.x, -body.rotation.x * 0.76 - swing * 0.16, ease)
+	_head.rotation.z = sin(_anim_t * 0.43) * 0.035
+	_cape.rotation.x = lerpf(_cape.rotation.x, -0.10 - gait * 0.25 - swing * 0.14 + sin(_anim_t * 0.8) * 0.08, ease)
+	_cape.rotation.z = lerpf(_cape.rotation.z, sin(_anim_t * 0.55) * (0.03 + gait * 0.08), ease)
+
+
 func set_first_person(on: bool) -> void:
 	first_person = on
 	var shadow_mode := GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if on else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
@@ -268,7 +378,11 @@ func set_element(kind: String) -> void:
 		return
 	element = kind
 	var c := Data.spell_color(kind)
-	orb_mat.set_shader_parameter("color", c)
+	if _art_orb_mat:
+		_art_orb_mat.albedo_color = c.lightened(0.15)
+		_art_orb_mat.emission = c
+	if orb_mat:
+		orb_mat.set_shader_parameter("color", c)
 	orb_light.light_color = c
 
 
@@ -406,7 +520,7 @@ func _process(dt: float) -> void:
 	var moving := _speed_visual > 1.0
 
 	_anim_t += dt * (11.0 if moving else 2.2)
-	body.position.y = absf(sin(_anim_t)) * 0.09 if moving else sin(_anim_t) * 0.025
+	body.position.y = absf(sin(_anim_t)) * (0.045 if _art_rig else 0.09) if moving else sin(_anim_t) * 0.018
 	var lean := clampf(_speed_visual / 8.0, 0.0, 1.0) * 0.16
 	body.rotation.x = lerpf(body.rotation.x, lean - _cast_kick * 0.12, 1.0 - exp(-12.0 * dt))
 	body.scale = body.scale.lerp(Vector3.ONE, 1.0 - exp(-14.0 * dt))
@@ -415,8 +529,15 @@ func _process(dt: float) -> void:
 	# Cast: staff swings forward (anticipation is the input frame), orb swells, body squashes.
 	_cast_kick = maxf(0.0, _cast_kick - dt * 4.5)
 	var swing := sin(minf(_cast_kick, 1.0) * PI * 0.5)
-	staff_pivot.rotation.x = swing * 1.15
-	orb_light.light_energy = 1.2 + _cast_kick * 4.0
+	if _art_rig:
+		_animate_art_rig(moving, swing, dt)
+	else:
+		staff_pivot.rotation.x = swing * 1.15
+	orb_light.light_energy = (0.8 if _art_rig else 1.2) + _cast_kick * 2.8
+	if _art_orb:
+		_art_orb.rotation.y += dt * (0.55 + swing * 1.5)
+		_art_orb.scale = Vector3.ONE * (0.34 + swing * 0.065)
+		_art_orb_mat.emission_energy_multiplier = 0.42 + swing * 0.54
 	if _cast_kick > 0.85:
 		body.scale = Vector3(1.06, 0.93, 1.06)
 

@@ -12,7 +12,7 @@ Medir/otimizar custo visual, memória, número de instâncias e desempenho de jo
 Godot profiler, --fps, visual_review com câmera/resolução/renderer fixos, model_stats e pipeline validate. Examine custos de geometria, superfícies, texturas, partículas, luzes e sombras. Compartilhe material/mesh, MultiMesh para ornamento, desabilite sombra no backdrop. Compare baseline e alteração sem mudar renderer ou resolution.
 
 ## Padrões técnicos e artísticos / critérios de qualidade
-Kit estimado ≤180k tri sem magos/VFX, coluna ≤4500, textura usual 512². Pool de áudio 12. FPS software na nuvem é diagnóstico, não meta de GPU; confirmar MX350 ou hardware alvo antes de release. Não alterar regras para ganhar FPS.
+Kit estimado ≤180k tri sem magos/VFX, coluna ≤3500, textura usual 512². Pool de áudio 12. FPS software na nuvem é diagnóstico, não meta de GPU; confirmar MX350 ou hardware alvo antes de release. Não alterar regras para ganhar FPS.
 
 ## Exemplo prático verificável
 `python3 tools/art_pipeline/pipeline.py validate`; `python3 tools/art_pipeline/pipeline.py review --renderer mobile --view wide`; `-- --fps --join --bots --start --autoplay` para teste real.

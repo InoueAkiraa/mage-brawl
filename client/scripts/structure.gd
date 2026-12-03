@@ -36,6 +36,8 @@ var _t := 0.0
 var _tilt := Vector3.ZERO
 var _orb: Node3D          # obelisk: the element orb that charges before the trap fires
 var _ring: Node3D
+var _tower_orrery: Node3D
+var _tower_core: Node3D
 
 
 func setup(d: Dictionary) -> void:
@@ -66,10 +68,13 @@ func setup(d: Dictionary) -> void:
 
 	_visual = Node3D.new()
 	add_child(_visual)
-	if CitadelArt.active() and kind in CitadelArt.STRUCTURES:
+	if kind in CitadelArt.STRUCTURES:
 		var art := CitadelArt.make_model(kind)
 		if art:
-			_build_citadel(art)
+			if kind == "obelisk":
+				_build_obelisk(art, true)
+			else:
+				_build_citadel(art)
 			_build_stump()
 			return
 	var custom := _load_custom()
@@ -93,8 +98,20 @@ func setup(d: Dictionary) -> void:
 func _build_citadel(art: Node3D) -> void:
 	_visual.add_child(art)
 	var size := Vector3(def.get("w", def.get("r", 1.0) * 2.0), def.h, def.get("d", def.get("r", 1.0) * 2.0))
-	CitadelArt.fit_to_footprint(art, size)
+	if kind == "tree" or kind == "bigtree":
+		# Canopy lives above the original cylinder; keep the trunk at the actual collider scale.
+		var nominal_r := 2.4 if kind == "bigtree" else 0.6
+		var nominal_h := 14.0 if kind == "bigtree" else 7.5
+		art.scale = Vector3(float(def.r) / nominal_r, float(def.h) / nominal_h, float(def.r) / nominal_r)
+		# Cylinder colliders are invariant under rotation; vary the canopy silhouette without changing physics.
+		art.rotation.y = fposmod(float(str(id).hash()) * 0.017, TAU)
+	else:
+		CitadelArt.fit_to_footprint(art, size, kind == "wall")
 	_chunk_mat = CitadelArt.material("Sandstone")
+	if kind in ["tree", "bigtree"]: _chunk_mat = CitadelArt.material("Bark")
+	elif kind == "icepillar": _chunk_mat = CitadelArt.material("Ice")
+	elif kind == "basalt": _chunk_mat = CitadelArt.material("Basalt")
+	elif kind == "boulder": _chunk_mat = CitadelArt.material("Slate")
 	if kind == "statue":
 		art.rotation.y = atan2(-float(def.x), -float(def.z))
 	if kind == "crystal":
@@ -114,7 +131,28 @@ func _build_citadel(art: Node3D) -> void:
 			"vmin": 0.2, "vmax": 0.6, "smin": 0.04, "smax": 0.09,
 			"colors": [Color(0.4, 1.0, 0.9, 0), Color(0.45, 0.9, 0.8, 0.8), Color(0.3, 0.8, 0.6, 0)]}))
 	elif kind == "tower":
-		_glow_light(Color("66d0c7"), 0.65, 5.0, float(def.h) * 0.87)
+		# Present one sealed astronomical gate toward the primary approach instead of two partial side gates.
+		art.rotation.y = deg_to_rad(40.0)
+		_tower_orrery = CitadelArt.make_model("tower_orrery")
+		_tower_core = CitadelArt.make_model("tower_core")
+		if _tower_orrery:
+			art.add_child(_tower_orrery)
+			_tower_orrery.position.y = 6.24
+			_tower_orrery.scale = Vector3(1.28, 1.0, 1.28)
+		if _tower_core:
+			art.add_child(_tower_core)
+			_tower_core.position.y = 6.31
+			_tower_core.scale = Vector3.ONE * 1.22
+		_glow_light(Color("66d0c7"), 0.8, 5.0, float(def.h) * 0.87)
+		# Local lantern glows, no expensive extra shadow casters.
+		for a in [PI / 8.0, PI / 8.0 + PI]:
+			var lamp := OmniLight3D.new()
+			lamp.position = Vector3(cos(a) * 2.25, 2.6, -sin(a) * 2.25)
+			lamp.light_color = Color("ffc482")
+			lamp.light_energy = 0.7
+			lamp.omni_range = 4.6
+			lamp.shadow_enabled = false
+			art.add_child(lamp)
 
 
 # ------------------------------------------------------------------ looks
@@ -416,7 +454,7 @@ func _build_boulder(custom: Node3D) -> void:
 
 
 ## Trap obelisk: a stone pillar holding an orb of its spell's element (it glows before firing).
-func _build_obelisk(custom: Node3D) -> void:
+func _build_obelisk(custom: Node3D, imported := false) -> void:
 	var color := Data.spell_color(str(def.get("spell", "")))
 	var stone := Vfx.lit_material(Color("4b4560"), 0.0, 0.9)
 	_chunk_mat = stone
@@ -430,7 +468,11 @@ func _build_obelisk(custom: Node3D) -> void:
 	circle.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_visual.add_child(circle)
 	if custom:
-		_use_custom(custom)
+		if imported:
+			_visual.add_child(custom)
+			CitadelArt.fit_to_footprint(custom, Vector3(float(def.r)*2.0, float(def.h), float(def.r)*2.0))
+		else:
+			_use_custom(custom)
 	else:
 		var dark := Vfx.lit_material(Color("2f2a3d"), 0.0, 1.0)
 		_mesh(_box(Vector3(2.0, 0.4, 2.0)), dark, Vector3(0, 0.2, 0))
@@ -669,6 +711,12 @@ func _process(dt: float) -> void:
 		break_apart("", global_position, Vector3.ZERO)
 	if broken:
 		return
+	if _tower_orrery:
+		_tower_orrery.rotation.y += dt * 0.31
+		_tower_orrery.rotation.z = sin(_t * 0.62) * 0.30
+	if _tower_core:
+		_tower_core.rotation.y -= dt * 0.45
+		_tower_core.position.y = 6.31 + sin(_t * 1.25) * 0.075
 	if _ring:
 		_ring.rotation.y += dt * 1.6
 		_ring.rotation.x = 0.45 + sin(_t * 1.3) * 0.12

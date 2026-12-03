@@ -18,7 +18,7 @@ Não derivar colisão de mesh animado. Evitar sway que oclua crosshair e latênc
 Rode `godot --path client -- --showcase=fire` e compare pose do cajado em idle/cast numa partida com bots.
 
 ## Saída e formatos
-GLB animado ou AnimationLibrary/.tscn/.gd; estado/ligação e demonstração.
+GLB modular + rig visual GDScript, GLB animado ou AnimationLibrary/.tscn/.gd; estado/ligação e demonstração.
 
 ## Integração
 game-character-design, game-multiplayer, game-visual-review. Leia `docs/ART_BIBLE.md`, `docs/ART_PIPELINE.md` e `docs/ASSET_LICENSES.md` conforme a tarefa; execute a partir da raiz do projeto. Não instale serviços pagos.

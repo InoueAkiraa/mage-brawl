@@ -9,7 +9,7 @@ description: Auditar o resultado dentro do jogo, criar screenshots comparáveis 
 Auditar o resultado dentro do jogo, criar screenshots comparáveis e decidir refinamentos.
 
 ## Ferramentas e processo
-Use tests/visual_review.tscn e pipeline.py review: ground, wide, edge, detail, fixos. Capture baseline no mesmo commit/renderer/resolução sem menu. Verifique câmera, materiais, normal maps, silhueta, contraste, fundo, repetição, escala, borda e qualidade, depois refine. Para efeitos, use showcase e partida com bots. Não confundir conceito/Blender com render real.
+Use tests/visual_review.tscn e pipeline.py review: ground, wide, edge, detail, reference, character, statue; vfx_review.tscn para as oito famílias, fixos. Capture baseline no mesmo commit/renderer/resolução sem menu. Verifique câmera, materiais, normal maps, silhueta, contraste, fundo, repetição, escala, borda e qualidade, depois refine. Para efeitos, use showcase e partida com bots. Não confundir conceito/Blender com render real.
 
 ## Padrões técnicos e artísticos / critérios de qualidade
 Sempre registrar versão/renderer e limitações. Sem erro de shader/GDScript; nenhum arquivo ausente. Testar seis arenas e cenários de destruição/restauração, recapturar depois de correções. Arte visual coerente por mood.

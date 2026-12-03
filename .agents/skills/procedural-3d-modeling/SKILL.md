@@ -12,7 +12,7 @@ Produzir ou refinar props, módulos, esculturas, arquitetura e modelos estilizad
 Blender 4.3.2 background Python API (sem GPU/add-on). Use Mesh e construtores em tools/art_pipeline/models.py: profile, wedge, block com chanfro, tube, gem e circle. Modele em Z-up, gere UV por projeção em metros, calcule normais, triangule/exporte em GLB. Abra .blend fonte para edição manual se necessário. Geometry Nodes podem ser usados quando forem realmente exportáveis e reproduzíveis; não são requisito do kit atual.
 
 ## Padrões técnicos e artísticos / critérios de qualidade
-Modelo fechado quando aplicável, sem faces invertidas, escala verificável. Coluna repetida ≤4500 tri; torre ≤18000; estátua ≤5000. Use chanfro/nervuras em vez de polígonos densos. Materiais nomes Sandstone/Slate/Bronze/Wood etc.; manter albedo compartilhado.
+Modelo fechado quando aplicável, sem faces invertidas, escala verificável. Coluna repetida ≤3500 tri; torre ≤20000; estátua ≤10500; mago articulado ≤8500. Use chanfro/nervuras em vez de polígonos densos. Materiais nomes Sandstone/Slate/Bronze/Wood etc.; manter albedo compartilhado.
 
 ## Exemplo prático verificável
 `blender --background --factory-startup --python tools/art_pipeline/models.py` e `python3 tools/art_pipeline/pipeline.py validate --write-manifest`.

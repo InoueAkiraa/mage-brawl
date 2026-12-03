@@ -1,6 +1,6 @@
 extends Node
 ## Reproducible offline frame capture using the real Arena and CameraRig.
-## -- --arena=island --view=ground|wide|edge|detail --output=/absolute/file.png
+## -- --arena=island --view=ground|wide|edge|detail|character|reference|statue --output=/absolute/file.png
 
 func _ready() -> void:
 	call_deferred("_run")
@@ -22,6 +22,28 @@ func _run() -> void:
 		camera.position = Vector3(45, 24, 32)
 		camera.fov = 58.0
 		camera.look_at(Vector3(0, 0, 0))
+	elif view == "statue":
+		camera.set_process(false)
+		camera.position = Vector3(20, 1.75, 3.5)
+		camera.fov = 46.0
+		camera.look_at(Vector3(24, 1.7, 0))
+	elif view == "character":
+		var wizard := Wizard.new()
+		wizard.setup("character-review", "Review", 1, true)
+		game.add_child(wizard)
+		wizard.input_enabled = false
+		wizard.set_physics_process(false)
+		wizard.set_first_person(false)
+		wizard.position = Vector3(13, 0, 6)
+		wizard.facing_ry = 0.33
+		wizard.name_label.visible = false
+		wizard.hp_bar.visible = false
+		wizard.ground_ring.visible = false
+		wizard.set_element("water")
+		camera.set_process(false)
+		camera.position = wizard.position + Vector3(1.15, 1.55, 3.3)
+		camera.fov = 44.0
+		camera.look_at(wizard.position + Vector3(0, 1.08, 0))
 	else:
 		var wizard := Wizard.new()
 		wizard.setup("review", "Review", 0, true)
@@ -29,12 +51,12 @@ func _run() -> void:
 		wizard.input_enabled = false
 		wizard.set_physics_process(false)
 		wizard.set_first_person(true)
-		wizard.position = Vector3(15, 0, 8) if view == "ground" else (Vector3(6.0, 0, 4.9) if view == "detail" else Vector3(26, 0, 10))
+		wizard.position = Vector3(15, 0, 8) if view == "ground" else (Vector3(6.0, 0, 4.9) if view == "detail" else (Vector3(11.0, 0, 5.5) if view == "reference" else Vector3(26, 0, 10)))
 		camera.target = wizard
 		camera.first_person = true
 		camera.set_element("water")
 		camera.position = wizard.position + Vector3.UP * CameraRig.EYE_HEIGHT
-		camera.look_toward(Vector3(0, 2.5, 0) if view == "ground" or view == "detail" else Vector3(10, 2.0, -5))
+		camera.look_toward(Vector3(0, 2.5, 0) if view in ["ground", "detail", "reference"] else Vector3(10, 2.0, -5))
 	await get_tree().create_timer(2.5).timeout
 	for i in 3:
 		await RenderingServer.frame_post_draw

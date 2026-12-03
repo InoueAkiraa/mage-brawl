@@ -44,84 +44,228 @@
       "seconds": 12.0
     },
     {
-      "path": "models/column.glb",
-      "bytes": 256212,
-      "sha256": "8c42087cead22823901956b991869afa6ca28600406069bab94b8c8d4c1e0742",
+      "path": "models/basalt.glb",
+      "bytes": 28236,
+      "sha256": "5a724141f4bfa58c26f4eb0b8e95b3ac427ba0bdcc3357ba4d9bf8e4f0ce2223",
       "origin": "Original deterministic procedural production",
       "license": "LicenseRef-Original-Project",
-      "triangles": 3644
+      "triangles": 444
+    },
+    {
+      "path": "models/bigtree.glb",
+      "bytes": 75332,
+      "sha256": "ed75a14e96f248ede00979eb856386ca2c37b4dbe059246e5caba3fd9a9a917a",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 1882
+    },
+    {
+      "path": "models/boulder.glb",
+      "bytes": 22028,
+      "sha256": "ee81eeedee14e423e851d1f47a18fc56064d6723035af2d93fbb8076a679f320",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 466
+    },
+    {
+      "path": "models/column.glb",
+      "bytes": 156948,
+      "sha256": "f3c3e9551a4be0e53f8d60c754272f93ae50d854d313e2aff06b51d2a593f647",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 2744
     },
     {
       "path": "models/crystal.glb",
-      "bytes": 45852,
-      "sha256": "9a1eba03a40c3b683a65bf24a2d9148facf9ee7673b7f43fdccda2b0d4ba01e9",
+      "bytes": 62960,
+      "sha256": "65d8220931472bc334bf167f051f2d3265a8b3e98da9553d85a2bab5f3b8265b",
       "origin": "Original deterministic procedural production",
       "license": "LicenseRef-Original-Project",
-      "triangles": 618
+      "triangles": 892
+    },
+    {
+      "path": "models/icepillar.glb",
+      "bytes": 28016,
+      "sha256": "96a289f99b5ffcfa1de5ece5208d854d69a1842aac566f723e0c0848d8317f7b",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 372
     },
     {
       "path": "models/island_cliff.glb",
-      "bytes": 279984,
-      "sha256": "ca9ff77c6851056fcb579b8088dbc83050671cd1ab0b31eb7e23a1705b9e4928",
+      "bytes": 419836,
+      "sha256": "54a857cadd1c5abe766e5a679365dadbd73c4efd0a9b250f2500403998630fd3",
       "origin": "Original deterministic procedural production",
       "license": "LicenseRef-Original-Project",
-      "triangles": 4040
+      "triangles": 6180
     },
     {
       "path": "models/moss_cluster.glb",
-      "bytes": 3404,
-      "sha256": "179d52b8b5275379248236f34aac8f6f0093dfa50742ded8fffccde854ca3430",
+      "bytes": 8884,
+      "sha256": "0d5032a47cf7714d4beb0aa0a95d8fd60a53ffe85ebdea6d141fcfaa7db5eacc",
       "origin": "Original deterministic procedural production",
       "license": "LicenseRef-Original-Project",
-      "triangles": 27
+      "triangles": 75
+    },
+    {
+      "path": "models/obelisk.glb",
+      "bytes": 113420,
+      "sha256": "df70cd1e63e134321fdd425594042c4b7e163d941acc73c9b32c2659aca701e1",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 2580
+    },
+    {
+      "path": "models/rubble_cluster.glb",
+      "bytes": 20960,
+      "sha256": "282da11d5665693737f73210d8264a4a7aad6dd0ac161bb58f28b1d95d08144b",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 300
     },
     {
       "path": "models/sky_rock.glb",
-      "bytes": 21820,
-      "sha256": "7a6c02ad212d334da969f1c281c5507106d712c78ff66fce408fedd25e5aac6d",
+      "bytes": 31448,
+      "sha256": "8c1c0093dcf8d8b7be61d72a5d02be0b7af827eb01e2ddab553cf5d5a705ba85",
       "origin": "Original deterministic procedural production",
       "license": "LicenseRef-Original-Project",
-      "triangles": 298
+      "triangles": 392
     },
     {
       "path": "models/sky_ruin.glb",
-      "bytes": 53124,
-      "sha256": "5ac4aaf3e7473ab23e6d1c7213d8ebbcb02f02a38f8b2ea9ef5b54957799dc76",
+      "bytes": 62488,
+      "sha256": "c779fb50970241435326849d6b85aaaa6dbf98344762875b2d24ee287bf2b4fa",
       "origin": "Original deterministic procedural production",
       "license": "LicenseRef-Original-Project",
-      "triangles": 744
+      "triangles": 948
     },
     {
       "path": "models/staff.glb",
-      "bytes": 206708,
-      "sha256": "52e291e53c04a46d888bd61880dbf41d71761820b9a422a77faaafdba33dc853",
+      "bytes": 179960,
+      "sha256": "b0fb70e920186b7af010b767a75c03f6f2fb6fc59c5595ea2036206915c20774",
       "origin": "Original deterministic procedural production",
       "license": "LicenseRef-Original-Project",
-      "triangles": 3220
+      "triangles": 3980
+    },
+    {
+      "path": "models/staff_tassel.glb",
+      "bytes": 22592,
+      "sha256": "8bea24c6983ffcfccce5ca92afac60fa55f9b1e003c2727601390f57549205d6",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 456
     },
     {
       "path": "models/statue.glb",
-      "bytes": 210124,
-      "sha256": "19e311aa2f729ae9ebec18a71bc6f93866242b89631dbd3960b75ad0f1022cc5",
+      "bytes": 420416,
+      "sha256": "d65f2c2c9562b77f21051d89636a00695c7d652c109cdb2097bfcb5bd2247d91",
       "origin": "Original deterministic procedural production",
       "license": "LicenseRef-Original-Project",
-      "triangles": 3060
+      "triangles": 10470
     },
     {
       "path": "models/tower.glb",
-      "bytes": 1006660,
-      "sha256": "5470a6b20f7bd1d20a9a03f485dec85d5b9d13d4d5e3d65a7c36bab5d17a6be5",
+      "bytes": 1089684,
+      "sha256": "52be976a3ba47daf92d4e79535a14810ea6712b172c0881e21b5cc4c6b004dff",
       "origin": "Original deterministic procedural production",
       "license": "LicenseRef-Original-Project",
-      "triangles": 14752
+      "triangles": 18344
+    },
+    {
+      "path": "models/tower_core.glb",
+      "bytes": 5132,
+      "sha256": "da758a990312035e95bb83a8ac5c9ff686dc397587e47500a89a05701616509d",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 56
+    },
+    {
+      "path": "models/tower_orrery.glb",
+      "bytes": 50232,
+      "sha256": "02605c73846943ab3a29da8099143d75ec85ca2bfb9b564880e124fe9520a78e",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 1008
+    },
+    {
+      "path": "models/tree.glb",
+      "bytes": 83584,
+      "sha256": "eb02855736bb530f8f304f845a62a050bfe100664e772b87de62f0e1257f66d3",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 1990
     },
     {
       "path": "models/wall.glb",
-      "bytes": 330048,
-      "sha256": "cf79d2ceb1bd94da96fcb06d967b6d7a4ccbabd3e4d89488fc2e4a17e59d2d5f",
+      "bytes": 248788,
+      "sha256": "d40b921317b5d3fe957b3f273bf083caaaab1f9c8fb05db906497cfd8fa5bb89",
       "origin": "Original deterministic procedural production",
       "license": "LicenseRef-Original-Project",
-      "triangles": 4832
+      "triangles": 4328
+    },
+    {
+      "path": "models/wizard_cape.glb",
+      "bytes": 20724,
+      "sha256": "eabd77f46ef14ebe5975860f150f486e08240971b5a23c817e659ddb53a6010b",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 498
+    },
+    {
+      "path": "models/wizard_forearm.glb",
+      "bytes": 15272,
+      "sha256": "2615f871c9fd8460853e081162b27e81a8554faeb04b1461868ad68266a46371",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 348
+    },
+    {
+      "path": "models/wizard_hat_tip.glb",
+      "bytes": 17656,
+      "sha256": "4250f34831e382a40f9333da76b4f641d5023cd2516e86882f59c7050edd83ce",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 460
+    },
+    {
+      "path": "models/wizard_head.glb",
+      "bytes": 107208,
+      "sha256": "d9b77395eded12bcea1f57891db3bcf2d13414bce9e5900f4b964d01d709c0e6",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 2892
+    },
+    {
+      "path": "models/wizard_leg.glb",
+      "bytes": 18672,
+      "sha256": "5e0fd3eb847bf881d4106b7140a743abc8eb9b0bd02319c9cc1ea9b689f4e0dc",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 408
+    },
+    {
+      "path": "models/wizard_staff.glb",
+      "bytes": 52664,
+      "sha256": "f0c469592fc9c02543003527e62ac6b5370a3afed376ce203298c0a28140042b",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 1016
+    },
+    {
+      "path": "models/wizard_torso.glb",
+      "bytes": 57360,
+      "sha256": "231c114eb643e6c6e2dafc1d873cf81f1de6ea96d1e8262a6fdd5f7520d8f5ea",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 1236
+    },
+    {
+      "path": "models/wizard_upper_arm.glb",
+      "bytes": 8748,
+      "sha256": "e5e2c42071929610d02e83ce3ab30a4d4c344025939c2bdd47426703c5473c8d",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 176
     },
     {
       "path": "textures/bronze_albedo.png",
@@ -191,10 +335,12 @@
     },
     {
       "path": "textures/flagstone_albedo.png",
-      "bytes": 677878,
-      "sha256": "5b8ba966042925dba162ca977527fb4499e6f75960f1acf8a18b7e1472dc9adf",
-      "origin": "Original deterministic procedural production",
+      "bytes": 1709464,
+      "sha256": "ce4569a044f77262abc09518dcb94b647b8bb3b588a47f9ced9f21a3065d786d",
+      "origin": "Original AI-assisted painted source, processed locally into game-ready maps",
       "license": "LicenseRef-Original-Project",
+      "source_art": "tools/art_pipeline/source/painted/flagstone.png",
+      "source_sha256": "c7f9cd547be705cef4a383db70b1ea822fcd0b90fc898940fe19a54ce72d9c36",
       "dimensions": [
         1024,
         1024
@@ -202,10 +348,12 @@
     },
     {
       "path": "textures/flagstone_normal.png",
-      "bytes": 1285304,
-      "sha256": "616933e7b60b8e01bd22b69b3ea80d7a8d93585f2891addb858a81f73e7aa269",
-      "origin": "Original deterministic procedural production",
+      "bytes": 1422203,
+      "sha256": "d4d13e11454c79f4a4b78d6595b2dac60bf7bf86fcdefbd4eb0e504b7f6dda22",
+      "origin": "Original AI-assisted painted source, processed locally into game-ready maps",
       "license": "LicenseRef-Original-Project",
+      "source_art": "tools/art_pipeline/source/painted/flagstone.png",
+      "source_sha256": "c7f9cd547be705cef4a383db70b1ea822fcd0b90fc898940fe19a54ce72d9c36",
       "dimensions": [
         1024,
         1024
@@ -213,10 +361,12 @@
     },
     {
       "path": "textures/flagstone_roughness.png",
-      "bytes": 176368,
-      "sha256": "c2c55fc69d68eb39ba81286fa31decd119d5611c2551e87d9cc8e291a7976891",
-      "origin": "Original deterministic procedural production",
+      "bytes": 228838,
+      "sha256": "e3759e7fdb34482954764fa1ef904b5af6de46acaad6cd692c4d1708b2404c67",
+      "origin": "Original AI-assisted painted source, processed locally into game-ready maps",
       "license": "LicenseRef-Original-Project",
+      "source_art": "tools/art_pipeline/source/painted/flagstone.png",
+      "source_sha256": "c7f9cd547be705cef4a383db70b1ea822fcd0b90fc898940fe19a54ce72d9c36",
       "dimensions": [
         1024,
         1024
@@ -256,11 +406,46 @@
       ]
     },
     {
-      "path": "textures/sandstone_albedo.png",
-      "bytes": 112128,
-      "sha256": "6dac1b5642b46603d22c119c7d28ca633be5abf2070db0c91f7d17c33460ee1a",
+      "path": "textures/robe_albedo.png",
+      "bytes": 130648,
+      "sha256": "492b499d4a9a43762a4c96be6da7cc1f2ba31386541bf6788ede65bdd62204c2",
       "origin": "Original deterministic procedural production",
       "license": "LicenseRef-Original-Project",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "path": "textures/robe_normal.png",
+      "bytes": 241300,
+      "sha256": "9291393f14fe1ed32c809e3a6b801186af5ab3f7fb32037c08665e3e302fd79e",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "path": "textures/robe_roughness.png",
+      "bytes": 61749,
+      "sha256": "32d139650c4c6e6fe99276642478c4946faed16ba98bbf7ac5b946cf4b0940a4",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "path": "textures/sandstone_albedo.png",
+      "bytes": 415470,
+      "sha256": "fb526e506858522fe24ccf7796c179b58d86a0057b43aca7088533b6afe2dcf3",
+      "origin": "Original AI-assisted painted source, processed locally into game-ready maps",
+      "license": "LicenseRef-Original-Project",
+      "source_art": "tools/art_pipeline/source/painted/sandstone.png",
+      "source_sha256": "9d3b03a35b5907a59aa12c7ca985ab1b25103975879f4d631bbfbd9dddc88a8e",
       "dimensions": [
         512,
         512
@@ -268,10 +453,12 @@
     },
     {
       "path": "textures/sandstone_normal.png",
-      "bytes": 213652,
-      "sha256": "cce1827f342bc104124eae717aee0dc05eb5a0de44ed50ccc7cdf9e8bcc70e63",
-      "origin": "Original deterministic procedural production",
+      "bytes": 162416,
+      "sha256": "112d94b9614adcc88347e539508522f5aa1cdc3ea4bd56f471608e8c36cec51b",
+      "origin": "Original AI-assisted painted source, processed locally into game-ready maps",
       "license": "LicenseRef-Original-Project",
+      "source_art": "tools/art_pipeline/source/painted/sandstone.png",
+      "source_sha256": "9d3b03a35b5907a59aa12c7ca985ab1b25103975879f4d631bbfbd9dddc88a8e",
       "dimensions": [
         512,
         512
@@ -279,10 +466,12 @@
     },
     {
       "path": "textures/sandstone_roughness.png",
-      "bytes": 61962,
-      "sha256": "5a64d8cc3ffbf14c4531ed7081d67c416321c629b07a7c4b9bb085b9fe6710f1",
-      "origin": "Original deterministic procedural production",
+      "bytes": 40836,
+      "sha256": "276b035dfb2b37d4a00fa8872a1044d7ce28e6da82e273b0b56ae2bb05b9d3c2",
+      "origin": "Original AI-assisted painted source, processed locally into game-ready maps",
       "license": "LicenseRef-Original-Project",
+      "source_art": "tools/art_pipeline/source/painted/sandstone.png",
+      "source_sha256": "9d3b03a35b5907a59aa12c7ca985ab1b25103975879f4d631bbfbd9dddc88a8e",
       "dimensions": [
         512,
         512
@@ -290,10 +479,12 @@
     },
     {
       "path": "textures/sky_citadel.png",
-      "bytes": 543030,
-      "sha256": "781fd3cdd92674dd32a6294e917ef4a55797cff02c1d6e0ad914672868949e34",
-      "origin": "Original deterministic procedural production",
+      "bytes": 1972137,
+      "sha256": "02b8977759b99102be8a9b7f766f77680be55e7c6148d96564c9dc93275f4eb4",
+      "origin": "Original AI-assisted painted source, processed locally into game-ready maps",
       "license": "LicenseRef-Original-Project",
+      "source_art": "tools/art_pipeline/source/painted/sky.png",
+      "source_sha256": "9ca5b08b203bfff98ca706edd0f9cbb8a0743daaebeacd8070ce70e9697f4ee4",
       "dimensions": [
         2048,
         1024

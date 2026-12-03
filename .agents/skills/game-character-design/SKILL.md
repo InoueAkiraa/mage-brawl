@@ -9,7 +9,7 @@ description: Desenvolver silhuetas, magos, criaturas futuras e equipamentos orig
 Desenvolver silhuetas, magos, criaturas futuras e equipamentos originais.
 
 ## Ferramentas e processo
-Partir da Art Bible e Wizard._build_model; o visual do mago não altera CharacterBody3D. Usar Blender para proporções, vestes, chapéus, mão e cajado; preview em primeira e terceira pessoa. Para equipamento local, CameraRig usa _staff, _orb e cor por elemento; preservar esses pontos de animação.
+Partir da Art Bible e Wizard._build_art_visual (GLBs modulares com pivôs de membros); o visual do mago não altera CharacterBody3D. Usar Blender para proporções, vestes, chapéus, mão e cajado; preview em primeira e terceira pessoa. Para equipamento local, CameraRig usa _staff, _orb e cor por elemento; preservar esses pontos de animação.
 
 ## Padrões técnicos e artísticos / critérios de qualidade
 Escala de corpo 1,8 m, eye height 1,62 m; equipe diferenciada por cor e forma legível; não copiar personagens ou criar criatura sem mecânica aprovada. GLB UV e materiais da mesma família.

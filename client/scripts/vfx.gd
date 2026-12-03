@@ -273,6 +273,8 @@ static func particle_material(additive: bool) -> StandardMaterial3D:
 	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
 	m.vertex_color_use_as_albedo = true
 	m.albedo_texture = soft_texture()
+	if additive:
+		m.albedo_color = Color(0.78, 0.78, 0.78, 0.57)
 	m.disable_receive_shadows = true
 	m.disable_fog = additive          # fog on an additive quad paints its whole rectangle
 	# Particles at the lens (first person, hit point-blank) would cover the screen: fade them out.
@@ -490,7 +492,7 @@ static func shockwave(parent: Node, pos: Vector3, color: Color, radius: float, t
 
 ## A ball of light that pops in and collapses: cast flashes, impact cores.
 static func pop_orb(parent: Node, pos: Vector3, color: Color, size: float, time := 0.3, implode := false) -> void:
-	var mat := energy_material(color, 3.0, 0.9)
+	var mat := energy_material(color, 2.15, 0.50)
 	# A blast a few metres from a first-person camera reads as a white wall: fade it out up close.
 	mat.set_shader_parameter("near_fade", maxf(2.0, size * 2.0))
 	var mi := _sphere(0.5, mat)
@@ -519,7 +521,7 @@ static func ground_decal(parent: Node, pos: Vector3, color: Color, radius: float
 	d.cull_mask = FLOOR_LAYER
 	if glow > 0.0:
 		d.texture_emission = splat_glow_texture()
-		d.emission_energy = glow
+		d.emission_energy = minf(glow, 1.25)
 	parent.add_child(d)
 	d.global_position = Vector3(pos.x, 0.0, pos.z)
 	d.rotation.y = randf() * TAU
@@ -590,6 +592,7 @@ static func make_projectile(id: String) -> Node3D:
 		root = PackFx.projectile(id)
 	if root == null:
 		root = _element_projectile(Data.element_of(id), Data.spell_color(id))
+	ArcaneVfx.decorate_projectile(root, Data.element_of(id), Data.spell_color(id))
 	var k: float = Data.spell(id).get("vfxScale", 1.0)
 	if not is_equal_approx(k, 1.0):
 		root.scale = Vector3.ONE * k
@@ -642,16 +645,15 @@ static func _element_projectile(kind: String, c: Color) -> Node3D:
 		"rock":
 			var spin := Spinner.new()
 			spin.spin = Vector3(7, 3, 0)
-			var rock := MeshInstance3D.new()
-			var sm := SphereMesh.new()
-			sm.radius = 0.7
-			sm.height = 1.3
-			sm.radial_segments = 7
-			sm.rings = 4
-			rock.mesh = sm
-			rock.material_override = lit_material(c.darkened(0.15), 0.0, 1.0)
-			rock.scale = Vector3(1.0, 0.85, 1.1)
-			spin.add_child(rock)
+			var rock_mat := lit_material(c.darkened(0.12), 0.0, 0.92)
+			var rock := CitadelArt.make_model("boulder", {"Slate": rock_mat, "Moss": rock_mat})
+			if rock:
+				CitadelArt.fit_to_footprint(rock, Vector3(1.4,1.25,1.4))
+				rock.position.y -= 0.58
+				spin.add_child(rock)
+			else:
+				var fallback := _sphere(0.65, rock_mat, 10)
+				spin.add_child(fallback)
 			root.add_child(spin)
 			root.add_child(particles({"amount": 22, "lifetime": 0.7, "radius": 0.5, "vmin": 0.2, "vmax": 0.8,
 				"gravity": Vector3(0, -2, 0), "smin": 0.4, "smax": 0.9, "additive": false,
@@ -757,6 +759,8 @@ static func _element_projectile(kind: String, c: Color) -> Node3D:
 
 ## Impact effect of spell (or "crystal") `id` at `pos`. Returns the camera trauma it is worth at its center.
 static func spawn_impact(parent: Node, id: String, pos: Vector3, dir := Vector3.ZERO) -> float:
+	var spell_radius := maxf(1.15, float(Data.spell(id).get("aoe", 0.0)) * 0.63)
+	ArcaneVfx.impact_seal(parent, pos, Data.element_of(id), Color("55c9c2") if id == "crystal" else Data.spell_color(id), spell_radius)
 	var pack := pack_scene(id, "impact")
 	if pack:
 		parent.add_child(pack)
@@ -780,9 +784,9 @@ static func _element_impact(parent: Node, kind: String, c: Color, pos: Vector3) 
 	var ground := Vector3(pos.x, maxf(pos.y - 1.3, 0.0), pos.z) if pos.y < 3.0 else pos
 	match kind:
 		"fire":
-			pop_orb(parent, pos, c, 3.2, 0.35)
-			burst(parent, pos, {"amount": 48, "lifetime": 0.6, "vmin": 4, "vmax": 9, "damping": 9.0,
-				"smin": 0.4, "smax": 0.9, "gravity": Vector3(0, 2, 0),
+			pop_orb(parent, pos, c, 2.35, 0.29)
+			burst(parent, pos, {"amount": 36, "lifetime": 0.6, "vmin": 4, "vmax": 9, "damping": 9.0,
+				"smin": 0.22, "smax": 0.56, "gravity": Vector3(0, 2, 0),
 				"colors": [Color(1, 1, 0.7, 1), Color(1, 0.55, 0.1, 0.9), Color(0.7, 0.1, 0.05, 0.5), Color(0.1, 0.05, 0.05, 0)]})
 			_smoke_column(parent, pos, 1.0, 2.8)
 			burst(parent, pos, {"amount": 26, "lifetime": 1.6, "vmin": 2, "vmax": 5, "damping": 1.5, "explosive": 0.8,
@@ -791,7 +795,7 @@ static func _element_impact(parent: Node, kind: String, c: Color, pos: Vector3) 
 			shockwave(parent, ground, c, 3.0)
 			ground_decal(parent, ground, Color(0.05, 0.03, 0.03, 0.85), 1.8, 6.0, 0.0)
 			ground_decal(parent, ground, Color(1.0, 0.35, 0.05, 0.9), 0.9, 1.6, 2.5)
-			flash_light(parent, pos, c, 8.0, 9.0, 0.35)
+			flash_light(parent, pos, c, 4.8, 7.0, 0.30)
 			return 0.45
 		"water":
 			# Splash crown of real droplets, a short water column, ripples and a puddle.
@@ -819,7 +823,7 @@ static func _element_impact(parent: Node, kind: String, c: Color, pos: Vector3) 
 			field.life = 0.5
 			parent.add_child(field)
 			field.global_position = ground
-			burst(parent, pos, {"amount": 60, "lifetime": 0.35, "vmin": 6, "vmax": 14, "damping": 22.0,
+			burst(parent, pos, {"amount": 42, "lifetime": 0.35, "vmin": 6, "vmax": 14, "damping": 22.0,
 				"smin": 0.08, "smax": 0.2, "colors": [Color(1, 1, 0.9, 1), Color(1, 0.85, 0.2, 0.9), Color(1, 0.5, 0.1, 0)]})
 			burst(parent, ground + Vector3.UP * 0.2, {"amount": 20, "lifetime": 1.0, "dir": Vector3.UP, "spread": 60.0,
 				"vmin": 3, "vmax": 6, "gravity": Vector3(0, -12, 0), "smin": 0.05, "smax": 0.1,
@@ -827,7 +831,7 @@ static func _element_impact(parent: Node, kind: String, c: Color, pos: Vector3) 
 			shockwave(parent, ground, c, 2.6, 0.3, 0.06)
 			ground_decal(parent, ground, Color(0.04, 0.04, 0.03, 0.85), 1.4, 5.0, 0.0)
 			ground_decal(parent, ground, Color(1.0, 0.85, 0.2, 0.9), 0.7, 0.8, 3.0)
-			flash_light(parent, pos + Vector3.UP * 2.0, Color(1, 0.9, 0.5), 14.0, 14.0, 0.2)
+			flash_light(parent, pos + Vector3.UP * 2.0, Color(1, 0.9, 0.5), 8.0, 10.0, 0.20)
 			return 0.55
 		"rock":
 			var chunk := BoxMesh.new()
@@ -869,13 +873,13 @@ static func _element_impact(parent: Node, kind: String, c: Color, pos: Vector3) 
 			shockwave(parent, ground, c, 2.8, 0.4, 0.1)
 			return 0.25
 		"crystal":
-			var cc := Color("c56bff")
-			pop_orb(parent, pos, cc, 4.0, 0.4)
+			var cc := Color("55c9c2")
+			pop_orb(parent, pos, cc, 2.8, 0.34)
 			burst(parent, pos, {"amount": 26, "lifetime": 1.1, "vmin": 5, "vmax": 10, "damping": 2.0,
 				"gravity": Vector3(0, -14, 0), "smin": 0.6, "smax": 1.3,
 				"mesh": _shard_mesh(0.4, 0.09, energy_material(cc, 2.2, 0.7, 1.0)), "colors": [Color.WHITE, Color.WHITE]})
 			burst(parent, pos, {"amount": 60, "lifetime": 0.6, "vmin": 5, "vmax": 11, "damping": 8.0, "smin": 0.1, "smax": 0.3,
-				"colors": [Color(1, 0.9, 1, 1), Color(0.8, 0.45, 1, 0.9), Color(0.4, 0.2, 1, 0)]})
+				"colors": [Color(0.9, 1, 1, 1), Color(0.32, 0.9, 0.82, 0.9), Color(0.1, 0.55, 0.48, 0)]})
 			var zap := Crackle.new()
 			zap.color = cc
 			zap.radius = 3.5
@@ -889,7 +893,7 @@ static func _element_impact(parent: Node, kind: String, c: Color, pos: Vector3) 
 			burst(parent, ground + Vector3.UP * 0.3, {"amount": 50, "lifetime": 0.8, "radius": 0.8, "dir": Vector3(0, 0.15, 0),
 				"spread": 90.0, "vmin": 10, "vmax": 16, "damping": 12.0, "additive": false, "smin": 0.6, "smax": 1.3,
 				"colors": [Color(0.75, 0.6, 0.85, 0.6), Color(0.6, 0.5, 0.7, 0.3), Color(0.5, 0.45, 0.6, 0)]})
-			ground_decal(parent, ground, Color(0.6, 0.3, 1.0, 0.8), 2.4, 3.0, 2.0)
+			ground_decal(parent, ground, Color(0.2, 0.8, 0.72, 0.8), 2.4, 3.0, 2.0)
 			flash_light(parent, pos, cc, 10.0, 12.0, 0.45)
 			return 0.7
 		"light":
@@ -1226,7 +1230,8 @@ static func suck_chunk(parent: Node, xform: Transform3D, size: Vector3, mat: Mat
 
 static func cast_flash(parent: Node, pos: Vector3, kind: String) -> void:
 	var c := Data.spell_color(kind)
-	pop_orb(parent, pos, c, 0.9, 0.22)
+	ArcaneVfx.cast_seal(parent, pos, kind, c)
+	pop_orb(parent, pos, c, 0.72, 0.22)
 	burst(parent, pos, {"amount": 14, "lifetime": 0.35, "vmin": 2, "vmax": 4, "damping": 8.0, "smin": 0.1, "smax": 0.22,
 		"colors": [Color(1, 1, 1, 1), c, Color(c, 0.0)]})
 

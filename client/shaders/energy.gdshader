@@ -1,6 +1,6 @@
-// Additive energy orb: white-hot core, colored fresnel rim and scrolling 3D value noise.
+// Additive energy orb: colored luminous core, colored fresnel rim and scrolling 3D value noise.
 shader_type spatial;
-render_mode unshaded, blend_add, depth_draw_never, cull_back, fog_disabled;
+render_mode unshaded, blend_mix, depth_draw_never, cull_back, fog_disabled;
 
 uniform vec4 color : source_color = vec4(1.0, 0.45, 0.1, 1.0);
 uniform float intensity : hint_range(0.0, 8.0) = 2.5;
@@ -39,8 +39,11 @@ void fragment() {
 	float n = vnoise(local_pos * noise_scale + vec3(0.0, -TIME * noise_speed, TIME * 0.7));
 	n = n * 0.6 + vnoise(local_pos * noise_scale * 2.3 + vec3(TIME * noise_speed, 0.0, 0.0)) * 0.4;
 	float body = clamp(core * (1.0 - fres) + fres + (n - 0.4) * 0.8, 0.0, 1.0);
-	vec3 c = mix(color.rgb, vec3(1.0), (1.0 - fres) * core * 0.7);
+	vec3 c = mix(color.rgb, vec3(1.0), (1.0 - fres) * core * 0.38);
 	float f = 1.0 - flicker * step(0.5, fract(sin(floor(TIME * 24.0) * 12.9898) * 43758.5453));
 	float near = smoothstep(0.35, near_fade, -VERTEX.z);
-	ALBEDO = c * intensity * body * f * near;
+	float luminance = intensity / (1.0 + intensity * 0.34);
+	ALBEDO = c * (0.52 + body*0.42);
+	EMISSION = c * min(luminance * 0.46, 0.95) * body * f * near;
+	ALPHA = clamp((body * 0.7 + 0.045) * f * near, 0.0, 0.82);
 }

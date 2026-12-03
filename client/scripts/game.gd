@@ -524,3 +524,4 @@ func _animate_projectiles(dt: float) -> void:
 
 func _exit_tree() -> void:
 	CitadelArt.clear_cache()
+	ArcaneVfx.clear_cache()

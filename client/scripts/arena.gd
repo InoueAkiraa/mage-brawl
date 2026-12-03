@@ -100,9 +100,9 @@ func _build_environment() -> void:
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 95.0
 	if CitadelArt.active():
-		sun.light_color = Color("ffd4a8")
-		sun.light_energy = 0.86
-		sun.rotation_degrees = Vector3(-37, -35, 0)
+		sun.light_color = Color("ffc995")
+		sun.light_energy = 1.04
+		sun.rotation_degrees = Vector3(-37, 48, 0)
 	add_child(sun)
 	var rim := DirectionalLight3D.new()
 	rim.light_color = _c("rim")
@@ -110,7 +110,7 @@ func _build_environment() -> void:
 	rim.rotation_degrees = Vector3(-25, 150, 0)
 	if CitadelArt.active():
 		rim.light_color = Color("acc8ed")
-		rim.light_energy = 0.21
+		rim.light_energy = 0.18
 	add_child(rim)
 
 
@@ -452,42 +452,69 @@ func _build_sky_rocks() -> void:
 
 ## Small non-colliding details clustered at structure bases and along the stone rim.
 func _build_citadel_greenery() -> void:
-	var model := CitadelArt.make_model("moss_cluster")
-	if not model:
-		return
+	var grass: Array[Transform3D] = []
+	var rubble: Array[Transform3D] = []
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 511
+	for d in def.get("structures", []):
+		if d.kind == "crystal": continue
+		var center := Vector3(d.x, 0, d.z)
+		if d.kind == "wall":
+			var rotation := Basis(Vector3.UP, float(d.get("ry", 0.0)))
+			for i in 7:
+				var side := -1.0 if i % 2 == 0 else 1.0
+				var local := Vector3(rng.randf_range(-float(d.w)*.46,float(d.w)*.46),0.013,side*(float(d.d)*.5+rng.randf_range(.09,.24)))
+				var pos := center + rotation * local
+				grass.append(_ground_xform(pos, rng, 0.82, 1.42))
+			for i in 4:
+				var side := -1.0 if i % 2 == 0 else 1.0
+				var end := -1.0 if i < 2 else 1.0
+				var local := Vector3(end * (float(d.w)*.5-.12), 0.006, side*(float(d.d)*.5+.18))
+				rubble.append(_ground_xform(center+rotation*local, rng, .68, .98))
+		else:
+			var count := 6 if d.kind == "tower" else 3
+			for i in count:
+				var a := rng.randf_range(0.0, TAU)
+				var reach := float(d.get("r", 0.7)) + rng.randf_range(0.07, 0.29)
+				var p := center + Vector3(cos(a)*reach, 0.013, sin(a)*reach)
+				grass.append(_ground_xform(p,rng,0.78,1.45))
+			if d.kind == "tower" or d.kind == "statue":
+				for i in (4 if d.kind == "tower" else 2):
+					var a := rng.randf_range(0.0, TAU)
+					var reach := float(d.r)+.19
+					rubble.append(_ground_xform(center+Vector3(cos(a)*reach,.008,sin(a)*reach),rng,.60,.95))
+	for i in 52:
+		var a := rng.randf_range(0.0, TAU)
+		var reach := float(def.radius) - rng.randf_range(0.36, 1.15)
+		grass.append(_ground_xform(Vector3(cos(a)*reach,.015,sin(a)*reach),rng,.68,1.35))
+	_instanced_ground_detail("moss_cluster", "Moss", grass)
+	_instanced_ground_detail("rubble_cluster", "Sandstone", rubble)
+
+
+func _ground_xform(pos: Vector3, rng: RandomNumberGenerator, low: float, high: float) -> Transform3D:
+	return Transform3D(Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3.ONE*rng.randf_range(low,high)),pos)
+
+
+func _instanced_ground_detail(kind: String, material_key: String, transforms: Array[Transform3D]) -> void:
+	var model := CitadelArt.make_model(kind)
+	if not model: return
 	var parts := model.find_children("*", "MeshInstance3D", true, false)
 	if parts.is_empty():
 		model.free()
 		return
 	var mesh: Mesh = (parts[0] as MeshInstance3D).mesh
 	model.free()
-	var transforms: Array[Transform3D] = []
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 511
-	for d in def.get("structures", []):
-		if d.kind == "crystal": continue
-		for i in 3:
-			var a := rng.randf_range(0.0, TAU)
-			var reach := float(d.get("r", 0.7)) + rng.randf_range(0.04, 0.22)
-			var p := Vector3(d.x + cos(a) * reach, 0.013, d.z + sin(a) * reach)
-			var b := Basis(Vector3.UP, a).scaled(Vector3.ONE * rng.randf_range(0.7, 1.25))
-			transforms.append(Transform3D(b, p))
-	for i in 40:
-		var a := rng.randf_range(0.0, TAU)
-		var reach := float(def.radius) - rng.randf_range(0.3, 1.1)
-		var b := Basis(Vector3.UP, a).scaled(Vector3.ONE * rng.randf_range(0.65, 1.2))
-		transforms.append(Transform3D(b, Vector3(cos(a) * reach, 0.015, sin(a) * reach)))
 	var multi := MultiMesh.new()
 	multi.transform_format = MultiMesh.TRANSFORM_3D
 	multi.mesh = mesh
 	multi.instance_count = transforms.size()
 	for i in transforms.size():
 		multi.set_instance_transform(i, transforms[i])
-	var greenery := MultiMeshInstance3D.new()
-	greenery.multimesh = multi
-	greenery.material_override = CitadelArt.material("Moss")
-	greenery.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(greenery)
+	var detail := MultiMeshInstance3D.new()
+	detail.multimesh = multi
+	detail.material_override = CitadelArt.material(material_key)
+	detail.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(detail)
 
 
 ## Silhouettes only, entirely outside the playable floor or its collision bounds.
