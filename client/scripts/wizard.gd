@@ -1,0 +1,429 @@
+class_name Wizard
+extends CharacterBody3D
+## A wizard. The local one reads input and moves with physics (client-authoritative position);
+## remote ones interpolate toward the server state. The model faces +Z.
+
+const GRAVITY := 25.0
+const BAR_SHADER := preload("res://shaders/billboard_bar.gdshader")
+static var _bar_material: ShaderMaterial
+
+var id := ""
+var is_local := false
+var team := 0
+var display_name := ""
+var alive := true
+var hp := 100.0
+var element := "fire"
+var burn := 0.0
+var slow := 0.0
+var stun := 0.0
+
+## Remote interpolation targets.
+var target_pos := Vector3.ZERO
+var target_ry := 0.0
+
+## Local control.
+var input_enabled := true
+var aim_point := Vector3.ZERO
+var gravity_zones: Array = []          # [{pos: Vector3, radius: float, pull: float}]
+var knock_timer := 0.0
+var dash_timer := 0.0
+var dash_cooldown := 0.0
+var dash_dir := Vector3.FORWARD
+var facing_ry := 0.0
+## First person: the local body only casts a shadow, and WASD moves relative to `view_yaw`
+## (camera yaw, 0 looks down -Z).
+var first_person := false
+var view_yaw := 0.0
+
+# Visual parts.
+var model: Node3D
+var body: Node3D
+var staff_pivot: Node3D
+var orb_mat: ShaderMaterial
+var orb_light: OmniLight3D
+var robe_mat: StandardMaterial3D
+var hat_tip: Node3D
+var hp_bar: MeshInstance3D
+var name_label: Label3D
+var fx_burn: GPUParticles3D
+var fx_slow: GPUParticles3D
+var fx_stun: GPUParticles3D
+var shield_bubble: MeshInstance3D   # Barreira: a golden shell while damage is reduced
+var shield := 0.0
+var ground_ring: MeshInstance3D
+var collider: CollisionShape3D
+
+var _anim_t := 0.0
+var _cast_kick := 0.0
+var _hit_flash := 0.0
+var _last_pos := Vector3.ZERO
+var _speed_visual := 0.0
+var _was_on_floor := true
+
+
+func setup(p_id: String, p_name: String, p_team: int, p_local: bool) -> void:
+	id = p_id
+	display_name = p_name
+	team = p_team
+	is_local = p_local
+	collision_layer = 2
+	collision_mask = 1 | 2
+	collider = CollisionShape3D.new()
+	var cap := CapsuleShape3D.new()
+	cap.radius = 0.45
+	cap.height = 1.8
+	collider.shape = cap
+	collider.position.y = 0.9
+	add_child(collider)
+	_build_model()
+
+
+# ------------------------------------------------------------------ model
+
+func _mesh(mesh: Mesh, mat: Material, pos: Vector3, parent: Node3D) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	mi.mesh = mesh
+	mi.material_override = mat
+	mi.position = pos
+	parent.add_child(mi)
+	return mi
+
+
+func _cone(bottom: float, top: float, height: float, segments := 12) -> CylinderMesh:
+	var c := CylinderMesh.new()
+	c.bottom_radius = bottom
+	c.top_radius = top
+	c.height = height
+	c.radial_segments = segments
+	c.rings = 1
+	return c
+
+
+func _ball(radius: float, segments := 12) -> SphereMesh:
+	var s := SphereMesh.new()
+	s.radius = radius
+	s.height = radius * 2.0
+	s.radial_segments = segments
+	s.rings = segments / 2
+	return s
+
+
+func _build_model() -> void:
+	var tc := Data.team_color(team)
+	var seed_val := hash(id)
+	model = Node3D.new()
+	add_child(model)
+	body = Node3D.new()
+	model.add_child(body)
+
+	robe_mat = Vfx.lit_material(tc.darkened(0.45), 0.0, 0.9)
+	robe_mat.emission_enabled = true
+	robe_mat.emission = Color.WHITE
+	robe_mat.emission_energy_multiplier = 0.0
+	var trim_mat := Vfx.lit_material(tc, 0.25, 0.6)
+	var skin_mat := Vfx.lit_material(Color(0.93, 0.76, 0.63), 0.0, 0.9)
+	var beard_mat := Vfx.lit_material(Color(0.92, 0.92, 0.95) if seed_val % 2 == 0 else Color(0.45, 0.3, 0.2), 0.0, 1.0)
+	var hat_mat := Vfx.lit_material(tc, 0.12, 0.7)
+	var eye_mat := Vfx.lit_material(Color(0.05, 0.05, 0.08), 0.0, 0.3)
+	var wood_mat := Vfx.lit_material(Color(0.36, 0.22, 0.12), 0.0, 1.0)
+
+	_mesh(_cone(0.58, 0.26, 1.2, 14), robe_mat, Vector3(0, 0.6, 0), body)
+	_mesh(_cone(0.6, 0.6, 0.08, 14), trim_mat, Vector3(0, 0.04, 0), body)
+	_mesh(_cone(0.34, 0.34, 0.07, 12), trim_mat, Vector3(0, 0.95, 0), body)
+	_mesh(_ball(0.33), robe_mat, Vector3(0, 1.22, 0), body)
+	_mesh(_ball(0.23), skin_mat, Vector3(0, 1.56, 0.02), body)
+	_mesh(_ball(0.035, 6), eye_mat, Vector3(-0.08, 1.6, 0.21), body)
+	_mesh(_ball(0.035, 6), eye_mat, Vector3(0.08, 1.6, 0.21), body)
+	var beard := _mesh(_cone(0.03, 0.17, 0.42, 8), beard_mat, Vector3(0, 1.33, 0.15), body)
+	beard.rotation_degrees.x = 12
+	# Hat: brim, cone, and a bent tip that wobbles.
+	_mesh(_cone(0.48, 0.48, 0.05, 16), hat_mat, Vector3(0, 1.72, 0), body)
+	_mesh(_cone(0.3, 0.12, 0.5, 12), hat_mat, Vector3(0, 1.98, 0), body)
+	_mesh(_cone(0.31, 0.31, 0.06, 12), trim_mat, Vector3(0, 1.78, 0), body)
+	hat_tip = Node3D.new()
+	hat_tip.position = Vector3(0, 2.22, 0)
+	body.add_child(hat_tip)
+	var tip := _mesh(_cone(0.12, 0.0, 0.42, 10), hat_mat, Vector3(0, 0.2, 0), hat_tip)
+	tip.rotation_degrees.x = -8
+	hat_tip.rotation_degrees.x = -18.0 - float(seed_val % 20)
+	# Hands.
+	_mesh(_ball(0.09, 8), skin_mat, Vector3(-0.42, 1.0, 0.12), body)
+	# Staff on the right hand, pivoting at the hand.
+	staff_pivot = Node3D.new()
+	staff_pivot.position = Vector3(0.44, 1.0, 0.14)
+	body.add_child(staff_pivot)
+	_mesh(_ball(0.09, 8), skin_mat, Vector3.ZERO, staff_pivot)
+	_mesh(_cone(0.035, 0.045, 1.7, 6), wood_mat, Vector3(0, 0.0, 0), staff_pivot)
+	var claw := _mesh(_cone(0.02, 0.1, 0.14, 5), wood_mat, Vector3(0, 0.88, 0), staff_pivot)
+	claw.rotation_degrees.y = 36
+	orb_mat = Vfx.energy_material(Data.spell_color(element), 3.0, 0.8)
+	var orb := _mesh(_ball(0.13, 12), orb_mat, Vector3(0, 0.98, 0), staff_pivot)
+	orb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	orb_light = OmniLight3D.new()
+	orb_light.light_color = Data.spell_color(element)
+	orb_light.light_energy = 1.2
+	orb_light.omni_range = 3.0
+	orb_light.position = Vector3(0, 0.98, 0)
+	staff_pivot.add_child(orb_light)
+
+	# Team ring on the ground: the local player's is brighter.
+	ground_ring = MeshInstance3D.new()
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(1.7, 1.7)
+	ground_ring.mesh = plane
+	ground_ring.material_override = Vfx.ring_material(tc, 2.5 if is_local else 1.3, 0.12 if is_local else 0.08)
+	ground_ring.position.y = 0.04
+	ground_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(ground_ring)
+
+	# Name and health bar.
+	name_label = Label3D.new()
+	name_label.text = display_name
+	name_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	name_label.no_depth_test = true
+	name_label.font_size = 40
+	name_label.pixel_size = 0.008
+	name_label.outline_size = 10
+	name_label.modulate = tc.lightened(0.35)
+	name_label.position.y = 3.2
+	name_label.render_priority = 5
+	add_child(name_label)
+	if _bar_material == null:
+		_bar_material = ShaderMaterial.new()
+		_bar_material.shader = BAR_SHADER
+		_bar_material.render_priority = 4
+	hp_bar = MeshInstance3D.new()
+	var quad := QuadMesh.new()
+	quad.size = Vector2(1.2, 0.16)
+	hp_bar.mesh = quad
+	hp_bar.material_override = _bar_material
+	hp_bar.position.y = 2.72
+	hp_bar.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	hp_bar.set_instance_shader_parameter("fill_color", Color(0.35, 1.0, 0.45) if is_local else tc.lightened(0.2))
+	add_child(hp_bar)
+
+	# Status effects.
+	fx_burn = Vfx.particles({"amount": 24, "lifetime": 0.5, "radius": 0.45, "vmin": 0.5, "vmax": 1.5,
+		"gravity": Vector3(0, 4, 0), "smin": 0.25, "smax": 0.5,
+		"colors": [Color(1, 0.9, 0.5, 1), Color(1, 0.45, 0.1, 0.8), Color(0.5, 0.1, 0.05, 0)]})
+	fx_burn.position.y = 0.9
+	fx_burn.emitting = false
+	add_child(fx_burn)
+	fx_slow = Vfx.particles({"amount": 18, "lifetime": 0.8, "radius": 0.6, "vmin": 0.1, "vmax": 0.4,
+		"gravity": Vector3(0, -1, 0), "smin": 0.08, "smax": 0.18,
+		"colors": [Color(1, 1, 1, 0), Color(0.7, 0.97, 1, 1), Color(0.5, 0.9, 1, 0)]})
+	fx_slow.position.y = 1.0
+	fx_slow.emitting = false
+	add_child(fx_slow)
+	fx_stun = Vfx.particles({"amount": 16, "lifetime": 0.4, "radius": 0.35, "vmin": 0.0, "vmax": 0.2,
+		"tangential": 20.0, "local": true, "smin": 0.08, "smax": 0.16,
+		"colors": [Color(1, 1, 0.6, 1), Color(1, 0.95, 0.3, 0.9), Color(1, 0.9, 0.3, 0)]})
+	fx_stun.position.y = 2.45
+	fx_stun.emitting = false
+	add_child(fx_stun)
+	shield_bubble = _mesh(_ball(1.15, 20), Vfx.energy_material(Color("ffe9a8"), 1.1, 0.0, 2.6), Vector3(0, 1.05, 0), self)
+	shield_bubble.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	shield_bubble.visible = false
+
+
+func set_first_person(on: bool) -> void:
+	first_person = on
+	var shadow_mode := GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if on else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	for mi in model.find_children("*", "MeshInstance3D", true, false):
+		(mi as MeshInstance3D).cast_shadow = shadow_mode
+	orb_light.visible = not on
+	name_label.visible = not on and alive
+	hp_bar.visible = not on and alive
+	ground_ring.visible = not on and alive
+
+
+# ------------------------------------------------------------------ state from server
+
+func apply_state(p: Dictionary) -> void:
+	hp = p.get("hp", hp)
+	burn = p.get("burn", 0.0)
+	slow = p.get("slow", 0.0)
+	stun = p.get("stun", 0.0)
+	shield = p.get("shield", 0.0)
+	set_element(p.get("element", element))
+	var now_alive: bool = p.get("alive", true)
+	if now_alive != alive:
+		_set_alive(now_alive)
+	if not is_local:
+		target_pos = Vector3(p.get("x", 0.0), p.get("y", 0.0), p.get("z", 0.0))
+		target_ry = p.get("ry", 0.0)
+		if global_position.distance_to(target_pos) > 6.0:
+			global_position = target_pos
+	hp_bar.set_instance_shader_parameter("fill", clampf(hp / float(Data.player.maxHp), 0.0, 1.0))
+	fx_burn.emitting = alive and burn > 0.0 and not first_person   # would fill the first-person view
+	fx_slow.emitting = alive and slow > 0.0
+	fx_stun.emitting = alive and stun > 0.0
+	# From inside, the shell would cover the whole view: first person shows it on the HUD instead.
+	shield_bubble.visible = alive and shield > 0.0 and not first_person
+
+
+func set_element(kind: String) -> void:
+	if kind == element:
+		return
+	element = kind
+	var c := Data.spell_color(kind)
+	orb_mat.set_shader_parameter("color", c)
+	orb_light.light_color = c
+
+
+func orb_position() -> Vector3:
+	return staff_pivot.global_position + staff_pivot.global_basis.y * 0.98
+
+
+func play_cast(kind: String) -> void:
+	set_element(kind)
+	_cast_kick = 1.0
+	if get_parent() and not first_person:
+		Vfx.cast_flash(get_parent(), orb_position(), kind)
+
+
+func flash_hit() -> void:
+	_hit_flash = 1.0
+
+
+func _set_alive(value: bool) -> void:
+	alive = value
+	collider.disabled = not value
+	var tw := model.create_tween()
+	if value:
+		model.visible = true
+		name_label.visible = not first_person
+		hp_bar.visible = not first_person
+		ground_ring.visible = not first_person
+		model.scale = Vector3(0.2, 1.6, 0.2)
+		tw.tween_property(model, "scale", Vector3.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		if get_parent():
+			Vfx.shockwave(get_parent(), global_position, Data.team_color(team), 2.5, 0.5)
+	else:
+		name_label.visible = false
+		hp_bar.visible = false
+		ground_ring.visible = false
+		velocity = Vector3.ZERO
+		tw.tween_property(model, "scale", Vector3(1.3, 0.05, 1.3), 0.18).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+		tw.tween_callback(func(): model.visible = false)
+		if get_parent() and global_position.y > -5.0:
+			var c := Data.team_color(team)
+			Vfx.burst(get_parent(), global_position + Vector3.UP, {"amount": 40, "lifetime": 0.9, "vmin": 3, "vmax": 7,
+				"damping": 5.0, "smin": 0.2, "smax": 0.5, "colors": [Color.WHITE, c, Color(c, 0.0)]})
+			Vfx.pop_orb(get_parent(), global_position + Vector3.UP, c, 2.2, 0.35)
+
+
+# ------------------------------------------------------------------ local control
+
+func apply_knock(v: Vector3) -> void:
+	velocity.x += v.x
+	velocity.z += v.z
+	velocity.y = maxf(velocity.y, 0.0) + v.y
+	knock_timer = 0.45
+	_hit_flash = 1.0
+
+
+func teleport(pos: Vector3, ry: float) -> void:
+	global_position = pos
+	velocity = Vector3.ZERO
+	facing_ry = ry
+	model.rotation.y = ry
+
+
+func _physics_process(dt: float) -> void:
+	if not is_local or not alive:
+		return
+	var tuning: Dictionary = Data.player
+	var can_act := input_enabled and stun <= 0.0
+	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back") if can_act else Vector2.ZERO
+	var dir := Vector3(input.x, 0, input.y)
+	if first_person:
+		var fwd := Vector3(-sin(view_yaw), 0, -cos(view_yaw))
+		var right := Vector3(cos(view_yaw), 0, -sin(view_yaw))
+		dir = right * input.x - fwd * input.y
+	var speed: float = tuning.moveSpeed * (0.45 if slow > 0.0 else 1.0)
+
+	dash_cooldown -= dt
+	if can_act and Input.is_action_just_pressed("dash") and dash_cooldown <= 0.0:
+		dash_dir = dir.normalized() if dir.length() > 0.1 else Vector3(sin(facing_ry), 0, cos(facing_ry))
+		dash_timer = tuning.dashTime
+		dash_cooldown = tuning.dashCooldown
+		Vfx.burst(get_parent(), global_position + Vector3.UP * 0.9, {"amount": 20, "lifetime": 0.35, "vmin": 1, "vmax": 3,
+			"damping": 6.0, "smin": 0.3, "smax": 0.6, "colors": [Color(1, 1, 1, 0.6), Color(Data.team_color(team), 0.4), Color(1, 1, 1, 0)]})
+
+	if dash_timer > 0.0:
+		dash_timer -= dt
+		velocity.x = dash_dir.x * tuning.dashSpeed
+		velocity.z = dash_dir.z * tuning.dashSpeed
+		velocity.y = maxf(velocity.y, 0.0)
+	else:
+		# Ice arenas have little grip: slow to start, slow to stop.
+		var accel := 60.0 * float(Data.arena.get("friction", 1.0)) if is_on_floor() else 14.0
+		if knock_timer > 0.0:
+			knock_timer -= dt
+			accel = 4.0
+		var hv := Vector2(velocity.x, velocity.z).move_toward(Vector2(dir.x, dir.z) * speed, accel * dt)
+		velocity.x = hv.x
+		velocity.z = hv.y
+
+	# Enemy gravity wells pull the local player; the server only simulates bots.
+	for z in gravity_zones:
+		var to: Vector3 = z.pos - global_position
+		to.y = 0.0
+		var d := to.length()
+		if d < z.radius and d > 0.3 and absf(global_position.y - z.pos.y) < 4.0:
+			velocity += to / d * z.pull * (1.0 - d / z.radius * 0.4) * dt * 4.0
+
+	if not is_on_floor():
+		velocity.y -= GRAVITY * dt
+	elif can_act and Input.is_action_just_pressed("jump"):
+		velocity.y = tuning.jumpVelocity
+	move_and_slide()
+
+	if is_on_floor() and not _was_on_floor:
+		body.scale = Vector3(1.12, 0.86, 1.12)   # landing squash, eased back in _process
+	_was_on_floor = is_on_floor()
+
+	var to_aim := aim_point - global_position
+	to_aim.y = 0.0
+	if to_aim.length() > 0.3 and can_act:
+		facing_ry = atan2(to_aim.x, to_aim.z)
+
+
+# ------------------------------------------------------------------ animation
+
+func _process(dt: float) -> void:
+	if not is_local:
+		global_position = global_position.lerp(target_pos, 1.0 - exp(-14.0 * dt))
+		facing_ry = lerp_angle(facing_ry, target_ry, 1.0 - exp(-16.0 * dt))
+	model.rotation.y = lerp_angle(model.rotation.y, facing_ry, 1.0 - exp(-20.0 * dt))
+
+	var moved := global_position - _last_pos
+	moved.y = 0.0
+	_last_pos = global_position
+	_speed_visual = lerpf(_speed_visual, moved.length() / maxf(dt, 0.0001), 1.0 - exp(-10.0 * dt))
+	var moving := _speed_visual > 1.0
+
+	_anim_t += dt * (11.0 if moving else 2.2)
+	body.position.y = absf(sin(_anim_t)) * 0.09 if moving else sin(_anim_t) * 0.025
+	var lean := clampf(_speed_visual / 8.0, 0.0, 1.0) * 0.16
+	body.rotation.x = lerpf(body.rotation.x, lean - _cast_kick * 0.12, 1.0 - exp(-12.0 * dt))
+	body.scale = body.scale.lerp(Vector3.ONE, 1.0 - exp(-14.0 * dt))
+	hat_tip.rotation.z = sin(_anim_t * 0.9) * (0.25 if moving else 0.08)
+
+	# Cast: staff swings forward (anticipation is the input frame), orb swells, body squashes.
+	_cast_kick = maxf(0.0, _cast_kick - dt * 4.5)
+	var swing := sin(minf(_cast_kick, 1.0) * PI * 0.5)
+	staff_pivot.rotation.x = swing * 1.15
+	orb_light.light_energy = 1.2 + _cast_kick * 4.0
+	if _cast_kick > 0.85:
+		body.scale = Vector3(1.06, 0.93, 1.06)
+
+	_hit_flash = maxf(0.0, _hit_flash - dt * 6.0)
+	robe_mat.emission_energy_multiplier = _hit_flash * 2.5
+	if slow > 0.0:
+		robe_mat.emission = Color(0.4, 0.85, 1.0)
+		robe_mat.emission_energy_multiplier = maxf(robe_mat.emission_energy_multiplier, 0.35)
+	else:
+		robe_mat.emission = Color.WHITE

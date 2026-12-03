@@ -1,0 +1,13 @@
+server/node_modules/
+client/.godot/
+client/*.translation
+tools/triposr/.venv/
+tools/triposr/TripoSR/
+tools/triposr/output/
+tools/triposr/*.log
+*.tmp
+
+# Exported game (.exe, .zip): ship it as a GitHub Release, not in git
+build/
+# Colyseus Linux debug library, 92 MB: only for the Godot editor on Linux
+client/addons/colyseus/bin/libcolyseus_godot.linux.x86_64.debug.so

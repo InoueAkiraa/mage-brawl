@@ -1,0 +1,323 @@
+{
+ "id": "volcano",
+ "name": "Templo Vulcânico",
+ "order": 2,
+ "desc": "Arena pequena com poças de lava que queimam e colunas de basalto para se esconder.",
+ "radius": 24,
+ "killY": -12,
+ "floors": [
+  {
+   "shape": "cyl",
+   "x": 0,
+   "z": 0,
+   "r": 24
+  }
+ ],
+ "hazards": [
+  {
+   "kind": "lava",
+   "x": 0,
+   "z": 0,
+   "r": 3.2,
+   "dps": 12,
+   "burn": 1.5
+  },
+  {
+   "kind": "lava",
+   "x": 7.07,
+   "z": 7.07,
+   "r": 2.6,
+   "dps": 12,
+   "burn": 1.5
+  },
+  {
+   "kind": "lava",
+   "x": 18.5,
+   "z": 0.0,
+   "r": 2.2,
+   "dps": 12,
+   "burn": 1.5
+  },
+  {
+   "kind": "lava",
+   "x": -7.07,
+   "z": 7.07,
+   "r": 2.6,
+   "dps": 12,
+   "burn": 1.5
+  },
+  {
+   "kind": "lava",
+   "x": 0.0,
+   "z": 18.5,
+   "r": 2.2,
+   "dps": 12,
+   "burn": 1.5
+  },
+  {
+   "kind": "lava",
+   "x": -7.07,
+   "z": -7.07,
+   "r": 2.6,
+   "dps": 12,
+   "burn": 1.5
+  },
+  {
+   "kind": "lava",
+   "x": -18.5,
+   "z": 0.0,
+   "r": 2.2,
+   "dps": 12,
+   "burn": 1.5
+  },
+  {
+   "kind": "lava",
+   "x": 7.07,
+   "z": -7.07,
+   "r": 2.6,
+   "dps": 12,
+   "burn": 1.5
+  },
+  {
+   "kind": "lava",
+   "x": -0.0,
+   "z": -18.5,
+   "r": 2.2,
+   "dps": 12,
+   "burn": 1.5
+  }
+ ],
+ "spawns": [
+  [
+   12.02,
+   0.2,
+   12.02
+  ],
+  [
+   -12.02,
+   0.2,
+   12.02
+  ],
+  [
+   -12.02,
+   0.2,
+   -12.02
+  ],
+  [
+   12.02,
+   0.2,
+   -12.02
+  ]
+ ],
+ "structures": [
+  {
+   "id": "s0",
+   "kind": "basalt",
+   "shape": "cyl",
+   "x": 5.73,
+   "z": 2.37,
+   "h": 4.5,
+   "hp": 140,
+   "r": 1.0
+  },
+  {
+   "id": "s1",
+   "kind": "basalt",
+   "shape": "cyl",
+   "x": 5.55,
+   "z": 13.4,
+   "h": 5.5,
+   "hp": 140,
+   "r": 1.2
+  },
+  {
+   "id": "s2",
+   "kind": "basalt",
+   "shape": "cyl",
+   "x": -2.37,
+   "z": 5.73,
+   "h": 4.5,
+   "hp": 140,
+   "r": 1.0
+  },
+  {
+   "id": "s3",
+   "kind": "basalt",
+   "shape": "cyl",
+   "x": -13.4,
+   "z": 5.55,
+   "h": 5.5,
+   "hp": 140,
+   "r": 1.2
+  },
+  {
+   "id": "s4",
+   "kind": "basalt",
+   "shape": "cyl",
+   "x": -5.73,
+   "z": -2.37,
+   "h": 4.5,
+   "hp": 140,
+   "r": 1.0
+  },
+  {
+   "id": "s5",
+   "kind": "basalt",
+   "shape": "cyl",
+   "x": -5.55,
+   "z": -13.4,
+   "h": 5.5,
+   "hp": 140,
+   "r": 1.2
+  },
+  {
+   "id": "s6",
+   "kind": "basalt",
+   "shape": "cyl",
+   "x": 2.37,
+   "z": -5.73,
+   "h": 4.5,
+   "hp": 140,
+   "r": 1.0
+  },
+  {
+   "id": "s7",
+   "kind": "basalt",
+   "shape": "cyl",
+   "x": 13.4,
+   "z": -5.55,
+   "h": 5.5,
+   "hp": 140,
+   "r": 1.2
+  },
+  {
+   "id": "s8",
+   "kind": "basalt",
+   "shape": "cyl",
+   "x": 14.71,
+   "z": 14.71,
+   "h": 3.2,
+   "hp": 100,
+   "r": 0.9
+  },
+  {
+   "id": "s9",
+   "kind": "wall",
+   "shape": "box",
+   "x": 9.97,
+   "z": 4.65,
+   "h": 2.6,
+   "hp": 160,
+   "w": 4.5,
+   "d": 1.0,
+   "ry": 1.13
+  },
+  {
+   "id": "s10",
+   "kind": "basalt",
+   "shape": "cyl",
+   "x": -14.71,
+   "z": 14.71,
+   "h": 3.2,
+   "hp": 100,
+   "r": 0.9
+  },
+  {
+   "id": "s11",
+   "kind": "wall",
+   "shape": "box",
+   "x": -4.65,
+   "z": 9.97,
+   "h": 2.6,
+   "hp": 160,
+   "w": 4.5,
+   "d": 1.0,
+   "ry": -0.44
+  },
+  {
+   "id": "s12",
+   "kind": "basalt",
+   "shape": "cyl",
+   "x": -14.71,
+   "z": -14.71,
+   "h": 3.2,
+   "hp": 100,
+   "r": 0.9
+  },
+  {
+   "id": "s13",
+   "kind": "wall",
+   "shape": "box",
+   "x": -9.97,
+   "z": -4.65,
+   "h": 2.6,
+   "hp": 160,
+   "w": 4.5,
+   "d": 1.0,
+   "ry": -2.01
+  },
+  {
+   "id": "s14",
+   "kind": "basalt",
+   "shape": "cyl",
+   "x": 14.71,
+   "z": -14.71,
+   "h": 3.2,
+   "hp": 100,
+   "r": 0.9
+  },
+  {
+   "id": "s15",
+   "kind": "wall",
+   "shape": "box",
+   "x": 4.65,
+   "z": -9.97,
+   "h": 2.6,
+   "hp": 160,
+   "w": 4.5,
+   "d": 1.0,
+   "ry": -3.58
+  },
+  {
+   "id": "s16",
+   "kind": "crystal",
+   "shape": "cyl",
+   "x": -10.25,
+   "z": 10.25,
+   "h": 2.6,
+   "hp": 40,
+   "r": 0.8
+  },
+  {
+   "id": "s17",
+   "kind": "crystal",
+   "shape": "cyl",
+   "x": 10.25,
+   "z": -10.25,
+   "h": 2.6,
+   "hp": 40,
+   "r": 0.8
+  }
+ ],
+ "theme": {
+  "skyTop": "1a0606",
+  "skyHorizon": "c2401a",
+  "groundHorizon": "5a1a0c",
+  "groundBottom": "0a0202",
+  "fog": "6b2414",
+  "fogDensity": 0.012,
+  "sun": "ffb27a",
+  "sunEnergy": 1.1,
+  "rim": "ff6a3d",
+  "ambient": 0.45,
+  "stoneA": "54423c",
+  "stoneB": "352a27",
+  "rune": "ff6a2a",
+  "rock": "2a1c1a",
+  "skyRock": "2d1f1c",
+  "skyRockTop": "4a2a20",
+  "below": "lava",
+  "belowY": -11.5,
+  "fx": "embers"
+ }
+}

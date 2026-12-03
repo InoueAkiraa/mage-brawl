@@ -1,0 +1,330 @@
+{
+ "id": "traps",
+ "name": "Santuário das Armadilhas",
+ "order": 5,
+ "desc": "Oito obeliscos elementais lançam magias em quem chega perto. Eles brilham antes de disparar.",
+ "radius": 28,
+ "killY": -14,
+ "floors": [
+  {
+   "shape": "cyl",
+   "x": 0,
+   "z": 0,
+   "r": 28
+  }
+ ],
+ "traps": [
+  {
+   "id": "s0",
+   "spell": "fire",
+   "mode": "aim",
+   "every": 3.5,
+   "range": 20,
+   "power": 0.7
+  },
+  {
+   "id": "s1",
+   "spell": "water_wave",
+   "mode": "aim",
+   "every": 5.0,
+   "range": 20,
+   "power": 0.7
+  },
+  {
+   "id": "s2",
+   "spell": "thunder_storm",
+   "mode": "aim",
+   "every": 7.0,
+   "range": 20,
+   "power": 0.7
+  },
+  {
+   "id": "s3",
+   "spell": "rock_quake",
+   "mode": "nova",
+   "every": 4.5,
+   "range": 20,
+   "power": 0.7
+  },
+  {
+   "id": "s4",
+   "spell": "ice_nova",
+   "mode": "nova",
+   "every": 4.0,
+   "range": 20,
+   "power": 0.7
+  },
+  {
+   "id": "s5",
+   "spell": "gravity_mass",
+   "mode": "aim",
+   "every": 7.5,
+   "range": 20,
+   "power": 0.7
+  },
+  {
+   "id": "s6",
+   "spell": "wind_gust",
+   "mode": "aim",
+   "every": 4.5,
+   "range": 20,
+   "power": 0.7
+  },
+  {
+   "id": "s7",
+   "spell": "light_lance",
+   "mode": "aim",
+   "every": 5.5,
+   "range": 20,
+   "power": 0.7
+  }
+ ],
+ "spawns": [
+  [
+   22.0,
+   0.2,
+   0.0
+  ],
+  [
+   0.0,
+   0.2,
+   22.0
+  ],
+  [
+   -22.0,
+   0.2,
+   0.0
+  ],
+  [
+   -0.0,
+   0.2,
+   -22.0
+  ]
+ ],
+ "structures": [
+  {
+   "id": "s0",
+   "kind": "obelisk",
+   "shape": "cyl",
+   "x": 14.78,
+   "z": 6.12,
+   "h": 2.8,
+   "hp": 9999,
+   "r": 0.9,
+   "fixed": true,
+   "spell": "fire"
+  },
+  {
+   "id": "s1",
+   "kind": "obelisk",
+   "shape": "cyl",
+   "x": 6.12,
+   "z": 14.78,
+   "h": 2.8,
+   "hp": 9999,
+   "r": 0.9,
+   "fixed": true,
+   "spell": "water_wave"
+  },
+  {
+   "id": "s2",
+   "kind": "obelisk",
+   "shape": "cyl",
+   "x": -6.12,
+   "z": 14.78,
+   "h": 2.8,
+   "hp": 9999,
+   "r": 0.9,
+   "fixed": true,
+   "spell": "thunder_storm"
+  },
+  {
+   "id": "s3",
+   "kind": "obelisk",
+   "shape": "cyl",
+   "x": -14.78,
+   "z": 6.12,
+   "h": 2.8,
+   "hp": 9999,
+   "r": 0.9,
+   "fixed": true,
+   "spell": "rock_quake"
+  },
+  {
+   "id": "s4",
+   "kind": "obelisk",
+   "shape": "cyl",
+   "x": -14.78,
+   "z": -6.12,
+   "h": 2.8,
+   "hp": 9999,
+   "r": 0.9,
+   "fixed": true,
+   "spell": "ice_nova"
+  },
+  {
+   "id": "s5",
+   "kind": "obelisk",
+   "shape": "cyl",
+   "x": -6.12,
+   "z": -14.78,
+   "h": 2.8,
+   "hp": 9999,
+   "r": 0.9,
+   "fixed": true,
+   "spell": "gravity_mass"
+  },
+  {
+   "id": "s6",
+   "kind": "obelisk",
+   "shape": "cyl",
+   "x": 6.12,
+   "z": -14.78,
+   "h": 2.8,
+   "hp": 9999,
+   "r": 0.9,
+   "fixed": true,
+   "spell": "wind_gust"
+  },
+  {
+   "id": "s7",
+   "kind": "obelisk",
+   "shape": "cyl",
+   "x": 14.78,
+   "z": -6.12,
+   "h": 2.8,
+   "hp": 9999,
+   "r": 0.9,
+   "fixed": true,
+   "spell": "light_lance"
+  },
+  {
+   "id": "s8",
+   "kind": "wall",
+   "shape": "box",
+   "x": 6.01,
+   "z": 6.01,
+   "h": 2.6,
+   "hp": 160,
+   "w": 4.5,
+   "d": 1.0,
+   "ry": 0.79
+  },
+  {
+   "id": "s9",
+   "kind": "column",
+   "shape": "cyl",
+   "x": 16.62,
+   "z": 16.62,
+   "h": 4.0,
+   "hp": 110,
+   "r": 0.9
+  },
+  {
+   "id": "s10",
+   "kind": "wall",
+   "shape": "box",
+   "x": -6.01,
+   "z": 6.01,
+   "h": 2.6,
+   "hp": 160,
+   "w": 4.5,
+   "d": 1.0,
+   "ry": -0.79
+  },
+  {
+   "id": "s11",
+   "kind": "column",
+   "shape": "cyl",
+   "x": -16.62,
+   "z": 16.62,
+   "h": 4.0,
+   "hp": 110,
+   "r": 0.9
+  },
+  {
+   "id": "s12",
+   "kind": "wall",
+   "shape": "box",
+   "x": -6.01,
+   "z": -6.01,
+   "h": 2.6,
+   "hp": 160,
+   "w": 4.5,
+   "d": 1.0,
+   "ry": -2.36
+  },
+  {
+   "id": "s13",
+   "kind": "column",
+   "shape": "cyl",
+   "x": -16.62,
+   "z": -16.62,
+   "h": 4.0,
+   "hp": 110,
+   "r": 0.9
+  },
+  {
+   "id": "s14",
+   "kind": "wall",
+   "shape": "box",
+   "x": 6.01,
+   "z": -6.01,
+   "h": 2.6,
+   "hp": 160,
+   "w": 4.5,
+   "d": 1.0,
+   "ry": -3.93
+  },
+  {
+   "id": "s15",
+   "kind": "column",
+   "shape": "cyl",
+   "x": 16.62,
+   "z": -16.62,
+   "h": 4.0,
+   "hp": 110,
+   "r": 0.9
+  },
+  {
+   "id": "s16",
+   "kind": "crystal",
+   "shape": "cyl",
+   "x": 11.0,
+   "z": 0.0,
+   "h": 2.6,
+   "hp": 40,
+   "r": 0.8
+  },
+  {
+   "id": "s17",
+   "kind": "crystal",
+   "shape": "cyl",
+   "x": -11.0,
+   "z": 0.0,
+   "h": 2.6,
+   "hp": 40,
+   "r": 0.8
+  }
+ ],
+ "theme": {
+  "skyTop": "120a24",
+  "skyHorizon": "7a4bd6",
+  "groundHorizon": "3a2466",
+  "groundBottom": "07040f",
+  "fog": "4a2f7a",
+  "fogDensity": 0.008,
+  "sun": "e8d6ff",
+  "sunEnergy": 1.1,
+  "rim": "ff9ae6",
+  "ambient": 0.55,
+  "stoneA": "5e5770",
+  "stoneB": "433d54",
+  "rune": "ffcf6b",
+  "rock": "2f2840",
+  "skyRock": "3a3150",
+  "skyRockTop": "5a4a7a",
+  "below": "none",
+  "fx": "motes"
+ }
+}
