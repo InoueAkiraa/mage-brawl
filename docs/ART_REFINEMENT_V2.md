@@ -25,6 +25,8 @@ Materiais e cenas em cache compartilhados, GLBs com LOD e malha de sombra gerado
 - `python3 tools/art_pipeline/pipeline.py validate` — PASS, manifesto, dimensões, UVs, triângulos e formatos.
 - `python3 tools/art_pipeline/pipeline.py check-game` — PASS, import, regressão das seis arenas, modelos/estrutura, física/destruição/restauração, mago, 24 feitiços/5 zonas, UI e TypeScript.
 - `npm --prefix server test` — PASS, smoke real do servidor (bot, destruição, habilidades e arenas).
-- `godot --headless --path client res://tests/gameplay_probe.tscn` com servidor local — PASS: partida real, quatro magos (jogador + três bots), impactos, dano e destruição. A execução verbose confirmou avisos de encerramento na camada Room do SDK Colyseus; o teste funcional retorna zero.
+- `godot --headless --path client res://tests/gameplay_probe.tscn` com servidor local — PASS: partida real, quatro magos (jogador + três bots), impactos, dano e destruição. A execução verbose confirmou avisos de encerramento na camada Room do SDK Colyseus; o teste funcional retorna zero. O mesmo probe rodou com renderer gráfico Mobile e capturou `gameplay.png` em combate real: 63 impactos, 51 acertos, duas estruturas destruídas e um abate (varia a cada partida).
+
+O review gráfico das seis arenas, do mago/estátua, do menu e dos dois estágios de efeitos elementais salvou as imagens com sucesso e retornou código zero.
 
 Para reproduzir as imagens do jogo, usar os comandos de revisão do [ART_PIPELINE.md](ART_PIPELINE.md). As capturas são artefatos locais em `art-review/refined-final/`; não são arquivos de runtime nem devem ser commitadas como assets. O commit desta revisão é local na branch `art/citadel-vertical-slice`. Dados compartilhados e servidor não foram alterados. Publicação/fork do histórico segue a restrição registrada em [ASSET_LICENSES.md](ASSET_LICENSES.md).
