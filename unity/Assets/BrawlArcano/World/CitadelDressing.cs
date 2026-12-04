@@ -65,19 +65,15 @@ namespace BrawlArcano.World {
                     torch.transform.SetParent(cover.middle?cover.middle:root,true);
                 }
             }else if(s.kind=="tower"){
-                // Tall, narrow fluted / decorated buttresses reinforce the silhouette of the
-                // observatory without altering its original collision cylinder.
-                for(int i=0;i<4;i++){
-                    float a=i*Mathf.PI*.5f+.15f;var p=new Vector3(Mathf.Sin(a)*2.75f,.12f,Mathf.Cos(a)*2.75f);
-                    var support=Place("lib_kay_pillar_decorated",root,p,new Vector3(.70f,5.65f,.68f),a*Mathf.Rad2Deg,true,true);
-                    support.transform.SetParent(cover.middle?cover.middle:root,true);
-                    var banner=Place("lib_kay_banner_thin_blue",root,p+new Vector3(Mathf.Sin(a)*.40f,3.55f,Mathf.Cos(a)*.40f),new Vector3(.64f,2.30f,.12f),a*Mathf.Rad2Deg,true);
-                    banner.transform.SetParent(cover.middle?cover.middle:root,true);
-                    // Large sconces on the tower are placed on the existing envelope,
-                    // not separate invisible cover. Only two use real shadowless lights.
-                    var torch=Place("lib_kay_torch_mounted",root,p+new Vector3(Mathf.Sin(a)*.43f,2.14f,Mathf.Cos(a)*.43f),new Vector3(.42f,.96f,.29f),a*Mathf.Rad2Deg,true);
-                    Lantern(torch.transform,new Vector3(0,.60f,.09f),i<2);
-                    torch.transform.SetParent(cover.lower?cover.lower:root,true);
+                // The hero mesh includes carved pilasters and real bronze lantern
+                // cages. No duplicate imported ornaments covering its silhouette.
+                // Two shadowless warm accents illuminate the nearest portal faces.
+                for(int i=0;i<2;i++){
+                    float a=(i==0?Mathf.PI*.25f:Mathf.PI*1.25f);
+                    var g=new GameObject("Observatory lantern bounce");g.transform.SetParent(root,false);
+                    g.transform.localPosition=new Vector3(Mathf.Sin(a)*3.45f,3.65f,Mathf.Cos(a)*3.45f);
+                    var l=g.AddComponent<Light>();l.type=LightType.Point;l.color=new Color(1f,.59f,.23f);l.range=4.1f;l.intensity=2.05f;l.shadows=LightShadows.None;
+                    g.transform.SetParent(cover.middle?cover.middle:root,true);
                 }
             }else if(s.kind=="shrine"||s.kind=="reliquary"){
                 var c=Place("lib_kay_candle_triple",root,new Vector3(w*.25f,s.h*.40f,-d*.42f),new Vector3(.29f,.39f,.28f),0,true);

@@ -1,0 +1,31 @@
+# Critérios de fidelidade visual — Brawl Arcano
+
+**Objetivo do usuário:** os modelos, ambientes, texturas, iluminação e efeitos em 3D devem seguir as pranchas como alvo máximo de qualidade, usando recursos existentes de artistas e adaptações autorais onde isso for mais eficiente. A referência é o resultado visual de ambiente, não um modelo proprietário a copiar. A meta de 100% é cobrir todos os requisitos visuais verificáveis da prancha; a pintura e a cena 3D têm câmeras/iluminação diferentes, portanto não usar uma porcentagem de similaridade de pixels como prova.
+
+## Gate de qualidade por mapa
+
+1. **Silhueta**: o ponto focal, arquitetura, escala e linguagem de formas correspondem à prancha; vãos, portais e pilares são geometria real, não textura falsa.
+2. **Composição**: cena de altura do jogador e vista ampla mostram variedade arquitetônica, vegetação/geologia contextual, transições de terreno, distância e profundidade. Não basta uma plataforma plana com props repetidos.
+3. **Material**: PBR e detalhe de pedra/metal/tecido/gelo/lava/terra coerentes com a paleta; UV, chanfros e texturas reais legíveis, sem grade artificial.
+4. **Luz**: céu, neblina, atmosfera, iluminação e emissões próprios do mapa, sem mascarar colisões, bordas ou trajetória das magias. Os mapas ensolarados e sombrios permanecem distintos.
+5. **Efeitos visíveis**: sinais ambientais, emissão e clima servem à composição; feitiços têm antecipação, lançamento, impacto e assinatura reconhecível, com contraste e sem efeitos que escondam a mira.
+6. **Física e interação**: aparência e colisão coincidem; elementos pertencem a estruturas/setores e reagem à destruição conforme a autoridade. Preservar contratos canônicos e identificar variações locais.
+7. **Produção**: origem/licença e hashes; modelos de fato importados, validados/reimportados, limites de triângulos/mapas; teste Unity real, capturas reais e revisão de diferença. Perfil em GPU-alvo é um gate obrigatório.
+8. **Aceite**: comparar as capturas com a prancha (altura do jogador, detalhe e vista geral); corrigir diferenças relevantes. Não declarar fidelidade completa só por adicionar assets, compilar ou gerar uma bela imagem.
+
+## Mapa de arte (prancha dos seis ambientes)
+
+| Arena | Elementos da referência indispensáveis | Estado |
+|---|---|---|
+| Cidadela | Observatório astronômico com fachada monumental dourada, coroa com cristal turquesa, estátuas e arcadas; piso de pedra roxa/âmbar, juntas naturais, inlay astral, degradação real, escarpas e raízes, pôr do sol. | Iterações reais de terreno, kitbash e hero; refinar estatuária, vegetação/grandes patamares, escala da arquitetura e silhueta. |
+| Geleira Partida | Montanhas nevadas, gelo estratificado, fendas reais entre plataformas, arcos partidos com cristal azul, neve sobre pedra e luz fria solar. | Prefab funcional base; direção e materiais próprios pendentes de revisão visual. |
+| Templo Vulcânico | Rocha basáltica irregular, falhas incandescentes e lava, templo/portal monumental em bronze escuro, tochas/brasas, montanhas e cinzas. | Prefab base; geologia, céu, VFX e materiais pendentes. |
+| Ruínas no Céu | Plataformas antigas separadas, rampas/escadas onde a física permite, pontes móveis, pilares e arcos em terraço solar, gramíneas, nuvens embaixo. | Prefab base com plataformas; kitbash e revisão visual pendentes. |
+| Floresta Arcana | Uma grande árvore/raízes estruturantes e vegetação em níveis, ruínas de musgo, copa, luz filtrada, pedra e solo natural, partículas/fireflies e cristais. | Prefab base; biblioteca de raízes/vegetação existente como insumo. |
+| Santuário das Armadilhas | Claustro sombrio, obeliscos/portal roxo, piso de cantaria com desenho de armadilhas legível, lâmpadas/névoa/torres, contraste âmbar-violeta. | Prefab base; ambiente visual/armadilhas pendentes da revisão. |
+
+Prancha: [seis mapas](../reference/six-arena-mood-sheet.png), [construção](../reference/citadel-construction-sheet.png), [chão](../reference/citadel-ground-production-sheet.png).
+
+## Fluxo
+
+Usar as bibliotecas CC0 já baixadas, buscar recursos adicionais somente quando faltarem formas ou materiais, adaptar no Blender, gerar ou esculpir os elementos exclusivos necessários. Fazer cada mapa efetivamente acessível no treino Unity e capturável com revisão repetível, com a mesma autoridade e testes. Priorizar a conclusão do visual de todos os mapas antes de dispersar para adições de quantidade; depois aprofundar as diferenças de arte remanescentes.

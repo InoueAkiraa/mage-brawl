@@ -156,7 +156,9 @@ namespace BrawlArcano.EditorTools {
             LibraryLit("LibraryRockSurface","library_rocksurface","#c8b9ba",.70f);
             LibraryLit("LibraryKayAtlas","library_kayatlas","#e5d2b7",.0f);
             Lit("Sandstone","#dcd4d4","sandstone");Lit("StoneLight","#faefe3","sandstone");Lit("StoneDark","#abadb8","sandstone");
-            Lit("CitadelPaving","#dfd4cf","citadel_paving");Lit("CitadelPavingWarm","#edcfb7","citadel_paving");Lit("Mortar","#92816e","sandstone");Lit("CitadelRock","#9290a0","slate");Lit("CitadelMoss","#a8ad75","moss");
+            Lit("CitadelPaving","#e4d0df","hero_paving");Lit("CitadelPavingWarm","#eddbc7","hero_paving");
+            Lit("CitadelAshlar","#e8dabf","hero_ashlar");Lit("CitadelTrim","#fff0d6","hero_ashlar");Lit("CitadelRecess","#ada9b5","hero_ashlar");
+            foreach(var entry in materials.Where(x=>x.key=="CitadelPaving"||x.key=="CitadelPavingWarm"||x.key=="CitadelAshlar"||x.key=="CitadelTrim"||x.key=="CitadelRecess")){entry.material.SetFloat("_BumpScale",.77f);EditorUtility.SetDirty(entry.material);}Lit("Mortar","#92816e","sandstone");Lit("CitadelRock","#9290a0","slate");Lit("CitadelMoss","#a8ad75","moss");
             Lit("Slate","#c4c7d6","slate");Lit("Flagstone","#e5d8d0","flagstone");Lit("Bronze","#ffffff","bronze",.65f);
             Lit("Patina","#85ccb8","bronze",.5f);Lit("Iron","#46505c","",.65f,.35f);Lit("Wood","#ffffff","wood");
             Lit("Cloth","#ffffff","cloth");Lit("TeamCloth","#a097a2","robe");Lit("TeamTrim","#d3c09e","robe");

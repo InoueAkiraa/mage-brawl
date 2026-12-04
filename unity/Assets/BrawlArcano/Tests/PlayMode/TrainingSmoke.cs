@@ -116,4 +116,23 @@ public sealed class TrainingSmoke {
         owner.Restore();Assert.That(root.activeSelf,Is.True);
         session.BackToLobby();yield return null;
     }
+    [UnityTest] public IEnumerator ObservatoryCrownAndInlayFollowDestruction(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var session=Object.FindAnyObjectByType<TrainingSession>();
+        session.ReviewControlled=true;session.Begin(GameData.Elements,session.catalog.presets[0].ultimate);
+        yield return new WaitForFixedUpdate();
+        var hero=session.Arena.structures.First(s=>s.spec.kind=="tower");
+        Assert.That(hero.instrument.gameObject.activeInHierarchy,Is.True);
+        Assert.That(hero.instrument.GetComponent<CrownAmbience>(),Is.Not.Null);
+        session.Magic.DamageStructure(hero,hero.Hp*.65f,session.catalog.Spell("fire"),session.Local,session.Clock);
+        Assert.That(hero.instrument.gameObject.activeSelf,Is.False);
+        hero.ApplyHp(hero.spec.hp,session.Clock,Color.clear);
+        Assert.That(hero.instrument.gameObject.activeSelf,Is.True);
+        var tile=session.Arena.terrain.First(t=>!t.reinforced&&t.stages[0].GetIndexCount(5)>0);
+        var before=tile.stages[0].GetIndexCount(5);
+        Assert.That(tile.stages[2].GetIndexCount(5),Is.LessThanOrEqualTo(before));
+        tile.Damage(200,session.Clock);Assert.That(tile.surface.gameObject.activeSelf,Is.False);
+        tile.Restore();Assert.That(tile.surface.sharedMesh,Is.EqualTo(tile.stages[0]));
+        session.BackToLobby();yield return null;
+    }
 }

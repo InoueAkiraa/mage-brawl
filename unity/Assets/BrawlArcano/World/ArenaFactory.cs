@@ -44,7 +44,7 @@ namespace BrawlArcano.World {
             var after=BoundsInRoot(model,parent);model.transform.localPosition-=new Vector3(after.center.x,after.min.y,after.center.z);
             return model;
         }
-        public static StructureView CreateStructure(StructureSpec spec,ArtCatalog art,Transform parent,bool temporary=false)
+        public static StructureView CreateStructure(StructureSpec spec,ArtCatalog art,Transform parent,bool temporary=false,bool citadel=false)
         {
             var root=Child(spec.id+" · "+spec.kind,parent);root.transform.localPosition=new Vector3(spec.x,spec.y,spec.z);
             root.transform.localRotation=Quaternion.Euler(0,spec.ry*Mathf.Rad2Deg,0);
@@ -57,10 +57,13 @@ namespace BrawlArcano.World {
                     shard.transform.localRotation=Quaternion.Euler(0,15*(i%2),8*(i-2));
                 }
             }else{
-                Fit(art,art.Model("damage_"+spec.kind)?"damage_"+spec.kind:spec.kind,visual.transform,size);
+                string key=citadel&&spec.kind=="tower"?"hero_observatory":art.Model("damage_"+spec.kind)?"damage_"+spec.kind:spec.kind;
+                Fit(art,key,visual.transform,size);
                 if(spec.kind=="tower"){
                     var instrument=Child("Celestial instrument",visual.transform);instrument.transform.localPosition=Vector3.up*spec.h;
-                    Fit(art,"tower_orrery",instrument.transform,new Vector3(6.0f,3.05f,6.0f));instrument.AddComponent<IdleOrbit>().degreesPerSecond=7;
+                    Fit(art,citadel?"hero_orrery":"tower_orrery",instrument.transform,citadel?new Vector3(6.0f,3.85f,6.0f):new Vector3(6.0f,3.05f,6.0f));
+                    instrument.AddComponent<IdleOrbit>().degreesPerSecond=citadel?4:7;
+                    if(citadel)CrownAmbience.Configure(instrument.transform,art);
                 }
             }
             Collider collider;
@@ -111,7 +114,7 @@ namespace BrawlArcano.World {
                     placed=JsonUtility.FromJson<StructureSpec>(JsonUtility.ToJson(s));
                     placed.y+=(s.kind=="tower"?CitadelTerrace.Top:CitadelTerrain.Height(s.x,s.z))-.04f;
                 }
-                var cover=CreateStructure(placed,art,structuresRoot.transform);
+                var cover=CreateStructure(placed,art,structuresRoot.transform,citadel:spec.id=="island");
                 if(spec.id=="island"&&s.kind!="crystal"){
                     var foot=Child("Embedded rubble and mortar foundation",cover.visual);
                     var w=s.shape=="cyl"?s.r*2:s.w;var d=s.shape=="cyl"?s.r*2:s.d;

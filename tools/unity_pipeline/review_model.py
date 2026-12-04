@@ -16,7 +16,7 @@ def main(model,output,texture_dir=None):
     # Reconnect named, shared source PBR maps for review in Blender.
     mapping={"Sandstone":"sandstone","StoneLight":"sandstone","StoneDark":"sandstone","Slate":"slate",
              "Bronze":"bronze","Patina":"bronze","Wood":"wood","Leather":"wood","TeamCloth":"robe","TeamTrim":"robe",
-             "Cloth":"cloth","Basalt":"slate","Bark":"wood","Moss":"moss","Leaf":"moss","LeafDark":"moss"}
+             "CitadelAshlar":"hero_ashlar","CitadelTrim":"hero_ashlar","CitadelRecess":"hero_ashlar","Cloth":"cloth","Basalt":"slate","Bark":"wood","Moss":"moss","Leaf":"moss","LeafDark":"moss"}
     for mat in bpy.data.materials:
         folder=Path(texture_dir) if texture_dir else None
         key=mapping.get(mat.name)
@@ -31,7 +31,7 @@ def main(model,output,texture_dir=None):
             if suffix=="albedo":
                 mix=nodes.new("ShaderNodeMixRGB");mix.blend_type="MULTIPLY";mix.inputs[0].default_value=1
                 tint={"TeamCloth":(.34,.23,.36,1),"TeamTrim":(.63,.49,.33,1),"StoneDark":(.67,.68,.72,1),
-                      "Slate":(.77,.78,.84,1),"Sandstone":(.86,.83,.83,1),"Patina":(.52,.80,.72,1)}.get(mat.name,(1,1,1,1))
+                      "Slate":(.77,.78,.84,1),"Sandstone":(.86,.83,.83,1),"Patina":(.52,.80,.72,1),"CitadelAshlar":(.90,.85,.78,1),"CitadelTrim":(1,.96,.86,1),"CitadelRecess":(.67,.66,.74,1)}.get(mat.name,(1,1,1,1))
                 mix.inputs[2].default_value=tint;links.new(n.outputs["Color"],mix.inputs[1]);links.new(mix.outputs[0],bs.inputs["Base Color"])
             elif suffix=="roughness":
                 n.image.colorspace_settings.name="Non-Color";links.new(n.outputs["Color"],bs.inputs["Roughness"])

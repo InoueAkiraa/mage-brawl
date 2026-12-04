@@ -2423,6 +2423,207 @@
       "roundtrip": "pass"
     },
     {
+      "source": "tools/unity_pipeline/hero_observatory.py",
+      "source_sha256": "6ddb3f95f8632de1c0f4b8b18ad4ef1a92d50f950e5e4452f5edd444ad8131ca",
+      "output": "Models/hero_observatory.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original concept-led hero architecture; Blender geometry",
+      "concept_sha256": "e5a71e63ac7375a3efa8d326e56e535df4103d0979278c20d7c025e2121e1fe1",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "triangles": 29332,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "Amber",
+        "Bronze",
+        "CitadelAshlar",
+        "CitadelRecess",
+        "CitadelTrim",
+        "DarkTeal",
+        "Iron",
+        "Patina",
+        "Rune"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/hero_observatory.py",
+      "source_sha256": "6ddb3f95f8632de1c0f4b8b18ad4ef1a92d50f950e5e4452f5edd444ad8131ca",
+      "output": "Models/hero_orrery.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original concept-led hero architecture; Blender geometry",
+      "concept_sha256": "e5a71e63ac7375a3efa8d326e56e535df4103d0979278c20d7c025e2121e1fe1",
+      "groups": [
+        "AstralCrown"
+      ],
+      "triangles": 2476,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "Bronze",
+        "Crystal",
+        "Patina"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/hero_materials.py",
+      "source_sha256": "e1ceed395a10bf24cd3010f1bc7ba863b6a2742cf05501e42aa055bfbd09dd24",
+      "output": "Textures/hero_paving_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Generated weathered tileable mineral material, original sandstone/slate and Poly Haven CC0 scan details",
+      "original_project_dependencies": [
+        {
+          "source": "client/assets/art/citadel/textures/sandstone_albedo.png",
+          "sha256": "fb526e506858522fe24ccf7796c179b58d86a0057b43aca7088533b6afe2dcf3"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/slate_albedo.png",
+          "sha256": "4dd6091544094ca54854d2e45313a35b3984c9db7a79a829efd4950d1278f778"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_albedo.png",
+          "sha256": "c6438919866a641b415f67eb6199b2df53ca85e9099f23ec147cb80ae1249ed4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_normal.png",
+          "sha256": "0d393eeb49b3f9fae92fa8e2d98d59d0d164536f994fcc3de333fd6fbedfd4de"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/hero_materials.py",
+      "source_sha256": "e1ceed395a10bf24cd3010f1bc7ba863b6a2742cf05501e42aa055bfbd09dd24",
+      "output": "Textures/hero_paving_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Generated weathered tileable mineral material, original sandstone/slate and Poly Haven CC0 scan details",
+      "original_project_dependencies": [
+        {
+          "source": "client/assets/art/citadel/textures/sandstone_albedo.png",
+          "sha256": "fb526e506858522fe24ccf7796c179b58d86a0057b43aca7088533b6afe2dcf3"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/slate_albedo.png",
+          "sha256": "4dd6091544094ca54854d2e45313a35b3984c9db7a79a829efd4950d1278f778"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_albedo.png",
+          "sha256": "c6438919866a641b415f67eb6199b2df53ca85e9099f23ec147cb80ae1249ed4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_normal.png",
+          "sha256": "0d393eeb49b3f9fae92fa8e2d98d59d0d164536f994fcc3de333fd6fbedfd4de"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/hero_materials.py",
+      "source_sha256": "e1ceed395a10bf24cd3010f1bc7ba863b6a2742cf05501e42aa055bfbd09dd24",
+      "output": "Textures/hero_paving_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Generated weathered tileable mineral material, original sandstone/slate and Poly Haven CC0 scan details",
+      "original_project_dependencies": [
+        {
+          "source": "client/assets/art/citadel/textures/sandstone_albedo.png",
+          "sha256": "fb526e506858522fe24ccf7796c179b58d86a0057b43aca7088533b6afe2dcf3"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/slate_albedo.png",
+          "sha256": "4dd6091544094ca54854d2e45313a35b3984c9db7a79a829efd4950d1278f778"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_albedo.png",
+          "sha256": "c6438919866a641b415f67eb6199b2df53ca85e9099f23ec147cb80ae1249ed4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_normal.png",
+          "sha256": "0d393eeb49b3f9fae92fa8e2d98d59d0d164536f994fcc3de333fd6fbedfd4de"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/hero_materials.py",
+      "source_sha256": "e1ceed395a10bf24cd3010f1bc7ba863b6a2742cf05501e42aa055bfbd09dd24",
+      "output": "Textures/hero_ashlar_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Generated weathered tileable mineral material, original sandstone/slate and Poly Haven CC0 scan details",
+      "original_project_dependencies": [
+        {
+          "source": "client/assets/art/citadel/textures/sandstone_albedo.png",
+          "sha256": "fb526e506858522fe24ccf7796c179b58d86a0057b43aca7088533b6afe2dcf3"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/slate_albedo.png",
+          "sha256": "4dd6091544094ca54854d2e45313a35b3984c9db7a79a829efd4950d1278f778"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_masonry_albedo.png",
+          "sha256": "b86cdd40b0ae94e0f6e336f7fb44379defc1bc6922109956dc3a097ef0300805"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_normal.png",
+          "sha256": "0d393eeb49b3f9fae92fa8e2d98d59d0d164536f994fcc3de333fd6fbedfd4de"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/hero_materials.py",
+      "source_sha256": "e1ceed395a10bf24cd3010f1bc7ba863b6a2742cf05501e42aa055bfbd09dd24",
+      "output": "Textures/hero_ashlar_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Generated weathered tileable mineral material, original sandstone/slate and Poly Haven CC0 scan details",
+      "original_project_dependencies": [
+        {
+          "source": "client/assets/art/citadel/textures/sandstone_albedo.png",
+          "sha256": "fb526e506858522fe24ccf7796c179b58d86a0057b43aca7088533b6afe2dcf3"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/slate_albedo.png",
+          "sha256": "4dd6091544094ca54854d2e45313a35b3984c9db7a79a829efd4950d1278f778"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_masonry_albedo.png",
+          "sha256": "b86cdd40b0ae94e0f6e336f7fb44379defc1bc6922109956dc3a097ef0300805"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_normal.png",
+          "sha256": "0d393eeb49b3f9fae92fa8e2d98d59d0d164536f994fcc3de333fd6fbedfd4de"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/hero_materials.py",
+      "source_sha256": "e1ceed395a10bf24cd3010f1bc7ba863b6a2742cf05501e42aa055bfbd09dd24",
+      "output": "Textures/hero_ashlar_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Generated weathered tileable mineral material, original sandstone/slate and Poly Haven CC0 scan details",
+      "original_project_dependencies": [
+        {
+          "source": "client/assets/art/citadel/textures/sandstone_albedo.png",
+          "sha256": "fb526e506858522fe24ccf7796c179b58d86a0057b43aca7088533b6afe2dcf3"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/slate_albedo.png",
+          "sha256": "4dd6091544094ca54854d2e45313a35b3984c9db7a79a829efd4950d1278f778"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_masonry_albedo.png",
+          "sha256": "b86cdd40b0ae94e0f6e336f7fb44379defc1bc6922109956dc3a097ef0300805"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_normal.png",
+          "sha256": "0d393eeb49b3f9fae92fa8e2d98d59d0d164536f994fcc3de333fd6fbedfd4de"
+        }
+      ]
+    },
+    {
       "source": "tools/unity_pipeline/third_party/polyhaven-stone-floor/stone_floor_diff_1k.jpg",
       "source_sha256": "e97eb20c1b7379a0326074991bdd3cb6a15a0af399bb6798a7f814051e0937e7",
       "output": "Textures/citadel_paving_albedo.png",

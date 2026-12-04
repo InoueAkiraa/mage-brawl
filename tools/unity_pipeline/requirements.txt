@@ -1,2 +1,4 @@
 # WebP -> PNG, roughness -> URP metallic/smoothness channel conversion, image verification.
 Pillow==13.0.0
+# Periodic mineral noise, normal map recomposition.
+numpy==2.3.5

@@ -113,6 +113,30 @@ def prepare():
                 "origin":"Original Blender procedural architecture; citadel-construction-sheet.png",
                 "concept_sha256":sha(ROOT/"docs/reference/citadel-construction-sheet.png"),
                 **{k:v for k,v in row.items() if k!="output"}})
+        # Hero model and crown: directly drawn from the approved production sheet.
+        hero=ROOT/"tools/unity_pipeline/hero_observatory.py"
+        checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",hero,"--",stage/"Models",REVIEW/"hero-observatory.json"],stdout=(REVIEW/"hero-observatory.log").open("w"),stderr=subprocess.STDOUT)
+        for row in read(REVIEW/"hero-observatory.json"):
+            dst="Models/"+row["output"]
+            records.append({"source":hero.relative_to(ROOT).as_posix(),"source_sha256":sha(hero),
+                "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project",
+                "origin":"Original concept-led hero architecture; Blender geometry",
+                "concept_sha256":sha(ROOT/"docs/reference/citadel-construction-sheet.png"),
+                **{k:v for k,v in row.items() if k!="output"}})
+        # Source-based seamless mineral materials: original art + CC0 scan detail.
+        material_script=ROOT/"tools/unity_pipeline/hero_materials.py"
+        checkrun([sys.executable,material_script,stage/"Textures"])
+        lib=ROOT/"tools/unity_pipeline/third_party/environment-library/Textures"
+        for key in ("hero_paving","hero_ashlar"):
+            dependencies=[base/"textures/sandstone_albedo.png",base/"textures/slate_albedo.png",
+                lib/("library_rocksurface_albedo.png" if key=="hero_paving" else "library_masonry_albedo.png"),
+                lib/"library_rocksurface_normal.png"]
+            for suffix in ("albedo","normal","metallicsmooth"):
+                dst="Textures/"+key+"_"+suffix+".png"
+                records.append({"source":material_script.relative_to(ROOT).as_posix(),"source_sha256":sha(material_script),
+                    "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project with CC0 inputs",
+                    "origin":"Generated weathered tileable mineral material, original sandstone/slate and Poly Haven CC0 scan details",
+                    "original_project_dependencies":[{"source":f.relative_to(ROOT).as_posix(),"sha256":sha(f)} for f in dependencies]})
         # CC0 scanned microdetail, controlled palette: retained source maps with direct provenance.
         cc0=ROOT/"tools/unity_pipeline/third_party/polyhaven-stone-floor"
         def stone_albedo(src,dst):

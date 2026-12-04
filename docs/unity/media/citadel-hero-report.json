@@ -1,0 +1,65 @@
+{
+  "reference": {
+    "mode": "reference",
+    "renderer": "OpenGLCore",
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "width": 1280,
+    "height": 720,
+    "frames": 90,
+    "medianMs": 206.5085906982422,
+    "p90Ms": 231.0926971435547,
+    "p99Ms": 352.4737854003906,
+    "screenshot": "citadel-hero-reference.webp"
+  },
+  "combat": {
+    "mode": "combat",
+    "renderer": "OpenGLCore",
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "width": 1280,
+    "height": 720,
+    "frames": 90,
+    "medianMs": 236.58416748046875,
+    "p90Ms": 259.1437683105469,
+    "p99Ms": 277.3141784667969,
+    "screenshot": "citadel-hero-combat.webp"
+  },
+  "overview": {
+    "mode": "overview",
+    "renderer": "OpenGLCore",
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "width": 1280,
+    "height": 720,
+    "frames": 90,
+    "medianMs": 194.70018005371094,
+    "p90Ms": 209.42404174804688,
+    "p99Ms": 273.74322509765625,
+    "screenshot": "citadel-hero-overview.webp"
+  },
+  "destruction": {
+    "mode": "destruction",
+    "renderer": "OpenGLCore",
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "width": 1280,
+    "height": 720,
+    "frames": 90,
+    "medianMs": 197.64112854003906,
+    "p90Ms": 220.4150848388672,
+    "p99Ms": 238.61630249023438,
+    "screenshot": "citadel-hero-destruction.webp"
+  },
+  "elements": {
+    "confirmed": [
+      "fire",
+      "water",
+      "thunder",
+      "rock",
+      "ice",
+      "gravity",
+      "wind",
+      "light"
+    ],
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "gallery": "citadel-hero-elements.webp",
+    "source": "real Unity player screenshots"
+  }
+}

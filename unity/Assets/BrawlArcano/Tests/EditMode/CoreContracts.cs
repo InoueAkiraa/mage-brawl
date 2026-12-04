@@ -20,6 +20,12 @@ public sealed class CoreContracts {
         Assert.That(citadel.libraryPlacements,Is.GreaterThan(100));
         var art=AssetDatabase.LoadAssetAtPath<BrawlArcano.Art.ArtCatalog>(ProjectBuilder.Baked+"Data/ArtCatalog.asset");
         Assert.That(art.models.Count(m=>m.key.StartsWith("lib_")),Is.EqualTo(58));
+        Assert.That(art.Model("hero_observatory"),Is.Not.Null);
+        Assert.That(art.Model("hero_orrery"),Is.Not.Null);
+        var hero=citadel.structures.First(s=>s.spec.kind=="tower");
+        Assert.That(hero.instrument.GetComponent<CrownAmbience>(),Is.Not.Null);
+        Assert.That(hero.HasStages,Is.True);
+        Assert.That(citadel.terrain.Count(t=>t.stages[0].subMeshCount==7&&t.stages[0].GetIndexCount(5)>0),Is.GreaterThanOrEqualTo(4),"Brass inlays are actual sector geometry");
         foreach(var obj in citadel.GetComponentsInChildren<Transform>(true).Where(t=>t.name.StartsWith("Library · ")))
             Assert.That(obj.GetComponentsInChildren<Collider>(true).Length,Is.EqualTo(0),"Dressing must not hide collision");
         Assert.That(citadel.terrain.Count(t=>t.reinforced),Is.GreaterThanOrEqualTo(16));

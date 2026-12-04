@@ -82,7 +82,7 @@ namespace BrawlArcano.World {
         sealed class Builder{
             readonly List<Vector3> vertices=new List<Vector3>();
             readonly List<Vector2> uv=new List<Vector2>();
-            readonly List<int>[] indices={new List<int>(),new List<int>(),new List<int>(),new List<int>(),new List<int>()};
+            readonly List<int>[] indices={new List<int>(),new List<int>(),new List<int>(),new List<int>(),new List<int>(),new List<int>(),new List<int>()};
             void Add(Vector3 p,bool wall){vertices.Add(p);uv.Add(wall?new Vector2((p.x+p.z)*.46f,p.y*.54f):new Vector2(p.x*.54f,p.z*.54f));}
             public void Tri(Vector3 a,Vector3 b,Vector3 c,int mat,bool wall=false){
                 if(Vector3.Cross(b-a,c-a).sqrMagnitude<1e-8f)return;
@@ -117,8 +117,73 @@ namespace BrawlArcano.World {
                 m.RecalculateNormals();m.RecalculateTangents();m.RecalculateBounds();return m;
             }
         }
+        struct Stroke{public Vector2 a,b;public float width;public int material;}
+        sealed class Seal{public Vector2 center;public readonly List<Stroke> strokes=new List<Stroke>();}
+        static List<Seal> BuildSeals(){
+            var seals=new List<Seal>();
+            for(int i=0;i<4;i++){
+                float q=i*Mathf.PI*.5f;var c=new Vector2(7.8f*Mathf.Cos(q)-7f*Mathf.Sin(q),7.8f*Mathf.Sin(q)+7f*Mathf.Cos(q));
+                var seal=new Seal{center=c};
+                Vector2 Point(float r,float a)=>c+new Vector2(Mathf.Cos(a),Mathf.Sin(a))*r;
+                void Line(Vector2 a,Vector2 b,float w,int mat)=>seal.strokes.Add(new Stroke{a=a,b=b,width=w,material=mat});
+                for(int k=0;k<64;k++){
+                    float a=k*Mathf.PI*2/64,b=(k+1)*Mathf.PI*2/64;
+                    Line(Point(2.05f,a),Point(2.05f,b),.065f,5);
+                    Line(Point(1.77f,a),Point(1.77f,b),.034f,5);
+                    if(k%4!=0)Line(Point(1.51f,a),Point(1.51f,b),.022f,6);
+                    if(k%4==0)Line(Point(1.78f,a),Point(1.97f,a),.040f,5);
+                }
+                for(int k=0;k<8;k++){
+                    float a=q+k*Mathf.PI*.25f;
+                    Line(Point(k%2==0?1.31f:1.10f,a),Point(.34f,a+Mathf.PI/8),.045f,5);
+                    Line(Point(.34f,a+Mathf.PI/8),Point(k%2==0?1.10f:1.31f,a+Mathf.PI/4),.045f,5);
+                    if(k%2==0)Line(Point(.13f,a),Point(1.31f,a),.022f,6);
+                }
+                for(int k=0;k<20;k++)Line(Point(.25f,k*Mathf.PI*2/20),Point(.25f,(k+1)*Mathf.PI*2/20),.055f,5);
+                seals.Add(seal);
+            }
+            return seals;
+        }
+        static float Cross2(Vector2 a,Vector2 b)=>a.x*b.y-a.y*b.x;
+        static bool Inside(List<Vector2> poly,Vector2 p){
+            bool inside=false;
+            for(int i=0,j=poly.Count-1;i<poly.Count;j=i++){
+                var a=poly[i];var b=poly[j];
+                if((a.y>p.y)!=(b.y>p.y)&&p.x<(b.x-a.x)*(p.y-a.y)/(b.y-a.y)+a.x)inside=!inside;
+            }
+            return inside;
+        }
+        // Clip engraved strokes against the *stone*, not the sector footprint.
+        // Surviving stones retain their portion of the brass/rune inlay; lost
+        // slabs and a collapsed sector cannot leave a floating intact circle.
+        static void DrawSeal(Builder b,List<Vector2> polygon,Vector2 mid,float top,List<Seal> seals){
+            foreach(var seal in seals){
+                if(Vector2.Distance(mid,seal.center)>4.05f)continue;
+                foreach(var line in seal.strokes){
+                    var dir=line.b-line.a;float len=dir.magnitude;if(len<.0001f)continue;
+                    if(Vector2.Distance((line.a+line.b)*.5f,mid)>2.7f)continue;
+                    var cuts=new List<float>{0,1};
+                    for(int i=0;i<polygon.Count;i++){
+                        var a=polygon[i];var e=polygon[(i+1)%polygon.Count]-a;float den=Cross2(dir,e);
+                        if(Mathf.Abs(den)<.00001f)continue;
+                        float t=Cross2(a-line.a,e)/den,u=Cross2(a-line.a,dir)/den;
+                        if(t>0&&t<1&&u>=0&&u<=1)cuts.Add(t);
+                    }
+                    cuts.Sort();
+                    for(int i=0;i<cuts.Count-1;i++){
+                        float t0=cuts[i],t1=cuts[i+1];
+                        if((t1-t0)*len<.027f||!Inside(polygon,line.a+dir*((t0+t1)*.5f)))continue;
+                        var p=line.a+dir*(t0+.004f/len);var q=line.a+dir*(t1-.004f/len);
+                        var side=new Vector2(-dir.y,dir.x).normalized*(line.width*.5f);
+                        // Lift only enough to avoid coplanar flicker with the bevelled slabs.
+                        var pa=V(p-side,top+.014f);var pb=V(p+side,top+.014f);var qa=V(q-side,top+.014f);var qb=V(q+side,top+.014f);
+                        b.Tri(pa,pb,qb,line.material);b.Tri(pa,qb,qa,line.material);
+                    }
+                }
+            }
+        }
         public static TerrainTile[] Create(ArenaSpec spec,ArtCatalog art,Transform parent,Func<string,Mesh,Mesh> save){
-            var list=new List<TerrainTile>();var radius=spec.floors[0].r;
+            var list=new List<TerrainTile>();var radius=spec.floors[0].r;var seals=BuildSeals();
             int count=Mathf.CeilToInt(radius/Sector);
             for(int iz=-count;iz<count;iz++)for(int ix=-count;ix<count;ix++){
                 var rim=new List<Vector2>();
@@ -149,8 +214,16 @@ namespace BrawlArcano.World {
                     // Slab geometry is slightly irregular, not a texture-only illusion.
                     var inner=new List<Vector2>();var edge=new List<Vector2>();
                     for(int k=0;k<p.Count;k++){
-                        float inset=.035f+.032f*Hash(ix*11+salt,iz*13,k+4);
-                        var point=Vector2.Lerp(p[k],mid,inset);edge.Add(point);inner.Add(Vector2.Lerp(point,mid,.055f));
+                        float inset=.027f+.024f*Hash(ix*11+salt,iz*13,k+4);
+                        var point=Vector2.Lerp(p[k],mid,inset);edge.Add(point);inner.Add(Vector2.Lerp(point,mid,.035f));
+                        var next=Vector2.Lerp(p[(k+1)%p.Count],mid,inset);
+                        // A chipped edge along selected long sides (actual geometry, not a random grid).
+                        if(Vector2.Distance(point,next)>1.05f&&Hash(ix*11+salt,iz*13,k+77)>.46f){
+                            var chip=Vector2.Lerp(Vector2.Lerp(point,next,.42f),mid,.055f);
+                            edge.Add(chip);inner.Add(Vector2.Lerp(chip,mid,.038f));
+                            var shoulder=Vector2.Lerp(point,next,.59f);
+                            edge.Add(shoulder);inner.Add(Vector2.Lerp(shoulder,mid,.035f));
+                        }
                     }
                     float top=Bed+.16f+variation*.095f;float chance=Hash(ix*11+salt,iz*13,11);
                     for(int stage=0;stage<3;stage++){
@@ -167,17 +240,23 @@ namespace BrawlArcano.World {
                             continue;
                         }
                         b.PolygonTop(inner,top,material);
+                        DrawSeal(b,inner,mid,top,seals);
                         if(chance>.46f){
                             // Small patches of moss physically follow the bevel seam, not a flat decal sheet.
                             int k=(int)(variation*edge.Count)%edge.Count;int n=(k+1)%edge.Count;
                             var a=Vector2.Lerp(edge[k],edge[n],.19f);var c=Vector2.Lerp(edge[k],edge[n],.56f);
                             var d=Vector2.Lerp(c,mid,.10f);b.Tri(V(a,top+.007f),V(d,top+.007f),V(c,top+.007f),4);
                             // A few low plant blades, all part of the sector mesh, contribute a natural silhouette.
-                            for(int q=0;q<3;q++){
-                                var basePoint=Vector2.Lerp(a,c,(q+.5f)/3);
-                                var tip=V(Vector2.Lerp(basePoint,mid,.10f),top+.075f+q*.025f);
-                                var left=V(basePoint+new Vector2(-.025f,.011f),top);
-                                var right=V(basePoint+new Vector2(.025f,-.011f),top);
+                            // Warm, restrained tufts grow out of protected seams.
+                            int blades=4+Mathf.FloorToInt(chance*4);
+                            for(int q=0;q<blades;q++){
+                                var basePoint=Vector2.Lerp(a,c,(q+.5f)/blades);
+                                float angle=Hash(ix*11+salt,iz*13,q+151)*Mathf.PI*2;
+                                var facing=new Vector2(Mathf.Cos(angle),Mathf.Sin(angle));
+                                var side=new Vector2(-facing.y,facing.x)*.021f;
+                                float h=.10f+.145f*Hash(ix*11+salt,iz*13,q+91);
+                                var tip=V(basePoint+facing*.07f,top+h);
+                                var left=V(basePoint-side,top);var right=V(basePoint+side,top);
                                 b.Tri(left,tip,right,4);b.Tri(right,tip,left,4);
                             }
                         }
@@ -204,7 +283,7 @@ namespace BrawlArcano.World {
                 for(int i=0;i<3;i++)tile.stages[i]=save(name+"_stage"+i,stages[i].Finish(name+"_stage"+i));
                 var display=new GameObject("Layered stone and geology");display.transform.SetParent(root.transform,false);
                 tile.surface=display.AddComponent<MeshFilter>();tile.surface.sharedMesh=tile.stages[0];
-                display.AddComponent<MeshRenderer>().sharedMaterials=new[]{art.Material("CitadelPaving"),art.Material("CitadelPavingWarm"),art.Material("Mortar"),art.Material("LibraryRockSurface"),art.Material("CitadelMoss")};
+                display.AddComponent<MeshRenderer>().sharedMaterials=new[]{art.Material("CitadelPaving"),art.Material("CitadelPavingWarm"),art.Material("Mortar"),art.Material("LibraryRockSurface"),art.Material("CitadelMoss"),art.Material("Bronze"),art.Material("Rune")};
                 tile.collision=root.AddComponent<MeshCollider>();tile.collision.sharedMesh=save(name+"_collision",shape.Finish(name+"_collision"));
                 list.Add(tile);
             }

@@ -97,3 +97,11 @@ A seção anterior documenta a primeira passagem e suas capturas históricas. A 
 - Núcleo C#: 241 asserções aprovadas.
 - Capturas reais 1280×720 e comparação: [ver galeria e relatório atual](ENVIRONMENT_LIBRARY.md#revisão-real-da-segunda-passagem).
 - Software llvmpipe, sem GPU dedicada; não extrapolar FPS-alvo. Áudio e multiplayer final continuam pendências de validação.
+
+## Atualização — terceira passagem da Cidadela
+
+A [terceira passagem](HERO_OBSERVATORY.md) substituiu o observatório por uma fachada autoral com cantaria, cristais, lanterna, rosácea e coroa móvel; adicionou materiais minerais PBR e quatro compassos integrados ao mesmo mesh de destruição. Blender: 29.332 + 2.476 triângulos nesses dois FBX, reimportação validada. Inventário atualizado: 278 entradas (114 modelos, 98 texturas). 228 colocações de biblioteca, 120 setores (28 protegidos), 53 estruturas com estágios; a contagem anterior era histórica.
+
+- Unity 6000.3.30f1: Builder/inspect, 3/3 EditMode, 5/5 PlayMode, build Linux (210.572.516 bytes), 241 asserções do núcleo C#.
+- [Vista da fachada](media/citadel-hero-reference.webp), [destruição](media/citadel-hero-destruction.webp), [oito elementos confirmados](media/citadel-hero-elements.webp) e [JSON da sessão](media/citadel-hero-report.json).
+- Capturas reais em llvmpipe. VFX ainda requer nova passagem artística, especialmente a leitura de impactos em distância; áudio não foi ouvido na nuvem. O aceite de arte, GPU-alvo e demais mapas permanece aberto.
