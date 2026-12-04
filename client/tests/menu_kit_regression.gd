@@ -35,6 +35,27 @@ func _run() -> void:
 		check(visible_rect.encloses(control.get_rect()) or visible_rect.encloses(control.get_global_rect()), "Menu layout outside viewport: %s" % control.name)
 	await get_tree().create_timer(1.1).timeout
 	check(logo.modulate.a > 0.99, "Intro must finish")
+	# Actual built-in Godot UI input actions: keyboard Tab and controller D-pad.
+	menu.join_button.grab_focus()
+	var tab := InputEventKey.new()
+	tab.keycode=KEY_TAB
+	tab.physical_keycode=KEY_TAB
+	tab.pressed=true
+	Input.parse_input_event(tab)
+	await get_tree().process_frame
+	check(get_viewport().gui_get_focus_owner()!=menu.join_button,"Keyboard Tab navigates focus")
+	tab.pressed=false
+	Input.parse_input_event(tab)
+	var row: Array=menu._choice_buttons[Data.elements[0]]
+	row[0].button.grab_focus()
+	var pad := InputEventJoypadButton.new()
+	pad.button_index=JOY_BUTTON_DPAD_RIGHT
+	pad.pressed=true
+	Input.parse_input_event(pad)
+	await get_tree().process_frame
+	check(get_viewport().gui_get_focus_owner()==row[1].button,"Controller D-pad navigates choices")
+	pad.pressed=false
+	Input.parse_input_event(pad)
 
 	menu.settings_button.pressed.emit()
 	await get_tree().process_frame

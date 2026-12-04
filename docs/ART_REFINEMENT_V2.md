@@ -30,3 +30,5 @@ Materiais e cenas em cache compartilhados, GLBs com LOD e malha de sombra gerado
 O review gráfico das seis arenas, do mago/estátua, do menu e dos dois estágios de efeitos elementais salvou as imagens com sucesso e retornou código zero.
 
 Para reproduzir as imagens do jogo, usar os comandos de revisão do [ART_PIPELINE.md](ART_PIPELINE.md). As capturas são artefatos locais em `art-review/refined-final/`; não são arquivos de runtime nem devem ser commitadas como assets. O commit desta revisão é local na branch `art/citadel-vertical-slice`. Dados compartilhados e servidor não foram alterados. Publicação/fork do histórico segue a restrição registrada em [ASSET_LICENSES.md](ASSET_LICENSES.md).
+
+> **Evolução posterior:** o usuário pediu uma arena com mais construções e reatividade. O layout da Ilha foi expandido e validado na [Cidadela viva](ARENA_LIVE.md); os números acima registram a etapa v2 original.

@@ -10,6 +10,7 @@ extends StaticBody3D
 
 const PROPS_DIR := "res://assets/props"
 const CHUNK_LIMIT := 28
+const REACTION_SHADER := preload("res://shaders/structure_reaction.gdshader")
 const SILENT_BREAK_DELAY := 0.25   # hp hit 0 in the state but no struct_break message (late join)
 
 var def: Dictionary
@@ -38,6 +39,15 @@ var _orb: Node3D          # obelisk: the element orb that charges before the tra
 var _ring: Node3D
 var _tower_orrery: Node3D
 var _tower_core: Node3D
+var _reliquary_orb: Node3D
+var _base_glow_color := Color("55c9c2")
+var _banner_material: ShaderMaterial
+var _banner_gust := 0.0
+var _element_overlay: ShaderMaterial
+var _reaction_meshes: Array[MeshInstance3D] = []
+var _reaction_left := 0.0
+var _reaction_strength := 0.0
+var _glow_tween: Tween
 
 
 func setup(d: Dictionary) -> void:
@@ -106,14 +116,14 @@ func _build_citadel(art: Node3D) -> void:
 		# Cylinder colliders are invariant under rotation; vary the canopy silhouette without changing physics.
 		art.rotation.y = fposmod(float(str(id).hash()) * 0.017, TAU)
 	else:
-		CitadelArt.fit_to_footprint(art, size, kind == "wall")
+		CitadelArt.fit_to_footprint(art, size, def.shape == "box")
 	_chunk_mat = CitadelArt.material("Sandstone")
 	if kind in ["tree", "bigtree"]: _chunk_mat = CitadelArt.material("Bark")
 	elif kind == "icepillar": _chunk_mat = CitadelArt.material("Ice")
 	elif kind == "basalt": _chunk_mat = CitadelArt.material("Basalt")
 	elif kind == "boulder": _chunk_mat = CitadelArt.material("Slate")
 	if kind == "statue":
-		art.rotation.y = atan2(-float(def.x), -float(def.z))
+		art.rotation.y = atan2(float(def.x),float(def.z)) if CitadelArt.active() else atan2(-float(def.x), -float(def.z))
 	if kind == "crystal":
 		var color := Color("55c9c2")
 		_chunk_mat = Vfx.energy_material(color, 1.4, 0.65, 1.0)
@@ -127,9 +137,23 @@ func _build_citadel(art: Node3D) -> void:
 				if mat and mat.resource_name == "Crystal":
 					mesh.set_surface_override_material(surface, _citadel_glow_mat)
 		_glow_light(color, 0.8, 3.0, float(def.h) * 0.65)
-		_visual.add_child(Vfx.particles({"amount": 7, "lifetime": 1.4, "radius": 0.45, "dir": Vector3.UP,
-			"vmin": 0.2, "vmax": 0.6, "smin": 0.04, "smax": 0.09,
-			"colors": [Color(0.4, 1.0, 0.9, 0), Color(0.45, 0.9, 0.8, 0.8), Color(0.3, 0.8, 0.6, 0)]}))
+		# The island shares a single instanced mote field; avoid one GPU simulation per crystal.
+		if not CitadelArt.active():
+			_visual.add_child(Vfx.particles({"amount": 7, "lifetime": 1.4, "radius": 0.45, "dir": Vector3.UP,
+				"vmin": 0.2, "vmax": 0.6, "smin": 0.04, "smax": 0.09,
+				"colors": [Color(0.4, 1.0, 0.9, 0), Color(0.45, 0.9, 0.8, 0.8), Color(0.3, 0.8, 0.6, 0)]}))
+	elif kind == "shrine":
+		_add_shrine_banners(art)
+	elif kind == "reliquary":
+		_base_glow_color = Color("ffbd6c")
+		_citadel_glow_mat = CitadelArt.material("Amber").duplicate() as StandardMaterial3D
+		_citadel_glow_mat.emission_energy_multiplier = 0.65
+		_reliquary_orb = CitadelArt.make_model("tower_core",{"Crystal":_citadel_glow_mat})
+		if _reliquary_orb:
+			art.add_child(_reliquary_orb)
+			_reliquary_orb.scale = Vector3.ONE*0.39
+			_reliquary_orb.position.y = 2.04
+		_glow_light(_base_glow_color,0.65,3.4,float(def.h)*0.78)
 	elif kind == "tower":
 		# Present one sealed astronomical gate toward the primary approach instead of two partial side gates.
 		art.rotation.y = deg_to_rad(40.0)
@@ -560,16 +584,100 @@ func apply_hp(new_hp: float, new_max: float) -> void:
 	_update_damage_look()
 
 
-func on_hit(amount: float) -> void:
+func on_hit(amount: float, spell_id := "") -> void:
+	if broken:
+		return
+	if not spell_id.is_empty() and CitadelArt.active():
+		_element_reaction(spell_id, amount)
 	_shake = clampf(0.12 + amount / 80.0, 0.12, 0.45)
 	if _citadel_glow_mat:
+		_citadel_glow_mat.emission = _base_glow_color
 		_citadel_glow_mat.emission_energy_multiplier = 1.5
-		create_tween().tween_property(_citadel_glow_mat, "emission_energy_multiplier", 0.65, 0.25)
+		if _glow_tween and _glow_tween.is_valid():
+			_glow_tween.kill()
+		_glow_tween = create_tween()
+		_glow_tween.tween_property(_citadel_glow_mat, "emission_energy_multiplier", 0.65, 0.25)
 	if _accent_mat is ShaderMaterial:
 		var m := _accent_mat as ShaderMaterial
 		m.set_shader_parameter("intensity", 4.0)
 		var tw := create_tween()
 		tw.tween_method(func(v): m.set_shader_parameter("intensity", v), 4.0, 1.6, 0.25)
+
+
+## Only the structure that was struck receives an elemental surface flash.
+## Shared PBR materials are not mutated and no collider changes.
+## Cloth heraldry belongs to each destructible sanctuary, not to separate fake obstacles.
+func _add_shrine_banners(art: Node3D) -> void:
+	_banner_material=ShaderMaterial.new()
+	_banner_material.shader=preload("res://shaders/citadel_banner.gdshader")
+	_banner_material.set_shader_parameter("fabric_tex",CitadelArt.texture("robe_albedo"))
+	_banner_material.set_shader_parameter("emblem_tex",preload("res://arcano_menu/assets/arcane_mark.svg"))
+	var cloth := QuadMesh.new()
+	cloth.size=Vector2(.43,.88)
+	cloth.subdivide_width=4
+	cloth.subdivide_depth=7
+	var rod := CylinderMesh.new()
+	rod.top_radius=.025
+	rod.bottom_radius=.025
+	rod.height=.48
+	rod.radial_segments=6
+	rod.rings=0
+	for sign_value in [-1.0,1.0]:
+		var x: float=sign_value*1.12
+		var banner := _mesh(cloth,_banner_material,Vector3(x,2.44,1.085),art)
+		banner.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var bar := _mesh(rod,CitadelArt.material("Bronze"),Vector3(x,2.89,1.097),art)
+		bar.rotation.z=PI*.5
+		bar.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+func rustle_banner(strength: float) -> void:
+	if _banner_material and not broken:
+		_banner_gust=maxf(_banner_gust,clampf(strength,0.0,1.0))
+		_banner_material.set_shader_parameter("gust",_banner_gust)
+
+
+func _element_reaction(spell_id: String, amount: float) -> void:
+	rustle_banner(1.0)
+	if not _element_overlay:
+		_element_overlay = ShaderMaterial.new()
+		_element_overlay.shader = REACTION_SHADER
+	if _reaction_meshes.is_empty():
+		for part in _visual.find_children("*","MeshInstance3D",true,false):
+			_reaction_meshes.append(part as MeshInstance3D)
+		for part in _reaction_meshes:
+			part.material_overlay = _element_overlay
+	_reaction_left = 0.65
+	_reaction_strength = clampf(0.4+amount/100.0,0.42,0.9)
+	var tint := ArenaReactions.color_for(spell_id)
+	_element_overlay.set_shader_parameter("tint", tint)
+	_element_overlay.set_shader_parameter("element",maxi(0,ArenaReactions.ELEMENTS.find(Data.element_of(spell_id))))
+	_element_overlay.set_shader_parameter("strength", _reaction_strength)
+	if _light and kind in ["crystal","reliquary"]:
+		_light.light_color = tint
+
+
+## Neighboring mana stones answer a nearby spell with a brief glow, without taking damage.
+func resonate_nearby(spell_id: String) -> void:
+	if kind not in ["crystal","reliquary"] or broken or not _citadel_glow_mat or _reaction_left > 0.0:
+		return
+	if _glow_tween and _glow_tween.is_valid():
+		_glow_tween.kill()
+	_citadel_glow_mat.emission = ArenaReactions.color_for(spell_id)
+	_citadel_glow_mat.emission_energy_multiplier = 0.95
+	_glow_tween=create_tween().set_parallel(true)
+	_glow_tween.tween_property(_citadel_glow_mat,"emission",_base_glow_color,0.7)
+	_glow_tween.tween_property(_citadel_glow_mat,"emission_energy_multiplier",0.65,0.7)
+
+
+func _clear_element_reaction() -> void:
+	for part in _reaction_meshes:
+		if is_instance_valid(part) and part.material_overlay == _element_overlay:
+			part.material_overlay = null
+	_reaction_meshes.clear()
+	_reaction_left = 0.0
+	if _light and kind in ["crystal","reliquary"]:
+		_light.light_color = _base_glow_color
 
 
 func _update_damage_look() -> void:
@@ -590,6 +698,7 @@ func _update_damage_look() -> void:
 
 
 func restore() -> void:
+	_clear_element_reaction()
 	broken = false
 	_zero_since = -1.0
 	_shape.set_deferred("disabled", false)
@@ -598,6 +707,7 @@ func restore() -> void:
 	if _light:
 		_light.visible = true
 	if _citadel_glow_mat:
+		_citadel_glow_mat.emission = _base_glow_color
 		_citadel_glow_mat.emission_energy_multiplier = 0.65
 	_visual.scale = Vector3(1, 0.02, 1)
 	var tw := create_tween()
@@ -617,6 +727,7 @@ func footprint() -> float:
 func break_apart(cause: String, origin: Vector3, dir: Vector3) -> void:
 	if broken:
 		return
+	_clear_element_reaction()
 	broken = true
 	_zero_since = -1.0
 	_shape.set_deferred("disabled", true)
@@ -628,6 +739,11 @@ func break_apart(cause: String, origin: Vector3, dir: Vector3) -> void:
 	var world := get_parent()
 	var h: float = def.h
 	var pieces := _pieces()
+	var fragment_mat: Material = _chunk_mat
+	if cause == "ice":
+		fragment_mat = CitadelArt.material("Ice")
+	elif cause == "water":
+		fragment_mat = Vfx.lit_material(Color("596b78"),0.03,0.72)
 	for p in pieces:
 		var local_pos: Vector3 = p.pos
 		var size: Vector3 = p.size
@@ -646,6 +762,10 @@ func break_apart(cause: String, origin: Vector3, dir: Vector3) -> void:
 					rb.add_child(Vfx.particles({"amount": 14, "lifetime": 0.5, "radius": 0.15, "vmin": 0.1, "vmax": 0.4,
 						"gravity": Vector3(0, 3, 0), "smin": 0.25, "smax": 0.5,
 						"colors": [Color(1, 0.8, 0.4, 0.7), Color(1, 0.4, 0.08, 0.5), Color(0.2, 0.1, 0.1, 0)]}))
+			"ice":
+				Vfx.spawn_chunk(world, xf, size, fragment_mat, out*randf_range(2.5,5.5)+Vector3.UP*randf_range(1.4,3.8),7.0)
+			"water":
+				Vfx.spawn_chunk(world, xf, size, fragment_mat, out*randf_range(0.8,3.0)+Vector3.UP*randf_range(0.2,1.8),4.0)
 			"wind":
 				var push := dir if dir.length() > 0.1 else out
 				var side := push.cross(Vector3.UP).normalized()
@@ -661,8 +781,16 @@ func break_apart(cause: String, origin: Vector3, dir: Vector3) -> void:
 	Vfx.ground_decal(world, base, Color(0.12, 0.1, 0.1, 0.6), footprint() + 1.5, 8.0)
 	match cause:
 		"fire":
-			Vfx.spawn_impact(world, "fire", base + Vector3.UP * h * 0.5)
-			Vfx.later(world, 0.15, func(): Vfx.spawn_impact(world, "fire", base + Vector3.UP * h * 0.8))
+			# The server also broadcasts the spell's impact. Do not stack two other full explosions.
+			Vfx.burst(world,base+Vector3.UP*minf(1.0,h*0.5),{"amount":22,"lifetime":0.9,"radius":footprint()*0.42,
+				"vmin":2.0,"vmax":6.0,"smin":0.08,"smax":0.19,"gravity":Vector3(0,-2.0,0),
+				"colors":[Color(1.0,.78,.34,.9),Color(1.0,.30,.08,.6),Color(.28,.06,.025,0)]})
+			Vfx.flash_light(world,base+Vector3.UP*minf(h,2.0),Color("f38d36"),2.1,4.6,0.24)
+		"ice", "water", "light":
+			var tint := ArenaReactions.color_for(cause)
+			Vfx.burst(world,base+Vector3.UP*minf(h*0.5,2.0),{"amount":16,"lifetime":0.65,"radius":footprint()*0.45,
+				"vmin":1.9,"vmax":4.0,"smin":0.09,"smax":0.21,"gravity":Vector3(0,-5,0),
+				"colors":[Color(tint,0.85),Color(tint,0.4),Color(tint,0.0)]})
 		"gravity":
 			Vfx.burst(world, base + Vector3.UP * h * 0.5, {"amount": 30, "lifetime": 0.8, "radius": footprint(),
 				"radial": -18.0, "vmin": 0, "vmax": 1, "smin": 0.1, "smax": 0.3,
@@ -711,12 +839,27 @@ func _process(dt: float) -> void:
 		break_apart("", global_position, Vector3.ZERO)
 	if broken:
 		return
+	if _banner_gust > 0.0:
+		_banner_gust=maxf(0.0,_banner_gust-dt*1.9)
+		if _banner_material:
+			_banner_material.set_shader_parameter("gust",_banner_gust)
+	if _reaction_left > 0.0:
+		_reaction_left -= dt
+		if _reaction_left <= 0.0:
+			_clear_element_reaction()
+		elif _element_overlay:
+			_element_overlay.set_shader_parameter("strength", _reaction_strength*clampf(_reaction_left/0.65,0.0,1.0))
 	if _tower_orrery:
 		_tower_orrery.rotation.y += dt * 0.31
 		_tower_orrery.rotation.z = sin(_t * 0.62) * 0.30
 	if _tower_core:
 		_tower_core.rotation.y -= dt * 0.45
 		_tower_core.position.y = 6.31 + sin(_t * 1.25) * 0.075
+	if _reliquary_orb:
+		_reliquary_orb.rotation.y += dt*0.72
+		_reliquary_orb.position.y = 2.04+sin(_t*1.4)*0.07
+		if _light:
+			_light.light_energy = 0.65+sin(_t*1.8)*0.16
 	if _ring:
 		_ring.rotation.y += dt * 1.6
 		_ring.rotation.x = 0.45 + sin(_t * 1.3) * 0.12

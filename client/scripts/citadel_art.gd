@@ -7,7 +7,7 @@ extends RefCounted
 
 const BASE := "res://assets/art/citadel/"
 const FLOOR := preload("res://shaders/citadel_floor.gdshader")
-const STRUCTURES := ["tower", "column", "wall", "statue", "crystal", "icepillar", "basalt", "tree", "bigtree", "boulder", "obelisk"]
+const STRUCTURES := ["tower", "column", "wall", "ruin", "arcade", "shrine", "parapet", "reliquary", "statue", "crystal", "icepillar", "basalt", "tree", "bigtree", "boulder", "obelisk"]
 static var _materials: Dictionary = {}
 static var _scenes: Dictionary = {}
 

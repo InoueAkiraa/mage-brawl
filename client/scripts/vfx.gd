@@ -20,6 +20,8 @@ static var _mix_mat: StandardMaterial3D
 static var _water_mat: StandardMaterial3D
 static var _ice_mat: StandardMaterial3D
 static var _unit_cyl: CylinderMesh
+static var _fracture_mesh: Mesh
+const DEBRIS_LIMIT := 96
 
 
 # ================================================================== helpers: nodes that animate
@@ -1165,6 +1167,39 @@ static func gravity_collapse(parent: Node, pos: Vector3, radius: float) -> void:
 # ================================================================== debris
 
 ## Physical chunk (collides with the floor and standing structures, never with wizards).
+## Shared beveled unit chunk instead of thousands of independent primitive resources.
+static func _debris_mesh() -> Mesh:
+	if not _fracture_mesh:
+		var model := CitadelArt.make_model("fracture_chunk")
+		if model:
+			var parts := model.find_children("*","MeshInstance3D",true,false)
+			if not parts.is_empty():
+				_fracture_mesh = (parts[0] as MeshInstance3D).mesh
+			model.free()
+		if not _fracture_mesh:
+			var box := BoxMesh.new()
+			box.size = Vector3.ONE
+			_fracture_mesh = box
+	return _fracture_mesh
+
+
+## Per-scene cap, shared by ballistic and gravity fragments. Weak refs do not retain freed bodies.
+static func _track_debris(parent: Node, node: Node3D) -> void:
+	var candidates: Array = parent.get_meta("_arcane_debris", [])
+	var active: Array = []
+	for weak in candidates:
+		var old = weak.get_ref()
+		if is_instance_valid(old) and not old.is_queued_for_deletion():
+			active.append(weak)
+	while active.size() >= DEBRIS_LIMIT:
+		var oldest = active.pop_front().get_ref()
+		if is_instance_valid(oldest):
+			oldest.hide()
+			oldest.queue_free()
+	active.append(weakref(node))
+	parent.set_meta("_arcane_debris", active)
+
+
 static func spawn_chunk(parent: Node, xform: Transform3D, size: Vector3, mat: Material, impulse: Vector3,
 		spin: float, life := 4.5) -> RigidBody3D:
 	var rb := RigidBody3D.new()
@@ -1176,13 +1211,15 @@ static func spawn_chunk(parent: Node, xform: Transform3D, size: Vector3, mat: Ma
 	cs.shape = bs
 	rb.add_child(cs)
 	var mi := MeshInstance3D.new()
-	var bm := BoxMesh.new()
-	bm.size = size
-	mi.mesh = bm
+	mi.mesh = _debris_mesh()
+	mi.scale = size
 	mi.material_override = mat
+	if size.length() < 0.75:
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	rb.add_child(mi)
 	rb.mass = maxf(0.3, size.x * size.y * size.z * 3.0)
 	parent.add_child(rb)
+	_track_debris(parent,rb)
 	rb.global_transform = xform
 	rb.linear_velocity = impulse
 	rb.angular_velocity = Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)) * spin
@@ -1196,12 +1233,12 @@ static func spawn_chunk(parent: Node, xform: Transform3D, size: Vector3, mat: Ma
 ## Chunks spiral into the well, shrinking as they fall in (no physics: they are being eaten).
 static func suck_chunk(parent: Node, xform: Transform3D, size: Vector3, mat: Material, center: Vector3) -> void:
 	var mi := MeshInstance3D.new()
-	var bm := BoxMesh.new()
-	bm.size = size
-	mi.mesh = bm
+	mi.mesh = _debris_mesh()
 	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	parent.add_child(mi)
-	mi.global_transform = xform
+	_track_debris(parent,mi)
+	mi.global_transform = Transform3D(xform.basis * Basis.from_scale(size),xform.origin)
 	var start := xform.origin
 	var rel := start - center
 	var r0 := Vector2(rel.x, rel.z).length()
@@ -1209,7 +1246,7 @@ static func suck_chunk(parent: Node, xform: Transform3D, size: Vector3, mat: Mat
 	var y0 := rel.y
 	var turns := randf_range(4.0, 7.0)
 	var spin_axis := Vector3(randf_range(-1, 1), 1, randf_range(-1, 1)).normalized()
-	var base_basis := xform.basis
+	var base_basis := xform.basis * Basis.from_scale(size)
 	var dur := randf_range(1.0, 1.7)
 	if randf() < 0.35:
 		mi.add_child(particles({"amount": 10, "lifetime": 0.35, "radius": 0.1, "vmin": 0, "vmax": 0.2,

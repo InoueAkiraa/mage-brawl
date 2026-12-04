@@ -23,7 +23,7 @@ O componente do kit conserva abertura cinematográfica, flutuação, parallax, a
 
 ## Validação
 - Smoke test original do pacote, contra o projeto incorporado: `ARCANO_SMOKE_OK`.
-- `res://tests/menu_kit_regression.tscn`: logo, entrada, qualidade/movimento/áudio, persistência, foco modal, cancelamento/saída, ocultação e retorno, prevenção de conexão duplicada, erro/retry.
+- `res://tests/menu_kit_regression.tscn`: logo, entrada, qualidade/movimento/áudio, persistência, Tab de teclado, D-pad de controle, foco modal, cancelamento/saída, ocultação e retorno, prevenção de conexão duplicada, erro/retry.
 - `res://tests/art_extended_regression.tscn`: 24 magias, oito grupos, seleção persistida e contrato dos modos.
 - `res://tests/menu_flow_probe.tscn`: conexão real Colyseus em FFA, três bots, iniciar partida, voltar pelo sinal do HUD e reconectar 2v2. PASS. Avisos de objetos nativos do SDK no encerramento permanecem conhecidos.
 - Capturas `art-review/menu-kit/` feitas da cena Main real (Godot 4.7.2, Vulkan Mobile, Mesa CPU), incluindo configurações, economia, confirmação de saída e resoluções reais 1024×768, 1280×720, 1600×900, 1920×1080 e 2560×1440. A primeira revisão identificou controles de rodapé cortados; movemos as ações de utilidade ao canto superior e validamos os limites da tela. A qualidade econômica foi verificada pela redução de recursos/efeitos; variação de FPS por software não representa benefício garantido em GPU real.

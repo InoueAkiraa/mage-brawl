@@ -37,6 +37,7 @@ var _orb_mat: StandardMaterial3D
 var _orb_light: OmniLight3D
 var _orb: MeshInstance3D
 var _tassel: Node3D
+var _staff_sparks: GPUParticles3D
 var _kick := 0.0
 var _sway := Vector2.ZERO
 
@@ -100,6 +101,8 @@ func _process(dt: float) -> void:
 	var wiz := target as Wizard
 	var fp := first_person and wiz != null and is_instance_valid(wiz) and wiz.alive
 	_viewmodel.visible = fp
+	if _staff_sparks and _staff_sparks.emitting != fp:
+		_staff_sparks.emitting = fp
 	if fp:
 		_first_person(wiz, dt)
 	elif target and is_instance_valid(target):
@@ -207,11 +210,12 @@ func _build_viewmodel() -> void:
 	_staff.add_child(_orb_light)
 	# Sparks sized by the quad itself: at 0.7 m from the lens, the default 1 m quad bloomed into
 	# a white disc over half the screen.
-	var sparks := Vfx.particles({"amount": 10, "lifetime": 0.4, "radius": 0.05, "vmin": 0.05, "vmax": 0.2,
+	_staff_sparks = Vfx.particles({"amount": 10, "lifetime": 0.4, "radius": 0.05, "vmin": 0.05, "vmax": 0.2,
 		"gravity": Vector3(0, 0.6, 0), "local": false, "smin": 0.6, "smax": 1.0,
 		"colors": [Color(1, 1, 1, 0.8), Color(1, 1, 1, 0)]})
-	(sparks.draw_pass_1 as QuadMesh).size = Vector2(0.025, 0.025)
-	_orb.add_child(sparks)
+	(_staff_sparks.draw_pass_1 as QuadMesh).size = Vector2(0.025, 0.025)
+	_staff_sparks.emitting = false
+	_orb.add_child(_staff_sparks)
 	_viewmodel.visible = false
 
 

@@ -10,13 +10,14 @@ A arena é uma ilha flutuante. Você vence causando dano ou jogando o adversári
 
 ## Estúdio artístico — Cidadela Arcana
 
-A Ilha Flutuante é a primeira arena integralmente reformulada: modelos Blender GLB, materiais PBR com pinturas originais, céu pintado, cajado em primeira pessoa, magos articulados, efeitos elementais e áudio local. Os demais mapas têm modelos de estruturas próprios e mantêm seu mood. A geometria/regras do servidor permanecem as mesmas. Menu com a logo e efeitos originais do MenuKit, preferências de movimento/qualidade/áudio e fluxo multiplayer preservado.
+A Ilha Flutuante é a primeira arena integralmente reformulada: modelos Blender GLB, materiais PBR com pinturas originais, céu pintado, cajado em primeira pessoa, magos articulados, efeitos elementais e áudio local. Os demais mapas têm modelos de estruturas próprios e mantêm seu mood. A Ilha agora tem uma planta arquitetônica expandida (37 construções destrutíveis), sincronizada pelo servidor; regras e protocolo permanecem os mesmos. Menu com a logo e efeitos originais do MenuKit, preferências de movimento/qualidade/áudio e fluxo multiplayer preservado.
 
 - [Art Bible](docs/ART_BIBLE.md) — linguagem visual, paleta e orçamentos.
 - [Auditoria do projeto](docs/PROJECT_AUDIT.md) — base, escopo e revisão.
 - [Refinamento v2](docs/ART_REFINEMENT_V2.md) — segunda passagem, modelagem, animações e revisão.
 - [Perfil de desempenho](docs/ART_PERFORMANCE.md) — comparação de cascatas, LOD e renderização real.
-- [Integração do menu](docs/MENU_INTEGRATION.md) — estado do MenuKit e contrato funcional.
+- [Integração do menu](docs/MENU_INTEGRATION.md) — MenuKit e contrato funcional.
+- [Cidadela viva](docs/ARENA_LIVE.md) — arquitetura, reações elementais e destruição real.
 - [Pipeline](docs/ART_PIPELINE.md) — geração, importação, revisão e testes, sem serviços pagos.
 - [Licenças](docs/ASSET_LICENSES.md) e [manifesto](docs/asset_manifest.json) — origem e rastreabilidade.
 - `.agents/skills/` — 18 Skills específicas da arquitetura existente.

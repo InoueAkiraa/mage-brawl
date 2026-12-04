@@ -42,9 +42,11 @@ func _run() -> void:
 		camera.look_at(Vector3(0, 0, 0))
 	elif view == "statue":
 		camera.set_process(false)
-		camera.position = Vector3(20, 1.75, 3.5)
+		var statue: Structure = game.arena.structures.get("s11")
+		var focus := statue.position if statue else Vector3(13.9,0,0)
+		camera.position = focus+Vector3(5.5,2.0,3.5)
 		camera.fov = 46.0
-		camera.look_at(Vector3(24, 1.7, 0))
+		camera.look_at(focus+Vector3.UP*2.1)
 	elif view == "character":
 		var wizard := Wizard.new()
 		wizard.setup("character-review", "Review", 1, true)

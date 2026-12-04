@@ -134,6 +134,7 @@ func stop_online() -> void:
 	for z in zones.values():
 		z.node.queue_free()
 	zones.clear()
+	arena.clear_reactions()
 	local = null
 	cam.target = null
 	state = {}
@@ -280,6 +281,7 @@ func _on_message(type: String, data: Variant) -> void:
 			arena.arm_trap(str(data.id), float(data.get("t", 0.9)))
 		"impact":
 			var pos := Vector3(data.x, data.y, data.z)
+			arena.react_spell(str(data.kind), pos, float(data.get("r", 0.0)), Vector3(data.get("dx",0.0),0.0,data.get("dz",0.0)))
 			audio.world("impact", pos)
 			# A blast at your own feet (nova, leap) would cover the first-person view: rings only.
 			var at_eye := cam.first_person and local != null and local.alive 				and pos.distance_to(local.global_position) < 2.5
@@ -298,12 +300,13 @@ func _on_message(type: String, data: Variant) -> void:
 		"struct_hit":
 			var sh: Structure = arena.structures.get(data.id)
 			if sh:
-				sh.on_hit(float(data.amount))
+				sh.on_hit(float(data.amount), str(data.get("kind","")))
 		"struct_break":
 			var sb: Structure = arena.structures.get(data.id)
 			if sb:
 				var origin := Vector3(data.x, data.y, data.z)
 				sb.break_apart(Data.element_of(data.kind), origin, Vector3(data.dx, 0, data.dz))
+				arena.react_spell(str(data.kind), sb.global_position, sb.footprint()+0.8, Vector3(data.dx,0,data.dz))
 				audio.world("crystal" if sb.kind == "crystal" else "fracture", sb.global_position)
 				print("[game] structure %s (%s) broken by %s" % [data.id, sb.kind, data.kind])
 				_trauma_at(sb.global_position, 0.3 + float(sb.def.h) * 0.04)

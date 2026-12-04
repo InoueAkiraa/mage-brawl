@@ -11,7 +11,7 @@ Um duelo em primeira pessoa entre magos num mundo de santuários flutuantes, civ
 - Geometria primária robusta: octógonos, círculos celestes, pedras largas, bases e capitéis com diferentes massas, silhuetas legíveis contra o céu. Ornamentos em segundo plano: espirais de bronze, rosetas astrais, placas em relevo e incrustações de cristal.
 - Escala em metros, Godot Y+ para cima, Blender Z+ para cima. Pivô dos objetos está no centro da base; estruturas de jogo são ajustadas dentro do envelope da colisão original. Nenhuma soleira visual deve sugerir passagem se a colisão for sólida. Portas ornamentais são lacradas.
 - Personagens: escala humana estilizada, nariz e sobrancelhas expressivos, tecido pesado, chapéus assimétricos, mãos legíveis. O mago mantém cápsula de 0,45 m de raio/1,8 m de altura; câmera a 1,62 m. Distinção de equipes por contraste de cor e silhueta, sem confundir com a cor do feitiço. O cajado em primeira pessoa ocupa o quadrante inferior direito.
-- Criaturas futuras, quando houver mecânica aprovada, devem ter uma silhueta única e materiais do mesmo universo. Não acrescentar criaturas, salas, obstáculos ou sistemas de interação nesta entrega visual.
+- Criaturas futuras, quando houver mecânica aprovada, devem ter uma silhueta única e materiais do mesmo universo. Não acrescentar criaturas ou sistemas de interação sem pedido. A Cidadela viva recebeu novos obstáculos/arquitetura destrutíveis por pedido explícito do usuário, sincronizados em sua definição de arena.
 
 ## Paleta de materiais (sRGB, valores-base)
 | Material | Cor base | Leitura |
@@ -50,3 +50,6 @@ Menu com placas escuras, filetes de bronze, tipografia clara e acento elemental.
 - Kit inicial: torre até 20.000 tri (mais orrery separado), coluna repetida até 3.500, parede até 5.500, estátua até 10.500, cristal até 1.500, cajado até 5.000, mago articulado completo até 8.500; total conservador de objetos da Ilha abaixo de 180.000 tri sem VFX/magos. Reuso, MultiMesh e material compartilhado para ornamentos repetidos. Ilhas distantes sombreadas sem projetar sombra.
 - Manter colisões/HP/posição, estado de destruição, legibilidade e gameplay; teste headless das seis arenas e smoke de servidor. Medir antes/depois com mesma resolução/renderer. A nuvem usa software rendering; FPS desta máquina **não** equivale ao FPS de um PC com GPU. Perfil em hardware alvo antes de distribuição.
 - Revisão visual: ground, edge e wide; comparar com baseline, observar repetição, exposição, materiais, escala e alinhamento visual/colisão. Asset sem origem ou divergente do limite não entra no catálogo.
+
+## Cidadela viva — composição
+A versão expandida organiza os 37 objetos jogáveis em observatório, anel de guardiões, arcadas, focos rituais e quatro recintos periféricos de santuário. Pátios, selos, passeios e arquitetura destruível tornam o lugar legível como uma construção antiga, preservando o ring-out e os moods dos demais mapas. Consulte [ARENA_LIVE.md](ARENA_LIVE.md).

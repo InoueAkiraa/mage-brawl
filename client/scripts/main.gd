@@ -162,7 +162,8 @@ func _showcase_shot(kind: String, start: Vector3, end: Vector3, st: Structure) -
 	await tw.finished
 	node.queue_free()
 	game.cam.add_trauma(Vfx.spawn_impact(game, kind, land, dir))
-	st.on_hit(40.0)
+	st.on_hit(40.0, kind)
+	game.arena.react_spell(kind, end, 0.0, dir)
 	var zdef: Dictionary = def.get("zone", {})
 	if not zdef.is_empty() and zdef.get("pull", 0.0) <= 0.0:
 		# Non-pulling zones (tide pool, storm) just sit on the floor for their lifetime.

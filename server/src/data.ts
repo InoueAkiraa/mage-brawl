@@ -53,7 +53,7 @@ export interface PlayerTuning {
 
 export interface StructureDef {
   id: string;
-  kind: string;     // tower, column, wall, statue, crystal, icepillar, basalt, tree, boulder, bigtree, obelisk
+  kind: string;     // tower, column, wall, arcade, shrine, parapet, ruin, reliquary, statue, crystal, icepillar, basalt, tree, boulder, bigtree, obelisk
   shape: "cyl" | "box";
   x: number;
   z: number;

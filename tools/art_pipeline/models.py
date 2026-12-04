@@ -319,6 +319,13 @@ def refined_cliff():
         pts=[radial(33.6,a,0,-1.0),radial(33.15,a,.45,-1.70),radial(32.55,a,0,-2.40),radial(33.15,a,-.45,-1.70)]
         m.tube(pts,.055,'Rune',5,True)
         m.tube([radial(33.25,a,0,-2.55),radial(32.40,a,0,-3.65)],.04,'Rune',5)
+    # Corbels and broken masonry are bonded to the hanging rock. They give the citadel an
+    # architectural underside, rather than a plain floating cylinder, entirely below the play plane.
+    for i in range(8):
+        a=tau*i/8+.18
+        m.wedge(a-.10,a+.10,31.6,33.87,-1.42,-.58,'StoneDark',.075)
+        m.wedge(a-.072,a+.072,31.2,33.45,-2.16,-1.43,'Sandstone',.075)
+        m.wedge(a-.043,a+.043,30.9,32.91,-2.82,-2.17,'StoneDark',.07)
     return m
 
 def refined_staff():
@@ -610,9 +617,129 @@ def rubble_cluster():
         m.block((cos(a)*d,sin(a)*d,h*.5),(rng.uniform(.13,.28),rng.uniform(.10,.23),h),'Sandstone',.023,angle=a)
     return m
 
+def courtyard_arcade():
+    from mathutils import Matrix
+    m=Mesh('arcade');rng=random.Random(808)
+    # Remnant of a cloister, not a generic wall. Sealed bays are readable as solid reliefs.
+    m.block((0,0,.12),(6.98,1.30,.24),'StoneDark',.055)
+    m.block((0,0,.30),(6.90,1.21,.16),'Sandstone',.04)
+    for row in range(4):
+        widths=[1.38,1.38,1.38,1.38,1.38] if row%2==0 else [.69,1.38,1.38,1.38,1.38,.69]
+        x=-3.45;z=.40+row*.585
+        for w in widths:
+            m.block((x+w*.5,0,z+.277),(w-.025,1.02,.554),rng.choice(STONE),.035)
+            x+=w
+    for x in [-3.14,-1.05,1.05,3.14]:
+        m.block((x,0,.46),(.54,1.26,.28),'StoneDark',.035)
+        m.block((x,0,1.67),(.38,1.17,2.20),'StoneLight',.033)
+        m.block((x,0,2.72),(.63,1.27,.25),'Sandstone',.05)
+    for side in (-1,1):
+        a=side*pi/2
+        for x in [-2.12,0,2.12]:
+            sub=Mesh('relief')
+            arched_panel(sub,a,.565,.55,.71,1.89,'DarkTeal')
+            facade_arch(sub,a,.601,.52,.79,2.02,'Bronze',.024)
+            # The dark arch contains a carved solid stone closure, never an illusory walkable hole.
+            sub.tube([radial(.616,a,0,1.77),radial(.616,a,.25,1.47),radial(.616,a,0,1.17),radial(.616,a,-.25,1.47)],.024,'Bronze',5,True)
+            sub.gem(radial(.619,a,0,1.38),.085,.19,'Rune',n=4)
+            append_part(m,sub,Matrix.Translation(Vector((x,0,0))),{})
+    m.block((0,0,2.91),(6.94,1.29,.23),'StoneDark',.045)
+    for x,h in [(-2.95,.19),(-1.40,.26),(0,.12),(1.5,.24),(2.96,.16)]:
+        m.block((x,0,3.02+h*.5),(.68,1.15,h),'StoneLight',.045)
+    return m
+
+
+def oath_shrine():
+    m=Mesh('shrine');a=-pi/2
+    # Sealed sanctuary facade, stacked sandstone plinth, bronze dedication and broken roof.
+    m.block((0,0,.11),(2.99,2.09,.22),'StoneDark',.06)
+    m.block((0,0,.33),(2.77,1.90,.22),'Sandstone',.055)
+    m.block((0,.04,1.72),(2.62,1.63,2.60),'Slate',.08)
+    for x in (-1.13,1.13):
+        m.block((x,-.04,.55),(.60,2.02,.26),'StoneDark',.07)
+        m.block((x,-.05,1.80),(.46,1.86,2.24),'Sandstone',.055)
+        m.block((x,0,2.92),(.69,1.99,.24),'StoneLight',.055)
+        m.block((x,0,3.13),(.76,2.02,.18),'StoneDark',.03)
+        # Warm votive lights, carved capped bronze relief.
+        m.block((x,-.98,1.71),(.23,.09,.47),'Bronze',.027)
+        m.block((x,-1.028,1.72),(.13,.035,.32),'Amber',.018)
+    arched_panel(m,a,.92,.48,.76,2.33,'DarkTeal')
+    stone_arch(m,a,.96,.48,.76,2.33,.14)
+    facade_arch(m,a,1.018,.53,.64,2.12,'Bronze',.026)
+    rosette(m,a,1.028,1.61,.40,'Bronze')
+    m.block((0,0,3.12),(2.94,2.06,.25),'StoneLight',.07)
+    m.block((0,0,3.36),(2.51,1.72,.24),'StoneDark',.07)
+    m.block((-.86,.25,3.52),(.43,.50,.22),'Sandstone',.045)
+    m.block((.87,-.16,3.53),(.43,.51,.24),'StoneLight',.045)
+    m.gem((0,-.82,3.30),.18,.35,'Rune',n=4)
+    # Engraving on the rear, visible when approached from the edge.
+    rosette(m,pi/2,.88,1.67,.41,'Patina')
+    return m
+
+
+def shattered_parapet():
+    m=Mesh('parapet');rng=random.Random(393)
+    m.block((0,0,.11),(3.98,1.08,.22),'StoneDark',.045)
+    for i in range(6):
+        x=-1.65+i*.66
+        m.block((x,0,.46),(.635,.99,.46),'Sandstone' if i%2 else 'StoneDark',.055)
+    for i,x in enumerate([-1.54,-.52,.55,1.58]):
+        h=[.41,.26,.47,.34][i]
+        m.block((x,.012,.69+h*.5),(.88,.91,h),rng.choice(STONE),.07)
+    for x in [-1.47,-.46,.56,1.58]:
+        m.block((x,0,1.19),(.84,1.07,.20),'StoneLight',.065,angle=rng.uniform(-.025,.025))
+    for side in (-1,1):
+        m.block((0,side*.505,.63),(.56,.075,.43),'DarkTeal',.035)
+        m.tube([(-.23,side*.55,.63),(0,side*.55,.80),(.23,side*.55,.63),(0,side*.55,.46)],.025,'Bronze',5,True)
+        m.gem((0,side*.569,.56),.06,.14,'Rune',n=4)
+    return m
+
+
+def ritual_reliquary():
+    m=Mesh('reliquary')
+    m.profile((0,0,0),[(0,.87),(.13,.93),(.25,.91),(.38,.68),(.54,.62)],'Slate',12)
+    m.profile((0,0,0),[(.48,.61),(.62,.63),(1.13,.46),(1.23,.52),(1.32,.61)],'Sandstone',10)
+    m.profile((0,0,0),[(1.25,.59),(1.39,.69),(1.50,.58),(1.58,.50)],'Bronze',12)
+    # Four carved bronze ribs cradle a floating amber crystal. It is a ritual focus, not a mana pickup.
+    for i in range(4):
+        a=tau*i/4+pi/4
+        pts=[radial(.49,a,0,1.46),radial(.69,a,0,1.74),radial(.61,a,0,2.18),radial(.36,a,0,2.48),radial(.14,a,0,2.58)]
+        m.tube(pts,[.11,.103,.082,.056,.022],'DarkTeal',8)
+        m.tube([radial(.58,a,0,1.56),radial(.75,a,0,1.77),radial(.68,a,0,2.17),radial(.40,a,0,2.46)],.023,'Bronze',6)
+        m.gem(radial(.55,a,0,.81),.076,.22,'Rune',n=4)
+    m.circle((0,0,2.56),.24,.028,'Bronze',n=18)
+    return m
+
+
+def broken_ruin():
+    m=Mesh('ruin');rng=random.Random(1241)
+    # A low shattered barricade, intentionally climbable. Every face stays inside the box footprint.
+    m.block((0,0,.11),(3.39,1.16,.22),'StoneDark',.055)
+    widths=[.75,.88,.92,.70];x=-1.625
+    for i,w in enumerate(widths):
+        m.block((x+w*.5,0,.41),(w-.028,1.04,.37),rng.choice(STONE),.065)
+        x+=w
+    for x,y,w,h in [(-1.12,.03,.97,.57),(-.10,-.025,1.04,.45),(.94,.035,.93,.60)]:
+        m.block((x,y,.60+h*.5),(w,.94,h),'Sandstone' if x<0 else 'StoneLight',.086,angle=rng.uniform(-.018,.018))
+    m.block((-.93,.04,1.20),(.68,.90,.30),'StoneDark',.08,angle=.045)
+    # Shallow engraved bronze insets survive on the central and side stones.
+    for side in (-1,1):
+        m.block((-.1,side*.53,.73),(.60,.055,.41),'DarkTeal',.035)
+        m.tube([(-.37,side*.574,.74),(-.1,side*.574,.89),(.17,side*.574,.74),(-.1,side*.574,.59)],.018,'Bronze',5,True)
+        m.gem((-.10,side*.578,.68),.06,.13,'Rune',rot=pi/4,n=4)
+    return m
+
+
+def fracture_chunk():
+    # Unit stone with chipped bevels, shared by every simulated debris piece.
+    m=Mesh('fracture_chunk')
+    m.block((0,0,0),(.96,.96,.96),'Sandstone',.13)
+    return m
+
+
 def main():
     bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
-    materials=make_materials(); builders=[ornate_tower,tower_orrery,tower_core,refined_column,refined_wall,refined_statue,refined_crystal,refined_staff,staff_tassel,refined_cliff,refined_sky_rock,lambda:refined_sky_rock(True),refined_moss_cluster,rubble_cluster,wizard_torso,wizard_head,wizard_hat_tip,wizard_cape,wizard_upper_arm,wizard_forearm,wizard_leg,world_staff,icepillar,basalt,lambda:tree_model(False),lambda:tree_model(True),boulder,obelisk]
+    materials=make_materials(); builders=[ornate_tower,tower_orrery,tower_core,refined_column,refined_wall,refined_statue,refined_crystal,refined_staff,staff_tassel,refined_cliff,refined_sky_rock,lambda:refined_sky_rock(True),refined_moss_cluster,rubble_cluster,wizard_torso,wizard_head,wizard_hat_tip,wizard_cape,wizard_upper_arm,wizard_forearm,wizard_leg,world_staff,icepillar,basalt,lambda:tree_model(False),lambda:tree_model(True),boulder,obelisk,broken_ruin,fracture_chunk,courtyard_arcade,oath_shrine,shattered_parapet,ritual_reliquary]
     info=[]
     for build in builders:
         model=build(); ob=model.obj(materials)

@@ -7,7 +7,7 @@ from PIL import Image
 ROOT=Path(__file__).resolve().parents[2]
 TOOL=Path(__file__).resolve().parent
 ART=ROOT/'client/assets/art/citadel'
-MODELS={'tower':20000,'tower_orrery':1400,'tower_core':150,'column':3500,'wall':5500,'statue':10500,'crystal':1800,'staff':5000,'staff_tassel':600,'island_cliff':7500,'sky_rock':1000,'sky_ruin':1600,'moss_cluster':200,'rubble_cluster':350,'wizard_torso':1800,'wizard_head':3200,'wizard_hat_tip':750,'wizard_cape':800,'wizard_upper_arm':350,'wizard_forearm':650,'wizard_leg':650,'wizard_staff':1500,'icepillar':900,'basalt':1100,'tree':2200,'bigtree':2200,'boulder':1000,'obelisk':3400}
+MODELS={'tower':20000,'tower_orrery':1400,'tower_core':150,'column':3500,'wall':5500,'statue':10500,'crystal':1800,'staff':5000,'staff_tassel':600,'island_cliff':7500,'sky_rock':1000,'sky_ruin':1600,'moss_cluster':200,'rubble_cluster':350,'wizard_torso':1800,'wizard_head':3200,'wizard_hat_tip':750,'wizard_cape':800,'wizard_upper_arm':350,'wizard_forearm':650,'wizard_leg':650,'wizard_staff':1500,'icepillar':900,'basalt':1100,'tree':2200,'bigtree':2200,'boulder':1000,'obelisk':3400,'ruin':1300,'fracture_chunk':120,'arcade':6000,'shrine':4500,'parapet':1800,'reliquary':2200}
 SURFACES=['flagstone','sandstone','slate','bronze','wood','cloth','robe','moss']
 AUDIO=['wind','cast','impact','fracture','crystal']
 
@@ -71,7 +71,7 @@ def validate(write=False):
     else:
         assert dest.exists() and json.loads(dest.read_text())==registry,'Asset manifest stale. Run validate --write-manifest after generation.'
     island=json.loads((ROOT/'client/data/arenas/island.json').read_text())
-    total=sum(tris[s['kind']] for s in island['structures'])+tris['island_cliff']+17*tris['sky_ruin']+(sum(7 if s['kind']=='wall' else 6 if s['kind']=='tower' else 3 if s['kind']!='crystal' else 0 for s in island['structures'])+52)*tris['moss_cluster']+sum(4 if s['kind'] in ('wall','tower') else 2 if s['kind']=='statue' else 0 for s in island['structures'])*tris['rubble_cluster']+tris['staff']+tris['staff_tassel']+tris['tower_orrery']+tris['tower_core']
+    total=sum(tris[s['kind']] for s in island['structures'])+tris['island_cliff']+17*tris['sky_ruin']+(sum(7 if s['kind'] in ('wall','arcade') else 6 if s['kind']=='tower' else 5 if s['kind'] in ('ruin','shrine','parapet') else 3 if s['kind']!='crystal' else 0 for s in island['structures'])+60)*tris['moss_cluster']+sum(4 if s['kind'] in ('wall','arcade','tower') else 2 if s['kind'] in ('statue','ruin','shrine','parapet') else 0 for s in island['structures'])*tris['rubble_cluster']+tris['staff']+tris['staff_tassel']+tris['tower_orrery']+(1+sum(s['kind']=='reliquary' for s in island['structures']))*tris['tower_core']+sum(s['kind']=='shrine' for s in island['structures'])*240 # two subdivided banners and rods per shrine
     assert total<180000,f'Estimated island triangle budget: {total}'
     wizard_tris=tris['wizard_torso']+tris['wizard_head']+tris['wizard_hat_tip']+tris['wizard_cape']+2*(tris['wizard_upper_arm']+tris['wizard_forearm']+tris['wizard_leg'])+tris['wizard_staff']
     assert wizard_tris<8500,f'Wizard triangle budget: {wizard_tris}'
@@ -105,5 +105,6 @@ def main():
         run(['godot','--headless','--path','client','res://tests/art_regression.tscn'],timeout=120)
         run(['godot','--headless','--path','client','res://tests/art_extended_regression.tscn'],timeout=120)
         run(['godot','--headless','--path','client','res://tests/menu_kit_regression.tscn'],timeout=120)
+        run(['godot','--headless','--path','client','res://tests/arena_live_regression.tscn'],timeout=120)
         run(['npm','--prefix','server','run','typecheck'],timeout=120)
 if __name__=='__main__':main()

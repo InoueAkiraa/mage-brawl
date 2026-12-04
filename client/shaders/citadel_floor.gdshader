@@ -5,6 +5,11 @@ uniform sampler2D albedo_tex : source_color, filter_linear_mipmap, repeat_enable
 uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform sampler2D rough_tex : filter_linear_mipmap, repeat_enable;
 uniform float arena_radius = 34.0;
+// The last confirmed impact briefly re-energizes existing engraved glyphs.
+uniform vec2 resonance_origin = vec2(0.0);
+uniform vec4 resonance_tint : source_color = vec4(0.2, 0.8, 0.7, 1.0);
+uniform float resonance_elapsed = 0.0;
+uniform float resonance_strength = 0.0;
 varying vec3 local_pos;
 varying vec3 local_normal;
 
@@ -27,6 +32,26 @@ void fragment() {
 	float moss=0.0;
 	if (rim > 0.01) { moss=smoothstep(.59,.79,value_noise(p*1.8))*rim*.70; }
 	base=mix(base,vec3(.13,.16,.075),moss);
+	// Four axial promenades tie the observatory to the surrounding ruined cloisters.
+	// Different stone courses make the island read as a built citadel rather than a flat disc.
+	float axial=abs(sin(a*2.0-1.5707963))*r*.5;
+	float path_span=smoothstep(5.0,5.8,r)*(1.0-smoothstep(28.5,30.5,r));
+	float promenade=(1.0-smoothstep(1.15,1.48,axial))*path_span;
+	float court=(smoothstep(12.0,12.32,r)-smoothstep(14.65,14.95,r))*.50;
+	float outer_court=(smoothstep(25.9,26.2,r)-smoothstep(29.5,29.8,r))*.35;
+	// Each peripheral sanctuary has its own paved precinct: the three actual destructible pieces
+	// stand on a readable visual foundation rather than scattered over the same texture.
+	float quadrant=.78539816+round((a-.78539816)/1.5707963)*1.5707963;
+	vec2 radial_dir=vec2(cos(quadrant),sin(quadrant));
+	vec2 along=p-radial_dir*27.1;
+	float tangential=abs(dot(along,vec2(-radial_dir.y,radial_dir.x)));
+	float axial_pad=abs(dot(along,radial_dir));
+	float precinct=(1.0-smoothstep(5.35,5.60,tangential))*(1.0-smoothstep(3.40,3.65,axial_pad));
+	float precinct_trim=ring(tangential,5.45,.095)*(1.0-smoothstep(3.4,3.6,axial_pad))+
+		ring(axial_pad,3.50,.095)*(1.0-smoothstep(5.35,5.55,tangential));
+	base=mix(base,base*vec3(.48,.56,.67),clamp(promenade*.86+court+outer_court+precinct*.68,0.0,1.0));
+	float promenade_trim=ring(axial,1.48,.105)*path_span;
+	float court_trim=ring(r,12.33,.055)+ring(r,14.65,.055)+ring(r,26.2,.055)+ring(r,29.5,.055);
 	float center=ring(r,4.4,.095)+ring(r,4.72,.070)+ring(r,8.25,.10);
 	float edge=ring(r,arena_radius-0.64,.12)+ring(r,arena_radius-1.66,.075);
 	float belt=(smoothstep(8.0,8.11,r)-smoothstep(8.4,8.55,r))*0.38;
@@ -50,7 +75,7 @@ void fragment() {
 		float dots = 1.0-smoothstep(.03,.085,abs(sin(g*4.0)));
 		seal_glyph = ring(d,1.46,.032)+ring(d,.76,.031)+eye+star*smoothstep(.55,.67,d)*(1.0-smoothstep(1.1,1.40,d))+ring(d,1.30,.08)*dots;
 	}
-	float inlay=clamp(center+edge+compass+seal,0.0,1.0);
+	float inlay=clamp(center+edge+compass+seal+promenade_trim*.82+court_trim*.66+precinct_trim*.85,0.0,1.0);
 	float glyph=clamp(mark+radial_glyph+seal_glyph,0.0,1.0);
 	if (local_normal.y < 0.6) { inlay=0.0; glyph=0.0; base*=0.62; }
 	ALBEDO=mix(mix(base,vec3(.26,.15,.065),inlay*.9),vec3(.16,.52,.41),glyph*.88);
@@ -58,5 +83,10 @@ void fragment() {
 	METALLIC=inlay*.34;
 	NORMAL_MAP=texture(normal_tex,uv).rgb;
 	NORMAL_MAP_DEPTH=0.45;
-	EMISSION=vec3(.09,.36,.31)*glyph*(.28+.075*sin(TIME*1.2));
+	EMISSION=vec3(.09,.36,.31)*glyph*(.28+.075*sin(TIME*1.2+radial_glyph*1.5+r*.12));
+	if (resonance_strength > 0.01 && local_normal.y > 0.6) {
+		float dist=length(p-resonance_origin);
+		float wave=1.0-smoothstep(.25,1.7,abs(dist-resonance_elapsed*10.0));
+		EMISSION+=resonance_tint.rgb*wave*glyph*resonance_strength*.8;
+	}
 }

@@ -25,6 +25,9 @@ const THEME_DEFAULTS := {
 
 var def: Dictionary
 var theme: Dictionary
+var reactions: ArenaReactions
+var _citadel_floor: ShaderMaterial
+var _citadel_moss: ShaderMaterial
 var structures := {}            # id -> Structure
 ## Room time in seconds. Moving floors are a function of it; online it follows state.clock.
 var clock := 0.0
@@ -46,6 +49,11 @@ func _ready() -> void:
 	_build_structures()
 	if CitadelArt.active():
 		_build_citadel_greenery()
+		reactions = ArenaReactions.new()
+		reactions.arena_radius = float(def.radius)
+		reactions.floor_material = _citadel_floor
+		reactions.moss_material = _citadel_moss
+		add_child(reactions)
 	_build_below()
 	_build_sky_rocks()
 	_build_ambient()
@@ -168,6 +176,8 @@ func _build_floor(f: Dictionary) -> void:
 		cyl.height = 0.6
 		shape.shape = cyl
 	top.material_override = CitadelArt.floor_material(radius) if CitadelArt.active() and not is_box else floor_mat
+	if CitadelArt.active() and not is_box:
+		_citadel_floor = top.material_override as ShaderMaterial
 	top.position.y = -0.3
 	top.layers = 1 | Vfx.FLOOR_LAYER      # decals (scorch, puddles, frost) only paint the floor
 	body.add_child(top)
@@ -308,6 +318,23 @@ func sync_structures(list: Dictionary) -> void:
 		var st: Structure = structures.get(id)
 		if st:
 			st.apply_hp(float(list[id].hp), float(list[id].maxHp))
+
+
+## Authoritative impacts drive temporary local visual traces and engraved floor resonance.
+func react_spell(spell_id: String, at: Vector3, radius := 0.0, direction := Vector3.ZERO) -> void:
+	if reactions and reactions.impact(spell_id,at,radius,direction):
+		for st in structures.values():
+			if st.broken: continue
+			var dist := Vector2(st.position.x-at.x,st.position.z-at.z).length()
+			if st.kind in ["crystal","reliquary"] and dist <= 5.5:
+				st.resonate_nearby(spell_id)
+			elif st.kind=="shrine" and dist <= 6.5:
+				st.rustle_banner(1.0-dist/6.5)
+
+
+func clear_reactions() -> void:
+	if reactions:
+		reactions.reset()
 
 
 ## A trap obelisk starts glowing: it fires in `t` seconds.
@@ -464,16 +491,16 @@ func _build_citadel_greenery() -> void:
 	for d in def.get("structures", []):
 		if d.kind == "crystal": continue
 		var center := Vector3(d.x, 0, d.z)
-		if d.kind == "wall":
+		if d.shape == "box":
 			var rotation := Basis(Vector3.UP, float(d.get("ry", 0.0)))
-			for i in 7:
+			for i in (7 if d.kind in ["wall","arcade"] else 5):
 				var side := -1.0 if i % 2 == 0 else 1.0
 				var local := Vector3(rng.randf_range(-float(d.w)*.46,float(d.w)*.46),0.013,side*(float(d.d)*.5+rng.randf_range(.09,.24)))
 				var pos := center + rotation * local
 				grass.append(_ground_xform(pos, rng, 0.82, 1.42))
-			for i in 4:
+			for i in (4 if d.kind in ["wall","arcade"] else 2):
 				var side := -1.0 if i % 2 == 0 else 1.0
-				var end := -1.0 if i < 2 else 1.0
+				var end := -1.0 if (i < 2 if d.kind in ["wall","arcade"] else i%2 == 0) else 1.0
 				var local := Vector3(end * (float(d.w)*.5-.12), 0.006, side*(float(d.d)*.5+.18))
 				rubble.append(_ground_xform(center+rotation*local, rng, .68, .98))
 		else:
@@ -488,7 +515,7 @@ func _build_citadel_greenery() -> void:
 					var a := rng.randf_range(0.0, TAU)
 					var reach := float(d.r)+.19
 					rubble.append(_ground_xform(center+Vector3(cos(a)*reach,.008,sin(a)*reach),rng,.60,.95))
-	for i in 52:
+	for i in 60:
 		var a := rng.randf_range(0.0, TAU)
 		var reach := float(def.radius) - rng.randf_range(0.36, 1.15)
 		grass.append(_ground_xform(Vector3(cos(a)*reach,.015,sin(a)*reach),rng,.68,1.35))
@@ -517,7 +544,15 @@ func _instanced_ground_detail(kind: String, material_key: String, transforms: Ar
 		multi.set_instance_transform(i, transforms[i])
 	var detail := MultiMeshInstance3D.new()
 	detail.multimesh = multi
-	detail.material_override = CitadelArt.material(material_key)
+	if kind == "moss_cluster":
+		_citadel_moss = ShaderMaterial.new()
+		_citadel_moss.shader = preload("res://shaders/citadel_moss.gdshader")
+		_citadel_moss.set_shader_parameter("albedo_tex",CitadelArt.texture("moss_albedo"))
+		_citadel_moss.set_shader_parameter("normal_tex",CitadelArt.texture("moss_normal"))
+		_citadel_moss.set_shader_parameter("rough_tex",CitadelArt.texture("moss_roughness"))
+		detail.material_override = _citadel_moss
+	else:
+		detail.material_override = CitadelArt.material(material_key)
 	detail.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(detail)
 
@@ -544,6 +579,9 @@ func _build_citadel_backdrop() -> void:
 
 ## Weather over the whole arena: snow, rising embers, fireflies or arcane motes.
 func _build_ambient() -> void:
+	if CitadelArt.active():
+		_build_citadel_motes()
+		return
 	var r: float = def.radius
 	var o: Dictionary
 	match str(theme.fx):
@@ -592,6 +630,37 @@ func _build_ambient() -> void:
 	p.draw_pass_1 = quad
 	p.position.y = o.y
 	add_child(p)
+
+
+## Subtle arcane fireflies between relics. MultiMesh avoids an always-running GPU particle system.
+func _build_citadel_motes() -> void:
+	var multi := MultiMesh.new()
+	multi.transform_format = MultiMesh.TRANSFORM_3D
+	multi.use_custom_data = true
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.095,0.095)
+	multi.mesh = quad
+	multi.instance_count = 136
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 916
+	var focuses := structures.values().filter(func(st):return st.kind in ["crystal","reliquary"])
+	for i in multi.instance_count:
+		var angle := rng.randf()*TAU
+		var distance := sqrt(rng.randf())*(float(def.radius)-1.0)
+		var pos := Vector3(cos(angle)*distance,rng.randf_range(0.45,5.2),sin(angle)*distance)
+		if i < focuses.size()*3:
+			var st: Structure = focuses[int(i/3.0)]
+			pos = st.position+Vector3(cos(angle)*1.0,rng.randf_range(.65,float(st.def.h)*1.08),sin(angle)*1.0)
+		multi.set_instance_transform(i,Transform3D(Basis.IDENTITY,pos))
+		multi.set_instance_custom_data(i,Color(rng.randf(),0.0,0.0,1.0))
+	var swarm := MultiMeshInstance3D.new()
+	swarm.multimesh = multi
+	var mat := ShaderMaterial.new()
+	mat.shader = preload("res://shaders/citadel_motes.gdshader")
+	swarm.material_override = mat
+	swarm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	swarm.custom_aabb = AABB(Vector3(-36,-1,-36),Vector3(72,9,72))
+	add_child(swarm)
 
 
 func _build_deco_props() -> void:
