@@ -1,0 +1,2 @@
+# WebP -> PNG, roughness -> URP metallic/smoothness channel conversion, image verification.
+Pillow==13.0.0

@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""AI-first pipeline, no network or paid services required after editor activation."""
+import argparse, hashlib, json, os, platform, shutil, subprocess, sys, tempfile, socket, time, signal
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2]
+UNITY=ROOT/"unity"
+GENERATED=UNITY/"Assets/BrawlArcano/Generated"
+REVIEW=ROOT/"art-review/unity-migration"
+def sha(p):
+    h=hashlib.sha256()
+    with p.open("rb") as f:
+        for chunk in iter(lambda:f.read(1024*1024),b""):h.update(chunk)
+    return h.hexdigest()
+def checkrun(args, **kw):
+    print("+",subprocess.list2cmdline([str(x) for x in args]),flush=True)
+    subprocess.run([str(x) for x in args],check=True,**kw)
+def read(p):return json.loads(p.read_text(encoding="utf-8"))
+def write(p,d):
+    p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+def unity_path():
+    env=os.environ.get("UNITY_EDITOR")
+    if env:
+        p=Path(env).expanduser()
+        if p.is_file(): return str(p)
+        raise SystemExit("UNITY_EDITOR aponta para um arquivo inexistente: "+env)
+    version=(UNITY/"ProjectSettings/ProjectVersion.txt").read_text().splitlines()[0].split(": ")[1]
+    candidates=[shutil.which("Unity"),
+        f"/opt/unity/editors/{version}/Editor/Unity",f"/opt/Unity/Hub/Editor/{version}/Editor/Unity",
+        f"/Applications/Unity/Hub/Editor/{version}/Unity.app/Contents/MacOS/Unity",
+        str(Path.home()/f"Unity/Hub/Editor/{version}/Editor/Unity"),
+        str(Path(os.environ.get("ProgramFiles","C:/Program Files"))/f"Unity/Hub/Editor/{version}/Editor/Unity.exe")]
+    return next((p for p in candidates if p and Path(p).is_file()),None)
+def blender_path():
+    path=os.environ.get("BLENDER") or shutil.which("blender")
+    if path:return path
+    candidates=[Path("/Applications/Blender.app/Contents/MacOS/Blender"),Path("C:/Program Files/Blender Foundation/Blender 4.3/blender.exe")]
+    return next((str(p) for p in candidates if p.is_file()),None)
+def preflight():
+    d={"os":platform.platform(),"python":platform.python_version(),"unity_editor":unity_path(),
+        "blender":blender_path(),"gpu_tool":shutil.which("nvidia-smi"),
+        "dotnet":shutil.which("dotnet") or (str(Path.home()/".local/dotnet/dotnet") if (Path.home()/".local/dotnet/dotnet").exists() else None),
+        "unity_cli":shutil.which("unity") or (str(Path.home()/".local/bin/unity") if (Path.home()/".local/bin/unity").is_file() else None),
+        "unity_hub":shutil.which("unityhub") or (str(Path.home()/".local/bin/unityhub") if (Path.home()/".local/bin/unityhub").is_file() else None),
+        "display":bool(os.environ.get("DISPLAY")),"disk_free_gib":round(shutil.disk_usage(ROOT).free/2**30,1)}
+    print(json.dumps(d,indent=2));return d
+def prepare():
+    from PIL import Image,ImageOps
+    blender=blender_path()
+    if not blender: raise SystemExit("Instale Blender 4.3+ gratuito e defina BLENDER.")
+    REVIEW.mkdir(parents=True,exist_ok=True)
+    records=[]
+    def add(src,dst,license,origin,expected=None,convert=None):
+        src=ROOT/src if not Path(src).is_absolute() else Path(src)
+        if not src.is_file():raise FileNotFoundError(src)
+        actual=sha(src)
+        if expected and actual!=expected:raise ValueError(f"Source hash mismatch: {src}")
+        p=stage/dst;p.parent.mkdir(parents=True,exist_ok=True)
+        if convert:convert(src,p)
+        else:shutil.copy2(src,p)
+        records.append({"source":src.relative_to(ROOT).as_posix(),"source_sha256":actual,"output":dst,
+            "output_sha256":sha(p),"license":license,"origin":origin})
+    def png(src,dst):
+        with Image.open(src) as image:image.convert("RGBA").save(dst)
+    with tempfile.TemporaryDirectory(prefix="unity-assets-") as tmp:
+        stage=Path(tmp)
+        manifest=read(ROOT/"docs/asset_manifest.json")
+        base=ROOT/manifest["asset_root"]
+        source_models=stage/"_source_models";source_models.mkdir()
+        model_records={}
+        for a in manifest["assets"]:
+            src=base/a["path"]
+            if sha(src)!=a["sha256"]:raise ValueError("Source hash mismatch: "+str(src))
+            if src.suffix==".glb":
+                shutil.copy2(src,source_models/src.name);model_records[src.stem]=a
+            elif a["path"].startswith("textures/"):
+                add(src,"Textures/"+src.name,a["license"],a["origin"],a["sha256"])
+                if src.stem.endswith("_roughness"):
+                    def metallic(infile,outfile):
+                        with Image.open(infile) as img:
+                            r=img.convert("L"); sm=ImageOps.invert(r)
+                            m=Image.new("L",r.size,166 if infile.stem.startswith("bronze") else 0)
+                            b=Image.new("L",r.size,0)
+                            Image.merge("RGBA",(m,b,b,sm)).save(outfile)
+                    add(src,"Textures/"+src.stem.replace("_roughness","_metallicsmooth")+".png",a["license"],"Derived URP metallic/smoothness from original roughness",a["sha256"],metallic)
+            elif a["path"].startswith("audio/"):
+                add(src,"Audio/"+src.name,a["license"],a["origin"],a["sha256"])
+        checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",ROOT/"tools/unity_pipeline/convert_models.py","--",source_models,stage/"Models",REVIEW/"model_roundtrip.json"],stdout=(REVIEW/"blender-conversion.log").open("w"),stderr=subprocess.STDOUT)
+        for row in read(REVIEW/"model_roundtrip.json"):
+            a=model_records[Path(row["source"]).stem];src=base/a["path"];dst="Models/"+row["output"]
+            records.append({"source":src.relative_to(ROOT).as_posix(),"source_sha256":sha(src),"output":dst,"output_sha256":sha(stage/dst),
+                "license":a["license"],"origin":"Blender GLB -> FBX; original Godot asset",**{k:v for k,v in row.items() if k not in ("source","output")}})
+        shutil.rmtree(source_models)
+        marker_source=ROOT/"tools/unity_pipeline/procedural_marker.py"
+        marker_folder=REVIEW/"procedural"
+        checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",marker_source,"--",marker_folder],stdout=(REVIEW/"procedural.log").open("w"),stderr=subprocess.STDOUT)
+        marker=marker_folder/"spawn_marker.fbx"
+        shutil.copy2(marker,stage/"Models/spawn_marker.fbx")
+        records.append({"source":marker_source.relative_to(ROOT).as_posix(),"source_sha256":sha(marker_source),
+            "output":"Models/spawn_marker.fbx","output_sha256":sha(marker),
+            "origin":"Original parameterized Blender Python compass inlay","generator_version":1,**read(marker_folder/"spawn_marker.json")})
+        # Import only known original artwork and OFL fonts, not arbitrary addons or caches.
+        for folder,dest in [("spells","SpellArt"),("hud","HudArt"),("grimoire","Grimoire")]:
+            for p in sorted((ROOT/"client/assets/art"/folder).iterdir()):
+                if p.suffix.lower() in {".png",".webp"}:
+                    add(p,f"{dest}/{p.stem}.png","LicenseRef-Original-Project","Original project artwork",convert=png)
+        for p in sorted((ROOT/"client/assets/fonts").iterdir()):
+            if p.suffix.lower() in {".ttf",".txt"}:
+                add(p,"Fonts/"+p.name,"OFL-1.1","Original font distribution; see included notice")
+        for name in ["logo.png","logo_lite.png","arcane_hover.wav","arcane_confirm.wav","arcane_intro.wav","aura.png"]:
+            p=ROOT/"client/arcano_menu/assets"/name
+            add(p,"Brand/"+name,"LicenseRef-User-Supplied-MenuKit","User supplied MenuKit; retain rights provenance")
+        book=ROOT/"client/data/spells.json"
+        add(book,"Data/spells.json","LicenseRef-Original-Project","Canonical game balance shared with Colyseus")
+        for p in sorted((ROOT/"client/data/arenas").glob("*.json")):
+            def arena_json(src,dst):
+                d=read(src)
+                d["spawns"]=[dict(zip(("x","y","z"),point)) for point in d["spawns"]]
+                d.setdefault("friction",1.0)
+                write(dst,d)
+            add(p,"Data/arenas/"+p.name,"LicenseRef-Original-Project","Converted nested spawn arrays for Unity JsonUtility; all other fields retained",convert=arena_json)
+        write(stage/"asset_catalog.json",{"schema_version":1,"assets":records})
+        for p in sorted(stage.rglob("*")):
+            if p.is_file():
+                dest=GENERATED/p.relative_to(stage);dest.parent.mkdir(parents=True,exist_ok=True)
+                if not dest.exists() or sha(dest)!=sha(p):shutil.copy2(p,dest)
+        # A source-only catalog is committed; output hashes are local because exporters can embed timestamps.
+        source_catalog=[{k:v for k,v in row.items() if k!="output_sha256"} for row in records]
+        write(ROOT/"docs/unity/asset_inventory.json",{"schema_version":1,"assets":source_catalog})
+        print(f"Prepared {len(records)} catalogued assets, {len(model_records)} validated FBX models.")
+def verify():
+    data=read(GENERATED/"asset_catalog.json")
+    errors=[]
+    for e in data["assets"]:
+        for p,key in [(ROOT/e["source"],"source_sha256"),(GENERATED/e["output"],"output_sha256")]:
+            if not p.is_file() or sha(p)!=e[key]:errors.append(str(p))
+    if errors:raise SystemExit("Changed/missing assets:\n"+"\n".join(errors))
+    from collections import Counter
+    print("UNITY PIPELINE PASS",len(data["assets"]),"assets",dict(Counter(e["output"].split("/")[0] for e in data["assets"])))
+def editor(command,extra=()):
+    exe=unity_path()
+    if not exe: raise SystemExit("Unity Editor 6000.3.30f1 não está instalado. Ative uma licença Unity elegível no Hub; use UNITY_EDITOR.")
+    REVIEW.mkdir(parents=True,exist_ok=True)
+    log=REVIEW/(command+".log")
+    args=[exe,"-projectPath",UNITY,"-batchmode","-logFile",log]
+    if command in ("build","inspect"):
+        args+=["-nographics","-quit","-executeMethod","BrawlArcano.EditorTools.ProjectBuilder."+("Build" if command=="build" else "Inspect")]
+    elif command in ("editmode","playmode"):
+        args+=["-runTests","-testPlatform","EditMode" if command=="editmode" else "PlayMode","-testResults",REVIEW/(command+".xml")]
+        if command=="editmode":args+=["-nographics"]
+    elif command=="player":
+        args+=["-nographics","-quit","-executeMethod","BrawlArcano.EditorTools.ProjectBuilder.BuildPlayer"]
+    else:raise ValueError(command)
+    print("+",subprocess.list2cmdline([str(x) for x in [*args,*extra]]),flush=True)
+    result=subprocess.run([str(x) for x in [*args,*extra]])
+    if result.returncode!=0:
+        summary=log.read_text(encoding="utf-8",errors="replace") if log.exists() else ""
+        if "No valid Unity Editor license found" in summary:
+            raise SystemExit("BLOCKED: Unity instalado, sem licença ativada. Faça login/ative uma licença elegível no Unity Hub. Log: "+str(log))
+        raise SystemExit(f"Unity {command} exit={result.returncode}. Log: {log}")
+def dotnetrun(project,*args):
+    dotnet=os.environ.get("DOTNET") or shutil.which("dotnet") or str(Path.home()/".local/dotnet/dotnet")
+    if not Path(dotnet).exists():raise SystemExit("Install .NET 10 SDK or set DOTNET.")
+    checkrun([dotnet,"run","--project",ROOT/f"tools/unity_pipeline/{project}/{project}.csproj","--",*(args or (ROOT,))])
+def coretest():dotnetrun("CoreTests")
+def syntax():dotnetrun("SyntaxCheck")
+def schema(update=False):
+    folder=ROOT/"tools/unity_pipeline/network"
+    if not (folder/"node_modules").exists():checkrun(["npm","--prefix",folder,"ci","--ignore-scripts","--no-audit","--no-fund"])
+    checkrun(["npm","--prefix",folder,"run","generate"])
+    written=REVIEW/"schema";authored=UNITY/"Assets/BrawlArcano/Networking/Generated"
+    paths=sorted(written.glob("*.cs")); assert len(paths)==7
+    if update:
+        for p in paths:(authored/p.name).write_text("\n".join(line.rstrip() for line in p.read_text().splitlines())+"\n")
+        checkrun([sys.executable,ROOT/"tools/unity_pipeline/write_meta.py"])
+    else:
+        assert {p.name for p in paths}=={p.name for p in authored.glob("*.cs")}
+        for p in paths:
+            assert "\n".join(line.rstrip() for line in p.read_text().splitlines())+"\n"==(authored/p.name).read_text(),"Stale C# schema: "+p.name
+    print("SCHEMA PASS: 7 generated classes from canonical server/schema.ts")
+def networktest():
+    REVIEW.mkdir(parents=True,exist_ok=True)
+    with socket.socket() as s:s.bind(("127.0.0.1",0));port=s.getsockname()[1]
+    server=ROOT/"server"
+    if not (server/"node_modules").exists():checkrun(["npm","--prefix",server,"ci","--no-audit","--no-fund"])
+    # Spawn tsx directly so cleanup terminates our test process, not other services.
+    env={**os.environ,"PORT":str(port)}
+    with (REVIEW/"network-server.log").open("w") as out:
+        proc=subprocess.Popen(["node",str(server/"node_modules/tsx/dist/cli.mjs"),"src/index.ts"],cwd=server,env=env,stdout=out,stderr=subprocess.STDOUT,start_new_session=os.name!="nt")
+        try:
+            deadline=time.monotonic()+15
+            while True:
+                if proc.poll() is not None or time.monotonic()>deadline:raise RuntimeError("Test server failed; see network-server.log")
+                try:
+                    with socket.create_connection(("127.0.0.1",port),timeout=.5):break
+                except OSError:time.sleep(.2)
+            dotnetrun("NetworkSmoke",f"ws://127.0.0.1:{port}")
+        finally:
+            if proc.poll() is None:
+                if os.name!="nt":os.killpg(proc.pid,signal.SIGTERM)
+                else:proc.terminate()
+                try:proc.wait(timeout=5)
+                except subprocess.TimeoutExpired:proc.kill()
+def reference_compile():
+    from compile_references import main
+    main()
+def main():
+    p=argparse.ArgumentParser();p.add_argument("command",choices=["preflight","prepare","verify","build","inspect","editmode","playmode","player","coretest","syntax","schema","networktest","reference_compile","bootstrap"])
+    p.add_argument("--update-schema",action="store_true");a=p.parse_args()
+    if a.command=="bootstrap":prepare();verify();editor("build")
+    elif a.command=="schema":schema(a.update_schema)
+    elif a.command in ("preflight","prepare","verify","coretest","syntax","networktest","reference_compile"):globals()[a.command]()
+    else:editor(a.command)
+if __name__=="__main__":main()

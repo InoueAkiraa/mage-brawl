@@ -1,0 +1,27 @@
+using System.Collections.Generic;
+using BrawlArcano.Core;
+using UnityEngine;
+namespace BrawlArcano.World {
+    public sealed class ArenaRuntime : MonoBehaviour {
+        public StructureView[] structures;
+        public FloorMover[] platforms;
+        public ArenaSpec Spec {get;private set;}
+        public readonly List<StructureView> Cover=new List<StructureView>();
+        public void Initialize(ArenaSpec spec){
+            Spec=spec;Cover.Clear();
+            foreach(var s in structures){s.Initialize();Cover.Add(s);}
+        }
+        public void Sample(float clock){foreach(var p in platforms)p.Sample(clock);}
+        public Vector3 Spawn(int index){var p=Spec.spawns[index%Spec.spawns.Length];return new Vector3(p.x,p.y,p.z);}
+        public Vector3 GroundDelta(Vector3 feet) {
+            foreach(var f in platforms){
+                var prev=f.transform.position-f.Delta;
+                var local=Quaternion.Euler(0,-f.floor.ry*Mathf.Rad2Deg,0)*(feet-prev);
+                bool inside=f.floor.shape=="cyl"?local.x*local.x+local.z*local.z<f.floor.r*f.floor.r:
+                    Mathf.Abs(local.x)<=f.floor.w*.5f && Mathf.Abs(local.z)<=f.floor.d*.5f;
+                if(Mathf.Abs(feet.y-f.floor.y)<.35f&&inside)return f.Delta;
+            }
+            return Vector3.zero;
+        }
+    }
+}

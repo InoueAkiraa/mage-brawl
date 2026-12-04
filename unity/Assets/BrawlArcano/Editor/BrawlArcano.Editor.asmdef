@@ -1,0 +1,15 @@
+{
+  "name": "BrawlArcano.Editor",
+  "rootNamespace": "BrawlArcano.EditorTools",
+  "references": [
+    "BrawlArcano.Runtime",
+    "BrawlArcano.Core",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.RenderPipelines.Universal.Editor",
+    "Unity.InputSystem",
+    "Unity.RenderPipelines.Core.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ]
+}

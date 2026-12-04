@@ -1,0 +1,1 @@
+{"name":"brawl-arcano-unity-schema-tools","private":true,"version":"1.0.0","dependencies":{"@colyseus/schema":"5.0.52","typescript":"6.0.3"},"scripts":{"generate":"schema-codegen ../../../server/src/schema.ts --csharp --namespace BrawlArcano.Networking.Generated --output ../../../art-review/unity-migration/schema"}}

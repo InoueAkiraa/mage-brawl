@@ -1,0 +1,2549 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "source": "client/assets/art/citadel/audio/cast.wav",
+      "source_sha256": "367f017083eb9696a4e40f7ff4f27119531c70fcea537eaf34a419e45e3752fc",
+      "output": "Audio/cast.wav",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/audio/crystal.wav",
+      "source_sha256": "c05e0d9f8a886a7cbab71dfe402648ff08b76cc1110a76003ddb82e2d79aafe5",
+      "output": "Audio/crystal.wav",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/audio/footstep_1.wav",
+      "source_sha256": "9219d721bdb8ddf3864fb527b018f9125f132efdcc3a651a56c2bd77ab6aab80",
+      "output": "Audio/footstep_1.wav",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/audio/footstep_2.wav",
+      "source_sha256": "e369a973eb3a577f1b4140cfe92c46725da89cfa30f6751c168d43206a62ad8a",
+      "output": "Audio/footstep_2.wav",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/audio/fracture.wav",
+      "source_sha256": "27d0ae398d1f92b49f1ab9ea5c594c4f914d55997dc5e7efe7a79da6020ea8c3",
+      "output": "Audio/fracture.wav",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/audio/hit_fire.wav",
+      "source_sha256": "3f977ec4eb1ff3805d0f55cfe1b7b9e91958457be67b3217f1136ec8a308d099",
+      "output": "Audio/hit_fire.wav",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/audio/hit_gravity.wav",
+      "source_sha256": "e56f8bf1a81e44ccaffeea89ba0961f9459465259d3c2793dcb247dc1e23ec3d",
+      "output": "Audio/hit_gravity.wav",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/audio/hit_ice.wav",
+      "source_sha256": "baee0bdf5dbcf4f9d11cd4284ade41c4ed306baf092bac4c237b54d6dad9a521",
+      "output": "Audio/hit_ice.wav",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/audio/hit_light.wav",
+      "source_sha256": "c9ec3815ee109ec46ae58af37e80b0caf5df03f9211d2a9eb6eb42979085de83",
+      "output": "Audio/hit_light.wav",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/audio/hit_rock.wav",
+      "source_sha256": "d365a2f76bace92dcb19f6c7f831d10b8d5cc36bb188c492b2d5589a3c46ab24",
+      "output": "Audio/hit_rock.wav",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/audio/hit_thunder.wav",
+      "source_sha256": "b20341954092085b1adfea5fd7674d758a3603847fda17410c04aa63a83eb069",
+      "output": "Audio/hit_thunder.wav",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/audio/hit_water.wav",
+      "source_sha256": "45959fae5201567543177a7f1336777dc1a49ba1c73ed9f7ddbc4705cb373cd1",
+      "output": "Audio/hit_water.wav",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/audio/hit_wind.wav",
+      "source_sha256": "3bc31ab8d5da4be5df93f7fac703d9138be75c9b81070bfd45957ca04dee487b",
+      "output": "Audio/hit_wind.wav",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/audio/impact.wav",
+      "source_sha256": "0e313881180dc44511584eb6f1210d7642f0a752cd4819cb1d51f3ec1c3e4130",
+      "output": "Audio/impact.wav",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/audio/landing.wav",
+      "source_sha256": "6ab40627195c618583ff47677adf13eb4c4c5b7c7713e3a8f156f5a9c462f005",
+      "output": "Audio/landing.wav",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/audio/ritual_astral_shift.wav",
+      "source_sha256": "d032c59f2e23040f6eb46b91a97b2d06a793d72a5367cb6dbe929f87eaf45ebd",
+      "output": "Audio/ritual_astral_shift.wav",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/audio/ritual_frost_age.wav",
+      "source_sha256": "44177a3395d7626dc9039430c74b68e6e52ccca2088a97a7dd1a881d67688a76",
+      "output": "Audio/ritual_frost_age.wav",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/audio/ritual_meteorfall.wav",
+      "source_sha256": "ddff1ca0c46ba2f9be1f28ed0f9f6d34d10387c2ebae8787b0639a0ca61d75f1",
+      "output": "Audio/ritual_meteorfall.wav",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/audio/wind.wav",
+      "source_sha256": "d947fec1e6903af22262cca4a3ccbb0fecef84baaf2c1fbe23ee5dc378c249e1",
+      "output": "Audio/wind.wav",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/bronze_albedo.png",
+      "source_sha256": "ab5c78d3c9ae0eb062dbec530e51eb8a36913539549661a443fa869ffce12f22",
+      "output": "Textures/bronze_albedo.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/bronze_normal.png",
+      "source_sha256": "99b2ef626c6c8692d8630740185a028550dad41c017b8bff0f991abdc5eb69ae",
+      "output": "Textures/bronze_normal.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/bronze_roughness.png",
+      "source_sha256": "c95ff19d4c3f7ae7fe4a08c35296f8328db47bcd11d147110ded81a067066841",
+      "output": "Textures/bronze_roughness.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/bronze_roughness.png",
+      "source_sha256": "c95ff19d4c3f7ae7fe4a08c35296f8328db47bcd11d147110ded81a067066841",
+      "output": "Textures/bronze_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Derived URP metallic/smoothness from original roughness"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/cloth_albedo.png",
+      "source_sha256": "4881d8bd5e87b3caf4c52ad32b78a0209067fdab5efb7fd4ac4facfe87540ad4",
+      "output": "Textures/cloth_albedo.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/cloth_normal.png",
+      "source_sha256": "a44b88eb646ec9811512ef5ec88800e4d7006fefcede858693a551c96537ef31",
+      "output": "Textures/cloth_normal.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/cloth_roughness.png",
+      "source_sha256": "58ba901c41fb39ff82e78ef619ec90c9e8f6a7fe458548d07a81c407c7fb5ade",
+      "output": "Textures/cloth_roughness.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/cloth_roughness.png",
+      "source_sha256": "58ba901c41fb39ff82e78ef619ec90c9e8f6a7fe458548d07a81c407c7fb5ade",
+      "output": "Textures/cloth_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Derived URP metallic/smoothness from original roughness"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/flagstone_albedo.png",
+      "source_sha256": "137a53e5519113d98803af860bd98c0e277daa6bc95a5164239bfd098e9deca3",
+      "output": "Textures/flagstone_albedo.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original AI-assisted painted source, processed locally into game-ready maps"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/flagstone_normal.png",
+      "source_sha256": "6a454dd43d73d75541dc142a7604d3e228264fe6a67468b57351cbb147b0945b",
+      "output": "Textures/flagstone_normal.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original AI-assisted painted source, processed locally into game-ready maps"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/flagstone_roughness.png",
+      "source_sha256": "be13b95d398c676aca61ff2c25e3ddde65821fec2c57a186eb427a38472e44db",
+      "output": "Textures/flagstone_roughness.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original AI-assisted painted source, processed locally into game-ready maps"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/flagstone_roughness.png",
+      "source_sha256": "be13b95d398c676aca61ff2c25e3ddde65821fec2c57a186eb427a38472e44db",
+      "output": "Textures/flagstone_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Derived URP metallic/smoothness from original roughness"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/moss_albedo.png",
+      "source_sha256": "034b60fe425330d3661a9caa5ac41a9d117d09463be527f787cf709ecba7bb0c",
+      "output": "Textures/moss_albedo.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/moss_normal.png",
+      "source_sha256": "b8b09c58f754bf2b55eaf1ccbbe69f563e282167bf23adbfbfbd42f507779ffc",
+      "output": "Textures/moss_normal.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/moss_roughness.png",
+      "source_sha256": "78a4e2eea42b5433064c9252e2dba61efacdece89a868f15e292d52032567faa",
+      "output": "Textures/moss_roughness.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/moss_roughness.png",
+      "source_sha256": "78a4e2eea42b5433064c9252e2dba61efacdece89a868f15e292d52032567faa",
+      "output": "Textures/moss_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Derived URP metallic/smoothness from original roughness"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/robe_albedo.png",
+      "source_sha256": "492b499d4a9a43762a4c96be6da7cc1f2ba31386541bf6788ede65bdd62204c2",
+      "output": "Textures/robe_albedo.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/robe_normal.png",
+      "source_sha256": "9291393f14fe1ed32c809e3a6b801186af5ab3f7fb32037c08665e3e302fd79e",
+      "output": "Textures/robe_normal.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/robe_roughness.png",
+      "source_sha256": "32d139650c4c6e6fe99276642478c4946faed16ba98bbf7ac5b946cf4b0940a4",
+      "output": "Textures/robe_roughness.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/robe_roughness.png",
+      "source_sha256": "32d139650c4c6e6fe99276642478c4946faed16ba98bbf7ac5b946cf4b0940a4",
+      "output": "Textures/robe_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Derived URP metallic/smoothness from original roughness"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/sandstone_albedo.png",
+      "source_sha256": "fb526e506858522fe24ccf7796c179b58d86a0057b43aca7088533b6afe2dcf3",
+      "output": "Textures/sandstone_albedo.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original AI-assisted painted source, processed locally into game-ready maps"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/sandstone_normal.png",
+      "source_sha256": "112d94b9614adcc88347e539508522f5aa1cdc3ea4bd56f471608e8c36cec51b",
+      "output": "Textures/sandstone_normal.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original AI-assisted painted source, processed locally into game-ready maps"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/sandstone_roughness.png",
+      "source_sha256": "276b035dfb2b37d4a00fa8872a1044d7ce28e6da82e273b0b56ae2bb05b9d3c2",
+      "output": "Textures/sandstone_roughness.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original AI-assisted painted source, processed locally into game-ready maps"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/sandstone_roughness.png",
+      "source_sha256": "276b035dfb2b37d4a00fa8872a1044d7ce28e6da82e273b0b56ae2bb05b9d3c2",
+      "output": "Textures/sandstone_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Derived URP metallic/smoothness from original roughness"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/sky_citadel.png",
+      "source_sha256": "02b8977759b99102be8a9b7f766f77680be55e7c6148d96564c9dc93275f4eb4",
+      "output": "Textures/sky_citadel.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original AI-assisted painted source, processed locally into game-ready maps"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/slate_albedo.png",
+      "source_sha256": "4dd6091544094ca54854d2e45313a35b3984c9db7a79a829efd4950d1278f778",
+      "output": "Textures/slate_albedo.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/slate_normal.png",
+      "source_sha256": "d817622dd9ae39a3c247117fb8e2bc228a8f43afa6bbe951178cac05960b1ffa",
+      "output": "Textures/slate_normal.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/slate_roughness.png",
+      "source_sha256": "55acf3264cff7beddad2e8dc630139c43e3fc6b3817da1936a18093db5fcddfc",
+      "output": "Textures/slate_roughness.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/slate_roughness.png",
+      "source_sha256": "55acf3264cff7beddad2e8dc630139c43e3fc6b3817da1936a18093db5fcddfc",
+      "output": "Textures/slate_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Derived URP metallic/smoothness from original roughness"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/wood_albedo.png",
+      "source_sha256": "f0c8e0da376bfc8da954f8b8eccd1337072260541eec5d4b3c95881e929f91ed",
+      "output": "Textures/wood_albedo.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/wood_normal.png",
+      "source_sha256": "0404db3dea9f2fd796327835202d5030825e22a2b4163a793a39be54a14e7759",
+      "output": "Textures/wood_normal.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/wood_roughness.png",
+      "source_sha256": "77afddb1e7387c5e25020db9b39ceb52d007e521ea7d34858bbce960c326d67b",
+      "output": "Textures/wood_roughness.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original deterministic procedural production"
+    },
+    {
+      "source": "client/assets/art/citadel/textures/wood_roughness.png",
+      "source_sha256": "77afddb1e7387c5e25020db9b39ceb52d007e521ea7d34858bbce960c326d67b",
+      "output": "Textures/wood_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Derived URP metallic/smoothness from original roughness"
+    },
+    {
+      "source": "client/assets/art/citadel/models/arcade.glb",
+      "source_sha256": "713e570e9536d0aeb7915f5f46a48a39d4157628fbad90696092541479aef2df",
+      "output": "Models/arcade.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 4848,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Bronze",
+        "DarkTeal",
+        "Rune",
+        "Sandstone",
+        "StoneDark",
+        "StoneLight"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -3.490000009536743,
+          -0.7039999961853027,
+          0.0
+        ],
+        "max": [
+          3.490000009536743,
+          0.7039999961853027,
+          3.2799999713897705
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/arcane_familiar.glb",
+      "source_sha256": "59f18f7501a39d497ce04fa619b58d91c590fdfb509ce4f0d661c35914cf2393",
+      "output": "Models/arcane_familiar.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 6984,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Bronze",
+        "Cloth",
+        "DarkTeal",
+        "FamiliarGlint",
+        "FamiliarIris",
+        "FamiliarIvory",
+        "FamiliarLip",
+        "FamiliarPupil",
+        "FamiliarSkin",
+        "FamiliarSkinDark",
+        "FamiliarSkinLight",
+        "Leather",
+        "Patina",
+        "Rune",
+        "Sclera",
+        "TeamCloth",
+        "TeamTrim"
+      ],
+      "bones": [
+        "ElbowL",
+        "ElbowR",
+        "EyeL",
+        "EyeR",
+        "HandL",
+        "HandR",
+        "Head",
+        "HipL",
+        "HipR",
+        "HoodFold",
+        "KneeL",
+        "KneeR",
+        "Mantle",
+        "Root",
+        "ShoulderL",
+        "ShoulderR",
+        "Torso"
+      ],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 7770,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.46700000762939453,
+          -0.34769847989082336,
+          0.0068769208155572414
+        ],
+        "max": [
+          0.46700000762939453,
+          0.41699033975601196,
+          1.9965765476226807
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/basalt.glb",
+      "source_sha256": "5a724141f4bfa58c26f4eb0b8e95b3ac427ba0bdcc3357ba4d9bf8e4f0ce2223",
+      "output": "Models/basalt.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 444,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Basalt",
+        "LavaRune"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.9213524460792542,
+          -0.8680159449577332,
+          0.0
+        ],
+        "max": [
+          1.0466784238815308,
+          0.9858273863792419,
+          4.288985729217529
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/bigtree.glb",
+      "source_sha256": "ed75a14e96f248ede00979eb856386ca2c37b4dbe059246e5caba3fd9a9a917a",
+      "output": "Models/bigtree.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 1882,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Bark",
+        "Leaf",
+        "LeafDark"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -6.42306661605835,
+          -5.177884578704834,
+          -0.17930474877357483
+        ],
+        "max": [
+          6.275974750518799,
+          5.994125843048096,
+          15.091273307800293
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/boulder.glb",
+      "source_sha256": "ee81eeedee14e423e851d1f47a18fc56064d6723035af2d93fbb8076a679f320",
+      "output": "Models/boulder.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 466,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Moss",
+        "Slate"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -1.4075909852981567,
+          -1.2098474502563477,
+          0.0
+        ],
+        "max": [
+          1.6037023067474365,
+          1.027390718460083,
+          2.2254796028137207
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/column.glb",
+      "source_sha256": "f3c3e9551a4be0e53f8d60c754272f93ae50d854d313e2aff06b51d2a593f647",
+      "output": "Models/column.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 2744,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Bronze",
+        "DarkTeal",
+        "Sandstone",
+        "StoneDark",
+        "StoneLight"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.8799999952316284,
+          -0.8799999952316284,
+          0.0
+        ],
+        "max": [
+          0.8799999952316284,
+          0.8799999952316284,
+          4.0
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/crystal.glb",
+      "source_sha256": "65d8220931472bc334bf167f051f2d3265a8b3e98da9553d85a2bab5f3b8265b",
+      "output": "Models/crystal.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 892,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Bronze",
+        "Crystal",
+        "Patina",
+        "Sandstone",
+        "Slate"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.7799999713897705,
+          -0.75,
+          0.0
+        ],
+        "max": [
+          0.7799999713897705,
+          0.75,
+          2.1700000762939453
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/fallen_block.glb",
+      "source_sha256": "a0df91409db7dcfb5fa55cbfb57122d9cfc257c1b73a8fa807e646e9472c2208",
+      "output": "Models/fallen_block.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 60,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Sandstone"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.28253963589668274,
+          -0.19919618964195251,
+          0.0
+        ],
+        "max": [
+          0.28253963589668274,
+          0.19919618964195251,
+          0.07999999821186066
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/familiar_staff_fp.glb",
+      "source_sha256": "bce0c5527fd717c83b4b28913ff8419afcab70095c5c5602fb3fa37e5a19a025",
+      "output": "Models/familiar_staff_fp.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 3948,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Bronze",
+        "FamiliarSkin",
+        "FamiliarSkinLight",
+        "Iron",
+        "Leather",
+        "Patina",
+        "TeamCloth",
+        "TeamTrim",
+        "Wood"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.25333309173583984,
+          -0.06492164731025696,
+          -0.3499999940395355
+        ],
+        "max": [
+          0.14999568462371826,
+          0.17679718136787415,
+          0.8141853213310242
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/fracture_chunk.glb",
+      "source_sha256": "e0ee8f7efe6538d89f703340f73fd31bd366b582209b5ca738669ef08fdc4936",
+      "output": "Models/fracture_chunk.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 60,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Sandstone"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.47999998927116394,
+          -0.47999998927116394,
+          -0.47999998927116394
+        ],
+        "max": [
+          0.47999998927116394,
+          0.47999998927116394,
+          0.47999998927116394
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/hanging_vine.glb",
+      "source_sha256": "42d55d536b369c3494fdcfde727780f36a37d4d7a5f32c29d7955b29301b3635",
+      "output": "Models/hanging_vine.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 92,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Moss",
+        "StoneDark"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.20825766026973724,
+          -0.03388763964176178,
+          -1.8214868307113647
+        ],
+        "max": [
+          0.14998751878738403,
+          0.11257342249155045,
+          0.02451654151082039
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/icepillar.glb",
+      "source_sha256": "96a289f99b5ffcfa1de5ece5208d854d69a1842aac566f723e0c0848d8317f7b",
+      "output": "Models/icepillar.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 372,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Ice",
+        "IceLight",
+        "Rune",
+        "Slate"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.8062135577201843,
+          -0.7801344394683838,
+          0.0
+        ],
+        "max": [
+          0.8674922585487366,
+          0.8377388715744019,
+          4.420000076293945
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/island_cliff.glb",
+      "source_sha256": "8fab321ba46d67fed4c0cb354993be2747580d40da3c2d309ea881e9eece628d",
+      "output": "Models/island_cliff.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 7148,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Basalt",
+        "Rune",
+        "Sandstone",
+        "Slate",
+        "StoneDark",
+        "StoneLight"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -33.97916793823242,
+          -34.27283477783203,
+          -20.598628997802734
+        ],
+        "max": [
+          34.076419830322266,
+          33.97916793823242,
+          -0.05999999865889549
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/mist_fall.glb",
+      "source_sha256": "e8d2318a31c549c5e725b55746dc25ae6dc6ff043d3045a2720068463f746f93",
+      "output": "Models/mist_fall.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 2,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Slate"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.800000011920929,
+          0.0,
+          -3.4000000953674316
+        ],
+        "max": [
+          0.800000011920929,
+          0.0,
+          0.0
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/moss_cluster.glb",
+      "source_sha256": "0d5032a47cf7714d4beb0aa0a95d8fd60a53ffe85ebdea6d141fcfaa7db5eacc",
+      "output": "Models/moss_cluster.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 75,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Moss"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.19157077372074127,
+          -0.16797876358032227,
+          0.0
+        ],
+        "max": [
+          0.0793222188949585,
+          0.10419271141290665,
+          0.16355660557746887
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/obelisk.glb",
+      "source_sha256": "df70cd1e63e134321fdd425594042c4b7e163d941acc73c9b32c2659aca701e1",
+      "output": "Models/obelisk.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 2580,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Bronze",
+        "DarkTeal",
+        "Rune",
+        "Sandstone",
+        "Slate"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.8799999952316284,
+          -0.8799999952316284,
+          0.0
+        ],
+        "max": [
+          0.8799999952316284,
+          0.8799999952316284,
+          2.6131343841552734
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/orbit_chip.glb",
+      "source_sha256": "065a28e20520898b9e1e6b9b45de929c971eabdfba4f7b6822f372ab46720cde",
+      "output": "Models/orbit_chip.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 120,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Slate",
+        "StoneDark"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.39434218406677246,
+          -0.29163724184036255,
+          -0.10999999940395355
+        ],
+        "max": [
+          0.39434218406677246,
+          0.29163724184036255,
+          0.15000000596046448
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/parapet.glb",
+      "source_sha256": "e29cfd4b745fec8b1bbb9ea37dacacf76b24c7ff85c40c658e3ad4adbd2b4bf9",
+      "output": "Models/parapet.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 1172,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Bronze",
+        "DarkTeal",
+        "Rune",
+        "Sandstone",
+        "StoneDark",
+        "StoneLight"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -1.9900000095367432,
+          -0.6290000081062317,
+          0.0
+        ],
+        "max": [
+          2.0199999809265137,
+          0.6290000081062317,
+          1.2899999618530273
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/reliquary.glb",
+      "source_sha256": "d6b381a494d47307cf45a268c359eb295ac8461b53b1ab23678437ca63dc15d5",
+      "output": "Models/reliquary.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 1144,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Bronze",
+        "DarkTeal",
+        "Rune",
+        "Sandstone",
+        "Slate"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.9300000071525574,
+          -0.9300000071525574,
+          0.0
+        ],
+        "max": [
+          0.9300000071525574,
+          0.9300000071525574,
+          2.6000280380249023
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/rim_crystal.glb",
+      "source_sha256": "1fb91e0542477b1fd3b4716e146a97a44dee93e7c4d80eee7f09c74f6662a773",
+      "output": "Models/rim_crystal.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 46,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Crystal"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.06472136080265045,
+          -0.07608452439308167,
+          0.019999999552965164
+        ],
+        "max": [
+          0.07999999821186066,
+          0.07608452439308167,
+          0.2199999988079071
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/rim_post.glb",
+      "source_sha256": "f5ad804c132b3a79338704e883a4f977d49ede89ecbf0825c6dc8dbd6d56bf1a",
+      "output": "Models/rim_post.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 120,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Sandstone",
+        "StoneLight"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.12999999523162842,
+          -0.10000000149011612,
+          0.0
+        ],
+        "max": [
+          0.12999999523162842,
+          0.10000000149011612,
+          0.3499999940395355
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/rubble_cluster.glb",
+      "source_sha256": "b733ca3b9f4fe2673973e34aa85826e97cdd038fad37041845281750700a6e6a",
+      "output": "Models/rubble_cluster.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 300,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Sandstone"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.22089600563049316,
+          -0.23059214651584625,
+          0.0
+        ],
+        "max": [
+          0.49950090050697327,
+          0.3013121783733368,
+          0.05059734359383583
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/ruin.glb",
+      "source_sha256": "cfcb82782916f836ca5551191a8526f3ea1d0f1c059375ebfd1f6407876cbdc9",
+      "output": "Models/ruin.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 812,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Bronze",
+        "DarkTeal",
+        "Rune",
+        "Sandstone",
+        "StoneDark",
+        "StoneLight"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -1.6950000524520874,
+          -0.6204264163970947,
+          0.0
+        ],
+        "max": [
+          1.6950000524520874,
+          0.6204264163970947,
+          1.350000023841858
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/shrine.glb",
+      "source_sha256": "5d246a20394efb1a48d49516ebb406eab6c418023888e5d2fb5dc36a7f1ae84a",
+      "output": "Models/shrine.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 3100,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Amber",
+        "Bronze",
+        "DarkTeal",
+        "Patina",
+        "Rune",
+        "Sandstone",
+        "Slate",
+        "StoneDark",
+        "StoneLight"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -1.5099999904632568,
+          -1.0679999589920044,
+          0.0
+        ],
+        "max": [
+          1.5099999904632568,
+          1.0449999570846558,
+          3.6500000953674316
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/sky_chain.glb",
+      "source_sha256": "b69153d916feed658e44e42eee8b8ca4b951c3994b02708c7c5f6e5d7b93d98f",
+      "output": "Models/sky_chain.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 66,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Iron"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.5045270919799805,
+          -0.010999999940395355,
+          -0.17046162486076355
+        ],
+        "max": [
+          0.5045270919799805,
+          0.008899186737835407,
+          0.009431393817067146
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/sky_rock.glb",
+      "source_sha256": "8c1c0093dcf8d8b7be61d72a5d02be0b7af827eb01e2ddab553cf5d5a705ba85",
+      "output": "Models/sky_rock.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 392,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Basalt",
+        "Moss",
+        "Sandstone",
+        "Slate",
+        "StoneDark"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -1.0734409093856812,
+          -1.010272741317749,
+          -2.299999952316284
+        ],
+        "max": [
+          1.2591454982757568,
+          1.0296028852462769,
+          0.019999999552965164
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/sky_ruin.glb",
+      "source_sha256": "c779fb50970241435326849d6b85aaaa6dbf98344762875b2d24ee287bf2b4fa",
+      "output": "Models/sky_ruin.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 948,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Basalt",
+        "Moss",
+        "Sandstone",
+        "Slate",
+        "StoneDark",
+        "StoneLight"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -1.0823259353637695,
+          -1.0336040258407593,
+          -2.299999952316284
+        ],
+        "max": [
+          1.1491963863372803,
+          0.9928480982780457,
+          1.0206217765808105
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/staff.glb",
+      "source_sha256": "b0fb70e920186b7af010b767a75c03f6f2fb6fc59c5595ea2036206915c20774",
+      "output": "Models/staff.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 3980,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Bronze",
+        "Cloth",
+        "Iron",
+        "Leather",
+        "Patina",
+        "Skin",
+        "Wood"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.23359961807727814,
+          -0.05999999865889549,
+          -0.3499999940395355
+        ],
+        "max": [
+          0.14999568462371826,
+          0.16708910465240479,
+          0.8141853213310242
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/staff_tassel.glb",
+      "source_sha256": "8bea24c6983ffcfccce5ca92afac60fa55f9b1e003c2727601390f57549205d6",
+      "output": "Models/staff_tassel.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 456,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Bronze",
+        "Cloth",
+        "Leather"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.02999020367860794,
+          -0.012363734655082226,
+          -0.26006215810775757
+        ],
+        "max": [
+          0.029989223927259445,
+          0.012551221065223217,
+          0.009589502587914467
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/statue.glb",
+      "source_sha256": "5f610c61690aaa082f2a9b1135b4c9c813b4b552bb632ec809b523986072e874",
+      "output": "Models/statue.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 10470,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Bronze",
+        "Rune",
+        "Sandstone",
+        "Slate",
+        "StoneDark",
+        "StoneLight"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.8037751913070679,
+          -0.8037751913070679,
+          0.0
+        ],
+        "max": [
+          0.8037751913070679,
+          0.8037751913070679,
+          3.3346004486083984
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/tower.glb",
+      "source_sha256": "52be976a3ba47daf92d4e79535a14810ea6712b172c0881e21b5cc4c6b004dff",
+      "output": "Models/tower.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 18344,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Amber",
+        "Bronze",
+        "DarkTeal",
+        "Iron",
+        "Patina",
+        "Rune",
+        "Sandstone",
+        "StoneDark",
+        "StoneLight"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -2.5793869495391846,
+          -2.5793869495391846,
+          0.0
+        ],
+        "max": [
+          2.5793869495391846,
+          2.5793869495391846,
+          6.280206680297852
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/tower_core.glb",
+      "source_sha256": "da758a990312035e95bb83a8ac5c9ff686dc397587e47500a89a05701616509d",
+      "output": "Models/tower_core.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 56,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Crystal"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.27000001072883606,
+          -0.23382686078548431,
+          -0.4300000071525574
+        ],
+        "max": [
+          0.27000001072883606,
+          0.23382686078548431,
+          0.4300000071525574
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/tower_orrery.glb",
+      "source_sha256": "02605c73846943ab3a29da8099143d75ec85ca2bfb9b564880e124fe9520a78e",
+      "output": "Models/tower_orrery.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 1008,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Bronze",
+        "Patina",
+        "Rune"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.8370000123977661,
+          -0.6937749981880188,
+          -0.824999988079071
+        ],
+        "max": [
+          0.8370000123977661,
+          0.6937749981880188,
+          0.824999988079071
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/tree.glb",
+      "source_sha256": "eb02855736bb530f8f304f845a62a050bfe100664e772b87de62f0e1257f66d3",
+      "output": "Models/tree.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 1990,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Bark",
+        "Leaf",
+        "LeafDark",
+        "Rune"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -2.3497426509857178,
+          -1.9914153814315796,
+          -0.04644211381673813
+        ],
+        "max": [
+          2.5923702716827393,
+          2.293332576751709,
+          7.668701171875
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/wall.glb",
+      "source_sha256": "d40b921317b5d3fe957b3f273bf083caaaab1f9c8fb05db906497cfd8fa5bb89",
+      "output": "Models/wall.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 4328,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Bronze",
+        "DarkTeal",
+        "Rune",
+        "Sandstone",
+        "StoneDark",
+        "StoneLight"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -3.4700000286102295,
+          -0.527999997138977,
+          0.0
+        ],
+        "max": [
+          3.4700000286102295,
+          0.527999997138977,
+          2.619999885559082
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/wizard_cape.glb",
+      "source_sha256": "eabd77f46ef14ebe5975860f150f486e08240971b5a23c817e659ddb53a6010b",
+      "output": "Models/wizard_cape.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 498,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Bronze",
+        "TeamCloth",
+        "TeamTrim"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.44264766573905945,
+          0.05609958991408348,
+          -0.9147012233734131
+        ],
+        "max": [
+          0.44398096203804016,
+          0.3669523000717163,
+          0.024346191436052322
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/wizard_forearm.glb",
+      "source_sha256": "2615f871c9fd8460853e081162b27e81a8554faeb04b1461868ad68266a46371",
+      "output": "Models/wizard_forearm.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 348,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Bronze",
+        "Skin",
+        "TeamCloth"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.10592316091060638,
+          -0.12800000607967377,
+          -0.3935297727584839
+        ],
+        "max": [
+          0.10592316091060638,
+          0.10525781661272049,
+          0.019999999552965164
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/wizard_hat_tip.glb",
+      "source_sha256": "4250f34831e382a40f9333da76b4f641d5023cd2516e86882f59c7050edd83ce",
+      "output": "Models/wizard_hat_tip.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 460,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "TeamCloth",
+        "TeamTrim"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.23600000143051147,
+          -0.2324146330356598,
+          -0.036098185926675797
+        ],
+        "max": [
+          0.23600000143051147,
+          0.2324146330356598,
+          0.4254509508609772
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/wizard_head.glb",
+      "source_sha256": "21c857efffc7ceaff4407dade3f9c55de58199fcad0a7f051c9f7ac2fda0b6d3",
+      "output": "Models/wizard_head.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 2892,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Bronze",
+        "Eye",
+        "Hair",
+        "Leather",
+        "Rune",
+        "Sclera",
+        "Skin",
+        "TeamCloth"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.43799999356269836,
+          -0.38982000946998596,
+          -0.17399999499320984
+        ],
+        "max": [
+          0.43799999356269836,
+          0.38982000946998596,
+          0.515999972820282
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/wizard_leg.glb",
+      "source_sha256": "5e0fd3eb847bf881d4106b7140a743abc8eb9b0bd02319c9cc1ea9b689f4e0dc",
+      "output": "Models/wizard_leg.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 408,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Bronze",
+        "Leather",
+        "TeamCloth"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.12200000137090683,
+          -0.2319132536649704,
+          -0.5830625891685486
+        ],
+        "max": [
+          0.12200000137090683,
+          0.12200000137090683,
+          0.02500000037252903
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/wizard_staff.glb",
+      "source_sha256": "f0c469592fc9c02543003527e62ac6b5370a3afed376ce203298c0a28140042b",
+      "output": "Models/wizard_staff.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 1016,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Bronze",
+        "Leather",
+        "Wood"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.1774730086326599,
+          -0.06300000101327896,
+          -0.6499999761581421
+        ],
+        "max": [
+          0.1774730086326599,
+          0.06300000101327896,
+          1.1433333158493042
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/wizard_torso.glb",
+      "source_sha256": "717044a9a71b9eacc8400777eeb9f6361adb5accdf33f2a26f6fd139ee4d1834",
+      "output": "Models/wizard_torso.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 1236,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "Bronze",
+        "DarkTeal",
+        "Leather",
+        "Rune",
+        "TeamCloth",
+        "TeamTrim"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.4005849063396454,
+          -0.3630000054836273,
+          0.2800000011920929
+        ],
+        "max": [
+          0.41414719820022583,
+          0.3106900453567505,
+          1.4299999475479126
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/wizard_upper_arm.glb",
+      "source_sha256": "e5e2c42071929610d02e83ce3ab30a4d4c344025939c2bdd47426703c5473c8d",
+      "output": "Models/wizard_upper_arm.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender GLB -> FBX; original Godot asset",
+      "triangles": 176,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "TeamCloth",
+        "TeamTrim"
+      ],
+      "bones": [],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 0,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.13699999451637268,
+          -0.1420000046491623,
+          -0.32412371039390564
+        ],
+        "max": [
+          0.1469999998807907,
+          0.1420000046491623,
+          0.014999999664723873
+        ]
+      },
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/procedural_marker.py",
+      "source_sha256": "3bdfb36c33f35580447250ae07b71401f32a594b76432ba409790bea91daca0a",
+      "output": "Models/spawn_marker.fbx",
+      "origin": "Original parameterized Blender Python compass inlay",
+      "generator_version": 1,
+      "triangles": 784,
+      "radius_m": 1.1,
+      "pivot": "base center",
+      "materials": [
+        "Bronze",
+        "Rune"
+      ],
+      "uv": true,
+      "license": "LicenseRef-Original-Project"
+    },
+    {
+      "source": "client/assets/art/spells/fire.webp",
+      "source_sha256": "472b6f7ddbefb5c7c539cad09ae619e33a1fa94dec6b380c1f1c9e6818a395a9",
+      "output": "SpellArt/fire.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/art/spells/fire_fan.webp",
+      "source_sha256": "707553b8f1239d5ce8b76e10d2a4aef92f91ec77a24c66427fec27c10a7b151c",
+      "output": "SpellArt/fire_fan.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/art/spells/fire_meteor.webp",
+      "source_sha256": "e6a15c0ec1b40db00fbe906b43f40dbf6d86b905a1ced38dda8d97704291d6fc",
+      "output": "SpellArt/fire_meteor.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/art/spells/gravity.webp",
+      "source_sha256": "297dad416f523c6c763d52c937363f7b8cd37e2b76f5d77e1fdd31c856f558cd",
+      "output": "SpellArt/gravity.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/art/spells/gravity_mass.webp",
+      "source_sha256": "53b09961ad3d6d39cb75fce7e3b2619c612b4786d0faf2af7f780e1c8b3cc248",
+      "output": "SpellArt/gravity_mass.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/art/spells/gravity_repulse.webp",
+      "source_sha256": "a861f78acafbe8bfdeaacf8ab64c814f9f88598ad060b2c6b6e70a81579d4a08",
+      "output": "SpellArt/gravity_repulse.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/art/spells/ice.webp",
+      "source_sha256": "869b01278015623590d520b266eef53e4f9bc5b4d222099bc7bfde9bb747367f",
+      "output": "SpellArt/ice.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/art/spells/ice_freeze.webp",
+      "source_sha256": "b70d490e50c74131a50981c6e9a6580a7b7356e970e6b327b8f342c6f20a101e",
+      "output": "SpellArt/ice_freeze.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/art/spells/ice_nova.webp",
+      "source_sha256": "f2aaa6fb87291b29bd0eb99b8d3fd89b48d27c087ff00bc1ab700a0976b78701",
+      "output": "SpellArt/ice_nova.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/art/spells/light.webp",
+      "source_sha256": "19cf22f5332839c8a31d72e74055aa69f8f681cbae714fc068096948b376d6dc",
+      "output": "SpellArt/light.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/art/spells/light_barrier.webp",
+      "source_sha256": "10e8410067eccf53cca9fd2d9f1d141403a55f9ad0b856801cca002b83d806c1",
+      "output": "SpellArt/light_barrier.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/art/spells/light_lance.webp",
+      "source_sha256": "c8eed171ac56ed5adc12f29934b0b20781c6a903bd476d78575221d10a24b57b",
+      "output": "SpellArt/light_lance.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/art/spells/rock.webp",
+      "source_sha256": "88978be188f5750e13263f2ffb2c938aebee29250c861911fb4613aa4065c0e5",
+      "output": "SpellArt/rock.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/art/spells/rock_quake.webp",
+      "source_sha256": "4caefd629075f2a24863b5c8eb94d335c5aaab85be7bb35312c8445e9205427f",
+      "output": "SpellArt/rock_quake.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/art/spells/rock_shards.webp",
+      "source_sha256": "d4ab665035480649ede87919fb44dfd7d8d62504d08434c5df72c9f9ffa4afed",
+      "output": "SpellArt/rock_shards.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/art/spells/thunder.webp",
+      "source_sha256": "e63767dbddec6c9be24eb6355d2f8a3cbb67fe4d5b3429dc5a56d6cbd13864b6",
+      "output": "SpellArt/thunder.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/art/spells/thunder_chain.webp",
+      "source_sha256": "3f30280bf99f5dc847ed903640312699563c4acd38c2be4352a15fada51e67c6",
+      "output": "SpellArt/thunder_chain.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/art/spells/thunder_storm.webp",
+      "source_sha256": "3781820e52244db3f29da27d2793188bb868656b95ea27d16595f95c3f18d5d2",
+      "output": "SpellArt/thunder_storm.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/art/spells/water.webp",
+      "source_sha256": "5d2c8e31b30e0f29596178ea76f3c9100913b5173742b50876103740faa5f901",
+      "output": "SpellArt/water.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/art/spells/water_tide.webp",
+      "source_sha256": "7fe669a72d69a5c6877cc49928038ce048b1d0dfce5c2fa60c8afc0f687585a8",
+      "output": "SpellArt/water_tide.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/art/spells/water_wave.webp",
+      "source_sha256": "c0da897bbe1f1a120be016de3c1dadf29a5b60d4deaedf0debe4af3d264f242d",
+      "output": "SpellArt/water_wave.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/art/spells/wind.webp",
+      "source_sha256": "0d6af0a027a9b1a6a4c87d9b6aecb903ca4f91868249199c59ed595993e6cd49",
+      "output": "SpellArt/wind.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/art/spells/wind_gust.webp",
+      "source_sha256": "8f22ae91452572f1ac2bdace6b271889b9b03e99c1cd25941ab869893023b536",
+      "output": "SpellArt/wind_gust.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/art/spells/wind_leap.webp",
+      "source_sha256": "59f2a5770015fe81402c5bfebdb4a640db8a86376820355837daf0effa646bde",
+      "output": "SpellArt/wind_leap.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/art/hud/astral_crest.png",
+      "source_sha256": "fd98ba2201bc84915fa9ff80b370ef3bda23fcced69c683a8315eb2a170ca6ee",
+      "output": "HudArt/astral_crest.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/art/hud/life_relic.png",
+      "source_sha256": "60ef3c9a27383c63e6cb62d3009f0a7fc709fde7d9a941fb302ad9eb65283128",
+      "output": "HudArt/life_relic.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/art/hud/mana_relic.png",
+      "source_sha256": "3eb0836da25c4405e6438f68949844d38e84cc6c2639ef4cc2cbc004cf2b9946",
+      "output": "HudArt/mana_relic.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/art/hud/spell_seal.png",
+      "source_sha256": "be31c9e50f259b302a12e7d8421c8cd8194db0952e5f0ebfda04444beb9892e3",
+      "output": "HudArt/spell_seal.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/art/grimoire/gold_plate.webp",
+      "source_sha256": "b02cb2ef6e08832d9800017c68b4ff7d2e6a2af9ed59751ca3b570ec06d043dc",
+      "output": "Grimoire/gold_plate.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/art/grimoire/open_grimoire.webp",
+      "source_sha256": "6b40bd148389c364a7890dcf7e8a97f270de69e98679900a178aab83418c0b16",
+      "output": "Grimoire/open_grimoire.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original project artwork"
+    },
+    {
+      "source": "client/assets/fonts/AlegreyaSans-Medium.ttf",
+      "source_sha256": "4b89fe7804fd1485ec2757795a53ffdb66e1206dd56f844c2d72b3c944815b43",
+      "output": "Fonts/AlegreyaSans-Medium.ttf",
+      "license": "OFL-1.1",
+      "origin": "Original font distribution; see included notice"
+    },
+    {
+      "source": "client/assets/fonts/AlegreyaSans-OFL.txt",
+      "source_sha256": "0677891e6a143f297350d260ad766ad33bfc18ed5fa4f213acf648d6b597ec1a",
+      "output": "Fonts/AlegreyaSans-OFL.txt",
+      "license": "OFL-1.1",
+      "origin": "Original font distribution; see included notice"
+    },
+    {
+      "source": "client/assets/fonts/Marcellus-OFL.txt",
+      "source_sha256": "715ba72697e14daa9b29a333545f69bde7c497b9f77d0a2a4c4a5a752d961801",
+      "output": "Fonts/Marcellus-OFL.txt",
+      "license": "OFL-1.1",
+      "origin": "Original font distribution; see included notice"
+    },
+    {
+      "source": "client/assets/fonts/Marcellus-Regular.ttf",
+      "source_sha256": "1cf0cd10b17d35e852729962cc1ffaffed94514895972458345e2df34abb2f81",
+      "output": "Fonts/Marcellus-Regular.ttf",
+      "license": "OFL-1.1",
+      "origin": "Original font distribution; see included notice"
+    },
+    {
+      "source": "client/arcano_menu/assets/logo.png",
+      "source_sha256": "7001a285af874ade249145592d524c16dc34da27b4788c81800f6f5cb70f84b6",
+      "output": "Brand/logo.png",
+      "license": "LicenseRef-User-Supplied-MenuKit",
+      "origin": "User supplied MenuKit; retain rights provenance"
+    },
+    {
+      "source": "client/arcano_menu/assets/logo_lite.png",
+      "source_sha256": "1a52740ca8ad8231bef607e713269d280988d9f8d20e03ba76713d80aac763fd",
+      "output": "Brand/logo_lite.png",
+      "license": "LicenseRef-User-Supplied-MenuKit",
+      "origin": "User supplied MenuKit; retain rights provenance"
+    },
+    {
+      "source": "client/arcano_menu/assets/arcane_hover.wav",
+      "source_sha256": "a84a40f37e404f7e8755ad3b93d4ba9ec44e0c10e250c6f99c68efab7ee4fda1",
+      "output": "Brand/arcane_hover.wav",
+      "license": "LicenseRef-User-Supplied-MenuKit",
+      "origin": "User supplied MenuKit; retain rights provenance"
+    },
+    {
+      "source": "client/arcano_menu/assets/arcane_confirm.wav",
+      "source_sha256": "77eac44e60aa294d62b9ecbc1425752355fee5105212d875f8a1e63bed0bf9fc",
+      "output": "Brand/arcane_confirm.wav",
+      "license": "LicenseRef-User-Supplied-MenuKit",
+      "origin": "User supplied MenuKit; retain rights provenance"
+    },
+    {
+      "source": "client/arcano_menu/assets/arcane_intro.wav",
+      "source_sha256": "c4893eba46cf4d1908131dfd782aa9b45db15fbc1e1b4c3f1f26a91bbb858fcf",
+      "output": "Brand/arcane_intro.wav",
+      "license": "LicenseRef-User-Supplied-MenuKit",
+      "origin": "User supplied MenuKit; retain rights provenance"
+    },
+    {
+      "source": "client/arcano_menu/assets/aura.png",
+      "source_sha256": "ee739ee2eb8232b41840b3291b292218169e9d8265f148385dc8e39604f1e8d6",
+      "output": "Brand/aura.png",
+      "license": "LicenseRef-User-Supplied-MenuKit",
+      "origin": "User supplied MenuKit; retain rights provenance"
+    },
+    {
+      "source": "client/data/spells.json",
+      "source_sha256": "b2556cba35af3e9d345516cdd07c54763a0fe08579c72c4d41c676a1699e6911",
+      "output": "Data/spells.json",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Canonical game balance shared with Colyseus"
+    },
+    {
+      "source": "client/data/arenas/forest.json",
+      "source_sha256": "c39a8076f411f4756a641a0ecf641a95bdb537205a4b431c57a1821d3a1cd005",
+      "output": "Data/arenas/forest.json",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Converted nested spawn arrays for Unity JsonUtility; all other fields retained"
+    },
+    {
+      "source": "client/data/arenas/glacier.json",
+      "source_sha256": "87e8428ddba4e261a3b56b43d9212560c44f20665d890032e0c2495d43b54a65",
+      "output": "Data/arenas/glacier.json",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Converted nested spawn arrays for Unity JsonUtility; all other fields retained"
+    },
+    {
+      "source": "client/data/arenas/island.json",
+      "source_sha256": "27bc34c9a5fcc4792d73e537e27ac9209bc5f4266d354507d4b922e4ae1332dc",
+      "output": "Data/arenas/island.json",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Converted nested spawn arrays for Unity JsonUtility; all other fields retained"
+    },
+    {
+      "source": "client/data/arenas/sky.json",
+      "source_sha256": "764928c5c4d9903b74b6ff6fa38c774a825a567f4f838aacf19aa8c37682816f",
+      "output": "Data/arenas/sky.json",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Converted nested spawn arrays for Unity JsonUtility; all other fields retained"
+    },
+    {
+      "source": "client/data/arenas/traps.json",
+      "source_sha256": "730a11a474615b976962b62cd5fc432dcfdec3c17e69de3c70acda2a7f95b13a",
+      "output": "Data/arenas/traps.json",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Converted nested spawn arrays for Unity JsonUtility; all other fields retained"
+    },
+    {
+      "source": "client/data/arenas/volcano.json",
+      "source_sha256": "b82168d553d78fb11255d2bd134cfa12a6a28f546a2c186c411621edd69d9e6c",
+      "output": "Data/arenas/volcano.json",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Converted nested spawn arrays for Unity JsonUtility; all other fields retained"
+    }
+  ]
+}

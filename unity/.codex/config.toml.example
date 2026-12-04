@@ -1,0 +1,6 @@
+# Optional, reviewed Unity CLI MCP entry.
+# Replace <ABSOLUTE...> with your real project path and use the Unity *CLI*, not Editor executable.
+# Do not replace an existing Codex config or weaken its sandbox/network policy.
+[mcp_servers.unity]
+command = "unity"
+args = ["mcp", "--tool-groups", "--project-path", "<ABSOLUTE_PATH_TO_REPOSITORY>/unity"]

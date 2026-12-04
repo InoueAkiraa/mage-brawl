@@ -1,0 +1,32 @@
+using NUnit.Framework;
+using BrawlArcano.Core;
+using BrawlArcano.Data;
+using BrawlArcano.World;
+using BrawlArcano.EditorTools;
+using UnityEditor;
+using UnityEngine;
+public sealed class CoreContracts {
+    GameCatalog Load()=>AssetDatabase.LoadAssetAtPath<GameCatalog>(ProjectBuilder.Baked+"Data/GameCatalog.asset");
+    [Test] public void CatalogContainsOriginalContracts(){
+        var c=Load();Assert.That(c,Is.Not.Null,"Run Build Foundation first");
+        GameData.Validate(c.Book);Assert.That(c.spells.Length,Is.EqualTo(24));Assert.That(c.arenas.Length,Is.EqualTo(6));
+        Assert.That(c.Arena("island").prefab.GetComponent<ArenaRuntime>().structures.Length,Is.EqualTo(37));
+        foreach(var a in c.arenas){GameData.Validate(a.spec);foreach(var st in a.prefab.GetComponent<ArenaRuntime>().structures){Assert.That(st.collision,Is.Not.Null);Assert.That(st.visual,Is.Not.Null);}}
+    }
+    [Test] public void ReactionsAndGlobalRecovery(){
+        var c=Load();Assert.That(c,Is.Not.Null);var p=new CombatState("a",1,c.player,c.combat,c.presets[0].spells);
+        var q=new CombatState("b",2,c.player,c.combat,c.presets[0].spells);
+        Assert.That(p.TryCast(c.Spell("fire").spec,1),Is.True);
+        Assert.That(p.CanCast(c.Spell("water").spec,1.1f),Is.EqualTo(CastRejection.Recovery));
+        q.Hit(c.Spell("fire").spec,12,"a",1);Assert.That(q.Burn,Is.GreaterThan(0));
+        q.Hit(c.Spell("water").spec,7,"a",2);Assert.That(q.Burn,Is.Zero);
+        var hit=q.Hit(c.Spell("thunder").spec,10,"a",3);
+        Assert.That(hit.Reaction,Is.EqualTo(Reaction.Conduct));Assert.That(hit.Damage,Is.EqualTo(15).Within(.001));
+    }
+    [Test] public void UrpFeatureAndFamiliarImport(){
+        var a=AssetDatabase.LoadAssetAtPath<GameObject>(ProjectBuilder.Baked+"Prefabs/ArcaneFamiliar.prefab");
+        Assert.That(a.GetComponentInChildren<SkinnedMeshRenderer>().bones.Length,Is.GreaterThanOrEqualTo(17));
+        Assert.That(a.GetComponent<CharacterController>().height,Is.EqualTo(1.8f));
+        Assert.That(UnityEngine.Rendering.GraphicsSettings.defaultRenderPipeline,Is.Not.Null);
+    }
+}

@@ -1,0 +1,250 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using BrawlArcano.Art;
+using BrawlArcano.Core;
+using BrawlArcano.Data;
+using BrawlArcano.Gameplay;
+using BrawlArcano.Player;
+using BrawlArcano.UI;
+using BrawlArcano.VFX;
+using BrawlArcano.World;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEditor.Build.Reporting;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
+using Object=UnityEngine.Object;
+
+namespace BrawlArcano.EditorTools {
+    /// <summary>Repeatable native scene/prefab authoring, callable in batch mode or the editor.</summary>
+    public static class ProjectBuilder {
+        public const string Root="Assets/BrawlArcano/";
+        public const string Generated=Root+"Generated/";
+        public const string Baked=Root+"Baked/";
+        public const string ScenePath=Baked+"Scenes/Training.unity";
+        static T Load<T>(string path) where T:Object{
+            var a=AssetDatabase.LoadAssetAtPath<T>(path);
+            if(!a)throw new FileNotFoundException("Missing Unity asset: "+path);return a;
+        }
+        static void Folder(string path){if(!Directory.Exists(path))Directory.CreateDirectory(path);}
+        static T Asset<T>(string path) where T:ScriptableObject{
+            var existing=AssetDatabase.LoadAssetAtPath<T>(path);if(existing)return existing;
+            var value=ScriptableObject.CreateInstance<T>();AssetDatabase.CreateAsset(value,path);return value;
+        }
+        static Material MaterialAsset(string key,string shaderName){
+            string path=Baked+"Materials/"+key+".mat";
+            var m=AssetDatabase.LoadAssetAtPath<Material>(path);var shader=Shader.Find(shaderName);
+            if(!shader)throw new InvalidOperationException("Shader not found: "+shaderName);
+            if(!m){m=new Material(shader);m.name=key;AssetDatabase.CreateAsset(m,path);}else m.shader=shader;
+            return m;
+        }
+        static Color C(string html)=>ArenaFactory.Parse(html,Color.white);
+        static void ConfigureUrp(){
+            var renderer=Asset<UniversalRendererData>(Baked+"Settings/ArcaneRenderer.asset");
+            renderer.renderingMode=RenderingMode.Forward;
+            renderer.postProcessData=Load<PostProcessData>("Packages/com.unity.render-pipelines.universal/Runtime/Data/PostProcessData.asset");
+            ResourceReloader.ReloadAllNullIn(renderer,"Packages/com.unity.render-pipelines.universal");
+            var grain=MaterialAsset("PigmentFinish","Hidden/BrawlArcano/PigmentFinish");
+            var feature=renderer.rendererFeatures.OfType<FullScreenPassRendererFeature>().FirstOrDefault();
+            if(!feature){
+                feature=ScriptableObject.CreateInstance<FullScreenPassRendererFeature>();feature.name="Permanent pigment finish";
+                AssetDatabase.AddObjectToAsset(feature,renderer);renderer.rendererFeatures.Add(feature);
+            }
+            feature.passMaterial=grain;feature.injectionPoint=FullScreenPassRendererFeature.InjectionPoint.AfterRenderingPostProcessing;
+            feature.fetchColorBuffer=true;feature.requirements=ScriptableRenderPassInput.None;feature.SetActive(true);
+            // URP needs the sub-asset local ID table when reloading a renderer asset.
+            var serialized=new SerializedObject(renderer);
+            var map=serialized.FindProperty("m_RendererFeatureMap");
+            if(map!=null){
+                map.arraySize=renderer.rendererFeatures.Count;
+                for(int i=0;i<renderer.rendererFeatures.Count;i++){
+                    AssetDatabase.TryGetGUIDAndLocalFileIdentifier(renderer.rendererFeatures[i],out string _,out long id);
+                    map.GetArrayElementAtIndex(i).longValue=id;
+                }
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+            }
+            renderer.SetDirty();EditorUtility.SetDirty(renderer);EditorUtility.SetDirty(feature);
+            string path=Baked+"Settings/ArcaneURP.asset";var urp=AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(path);
+            if(!urp){urp=UniversalRenderPipelineAsset.Create(renderer);urp.name="ArcaneURP";AssetDatabase.CreateAsset(urp,path);}
+            urp.msaaSampleCount=2;urp.shadowDistance=75;urp.shadowCascadeCount=2;urp.renderScale=1;urp.supportsHDR=true;
+            GraphicsSettings.defaultRenderPipeline=urp;QualitySettings.renderPipeline=urp;EditorUtility.SetDirty(urp);
+            PlayerSettings.colorSpace=ColorSpace.Linear;
+            PlayerSettings.productName="Brawl Arcano — Unity Foundation";PlayerSettings.companyName="Brawl Arcano";
+            PlayerSettings.defaultScreenWidth=1600;PlayerSettings.defaultScreenHeight=900;
+            PlayerSettings.runInBackground=true;
+            // Input System setup can require an editor restart. Never hide the need for that restart.
+            var ps=AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset").FirstOrDefault();
+            if(ps){
+                var p=new SerializedObject(ps);var input=p.FindProperty("activeInputHandler");
+                if(input!=null&&input.intValue!=1){input.intValue=1;p.ApplyModifiedPropertiesWithoutUndo();Debug.LogWarning("Input System enabled; restart the Editor before Play if prompted.");}
+            }
+        }
+        static Mesh Disk(){
+            const int n=48;
+            var verts=new List<Vector3>();var uv=new List<Vector2>();var tris=new List<int>();
+            // Separate cap and side vertices for correct normals and UV seams.
+            void V(Vector3 p,Vector2 t){verts.Add(p);uv.Add(t);}
+            for(int cap=0;cap<2;cap++){
+                int offset=verts.Count;float y=cap==0?0:-1;
+                V(new Vector3(0,y,0),new Vector2(.5f,.5f));
+                for(int i=0;i<n;i++){float a=i*Mathf.PI*2/n;V(new Vector3(Mathf.Cos(a),y,Mathf.Sin(a)),new Vector2(Mathf.Cos(a)*.5f+.5f,Mathf.Sin(a)*.5f+.5f));}
+                for(int i=0;i<n;i++){int a=offset+i+1,b=offset+(i+1)%n+1;
+                    if(cap==0){tris.Add(offset);tris.Add(b);tris.Add(a);}else{tris.Add(offset);tris.Add(a);tris.Add(b);}
+                }
+            }
+            for(int i=0;i<n;i++){
+                float a=i*Mathf.PI*2/n,b=(i+1)*Mathf.PI*2/n;
+                var p=new Vector3(Mathf.Cos(a),0,Mathf.Sin(a));var q=new Vector3(Mathf.Cos(b),0,Mathf.Sin(b));
+                int k=verts.Count;V(p,new Vector2(i/(float)n,1));V(q,new Vector2((i+1)/(float)n,1));
+                V(p+Vector3.down,new Vector2(i/(float)n,0));V(q+Vector3.down,new Vector2((i+1)/(float)n,0));
+                tris.Add(k);tris.Add(k+1);tris.Add(k+2);tris.Add(k+1);tris.Add(k+3);tris.Add(k+2);
+            }
+            var path=Baked+"Art/CollisionDisk.asset";var mesh=AssetDatabase.LoadAssetAtPath<Mesh>(path);
+            if(!mesh){mesh=new Mesh{name="48-sided radius-one disk"};AssetDatabase.CreateAsset(mesh,path);}
+            mesh.Clear();mesh.SetVertices(verts);mesh.SetUVs(0,uv);mesh.SetTriangles(tris,0);mesh.RecalculateNormals();mesh.RecalculateTangents();mesh.RecalculateBounds();
+            EditorUtility.SetDirty(mesh);return mesh;
+        }
+        static ArtCatalog BuildArt(){
+            var result=Asset<ArtCatalog>(Baked+"Data/ArtCatalog.asset");result.diskMesh=Disk();
+            result.models=Directory.GetFiles(Generated+"Models","*.fbx").OrderBy(x=>x).Select(p=>new ModelEntry{key=Path.GetFileNameWithoutExtension(p),model=Load<GameObject>(p.Replace('\\','/'))}).ToArray();
+            result.audio=Directory.GetFiles(Generated+"Audio","*.wav").OrderBy(x=>x).Select(p=>new AudioEntry{key=Path.GetFileNameWithoutExtension(p),clip=Load<AudioClip>(p.Replace('\\','/'))}).ToArray();
+            result.titleFont=Load<Font>(Generated+"Fonts/Marcellus-Regular.ttf");result.bodyFont=Load<Font>(Generated+"Fonts/AlegreyaSans-Medium.ttf");
+            result.lifeRelic=Load<Sprite>(Generated+"HudArt/life_relic.png");result.manaRelic=Load<Sprite>(Generated+"HudArt/mana_relic.png");
+            result.spellSeal=Load<Sprite>(Generated+"HudArt/spell_seal.png");result.astralCrest=Load<Sprite>(Generated+"HudArt/astral_crest.png");
+            result.grimoire=Load<Sprite>(Generated+"Grimoire/open_grimoire.png");result.goldPlate=Load<Sprite>(Generated+"Grimoire/gold_plate.png");
+            result.logo=Load<Sprite>(Generated+"Brand/logo.png");result.skyPanorama=Load<Texture2D>(Generated+"Textures/sky_citadel.png");
+            var materials=new List<MaterialEntry>();
+            void Lit(string key,string tint,string map="",float metal=0,float smooth=.32f,float emission=0){
+                var m=MaterialAsset(key,"Universal Render Pipeline/Lit");var color=C(tint);
+                m.SetColor("_BaseColor",color);m.SetFloat("_Metallic",metal);m.SetFloat("_Smoothness",smooth);
+                m.SetTexture("_BaseMap",null);m.SetTexture("_BumpMap",null);m.SetTexture("_MetallicGlossMap",null);m.DisableKeyword("_NORMALMAP");m.DisableKeyword("_METALLICSPECGLOSSMAP");
+                if(map!=""){
+                    m.SetTexture("_BaseMap",Load<Texture2D>(Generated+"Textures/"+map+"_albedo.png"));
+                    m.SetTexture("_BumpMap",Load<Texture2D>(Generated+"Textures/"+map+"_normal.png"));m.SetFloat("_BumpScale",.43f);m.EnableKeyword("_NORMALMAP");
+                    m.SetTexture("_MetallicGlossMap",Load<Texture2D>(Generated+"Textures/"+map+"_metallicsmooth.png"));m.SetFloat("_Smoothness",1);m.EnableKeyword("_METALLICSPECGLOSSMAP");
+                }
+                if(key=="Flagstone"){m.SetTextureScale("_BaseMap",new Vector2(18,18));m.SetTextureScale("_BumpMap",new Vector2(18,18));}
+                if(emission>0){m.EnableKeyword("_EMISSION");m.SetColor("_EmissionColor",color*emission);m.globalIlluminationFlags=MaterialGlobalIlluminationFlags.RealtimeEmissive;}
+                else{m.DisableKeyword("_EMISSION");m.SetColor("_EmissionColor",Color.black);}
+                m.enableInstancing=true;EditorUtility.SetDirty(m);materials.Add(new MaterialEntry{key=key,material=m});
+            }
+            Lit("Sandstone","#dcd4d4","sandstone");Lit("StoneLight","#faefe3","sandstone");Lit("StoneDark","#abadb8","sandstone");
+            Lit("Slate","#c4c7d6","slate");Lit("Flagstone","#e5d8d0","flagstone");Lit("Bronze","#ffffff","bronze",.65f);
+            Lit("Patina","#85ccb8","bronze",.5f);Lit("Iron","#46505c","",.65f,.35f);Lit("Wood","#ffffff","wood");
+            Lit("Cloth","#ffffff","cloth");Lit("TeamCloth","#a097a2","robe");Lit("TeamTrim","#d3c09e","robe");
+            Lit("Leather","#8a7a70","wood");Lit("Hair","#d6cabc");Lit("FamiliarSkin","#507972");Lit("FamiliarSkinLight","#76968b");Lit("FamiliarSkinDark","#375b5e");
+            Lit("FamiliarLip","#26383e");Lit("FamiliarPupil","#17252d");Lit("FamiliarIris","#dba052","",0,.7f,.1f);
+            Lit("FamiliarGlint","#ffeac0","",0,.64f,.12f);Lit("FamiliarIvory","#c8c6a0");Lit("Eye","#28262c");Lit("Sclera","#ded5bf");
+            Lit("DarkTeal","#4d8f8c","bronze",.36f);Lit("Bark","#ab9e8c","wood");Lit("Leaf","#8cffaa","moss");Lit("LeafDark","#61ba7d","moss");
+            Lit("Basalt","#877d78","slate");Lit("Ice","#98c4db","",.16f,.75f);Lit("IceLight","#d5eaf0","",.16f,.75f);
+            Lit("LavaRune","#f58b42","",0,.5f,.75f);Lit("Moss","#ffffdb","moss");Lit("Skin","#b98c74");
+            Lit("Crystal","#55c9c2","",.13f,.72f,.65f);Lit("Rune","#55c9c2","",0,.55f,.45f);Lit("Amber","#ffbd6c","",0,.55f,.45f);
+            // Persistent positive emission property also allows local hit pulses via property blocks.
+            foreach(var key in new[]{"FxUnlit","FxParticle"}){
+                var m=MaterialAsset(key,"BrawlArcano/ArcaneVfx");m.SetColor("_BaseColor",Color.white);m.enableInstancing=true;materials.Add(new MaterialEntry{key=key,material=m});
+            }
+            var solid=MaterialAsset("FxSolid","Universal Render Pipeline/Unlit");solid.SetColor("_BaseColor",Color.white);materials.Add(new MaterialEntry{key="FxSolid",material=solid});
+            result.materials=materials.ToArray();EditorUtility.SetDirty(result);return result;
+        }
+        static GameCatalog BuildData(ArtCatalog art){
+            var book=JsonUtility.FromJson<SpellBook>(Load<TextAsset>(Generated+"Data/spells.json").text);GameData.Validate(book);
+            var c=Asset<GameCatalog>(Baked+"Data/GameCatalog.asset");c.player=book.player;c.combat=book.combat;c.crystalBurst=book.crystalBurst;c.structureRespawn=book.structureRespawn;c.ultimates=book.ultimates;c.presets=book.presets;
+            c.spells=book.spells.Select(s=>{
+                var a=Asset<SpellAsset>(Baked+"Data/Spells/"+s.id+".asset");a.spec=s;a.illustration=Load<Sprite>(Generated+"SpellArt/"+s.id+".png");EditorUtility.SetDirty(a);return a;
+            }).ToArray();
+            var arenas=new List<ArenaAsset>();
+            foreach(var file in Directory.GetFiles(Generated+"Data/arenas","*.json").OrderBy(x=>x)){
+                var a=JsonUtility.FromJson<ArenaSpec>(File.ReadAllText(file));GameData.Validate(a);
+                var catalog=Asset<ArenaAsset>(Baked+"Data/Arenas/"+a.id+".asset");catalog.spec=a;
+                var instance=ArenaFactory.Create(a,art);
+                catalog.prefab=PrefabUtility.SaveAsPrefabAsset(instance.gameObject,Baked+"Prefabs/Arena_"+a.id+".prefab");
+                Object.DestroyImmediate(instance.gameObject);EditorUtility.SetDirty(catalog);arenas.Add(catalog);
+            }
+            c.arenas=arenas.OrderBy(a=>a.spec.order).ToArray();EditorUtility.SetDirty(c);return c;
+        }
+        static ArcaneActor BuildActor(ArtCatalog art){
+            var actor=new GameObject("Arcane familiar");
+            var controller=actor.AddComponent<CharacterController>();controller.height=1.8f;controller.radius=.45f;controller.center=Vector3.up*.9f;controller.skinWidth=.035f;controller.stepOffset=.25f;controller.slopeLimit=45;
+            var visual=new GameObject("Familiar visual");visual.transform.SetParent(actor.transform,false);
+            var model=art.InstantiateModel("arcane_familiar",visual.transform);
+            // Preserve the original meter scale; the ears/hood extend above the gameplay capsule.
+            var hand=model.GetComponentsInChildren<Transform>(true).FirstOrDefault(t=>t.name=="HandR");
+            if(!hand)throw new InvalidOperationException("Imported familiar lacks HandR bone");
+            var staff=art.InstantiateModel("wizard_staff",hand);staff.transform.localScale=Vector3.one;
+            var a=actor.AddComponent<ArcaneActor>();a.visual=visual.transform;a.pose=actor.AddComponent<FamiliarPose>();
+            var saved=PrefabUtility.SaveAsPrefabAsset(actor,Baked+"Prefabs/ArcaneFamiliar.prefab").GetComponent<ArcaneActor>();
+            Object.DestroyImmediate(actor);return saved;
+        }
+        [MenuItem("Brawl Arcano/Build Foundation (regenerate Baked)")]
+        public static void Build(){
+            if(EditorApplication.isPlayingOrWillChangePlaymode)throw new InvalidOperationException("Stop Play Mode first");
+            if(!Application.isBatchMode&&!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())return;
+            if(!Directory.Exists(Generated+"Models"))throw new DirectoryNotFoundException("Execute python3 tools/unity_pipeline/pipeline.py prepare a partir da raiz");
+            foreach(var dir in new[]{"Materials","Settings","Art","Data","Data/Spells","Data/Arenas","Prefabs","Scenes"})Folder(Baked+dir);
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            ConfigureUrp();
+            // Temporary working scene; do not modify an existing hand-authored scene.
+            var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+            var art=BuildArt();var catalog=BuildData(art);var actor=BuildActor(art);
+            var root=new GameObject("Brawl Arcano • Training authority");var s=root.AddComponent<TrainingSession>();
+            s.catalog=catalog;s.art=art;s.actorPrefab=actor;
+            var camera=new GameObject("Main Camera",typeof(Camera),typeof(AudioListener),typeof(ArcaneCamera));camera.tag="MainCamera";
+            s.cameraRig=camera.GetComponent<ArcaneCamera>();s.cameraRig.view=camera.GetComponent<Camera>();
+            camera.transform.position=new Vector3(25,18,25);camera.transform.LookAt(new Vector3(0,2,0));s.cameraRig.view.fieldOfView=78;
+            var cameraData=s.cameraRig.view.GetUniversalAdditionalCameraData();cameraData.renderPostProcessing=true;cameraData.antialiasing=AntialiasingMode.SubpixelMorphologicalAntiAliasing;
+            var sun=new GameObject("Citadel sun",typeof(Light));var light=sun.GetComponent<Light>();light.type=LightType.Directional;
+            light.color=C("#ffc98c");light.intensity=1.8f;light.shadows=LightShadows.Soft;sun.transform.rotation=Quaternion.Euler(36,-29,0);
+            s.atmosphere=new GameObject("Per-arena atmosphere",typeof(MapAtmosphere)).GetComponent<MapAtmosphere>();s.atmosphere.sun=light;
+            s.effects=new GameObject("Arcane effects & pooled audio",typeof(ArcaneFx)).GetComponent<ArcaneFx>();
+            s.hud=new GameObject("Original grimoire & HUD",typeof(TrainingHud)).GetComponent<TrainingHud>();
+            var volume=new GameObject("Atmospheric color",typeof(Volume)).GetComponent<Volume>();volume.isGlobal=true;
+            var profile=Asset<VolumeProfile>(Baked+"Settings/PostProfile.asset");
+            if(!profile.TryGet<Bloom>(out var bloom)){bloom=profile.Add<Bloom>(true);AssetDatabase.AddObjectToAsset(bloom,profile);}
+            bloom.intensity.Override(.20f);bloom.threshold.Override(1.1f);bloom.scatter.Override(.55f);
+            if(!profile.TryGet<Tonemapping>(out var tone)){tone=profile.Add<Tonemapping>(true);AssetDatabase.AddObjectToAsset(tone,profile);}tone.mode.Override(TonemappingMode.ACES);
+            volume.sharedProfile=profile;EditorUtility.SetDirty(profile);
+            var sky=MaterialAsset("CitadelSky","Skybox/Panoramic");sky.SetTexture("_MainTex",art.skyPanorama);RenderSettings.skybox=sky;
+            s.gameObject.AddComponent<ReviewCapture>();
+            // Lobby camera also sees the actual native arena in Play; no duplicate preview colliders.
+            EditorSceneManager.SaveScene(scene,ScenePath);
+            EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(ScenePath,true)};
+            AssetDatabase.SaveAssets();AssetDatabase.Refresh();
+            Inspect();Debug.Log("BRAWL UNITY FOUNDATION GENERATED — 24 spells / 6 arena prefabs / original familiar / Training scene");
+        }
+        [Serializable] sealed class Inspection{public int spells,arenas,models,structures,rigBones;public string scene;}
+        [MenuItem("Brawl Arcano/Inspect Foundation")]
+        public static void Inspect(){
+            var data=Load<GameCatalog>(Baked+"Data/GameCatalog.asset");var art=Load<ArtCatalog>(Baked+"Data/ArtCatalog.asset");
+            GameData.Validate(data.Book);
+            int structures=0;
+            foreach(var a in data.arenas){
+                GameData.Validate(a.spec);var ar=a.prefab.GetComponent<ArenaRuntime>();
+                if(!ar||ar.structures.Length!=a.spec.structures.Length)throw new InvalidOperationException("Invalid prefab "+a.spec.id);
+                foreach(var st in ar.structures)if(!st.collision||!st.visual)throw new InvalidOperationException("Missing structure collision "+st.spec.id);
+                structures+=ar.structures.Length;
+            }
+            var actor=Load<GameObject>(Baked+"Prefabs/ArcaneFamiliar.prefab");
+            var skin=actor.GetComponentInChildren<SkinnedMeshRenderer>();if(!skin||skin.bones.Length<17)throw new InvalidOperationException("Familiar skin/rig missing");
+            if(!File.Exists(ScenePath))throw new FileNotFoundException(ScenePath);
+            var results=new Inspection{spells=data.spells.Length,arenas=data.arenas.Length,models=art.models.Length,structures=structures,rigBones=skin.bones.Length,scene=ScenePath};
+            var output=Path.Combine(Directory.GetParent(Application.dataPath).Parent.FullName,"art-review/unity-migration");Directory.CreateDirectory(output);
+            File.WriteAllText(Path.Combine(output,"unity-inspection.json"),JsonUtility.ToJson(results,true));
+            Debug.Log("BRAWL INSPECT "+JsonUtility.ToJson(results));
+        }
+        public static void BuildPlayer(){
+            Inspect();var target=EditorUserBuildSettings.activeBuildTarget;
+            var dir=Path.GetFullPath("Builds");Directory.CreateDirectory(dir);
+            var path=Environment.GetEnvironmentVariable("BRAWL_BUILD_PATH")??Path.Combine(dir,target==BuildTarget.StandaloneOSX?"BrawlArcano.app":target==BuildTarget.StandaloneWindows64?"BrawlArcano.exe":"BrawlArcano.x86_64");
+            if(target!=BuildTarget.StandaloneOSX&&target!=BuildTarget.StandaloneWindows64&&target!=BuildTarget.StandaloneLinux64)throw new InvalidOperationException("Select an installed desktop target in Build Profiles");
+            var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=new[]{ScenePath},locationPathName=path,target=target,options=BuildOptions.None});
+            if(report.summary.result!=BuildResult.Succeeded)throw new Exception("Build failed: "+report.summary.result);
+            Debug.Log("BRAWL BUILD "+path+" / "+report.summary.totalSize+" bytes");
+        }
+    }
+}
+#endif

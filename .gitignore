@@ -18,3 +18,11 @@ tools/art_pipeline/.venv/
 tools/art_pipeline/__pycache__/
 tools/art_pipeline/source/*.blend1
 art-review/
+
+# Unity migration: reproducible generated output, local .NET runner, logs.
+tools/unity_pipeline/**/bin/
+tools/unity_pipeline/**/obj/
+tools/unity_pipeline/__pycache__/
+tools/unity_pipeline/.venv/
+
+tools/unity_pipeline/network/node_modules/

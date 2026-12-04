@@ -1,0 +1,21 @@
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Bb]uilds/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/.vs/
+/.idea/
+*.csproj
+*.sln
+*.user
+/Assets/BrawlArcano/Generated/
+/Assets/BrawlArcano/Generated.meta
+/Assets/BrawlArcano/Baked/
+/Assets/BrawlArcano/Baked.meta
+# Written by ProjectBuilder: point to locally regenerated Baked asset GUIDs.
+ProjectSettings/GraphicsSettings.asset
+ProjectSettings/QualitySettings.asset
+ProjectSettings/EditorBuildSettings.asset

@@ -1,0 +1,60 @@
+"""Actual Blender render of exported FBX; not a Unity/game screenshot.
+Usage: blender -b -t 4 --python ... -- model.fbx output.png [texture-dir]
+"""
+import bpy,sys,math
+from mathutils import Vector
+from pathlib import Path
+def main(model,output,texture_dir=None):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.ops.import_scene.fbx(filepath=str(Path(model).resolve()))
+    scene=bpy.context.scene
+    meshes=[o for o in scene.objects if o.type=="MESH"]
+    points=[o.matrix_world @ v.co for o in meshes for v in o.data.vertices]
+    low=Vector(tuple(min(v[i] for v in points) for i in range(3)))
+    hi=Vector(tuple(max(v[i] for v in points) for i in range(3)))
+    center=(hi+low)*.5;size=max(hi-low)
+    # Reconnect named, shared source PBR maps for review in Blender.
+    mapping={"Sandstone":"sandstone","StoneLight":"sandstone","StoneDark":"sandstone","Slate":"slate",
+             "Bronze":"bronze","Patina":"bronze","Wood":"wood","Leather":"wood","TeamCloth":"robe","TeamTrim":"robe",
+             "Cloth":"cloth","Basalt":"slate","Bark":"wood","Moss":"moss","Leaf":"moss","LeafDark":"moss"}
+    for mat in bpy.data.materials:
+        folder=Path(texture_dir) if texture_dir else None
+        key=mapping.get(mat.name)
+        if not key or not folder:continue
+        mat.use_nodes=True;nodes=mat.node_tree.nodes;links=mat.node_tree.links
+        bs=next((n for n in nodes if n.type=="BSDF_PRINCIPLED"),None)
+        if not bs:continue
+        for suffix in ("albedo","roughness","normal"):
+            p=folder/f"{key}_{suffix}.png"
+            if not p.exists():continue
+            n=nodes.new("ShaderNodeTexImage");n.image=bpy.data.images.load(str(p.resolve()),check_existing=True)
+            if suffix=="albedo":
+                mix=nodes.new("ShaderNodeMixRGB");mix.blend_type="MULTIPLY";mix.inputs[0].default_value=1
+                tint={"TeamCloth":(.34,.23,.36,1),"TeamTrim":(.63,.49,.33,1),"StoneDark":(.67,.68,.72,1),
+                      "Slate":(.77,.78,.84,1),"Sandstone":(.86,.83,.83,1),"Patina":(.52,.80,.72,1)}.get(mat.name,(1,1,1,1))
+                mix.inputs[2].default_value=tint;links.new(n.outputs["Color"],mix.inputs[1]);links.new(mix.outputs[0],bs.inputs["Base Color"])
+            elif suffix=="roughness":
+                n.image.colorspace_settings.name="Non-Color";links.new(n.outputs["Color"],bs.inputs["Roughness"])
+            else:
+                n.image.colorspace_settings.name="Non-Color";nn=nodes.new("ShaderNodeNormalMap");nn.inputs["Strength"].default_value=.35
+                links.new(n.outputs["Color"],nn.inputs["Color"]);links.new(nn.outputs["Normal"],bs.inputs["Normal"])
+    bpy.ops.mesh.primitive_plane_add(size=size*200,location=(center.x,center.y,low.z-.008))
+    floor=bpy.context.object;floor.name="Review background"
+    material=bpy.data.materials.new("Studio slate");material.diffuse_color=(.085,.075,.105,1);material.use_nodes=True
+    material.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value=(.085,.075,.105,1);floor.data.materials.append(material)
+    def aim(obj,pt):obj.rotation_euler=(pt-obj.location).to_track_quat("-Z","Y").to_euler()
+    bpy.ops.object.camera_add(location=center+Vector((size*2.3,-size*3.3,size*(3.8 if (hi.z-low.z)<size*.1 else 1.15))))
+    camera=bpy.context.object;aim(camera,center+Vector((0,0,-size*.03)));camera.data.type="ORTHO";camera.data.ortho_scale=size*1.40;scene.camera=camera
+    for name,offset,power,col,r in [("Warm sun",(2,-3,5),650,(1,.75,.48),3),("Cool rim",(-3,2,3),900,(.48,.72,1),2),("Soft fill",(-3,-3,2),200,(.86,.9,1),4)]:
+        bpy.ops.object.light_add(type="AREA",location=center+Vector(offset)*size*.6)
+        l=bpy.context.object;l.name=name;l.data.energy=power*size*size*.40;l.data.color=col;l.data.shape="DISK";l.data.size=size*r*.7;aim(l,center)
+    scene.world=bpy.data.worlds.new("Review world");scene.world.color=(.17,.13,.20)
+    scene.render.engine="CYCLES";scene.cycles.device="CPU";scene.cycles.samples=32
+    scene.cycles.use_denoising=False;scene.render.resolution_x=620;scene.render.resolution_y=620;scene.render.resolution_percentage=100
+    scene.view_settings.view_transform="AgX"
+    scene.view_settings.exposure=-.45
+    scene.render.image_settings.file_format="PNG";scene.render.filepath=str(Path(output).resolve())
+    Path(output).parent.mkdir(parents=True,exist_ok=True)
+    bpy.ops.render.render(write_still=True)
+    print("BLENDER ASSET REVIEW",model,output,"bounds",list(low),list(hi),flush=True)
+if __name__=="__main__":main(*sys.argv[sys.argv.index("--")+1:])

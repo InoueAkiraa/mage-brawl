@@ -1,0 +1,62 @@
+# Brawl Arcano — Unity 6 LTS Foundation
+
+**Experimental migration, independent of the production Godot client.**
+Unity 6.3 LTS `6000.3.30f1` · URP 17.3 · C# · Input System · Blender · existing Colyseus 0.18 room.
+
+This directory is the authored Unity project. The current Godot game in `client/`, its balance/map JSON and `server/` are the functional reference. No files are moved or removed. Unity Editor 6.3.30f1, Hub 4.0.2 and official CLI 1.0.1 are already installed in the current Cloud; only Unity account/license activation is outstanding. The first playable target is an **offline Citadel FFA training match** with four familiars, a pre-match grimoire (24 spells / 8 families / 3 presets), ring-outs, destructible cover and rituals. Unity online **transport** is implemented separately, but the online presentation/room flow is not connected to this training scene yet.
+
+## Start locally
+
+Install Unity Hub and **Unity 6.3 LTS 6000.3.30f1** (desktop target module for your platform), and activate an eligible Unity license. Install [Blender](https://www.blender.org/download/) 4.3+ and Python 3.11+ with Pillow. From the repository root:
+
+```sh
+python3 -m venv tools/unity_pipeline/.venv
+# macOS/Linux:
+source tools/unity_pipeline/.venv/bin/activate
+python -m pip install -r tools/unity_pipeline/requirements.txt
+# For macOS if necessary:
+export BLENDER="/Applications/Blender.app/Contents/MacOS/Blender"
+python tools/unity_pipeline/pipeline.py bootstrap
+```
+
+On Windows activate with `tools\unity_pipeline\.venv\Scripts\Activate.ps1` and optionally set `$env:BLENDER` / `$env:UNITY_EDITOR`. If Unity is not detected, point `UNITY_EDITOR` at its executable (Mac: `/Applications/Unity/Hub/Editor/6000.3.30f1/Unity.app/Contents/MacOS/Unity`).
+
+`bootstrap` verifies source hashes, converts original GLBs into native FBX (including the rig), stages the PBR textures, portraits, audio and data, then Unity creates URP settings, ScriptableObjects, 6 arena prefabs, familiar prefab and the training scene. It is repeatable without repeating manual editor work. Open `unity/` via Hub; open `Assets/BrawlArcano/Baked/Scenes/Training.unity` and press Play. When prompted, enable the new Input System and restart the Editor. Alternatively use **Brawl Arcano → Build Foundation** after `prepare`.
+
+> Generated and Baked are reproducible outputs, not source. Do not edit Baked prefabs as your only record of a change. Edit catalog data or builder / authored assets, and regenerate. The initial checkout doesn't contain a baked scene pretending to have been saved by an unavailable engine.
+
+## Training controls
+
+WASD, mouse look, hold LMB to cast, 1–8 / Q/E / mouse wheel to select, Space to jump, Shift to dash, R to perform the equipped ritual after three credited enemy eliminations, Tab for score, G to open a panel / return to the grimoire, Esc to release the mouse. Match: 180 seconds or 10 kills. The prototype's bots, hit rules, movement and effects use the same data as the reference.
+
+## Automation
+
+```sh
+python tools/unity_pipeline/pipeline.py preflight
+python tools/unity_pipeline/pipeline.py prepare
+python tools/unity_pipeline/pipeline.py verify
+python tools/unity_pipeline/pipeline.py coretest     # .NET 10, actual C# pure gameplay tests
+python tools/unity_pipeline/pipeline.py syntax       # Roslyn syntax check, not engine compilation
+python tools/unity_pipeline/pipeline.py reference_compile # real Unity DLL references (requires installed SDK/editor and restored network test)
+python tools/unity_pipeline/pipeline.py schema       # verifies generated C# schema matches server
+python tools/unity_pipeline/pipeline.py networktest  # actual Node room and two .NET SDK clients
+python tools/unity_pipeline/pipeline.py build        # requires licensed Unity
+python tools/unity_pipeline/pipeline.py inspect
+python tools/unity_pipeline/pipeline.py editmode
+python tools/unity_pipeline/pipeline.py playmode
+python tools/unity_pipeline/pipeline.py player
+```
+
+Run the generated desktop player with `--review=lobby --capture=/absolute/path/lobby.png` or `--review=combat --capture=/absolute/path/combat.png`. The harness records a PNG and JSON frame-time report. Do not use `-nographics` for screenshots. Unity test XML, logs and reports are under `art-review/unity-migration/`.
+
+## Source map
+
+- `Core/`: engine-independent balance/arena/elemental logic, same C# compiled by the CLI tests.
+- `Data/`: typed ScriptableObjects and canonical spell data.
+- `Gameplay/`, `Player/`, `Magic/`, `World/`: training authority, CharacterController, Input System, original rig, collision, projectile sweep, temporary cover, reactions and rituals.
+- `UI/`, `Art/`, `VFX/`: original brand/illustrations/fonts, URP art catalog and permanent pigment shader, spell presentation and spatial audio pool.
+- `Networking/`: generated Colyseus schema 5.0.52 and actual SDK 0.18.11 adapter; no fake local network.
+- `Editor/`, `Tests/`: native import and scene/prefab authoring, validation, build, EditMode/PlayMode tests.
+- `../tools/unity_pipeline/`: headless asset preparation, roundtrip validation, procedural marker, Blender render, test runners.
+
+[Migration diagnosis and roadmap](../docs/unity/MIGRATION.md) · [Tools / licenses](../docs/unity/AI_PIPELINE.md) · [Validation evidence](../docs/unity/VALIDATION.md) · [Asset inventory](../docs/unity/asset_inventory.json)
