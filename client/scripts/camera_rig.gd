@@ -30,6 +30,17 @@ var _t := 0.0
 var _focus := Vector3.ZERO
 var _eye_y := 0.0
 var _bob := 0.0
+var reduced_camera_motion := false
+var _fp_initialized := false
+var _walk_weight := 0.0
+var _land_offset := 0.0
+var _roll := 0.0
+var _was_grounded := false
+var _fall_speed := 0.0
+var _step_distance := 0.0
+
+signal footstep
+signal landed(strength: float)
 
 # Viewmodel: hand + staff + orb, drawn in front of the eye.
 var _viewmodel: Node3D
@@ -104,6 +115,8 @@ func _process(dt: float) -> void:
 	var real_dt := dt / maxf(Engine.time_scale, 0.0001)
 	var wiz := target as Wizard
 	var fp := first_person and wiz != null and is_instance_valid(wiz) and wiz.alive
+	if not fp:
+		_fp_initialized = false
 	_viewmodel.visible = fp
 	if _staff_sparks and _staff_sparks.emitting != fp:
 		_staff_sparks.emitting = fp
@@ -130,7 +143,7 @@ func _process(dt: float) -> void:
 	if trauma > 0.0:
 		trauma = maxf(trauma - 1.4 * real_dt, 0.0)
 		# First person sits inside the action: shake less so it stays readable.
-		var shake := trauma * trauma * shake_strength * (0.35 if fp else 1.0)
+		var shake := trauma * trauma * shake_strength * (0.35 if fp else 1.0) * (0.15 if reduced_camera_motion else 1.0)
 		h_offset = 0.7 * shake * sin(_t * 1.7)
 		v_offset = 0.5 * shake * sin(_t * 2.3)
 	else:
@@ -144,33 +157,74 @@ func _first_person(wiz: Wizard, dt: float) -> void:
 		var tc := Data.team_color(wiz.team)
 		_familiar_sleeve.albedo_color = tc.lerp(Color("68645d"), 0.30).darkened(0.12)
 		_familiar_cuff.albedo_color = tc.lerp(Color("c4b08d"), 0.60)
-	fov = lerpf(fov, FP_FOV, 1.0 - exp(-10.0 * dt))
 	var feet := wiz.global_position
-	# Smooth only the vertical: landing and steps ease in, horizontal stays locked to input.
 	var want_y := feet.y + EYE_HEIGHT
-	_eye_y = want_y if absf(_eye_y - want_y) > 2.0 else lerpf(_eye_y, want_y, 1.0 - exp(-25.0 * dt))
-	var speed := Vector2(wiz.velocity.x, wiz.velocity.z).length()
-	var walking := wiz.is_on_floor() and speed > 1.0
-	_bob += dt * (10.0 if walking else 0.0)
-	var bob_amt := clampf(speed / 7.0, 0.0, 1.0) * (1.0 if walking else 0.0)
-	global_position = Vector3(feet.x, _eye_y + absf(sin(_bob)) * 0.05 * bob_amt, feet.z)
-	rotation = Vector3(pitch, yaw, 0.0)
+	var grounded := wiz.is_on_floor()
+	var planar := Vector3(wiz.velocity.x, 0, wiz.velocity.z)
+	var speed := planar.length()
+	var strafe := clampf(planar.dot(right_flat()) / 7.0, -1.0, 1.0)
+	var dash := wiz.dash_timer > 0.0
+	var walking := grounded and speed > 0.7 and not dash
+	var comfort := 0.0 if reduced_camera_motion else 1.0
+	# Reset immediately on respawn, including changes of arena or spectator mode.
+	if not _fp_initialized or absf(_eye_y - want_y) > 2.0:
+		_eye_y = want_y
+		_walk_weight = 0.0
+		_land_offset = 0.0
+		_roll = 0.0
+		_fall_speed = 0.0
+		_step_distance = 0.0
+		_bob = 0.0
+		_was_grounded = grounded
+		_fp_initialized = true
+	# Use actual speed rather than input: ice, slow spells and knockbacks all feel different.
+	var weight := clampf(speed / 7.0, 0.0, 1.0) if walking else 0.0
+	_walk_weight = lerpf(_walk_weight, weight, 1.0 - exp(-12.0 * dt))
+	var bob_amt := _walk_weight * comfort
+	if walking:
+		var travel := minf(speed, 9.0) * dt
+		_bob = fposmod(_bob + travel * TAU / 4.6, TAU)
+		_step_distance += travel
+		if _step_distance >= 2.3:
+			_step_distance = fmod(_step_distance, 2.3)
+			footstep.emit()
+	if not grounded:
+		_fall_speed = maxf(_fall_speed, -wiz.velocity.y)
+	elif not _was_grounded:
+		var impact := clampf(_fall_speed / 12.0, 0.0, 1.0)
+		_land_offset = -0.085 * impact
+		if impact > 0.18:
+			landed.emit(impact)
+		_bob = 0.0
+		_step_distance = 0.0
+		_fall_speed = 0.0
+	_was_grounded = grounded
+	_land_offset = lerpf(_land_offset, 0.0, 1.0 - exp(-11.0 * dt))
+	_eye_y = lerpf(_eye_y, want_y, 1.0 - exp(-25.0 * dt))
+	_roll = lerpf(_roll, -strafe * 0.018 * comfort, 1.0 - exp(-9.0 * dt))
+	fov = lerpf(fov, FP_FOV + (4.0 * comfort if dash else 0.0), 1.0 - exp(-10.0 * dt))
+	var lateral := right_flat() * (sin(_bob) * 0.018 * bob_amt)
+	var vertical := (0.019 - cos(_bob * 2.0) * 0.019) * bob_amt + _land_offset * comfort
+	global_position = Vector3(feet.x, _eye_y + vertical, feet.z) + lateral
+	# Never smooth or offset mouse yaw/pitch. The crosshair remains the actual aim direction.
+	rotation = Vector3(pitch, yaw, _roll)
 	_focus = feet
 
 	_kick = maxf(0.0, _kick - dt * 4.0)
-	_sway = _sway.lerp(Vector2.ZERO, 1.0 - exp(-8.0 * dt))
+	_sway = _sway.limit_length(0.12).lerp(Vector2.ZERO, 1.0 - exp(-8.0 * dt))
 	var thrust := sin(minf(_kick, 1.0) * PI * 0.5)
-	# Hand low on the right, staff leaning forward so the orb sits right of the crosshair.
-	_viewmodel.position = Vector3(0.55 - _sway.x * 0.6, -0.50 + _sway.y * 0.4 + sin(_bob * 2.0) * 0.012 * bob_amt,
+	# A little inertia in the hand, rather than a rigid wand attached to the lens.
+	_viewmodel.position = Vector3(0.55 - _sway.x * 0.6 * comfort - strafe * 0.025 * comfort + sin(_bob) * 0.018 * bob_amt,
+		-0.50 + _sway.y * 0.4 * comfort + sin(_bob * 2.0) * 0.022 * bob_amt + _land_offset * comfort * 0.8,
 		-0.65 - thrust * 0.14)
-	_staff.rotation = Vector3(-0.43 - thrust * 0.5, 0.1, 0.1 + sin(_bob) * 0.03 * bob_amt)
+	_staff.rotation = Vector3(-0.43 - thrust * 0.5, 0.1, 0.1 + sin(_bob) * 0.045 * bob_amt - _roll)
 	_orb.scale = Vector3.ONE * (1.0 + thrust * 0.8)
 	_orb_light.light_energy = 0.4 + thrust * 1.5
 	_orb.rotation.y += dt * (0.55 + thrust * 1.7)
 	_orb_mat.emission_energy_multiplier = 0.28 + thrust * 0.55
 	if _tassel:
 		_tassel.rotation.x = lerpf(_tassel.rotation.x, -thrust * 0.8 + sin(_bob * 1.2) * 0.23 * bob_amt, 1.0 - exp(-8.0 * dt))
-		_tassel.rotation.z = lerpf(_tassel.rotation.z, _sway.x * 2.0 + sin(_bob * 0.9) * 0.12, 1.0 - exp(-6.0 * dt))
+		_tassel.rotation.z = lerpf(_tassel.rotation.z, (_sway.x * 2.0 + sin(_bob * 0.9) * 0.12 * _walk_weight) * comfort, 1.0 - exp(-6.0 * dt))
 
 
 func _follow(dt: float) -> void:

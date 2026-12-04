@@ -7,7 +7,6 @@ var reduced_motion := false
 var economy_mode := false
 var sound_enabled := true
 var sound_level := 0.8
-var textured_world := true
 var smooth_edges := true
 
 func read(path: String = DEFAULT_PATH) -> void:
@@ -18,7 +17,6 @@ func read(path: String = DEFAULT_PATH) -> void:
 	economy_mode = bool(config.get_value("menu", "economy_mode", false))
 	sound_enabled = bool(config.get_value("menu", "sound_enabled", true))
 	sound_level = clampf(float(config.get_value("menu", "sound_level", 0.8)), 0.0, 1.0)
-	textured_world = bool(config.get_value("graphics", "textured_world", true))
 	smooth_edges = bool(config.get_value("graphics", "smooth_edges", true))
 
 func write(path: String = DEFAULT_PATH) -> Error:
@@ -27,6 +25,5 @@ func write(path: String = DEFAULT_PATH) -> Error:
 	config.set_value("menu", "economy_mode", economy_mode)
 	config.set_value("menu", "sound_enabled", sound_enabled)
 	config.set_value("menu", "sound_level", sound_level)
-	config.set_value("graphics", "textured_world", textured_world)
 	config.set_value("graphics", "smooth_edges", smooth_edges)
 	return config.save(path)

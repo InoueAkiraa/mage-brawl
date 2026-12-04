@@ -16,7 +16,3 @@ func _ready() -> void:
 	shader_mat.shader = preload("res://shaders/world_finish.gdshader")
 	surface.material = shader_mat
 	add_child(surface)
-
-
-func set_enabled(enabled: bool) -> void:
-	visible = enabled

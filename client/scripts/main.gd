@@ -39,7 +39,7 @@ func _ready() -> void:
 	game.cam.menu_orbit_paused = menu.preferences.reduced_motion
 	game.cam.menu_composition = true
 	menu.visual_settings_changed.connect(game.apply_visual_presentation)
-	game.apply_visual_presentation(menu.preferences.textured_world, menu.preferences.smooth_edges)
+	game.apply_visual_presentation(menu.preferences.smooth_edges, menu.preferences.reduced_motion)
 	game.hud.leave_pressed.connect(_leave)
 
 	Net.connected.connect(_on_connected)

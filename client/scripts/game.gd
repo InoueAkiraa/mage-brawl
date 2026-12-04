@@ -82,6 +82,8 @@ func _ready() -> void:
 	add_child(cam)
 	audio = ArcaneAudio.new()
 	add_child(audio)
+	cam.footstep.connect(audio.footstep)
+	cam.landed.connect(audio.landing)
 	audio.set_arena(str(arena.def.id))
 
 	reticle = MeshInstance3D.new()
@@ -96,7 +98,7 @@ func _ready() -> void:
 
 	world_finish = WorldFinish.new()
 	add_child(world_finish)
-	apply_visual_presentation(true, true)
+	apply_visual_presentation(true)
 	hud_layer = CanvasLayer.new()
 	hud_layer.layer = 5
 	add_child(hud_layer)
@@ -115,10 +117,9 @@ func _ready() -> void:
 	Net.message.connect(_on_message)
 
 
-## Post-finish and native AA are local-only options. The 3D pass precedes both UI layers.
-func apply_visual_presentation(textured: bool, smooth_edges: bool) -> void:
-	if world_finish:
-		world_finish.set_enabled(textured)
+## The textured finish is an invariant of the art direction, not a graphics option.
+func apply_visual_presentation(smooth_edges: bool, reduced_motion := false) -> void:
+	cam.reduced_camera_motion = reduced_motion
 	if RenderingServer.get_current_rendering_method() != "gl_compatibility":
 		get_viewport().screen_space_aa = Viewport.SCREEN_SPACE_AA_SMAA if smooth_edges else Viewport.SCREEN_SPACE_AA_DISABLED
 
@@ -137,6 +138,7 @@ func start_online() -> void:
 
 func stop_online() -> void:
 	online = false
+	audio.stop_feedback()
 	hud.visible = false
 	reticle.visible = false
 	crosshair.visible = false
@@ -154,6 +156,7 @@ func stop_online() -> void:
 	arena.clear_reactions()
 	local = null
 	cam.target = null
+	_clear_ragdolls()
 	state = {}
 
 
@@ -179,7 +182,14 @@ func _on_state(s: Dictionary) -> void:
 
 
 ## Rebuilds the battlefield: the host picked another arena in the lobby (the server respawns everyone).
+func _clear_ragdolls() -> void:
+	for child in get_children():
+		if child is FamiliarRagdoll:
+			child.queue_free()
+
+
 func swap_arena(id: String) -> void:
+	_clear_ragdolls()
 	Data.set_arena(id)
 	var old := arena
 	remove_child(old)

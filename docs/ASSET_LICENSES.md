@@ -1,7 +1,7 @@
 # Origem e licenças de assets
 
 ## Assets desta contribuição
-Os 66 arquivos GLB, PNG e WAV de `client/assets/art/citadel/` são contribuições originais: geometria/áudio procedurais e materiais gerados por scripts locais `tools/art_pipeline/`. A segunda revisão também usa três pinturas originais geradas especificamente para o projeto com a referência aprovada como direção, sem copiar assets externos: panorama, flagstone e sandstone, preservados em `tools/art_pipeline/source/painted/`. Os mapas finais são derivados localmente de forma reproduzível (periodização, ajuste de horizonte, normal/roughness e resolução). Não foram incorporados pesos, samples ou packs de terceiros novos. O `.blend`, geradores e fontes pintadas permanecem editáveis, incluindo as novas construções originais e os fragmentos da Cidadela viva. A imagem de referência em `docs/reference/citadel-concept.png` é conceito (não screenshot nem textura runtime). A licença indicada no manifesto (`LicenseRef-Original-Project`) é um identificador local para contribuição original; o responsável decide a licença pública do código e assets, e deve verificar as condições de publicação dos outputs e dependências. Não impor uma licença nova ao repositório, que não contém LICENSE raiz. O manifesto registra hash de cada recurso e, quando aplicável, hash da pintura-fonte.
+Os 69 arquivos GLB, PNG e WAV de `client/assets/art/citadel/` são contribuições originais: geometria/áudio procedurais e materiais gerados por scripts locais `tools/art_pipeline/`. A segunda revisão também usa três pinturas originais geradas especificamente para o projeto com a referência aprovada como direção, sem copiar assets externos: panorama, flagstone e sandstone, preservados em `tools/art_pipeline/source/painted/`. Os mapas finais são derivados localmente de forma reproduzível (periodização, ajuste de horizonte, normal/roughness e resolução). Não foram incorporados pesos, samples ou packs de terceiros novos. O `.blend`, geradores e fontes pintadas permanecem editáveis, incluindo as novas construções originais e os fragmentos da Cidadela viva. A imagem de referência em `docs/reference/citadel-concept.png` é conceito (não screenshot nem textura runtime). A licença indicada no manifesto (`LicenseRef-Original-Project`) é um identificador local para contribuição original; o responsável decide a licença pública do código e assets, e deve verificar as condições de publicação dos outputs e dependências. Não impor uma licença nova ao repositório, que não contém LICENSE raiz. O manifesto registra hash de cada recurso e, quando aplicável, hash da pintura-fonte.
 
 ## Familiar arcano jogável
 
@@ -20,6 +20,10 @@ Os 24 WebP de `client/assets/art/spells/` são pinturas originais AI-assisted pr
 ## Grimório físico da tela inicial
 
 `client/assets/art/grimoire/open_grimoire.webp` e `gold_plate.webp` são pinturas originais AI-assisted criadas para a identidade do projeto seguindo a direção de arte do usuário. As duas imagens não contêm texto, logo ou interface de terceiros e são apenas objetos decorativos sobre os quais a Godot desenha os controles funcionais. Fontes originais em `tools/art_pipeline/source/menu_art/`, recortes gerados por `menu_art.py`, manifesto `docs/menu_art_manifest.json`.
+
+## Passos e aterrissagens
+
+Os três WAVs adicionais (duas variações de passo e um impacto ao pousar) são sínteses originais determinísticas geradas por NumPy em `tools/art_pipeline/audio.py`, sem samples de terceiros.
 
 ## MenuKit fornecido pelo usuário
 O ZIP foi recebido diretamente e apenas `godot/arcano_menu/` foi incorporado como `client/arcano_menu/`. A logo e a versão leve são os PNGs originais sem redesenho; o kit declara origem original para símbolo, aura, áudio sintetizado e código. Veja hashes e contrato em [MENU_INTEGRATION.md](MENU_INTEGRATION.md). A referência de marca e direitos comerciais são de responsabilidade do titular do projeto.

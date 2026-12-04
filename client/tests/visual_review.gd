@@ -18,7 +18,10 @@ func _run() -> void:
 	PackFx.enabled = false
 	var game := Game.new()
 	add_child(game)
-	game.apply_visual_presentation(opts.get("finish", "on") != "off", opts.get("aa", "on") != "off")
+	game.apply_visual_presentation(opts.get("aa", "on") != "off")
+	# Developer-only A/B capture. There is no in-game switch for the art finish.
+	if opts.get("finish", "on") == "off":
+		game.world_finish.visible = false
 	# Runtime-only knobs for controlled shadow benchmarking without changing project settings.
 	for child in game.arena.get_children():
 		if child is DirectionalLight3D and child.shadow_enabled:

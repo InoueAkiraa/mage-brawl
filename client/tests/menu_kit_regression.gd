@@ -18,6 +18,12 @@ func _find_check(menu: Menu, caption: String) -> CheckButton:
 	return null
 
 func _run() -> void:
+	# Legacy users may have disabled the old optional filter. The old key is ignored,
+	# then removed from the next save so the permanent finish cannot be disabled.
+	var legacy := ConfigFile.new()
+	legacy.set_value("graphics", "textured_world", false)
+	legacy.set_value("menu", "sound_enabled", false)
+	legacy.save(_prefs_path)
 	var menu := Menu.new()
 	menu.preferences_path = _prefs_path
 	menu.preferences.sound_enabled = false
@@ -70,9 +76,8 @@ func _run() -> void:
 	var sounds := _find_check(menu, "Sons da interface")
 	var texture_toggle := _find_check(menu, "Acabamento texturizado")
 	var aa_toggle := _find_check(menu, "Suavizar contornos")
-	check(texture_toggle != null and aa_toggle != null, "Graphics presentation settings are available")
-	if texture_toggle and aa_toggle:
-		texture_toggle.button_pressed = false
+	check(texture_toggle == null and aa_toggle != null, "World finish is mandatory; AA remains optional")
+	if aa_toggle:
 		aa_toggle.button_pressed = false
 	check(motion != null and economy != null and sounds != null, "Settings controls missing")
 	if motion and economy and sounds:
@@ -93,13 +98,15 @@ func _run() -> void:
 	var restored := MenuPreferences.new()
 	restored.read(_prefs_path)
 	check(restored.reduced_motion and restored.economy_mode and not restored.sound_enabled and is_equal_approx(restored.sound_level, 0.35), "Settings persistence")
-	check(not restored.textured_world and not restored.smooth_edges, "Graphics options persisted")
+	check(not restored.smooth_edges, "AA option persisted")
+	var cleaned := ConfigFile.new()
+	cleaned.load(_prefs_path)
+	check(not cleaned.has_section_key("graphics", "textured_world"), "Legacy finish toggle is not saved")
 
 	menu._open_settings()
 	await get_tree().process_frame
 	_find_check(menu, "Reduzir movimento").button_pressed = false
 	_find_check(menu, "Qualidade econômica").button_pressed = false
-	_find_check(menu, "Acabamento texturizado").button_pressed = true
 	_find_check(menu, "Suavizar contornos").button_pressed = true
 	menu._close_modal()
 	await get_tree().process_frame

@@ -2,9 +2,9 @@ shader_type canvas_item;
 render_mode unshaded, blend_disabled;
 // The 3D scene only is copied. CanvasLayer ordering keeps the HUD and text sharp.
 uniform sampler2D world_screen : hint_screen_texture, repeat_disable, filter_linear;
-uniform float grain_amount : hint_range(0.0, 0.08) = 0.032;
-uniform float pigment_amount : hint_range(0.0, 0.5) = 0.13;
-uniform float vignette_amount : hint_range(0.0, 0.2) = 0.032;
+uniform float grain_amount : hint_range(0.0, 0.08) = 0.036;
+uniform float pigment_amount : hint_range(0.0, 0.5) = 0.21;
+uniform float vignette_amount : hint_range(0.0, 0.2) = 0.025;
 
 float grain_hash(vec2 p) {
 	vec3 q = fract(vec3(p.xyx) * 0.1031);
@@ -19,7 +19,9 @@ void fragment() {
 	vec2 px = floor(SCREEN_UV / SCREEN_PIXEL_SIZE);
 	float fine = grain_hash(px) - 0.5;
 	float coarse = grain_hash(floor(px * 0.56) + vec2(19.0, 89.0)) - 0.5;
-	float grain = fine * 0.62 + coarse * 0.38;
+	// A fine, stable stipple evokes the tooth of painted paper without moving the image.
+	float stipple = mod(px.x + 2.0 * px.y, 4.0) / 3.0 - 0.5;
+	float grain = fine * 0.57 + coarse * 0.35 + stipple * 0.08;
 	float midtone = 0.50 + 0.5 * (1.0 - abs(luma * 2.0 - 1.0));
 	vec3 pigment = floor(scene * 48.0 + 0.5 + grain * 0.75) / 48.0;
 	vec3 c = mix(scene, pigment, pigment_amount);

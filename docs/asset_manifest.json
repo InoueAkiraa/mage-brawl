@@ -20,6 +20,22 @@
       "seconds": 1.4
     },
     {
+      "path": "audio/footstep_1.wav",
+      "bytes": 19448,
+      "sha256": "9219d721bdb8ddf3864fb527b018f9125f132efdcc3a651a56c2bd77ab6aab80",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "seconds": 0.22
+    },
+    {
+      "path": "audio/footstep_2.wav",
+      "bytes": 19448,
+      "sha256": "e369a973eb3a577f1b4140cfe92c46725da89cfa30f6751c168d43206a62ad8a",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "seconds": 0.22
+    },
+    {
       "path": "audio/fracture.wav",
       "bytes": 97064,
       "sha256": "27d0ae398d1f92b49f1ab9ea5c594c4f914d55997dc5e7efe7a79da6020ea8c3",
@@ -34,6 +50,14 @@
       "origin": "Original deterministic procedural production",
       "license": "LicenseRef-Original-Project",
       "seconds": 0.65
+    },
+    {
+      "path": "audio/landing.wav",
+      "bytes": 31796,
+      "sha256": "6ab40627195c618583ff47677adf13eb4c4c5b7c7713e3a8f156f5a9c462f005",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "seconds": 0.36
     },
     {
       "path": "audio/wind.wav",

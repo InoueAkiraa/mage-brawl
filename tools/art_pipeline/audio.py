@@ -38,5 +38,15 @@ def main():
     t=np.arange(int(RATE*1.4))/RATE;n=len(t)
     gem=(np.sin(2*np.pi*392*t)+.53*np.sin(2*np.pi*658*t)+.3*np.sin(2*np.pi*988*t))*.32*env(t,.006,.27)+noise(n,91,500,4800)*env(t,.005,.08)*.42
     write('crystal',gem,.66)
-    print('Generated 5 original WAV files in',OUT)
+    # Heel / cloth / little stone grains; short, quiet and much drier than a spell impact.
+    for i in range(2):
+        t=np.arange(int(RATE*.22))/RATE;n=len(t)
+        heel=np.sin(2*np.pi*((112+9*i)*t-95*t*t))*env(t,.004,.032)
+        sole=noise(n,102+i,80,950)*env(t,.005,.055)
+        grit=noise(n,122+i,900,4000)*env(t,.008,.025)
+        write(f'footstep_{i+1}',.52*heel+.48*sole+.21*grit,.52)
+    t=np.arange(int(RATE*.36))/RATE;n=len(t)
+    land=.56*np.sin(2*np.pi*(102*t-65*t*t))*env(t,.004,.07)+.52*noise(n,141,70,1200)*env(t,.004,.085)+.12*noise(n,142,900,3500)*env(t,.007,.035)
+    write('landing',land,.65)
+    print('Generated 8 original WAV files in',OUT)
 if __name__=='__main__':main()

@@ -79,6 +79,8 @@ var _last_pos := Vector3.ZERO
 var _speed_visual := 0.0
 var _vertical_visual := 0.0
 var _was_on_floor := true
+var _visual_velocity := Vector3.ZERO
+var _life_tween: Tween
 
 
 func setup(p_id: String, p_name: String, p_team: int, p_local: bool) -> void:
@@ -518,28 +520,39 @@ func flash_hit() -> void:
 func _set_alive(value: bool) -> void:
 	alive = value
 	collider.disabled = not value
-	var tw := model.create_tween()
+	if _life_tween and _life_tween.is_valid():
+		_life_tween.kill()
 	if value:
+		_life_tween = model.create_tween()
 		model.visible = true
 		name_label.visible = not first_person
 		hp_bar.visible = not first_person
 		ground_ring.visible = not first_person
 		model.scale = Vector3(0.2, 1.6, 0.2)
-		tw.tween_property(model, "scale", Vector3.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		_life_tween.tween_property(model, "scale", Vector3.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		if get_parent():
 			Vfx.shockwave(get_parent(), global_position, Data.team_color(team), 2.5, 0.5)
 	else:
 		name_label.visible = false
 		hp_bar.visible = false
 		ground_ring.visible = false
+		var momentum := velocity if is_local else _visual_velocity
+		var ragdolled := FamiliarRagdoll.spawn_from(self, momentum)
+		if ragdolled:
+			# The corpse owns its own rig, staff and lifespan; never a second player collider.
+			model.visible = false
+		else:
+			_life_tween = model.create_tween()
+			_life_tween.tween_property(model, "scale", Vector3(1.3, 0.05, 1.3), 0.18).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+			_life_tween.tween_callback(func(): model.visible = false)
 		velocity = Vector3.ZERO
-		tw.tween_property(model, "scale", Vector3(1.3, 0.05, 1.3), 0.18).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
-		tw.tween_callback(func(): model.visible = false)
 		if get_parent() and global_position.y > -5.0:
 			var c := Data.team_color(team)
-			Vfx.burst(get_parent(), global_position + Vector3.UP, {"amount": 40, "lifetime": 0.9, "vmin": 3, "vmax": 7,
-				"damping": 5.0, "smin": 0.2, "smax": 0.5, "colors": [Color.WHITE, c, Color(c, 0.0)]})
-			Vfx.pop_orb(get_parent(), global_position + Vector3.UP, c, 2.2, 0.35)
+			# A quick puff rather than a full-screen flash: the floppy creature is the punchline.
+			Vfx.burst(get_parent(), global_position + Vector3.UP, {"amount": 15 if ragdolled else 40, "lifetime": 0.55 if ragdolled else 0.9, "vmin": 3, "vmax": 7,
+				"damping": 5.0, "smin": 0.09 if ragdolled else 0.2, "smax": 0.22 if ragdolled else 0.5, "colors": [c.lightened(0.3), c, Color(c, 0.0)]})
+			if not ragdolled:
+				Vfx.pop_orb(get_parent(), global_position + Vector3.UP, c, 2.2, 0.35)
 
 
 # ------------------------------------------------------------------ local control
@@ -627,7 +640,14 @@ func _process(dt: float) -> void:
 		facing_ry = lerp_angle(facing_ry, target_ry, 1.0 - exp(-16.0 * dt))
 	model.rotation.y = lerp_angle(model.rotation.y, facing_ry, 1.0 - exp(-20.0 * dt))
 
+	if not alive:
+		_last_pos = global_position
+		return
 	var moved := global_position - _last_pos
+	if moved.length() < 3.0:
+		_visual_velocity = _visual_velocity.lerp((moved / maxf(dt, 0.0001)).limit_length(18.0), 1.0 - exp(-12.0 * dt))
+	else:
+		_visual_velocity = Vector3.ZERO
 	_vertical_visual = lerpf(_vertical_visual, moved.y / maxf(dt, 0.0001), 1.0 - exp(-10.0 * dt))
 	moved.y = 0.0
 	_last_pos = global_position

@@ -22,7 +22,7 @@ var _preview_spell_id := ""
 var _choice_buttons: Dictionary = {}
 signal exit_requested
 signal motion_changed(paused: bool)
-signal visual_settings_changed(textured: bool, smooth_edges: bool)
+signal visual_settings_changed(smooth_edges: bool, reduced_motion: bool)
 
 const TITLE = preload("res://arcano_menu/scenes/ArcaneTitle.tscn")
 const ATMOSPHERE = preload("res://arcano_menu/shaders/atmosphere.gdshader")
@@ -764,7 +764,7 @@ func _update_presentation(save := true) -> void:
 		_sfx.stop()
 	set_process(visible_menu and not modal_open and not preferences.reduced_motion and not preferences.economy_mode)
 	motion_changed.emit(visible_menu and (preferences.reduced_motion or modal_open))
-	visual_settings_changed.emit(preferences.textured_world, preferences.smooth_edges)
+	visual_settings_changed.emit(preferences.smooth_edges, preferences.reduced_motion)
 	if save:
 		_save_pending = true
 
@@ -859,14 +859,11 @@ func _open_settings() -> void:
 	var list := _begin_modal("settings", "Configurações", settings_button)
 	if not list:
 		return
-	var motion := _option(list, "Reduzir movimento", "Pausa o título, o fundo animado e a câmera do menu.", preferences.reduced_motion, func(value):
+	var motion := _option(list, "Reduzir movimento", "Pausa efeitos do menu e reduz o balanço da câmera durante o combate.", preferences.reduced_motion, func(value):
 		preferences.reduced_motion = value
 		_update_presentation())
 	_option(list, "Qualidade econômica", "Logo leve, menos partículas e sem parallax ou névoa procedural.", preferences.economy_mode, func(value):
 		preferences.economy_mode = value
-		_update_presentation())
-	_option(list, "Acabamento texturizado", "Grão e pigmento suave no cenário 3D; não desfoca a interface.", preferences.textured_world, func(value):
-		preferences.textured_world = value
 		_update_presentation())
 	_option(list, "Suavizar contornos", "SMAA no cenário, além do MSAA; desligue se precisar de desempenho.", preferences.smooth_edges, func(value):
 		preferences.smooth_edges = value

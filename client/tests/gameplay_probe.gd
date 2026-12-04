@@ -67,6 +67,7 @@ func _run() -> void:
 func _finish(ok: bool, message: String) -> void:
 	Net.leave()
 	_game.stop_online()
+	_game.audio.set_arena("forest") # drain loop and one-shot audio before process exit
 	await get_tree().create_timer(0.3).timeout
 	remove_child(_game)
 	_game.free()
