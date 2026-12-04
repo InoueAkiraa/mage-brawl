@@ -238,11 +238,11 @@
     },
     {
       "path": "models/island_cliff.glb",
-      "bytes": 478780,
-      "sha256": "ab6054f50e88180e2ad8db31ff5d8b735279bac8a0a5e08eb11c521313cb2233",
+      "bytes": 484172,
+      "sha256": "8fab321ba46d67fed4c0cb354993be2747580d40da3c2d309ea881e9eece628d",
       "origin": "Original deterministic procedural production",
       "license": "LicenseRef-Original-Project",
-      "triangles": 7044
+      "triangles": 7148
     },
     {
       "path": "models/moss_cluster.glb",
@@ -278,8 +278,8 @@
     },
     {
       "path": "models/rubble_cluster.glb",
-      "bytes": 20960,
-      "sha256": "282da11d5665693737f73210d8264a4a7aad6dd0ac161bb58f28b1d95d08144b",
+      "bytes": 20964,
+      "sha256": "b733ca3b9f4fe2673973e34aa85826e97cdd038fad37041845281750700a6e6a",
       "origin": "Original deterministic procedural production",
       "license": "LicenseRef-Original-Project",
       "triangles": 300
@@ -512,8 +512,8 @@
     },
     {
       "path": "textures/flagstone_albedo.png",
-      "bytes": 1709464,
-      "sha256": "ce4569a044f77262abc09518dcb94b647b8bb3b588a47f9ced9f21a3065d786d",
+      "bytes": 1687936,
+      "sha256": "570df75cd20c026809ff7d7859a9fb4069bb72e25a0339f7d30a336c8a72009c",
       "origin": "Original AI-assisted painted source, processed locally into game-ready maps",
       "license": "LicenseRef-Original-Project",
       "source_art": "tools/art_pipeline/source/painted/flagstone.png",
@@ -525,8 +525,8 @@
     },
     {
       "path": "textures/flagstone_normal.png",
-      "bytes": 1422203,
-      "sha256": "d4d13e11454c79f4a4b78d6595b2dac60bf7bf86fcdefbd4eb0e504b7f6dda22",
+      "bytes": 1495671,
+      "sha256": "619064472743d1e34e518d1d5c7fe06b0d6e3784d6e4dd256f3e201fe2d3807b",
       "origin": "Original AI-assisted painted source, processed locally into game-ready maps",
       "license": "LicenseRef-Original-Project",
       "source_art": "tools/art_pipeline/source/painted/flagstone.png",
@@ -538,8 +538,8 @@
     },
     {
       "path": "textures/flagstone_roughness.png",
-      "bytes": 228838,
-      "sha256": "e3759e7fdb34482954764fa1ef904b5af6de46acaad6cd692c4d1708b2404c67",
+      "bytes": 247926,
+      "sha256": "ffef6482f421d5f0d24528dc35d0ab81f94a61858613b16eb5658824be447e54",
       "origin": "Original AI-assisted painted source, processed locally into game-ready maps",
       "license": "LicenseRef-Original-Project",
       "source_art": "tools/art_pipeline/source/painted/flagstone.png",

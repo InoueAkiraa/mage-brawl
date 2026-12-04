@@ -25,9 +25,14 @@ void vertex() { local_pos=VERTEX; local_normal=NORMAL; }
 void fragment() {
 	vec2 p=local_pos.xz, uv=p/5.2;
 	vec3 base=texture(albedo_tex,uv).rgb;
+	vec3 nsample=texture(normal_tex,uv).rgb;
+	// Blue is the outward axis of the +Y normal map: low values are the mortar recess.
+	float face=smoothstep(0.86,0.98,nsample.b);
 	float r=length(p), a=atan(p.y,p.x), turn=a/6.2831853+0.5;
 	float macro=0.5+0.5*sin(p.x*.28+sin(p.y*.19))*sin(p.y*.31);
-	base*=vec3(.79,.78,.85)*(0.89+macro*0.16);
+	// Keep the painted warmth. A light cavity darkens only the joints.
+	base*=vec3(1.02,0.97,0.91)*(0.93+macro*0.07);
+	base*=mix(0.76,1.0,face);
 	float rim=smoothstep(arena_radius-2.2,arena_radius-0.35,r);
 	float moss=0.0;
 	if (rim > 0.01) { moss=smoothstep(.59,.79,value_noise(p*1.8))*rim*.70; }
@@ -79,10 +84,10 @@ void fragment() {
 	float glyph=clamp(mark+radial_glyph+seal_glyph,0.0,1.0);
 	if (local_normal.y < 0.6) { inlay=0.0; glyph=0.0; base*=0.62; }
 	ALBEDO=mix(mix(base,vec3(.26,.15,.065),inlay*.9),vec3(.16,.52,.41),glyph*.88);
-	ROUGHNESS=mix(texture(rough_tex,uv).r,.56,inlay*.8);
+	ROUGHNESS=mix(mix(texture(rough_tex,uv).r,0.96,1.0-face),.52,inlay*.8);
 	METALLIC=inlay*.34;
-	NORMAL_MAP=texture(normal_tex,uv).rgb;
-	NORMAL_MAP_DEPTH=0.45;
+	NORMAL_MAP=nsample;
+	NORMAL_MAP_DEPTH=1.05;
 	EMISSION=vec3(.09,.36,.31)*glyph*(.28+.075*sin(TIME*1.2+radial_glyph*1.5+r*.12));
 	if (resonance_strength > 0.01 && local_normal.y > 0.6) {
 		float dist=length(p-resonance_origin);

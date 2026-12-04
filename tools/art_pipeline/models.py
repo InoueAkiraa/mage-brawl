@@ -326,6 +326,11 @@ def refined_cliff():
         m.wedge(a-.10,a+.10,31.6,33.87,-1.42,-.58,'StoneDark',.075)
         m.wedge(a-.072,a+.072,31.2,33.45,-2.16,-1.43,'Sandstone',.075)
         m.wedge(a-.043,a+.043,30.9,32.91,-2.82,-2.17,'StoneDark',.07)
+    # Roots and a broken lip, entirely under the walkable disc.
+    for i in range(4):
+        a=tau*(i+.37)/4
+        sway=rng.uniform(-.35,.35)
+        m.tube([radial(33.15,a,0,-.85),radial(32.2,a,sway,-2.6),radial(30.8,a,sway*1.6,-4.8)],.038,'StoneDark',5)
     return m
 
 def refined_staff():
@@ -612,9 +617,10 @@ def refined_moss_cluster():
 
 def rubble_cluster():
     m=Mesh('rubble_cluster');rng=random.Random(820)
+    # Broken pavers, flat on the ground. Same five blocks, so the instance budget holds.
     for i in range(5):
-        a=tau*i/5+rng.uniform(-.2,.2);d=rng.uniform(.12,.36);h=rng.uniform(.045,.12)
-        m.block((cos(a)*d,sin(a)*d,h*.5),(rng.uniform(.13,.28),rng.uniform(.10,.23),h),'Sandstone',.023,angle=a)
+        a=tau*i/5+rng.uniform(-.25,.25);d=rng.uniform(.06,.32);h=rng.uniform(.022,.055)
+        m.block((cos(a)*d,sin(a)*d,h*.5),(rng.uniform(.16,.40),rng.uniform(.10,.24),h),'Sandstone',.010,angle=a+rng.uniform(-.35,.35))
     return m
 
 def courtyard_arcade():

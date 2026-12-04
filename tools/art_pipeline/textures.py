@@ -60,9 +60,17 @@ def painted_surface(out,name,n=512,base_rough=.86):
     broad=gaussian_filter(local,n/28,mode='wrap')
     detail=local-broad
     if name=='flagstone':
-        joints=smooth(.28,.48,local)
-        h=.007*joints+.0035*detail+.0018*noise(n,702,(24,59,101,211))
-        rough=np.clip(.86+(1-joints)*.11-detail*.12,.68,.99)
+        # Painted slabs stay the color. Dark mortar becomes a recess, worn faces stay smoother.
+        stone=smooth(.20,.46,local)
+        joint=1-stone
+        grit=noise(n,718,(48,120,240,480))
+        grain=noise(n,702,(24,59,101,211))
+        h=.014*stone+.004*smooth(.35,.8,stone)+.0016*(grain-.5)+.0007*(grit-.5)-.0035*joint
+        color=a*(.70+.30*stone[...,None])
+        color*=.94+.08*(grit[...,None]-.5)
+        rough=np.clip(.74+joint*.20-(stone-.5)*.06+(grit-.5)*.05,.58,.98)
+        maps(out,name,np.clip(color,0,1),h,rough,1.05)
+        return True
     else:
         # Stone faces are slightly muted so stone and bronze differentiate in sunset lighting.
         mono=luminance[...,None]
