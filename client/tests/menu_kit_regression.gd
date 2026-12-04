@@ -30,6 +30,9 @@ func _run() -> void:
 	check(logo.mouse_filter == Control.MOUSE_FILTER_IGNORE, "Title must not intercept input")
 	check(menu._choice_buttons.size() == 8, "Eight elements remain available")
 	check(menu.theme.default_font == ArcaneTheme.BODY and menu._heading_font == ArcaneTheme.DISPLAY, "Menu must use bundled original typography")
+	check(menu.book_art.texture.resource_path.ends_with("open_grimoire.webp") and menu.book_art.mouse_filter == Control.MOUSE_FILTER_IGNORE, "Book is a painted backdrop, never an input target")
+	check(menu.join_button.get_theme_stylebox("normal") is StyleBoxTexture, "Join button uses an original gold plate")
+	check(menu.book_art.material != null and menu._book_motes.is_processing(), "Normal menu displays local magical effects")
 	check(menu.settings_button.is_visible_in_tree() and menu.exit_button.is_visible_in_tree(), "Utility actions are visible")
 	var visible_rect := Rect2(Vector2.ZERO, menu.size)
 	for control in [menu.card, menu.grimoire, menu.settings_button, menu.exit_button]:
@@ -81,7 +84,7 @@ func _run() -> void:
 	check(title.reduced_motion and title.economy_mode, "Preferences did not affect title")
 	check(logo.texture.resource_path.ends_with("/logo_lite.png"), "Economy must use actual lite asset")
 	check(title.particle_count <= 14 and is_zero_approx(title.parallax_pixels), "Economy effects budget")
-	check(menu._shade.material == null and not menu.is_processing(), "Economy must disable procedural overlay")
+	check(menu._shade.material == null and menu.book_art.material == null and not menu._book_motes.is_processing() and not menu.is_processing(), "Economy must disable book/atmospheric effects")
 	check(not title._sound.playing, "Muted title")
 	menu._close_modal()
 	await get_tree().process_frame
@@ -104,7 +107,7 @@ func _run() -> void:
 	check(logo.modulate.a > 0.99, "Returning from settings must not repeat intro")
 	menu.set_menu_active(false)
 	await get_tree().process_frame
-	check(not title.is_processing() and not menu.is_processing() and not title._sound.playing and not menu._sfx.playing, "Hidden menu effects/audio stopped")
+	check(not title.is_processing() and not menu.is_processing() and not menu._book_motes.is_processing() and not title._sound.playing and not menu._sfx.playing, "Hidden menu effects/audio stopped")
 	menu.set_menu_active(true)
 	await get_tree().process_frame
 	check(title.is_processing() and logo.modulate.a > 0.99, "Returning from game restores menu")

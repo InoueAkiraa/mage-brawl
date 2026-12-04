@@ -51,6 +51,10 @@ Quatro folhas-mestre pintadas de 1536×1024 (`tools/art_pipeline/source/spell_ar
 
 A folha-fonte `tools/art_pipeline/source/hud_art/ornaments.png` (RGBA) guarda os quatro ornamentos pintados originais (vida, mana, selo, estrela celeste). `pipeline.py generate hud` recorta/otimiza PNGs com transparência; `validate` verifica a identidade e os hashes dos recursos e das duas fontes OFL. Os shaders de preenchimento e recarga usam estado real, sem modificar eventos. `WorldFinish` fica na camada de canvas 0, abaixo do HUD (5) e menu (10). A suavização SMAA nativa é separada do acabamento texturizado e pode ser desativada no menu. Veja [ARCANE_HUD.md](ARCANE_HUD.md).
 
+## Grimório físico do menu
+
+`pipeline.py generate menu` prepara as duas pinturas originais em `source/menu_art/` (livro e placa de ouro), com WebP e transparência. `Menu` posiciona Controls interativos nas regiões seguras do livro e a câmera do menu mostra a arena real. Revisão em 1280×720 e 1600×900, modos normal/econômico/configurações, foco, seleção e conexão. Consulte [GRIMOIRE_FRONTEND.md](GRIMOIRE_FRONTEND.md).
+
 ## Ferramentas avaliadas — o que adotar agora
 | Projeto | Avaliação e decisão |
 |---|---|

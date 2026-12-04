@@ -24,6 +24,7 @@ var yaw := 0.0
 var pitch := 0.0
 
 var menu_orbit_paused := false
+var menu_composition := false
 var _orbit := 0.0
 var _t := 0.0
 var _focus := Vector3.ZERO
@@ -113,9 +114,16 @@ func _process(dt: float) -> void:
 	else:
 		fov = FOLLOW_FOV
 		if not menu_orbit_paused:
-			_orbit += dt * 0.08
-		global_position = Vector3(cos(_orbit) * 46.0, 24.0, sin(_orbit) * 46.0)
-		look_at(Vector3(0, 0, 0), Vector3.UP)
+			_orbit += dt * (0.028 if menu_composition else 0.08)
+		if menu_composition:
+			# Display the real floating arena above the physical book; its own lighting,
+			# sky, clouds and architecture remain rendered in real time.
+			fov = 51.0
+			global_position = Vector3(cos(_orbit + 0.38) * 81.0, 12.0, sin(_orbit + 0.38) * 81.0)
+			look_at(Vector3(0, -22.0, 0), Vector3.UP)
+		else:
+			global_position = Vector3(cos(_orbit) * 46.0, 24.0, sin(_orbit) * 46.0)
+			look_at(Vector3(0, 0, 0), Vector3.UP)
 		_focus = Vector3.ZERO
 
 	_t += real_dt * 30.0

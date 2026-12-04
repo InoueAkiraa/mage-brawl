@@ -17,6 +17,10 @@ Os 24 WebP de `client/assets/art/spells/` são pinturas originais AI-assisted pr
 - **Marcellus Regular**, Brian J. Bonislawsky / Astigmatic: [distribuição oficial Google Fonts](https://github.com/google/fonts/tree/main/ofl/marcellus), SIL Open Font License 1.1. TTF original e texto integral em `client/assets/fonts/Marcellus-OFL.txt`.
 - **Alegreya Sans Medium**, Alegreya Sans Project Authors / Huerta Tipográfica: [distribuição oficial Google Fonts](https://github.com/google/fonts/tree/main/ofl/alegreyasans), SIL OFL 1.1. TTF original e texto integral em `client/assets/fonts/AlegreyaSans-OFL.txt`. As duas fontes permanecem sem modificações e podem ser redistribuídas com os seus avisos OFL.
 
+## Grimório físico da tela inicial
+
+`client/assets/art/grimoire/open_grimoire.webp` e `gold_plate.webp` são pinturas originais AI-assisted criadas para a identidade do projeto seguindo a direção de arte do usuário. As duas imagens não contêm texto, logo ou interface de terceiros e são apenas objetos decorativos sobre os quais a Godot desenha os controles funcionais. Fontes originais em `tools/art_pipeline/source/menu_art/`, recortes gerados por `menu_art.py`, manifesto `docs/menu_art_manifest.json`.
+
 ## MenuKit fornecido pelo usuário
 O ZIP foi recebido diretamente e apenas `godot/arcano_menu/` foi incorporado como `client/arcano_menu/`. A logo e a versão leve são os PNGs originais sem redesenho; o kit declara origem original para símbolo, aura, áudio sintetizado e código. Veja hashes e contrato em [MENU_INTEGRATION.md](MENU_INTEGRATION.md). A referência de marca e direitos comerciais são de responsabilidade do titular do projeto.
 

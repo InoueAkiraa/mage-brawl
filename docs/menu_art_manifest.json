@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "open_grimoire",
+      "path": "client/assets/art/grimoire/open_grimoire.webp",
+      "dimensions": [
+        1600,
+        667
+      ],
+      "sha256": "6b40bd148389c364a7890dcf7e8a97f270de69e98679900a178aab83418c0b16",
+      "source": "tools/art_pipeline/source/menu_art/open_grimoire.png",
+      "source_sha256": "5c095e048aebda9f77dc053d58cc8bc766fe722b6a14a74f80752e85e0ed7298",
+      "crop_xyxy": [
+        0,
+        0,
+        1942,
+        809
+      ],
+      "origin": "Original AI-assisted painted interface prop, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    },
+    {
+      "id": "gold_plate",
+      "path": "client/assets/art/grimoire/gold_plate.webp",
+      "dimensions": [
+        960,
+        296
+      ],
+      "sha256": "b02cb2ef6e08832d9800017c68b4ff7d2e6a2af9ed59751ca3b570ec06d043dc",
+      "source": "tools/art_pipeline/source/menu_art/gold_plate.png",
+      "source_sha256": "87259f552dbaf724e48cfa6d868eac19826910249a74712221673a47aacdd619",
+      "crop_xyxy": [
+        0,
+        115,
+        1910,
+        703
+      ],
+      "origin": "Original AI-assisted painted interface prop, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    }
+  ]
+}

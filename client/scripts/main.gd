@@ -37,6 +37,7 @@ func _ready() -> void:
 	menu.exit_requested.connect(func(): get_tree().quit())
 	menu.motion_changed.connect(func(paused): game.cam.menu_orbit_paused = paused)
 	game.cam.menu_orbit_paused = menu.preferences.reduced_motion
+	game.cam.menu_composition = true
 	menu.visual_settings_changed.connect(game.apply_visual_presentation)
 	game.apply_visual_presentation(menu.preferences.textured_world, menu.preferences.smooth_edges)
 	game.hud.leave_pressed.connect(_leave)
@@ -63,6 +64,7 @@ func _ready() -> void:
 	if args.has("screenshot"):
 		_schedule_screenshot(args.screenshot, float(args.get("after", "8")))
 	if args.has("nomenu"):
+		game.cam.menu_composition = false
 		menu.set_menu_active(false)
 		menu_layer.visible = false      # arena preview: the orbiting camera only
 	if args.has("showcase"):
