@@ -101,5 +101,8 @@ def main():
     elif a.cmd=='validate':validate(a.write_manifest)
     elif a.cmd=='review':review(a.arena,a.view,a.output,a.renderer)
     elif a.cmd=='check-game':
-        run(['godot','--headless','--path','client','--editor','--import','--quit']);run(['godot','--headless','--path','client','res://tests/art_regression.tscn']);run(['godot','--headless','--path','client','res://tests/art_extended_regression.tscn']);run(['npm','--prefix','server','run','typecheck'])
+        run(['godot','--headless','--path','client','--editor','--import','--quit'],timeout=300)
+        run(['godot','--headless','--path','client','res://tests/art_regression.tscn'],timeout=120)
+        run(['godot','--headless','--path','client','res://tests/art_extended_regression.tscn'],timeout=120)
+        run(['npm','--prefix','server','run','typecheck'],timeout=120)
 if __name__=='__main__':main()

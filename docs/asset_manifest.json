@@ -157,8 +157,8 @@
     },
     {
       "path": "models/statue.glb",
-      "bytes": 420416,
-      "sha256": "d65f2c2c9562b77f21051d89636a00695c7d652c109cdb2097bfcb5bd2247d91",
+      "bytes": 420704,
+      "sha256": "5f610c61690aaa082f2a9b1135b4c9c813b4b552bb632ec809b523986072e874",
       "origin": "Original deterministic procedural production",
       "license": "LicenseRef-Original-Project",
       "triangles": 10470
@@ -229,8 +229,8 @@
     },
     {
       "path": "models/wizard_head.glb",
-      "bytes": 107208,
-      "sha256": "d9b77395eded12bcea1f57891db3bcf2d13414bce9e5900f4b964d01d709c0e6",
+      "bytes": 107492,
+      "sha256": "21c857efffc7ceaff4407dade3f9c55de58199fcad0a7f051c9f7ac2fda0b6d3",
       "origin": "Original deterministic procedural production",
       "license": "LicenseRef-Original-Project",
       "triangles": 2892
@@ -253,8 +253,8 @@
     },
     {
       "path": "models/wizard_torso.glb",
-      "bytes": 57360,
-      "sha256": "231c114eb643e6c6e2dafc1d873cf81f1de6ea96d1e8262a6fdd5f7520d8f5ea",
+      "bytes": 57356,
+      "sha256": "717044a9a71b9eacc8400777eeb9f6361adb5accdf33f2a26f6fd139ee4d1834",
       "origin": "Original deterministic procedural production",
       "license": "LicenseRef-Original-Project",
       "triangles": 1236

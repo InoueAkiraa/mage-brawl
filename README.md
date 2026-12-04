@@ -15,6 +15,7 @@ A Ilha Flutuante é a primeira arena integralmente reformulada: modelos Blender 
 - [Art Bible](docs/ART_BIBLE.md) — linguagem visual, paleta e orçamentos.
 - [Auditoria do projeto](docs/PROJECT_AUDIT.md) — base, escopo e revisão.
 - [Refinamento v2](docs/ART_REFINEMENT_V2.md) — segunda passagem, modelagem, animações e revisão.
+- [Perfil de desempenho](docs/ART_PERFORMANCE.md) — comparação de cascatas, LOD e renderização real.
 - [Integração do menu](docs/MENU_INTEGRATION.md) — estado do MenuKit e contrato funcional.
 - [Pipeline](docs/ART_PIPELINE.md) — geração, importação, revisão e testes, sem serviços pagos.
 - [Licenças](docs/ASSET_LICENSES.md) e [manifesto](docs/asset_manifest.json) — origem e rastreabilidade.

@@ -99,6 +99,11 @@ func _build_environment() -> void:
 	sun.rotation_degrees = Vector3(-52, -38, 0)
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 95.0
+	# Compact combat arenas and the dense forest do not need four overlapping shadow passes.
+	# Prioritize nearby combat; distant shadows fade before the limits of the camera.
+	if def.get("id", "") in ["island", "forest"]:
+		sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+		sun.directional_shadow_max_distance = 75.0
 	if CitadelArt.active():
 		sun.light_color = Color("ffc995")
 		sun.light_energy = 1.04

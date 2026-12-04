@@ -17,6 +17,15 @@ func _run() -> void:
 		var arena := Arena.new()
 		add_child(arena)
 		check(arena.structures.size() == Data.arena.structures.size(), "%s structure count" % id)
+		var optimized_shadows: bool = id in ["island", "forest"]
+		var sun_found := false
+		for child in arena.get_children():
+			if child is DirectionalLight3D and child.shadow_enabled:
+				sun_found = true
+				var expected_mode := DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if optimized_shadows else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+				check(child.directional_shadow_mode == expected_mode, "%s shadow profile" % id)
+				check(is_equal_approx(child.directional_shadow_max_distance, 75.0 if optimized_shadows else 95.0), "%s shadow coverage" % id)
+		check(sun_found, "%s shadow light missing" % id)
 		for d in Data.arena.structures:
 			var st: Structure = arena.structures.get(d.id)
 			check(st != null, "%s missing %s" % [id, d.id])
