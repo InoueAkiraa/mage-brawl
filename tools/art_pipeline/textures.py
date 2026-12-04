@@ -60,9 +60,30 @@ def painted_surface(out,name,n=512,base_rough=.86):
     broad=gaussian_filter(local,n/28,mode='wrap')
     detail=local-broad
     if name=='flagstone':
-        joints=smooth(.28,.48,local)
-        h=.007*joints+.0035*detail+.0018*noise(n,702,(24,59,101,211))
-        rough=np.clip(.86+(1-joints)*.11-detail*.12,.68,.99)
+        # Painted color stays the source. Relief is deterministic numpy, not a Cycles bake:
+        # a bake is not bit-stable across machines, and the art bible stays painted rather than photographic.
+        stone=smooth(.18,.48,local)
+        joint=1-stone
+        grit=noise(n,718,(48,120,240,480))
+        grain=noise(n,702,(24,59,101,211))
+        plate=noise(n,640,(6,11,18),(.5,.3,.2))
+        plate_q=np.round(plate*4)/4
+        gx=(np.roll(local,-1,1)-np.roll(local,1,1))*.5
+        gy=(np.roll(local,-1,0)-np.roll(local,1,0))*.5
+        edge=np.clip(np.hypot(gx,gy)*22,0,1)
+        chip=smooth(.72,.9,noise(n,733,(80,160,320)))*smooth(.35,.75,edge)*stone
+        h=(.009+.007*plate_q)*stone+.0018*(grain-.5)*stone+.0006*(grit-.5)-.0052*joint-.0032*chip
+        sand=np.array([.55,.46,.32],np.float32)
+        color=a*(.82+.18*stone[...,None])
+        color=color*(1-joint[...,None]*.18)+sand*(joint[...,None]*.30)
+        color*=.95+.08*(grit[...,None]-.5)
+        color*=(.93+.12*plate_q)[...,None]
+        ao=gaussian_filter(h,1.8,mode='wrap')
+        ao=(ao-ao.min())/(np.ptp(ao)+1e-6)
+        color*=(.80+.20*ao)[...,None]
+        rough=np.clip(.66+joint*.28-plate_q*stone*.10+chip*.12+(grit-.5)*.04,.46,.98)
+        maps(out,name,np.clip(color,0,1),h,rough,1.15)
+        return True
     else:
         # Stone faces are slightly muted so stone and bronze differentiate in sunset lighting.
         mono=luminance[...,None]

@@ -10,6 +10,9 @@ uniform vec2 resonance_origin = vec2(0.0);
 uniform vec4 resonance_tint : source_color = vec4(0.2, 0.8, 0.7, 1.0);
 uniform float resonance_elapsed = 0.0;
 uniform float resonance_strength = 0.0;
+// Large shade casters (tower, arcades, shrines, parapets). Moisture stays in their shadow joints.
+uniform vec2 shade_at[12];
+uniform int shade_count = 0;
 varying vec3 local_pos;
 varying vec3 local_normal;
 
@@ -24,14 +27,30 @@ float value_noise(vec2 p) {
 void vertex() { local_pos=VERTEX; local_normal=NORMAL; }
 void fragment() {
 	vec2 p=local_pos.xz, uv=p/5.2;
-	vec3 base=texture(albedo_tex,uv).rgb;
+	// One sample. A per-cell offset plus a high-frequency detail breaks the repeat without a second texture fetch.
+	vec2 cell=floor(uv);
+	vec2 uv_j=uv+(vec2(hash(cell),hash(cell+19.0))-0.5)*0.07;
+	vec3 base=texture(albedo_tex,uv_j).rgb;
+	vec3 nsample=texture(normal_tex,uv_j).rgb;
+	float rough_s=texture(rough_tex,uv_j).r;
+	float tone=hash(cell+3.0);
+	base*=vec3(0.94+0.09*tone, 0.96+0.05*tone, 0.93+0.06*hash(cell+7.0));
+	float detail=value_noise(p*2.6);
+	base*=0.95+0.07*detail;
+	// Blue is the outward axis of the +Y normal map: low values are the mortar recess.
+	float face=smoothstep(0.86,0.98,nsample.b);
 	float r=length(p), a=atan(p.y,p.x), turn=a/6.2831853+0.5;
 	float macro=0.5+0.5*sin(p.x*.28+sin(p.y*.19))*sin(p.y*.31);
-	base*=vec3(.79,.78,.85)*(0.89+macro*0.16);
-	float rim=smoothstep(arena_radius-2.2,arena_radius-0.35,r);
-	float moss=0.0;
-	if (rim > 0.01) { moss=smoothstep(.59,.79,value_noise(p*1.8))*rim*.70; }
-	base=mix(base,vec3(.13,.16,.075),moss);
+	base*=vec3(1.02,0.97,0.91)*(0.94+macro*0.06);
+	base*=mix(0.84,1.0,face);
+	// Moss only in joints, inside the warning ring and in the shade of large structures.
+	float rim_moss=smoothstep(arena_radius-3.4,arena_radius-1.45,r)*(1.0-smoothstep(arena_radius-1.15,arena_radius-0.62,r));
+	float shade=0.0;
+	for (int i=0; i<12; i++) {
+		if (i>=shade_count) break;
+		shade=max(shade,1.0-smoothstep(1.15,3.6,length(p-shade_at[i])));
+	}
+	float moss=smoothstep(.58,.84,value_noise(p*1.7))*(1.0-face)*max(rim_moss,shade*0.8);
 	// Four axial promenades tie the observatory to the surrounding ruined cloisters.
 	// Different stone courses make the island read as a built citadel rather than a flat disc.
 	float axial=abs(sin(a*2.0-1.5707963))*r*.5;
@@ -77,12 +96,20 @@ void fragment() {
 	}
 	float inlay=clamp(center+edge+compass+seal+promenade_trim*.82+court_trim*.66+precinct_trim*.85,0.0,1.0);
 	float glyph=clamp(mark+radial_glyph+seal_glyph,0.0,1.0);
-	if (local_normal.y < 0.6) { inlay=0.0; glyph=0.0; base*=0.62; }
+	if (local_normal.y < 0.6) { inlay=0.0; glyph=0.0; moss=0.0; base*=0.62; }
+	base=mix(base,vec3(.18,.22,.11),moss*.5);
+	// Four spawn approaches toward the tower. Traffic polishes the stone; joints stay matte.
+	float spoke=abs(sin((a-0.34906585)*2.0));
+	float worn=(1.0-smoothstep(0.05,0.16,spoke))*smoothstep(3.8,5.2,r)*(1.0-smoothstep(23.0,26.5,r));
+	float polish=worn*(1.0-inlay);
 	ALBEDO=mix(mix(base,vec3(.26,.15,.065),inlay*.9),vec3(.16,.52,.41),glyph*.88);
-	ROUGHNESS=mix(texture(rough_tex,uv).r,.56,inlay*.8);
+	ALBEDO=mix(ALBEDO,ALBEDO*vec3(1.05,1.01,0.96),polish*.35);
+	ROUGHNESS=mix(mix(rough_s,0.97,1.0-face),.52,inlay*.8);
+	ROUGHNESS=mix(ROUGHNESS,0.40,polish*.75);
+	ROUGHNESS=mix(ROUGHNESS,0.98,moss);
 	METALLIC=inlay*.34;
-	NORMAL_MAP=texture(normal_tex,uv).rgb;
-	NORMAL_MAP_DEPTH=0.45;
+	NORMAL_MAP=nsample;
+	NORMAL_MAP_DEPTH=1.05;
 	EMISSION=vec3(.09,.36,.31)*glyph*(.28+.075*sin(TIME*1.2+radial_glyph*1.5+r*.12));
 	if (resonance_strength > 0.01 && local_normal.y > 0.6) {
 		float dist=length(p-resonance_origin);

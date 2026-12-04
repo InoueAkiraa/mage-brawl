@@ -100,8 +100,8 @@
   },
   {
     "name": "island_cliff",
-    "vertices": 3836,
-    "triangles": 7044,
+    "vertices": 3896,
+    "triangles": 7148,
     "materials": 6,
     "bounds": [
       68.05558776855469,
@@ -148,9 +148,86 @@
     "triangles": 300,
     "materials": 1,
     "bounds": [
-      0.769278347492218,
-      0.5469658970832825,
-      0.11673862487077713
+      0.720396876335144,
+      0.5319043397903442,
+      0.05059734359383583
+    ]
+  },
+  {
+    "name": "hanging_vine",
+    "vertices": 52,
+    "triangles": 92,
+    "materials": 2,
+    "bounds": [
+      0.35824519395828247,
+      0.14646106958389282,
+      1.8460034132003784
+    ]
+  },
+  {
+    "name": "orbit_chip",
+    "vertices": 64,
+    "triangles": 120,
+    "materials": 2,
+    "bounds": [
+      0.7886843681335449,
+      0.5832744836807251,
+      0.25999999046325684
+    ]
+  },
+  {
+    "name": "rim_post",
+    "vertices": 64,
+    "triangles": 120,
+    "materials": 2,
+    "bounds": [
+      0.25999999046325684,
+      0.20000000298023224,
+      0.3499999940395355
+    ]
+  },
+  {
+    "name": "fallen_block",
+    "vertices": 32,
+    "triangles": 60,
+    "materials": 1,
+    "bounds": [
+      0.5650792717933655,
+      0.39839237928390503,
+      0.07999999821186066
+    ]
+  },
+  {
+    "name": "rim_crystal",
+    "vertices": 25,
+    "triangles": 46,
+    "materials": 1,
+    "bounds": [
+      0.1447213590145111,
+      0.15216904878616333,
+      0.20000000298023224
+    ]
+  },
+  {
+    "name": "sky_chain",
+    "vertices": 35,
+    "triangles": 66,
+    "materials": 1,
+    "bounds": [
+      1.009054183959961,
+      0.019899185746908188,
+      0.17989301681518555
+    ]
+  },
+  {
+    "name": "mist_fall",
+    "vertices": 4,
+    "triangles": 2,
+    "materials": 1,
+    "bounds": [
+      1.600000023841858,
+      0.0,
+      3.4000000953674316
     ]
   },
   {

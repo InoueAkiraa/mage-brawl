@@ -56,6 +56,8 @@ func _build(source: Node3D, momentum: Vector3) -> bool:
 	if not visual:
 		return false
 	add_child(visual)
+	for mesh in visual.find_children("*", "MeshInstance3D", true, false):
+		(mesh as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	rig = visual.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 	if not rig:
 		return false
@@ -124,6 +126,8 @@ func _build(source: Node3D, momentum: Vector3) -> bool:
 	if wood:
 		staff.add_child(wood)
 		wood.position.y = -0.22
+		for mesh in wood.find_children("*", "MeshInstance3D", true, false):
+			(mesh as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var crystal := CitadelArt.material("Crystal").duplicate() as StandardMaterial3D
 	crystal.albedo_color = Data.spell_color(source.element).lightened(0.12)
 	crystal.emission_energy_multiplier = 0.35
@@ -133,6 +137,8 @@ func _build(source: Node3D, momentum: Vector3) -> bool:
 		staff.add_child(gem)
 		gem.position.y = 0.76
 		gem.scale = Vector3.ONE * 0.34
+		for mesh in gem.find_children("*", "MeshInstance3D", true, false):
+			(mesh as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	staff.linear_velocity = toss + rig.global_basis.x * side * 1.65 + Vector3.UP * 1.5
 	staff.angular_velocity = Vector3(4.2, side * 3.2, side * 5.1)
 	return true

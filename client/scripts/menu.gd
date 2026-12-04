@@ -26,7 +26,7 @@ var _preview_spell_id := ""
 var _choice_buttons: Dictionary = {}
 signal exit_requested
 signal motion_changed(paused: bool)
-signal visual_settings_changed(smooth_edges: bool, reduced_motion: bool)
+signal visual_settings_changed(smooth_edges: bool, reduced_motion: bool, economy_mode: bool)
 
 const TITLE = preload("res://arcano_menu/scenes/ArcaneTitle.tscn")
 const ATMOSPHERE = preload("res://arcano_menu/shaders/atmosphere.gdshader")
@@ -264,6 +264,8 @@ func _ready() -> void:
 	visibility_changed.connect(_on_visibility_changed)
 	call_deferred("_animate_entry")
 	call_deferred("_focus_join")
+	if DisplayServer.get_name() != "headless":
+		get_tree().create_timer(2.5).timeout.connect(_maybe_suggest_economy)
 
 
 func _ornament(extent: Vector2) -> TextureRect:
@@ -847,9 +849,24 @@ func _update_presentation(save := true) -> void:
 		_sfx.stop()
 	set_process(visible_menu and not modal_open and not preferences.reduced_motion and not preferences.economy_mode)
 	motion_changed.emit(visible_menu and (preferences.reduced_motion or modal_open))
-	visual_settings_changed.emit(preferences.smooth_edges, preferences.reduced_motion)
+	visual_settings_changed.emit(preferences.smooth_edges, preferences.reduced_motion, preferences.economy_mode)
 	if save:
 		_save_pending = true
+
+
+func _maybe_suggest_economy() -> void:
+	if not is_inside_tree() or preferences.economy_mode or preferences.quality_hint_seen:
+		return
+	if Engine.get_frames_per_second() >= 45:
+		return
+	preferences.quality_hint_seen = true
+	_save_pending = true
+	_save_preferences()
+	var hint := _caption("Abaixo de 45 FPS neste menu. Ative Qualidade econômica em Configurações.")
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hint.add_theme_color_override("font_color", GOLD)
+	Hud.place(hint, Vector2(0.5, 1.0), Vector2(-420, -36), Vector2(840, 22))
+	add_child(hint)
 
 
 func _save_preferences() -> void:
@@ -945,7 +962,7 @@ func _open_settings() -> void:
 	var motion := _option(list, "Reduzir movimento", "Pausa efeitos do menu e reduz o balanço da câmera durante o combate.", preferences.reduced_motion, func(value):
 		preferences.reduced_motion = value
 		_update_presentation())
-	_option(list, "Qualidade econômica", "Logo leve, menos partículas e sem parallax ou névoa procedural.", preferences.economy_mode, func(value):
+	_option(list, "Qualidade econômica", "Logo leve, cena 3D em 75% com FSR, sem MSAA, bloom ou sombra longa, e metade das partículas.", preferences.economy_mode, func(value):
 		preferences.economy_mode = value
 		_update_presentation())
 	_option(list, "Suavizar contornos", "SMAA no cenário, além do MSAA; desligue se precisar de desempenho.", preferences.smooth_edges, func(value):
