@@ -213,6 +213,14 @@
       "triangles": 892
     },
     {
+      "path": "models/fallen_block.glb",
+      "bytes": 5180,
+      "sha256": "a0df91409db7dcfb5fa55cbfb57122d9cfc257c1b73a8fa807e646e9472c2208",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 60
+    },
+    {
       "path": "models/familiar_staff_fp.glb",
       "bytes": 181964,
       "sha256": "bce0c5527fd717c83b4b28913ff8419afcab70095c5c5602fb3fa37e5a19a025",
@@ -227,6 +235,14 @@
       "origin": "Original deterministic procedural production",
       "license": "LicenseRef-Original-Project",
       "triangles": 60
+    },
+    {
+      "path": "models/hanging_vine.glb",
+      "bytes": 6568,
+      "sha256": "42d55d536b369c3494fdcfde727780f36a37d4d7a5f32c29d7955b29301b3635",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 92
     },
     {
       "path": "models/icepillar.glb",
@@ -245,6 +261,14 @@
       "triangles": 7148
     },
     {
+      "path": "models/mist_fall.glb",
+      "bytes": 1304,
+      "sha256": "e8d2318a31c549c5e725b55746dc25ae6dc6ff043d3045a2720068463f746f93",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 2
+    },
+    {
       "path": "models/moss_cluster.glb",
       "bytes": 8884,
       "sha256": "0d5032a47cf7714d4beb0aa0a95d8fd60a53ffe85ebdea6d141fcfaa7db5eacc",
@@ -261,6 +285,14 @@
       "triangles": 2580
     },
     {
+      "path": "models/orbit_chip.glb",
+      "bytes": 10068,
+      "sha256": "065a28e20520898b9e1e6b9b45de929c971eabdfba4f7b6822f372ab46720cde",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 120
+    },
+    {
       "path": "models/parapet.glb",
       "bytes": 81528,
       "sha256": "e29cfd4b745fec8b1bbb9ea37dacacf76b24c7ff85c40c658e3ad4adbd2b4bf9",
@@ -275,6 +307,22 @@
       "origin": "Original deterministic procedural production",
       "license": "LicenseRef-Original-Project",
       "triangles": 1144
+    },
+    {
+      "path": "models/rim_crystal.glb",
+      "bytes": 4496,
+      "sha256": "1fb91e0542477b1fd3b4716e146a97a44dee93e7c4d80eee7f09c74f6662a773",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 46
+    },
+    {
+      "path": "models/rim_post.glb",
+      "bytes": 10032,
+      "sha256": "f5ad804c132b3a79338704e883a4f977d49ede89ecbf0825c6dc8dbd6d56bf1a",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 120
     },
     {
       "path": "models/rubble_cluster.glb",
@@ -299,6 +347,14 @@
       "origin": "Original deterministic procedural production",
       "license": "LicenseRef-Original-Project",
       "triangles": 3100
+    },
+    {
+      "path": "models/sky_chain.glb",
+      "bytes": 3988,
+      "sha256": "b69153d916feed658e44e42eee8b8ca4b951c3994b02708c7c5f6e5d7b93d98f",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 66
     },
     {
       "path": "models/sky_rock.glb",

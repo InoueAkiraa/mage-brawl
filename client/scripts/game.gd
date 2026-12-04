@@ -124,9 +124,15 @@ func _ready() -> void:
 	Net.message.connect(_on_message)
 
 
+var _reduced_motion := false
+
+
 ## The textured finish is an invariant of the art direction, not a graphics option.
 func apply_visual_presentation(smooth_edges: bool, reduced_motion := false) -> void:
+	_reduced_motion = reduced_motion
 	cam.reduced_camera_motion = reduced_motion
+	if arena:
+		arena.set_reduced_motion(reduced_motion)
 	if RenderingServer.get_current_rendering_method() != "gl_compatibility":
 		get_viewport().screen_space_aa = Viewport.SCREEN_SPACE_AA_SMAA if smooth_edges else Viewport.SCREEN_SPACE_AA_DISABLED
 
@@ -241,6 +247,7 @@ func swap_arena(id: String) -> void:
 	arena = Arena.new()
 	add_child(arena)
 	move_child(arena, 0)
+	arena.set_reduced_motion(_reduced_motion)
 	cataclysms.bind_map(arena)
 	audio.set_arena(str(arena.def.id))
 

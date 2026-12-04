@@ -35,6 +35,8 @@ var clock := 0.0
 
 var _bobbers: Array = []        # [{node, base_y, speed, amp, phase}]
 var _movers: Array = []         # [{body, base, move}]
+var _motion_materials: Array[ShaderMaterial] = []
+var _reduced_motion := false
 var _t := 0.0
 var _clock_synced := false
 
@@ -50,6 +52,7 @@ func _ready() -> void:
 	_build_structures()
 	if CitadelArt.active():
 		_build_citadel_greenery()
+		_build_island_dressing()
 		reactions = ArenaReactions.new()
 		reactions.arena_radius = float(def.radius)
 		reactions.floor_material = _citadel_floor
@@ -553,6 +556,7 @@ func _instanced_ground_detail(kind: String, material_key: String, transforms: Ar
 		_citadel_moss.set_shader_parameter("normal_tex",CitadelArt.texture("moss_normal"))
 		_citadel_moss.set_shader_parameter("rough_tex",CitadelArt.texture("moss_roughness"))
 		detail.material_override = _citadel_moss
+		_motion_materials.append(_citadel_moss)
 	else:
 		detail.material_override = CitadelArt.material(material_key)
 	detail.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -563,6 +567,7 @@ func _instanced_ground_detail(kind: String, material_key: String, transforms: Ar
 func _build_citadel_backdrop() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 844
+	var placed: Array[Vector3] = []
 	for i in 17:
 		var angle := TAU * i / 17.0 + rng.randf_range(-0.15, 0.15)
 		var distance := rng.randf_range(52.0, 105.0)
@@ -576,7 +581,24 @@ func _build_citadel_backdrop() -> void:
 		for mesh in model.find_children("*", "MeshInstance3D", true, false):
 			(mesh as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(model)
-		_bobbers.append({"node": model, "base_y": model.position.y, "speed": 0.18, "amp": 0.35, "phase": angle})
+		placed.append(model.position)
+		_bobbers.append({"node": model, "base_y": model.position.y, "speed": 0.18, "amp": 0.35, "phase": angle, "ambient": true})
+	var extra := RandomNumberGenerator.new()
+	extra.seed = 1207
+	for i in 2:
+		var angle := TAU * (float(i) + 0.37) / 2.0
+		var distance := extra.randf_range(78.0, 108.0)
+		var model := CitadelArt.make_model("sky_rock")
+		if not model:
+			continue
+		model.scale = Vector3.ONE * extra.randf_range(3.2, 5.4)
+		model.rotation.y = extra.randf() * TAU
+		model.position = Vector3(cos(angle) * distance, extra.randf_range(4.0, 18.0), sin(angle) * distance)
+		for mesh in model.find_children("*", "MeshInstance3D", true, false):
+			(mesh as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(model)
+		_bobbers.append({"node": model, "base_y": model.position.y, "speed": 0.12, "amp": 0.4, "phase": angle, "ambient": true})
+	_link_sky_chains(placed)
 
 
 ## Weather over the whole arena: snow, rising embers, fireflies or arcane motes.
@@ -663,6 +685,8 @@ func _build_citadel_motes() -> void:
 	swarm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	swarm.custom_aabb = AABB(Vector3(-36,-1,-36),Vector3(72,9,72))
 	add_child(swarm)
+	_motion_materials.append(mat)
+	_build_citadel_drift()
 
 
 func _build_deco_props() -> void:
@@ -733,7 +757,225 @@ static func fit_prop(prop: Node3D, box: Vector3) -> void:
 	prop.position = Vector3(-center.x * s, -aabb.position.y * s, -center.z * s)
 
 
+func _shade_floor() -> void:
+	if not _citadel_floor:
+		return
+	var pts := PackedVector2Array()
+	for d in def.structures:
+		if str(d.kind) in ["tower", "arcade", "shrine", "parapet"]:
+			pts.append(Vector2(float(d.x), float(d.z)))
+			if pts.size() >= 12:
+				break
+	_citadel_floor.set_shader_parameter("shade_at", pts)
+	_citadel_floor.set_shader_parameter("shade_count", pts.size())
+
+
+## Visual mass around the disc. Nothing here has a collider, and the pieces sit under the lip or outside the walk radius.
+func _build_island_dressing() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1204
+	var radius := float(def.radius)
+	var vines: Array[Transform3D] = []
+	for i in 8:
+		var a := TAU * float(i) / 8.0 + 0.31
+		var pos := Vector3(cos(a) * (radius - 0.25), -0.12, sin(a) * (radius - 0.25))
+		vines.append(Transform3D(Basis(Vector3.UP, a).scaled(Vector3.ONE * rng.randf_range(0.9, 1.3)), pos))
+	_shade_floor()
+	_instanced_ground_detail("hanging_vine", "Moss", vines)
+	var posts: Array[Transform3D] = []
+	var blocks: Array[Transform3D] = []
+	var gems: Array[Transform3D] = []
+	for i in 8:
+		var a := TAU * (float(i) + 0.42) / 8.0
+		var pos := Vector3(cos(a) * (radius + 0.35), -0.08, sin(a) * (radius + 0.35))
+		var s := rng.randf_range(0.75, 1.15)
+		posts.append(Transform3D(Basis(Vector3.UP, a).scaled(Vector3(s, s * rng.randf_range(0.55, 1.0), s)), pos))
+	for i in 6:
+		var a := TAU * (float(i) + 0.18) / 6.0
+		var outside := i >= 3
+		var reach := radius + 0.7 if outside else radius - 0.85
+		var y := -0.22 if outside else 0.02
+		var pos := Vector3(cos(a) * reach, y, sin(a) * reach)
+		blocks.append(Transform3D(Basis(Vector3.UP, a + 0.4).scaled(Vector3.ONE * rng.randf_range(0.7, 1.05)), pos))
+	for i in 6:
+		var a := TAU * (float(i) + 0.7) / 6.0
+		var pos := Vector3(cos(a) * (radius + 0.2), 0.02, sin(a) * (radius + 0.2))
+		gems.append(Transform3D(Basis(Vector3.UP, a).scaled(Vector3.ONE * rng.randf_range(0.55, 0.85)), pos))
+	_instanced_ground_detail("rim_post", "Sandstone", posts)
+	_instanced_ground_detail("fallen_block", "Sandstone", blocks)
+	_instanced_ground_detail("rim_crystal", "Crystal", gems)
+	for i in 2:
+		var a := 1.15 + float(i) * 2.6
+		var sheet := CitadelArt.make_model("mist_fall")
+		if not sheet:
+			continue
+		sheet.position = Vector3(cos(a) * (radius + 0.9), -0.35, sin(a) * (radius + 0.9))
+		sheet.rotation.y = a
+		var mist := ShaderMaterial.new()
+		mist.shader = preload("res://shaders/citadel_mist.gdshader")
+		_motion_materials.append(mist)
+		for mesh in sheet.find_children("*", "MeshInstance3D", true, false):
+			var mi := mesh as MeshInstance3D
+			mi.material_override = mist
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(sheet)
+	var far := RandomNumberGenerator.new()
+	far.seed = 1302
+	for i in 6:
+		var chip := CitadelArt.make_model("orbit_chip")
+		if not chip:
+			continue
+		var a := TAU * float(i) / 6.0 + 0.5
+		var dist := 56.0 + float(i % 3) * 9.0
+		chip.scale = Vector3.ONE * far.randf_range(1.3, 2.4)
+		chip.rotation = Vector3(far.randf_range(-0.4, 0.4), far.randf() * TAU, far.randf_range(-0.3, 0.3))
+		chip.position = Vector3(cos(a) * dist, far.randf_range(1.5, 12.0), sin(a) * dist)
+		for mesh in chip.find_children("*", "MeshInstance3D", true, false):
+			(mesh as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(chip)
+		_bobbers.append({"node": chip, "base_y": chip.position.y, "speed": 0.16, "amp": 0.45, "phase": a, "ambient": true, "spin": 0.05})
+	for st in structures.values():
+		if st._banner_material:
+			_motion_materials.append(st._banner_material)
+		if st.kind == "arcade":
+			_hang_arcade_banners(st)
+
+
+func _hang_arcade_banners(st: Structure) -> void:
+	var cloth := QuadMesh.new()
+	cloth.size = Vector2(0.38, 0.78)
+	cloth.subdivide_width = 3
+	cloth.subdivide_depth = 5
+	var rod := CylinderMesh.new()
+	rod.top_radius = 0.02
+	rod.bottom_radius = 0.02
+	rod.height = 0.42
+	rod.radial_segments = 6
+	rod.rings = 0
+	var mat := ShaderMaterial.new()
+	mat.shader = preload("res://shaders/citadel_banner.gdshader")
+	mat.set_shader_parameter("fabric_tex", CitadelArt.texture("cloth_albedo"))
+	mat.set_shader_parameter("emblem_tex", preload("res://arcano_menu/assets/arcane_mark.svg"))
+	_motion_materials.append(mat)
+	var toward := (-st.position).normalized()
+	var local_toward := st.transform.basis.inverse() * toward
+	var face_z := -1.0 if local_toward.z >= 0.0 else 1.0
+	var z := face_z * (float(st.def.d) * 0.5 + 0.08)
+	for sign_value in [-1.0, 1.0]:
+		var banner := MeshInstance3D.new()
+		banner.mesh = cloth
+		banner.material_override = mat
+		banner.position = Vector3(sign_value * 2.05, 2.05, z)
+		banner.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		st._visual.add_child(banner)
+		var bar := MeshInstance3D.new()
+		bar.mesh = rod
+		bar.material_override = CitadelArt.material("Bronze")
+		bar.position = Vector3(sign_value * 2.05, 2.46, z)
+		bar.rotation.z = PI * 0.5
+		bar.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		st._visual.add_child(bar)
+
+
+func _segment_outside(a: Vector3, b: Vector3, limit: float) -> bool:
+	var a2 := Vector2(a.x, a.z)
+	var b2 := Vector2(b.x, b.z)
+	var ab := b2 - a2
+	var denom := ab.length_squared()
+	if denom < 0.001:
+		return a2.length() > limit
+	var t := clampf(-a2.dot(ab) / denom, 0.0, 1.0)
+	return (a2 + ab * t).length() > limit
+
+
+func _link_sky_chains(placed: Array[Vector3]) -> void:
+	var used := {}
+	var made := 0
+	for i in placed.size():
+		if made >= 4 or used.has(i):
+			continue
+		var best := -1
+		var best_d := 64.0
+		for j in range(i + 1, placed.size()):
+			if used.has(j):
+				continue
+			var dist := placed[i].distance_to(placed[j])
+			if dist < 16.0 or dist > best_d:
+				continue
+			if not _segment_outside(placed[i], placed[j], float(def.radius) + 12.0):
+				continue
+			best = j
+			best_d = dist
+		if best < 0:
+			continue
+		_place_sky_chain(placed[i], placed[best])
+		used[i] = true
+		used[best] = true
+		made += 1
+
+
+func _place_sky_chain(a: Vector3, b: Vector3) -> void:
+	var chain := CitadelArt.make_model("sky_chain")
+	if not chain:
+		return
+	var delta := b - a
+	var length := delta.length()
+	var x_axis := delta / length
+	var up := Vector3.UP if absf(x_axis.dot(Vector3.UP)) < 0.92 else Vector3.FORWARD
+	var z_axis := x_axis.cross(up).normalized()
+	var y_axis := z_axis.cross(x_axis).normalized()
+	# Scale the span on X. Y/Z only thicken the thread; they must not turn it into a ribbon.
+	chain.basis = Basis(x_axis, y_axis, z_axis).scaled(Vector3(length, 12.0, 12.0))
+	chain.position = (a + b) * 0.5 + Vector3(0, -1.4, 0)
+	for mesh in chain.find_children("*", "MeshInstance3D", true, false):
+		(mesh as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(chain)
+
+
+func _build_citadel_drift() -> void:
+	var multi := MultiMesh.new()
+	multi.transform_format = MultiMesh.TRANSFORM_3D
+	multi.use_custom_data = true
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.07, 0.07)
+	multi.mesh = quad
+	multi.instance_count = 32
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1411
+	var radius := float(def.radius) - 1.5
+	for i in multi.instance_count:
+		var angle := rng.randf() * TAU
+		var distance := sqrt(rng.randf()) * radius
+		var pos := Vector3(cos(angle) * distance, rng.randf_range(0.8, 5.6), sin(angle) * distance)
+		multi.set_instance_transform(i, Transform3D(Basis.IDENTITY, pos))
+		var petal := 0.82 if i >= 24 else rng.randf_range(0.0, 0.7)
+		multi.set_instance_custom_data(i, Color(petal, 0, 0, 1))
+	var swarm := MultiMeshInstance3D.new()
+	swarm.multimesh = multi
+	var mat := ShaderMaterial.new()
+	mat.shader = preload("res://shaders/citadel_drift.gdshader")
+	swarm.material_override = mat
+	swarm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	swarm.custom_aabb = AABB(Vector3(-36, -1, -36), Vector3(72, 10, 72))
+	add_child(swarm)
+	_motion_materials.append(mat)
+
+
+func set_reduced_motion(enabled: bool) -> void:
+	_reduced_motion = enabled
+	var still := 1.0 if enabled else 0.0
+	for mat in _motion_materials:
+		if is_instance_valid(mat):
+			mat.set_shader_parameter("still", still)
+
+
 func _process(dt: float) -> void:
 	_t += dt
 	for b in _bobbers:
-		b.node.position.y = b.base_y + sin(_t * b.speed + b.phase) * b.amp
+		var amp: float = b.amp
+		if _reduced_motion and b.get("ambient", false):
+			amp = 0.0
+		b.node.position.y = b.base_y + sin(_t * b.speed + b.phase) * amp
+		var spin: float = b.get("spin", 0.0)
+		if spin != 0.0 and not _reduced_motion:
+			b.node.rotate_y(spin * dt)

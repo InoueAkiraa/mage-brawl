@@ -743,9 +743,65 @@ def fracture_chunk():
     return m
 
 
+def hanging_vine():
+    # Attachment at z=0. The mass hangs below the walk plane; Godot places it under the lip.
+    m=Mesh('hanging_vine');rng=random.Random(441)
+    for i in range(2):
+        x=rng.uniform(-.16,.16);y=rng.uniform(-.06,.06)
+        pts=[(x,y,.02),(x+rng.uniform(-.05,.1),y+rng.uniform(-.06,.06),-.48),(x+rng.uniform(-.18,.16),y,-1.15),(x+rng.uniform(-.22,.12),y,-1.82)]
+        m.tube(pts,[.042,.028,.016,.007],'StoneDark' if i==0 else 'Moss',5)
+    m.tube([(.04,-.02,-.08),(.14,.05,-.62),(-.02,.08,-1.28)],[.014,.01,.005],'Moss',4)
+    return m
+
+
+def orbit_chip():
+    # A small fragment. Instances live outside the playable disc and cast no shadow.
+    m=Mesh('orbit_chip');rng=random.Random(903)
+    m.block((0,0,0),(.72,.42,.22),'Slate',.035,angle=.28)
+    m.block((.1,.04,.08),(.34,.2,.14),'StoneDark',.025,angle=-.36)
+    return m
+
+
+def rim_post():
+    # A broken baluster, short enough that the fall line stays readable.
+    m=Mesh('rim_post')
+    m.block((0,0,.14),(.26,.2,.28),'Sandstone',.028)
+    m.block((.015,.008,.3),(.16,.12,.1),'StoneLight',.018,angle=.18)
+    return m
+
+
+def fallen_block():
+    m=Mesh('fallen_block')
+    m.block((0,0,.04),(.52,.3,.08),'Sandstone',.018,angle=.22)
+    return m
+
+
+def rim_crystal():
+    m=Mesh('rim_crystal')
+    m.gem((0,0,.02),.08,.2,'Crystal',n=5)
+    return m
+
+
+def sky_chain():
+    # Unit catenary along X, sagging down. Godot scales it between distant islands.
+    m=Mesh('sky_chain')
+    pts=[(-.5+i/6.0,0,-.16*sin(pi*i/6.0)) for i in range(7)]
+    m.tube(pts,.011,'Iron',5)
+    return m
+
+
+def mist_fall():
+    # A thin sheet under the lip. Godot swaps in a fade shader; the mesh stays collision-free.
+    m=Mesh('mist_fall')
+    w,h=1.6,3.4
+    vs=[(-w*.5,0,0),(w*.5,0,0),(w*.5,0,-h),(-w*.5,0,-h)]
+    m.add(vs,[(0,1,2),(0,2,3),(0,2,1),(0,3,2)],'Slate')
+    return m
+
+
 def main():
     bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
-    materials=make_materials(); builders=[ornate_tower,tower_orrery,tower_core,refined_column,refined_wall,refined_statue,refined_crystal,refined_staff,staff_tassel,refined_cliff,refined_sky_rock,lambda:refined_sky_rock(True),refined_moss_cluster,rubble_cluster,wizard_torso,wizard_head,wizard_hat_tip,wizard_cape,wizard_upper_arm,wizard_forearm,wizard_leg,world_staff,icepillar,basalt,lambda:tree_model(False),lambda:tree_model(True),boulder,obelisk,broken_ruin,fracture_chunk,courtyard_arcade,oath_shrine,shattered_parapet,ritual_reliquary]
+    materials=make_materials(); builders=[ornate_tower,tower_orrery,tower_core,refined_column,refined_wall,refined_statue,refined_crystal,refined_staff,staff_tassel,refined_cliff,refined_sky_rock,lambda:refined_sky_rock(True),refined_moss_cluster,rubble_cluster,hanging_vine,orbit_chip,rim_post,fallen_block,rim_crystal,sky_chain,mist_fall,wizard_torso,wizard_head,wizard_hat_tip,wizard_cape,wizard_upper_arm,wizard_forearm,wizard_leg,world_staff,icepillar,basalt,lambda:tree_model(False),lambda:tree_model(True),boulder,obelisk,broken_ruin,fracture_chunk,courtyard_arcade,oath_shrine,shattered_parapet,ritual_reliquary]
     info=[]
     for build in builders:
         model=build(); ob=model.obj(materials)

@@ -10,7 +10,7 @@ import menu_art
 ROOT=Path(__file__).resolve().parents[2]
 TOOL=Path(__file__).resolve().parent
 ART=ROOT/'client/assets/art/citadel'
-MODELS={'tower':20000,'tower_orrery':1400,'tower_core':150,'column':3500,'wall':5500,'statue':10500,'crystal':1800,'staff':5000,'staff_tassel':600,'island_cliff':7500,'sky_rock':1000,'sky_ruin':1600,'moss_cluster':200,'rubble_cluster':350,'wizard_torso':1800,'wizard_head':3200,'wizard_hat_tip':750,'wizard_cape':800,'wizard_upper_arm':350,'wizard_forearm':650,'wizard_leg':650,'wizard_staff':1500,'icepillar':900,'basalt':1100,'tree':2200,'bigtree':2200,'boulder':1000,'obelisk':3400,'ruin':1300,'fracture_chunk':120,'arcade':6000,'shrine':4500,'parapet':1800,'reliquary':2200,'arcane_familiar':7400,'familiar_staff_fp':4500}
+MODELS={'tower':20000,'tower_orrery':1400,'tower_core':150,'column':3500,'wall':5500,'statue':10500,'crystal':1800,'staff':5000,'staff_tassel':600,'island_cliff':7500,'sky_rock':1000,'sky_ruin':1600,'moss_cluster':200,'rubble_cluster':350,'hanging_vine':160,'orbit_chip':180,'rim_post':180,'fallen_block':100,'rim_crystal':80,'sky_chain':120,'mist_fall':12,'wizard_torso':1800,'wizard_head':3200,'wizard_hat_tip':750,'wizard_cape':800,'wizard_upper_arm':350,'wizard_forearm':650,'wizard_leg':650,'wizard_staff':1500,'icepillar':900,'basalt':1100,'tree':2200,'bigtree':2200,'boulder':1000,'obelisk':3400,'ruin':1300,'fracture_chunk':120,'arcade':6000,'shrine':4500,'parapet':1800,'reliquary':2200,'arcane_familiar':7400,'familiar_staff_fp':4500}
 SURFACES=['flagstone','sandstone','slate','bronze','wood','cloth','robe','moss']
 AUDIO=['wind','cast','impact','fracture','crystal','footstep_1','footstep_2','landing','hit_fire','hit_water','hit_thunder','hit_rock','hit_ice','hit_gravity','hit_wind','hit_light','ritual_meteorfall','ritual_astral_shift','ritual_frost_age']
 
@@ -78,7 +78,20 @@ def validate(write=False):
     else:
         assert dest.exists() and json.loads(dest.read_text())==registry,'Asset manifest stale. Run validate --write-manifest after generation.'
     island=json.loads((ROOT/'client/data/arenas/island.json').read_text())
-    total=sum(tris[s['kind']] for s in island['structures'])+tris['island_cliff']+17*tris['sky_ruin']+(sum(7 if s['kind'] in ('wall','arcade') else 6 if s['kind']=='tower' else 5 if s['kind'] in ('ruin','shrine','parapet') else 3 if s['kind']!='crystal' else 0 for s in island['structures'])+60)*tris['moss_cluster']+sum(4 if s['kind'] in ('wall','arcade','tower') else 2 if s['kind'] in ('statue','ruin','shrine','parapet') else 0 for s in island['structures'])*tris['rubble_cluster']+tris['familiar_staff_fp']+tris['staff_tassel']+tris['tower_orrery']+(1+sum(s['kind']=='reliquary' for s in island['structures']))*tris['tower_core']+sum(s['kind']=='shrine' for s in island['structures'])*240 # two subdivided banners and rods per shrine
+    moss_n=sum(7 if s['kind'] in ('wall','arcade') else 6 if s['kind']=='tower' else 5 if s['kind'] in ('ruin','shrine','parapet') else 3 if s['kind']!='crystal' else 0 for s in island['structures'])+60
+    rubble_n=sum(4 if s['kind'] in ('wall','arcade','tower') else 2 if s['kind'] in ('statue','ruin','shrine','parapet') else 0 for s in island['structures'])
+    # Backdrop matches _build_citadel_backdrop: 17 silhouettes (every 4th a ruin) plus 2 extra rocks, and 4 chains.
+    sky=5*tris['sky_ruin']+14*tris['sky_rock']+4*tris['sky_chain']
+    # Visual dressing under the lip and outside the walk disc. Counts match arena.gd.
+    dress=8*tris['hanging_vine']+6*tris['orbit_chip']+8*tris['rim_post']+6*tris['fallen_block']+6*tris['rim_crystal']+2*tris['mist_fall']
+    # Two 3x5 cloth banners (48 tris) and two 6-side rods (20) on each of 4 arcades; shrine banners stay at 240.
+    banners=4*(2*48+2*20)+sum(s['kind']=='shrine' for s in island['structures'])*240
+    drift=32*2 # dust and petal cards, same class as the mote field
+    total=(sum(tris[s['kind']] for s in island['structures'])+tris['island_cliff']+sky
+        +moss_n*tris['moss_cluster']+rubble_n*tris['rubble_cluster']
+        +tris['familiar_staff_fp']+tris['staff_tassel']+tris['tower_orrery']
+        +(1+sum(s['kind']=='reliquary' for s in island['structures']))*tris['tower_core']
+        +dress+banners+drift)
     assert total<180000,f'Estimated island triangle budget: {total}'
     wizard_tris=tris['wizard_torso']+tris['wizard_head']+tris['wizard_hat_tip']+tris['wizard_cape']+2*(tris['wizard_upper_arm']+tris['wizard_forearm']+tris['wizard_leg'])+tris['wizard_staff']
     assert wizard_tris<8500,f'Wizard triangle budget: {wizard_tris}'
