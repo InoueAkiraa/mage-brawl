@@ -42,6 +42,7 @@ var _tower_core: Node3D
 var _reliquary_orb: Node3D
 var _base_glow_color := Color("55c9c2")
 var _banner_material: ShaderMaterial
+var _floaters: Array[Node3D] = []
 var _banner_gust := 0.0
 var _element_overlay: ShaderMaterial
 var _reaction_meshes: Array[MeshInstance3D] = []
@@ -86,6 +87,7 @@ func setup(d: Dictionary) -> void:
 			else:
 				_build_citadel(art)
 			_build_stump()
+			_cache_floaters()
 			return
 	var custom := _load_custom()
 	match kind:
@@ -102,6 +104,14 @@ func setup(d: Dictionary) -> void:
 		"obelisk": _build_obelisk(custom)
 		_: _build_column(custom)
 	_build_stump()
+	_cache_floaters()
+
+
+func _cache_floaters() -> void:
+	_floaters.clear()
+	for c in _visual.get_children():
+		if c is Node3D and c.has_meta("float"):
+			_floaters.append(c)
 
 
 ## Only replace visuals. The StaticBody3D and Shape3D above are untouched.
@@ -865,10 +875,9 @@ func _process(dt: float) -> void:
 		_ring.rotation.x = 0.45 + sin(_t * 1.3) * 0.12
 	if _orb:
 		_orb.position.y = 2.0 + sin(_t * 2.0) * 0.06
-	for c in _visual.get_children():
-		if c.has_meta("float"):
-			c.position.y = float(def.h) + 1.2 + sin(_t * 1.4) * 0.18
-			c.rotation.y += dt * 0.8
+	for c in _floaters:
+		c.position.y = float(def.h) + 1.2 + sin(_t * 1.4) * 0.18
+		c.rotation.y += dt * 0.8
 	var offset := Vector3.ZERO
 	var rot := _tilt
 	if _shake > 0.0:

@@ -18,6 +18,7 @@ class Crosshair extends Control:
 	func _ready() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		set_anchors_preset(Control.PRESET_FULL_RECT)
+		queue_redraw()
 
 	func kick() -> void:
 		_kick = 1.0
@@ -26,9 +27,12 @@ class Crosshair extends Control:
 		_hit = 1.0
 
 	func _process(dt: float) -> void:
+		var kick := _kick
+		var hit := _hit
 		_kick = maxf(0.0, _kick - dt * 6.0)
 		_hit = maxf(0.0, _hit - dt * 4.0)
-		queue_redraw()
+		if kick > 0.0 or hit > 0.0:
+			queue_redraw()
 
 	func _draw() -> void:
 		var c := get_viewport_rect().size * 0.5   # anchors under a CanvasLayer leave size at 0
@@ -125,16 +129,30 @@ func _ready() -> void:
 
 
 var _reduced_motion := false
+var _economy := false
 
 
-## The textured finish is an invariant of the art direction, not a graphics option.
-func apply_visual_presentation(smooth_edges: bool, reduced_motion := false) -> void:
+## The painted finish stays on. Economy only scales the 3D view, AA, bloom and shadow distance.
+func apply_visual_presentation(smooth_edges: bool, reduced_motion := false, economy_mode := false) -> void:
 	_reduced_motion = reduced_motion
+	_economy = economy_mode
+	Vfx.economy = economy_mode
 	cam.reduced_camera_motion = reduced_motion
 	if arena:
 		arena.set_reduced_motion(reduced_motion)
+		arena.set_economy_rendering(economy_mode)
+	var vp := get_viewport()
+	if economy_mode:
+		vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR
+		vp.scaling_3d_scale = 0.75
+		vp.msaa_3d = Viewport.MSAA_DISABLED
+	else:
+		vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
+		vp.scaling_3d_scale = 1.0
+		vp.msaa_3d = Viewport.MSAA_2X
 	if RenderingServer.get_current_rendering_method() != "gl_compatibility":
-		get_viewport().screen_space_aa = Viewport.SCREEN_SPACE_AA_SMAA if smooth_edges else Viewport.SCREEN_SPACE_AA_DISABLED
+		var edges := smooth_edges and not economy_mode
+		vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_SMAA if edges else Viewport.SCREEN_SPACE_AA_DISABLED
 
 
 func start_online() -> void:
@@ -248,6 +266,7 @@ func swap_arena(id: String) -> void:
 	add_child(arena)
 	move_child(arena, 0)
 	arena.set_reduced_motion(_reduced_motion)
+	arena.set_economy_rendering(_economy)
 	cataclysms.bind_map(arena)
 	audio.set_arena(str(arena.def.id))
 

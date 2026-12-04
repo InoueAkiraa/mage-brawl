@@ -37,6 +37,11 @@ var _bobbers: Array = []        # [{node, base_y, speed, amp, phase}]
 var _movers: Array = []         # [{body, base, move}]
 var _motion_materials: Array[ShaderMaterial] = []
 var _reduced_motion := false
+var _sun: DirectionalLight3D
+var _sun_mode: int
+var _sun_distance: float
+var _env: Environment
+var _glow_on := true
 var _t := 0.0
 var _clock_synced := false
 
@@ -104,6 +109,8 @@ func _build_environment() -> void:
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
+	_env = env
+	_glow_on = env.glow_enabled
 
 	var sun := DirectionalLight3D.new()
 	sun.light_color = _c("sun")
@@ -121,6 +128,9 @@ func _build_environment() -> void:
 		sun.light_energy = 1.04
 		sun.rotation_degrees = Vector3(-37, 48, 0)
 	add_child(sun)
+	_sun = sun
+	_sun_mode = sun.directional_shadow_mode
+	_sun_distance = sun.directional_shadow_max_distance
 	var rim := DirectionalLight3D.new()
 	rim.light_color = _c("rim")
 	rim.light_energy = 0.35
@@ -959,6 +969,20 @@ func _build_citadel_drift() -> void:
 	swarm.custom_aabb = AABB(Vector3(-36, -1, -36), Vector3(72, 10, 72))
 	add_child(swarm)
 	_motion_materials.append(mat)
+
+
+## Economy keeps each arena's sun color, sky and fog. It only shortens the shadow and drops bloom.
+func set_economy_rendering(enabled: bool) -> void:
+	if not _sun or not _env:
+		return
+	if enabled:
+		_sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+		_sun.directional_shadow_max_distance = minf(_sun_distance, 48.0)
+		_env.glow_enabled = false
+	else:
+		_sun.directional_shadow_mode = _sun_mode
+		_sun.directional_shadow_max_distance = _sun_distance
+		_env.glow_enabled = _glow_on
 
 
 func set_reduced_motion(enabled: bool) -> void:

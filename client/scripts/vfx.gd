@@ -395,9 +395,15 @@ static func grow_curve() -> CurveTexture:
 
 ## Particle emitter. `o` keys: amount, lifetime, one_shot, explosive, local, radius, dir,
 ## spread, vmin, vmax, gravity, damping, smin, smax, colors, additive, radial, tangential, mesh, grow.
+static var economy := false
+
+
 static func particles(o: Dictionary) -> GPUParticles3D:
 	var p := GPUParticles3D.new()
-	p.amount = o.get("amount", 16)
+	var amount := int(o.get("amount", 16))
+	if economy:
+		amount = maxi(4, amount >> 1)
+	p.amount = amount
 	p.lifetime = o.get("lifetime", 0.6)
 	p.one_shot = o.get("one_shot", false)
 	p.explosiveness = o.get("explosive", 0.0)
@@ -1219,8 +1225,8 @@ static func spawn_chunk(parent: Node, xform: Transform3D, size: Vector3, mat: Ma
 	mi.mesh = _debris_mesh()
 	mi.scale = size
 	mi.material_override = mat
-	if size.length() < 0.75:
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# Moving debris invalidates the shadow map every frame. The chunk stays readable without it.
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	rb.add_child(mi)
 	rb.mass = maxf(0.3, size.x * size.y * size.z * 3.0)
 	parent.add_child(rb)

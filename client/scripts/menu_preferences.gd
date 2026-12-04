@@ -8,6 +8,7 @@ var economy_mode := false
 var sound_enabled := true
 var sound_level := 0.8
 var smooth_edges := true
+var quality_hint_seen := false
 
 func read(path: String = DEFAULT_PATH) -> void:
 	var config := ConfigFile.new()
@@ -18,6 +19,7 @@ func read(path: String = DEFAULT_PATH) -> void:
 	sound_enabled = bool(config.get_value("menu", "sound_enabled", true))
 	sound_level = clampf(float(config.get_value("menu", "sound_level", 0.8)), 0.0, 1.0)
 	smooth_edges = bool(config.get_value("graphics", "smooth_edges", true))
+	quality_hint_seen = bool(config.get_value("graphics", "quality_hint_seen", false))
 
 func write(path: String = DEFAULT_PATH) -> Error:
 	var config := ConfigFile.new()
@@ -26,4 +28,5 @@ func write(path: String = DEFAULT_PATH) -> Error:
 	config.set_value("menu", "sound_enabled", sound_enabled)
 	config.set_value("menu", "sound_level", sound_level)
 	config.set_value("graphics", "smooth_edges", smooth_edges)
+	config.set_value("graphics", "quality_hint_seen", quality_hint_seen)
 	return config.save(path)
