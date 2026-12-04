@@ -12,7 +12,7 @@ namespace BrawlArcano.Art {
         public Font titleFont, bodyFont;
         public Sprite lifeRelic,manaRelic,spellSeal,astralCrest,grimoire,goldPlate,logo;
         public Mesh diskMesh;
-        public Texture2D skyPanorama;
+        public Texture2D skyPanorama,skyDay,skyForest,skyNight,skyStorm;
         public GameObject Model(string key){foreach(var a in models)if(a.key==key)return a.model;return null;}
         public Material Material(string key){foreach(var a in materials)if(a.key==key)return a.material;return null;}
         public AudioClip Audio(string key){foreach(var a in audio)if(a.key==key)return a.clip;return null;}

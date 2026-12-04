@@ -36,6 +36,7 @@ namespace BrawlArcano.Gameplay {
         public ArcaneActor Local=>local;
         public IReadOnlyList<ArcaneActor> Actors=>actors;
         public ArenaRuntime Arena=>arena;
+        public string ArenaId=>arena?arena.Spec.id:"island";
         public string ActiveRitual=>ritual?.ActiveId??"";
         public string Winner{get;private set;}
         public SpellAsset SelectedSpell=>local?catalog.Spell(local.Loadout[selected]):null;
@@ -44,13 +45,32 @@ namespace BrawlArcano.Gameplay {
         void Start(){
             if(!catalog||!art||!actorPrefab||!cameraRig||!hud||!effects||!atmosphere)throw new InvalidOperationException("Run Brawl Arcano > Build Foundation before play.");
             GameData.Validate(catalog.Book);Time.fixedDeltaTime=1f/30f;input=new ArcaneInput();effects.Initialize(art);
-            var level=catalog.Arena("island");arena=Instantiate(level.prefab).GetComponent<ArenaRuntime>();arena.Initialize(level.spec);
-            atmosphere.Apply(level.spec,art);hud.Initialize(this,catalog,art);hud.ShowLobby();Pointer(false);
+            SelectArena("island");hud.Initialize(this,catalog,art);hud.ShowLobby();Pointer(false);
+        }
+        /// <summary>Switch only outside a match. One physical arena and one weather profile
+        /// are active, including during the frame in which the old prefab is destroyed.</summary>
+        public bool SelectArena(string id){
+            if(Playing)return false;
+            var level=catalog.Arena(id);if(!level||!level.prefab)return false;
+            if(arena&&arena.Spec.id==id)return true;
+            StopMatch();Finished=false;
+            if(arena){arena.gameObject.SetActive(false);Destroy(arena.gameObject);}
+            arena=Instantiate(level.prefab).GetComponent<ArenaRuntime>();arena.Initialize(level.spec);
+            arena.Sample(0);Physics.SyncTransforms();atmosphere.Apply(level.spec,art);
+            previewAngle=.18f;
+            PreviewCamera();
+            return true;
+        }
+        void PreviewCamera(){
+            float r=arena.Spec.radius;
+            var pos=new Vector3(Mathf.Sin(previewAngle)*r*.92f,Mathf.Max(9,r*.33f),Mathf.Cos(previewAngle)*r*.92f);
+            cameraRig.transform.position=pos;cameraRig.transform.rotation=Quaternion.LookRotation(new Vector3(0,2,0)-pos);
         }
         public void Begin(string[] requested,string ultimate){
             if(Playing)return;
             StopMatch();
             clock=0;remaining=180;selected=0;Winner="";Finished=false;Playing=true;
+            arena.Sample(0);Physics.SyncTransforms();
             foreach(var t in arena.terrain)t.Restore();
             foreach(var st in arena.structures)st.ApplyHp(st.spec.hp,clock,Color.clear);
             var book=catalog.Book;var playerLoadout=GameData.ResolveLoadout(book,requested);
@@ -79,7 +99,7 @@ namespace BrawlArcano.Gameplay {
             hud.ShowGame();Pointer(true);
         }
         public void StopMatch(){
-            Playing=false;castHeld=jumpQueued=dashQueued=ritualQueued=false;
+            Playing=false;castHeld=jumpQueued=dashQueued=ritualQueued=false;movement=Vector2.zero;
             ritual?.Clear();magic?.Reset();effects?.ResetEffects();FamiliarRagdoll.Clear();
             foreach(var a in actors)if(a){a.Controller.enabled=false;Destroy(a.gameObject);}actors.Clear();
             local=null;magic=null;ritual=null;
@@ -95,8 +115,7 @@ namespace BrawlArcano.Gameplay {
         void Update(){
             if(input==null||ReviewControlled)return;
             if(!Playing){
-                if(!Finished){previewAngle+=Time.deltaTime*.07f;var pos=new Vector3(Mathf.Sin(previewAngle)*30,11,Mathf.Cos(previewAngle)*30);
-                    cameraRig.transform.position=pos;cameraRig.transform.rotation=Quaternion.LookRotation(new Vector3(0,2,0)-pos);}
+                if(!Finished){previewAngle+=Time.deltaTime*.07f;PreviewCamera();}
                 return;
             }
             if(input.Release){Pointer(false);castHeld=false;movement=Vector2.zero;}

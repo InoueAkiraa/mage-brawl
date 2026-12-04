@@ -118,6 +118,8 @@ namespace BrawlArcano.EditorTools {
             result.spellSeal=Load<Sprite>(Generated+"HudArt/spell_seal.png");result.astralCrest=Load<Sprite>(Generated+"HudArt/astral_crest.png");
             result.grimoire=Load<Sprite>(Generated+"Grimoire/open_grimoire.png");result.goldPlate=Load<Sprite>(Generated+"Grimoire/gold_plate.png");
             result.logo=Load<Sprite>(Generated+"Brand/logo.png");result.skyPanorama=Load<Texture2D>(Generated+"Textures/sky_citadel.png");
+            result.skyDay=Load<Texture2D>(Generated+"Textures/sky_day.png");result.skyForest=Load<Texture2D>(Generated+"Textures/sky_forest.png");
+            result.skyNight=Load<Texture2D>(Generated+"Textures/sky_night.png");result.skyStorm=Load<Texture2D>(Generated+"Textures/sky_storm.png");
             var materials=new List<MaterialEntry>();
             void Lit(string key,string tint,string map="",float metal=0,float smooth=.32f,float emission=0){
                 var m=MaterialAsset(key,"Universal Render Pipeline/Lit");var color=C(tint);
@@ -155,6 +157,25 @@ namespace BrawlArcano.EditorTools {
             LibraryLit("LibraryMossWall","library_mosswall","#d6c9b6",.65f);
             LibraryLit("LibraryRockSurface","library_rocksurface","#c8b9ba",.70f);
             LibraryLit("LibraryKayAtlas","library_kayatlas","#e5d2b7",.0f);
+            for(int i=1;i<=2;i++){
+                LibraryLit("BiomeTrunk"+i,"biome_trunk0"+i,"#ded6bd",.70f);
+                LibraryLit("BiomeBranches"+i,"biome_branches0"+i,"#d4c9a9",.48f);
+                LibraryLit("BiomeLeaf"+i,"biome_leaf0"+i,"#aabc79",.22f);
+                LibraryLit("BiomeGrass0"+i,"biome_grass0"+i,"#d0d7a1",.35f);
+                foreach(var e in materials.Where(x=>x.key=="BiomeLeaf"+i||x.key=="BiomeGrass0"+i)){
+                    e.material.shader=Shader.Find("BrawlArcano/ForestFoliage");e.material.doubleSidedGI=true;EditorUtility.SetDirty(e.material);
+                }
+            }
+            LibraryLit("BiomeStump","biome_stump","#c1b296",.67f);LibraryLit("BiomeLog","biome_log","#b7ab92",.67f);
+            LibraryLit("ForestMasonry","library_mosswall","#e3e8cc",.75f);LibraryLit("ForestEarth","library_rocksurface","#6f7756",.65f);
+            Lit("MushroomStem","#d7c39d","wood");Lit("MushroomCap","#cf853a","bronze",0,.39f,.07f);Lit("MushroomGills","#af7336","wood");
+            Lit("ForestPaving","#aebcaf","hero_paving");Lit("ForestPavingWarm","#c3c7b4","hero_paving");
+            Lit("ForestSoil","#83865d","moss");Lit("ForestMoss","#b5c785","moss");
+            Lit("SkyPaving","#cbd6e0","hero_ashlar");Lit("SkyPavingWarm","#e6e5da","hero_ashlar");
+            LibraryLit("SkyMasonry","library_masonry","#e3eafa",.72f);
+            LibraryLit("SkyCliff","library_escarpment","#ddd6db",.72f);
+            foreach(var e in materials.Where(x=>x.key.StartsWith("ForestPaving")||x.key.StartsWith("SkyPaving"))){e.material.SetFloat("_BumpScale",.9f);EditorUtility.SetDirty(e.material);}
+            var shaft=MaterialAsset("CanopyShaft","BrawlArcano/CanopyShaft");shaft.SetColor("_BaseColor",new Color(1f,.89f,.54f,.13f));materials.Add(new MaterialEntry{key="CanopyShaft",material=shaft});
             Lit("Sandstone","#dcd4d4","sandstone");Lit("StoneLight","#faefe3","sandstone");Lit("StoneDark","#abadb8","sandstone");
             Lit("CitadelPaving","#e4d0df","hero_paving");Lit("CitadelPavingWarm","#eddbc7","hero_paving");
             Lit("CitadelAshlar","#e8dabf","hero_ashlar");Lit("CitadelTrim","#fff0d6","hero_ashlar");Lit("CitadelRecess","#ada9b5","hero_ashlar");
@@ -190,7 +211,7 @@ namespace BrawlArcano.EditorTools {
             }).ToArray();
             var arenas=new List<ArenaAsset>();
             foreach(var file in Directory.GetFiles(Generated+"Data/arenas","*.json").OrderBy(x=>x)){
-                var a=JsonUtility.FromJson<ArenaSpec>(File.ReadAllText(file));GameData.Validate(a);CitadelLayout.AddObservatoryWings(a);GameData.Validate(a);
+                var a=JsonUtility.FromJson<ArenaSpec>(File.ReadAllText(file));GameData.Validate(a);CitadelLayout.AddObservatoryWings(a);BiomeLayout.Add(a);GameData.Validate(a);
                 var catalog=Asset<ArenaAsset>(Baked+"Data/Arenas/"+a.id+".asset");catalog.spec=a;
                 var instance=ArenaFactory.Create(a,art,SaveTerrainMesh);
                 catalog.prefab=PrefabUtility.SaveAsPrefabAsset(instance.gameObject,Baked+"Prefabs/Arena_"+a.id+".prefab");

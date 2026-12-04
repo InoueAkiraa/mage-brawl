@@ -26,6 +26,15 @@ namespace BrawlArcano.World {
             }
             return Mathf.Lerp(CitadelTerrace.Base,natural,Mathf.SmoothStep(0,1,(r-6.25f)/2.5f));
         }
+        public static float HeightFor(string arena,float x,float z){
+            float r=Mathf.Sqrt(x*x+z*z);
+            if(arena=="forest"){
+                float waves=.31f*Mathf.Sin(x*.23f+z*.10f)+.26f*Mathf.Cos(z*.19f-x*.13f)+.28f*Mathf.Sin(x*.31f)*Mathf.Cos(z*.28f);
+                return .15f+.44f*Mathf.Exp(-r*r/140f)+waves*Mathf.Lerp(.40f,1.2f,Mathf.SmoothStep(0,1,(r-6)/22f));
+            }
+            if(arena=="sky")return .10f*Mathf.Sin(x*.58f+z*.13f)+.09f*Mathf.Cos(z*.56f-x*.12f);
+            return Height(x,z);
+        }
         static float Hash(int x,int z,int salt){
             unchecked{uint n=(uint)(x*73856093^z*19349663^salt*83492791);n^=n>>16;n*=2246822519u;n^=n>>13;return (n&65535)/65535f;}
         }
@@ -78,8 +87,10 @@ namespace BrawlArcano.World {
             return output;
         }
         static Vector2 Center(List<Vector2> p){var c=Vector2.zero;foreach(var v in p)c+=v;return c/p.Count;}
-        static Vector3 V(Vector2 p,float offset)=>new Vector3(p.x,Height(p.x,p.y)+offset,p.y);
         sealed class Builder{
+            readonly Func<float,float,float> height;
+            public Builder(Func<float,float,float> height){this.height=height;}
+            public Vector3 V(Vector2 p,float offset)=>new Vector3(p.x,height(p.x,p.y)+offset,p.y);
             readonly List<Vector3> vertices=new List<Vector3>();
             readonly List<Vector2> uv=new List<Vector2>();
             readonly List<int>[] indices={new List<int>(),new List<int>(),new List<int>(),new List<int>(),new List<int>(),new List<int>(),new List<int>()};
@@ -119,12 +130,13 @@ namespace BrawlArcano.World {
         }
         struct Stroke{public Vector2 a,b;public float width;public int material;}
         sealed class Seal{public Vector2 center;public readonly List<Stroke> strokes=new List<Stroke>();}
-        static List<Seal> BuildSeals(){
+        static List<Seal> BuildSeals(string style){
             var seals=new List<Seal>();
-            for(int i=0;i<4;i++){
-                float q=i*Mathf.PI*.5f;var c=new Vector2(7.8f*Mathf.Cos(q)-7f*Mathf.Sin(q),7.8f*Mathf.Sin(q)+7f*Mathf.Cos(q));
+            for(int i=0;i<(style=="island"?4:1);i++){
+                float q=i*Mathf.PI*.5f;var c=style=="island"?new Vector2(7.8f*Mathf.Cos(q)-7f*Mathf.Sin(q),7.8f*Mathf.Sin(q)+7f*Mathf.Cos(q)):Vector2.zero;
+                float scale=style=="forest"?1.75f:style=="sky"?1.05f:1;
                 var seal=new Seal{center=c};
-                Vector2 Point(float r,float a)=>c+new Vector2(Mathf.Cos(a),Mathf.Sin(a))*r;
+                Vector2 Point(float r,float a)=>c+new Vector2(Mathf.Cos(a),Mathf.Sin(a))*r*scale;
                 void Line(Vector2 a,Vector2 b,float w,int mat)=>seal.strokes.Add(new Stroke{a=a,b=b,width=w,material=mat});
                 for(int k=0;k<64;k++){
                     float a=k*Mathf.PI*2/64,b=(k+1)*Mathf.PI*2/64;
@@ -158,7 +170,7 @@ namespace BrawlArcano.World {
         // slabs and a collapsed sector cannot leave a floating intact circle.
         static void DrawSeal(Builder b,List<Vector2> polygon,Vector2 mid,float top,List<Seal> seals){
             foreach(var seal in seals){
-                if(Vector2.Distance(mid,seal.center)>4.05f)continue;
+                if(Vector2.Distance(mid,seal.center)>6.2f)continue;
                 foreach(var line in seal.strokes){
                     var dir=line.b-line.a;float len=dir.magnitude;if(len<.0001f)continue;
                     if(Vector2.Distance((line.a+line.b)*.5f,mid)>2.7f)continue;
@@ -176,14 +188,16 @@ namespace BrawlArcano.World {
                         var p=line.a+dir*(t0+.004f/len);var q=line.a+dir*(t1-.004f/len);
                         var side=new Vector2(-dir.y,dir.x).normalized*(line.width*.5f);
                         // Lift only enough to avoid coplanar flicker with the bevelled slabs.
-                        var pa=V(p-side,top+.014f);var pb=V(p+side,top+.014f);var qa=V(q-side,top+.014f);var qb=V(q+side,top+.014f);
+                        var pa=b.V(p-side,top+.014f);var pb=b.V(p+side,top+.014f);var qa=b.V(q-side,top+.014f);var qb=b.V(q+side,top+.014f);
                         b.Tri(pa,pb,qb,line.material);b.Tri(pa,qb,qa,line.material);
                     }
                 }
             }
         }
-        public static TerrainTile[] Create(ArenaSpec spec,ArtCatalog art,Transform parent,Func<string,Mesh,Mesh> save){
-            var list=new List<TerrainTile>();var radius=spec.floors[0].r;var seals=BuildSeals();
+        public static TerrainTile[] Create(ArenaSpec spec,ArtCatalog art,Transform parent,Func<string,Mesh,Mesh> save,FloorSpec floor=null,int floorIndex=0){
+            var list=new List<TerrainTile>();var radius=(floor??spec.floors[0]).r;var seals=BuildSeals(spec.id);
+            bool forest=spec.id=="forest",sky=spec.id=="sky";
+            Func<float,float,float> height=(x,z)=>HeightFor(spec.id,x,z);
             int count=Mathf.CeilToInt(radius/Sector);
             for(int iz=-count;iz<count;iz++)for(int ix=-count;ix<count;ix++){
                 var rim=new List<Vector2>();
@@ -192,14 +206,15 @@ namespace BrawlArcano.World {
                 for(int q=3;q>0;q--)rim.Add(Corner(ix*3+q,iz*3+3));
                 for(int q=3;q>0;q--)rim.Add(Corner(ix*3,iz*3+q));
                 var polygon=ClipPolygon(rim,radius);if(polygon.Count<3)continue;
-                var name=$"citadel_{ix+count}_{iz+count}";
+                var name=spec.id=="island"?$"citadel_{ix+count}_{iz+count}":$"{spec.id}_{floorIndex}_{ix+count}_{iz+count}";
                 var root=new GameObject(name);root.transform.SetParent(parent,false);
-                var tile=root.AddComponent<TerrainTile>();tile.boundary=polygon.ToArray();tile.min=polygon[0];tile.max=polygon[0];
+                var tile=root.AddComponent<TerrainTile>();tile.localCoordinates=sky;tile.boundary=polygon.ToArray();tile.min=polygon[0];tile.max=polygon[0];
                 foreach(var point in polygon){tile.min=Vector2.Min(tile.min,point);tile.max=Vector2.Max(tile.max,point);}tile.radius=radius;
                 // A permanent central crossing and stable respawn platforms keep the match playable.
-                tile.reinforced=tile.Distance(0,0)<CitadelTerrace.Radius+.3f;
+                tile.reinforced=tile.Distance(0,0)<(spec.id=="island"?CitadelTerrace.Radius+.3f:sky?2.35f:5.0f);
                 foreach(var spawn in spec.spawns)if(tile.Distance(spawn.x,spawn.z)<2.4f)tile.reinforced=true;
-                var shape=new Builder();var stages=new[]{new Builder(),new Builder(),new Builder()};
+                if(forest)foreach(var fixedCover in spec.structures)if(fixedCover.@fixed&&tile.Distance(fixedCover.x,fixedCover.z)<fixedCover.r+.3f)tile.reinforced=true;
+                var shape=new Builder(height);var stages=new[]{new Builder(height),new Builder(height),new Builder(height)};
                 for(int j=0;j<3;j++)for(int i=0;i<3;i++){
                     int u=ix*3+i,v=iz*3+j;
                     var p=ClipPolygon(new List<Vector2>{Corner(u,v),Corner(u+1,v),Corner(u+1,v+1),Corner(u,v+1)},radius);if(p.Count<3)continue;
@@ -211,6 +226,14 @@ namespace BrawlArcano.World {
                     int salt=slabIndex++;
                     var mid=Center(p);float variation=Hash(ix*11+salt,iz*13,2);
                     int material=variation>.70f?1:0;
+                    // Forest: central tiled ritual court and broken pilgrim paths gradually blend
+                    // into real dirt/moss polygons, not a wall-to-wall paved disc.
+                    if(forest){
+                        float r=mid.magnitude;
+                        float path=Mathf.Min(Mathf.Abs(mid.x),Mathf.Abs(mid.y));
+                        bool paved=r<10.9f+variation*4.2f||(r<29&&path<1.6f+variation*1.8f);
+                        if(!paved){foreach(var stage in stages)stage.Top(p,.022f,variation>.65f?4:2);continue;}
+                    }
                     // Slab geometry is slightly irregular, not a texture-only illusion.
                     var inner=new List<Vector2>();var edge=new List<Vector2>();
                     for(int k=0;k<p.Count;k++){
@@ -235,7 +258,7 @@ namespace BrawlArcano.World {
                                 float scale=.13f+.12f*Hash(ix*11+salt,iz*13,k+81);
                                 var fragment=new List<Vector2>();for(int q=0;q<5;q++){float a=q*Mathf.PI*2/5;fragment.Add(c+new Vector2(Mathf.Cos(a),Mathf.Sin(a))*scale);}
                                 b.Top(fragment,Bed+.07f,material);
-                                for(int q=0;q<5;q++)b.Quad(V(fragment[q],Bed),V(fragment[(q+1)%5],Bed),V(fragment[(q+1)%5],Bed+.07f),V(fragment[q],Bed+.07f),2);
+                                for(int q=0;q<5;q++)b.Quad(b.V(fragment[q],Bed),b.V(fragment[(q+1)%5],Bed),b.V(fragment[(q+1)%5],Bed+.07f),b.V(fragment[q],Bed+.07f),2);
                             }
                             continue;
                         }
@@ -245,7 +268,7 @@ namespace BrawlArcano.World {
                             // Small patches of moss physically follow the bevel seam, not a flat decal sheet.
                             int k=(int)(variation*edge.Count)%edge.Count;int n=(k+1)%edge.Count;
                             var a=Vector2.Lerp(edge[k],edge[n],.19f);var c=Vector2.Lerp(edge[k],edge[n],.56f);
-                            var d=Vector2.Lerp(c,mid,.10f);b.Tri(V(a,top+.007f),V(d,top+.007f),V(c,top+.007f),4);
+                            var d=Vector2.Lerp(c,mid,.10f);b.Tri(b.V(a,top+.007f),b.V(d,top+.007f),b.V(c,top+.007f),4);
                             // A few low plant blades, all part of the sector mesh, contribute a natural silhouette.
                             // Warm, restrained tufts grow out of protected seams.
                             int blades=4+Mathf.FloorToInt(chance*4);
@@ -255,35 +278,41 @@ namespace BrawlArcano.World {
                                 var facing=new Vector2(Mathf.Cos(angle),Mathf.Sin(angle));
                                 var side=new Vector2(-facing.y,facing.x)*.021f;
                                 float h=.10f+.145f*Hash(ix*11+salt,iz*13,q+91);
-                                var tip=V(basePoint+facing*.07f,top+h);
-                                var left=V(basePoint-side,top);var right=V(basePoint+side,top);
+                                var tip=b.V(basePoint+facing*.07f,top+h);
+                                var left=b.V(basePoint-side,top);var right=b.V(basePoint+side,top);
                                 b.Tri(left,tip,right,4);b.Tri(right,tip,left,4);
                             }
                         }
                         for(int k=0;k<edge.Count;k++){
                             int n=(k+1)%edge.Count;
-                            b.Quad(V(edge[n],Bed),V(edge[k],Bed),V(edge[k],top-.065f),V(edge[n],top-.065f),2);
-                            b.Quad(V(edge[n],top-.065f),V(edge[k],top-.065f),V(inner[k],top),V(inner[n],top),material);
+                            b.Quad(b.V(edge[n],Bed),b.V(edge[k],Bed),b.V(edge[k],top-.065f),b.V(edge[n],top-.065f),2);
+                            b.Quad(b.V(edge[n],top-.065f),b.V(edge[k],top-.065f),b.V(inner[k],top),b.V(inner[n],top),material);
                         }
                     }
                 }
                 var center=Center(polygon);
                 for(int k=0;k<polygon.Count;k++){
                     var a=polygon[k];var b=polygon[(k+1)%polygon.Count];
-                    var lowA=Vector2.Lerp(a,center,.12f);var lowB=Vector2.Lerp(b,center,.12f);
-                    var endA=Vector2.Lerp(a,center,.48f);var endB=Vector2.Lerp(b,center,.48f);
-                    float low=-1.2f,end=-5.4f-Hash(ix,iz,23)*3.2f-5.8f*(1-Mathf.Clamp01(center.magnitude/radius));
+                    // Adjacent sky sectors share lower-ring samples, forming a continuous
+                    // floating rock mass rather than separate narrow stalactites.
+                    var lowA=sky?a*.94f:Vector2.Lerp(a,center,.12f);var lowB=sky?b*.94f:Vector2.Lerp(b,center,.12f);
+                    var endA=sky?a*.23f:Vector2.Lerp(a,center,.48f);var endB=sky?b*.23f:Vector2.Lerp(b,center,.48f);
+                    float low=sky?-.85f:-1.2f,end=sky?(-1.8f-radius*.79f):-5.4f-Hash(ix,iz,23)*3.2f-5.8f*(1-Mathf.Clamp01(center.magnitude/radius));
                     foreach(var m in stages){
-                        m.Quad(V(a,Bed),V(b,Bed),V(lowB,low),V(lowA,low),2);
-                        m.Quad(V(lowA,low),V(lowB,low),V(endB,end),V(endA,end),3);
-                        m.Tri(V(center,end),V(endA,end),V(endB,end),3);
+                        m.Quad(m.V(a,Bed),m.V(b,Bed),m.V(lowB,low),m.V(lowA,low),2);
+                        m.Quad(m.V(lowA,low),m.V(lowB,low),m.V(endB,end),m.V(endA,end),3);
+                        m.Tri(m.V(sky?center*.23f:center,end),m.V(endA,end),m.V(endB,end),3);
                     }
                 }
                 tile.stages=new Mesh[3];
                 for(int i=0;i<3;i++)tile.stages[i]=save(name+"_stage"+i,stages[i].Finish(name+"_stage"+i));
                 var display=new GameObject("Layered stone and geology");display.transform.SetParent(root.transform,false);
                 tile.surface=display.AddComponent<MeshFilter>();tile.surface.sharedMesh=tile.stages[0];
-                display.AddComponent<MeshRenderer>().sharedMaterials=new[]{art.Material("CitadelPaving"),art.Material("CitadelPavingWarm"),art.Material("Mortar"),art.Material("LibraryRockSurface"),art.Material("CitadelMoss"),art.Material("Bronze"),art.Material("Rune")};
+                var keys=forest?new[]{"ForestPaving","ForestPavingWarm","ForestSoil","ForestEarth","ForestMoss","Bronze","Rune"}:
+                    sky?new[]{"SkyPaving","SkyPavingWarm","SkyMasonry","SkyCliff","CitadelMoss","Bronze","Rune"}:
+                    new[]{"CitadelPaving","CitadelPavingWarm","Mortar","LibraryRockSurface","CitadelMoss","Bronze","Rune"};
+                var mats=new Material[keys.Length];for(int i=0;i<keys.Length;i++)mats[i]=art.Material(keys[i]);
+                display.AddComponent<MeshRenderer>().sharedMaterials=mats;
                 tile.collision=root.AddComponent<MeshCollider>();tile.collision.sharedMesh=save(name+"_collision",shape.Finish(name+"_collision"));
                 list.Add(tile);
             }

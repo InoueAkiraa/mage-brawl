@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Review the native Unity desktop build; real graphics output required.
+Runs one player per arena/mode, checks native JSON and emits a gallery report.
+Use DISPLAY or the platform's actual graphical session; never -nographics.
+"""
+import argparse,json,os,subprocess
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2]
+ARENAS=("island","forest","sky","glacier","volcano","traps")
+def main():
+ p=argparse.ArgumentParser(description=__doc__)
+ p.add_argument("--player",type=Path,default=ROOT/"unity/Builds/BrawlArcano.x86_64")
+ p.add_argument("--out",type=Path,default=ROOT/"art-review/arena-review")
+ p.add_argument("--arena",choices=ARENAS,action="append")
+ p.add_argument("--mode",choices=("reference","overview","lobby","combat"),action="append")
+ p.add_argument("--frames",type=int,default=60)
+ p.add_argument("--width",type=int,default=1280)
+ p.add_argument("--height",type=int,default=720)
+ p.add_argument("--glcore",action="store_true")
+ a=p.parse_args()
+ if not a.player.is_file():p.error("Build the native Unity player first, or set --player")
+ out=a.out.resolve();out.mkdir(parents=True,exist_ok=True);reports=[]
+ for id in a.arena or ARENAS:
+  for mode in a.mode or ["reference","overview"]:
+   dest=out/f"{id}-{mode}.png";report=dest.with_suffix(".json");log=dest.with_suffix(".log")
+   for path in (dest,report):path.unlink(missing_ok=True)
+   cmd=[str(a.player.resolve()),f"--arena={id}",f"--review={mode}",f"--review-frames={a.frames}",f"--capture={dest}","-screen-width",str(a.width),"-screen-height",str(a.height),"-screen-fullscreen","0","-logFile",str(log)]
+   if a.glcore:cmd.append("-force-glcore")
+   print("REVIEW",id,mode,flush=True);subprocess.run(cmd,check=True,timeout=240,stdout=subprocess.DEVNULL)
+   if not dest.is_file() or dest.stat().st_size<1024 or not report.is_file():raise RuntimeError("Capture missing: "+str(dest))
+   row=json.loads(report.read_text())
+   if row.get("arena")!=id or row.get("mode")!=mode or row.get("screenshot")=="MISSING" or row.get("renderer")=="Null":raise RuntimeError("Invalid real review result: "+str(row))
+   row["screenshot"]=dest.name;reports.append(row)
+   print("REVIEW PASS",id,mode,round(row["medianMs"],1),"ms",row["device"],flush=True)
+ (out/"review-report.json").write_text(json.dumps(reports,indent=2)+"\n")
+if __name__=="__main__":main()

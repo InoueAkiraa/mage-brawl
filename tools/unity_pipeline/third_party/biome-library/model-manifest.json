@@ -1,0 +1,496 @@
+[
+  {
+    "key": "lib_forest_tree_1",
+    "file": "Models/lib_forest_tree_1.fbx",
+    "sha256": "21a72126785bab96068e33285413ba325af17df46f70098defa7de1cf9c0f653",
+    "source": "https://polyhaven.com/a/island_tree_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "source_triangles": 1599403,
+    "triangles": 11580,
+    "materials": [
+      "BiomeBranches1",
+      "BiomeLeaf1",
+      "BiomeTrunk1"
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true,
+    "adaptation": "Real trunk and branch geometry + source-position sampled low-poly canopy and three destruction groups"
+  },
+  {
+    "key": "lib_forest_tree_2",
+    "file": "Models/lib_forest_tree_2.fbx",
+    "sha256": "9ac285fe8a69ae3c1438c173b2dcedcdced3ca628ec74f4c458bec733fb7af06",
+    "source": "https://polyhaven.com/a/island_tree_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "source_triangles": 1072213,
+    "triangles": 11535,
+    "materials": [
+      "BiomeBranches2",
+      "BiomeLeaf2",
+      "BiomeTrunk2"
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true,
+    "adaptation": "Real trunk and branch geometry + source-position sampled low-poly canopy and three destruction groups"
+  },
+  {
+    "key": "lib_grass_medium_01_01",
+    "file": "Models/lib_grass_medium_01_01.fbx",
+    "sha256": "e4cb41350ff60e2d7fb07ca835536e5004c94dc2becd749ce7af7fccefbe19fc",
+    "source": "https://polyhaven.com/a/grass_medium_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "BiomeGrass01",
+    "source_triangles": 6422,
+    "triangles": 359,
+    "dimensions_m": [
+      0.31701,
+      0.32656,
+      0.14669
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_grass_medium_01_02",
+    "file": "Models/lib_grass_medium_01_02.fbx",
+    "sha256": "dcd577feead52bb89d7930452964e46afb7ee75eca09d005c33a08c0fc905002",
+    "source": "https://polyhaven.com/a/grass_medium_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "BiomeGrass01",
+    "source_triangles": 4626,
+    "triangles": 359,
+    "dimensions_m": [
+      0.2841,
+      0.27574,
+      0.16926
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_grass_medium_01_03",
+    "file": "Models/lib_grass_medium_01_03.fbx",
+    "sha256": "c270cb8f2b116d5a6eed9872db56793dd6b83a40721cea5fd2a042521d047417",
+    "source": "https://polyhaven.com/a/grass_medium_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "BiomeGrass01",
+    "source_triangles": 5945,
+    "triangles": 360,
+    "dimensions_m": [
+      0.27879,
+      0.25507,
+      0.14235
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_grass_medium_01_04",
+    "file": "Models/lib_grass_medium_01_04.fbx",
+    "sha256": "bf313931275943162cf71cbd86e31d1e73e34a7cd5cb9088fe3680f05d93f443",
+    "source": "https://polyhaven.com/a/grass_medium_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "BiomeGrass01",
+    "source_triangles": 2287,
+    "triangles": 359,
+    "dimensions_m": [
+      0.21562,
+      0.22138,
+      0.21774
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_grass_medium_01_05",
+    "file": "Models/lib_grass_medium_01_05.fbx",
+    "sha256": "4386426d83e2423035580fa47c548c7b647d33253ed32d1b736f7a69dee07eb7",
+    "source": "https://polyhaven.com/a/grass_medium_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "BiomeGrass01",
+    "source_triangles": 1257,
+    "triangles": 360,
+    "dimensions_m": [
+      0.18779,
+      0.20103,
+      0.17772
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_grass_medium_01_06",
+    "file": "Models/lib_grass_medium_01_06.fbx",
+    "sha256": "fa8726e906b109482e83c0ef0ade7d155e5d6dcbcd6e43e222233ca045d4ad26",
+    "source": "https://polyhaven.com/a/grass_medium_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "BiomeGrass01",
+    "source_triangles": 1466,
+    "triangles": 360,
+    "dimensions_m": [
+      0.19233,
+      0.20286,
+      0.14464
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_grass_medium_01_07",
+    "file": "Models/lib_grass_medium_01_07.fbx",
+    "sha256": "f5b11c3c4521305e0c2e5e6a653badefb20da7aa83c508c496f0de0ffbcfd19e",
+    "source": "https://polyhaven.com/a/grass_medium_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "BiomeGrass01",
+    "source_triangles": 833,
+    "triangles": 360,
+    "dimensions_m": [
+      0.18484,
+      0.16231,
+      0.14043
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_grass_medium_01_08",
+    "file": "Models/lib_grass_medium_01_08.fbx",
+    "sha256": "908864468d3bf637588235d3fb65faa029e49623ffa154e1872a6ae027c16623",
+    "source": "https://polyhaven.com/a/grass_medium_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "BiomeGrass01",
+    "source_triangles": 653,
+    "triangles": 359,
+    "dimensions_m": [
+      0.16596,
+      0.18989,
+      0.0999
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_grass_medium_01_09",
+    "file": "Models/lib_grass_medium_01_09.fbx",
+    "sha256": "610ddcede65e8761a9d873da224434f119913e129a2f9c596cfd78e8c281673d",
+    "source": "https://polyhaven.com/a/grass_medium_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "BiomeGrass01",
+    "source_triangles": 290,
+    "triangles": 290,
+    "dimensions_m": [
+      0.16096,
+      0.15853,
+      0.32255
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_grass_medium_01_10",
+    "file": "Models/lib_grass_medium_01_10.fbx",
+    "sha256": "f2bf1a55d8b66b3d545cc82901436448c0e0af6b969ab5c59220ecacb60fda4b",
+    "source": "https://polyhaven.com/a/grass_medium_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "BiomeGrass01",
+    "source_triangles": 310,
+    "triangles": 310,
+    "dimensions_m": [
+      0.14995,
+      0.13479,
+      0.28566
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_grass_medium_01_11",
+    "file": "Models/lib_grass_medium_01_11.fbx",
+    "sha256": "2cf69f724906485448d8e092a2bc8db791aeb536cdd0705d166f03281fb3e932",
+    "source": "https://polyhaven.com/a/grass_medium_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "BiomeGrass01",
+    "source_triangles": 340,
+    "triangles": 340,
+    "dimensions_m": [
+      0.15303,
+      0.12816,
+      0.23626
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_grass_medium_01_12",
+    "file": "Models/lib_grass_medium_01_12.fbx",
+    "sha256": "0d43a56fbdf6f8dd19bbe02bf40cfd308eed097c35d49020ef8bdd29dab4bdca",
+    "source": "https://polyhaven.com/a/grass_medium_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "BiomeGrass01",
+    "source_triangles": 79,
+    "triangles": 79,
+    "dimensions_m": [
+      0.06735,
+      0.07377,
+      0.11245
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_grass_medium_01_13",
+    "file": "Models/lib_grass_medium_01_13.fbx",
+    "sha256": "9bf5ba817fc04cb1962476f323b080d20f1ddd643503f9b0778fffd657111c8d",
+    "source": "https://polyhaven.com/a/grass_medium_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "BiomeGrass01",
+    "source_triangles": 28,
+    "triangles": 28,
+    "dimensions_m": [
+      0.02357,
+      0.0344,
+      0.06021
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_grass_medium_01_14",
+    "file": "Models/lib_grass_medium_01_14.fbx",
+    "sha256": "4cd7ae1bae28f3418cb6d33b9481bce6f3c1ccaa33182a41e5dd1d55b5ea0e73",
+    "source": "https://polyhaven.com/a/grass_medium_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "BiomeGrass01",
+    "source_triangles": 40,
+    "triangles": 40,
+    "dimensions_m": [
+      0.01603,
+      0.029,
+      0.08239
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_grass_medium_01_15",
+    "file": "Models/lib_grass_medium_01_15.fbx",
+    "sha256": "861b8e25a33dd9145d04f5ac0e5e6de05a2aca390c7a6ae09d1b7ef25cb91614",
+    "source": "https://polyhaven.com/a/grass_medium_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "BiomeGrass01",
+    "source_triangles": 32,
+    "triangles": 32,
+    "dimensions_m": [
+      0.04304,
+      0.08858,
+      0.04783
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_grass_medium_01_16",
+    "file": "Models/lib_grass_medium_01_16.fbx",
+    "sha256": "3fa36467041e5c5aa441ce76d77d5e7aba666731387e851eee32fa4c851f6cc1",
+    "source": "https://polyhaven.com/a/grass_medium_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "BiomeGrass01",
+    "source_triangles": 62,
+    "triangles": 62,
+    "dimensions_m": [
+      0.08527,
+      0.07415,
+      0.04945
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_grass_medium_01_17",
+    "file": "Models/lib_grass_medium_01_17.fbx",
+    "sha256": "64534cfff1a04ea51468c6446e224976bede5968deefecb2f73c5c0a45b02ec4",
+    "source": "https://polyhaven.com/a/grass_medium_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "BiomeGrass01",
+    "source_triangles": 60,
+    "triangles": 60,
+    "dimensions_m": [
+      0.0552,
+      0.06889,
+      0.04707
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_grass_medium_02_01",
+    "file": "Models/lib_grass_medium_02_01.fbx",
+    "sha256": "801565c90755bae4ff47ded72175bcf1525d19a80bfa43d092f86a8e44980320",
+    "source": "https://polyhaven.com/a/grass_medium_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "BiomeGrass02",
+    "source_triangles": 714,
+    "triangles": 360,
+    "dimensions_m": [
+      0.11912,
+      0.11976,
+      0.15693
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_grass_medium_02_02",
+    "file": "Models/lib_grass_medium_02_02.fbx",
+    "sha256": "6d7dcb50abcfdf7326cf792b6502087ffe76b514f71a7383e299da1763cc5e08",
+    "source": "https://polyhaven.com/a/grass_medium_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "BiomeGrass02",
+    "source_triangles": 1760,
+    "triangles": 360,
+    "dimensions_m": [
+      0.17913,
+      0.19927,
+      0.17956
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_grass_medium_02_03",
+    "file": "Models/lib_grass_medium_02_03.fbx",
+    "sha256": "fe3a5790b0ea507140aaca17a99beeb88e06e3ea20ccd7124d334a164893def4",
+    "source": "https://polyhaven.com/a/grass_medium_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "BiomeGrass02",
+    "source_triangles": 1215,
+    "triangles": 360,
+    "dimensions_m": [
+      0.26168,
+      0.24951,
+      0.23166
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_grass_medium_02_04",
+    "file": "Models/lib_grass_medium_02_04.fbx",
+    "sha256": "417434e67fbfa6af9d41e784cd883bb5a3f1f1727c982e7777ab48e8361cf667",
+    "source": "https://polyhaven.com/a/grass_medium_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "BiomeGrass02",
+    "source_triangles": 2489,
+    "triangles": 360,
+    "dimensions_m": [
+      0.31738,
+      0.36193,
+      0.26038
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_grass_medium_02_05",
+    "file": "Models/lib_grass_medium_02_05.fbx",
+    "sha256": "fb1babb4ac1b2f48318e98a65677e27e85e3cbbd9a903e503f7f862dc4389b8e",
+    "source": "https://polyhaven.com/a/grass_medium_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "BiomeGrass02",
+    "source_triangles": 1664,
+    "triangles": 359,
+    "dimensions_m": [
+      0.35557,
+      0.43325,
+      0.40324
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_tree_stump_02",
+    "file": "Models/lib_tree_stump_02.fbx",
+    "sha256": "c31e1b94dcf0be7aa396c0af27b24e0d9a1c8d26a8722c1cd3e7f6122680cc7a",
+    "source": "https://polyhaven.com/a/tree_stump_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "BiomeStump",
+    "source_triangles": 62345,
+    "triangles": 1400,
+    "dimensions_m": [
+      1.5217,
+      1.39253,
+      0.52209
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_dead_tree_trunk_02",
+    "file": "Models/lib_dead_tree_trunk_02.fbx",
+    "sha256": "e44e97501fb98e3190ac8e7f3c68780e78be4ba451c9b5370b8109388caf04a4",
+    "source": "https://polyhaven.com/a/dead_tree_trunk_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "BiomeLog",
+    "source_triangles": 83128,
+    "triangles": 1800,
+    "dimensions_m": [
+      4.05136,
+      1.05613,
+      1.05507
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  }
+]

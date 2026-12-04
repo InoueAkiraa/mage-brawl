@@ -19,7 +19,7 @@ public sealed class CoreContracts {
         Assert.That(citadel.terraces.Length,Is.EqualTo(4));
         Assert.That(citadel.libraryPlacements,Is.GreaterThan(100));
         var art=AssetDatabase.LoadAssetAtPath<BrawlArcano.Art.ArtCatalog>(ProjectBuilder.Baked+"Data/ArtCatalog.asset");
-        Assert.That(art.models.Count(m=>m.key.StartsWith("lib_")),Is.EqualTo(58));
+        Assert.That(art.models.Count(m=>m.key.StartsWith("lib_")),Is.EqualTo(84));
         Assert.That(art.Model("hero_observatory"),Is.Not.Null);
         Assert.That(art.Model("hero_orrery"),Is.Not.Null);
         var hero=citadel.structures.First(s=>s.spec.kind=="tower");
@@ -31,6 +31,21 @@ public sealed class CoreContracts {
         Assert.That(citadel.terrain.Count(t=>t.reinforced),Is.GreaterThanOrEqualTo(16));
         foreach(var spawn in c.Arena("island").spec.spawns)Assert.That(citadel.terrain.Any(t=>t.reinforced&&t.Contains(spawn.x,spawn.z)),Is.True);
         foreach(var a in c.arenas){GameData.Validate(a.spec);foreach(var st in a.prefab.GetComponent<ArenaRuntime>().structures){Assert.That(st.collision,Is.Not.Null);Assert.That(st.visual,Is.Not.Null);}}
+    }
+    [Test] public void BiomePrefabContracts(){
+        var c=Load();var forest=c.Arena("forest").prefab.GetComponent<ArenaRuntime>();var sky=c.Arena("sky").prefab.GetComponent<ArenaRuntime>();
+        Assert.That(forest.structures.Count(s=>s.spec.id.StartsWith("s")),Is.EqualTo(88));
+        Assert.That(forest.structures.Length,Is.EqualTo(93));
+        Assert.That(forest.terrain.Length,Is.GreaterThan(150));
+        Assert.That(forest.structures.Where(s=>s.spec.kind=="tree"||s.spec.kind=="bigtree").All(s=>s.HasStages&&s.ruin),Is.True);
+        Assert.That(forest.GetComponentsInChildren<LinkedArch>().Length,Is.EqualTo(1));
+        Assert.That(sky.structures.Count(s=>s.spec.id.StartsWith("s")&&!s.spec.id.StartsWith("sky_")),Is.EqualTo(17));
+        Assert.That(sky.platforms.Length,Is.EqualTo(4));
+        Assert.That(sky.terrain.All(t=>t.localCoordinates),Is.True);
+        Assert.That(sky.platforms.All(p=>p.GetComponentsInChildren<TerrainTile>().Length>0),Is.True);
+        Assert.That(sky.GetComponentsInChildren<LinkedArch>().Length,Is.EqualTo(5));
+        var art=AssetDatabase.LoadAssetAtPath<BrawlArcano.Art.ArtCatalog>(ProjectBuilder.Baked+"Data/ArtCatalog.asset");
+        Assert.That(art.skyDay&&art.skyForest&&art.skyNight&&art.skyStorm,Is.True);
     }
     [Test] public void ReactionsAndGlobalRecovery(){
         var c=Load();Assert.That(c,Is.Not.Null);var p=new CombatState("a",1,c.player,c.combat,c.presets[0].spells);

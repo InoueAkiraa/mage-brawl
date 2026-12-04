@@ -18,7 +18,7 @@ namespace BrawlArcano.UI {
         Image[] slotPaint=new Image[8],slotFrame=new Image[8],cooldown=new Image[8];
         Text[] slotKeys=new Text[8];
         Image[] choices=new Image[24],ritualFrames=new Image[3];
-        Text itemName,itemDescription,itemMetrics,itemCounter,healthText,manaText,spellText,ritualText,clockText,scoreText,resultText;
+        Text arenaName,itemName,itemDescription,itemMetrics,itemCounter,healthText,manaText,spellText,ritualText,clockText,scoreText,resultText;
         Image largeArt,hpFill,manaFill,crossHair;
         Sprite plainSprite;
         public bool Paused=>pause&&pause.gameObject.activeSelf;
@@ -57,6 +57,13 @@ namespace BrawlArcano.UI {
             if(!string.IsNullOrEmpty(title))Label(i.transform,"Label",title,17,paper,dim-Vector2.one*8,Vector2.zero);
             return i;
         }
+        public static string ArenaTitle(ArenaSpec spec)=>spec.id=="island"?"Cidadela Astral":spec.name;
+        void ChangeArena(int offset){
+            int current=Array.FindIndex(data.arenas,a=>a.spec.id==session.ArenaId);
+            int index=(current+offset+data.arenas.Length)%data.arenas.Length;
+            if(session.SelectArena(data.arenas[index].spec.id))RefreshArena();
+        }
+        void RefreshArena(){if(arenaName)arenaName.text=ArenaTitle(session.Arena.Spec);}
         void BuildLobby(){
             lobby=Full(root,"Grimoire • preparação");
             var curtain=lobby.gameObject.AddComponent<Image>();curtain.color=new Color(.02f,.015f,.045f,.40f);curtain.raycastTarget=true;
@@ -64,7 +71,12 @@ namespace BrawlArcano.UI {
             ImageAt(lobby,"Livro aberto",new Vector2(1520,666),new Vector2(0,-25),Color.white,art.grimoire);
             Label(lobby,"Edition","TREINO ARCANO  •  UNITY",20,gold,new Vector2(540,34),new Vector2(0,273),title:true);
             Label(lobby,"Prepare","PREPARAR\nO DUELO",29,gold,new Vector2(280,100),new Vector2(-530,174),title:true);
-            Label(lobby,"Intro","Quatro familiares. Uma cidadela.\nEscolha seu grimório antes de entrar.",18,paper,new Vector2(280,89),new Vector2(-530,83));
+            Label(lobby,"Arena title","ESCOLHA A ARENA",15,gold,new Vector2(270,24),new Vector2(-530,111),title:true);
+            ImageAt(lobby,"Arena panel",new Vector2(282,48),new Vector2(-530,70),ink);
+            ButtonAt(lobby,"‹",new Vector2(33,42),new Vector2(-651,70),()=>ChangeArena(-1));
+            ButtonAt(lobby,"›",new Vector2(33,42),new Vector2(-409,70),()=>ChangeArena(1));
+            arenaName=Label(lobby,"Arena escolhida","",16,paper,new Vector2(198,42),new Vector2(-530,70),title:true);
+            RefreshArena();
             for(int i=0;i<data.presets.Length;i++){
                 int k=i;ButtonAt(lobby,data.presets[i].name.ToUpperInvariant(),new Vector2(230,42),new Vector2(-530,9-i*52),()=>ApplyPreset(k));
             }
@@ -73,7 +85,7 @@ namespace BrawlArcano.UI {
                 int k=i;
                 ritualFrames[i]=ButtonAt(lobby,data.ultimates[i].name,new Vector2(242,32),new Vector2(-530,-194-i*38),()=>{selectedRitual=data.ultimates[k].id;RefreshChoices();});
             }
-            var start=ButtonAt(lobby,"ENTRAR NA CIDADELA",new Vector2(286,58),new Vector2(-530,-325),()=>session.Begin((string[])loadout.Clone(),selectedRitual),art.goldPlate);
+            var start=ButtonAt(lobby,"ENTRAR NA ARENA",new Vector2(286,58),new Vector2(-530,-325),()=>session.Begin((string[])loadout.Clone(),selectedRitual),art.goldPlate);
             start.GetComponentInChildren<Text>().color=new Color(.16f,.085f,.035f);
             // Eight families, three choices each, with illustrated buttons.
             for(int row=0;row<GameData.Elements.Length;row++){
@@ -150,7 +162,7 @@ namespace BrawlArcano.UI {
             result.gameObject.SetActive(false);
         }
         void OnDestroy(){if(plainSprite)Destroy(plainSprite);}
-        public void ShowLobby(){lobby.gameObject.SetActive(true);battle.gameObject.SetActive(false);pause.gameObject.SetActive(false);result.gameObject.SetActive(false);}
+        public void ShowLobby(){RefreshArena();lobby.gameObject.SetActive(true);battle.gameObject.SetActive(false);pause.gameObject.SetActive(false);result.gameObject.SetActive(false);}
         public void ShowGame(){lobby.gameObject.SetActive(false);battle.gameObject.SetActive(true);pause.gameObject.SetActive(false);result.gameObject.SetActive(false);
             for(int i=0;i<8;i++)slotPaint[i].sprite=data.Spell(session.Local.Loadout[i]).illustration;}
         public void ShowPause(bool show)=>pause.gameObject.SetActive(show);

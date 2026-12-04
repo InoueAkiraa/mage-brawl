@@ -116,6 +116,57 @@ public sealed class TrainingSmoke {
         owner.Restore();Assert.That(root.activeSelf,Is.True);
         session.BackToLobby();yield return null;
     }
+    [UnityTest] public IEnumerator SixArenasCanBeSelectedAndStarted(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;
+        foreach(var level in s.catalog.arenas){
+            Assert.That(s.SelectArena(level.spec.id),Is.True);
+            Assert.That(s.ArenaId,Is.EqualTo(level.spec.id));yield return null;
+            Assert.That(Object.FindObjectsByType<ArenaRuntime>(FindObjectsSortMode.None).Length,Is.EqualTo(1));
+            foreach(var p in level.spec.spawns)Assert.That(s.Arena.TryFloor(p.x,p.z,0,out _),Is.True,level.spec.id+" spawn on physical floor");
+            s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);yield return new WaitForFixedUpdate();
+            Assert.That(s.Actors.Count,Is.EqualTo(4));Assert.That(s.Local.State.Alive,Is.True);
+            Assert.That(s.SelectArena("island"),Is.False,"Maps cannot change during a match");
+            s.BackToLobby();yield return null;
+        }
+    }
+    [UnityTest] public IEnumerator WoodlandTerrainAndLinkedRuins(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;s.SelectArena("forest");
+        s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);yield return new WaitForFixedUpdate();
+        var hero=s.Arena.structures.First(x=>x.spec.id=="forest_ancient_tree");
+        Assert.That(hero.HasStages,Is.True);Assert.That(hero.top.gameObject.activeSelf,Is.True);
+        s.Magic.DamageStructure(hero,hero.Hp*.30f,s.catalog.Spell("fire"),s.Local,s.Clock);
+        Assert.That(hero.DamageStage,Is.EqualTo(1));Assert.That(hero.top.gameObject.activeSelf,Is.False);
+        hero.ApplyHp(hero.spec.hp,s.Clock,Color.clear);
+        var arch=s.Arena.GetComponentInChildren<LinkedArch>();Assert.That(arch.crown.activeSelf,Is.True);
+        s.Magic.DamageStructure(arch.first,arch.first.Hp*.40f,s.catalog.Spell("fire"),s.Local,s.Clock);
+        yield return null;yield return null;
+        Assert.That(arch.crown.activeSelf,Is.False);
+        arch.first.ApplyHp(arch.first.spec.hp,s.Clock,Color.clear);yield return null;yield return null;
+        Assert.That(arch.crown.activeSelf,Is.True);
+        var tile=s.Arena.terrain.First(t=>!t.reinforced&&t.Contains(t.WorldCenter.x,t.WorldCenter.y)&&s.Arena.structures.All(st=>t.Distance(st.spec.x,st.spec.z)>.15f));
+        var p=tile.WorldCenter;Assert.That(s.Arena.TryFloor(p.x,p.y,s.Clock,out _),Is.True);
+        tile.Damage(200,s.Clock);Physics.SyncTransforms();
+        Assert.That(s.Arena.TryFloor(p.x,p.y,s.Clock,out _),Is.False);Assert.That(tile.surface.gameObject.activeSelf,Is.False);
+        tile.Restore();s.BackToLobby();yield return null;
+    }
+    [UnityTest] public IEnumerator SkyBridgeCarriesTerrainAndPhysicalDamage(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;s.SelectArena("sky");
+        s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);yield return new WaitForFixedUpdate();
+        var mover=s.Arena.platforms[0];var tile=mover.GetComponentsInChildren<TerrainTile>().First(t=>!t.reinforced&&t.Contains(t.WorldCenter.x,t.WorldCenter.y));
+        var before=tile.WorldCenter;var deco=tile.surface.transform.GetChild(0);
+        var pos=deco.position;
+        mover.Sample(3);Physics.SyncTransforms();
+        var after=tile.WorldCenter;Assert.That(Vector2.Distance(after,before),Is.GreaterThan(.5f));
+        Assert.That(Vector3.Distance(deco.position,pos),Is.GreaterThan(.5f));
+        Assert.That(s.Arena.TryFloor(after.x,after.y,s.Clock,out _),Is.True);
+        tile.Damage(200,s.Clock);Physics.SyncTransforms();
+        Assert.That(tile.collision.enabled,Is.False);Assert.That(deco.gameObject.activeInHierarchy,Is.False);
+        tile.Restore();Assert.That(tile.collision.enabled,Is.True);
+        s.BackToLobby();yield return null;
+    }
     [UnityTest] public IEnumerator ObservatoryCrownAndInlayFollowDestruction(){
         yield return SceneManager.LoadSceneAsync("Training");yield return null;
         var session=Object.FindAnyObjectByType<TrainingSession>();

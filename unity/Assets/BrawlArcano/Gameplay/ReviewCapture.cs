@@ -8,7 +8,7 @@ using BrawlArcano.Core;
 namespace BrawlArcano.Gameplay {
     /// <summary>Desktop-player review harness. Never claims a headless rendering as a screenshot.</summary>
     public sealed class ReviewCapture:MonoBehaviour {
-        [Serializable] sealed class Report{public string mode,renderer,device;public int width,height,frames;public float medianMs,p90Ms,p99Ms;public string screenshot;}
+        [Serializable] sealed class Report{public string mode,arena,renderer,device;public int width,height,frames;public float medianMs,p90Ms,p99Ms;public string screenshot;}
         [Serializable] sealed class ElementReview{public string renderer;public string[] confirmed;public string[] screenshots;}
         IEnumerator CaptureElements(TrainingSession s,string path){
             s.ReviewControlled=true;s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);s.hud.gameObject.SetActive(false);
@@ -49,6 +49,11 @@ namespace BrawlArcano.Gameplay {
             if(SystemInfo.graphicsDeviceType==UnityEngine.Rendering.GraphicsDeviceType.Null){Debug.LogError("Review requires a real graphics output (do not use -nographics).");Application.Quit(2);yield break;}
             yield return null; // wait until the scene's regular Start has initialized
             var s=GetComponent<TrainingSession>();
+            var arenaArg=args.FirstOrDefault(a=>a.StartsWith("--arena=",StringComparison.Ordinal));
+            if(arenaArg!=null&&!s.SelectArena(arenaArg.Substring(8))){Debug.LogError("Unknown review arena: "+arenaArg);Application.Quit(6);yield break;}
+            if(mode=="lobby")s.hud.ShowLobby();
+            // Element and destruction technical captures use the established Citadel target geometry.
+            if(s.ArenaId!="island"&&(mode=="elements"||mode=="destruction"||mode.StartsWith("impact-",StringComparison.Ordinal))){Debug.LogError("This review requires --arena=island");Application.Quit(6);yield break;}
             if(mode=="elements"){yield return CaptureElements(s,path);yield break;}
             bool impactMode=mode.StartsWith("impact-",StringComparison.Ordinal);
             bool arenaMode=mode=="overview"||mode=="destruction";
@@ -56,19 +61,24 @@ namespace BrawlArcano.Gameplay {
                 s.ReviewControlled=true;s.Begin(s.catalog.presets[0].spells,s.catalog.presets[0].ultimate);
                 s.cameraRig.LookAt(new Vector3(0,1.9f,0));
                 if(mode=="reference"){
-                    var feet=new Vector3(12.15f,0,8.35f);
-                    s.Arena.TryFloor(feet.x,feet.z,s.Clock,out var y);feet.y=y+.16f;
-                    s.Local.Respawn(feet);s.cameraRig.LookAt(new Vector3(0,4.2f,0));s.hud.gameObject.SetActive(false);
+                    var feet=s.ArenaId=="island"?new Vector3(12.15f,0,8.35f):s.ArenaId=="forest"?new Vector3(4,0,9.4f):
+                        s.ArenaId=="sky"?new Vector3(5.3f,0,1.2f):s.Arena.Spawn(0);
+                    if(s.Arena.TryFloor(feet.x,feet.z,s.Clock,out var y))feet.y=y+.16f;
+                    s.Local.Respawn(feet);
+                    s.cameraRig.LookAt(s.ArenaId=="forest"?new Vector3(2.0f,3.3f,-12):s.ArenaId=="sky"?new Vector3(-16,2.7f,0):new Vector3(0,s.ArenaId=="island"?4.2f:2.5f,0));
+                    s.hud.gameObject.SetActive(false);
                 }
             }
             if(arenaMode){
                 s.enabled=false;s.hud.gameObject.SetActive(false);s.cameraRig.ClearActor();
-                s.cameraRig.transform.position=new Vector3(31,26,32);
+                s.cameraRig.transform.position=s.ArenaId=="island"?new Vector3(31,26,32):new Vector3(s.Arena.Spec.radius*1.16f,s.Arena.Spec.radius*1.15f,s.Arena.Spec.radius*1.2f);
                 s.cameraRig.transform.LookAt(new Vector3(0,-.5f,0));
             }
             yield return new WaitForSecondsRealtime(3);
-            var frames=new List<float>(90);
-            for(int i=0;i<90;i++){yield return null;frames.Add(Time.unscaledDeltaTime*1000);}
+            var frameArg=args.FirstOrDefault(a=>a.StartsWith("--review-frames=",StringComparison.Ordinal));
+            int frameCount=90;if(frameArg!=null&&int.TryParse(frameArg.Substring(16),out int samples))frameCount=Mathf.Clamp(samples,20,300);
+            var frames=new List<float>(frameCount);
+            for(int i=0;i<frameCount;i++){yield return null;frames.Add(Time.unscaledDeltaTime*1000);}
             if(mode=="destruction"){
                 var tile=s.Arena.terrain.Where(t=>!t.reinforced).OrderBy(t=>Vector2.Distance((t.min+t.max)*.5f,new Vector2(15,9))).First();
                 var center=(tile.min+tile.max)*.5f;var fire=s.catalog.Spell("fire");
@@ -92,7 +102,7 @@ namespace BrawlArcano.Gameplay {
             ScreenCapture.CaptureScreenshot(path);
             for(int i=0;i<120&&!File.Exists(path);i++)yield return null;
             frames.Sort();float Percentile(float p)=>frames[Mathf.Clamp(Mathf.CeilToInt(frames.Count*p)-1,0,frames.Count-1)];
-            var report=new Report{mode=mode,renderer=SystemInfo.graphicsDeviceType.ToString(),device=SystemInfo.graphicsDeviceName,width=Screen.width,height=Screen.height,frames=frames.Count,medianMs=Percentile(.5f),p90Ms=Percentile(.9f),p99Ms=Percentile(.99f),screenshot=File.Exists(path)?path:"MISSING"};
+            var report=new Report{mode=mode,arena=s.ArenaId,renderer=SystemInfo.graphicsDeviceType.ToString(),device=SystemInfo.graphicsDeviceName,width=Screen.width,height=Screen.height,frames=frames.Count,medianMs=Percentile(.5f),p90Ms=Percentile(.9f),p99Ms=Percentile(.99f),screenshot=File.Exists(path)?path:"MISSING"};
             File.WriteAllText(Path.ChangeExtension(path,"json"),JsonUtility.ToJson(report,true));
             Debug.Log("BRAWL REVIEW "+JsonUtility.ToJson(report));
             Application.Quit(File.Exists(path)?0:3);

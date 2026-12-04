@@ -44,7 +44,7 @@ namespace BrawlArcano.World {
             var after=BoundsInRoot(model,parent);model.transform.localPosition-=new Vector3(after.center.x,after.min.y,after.center.z);
             return model;
         }
-        public static StructureView CreateStructure(StructureSpec spec,ArtCatalog art,Transform parent,bool temporary=false,bool citadel=false)
+        public static StructureView CreateStructure(StructureSpec spec,ArtCatalog art,Transform parent,bool temporary=false,bool citadel=false,string biome="")
         {
             var root=Child(spec.id+" · "+spec.kind,parent);root.transform.localPosition=new Vector3(spec.x,spec.y,spec.z);
             root.transform.localRotation=Quaternion.Euler(0,spec.ry*Mathf.Rad2Deg,0);
@@ -57,8 +57,30 @@ namespace BrawlArcano.World {
                     shard.transform.localRotation=Quaternion.Euler(0,15*(i%2),8*(i-2));
                 }
             }else{
-                string key=citadel&&spec.kind=="tower"?"hero_observatory":art.Model("damage_"+spec.kind)?"damage_"+spec.kind:spec.kind;
-                Fit(art,key,visual.transform,size);
+                bool forestTree=biome=="forest"&&(spec.kind=="tree"||spec.kind=="bigtree");
+                string key=forestTree?"lib_forest_tree_"+((spec.id[spec.id.Length-1]%2)+1):
+                    citadel&&spec.kind=="tower"?"hero_observatory":art.Model("damage_"+spec.kind)?"damage_"+spec.kind:
+                    biome=="forest"&&spec.kind=="wall"||biome=="sky"&&spec.kind=="wall"?"damage_wing_wall":spec.kind;
+                if(forestTree){
+                    // Root pivot is at the base of the actual trunk; retain the broader overhead crown.
+                    float width=spec.kind=="bigtree"?spec.h*.88f:spec.h*.64f;
+                    var model=Fit(art,key,visual.transform,new Vector3(width,size.y,width));
+                    model.transform.localPosition=new Vector3(0,model.transform.localPosition.y,0);
+                    var stump=Child("RuinBase",visual.transform);
+                    Fit(art,"lib_tree_stump_02",stump.transform,new Vector3(size.x*.94f,.37f+spec.r*.18f,size.z*.94f));
+                    // Hidden during the intact stage by the overlaid base; keep the natural cut after collapse.
+                }else{
+                    var model=Fit(art,key,visual.transform,size);
+                    if((biome=="forest"||biome=="sky")&&spec.kind!="crystal"){
+                        foreach(var r in model.GetComponentsInChildren<Renderer>(true)){
+                            var mats=r.sharedMaterials;
+                            for(int i=0;i<mats.Length;i++)if(mats[i]&&
+                                (mats[i].name.Contains("Stone")||mats[i].name.Contains("Sandstone")||mats[i].name=="Slate"))
+                                mats[i]=art.Material(biome=="forest"?"ForestMasonry":"SkyMasonry");
+                            r.sharedMaterials=mats;
+                        }
+                    }
+                }
                 if(spec.kind=="tower"){
                     var instrument=Child("Celestial instrument",visual.transform);instrument.transform.localPosition=Vector3.up*spec.h;
                     Fit(art,citadel?"hero_orrery":"tower_orrery",instrument.transform,citadel?new Vector3(6.0f,3.85f,6.0f):new Vector3(6.0f,3.05f,6.0f));
@@ -90,15 +112,21 @@ namespace BrawlArcano.World {
             var floorRoot=Child("Walkable floor",root.transform);var structuresRoot=Child("Destructible cover",root.transform);var deco=Child("Scenery (no colliders)",root.transform);
             var movers=new List<FloorMover>();var covers=new List<StructureView>();
             CitadelDressing dressing=null;
+            bool forest=spec.id=="forest",sky=spec.id=="sky";
+            var platformTiles=new List<TerrainTile>();
             if(spec.id=="island"){
                 arena.terrain=CitadelTerrain.Create(spec,art,floorRoot.transform,saveTerrain);
                 arena.terraces=CitadelTerrace.Create(art,floorRoot.transform,saveTerrain);
                 dressing=new CitadelDressing(art,arena,saveTerrain);
+            }else if(forest){
+                arena.terrain=CitadelTerrain.Create(spec,art,floorRoot.transform,saveTerrain);
             }
             else for(int i=0;i<spec.floors.Length;i++){
                 var f=spec.floors[i];var floor=Child("Floor "+i,floorRoot.transform);floor.transform.localPosition=new Vector3(f.x,f.y,f.z);floor.transform.localRotation=Quaternion.Euler(0,f.ry*Mathf.Rad2Deg,0);
                 Material mat=art.Material(spec.id=="island"?"Flagstone":spec.id=="glacier"?"Ice":spec.id=="volcano"?"Basalt":spec.id=="forest"?"Moss":"Slate");
-                if(f.shape=="cyl"){
+                if(sky&&f.shape=="cyl"){
+                    platformTiles.AddRange(CitadelTerrain.Create(spec,art,floor.transform,saveTerrain,f,i));
+                }else if(f.shape=="cyl"){
                     var mesh=Child("Surface",floor.transform);mesh.transform.localScale=new Vector3(f.r,1,f.r);
                     mesh.AddComponent<MeshFilter>().sharedMesh=art.diskMesh;mesh.AddComponent<MeshRenderer>().sharedMaterial=mat;
                     var c=mesh.AddComponent<MeshCollider>();c.sharedMesh=art.diskMesh;c.convex=f.move!=null&&f.move.period>0;
@@ -108,13 +136,28 @@ namespace BrawlArcano.World {
                 }
                 if(f.move!=null&&f.move.period>0)movers.Add(floor.AddComponent<FloorMover>());if(movers.Count>0&&movers[movers.Count-1].gameObject==floor)movers[movers.Count-1].floor=f;
             }
+            if(sky)arena.terrain=platformTiles.ToArray();
             foreach(var s in spec.structures){
                 var placed=s;
                 if(spec.id=="island"){
                     placed=JsonUtility.FromJson<StructureSpec>(JsonUtility.ToJson(s));
                     placed.y+=(s.kind=="tower"?CitadelTerrace.Top:CitadelTerrain.Height(s.x,s.z))-.04f;
                 }
-                var cover=CreateStructure(placed,art,structuresRoot.transform,citadel:spec.id=="island");
+                if(forest||sky){
+                    placed=JsonUtility.FromJson<StructureSpec>(JsonUtility.ToJson(s));
+                    if(forest)placed.y+=CitadelTerrain.HeightFor("forest",s.x,s.z)-.04f;
+                    else{
+                        // The canonical sky layout has some cover on overhanging ledges.
+                        // Fit its foundation height to the closest static platform, not a moving bridge.
+                        FloorSpec nearest=null;float best=float.MaxValue;
+                        foreach(var f in spec.floors)if(f.move==null||f.move.period<=0){
+                            float d=Vector2.Distance(new Vector2(s.x,s.z),new Vector2(f.x,f.z));
+                            if(d<best){best=d;nearest=f;}
+                        }
+                        if(nearest!=null)placed.y+=CitadelTerrain.HeightFor("sky",s.x-nearest.x,s.z-nearest.z)-.035f;
+                    }
+                }
+                var cover=CreateStructure(placed,art,structuresRoot.transform,citadel:spec.id=="island",biome:spec.id);
                 if(spec.id=="island"&&s.kind!="crystal"){
                     var foot=Child("Embedded rubble and mortar foundation",cover.visual);
                     var w=s.shape=="cyl"?s.r*2:s.w;var d=s.shape=="cyl"?s.r*2:s.d;
@@ -133,7 +176,8 @@ namespace BrawlArcano.World {
             }
             arena.structures=covers.ToArray();arena.platforms=movers.ToArray();
             if(spec.id=="island"){DressCitadel(spec,art,deco.transform,arena.terrain);dressing.Exterior(deco.transform);}
-            // Other themes use their own palette & geometry; additional set dressing is a parity gate.
+            if(forest||sky)new BiomeDressing(spec,art,arena,saveTerrain).Build(deco.transform);
+            // The remaining biomes use their own atmosphere; their richer geometry remains a separate art pass.
             return arena;
         }
         static void DressCitadel(ArenaSpec spec,ArtCatalog art,Transform parent,TerrainTile[] terrain)

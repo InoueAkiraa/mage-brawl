@@ -1,0 +1,262 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using BrawlArcano.Art;
+using BrawlArcano.Core;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace BrawlArcano.World {
+    /// <summary>Concept-specific production layouts using real CC0 kit meshes, terrain
+    /// ownership and destructible physical supports. No prop introduces an invisible collider.</summary>
+    public sealed class BiomeDressing {
+        readonly ArenaSpec spec;readonly ArtCatalog art;readonly ArenaRuntime arena;readonly Func<string,Mesh,Mesh> save;
+        readonly System.Random rng;readonly Mesh arch;
+        bool Forest=>spec.id=="forest";
+        public BiomeDressing(ArenaSpec spec,ArtCatalog art,ArenaRuntime arena,Func<string,Mesh,Mesh> save){
+            this.spec=spec;this.art=art;this.arena=arena;this.save=save;rng=new System.Random(Forest?65121:79425);arch=CitadelArch.Crown(save);
+        }
+        float Rand(float lo,float hi)=>Mathf.Lerp(lo,hi,(float)rng.NextDouble());
+        string Pick(string prefix,int count)=>prefix+(rng.Next(1,count+1)).ToString("00");
+        GameObject Group(string name,Transform parent,Vector3 position,float yaw=0){
+            var o=new GameObject(name);o.transform.SetParent(parent,false);o.transform.position=position;o.transform.rotation=Quaternion.Euler(0,yaw,0);
+            var ps=parent.lossyScale;o.transform.localScale=new Vector3(1/Mathf.Max(.001f,Mathf.Abs(ps.x)),1/Mathf.Max(.001f,Mathf.Abs(ps.y)),1/Mathf.Max(.001f,Mathf.Abs(ps.z)));return o;
+        }
+        GameObject Place(string key,Transform owner,Vector3 position,Vector3 size,float yaw=0,bool shadow=false,string replacement=null){
+            var piece=Group("Biome · "+key,owner,position,yaw);
+            var model=ArenaFactory.Fit(art,key,piece.transform,size);
+            foreach(var r in model.GetComponentsInChildren<Renderer>(true)){
+                if(!shadow)r.shadowCastingMode=ShadowCastingMode.Off;
+                if(replacement!=null){
+                    var mats=r.sharedMaterials;
+                    for(int i=0;i<mats.Length;i++)if(mats[i]&&(mats[i].name.StartsWith("Library")||mats[i].name=="Sandstone"||mats[i].name=="Slate"))mats[i]=art.Material(replacement);
+                    r.sharedMaterials=mats;
+                }
+            }
+            if(key.StartsWith("lib_"))arena.libraryPlacements++;return piece;
+        }
+        TerrainTile Owner(float x,float z,IEnumerable<TerrainTile> set=null)=>(set??arena.terrain).OrderBy(t=>t.Distance(x,z)).First();
+        Vector3 Ground(float x,float z,float offset=0)=>new Vector3(x,CitadelTerrain.HeightFor("forest",x,z)+offset,z);
+        bool NearCover(Vector3 p,float extra=.55f)=>arena.structures.Any(s=>Vector2.Distance(new Vector2(p.x,p.z),new Vector2(s.spec.x,s.spec.z))<(s.spec.shape=="cyl"?s.spec.r:Mathf.Max(s.spec.w,s.spec.d)*.5f)+extra);
+        bool NearSpawn(Vector3 p,float r)=>spec.spawns.Any(s=>Vector2.Distance(new Vector2(p.x,p.z),new Vector2(s.x,s.z))<r);
+        StructureView Cover(string id)=>arena.structures.First(s=>s.spec.id==id);
+        void Link(Transform parent,StructureView a,StructureView b,Color crystalColor) {
+            // Both top stages must be present. The arch overhead is open geometry;
+            // the two actual cover cylinders provide the collision in the play lane.
+            var u=a.transform.position;var v=b.transform.position;
+            var dir=v-u;dir.y=0;float span=dir.magnitude;
+            var center=(u+v)*.5f;center.y=Mathf.Min(u.y+a.spec.h,v.y+b.spec.h)-.1f;
+            float yaw=-Mathf.Atan2(dir.z,dir.x)*Mathf.Rad2Deg;
+            var holder=Group("Architectural link • "+a.spec.id,parent,center,yaw);
+            var crown=Group("Open voussoir vault",holder.transform,center,yaw);
+            float scale=span/5.54f;
+            crown.transform.localScale=new Vector3(scale,scale,1.15f);
+            crown.AddComponent<MeshFilter>().sharedMesh=arch;
+            var r=crown.AddComponent<MeshRenderer>();
+            r.sharedMaterials=new[]{art.Material(Forest?"ForestMasonry":"SkyMasonry"),art.Material("CitadelTrim")};
+            var linked=holder.AddComponent<LinkedArch>();linked.first=a;linked.second=b;linked.crown=crown;
+            var keystone=center+Vector3.up*(scale*2.42f);
+            var k=Place("rim_crystal",crown.transform,keystone,new Vector3(.52f,.96f,.52f),yaw);
+            // A real keystone crystal marks the arch without filling its entrance.
+            var spin=k.AddComponent<IdleOrbit>();spin.degreesPerSecond=8;
+            if(Forest){
+                Place("lib_root_cluster_01",crown.transform,center+new Vector3(0,scale*1.02f,0),new Vector3(1.15f,2.1f,.7f),yaw+25);
+                var relic=Place("rim_crystal",crown.transform,center+Vector3.up*.65f,new Vector3(.85f,1.63f,.78f),yaw);
+                relic.AddComponent<IdleOrbit>().degreesPerSecond=9;
+                foreach(var st in new[]{a,b}){
+                    var foot=st.transform.position+Vector3.forward*1.05f;
+                    Place("lib_kay_rubble_half",st.ruin?st.ruin:st.visual,foot,new Vector3(2.0f,.42f,1.55f),yaw,false,"ForestMasonry");
+                    Place("rim_crystal",st.lower?st.lower:st.visual,foot+Vector3.right*.5f+Vector3.up*.28f,new Vector3(.38f,.71f,.38f),yaw);
+                }
+            }else{
+                for(int sign=-1;sign<=1;sign+=2){
+                    var pt=center+dir.normalized*(span*.5f-.32f)*sign-Vector3.up*1.92f;
+                    Place("lib_kay_banner_thin_blue",crown.transform,pt,new Vector3(.71f,2.25f,.155f),yaw);
+                }
+            }
+        }
+        void ForestBuild(Transform backdrop){
+            foreach(var st in arena.structures){
+                if(st.spec.kind=="bigtree"||st.spec.kind=="tree"){
+                    var center=st.transform.position;float radius=st.spec.r;bool ancient=st.spec.id=="forest_ancient_tree";
+                    int amount=ancient?8:st.spec.kind=="bigtree"?3:1;
+                    for(int i=0;i<amount;i++){
+                        float a=(i+.4f)*Mathf.PI*2/amount+Rand(-.3f,.3f);
+                        var pt=center+new Vector3(Mathf.Cos(a),0,Mathf.Sin(a))*radius*.68f;
+                        pt.y=CitadelTerrain.HeightFor("forest",pt.x,pt.z)-.13f;
+                        float width=radius*(ancient?1.65f:1.25f);
+                        Place(Pick("lib_root_cluster_02_",8),st.lower?st.lower:st.visual,pt,new Vector3(width,.42f+radius*.22f,width*.8f),a*Mathf.Rad2Deg);
+                    }
+                    if(ancient){
+                        for(int i=0;i<5;i++){
+                            float a=i*Mathf.PI*2/5;
+                            var pt=center+new Vector3(Mathf.Cos(a),0,Mathf.Sin(a))*radius*1.18f;
+                            pt.y=CitadelTerrain.HeightFor("forest",pt.x,pt.z)-.07f;
+                            Place("lib_root_cluster_01",st.lower,pt,new Vector3(3.3f,1.05f,2.8f),a*Mathf.Rad2Deg);
+                        }
+                    }
+                }else if(st.spec.id.StartsWith("forest_")||st.spec.kind=="boulder"){
+                    var pos=st.transform.position;
+                    var root=st.ruin?st.ruin:st.visual;
+                    float radius=st.spec.r;
+                    Place(Pick("lib_rock_moss_set_02_",7),root,pos+new Vector3(radius*.48f,-.12f,radius*.70f),new Vector3(1.1f,.39f,1.1f),Rand(0,360));
+                    Place(Pick("lib_fern_02_",4),root,pos+new Vector3(-radius*.57f,-.05f,radius*.51f),new Vector3(.85f,.74f,.86f),Rand(0,360));
+                }
+            }
+            Link(backdrop,Cover("forest_gate_l"),Cover("forest_gate_r"),new Color(.4f,1,.8f));
+            var mushroomMesh=Fungi(save);
+            // Glints of filtered sunlight on the open ceremonial court, not a screen overlay.
+            var beam=CanopyBeam(save);
+            for(int i=0;i<5;i++){
+                var basePt=new Vector3(5.0f+i*2.2f,.16f,-11.3f+i*.72f);
+                var skyPt=basePt+new Vector3(-5.5f,14.5f,8.5f);
+                var ray=Group("Filtered sunlight through canopy",backdrop,skyPt);
+                var dv=basePt-skyPt;ray.transform.rotation=Quaternion.FromToRotation(Vector3.down,dv.normalized);
+                ray.transform.localScale=new Vector3(1.3f+i*.18f,dv.magnitude,1.4f+i*.15f);
+                ray.AddComponent<MeshFilter>().sharedMesh=beam;
+                var ren=ray.AddComponent<MeshRenderer>();ren.sharedMaterial=art.Material("CanopyShaft");ren.shadowCastingMode=ShadowCastingMode.Off;ren.receiveShadows=false;
+            }
+            for(int i=0;i<48;i++){
+                float a=i*Mathf.PI*2/48+Rand(-.08f,.08f);float r=Rand(7.0f,12.5f);
+                var p=Ground(Mathf.Cos(a)*r,Mathf.Sin(a)*r,.025f);
+                if(NearCover(p,.3f)||Mathf.Min(Mathf.Abs(p.x),Mathf.Abs(p.z))<2.2f)continue;
+                float w=Rand(.33f,.65f);
+                Place(i%8==0?Pick("lib_fern_02_",4):Pick("lib_grass_medium_02_",5),Owner(p.x,p.z).surface.transform,p,new Vector3(w,w*.66f,w),Rand(0,360));
+            }
+            // Ground cover follows the same terrain owners and collapses with its soil.
+            for(int i=0;i<175;i++){
+                float a=Rand(0,Mathf.PI*2);float r=Rand(11,39);
+                var p=Ground(Mathf.Cos(a)*r,Mathf.Sin(a)*r,-.032f);
+                if(NearSpawn(p,2.9f)||NearCover(p,.22f))continue;
+                var owner=Owner(p.x,p.z).surface.transform;float scale=Rand(.66f,1.45f);
+                string key=i%5==0?Pick("lib_fern_02_",4):i%3==0?Pick("lib_grass_medium_02_",5):Pick("lib_grass_medium_01_",17);
+                Place(key,owner,p,new Vector3(scale,scale*Rand(.45f,.76f),scale),Rand(0,360));
+                if(i%7==0){
+                    var rock=p+new Vector3(.42f,0,-.36f);
+                    Place(Pick("lib_rock_moss_set_02_",7),owner,rock,new Vector3(scale*.84f,.25f,scale*.72f),Rand(0,360));
+                }
+                if(i%8==0){
+                    var g=Group("Amber woodland fungi",owner,p+new Vector3(.46f,.07f,.55f),Rand(0,360));g.transform.localScale=Vector3.one*Rand(.72f,1.25f);
+                    g.AddComponent<MeshFilter>().sharedMesh=mushroomMesh;g.AddComponent<MeshRenderer>().sharedMaterials=new[]{art.Material("MushroomStem"),art.Material("MushroomCap"),art.Material("MushroomGills")};
+                }
+            }
+            // Broken ruin blocks around the ritual court, flush with the physical floor.
+            for(int i=0;i<32;i++){
+                float a=i*Mathf.PI/16+Rand(-.07f,.07f),r=Rand(13.5f,15.6f);
+                var p=Ground(Mathf.Cos(a)*r,Mathf.Sin(a)*r,-.05f);
+                if(NearCover(p,1.25f)||NearSpawn(p,3)||Mathf.Min(Mathf.Abs(p.x),Mathf.Abs(p.z))<3.0f)continue;
+                Place(i%3==0?"lib_kay_floor_tile_small_broken_A":"lib_kay_rubble_half",Owner(p.x,p.z).surface.transform,p,new Vector3(Rand(1.1f,2.0f),Rand(.19f,.42f),Rand(.55f,1.12f)),a*Mathf.Rad2Deg, false,"ForestMasonry");
+            }
+            // Distant banks beyond the playable boundary ground the forest in land, rather than a floating disc.
+            for(int i=0;i<14;i++){
+                float a=i*Mathf.PI*2/14;var p=new Vector3(Mathf.Cos(a)*46,-3.4f,Mathf.Sin(a)*46);
+                Place("sky_rock",backdrop,p-Vector3.up*6,new Vector3(19,9.4f,18),a*Mathf.Rad2Deg, false,"ForestEarth");
+                Place("lib_rock_face_02",backdrop,p-Vector3.up*2,new Vector3(15.0f,5.3f,5.0f),a*Mathf.Rad2Deg, false,"ForestEarth");
+            }
+        }
+        void SkyBuild(Transform backdrop){
+            var floors=arena.transform.Find("Walkable floor");
+            for(int i=0;i<spec.floors.Length;i++){
+                var f=spec.floors[i];var root=floors.Find("Floor "+i);
+                var sectors=root.GetComponentsInChildren<TerrainTile>();bool moving=f.move!=null&&f.move.period>0;
+                float radius=f.r;int count=moving?4:8;
+                for(int j=0;j<count;j++){
+                    float a=j*Mathf.PI*2/count+.10f;var d=new Vector3(Mathf.Cos(a),0,Mathf.Sin(a));
+                    var rim=root.TransformPoint(d*(radius-.34f));
+                    var owner=Owner(rim.x,rim.z,sectors).surface.transform;
+                    // Foundation band hugs the cliff beneath the physically walkable stone.
+                    var basePt=root.TransformPoint(d*(radius-.11f)+Vector3.down*1.15f);
+                    Place("lib_kay_floor_foundation_front",owner,basePt,new Vector3(radius*1.08f,.82f,.92f),90-a*Mathf.Rad2Deg,false,"SkyMasonry");
+                    var cliff=root.TransformPoint(d*(radius-.55f)+Vector3.down*(moving?4.4f:7.5f));
+                    Place("lib_rock_face_02",owner,cliff,new Vector3(radius*(moving?1.06f:.83f),moving?4.0f:6.65f,1.5f),90-a*Mathf.Rad2Deg,false,"SkyCliff");
+                    if(!moving&&j%2==0){
+                        var p=root.TransformPoint(d*(radius-.23f)-Vector3.up*2.05f);
+                        Place(Pick("lib_root_cluster_02_",8),owner,p,new Vector3(1.22f,2.0f,.55f),90-a*Mathf.Rad2Deg);
+                    }
+                    var ground=root.TransformPoint(d*(radius-1.02f)+Vector3.up*(CitadelTerrain.HeightFor("sky",d.x*(radius-1.02f),d.z*(radius-1.02f))+.021f));
+                    if(!NearSpawn(ground,2.1f)&&!NearCover(ground,.45f))Place(Pick("lib_grass_medium_02_",5),owner,ground,new Vector3(.5f,.42f,.55f),Rand(0,360));
+                }
+                if(moving){
+                    for(int sign=-1;sign<=1;sign+=2){
+                        var side=new Vector3(-f.z,0,f.x).normalized*sign;
+                        var p=root.position+side*(radius-.25f)-Vector3.up*2.15f;
+                        var own=Owner(p.x,p.z,sectors).surface.transform;
+                        var ring=Place("tower_orrery",own,p,new Vector3(2.1f,2.0f,2.1f),0);
+                        ring.AddComponent<IdleOrbit>().degreesPerSecond=sign*9;
+                    }
+                }
+            }
+            // Every static cover is attached to its nearest static foundation, including
+            // canonical columns perched outside the old disc radius. Their non-walkable
+            // ledge is drawn under the base, and collapsing the sector removes the cover.
+            var staticSectors=arena.terrain.Where(t=>!t.GetComponentInParent<FloorMover>()).ToArray();
+            foreach(var st in arena.structures){
+                var p=st.transform.position;var owner=Owner(p.x,p.z,staticSectors);
+                st.transform.SetParent(owner.surface.transform,true);
+                float w=st.spec.shape=="cyl"?st.spec.r*2:st.spec.w;
+                if(!owner.Contains(p.x,p.z)){
+                    Place("sky_rock",owner.surface.transform,p-Vector3.up*2.6f,new Vector3(w+1.4f,2.52f,w+1.4f),Rand(0,360),false,"SkyCliff");
+                    Place("lib_kay_floor_foundation_corner",owner.surface.transform,p-Vector3.up*.54f,new Vector3(w+.55f,.53f,w+.55f),0,false,"SkyMasonry");
+                }
+            }
+            Link(backdrop,Cover("s13"),Cover("s14"),Color.cyan);
+            for(int i=0;i<4;i++)Link(backdrop,Cover("sky_gate_"+i+"_l"),Cover("sky_gate_"+i+"_r"),Color.cyan);
+            // Secondary islands at many heights, with physically coherent ruin silhouettes.
+            for(int i=0;i<10;i++){
+                float a=i*Mathf.PI*2/10+Rand(-.23f,.23f),rad=Rand(49,78);
+                var p=new Vector3(Mathf.Cos(a)*rad,i%3==0?Rand(13,22):Rand(-8,9),Mathf.Sin(a)*rad);
+                float size=Rand(11,17);
+                Place("sky_rock",backdrop,p-Vector3.up*(size*1.05f),new Vector3(size,size*1.05f,size*.82f),a*Mathf.Rad2Deg,false,"SkyCliff");
+                Place("lib_rock_face_02",backdrop,p+new Vector3(-Mathf.Cos(a)*size*.35f,-size*.72f,-Mathf.Sin(a)*size*.35f),new Vector3(size*.78f,size*.70f,1.6f),a*Mathf.Rad2Deg+90,false,"SkyCliff");
+                var lead=Group("Distant ancient vault",backdrop,p,a*Mathf.Rad2Deg+45);
+                float height=Rand(4.0f,6.8f),scale=Rand(.89f,1.36f);
+                for(int j=-1;j<=1;j+=2){
+                    var pt=lead.transform.TransformPoint(Vector3.right*(j*2.77f*scale));
+                    Place("lib_kay_pillar_decorated",lead.transform,pt,new Vector3(1.42f,height,1.35f),a*Mathf.Rad2Deg,false,"SkyMasonry");
+                }
+                if(i%3!=0){
+                    var vault=Group("Distant open arch",lead.transform,p+Vector3.up*height,lead.transform.eulerAngles.y);
+                    vault.transform.localScale=new Vector3(scale,scale,1);
+                    vault.AddComponent<MeshFilter>().sharedMesh=arch;var ren=vault.AddComponent<MeshRenderer>();
+                    ren.sharedMaterials=new[]{art.Material("SkyMasonry"),art.Material("CitadelTrim")};ren.shadowCastingMode=ShadowCastingMode.Off;
+                }
+            }
+        }
+        public void Build(Transform backdrop){if(Forest)ForestBuild(backdrop);else SkyBuild(backdrop);}
+        static Mesh CanopyBeam(Func<string,Mesh,Mesh> save){
+            var v=new List<Vector3>();var uv=new List<Vector2>();var indices=new List<int>();
+            for(int i=0;i<3;i++){
+                float a=i*Mathf.PI/3;var x=new Vector3(Mathf.Cos(a),0,Mathf.Sin(a));
+                int n=v.Count;v.AddRange(new[]{-x*.15f,x*.15f,-Vector3.up+x*.85f,-Vector3.up-x*.85f});
+                uv.AddRange(new[]{new Vector2(0,0),new Vector2(1,0),new Vector2(1,1),new Vector2(0,1)});
+                indices.AddRange(new[]{n,n+1,n+2,n,n+2,n+3});
+            }
+            var m=new Mesh{name="Crossed soft canopy sunbeam"};m.SetVertices(v);m.SetUVs(0,uv);m.SetTriangles(indices,0);m.RecalculateNormals();m.RecalculateBounds();
+            return save("forest_canopy_lightshaft",m);
+        }
+        static Mesh Fungi(Func<string,Mesh,Mesh> save){
+            var vertices=new List<Vector3>();var uv=new List<Vector2>();var ids=new[]{new List<int>(),new List<int>(),new List<int>()};
+            void RingShape(Vector3 pos,float scale,(float r,float y)[] profile,int mat,float phase){
+                const int sides=11;int start=vertices.Count;
+                for(int i=0;i<profile.Length;i++)for(int j=0;j<sides;j++){
+                    float a=(float)j/sides*Mathf.PI*2,rad=profile[i].r*scale*(1+.06f*Mathf.Sin(a*3+phase));
+                    vertices.Add(pos+new Vector3(Mathf.Cos(a)*rad+profile[i].y*scale*.12f,profile[i].y*scale,Mathf.Sin(a)*rad));
+                    uv.Add(new Vector2(j/(float)sides,i/(float)(profile.Length-1)));
+                }
+                for(int i=0;i<profile.Length-1;i++)for(int j=0;j<sides;j++){
+                    int a=start+i*sides+j,b=start+i*sides+(j+1)%sides,c=a+sides,d=b+sides;
+                    ids[mat].AddRange(new[]{a,c,b,b,c,d});
+                }
+            }
+            for(int i=0;i<5;i++){
+                float a=i*2.39996f,sc=1-i*.11f;var p=new Vector3(Mathf.Cos(a)*i*.12f,0,Mathf.Sin(a)*i*.12f);
+                RingShape(p,sc,new[]{(.055f,0f),(.085f,.19f),(.059f,.40f),(.048f,.58f)},0,a);
+                RingShape(p,sc,new[]{(.051f,.53f),(.24f,.57f),(.31f,.61f)},2,a);
+                RingShape(p,sc,new[]{(.31f,.61f),(.27f,.695f),(.18f,.76f),(.014f,.805f)},1,a);
+            }
+            var m=new Mesh{name="Woodland foxfire mushrooms"};m.SetVertices(vertices);m.SetUVs(0,uv);m.subMeshCount=3;
+            for(int i=0;i<3;i++)m.SetTriangles(ids[i],i);m.RecalculateNormals();m.RecalculateTangents();m.RecalculateBounds();
+            return save("forest_fungi",m);
+        }
+    }
+}

@@ -178,6 +178,13 @@ def prepare():
                 if row.get("original_project_dependency"):
                     records[-1]["original_project_dependencies"]=[row["original_project_dependency"]]
                     records[-1]["output_license"]="LicenseRef-Original-Project with CC0 inputs"
+        # Biome scans/vegetation and sky panoramas (derived from verified CC0 sources).
+        biome=ROOT/"tools/unity_pipeline/third_party/biome-library"
+        for manifest_name in ("model-manifest.json","texture-manifest.json"):
+            for row in read(biome/manifest_name):
+                add(biome/row["file"],row["file"],row["license"],row["provider"]+" | "+row["source"],row["sha256"])
+                records[-1].update({k:v for k,v in row.items() if k not in ("file","sha256","source","license")})
+                records[-1]["upstream_url"]=row["source"]
         # Import only known original artwork and OFL fonts, not arbitrary addons or caches.
         for folder,dest in [("spells","SpellArt"),("hud","HudArt"),("grimoire","Grimoire")]:
             for p in sorted((ROOT/"client/assets/art"/folder).iterdir()):

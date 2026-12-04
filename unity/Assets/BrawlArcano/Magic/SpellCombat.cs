@@ -143,7 +143,8 @@ namespace BrawlArcano.Magic {
             if(spell.spec.structure<=0||arena.terrain.Length==0)return;
             if(direct!=null)DamageTerrain(direct,spell.spec.structure*.8f,spell,owner,now,p);
             float reach=Mathf.Max(1,radius);
-            if(p.y>CitadelTerrain.Height(p.x,p.z)+1.4f+reach*.30f)return;
+            float surface=arena.TryFloor(p.x,p.z,now,out var h)?h:0;
+            if(p.y>surface+1.4f+reach*.30f)return;
             foreach(var tile in arena.terrain){
                 if(tile==direct||!tile.Alive||tile.reinforced)continue;
                 float d=tile.Distance(p.x,p.z);if(d>reach)continue;

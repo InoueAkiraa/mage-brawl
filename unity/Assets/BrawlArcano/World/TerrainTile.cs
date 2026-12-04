@@ -14,7 +14,8 @@ namespace BrawlArcano.World {
         public Vector2 min,max;
         public Vector2[] boundary;
         public float radius;
-        public bool reinforced;
+        public bool reinforced,localCoordinates;
+        public Vector2 WorldCenter{get {var c=(min+max)*.5f;if(!localCoordinates)return c;var p=transform.TransformPoint(new Vector3(c.x,0,c.y));return new Vector2(p.x,p.z);}}
         public float Hp{get;private set;}=160;
         public float DownAt{get;private set;}
         public int DamageStage{get;private set;}
@@ -23,7 +24,9 @@ namespace BrawlArcano.World {
         static float EdgeDistance(Vector2 p,Vector2 a,Vector2 b){
             var d=b-a;return Vector2.Distance(p,a+d*Mathf.Clamp01(Vector2.Dot(p-a,d)/Mathf.Max(.00001f,d.sqrMagnitude)));
         }
-        public bool Contains(float x,float z){
+        Vector2 Local(float x,float z){if(!localCoordinates)return new Vector2(x,z);var p=transform.InverseTransformPoint(new Vector3(x,transform.position.y,z));return new Vector2(p.x,p.z);}
+        public bool Contains(float x,float z){var p=Local(x,z);return ContainsLocal(p.x,p.y);}
+        bool ContainsLocal(float x,float z){
             if(x<min.x-.002f||x>max.x+.002f||z<min.y-.002f||z>max.y+.002f)return false;
             bool inside=false;var p=new Vector2(x,z);
             for(int i=0,j=boundary.Length-1;i<boundary.Length;j=i++){
@@ -34,8 +37,8 @@ namespace BrawlArcano.World {
             return inside;
         }
         public float Distance(float x,float z){
-            if(Contains(x,z))return 0;
-            float best=float.MaxValue;var p=new Vector2(x,z);
+            var p=Local(x,z);if(ContainsLocal(p.x,p.y))return 0;
+            float best=float.MaxValue;
             for(int i=0;i<boundary.Length;i++)best=Mathf.Min(best,EdgeDistance(p,boundary[i],boundary[(i+1)%boundary.Length]));
             return best;
         }
