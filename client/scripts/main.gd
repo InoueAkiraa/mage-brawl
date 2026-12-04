@@ -34,6 +34,9 @@ func _ready() -> void:
 	menu = Menu.new()
 	menu_layer.add_child(menu)
 	menu.join_requested.connect(func(url, n, mode): Net.join(url, n, mode))
+	menu.exit_requested.connect(func(): get_tree().quit())
+	menu.motion_changed.connect(func(paused): game.cam.menu_orbit_paused = paused)
+	game.cam.menu_orbit_paused = menu.preferences.reduced_motion
 	game.hud.leave_pressed.connect(_leave)
 
 	Net.connected.connect(_on_connected)
@@ -58,8 +61,10 @@ func _ready() -> void:
 	if args.has("screenshot"):
 		_schedule_screenshot(args.screenshot, float(args.get("after", "8")))
 	if args.has("nomenu"):
+		menu.set_menu_active(false)
 		menu_layer.visible = false      # arena preview: the orbiting camera only
 	if args.has("showcase"):
+		menu.set_menu_active(false)
 		menu_layer.visible = false
 		_showcase(args.showcase)
 
@@ -72,6 +77,7 @@ func _print_fps() -> void:
 
 
 func _on_connected() -> void:
+	menu.set_menu_active(false)
 	menu_layer.visible = false
 	game.start_online()
 	if args.has("arena"):
@@ -85,6 +91,7 @@ func _on_connected() -> void:
 func _on_disconnected(reason: String) -> void:
 	game.stop_online()
 	menu_layer.visible = true
+	menu.set_menu_active(true)
 	menu.show_error("Desconectado: %s" % reason)
 
 
@@ -92,6 +99,7 @@ func _leave() -> void:
 	Net.leave()
 	game.stop_online()
 	menu_layer.visible = true
+	menu.set_menu_active(true)
 	menu.reset()
 
 

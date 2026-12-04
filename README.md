@@ -10,7 +10,7 @@ A arena é uma ilha flutuante. Você vence causando dano ou jogando o adversári
 
 ## Estúdio artístico — Cidadela Arcana
 
-A Ilha Flutuante é a primeira arena integralmente reformulada: modelos Blender GLB, materiais PBR com pinturas originais, céu pintado, cajado em primeira pessoa, magos articulados, efeitos elementais e áudio local. Os demais mapas têm modelos de estruturas próprios e mantêm seu mood. A geometria/regras do servidor permanecem as mesmas. Menu base refinado, com integração exata do MenuKit pendente do pacote.
+A Ilha Flutuante é a primeira arena integralmente reformulada: modelos Blender GLB, materiais PBR com pinturas originais, céu pintado, cajado em primeira pessoa, magos articulados, efeitos elementais e áudio local. Os demais mapas têm modelos de estruturas próprios e mantêm seu mood. A geometria/regras do servidor permanecem as mesmas. Menu com a logo e efeitos originais do MenuKit, preferências de movimento/qualidade/áudio e fluxo multiplayer preservado.
 
 - [Art Bible](docs/ART_BIBLE.md) — linguagem visual, paleta e orçamentos.
 - [Auditoria do projeto](docs/PROJECT_AUDIT.md) — base, escopo e revisão.

@@ -104,5 +104,6 @@ def main():
         run(['godot','--headless','--path','client','--editor','--import','--quit'],timeout=300)
         run(['godot','--headless','--path','client','res://tests/art_regression.tscn'],timeout=120)
         run(['godot','--headless','--path','client','res://tests/art_extended_regression.tscn'],timeout=120)
+        run(['godot','--headless','--path','client','res://tests/menu_kit_regression.tscn'],timeout=120)
         run(['npm','--prefix','server','run','typecheck'],timeout=120)
 if __name__=='__main__':main()

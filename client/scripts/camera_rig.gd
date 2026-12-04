@@ -23,6 +23,7 @@ var first_person := false
 var yaw := 0.0
 var pitch := 0.0
 
+var menu_orbit_paused := false
 var _orbit := 0.0
 var _t := 0.0
 var _focus := Vector3.ZERO
@@ -105,7 +106,8 @@ func _process(dt: float) -> void:
 		_follow(dt)
 	else:
 		fov = FOLLOW_FOV
-		_orbit += dt * 0.08
+		if not menu_orbit_paused:
+			_orbit += dt * 0.08
 		global_position = Vector3(cos(_orbit) * 46.0, 24.0, sin(_orbit) * 46.0)
 		look_at(Vector3(0, 0, 0), Vector3.UP)
 		_focus = Vector3.ZERO

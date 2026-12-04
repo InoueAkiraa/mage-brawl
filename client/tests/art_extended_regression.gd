@@ -95,8 +95,10 @@ func _run() -> void:
 	check(not menu.join_button.disabled and menu.status.text.is_empty(), "Menu reset changed")
 	Data.set_loadout(original)
 	Data.save_loadout()
+	menu.set_menu_active(false)
+	await get_tree().create_timer(0.15).timeout # allow native stopped SFX playback to drain
 	menu.queue_free()
-	await get_tree().process_frame
+	await get_tree().create_timer(0.10).timeout
 	CitadelArt.clear_cache()
 	ArcaneVfx.clear_cache()
 	print("EXTENDED ART REGRESSION ", "PASS" if failures.is_empty() else "FAIL", " failures=", failures.size())
