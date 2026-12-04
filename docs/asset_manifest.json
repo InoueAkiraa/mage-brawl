@@ -568,8 +568,8 @@
     },
     {
       "path": "textures/flagstone_albedo.png",
-      "bytes": 1687936,
-      "sha256": "570df75cd20c026809ff7d7859a9fb4069bb72e25a0339f7d30a336c8a72009c",
+      "bytes": 1640375,
+      "sha256": "137a53e5519113d98803af860bd98c0e277daa6bc95a5164239bfd098e9deca3",
       "origin": "Original AI-assisted painted source, processed locally into game-ready maps",
       "license": "LicenseRef-Original-Project",
       "source_art": "tools/art_pipeline/source/painted/flagstone.png",
@@ -581,8 +581,8 @@
     },
     {
       "path": "textures/flagstone_normal.png",
-      "bytes": 1495671,
-      "sha256": "619064472743d1e34e518d1d5c7fe06b0d6e3784d6e4dd256f3e201fe2d3807b",
+      "bytes": 1743636,
+      "sha256": "6a454dd43d73d75541dc142a7604d3e228264fe6a67468b57351cbb147b0945b",
       "origin": "Original AI-assisted painted source, processed locally into game-ready maps",
       "license": "LicenseRef-Original-Project",
       "source_art": "tools/art_pipeline/source/painted/flagstone.png",
@@ -594,8 +594,8 @@
     },
     {
       "path": "textures/flagstone_roughness.png",
-      "bytes": 247926,
-      "sha256": "ffef6482f421d5f0d24528dc35d0ab81f94a61858613b16eb5658824be447e54",
+      "bytes": 275838,
+      "sha256": "be13b95d398c676aca61ff2c25e3ddde65821fec2c57a186eb427a38472e44db",
       "origin": "Original AI-assisted painted source, processed locally into game-ready maps",
       "license": "LicenseRef-Original-Project",
       "source_art": "tools/art_pipeline/source/painted/flagstone.png",
