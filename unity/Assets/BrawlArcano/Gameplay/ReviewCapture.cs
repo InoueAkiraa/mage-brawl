@@ -19,9 +19,14 @@ namespace BrawlArcano.Gameplay {
             var s=GetComponent<TrainingSession>();
             bool impactMode=mode.StartsWith("impact-",StringComparison.Ordinal);
             bool arenaMode=mode=="overview"||mode=="destruction";
-            if(mode=="combat"||impactMode||mode=="destruction"){
+            if(mode=="combat"||mode=="reference"||impactMode||mode=="destruction"){
                 s.ReviewControlled=true;s.Begin(s.catalog.presets[0].spells,s.catalog.presets[0].ultimate);
                 s.cameraRig.LookAt(new Vector3(0,1.9f,0));
+                if(mode=="reference"){
+                    var feet=new Vector3(10.8f,0,9.1f);
+                    s.Arena.TryFloor(feet.x,feet.z,s.Clock,out var y);feet.y=y+.16f;
+                    s.Local.Respawn(feet);s.cameraRig.LookAt(new Vector3(0,3.8f,0));s.hud.gameObject.SetActive(false);
+                }
             }
             if(arenaMode){
                 s.enabled=false;s.hud.gameObject.SetActive(false);s.cameraRig.ClearActor();

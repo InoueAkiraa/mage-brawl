@@ -6,6 +6,8 @@ namespace BrawlArcano.World {
         public StructureView[] structures;
         public FloorMover[] platforms;
         public TerrainTile[] terrain=System.Array.Empty<TerrainTile>();
+        public Collider[] terraces=System.Array.Empty<Collider>();
+        public int libraryPlacements;
         public ArenaSpec Spec {get;private set;}
         public readonly List<StructureView> Cover=new List<StructureView>();
         public void Initialize(ArenaSpec spec){
@@ -15,7 +17,12 @@ namespace BrawlArcano.World {
         public void Sample(float clock){foreach(var p in platforms)p.Sample(clock);}
         public bool TryFloor(float x,float z,float now,out float y){
             if(terrain.Length==0)return ArenaMath.TryFloor(Spec,x,z,now,out y);
-            foreach(var t in terrain)if(t.TryHeight(x,z,out y))return true;
+            foreach(var t in terrain)if(t.TryHeight(x,z,out y)){
+                // The observatory podium shares the protected core footprint.
+                if(x*x+z*z<CitadelTerrace.Radius*CitadelTerrace.Radius)
+                    foreach(var c in terraces)if(c&&c.Raycast(new Ray(new Vector3(x,20,z),Vector3.down),out var hit,40))y=Mathf.Max(y,hit.point.y);
+                return true;
+            }
             y=0;return false;
         }
         public Vector3 Spawn(int index){var p=Spec.spawns[index%Spec.spawns.Length];return new Vector3(p.x,TryFloor(p.x,p.z,0,out var y)?y+.16f:p.y,p.z);}

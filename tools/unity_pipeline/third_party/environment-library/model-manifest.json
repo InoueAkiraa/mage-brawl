@@ -1,0 +1,1104 @@
+[
+  {
+    "key": "lib_rock_moss_set_01_01",
+    "file": "Models/lib_rock_moss_set_01_01.fbx",
+    "sha256": "3343c2147d851c74c2db6afdf3591a757a63743ca6d184b8abfe7cde0d2146aa",
+    "source": "https://polyhaven.com/a/rock_moss_set_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryRock01",
+    "source_triangles": 11000,
+    "triangles": 1100,
+    "dimensions_m": [
+      2.23763,
+      3.3688,
+      1.4727
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_rock_moss_set_01_02",
+    "file": "Models/lib_rock_moss_set_01_02.fbx",
+    "sha256": "13883666bda73b73fbb30cf008e05aae01b0f806b479b0f27f2dcf2f6866a1ed",
+    "source": "https://polyhaven.com/a/rock_moss_set_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryRock01",
+    "source_triangles": 10996,
+    "triangles": 1100,
+    "dimensions_m": [
+      2.65538,
+      3.26372,
+      1.26199
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_rock_moss_set_01_03",
+    "file": "Models/lib_rock_moss_set_01_03.fbx",
+    "sha256": "71b6f8336ba26a1bd4f24990718d98448886760aaab4f46167417d1e3699b5cf",
+    "source": "https://polyhaven.com/a/rock_moss_set_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryRock01",
+    "source_triangles": 5000,
+    "triangles": 1099,
+    "dimensions_m": [
+      2.10858,
+      2.07959,
+      1.09969
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_rock_moss_set_01_04",
+    "file": "Models/lib_rock_moss_set_01_04.fbx",
+    "sha256": "1ae8f8db558b395b4dc5a268d922267ad66e86b8d9b8ef141ef48905acdd9145",
+    "source": "https://polyhaven.com/a/rock_moss_set_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryRock01",
+    "source_triangles": 10589,
+    "triangles": 1100,
+    "dimensions_m": [
+      2.12763,
+      1.96474,
+      1.76832
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_rock_moss_set_01_05",
+    "file": "Models/lib_rock_moss_set_01_05.fbx",
+    "sha256": "0bd1a93aab240462fef22388a6a73dde4f7ff38a2c8ad2d2c727a461b5cf497a",
+    "source": "https://polyhaven.com/a/rock_moss_set_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryRock01",
+    "source_triangles": 16548,
+    "triangles": 1099,
+    "dimensions_m": [
+      1.81732,
+      2.99866,
+      1.20545
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_rock_moss_set_01_06",
+    "file": "Models/lib_rock_moss_set_01_06.fbx",
+    "sha256": "3ffad710c64e39ec69898f9191912aa2fe3063f08c881c9e6cd9b7175dd4b538",
+    "source": "https://polyhaven.com/a/rock_moss_set_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryRock01",
+    "source_triangles": 8994,
+    "triangles": 1099,
+    "dimensions_m": [
+      2.12598,
+      2.7573,
+      1.26185
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_rock_moss_set_02_01",
+    "file": "Models/lib_rock_moss_set_02_01.fbx",
+    "sha256": "a6b595e263e85525f11f1ca8945af7f468a41b54f9d58c277fc2c57d27fe2b54",
+    "source": "https://polyhaven.com/a/rock_moss_set_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryRock02",
+    "source_triangles": 9826,
+    "triangles": 1099,
+    "dimensions_m": [
+      1.69301,
+      1.21515,
+      0.74479
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_rock_moss_set_02_02",
+    "file": "Models/lib_rock_moss_set_02_02.fbx",
+    "sha256": "0810370865e6bf402eb0118b2b1510908a035de3f82890e405a8f124bc66a441",
+    "source": "https://polyhaven.com/a/rock_moss_set_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryRock02",
+    "source_triangles": 8000,
+    "triangles": 1099,
+    "dimensions_m": [
+      1.20633,
+      0.98365,
+      0.52867
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_rock_moss_set_02_03",
+    "file": "Models/lib_rock_moss_set_02_03.fbx",
+    "sha256": "b1ae5d329d535109898d74d3f751349498688013ef0d393fde29cbb24ee26fb0",
+    "source": "https://polyhaven.com/a/rock_moss_set_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryRock02",
+    "source_triangles": 7894,
+    "triangles": 1100,
+    "dimensions_m": [
+      1.62893,
+      1.01147,
+      0.60985
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_rock_moss_set_02_04",
+    "file": "Models/lib_rock_moss_set_02_04.fbx",
+    "sha256": "a8cc0d04f3d41d8e18ec8d6c969f1dd9d5528a7f63355300f4a97790f94b0077",
+    "source": "https://polyhaven.com/a/rock_moss_set_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryRock02",
+    "source_triangles": 8000,
+    "triangles": 1100,
+    "dimensions_m": [
+      2.20292,
+      1.55164,
+      0.76845
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_rock_moss_set_02_05",
+    "file": "Models/lib_rock_moss_set_02_05.fbx",
+    "sha256": "f0f057e230adb18120fbb296a1a62f7cc4b5340a91ea6fc24ac5ad1edb23deff",
+    "source": "https://polyhaven.com/a/rock_moss_set_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryRock02",
+    "source_triangles": 8000,
+    "triangles": 1099,
+    "dimensions_m": [
+      1.9537,
+      1.52888,
+      1.31052
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_rock_moss_set_02_06",
+    "file": "Models/lib_rock_moss_set_02_06.fbx",
+    "sha256": "b251256b6ddd7c5f08d38ee65d677515e6ee01d6084856dd1a3c17cd0e0f0393",
+    "source": "https://polyhaven.com/a/rock_moss_set_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryRock02",
+    "source_triangles": 7999,
+    "triangles": 1100,
+    "dimensions_m": [
+      1.57955,
+      1.44346,
+      0.73601
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_rock_moss_set_02_07",
+    "file": "Models/lib_rock_moss_set_02_07.fbx",
+    "sha256": "b8ac6341096795d2d12bef1303e531c775034b5d4e7d7b00a58ec303c771e3ef",
+    "source": "https://polyhaven.com/a/rock_moss_set_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryRock02",
+    "source_triangles": 7928,
+    "triangles": 1100,
+    "dimensions_m": [
+      2.09143,
+      1.13828,
+      1.25643
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_root_cluster_01",
+    "file": "Models/lib_root_cluster_01.fbx",
+    "sha256": "18963533445874bad57eef38aa1656df4cb69573595f6d7dd006abd84a7a944d",
+    "source": "https://polyhaven.com/a/root_cluster_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryRoot01",
+    "source_triangles": 225261,
+    "triangles": 3199,
+    "dimensions_m": [
+      4.12271,
+      2.68278,
+      1.50928
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_root_cluster_02_01",
+    "file": "Models/lib_root_cluster_02_01.fbx",
+    "sha256": "eb4d746f67752ad9441cdcf6aae5347ec8e825199c1a8a2822ca540c76d268a8",
+    "source": "https://polyhaven.com/a/root_cluster_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryRoot02",
+    "source_triangles": 213939,
+    "triangles": 850,
+    "dimensions_m": [
+      1.45356,
+      2.2792,
+      0.19307
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_root_cluster_02_02",
+    "file": "Models/lib_root_cluster_02_02.fbx",
+    "sha256": "6758cb2a287b8ae52570b9c9d3b737163a9012ea69125604f0617365ff214cf7",
+    "source": "https://polyhaven.com/a/root_cluster_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryRoot02",
+    "source_triangles": 18147,
+    "triangles": 850,
+    "dimensions_m": [
+      0.32712,
+      0.78152,
+      0.08892
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_root_cluster_02_03",
+    "file": "Models/lib_root_cluster_02_03.fbx",
+    "sha256": "d7fd8ffc763bbba8350c03b84626a0fa9fb050a3e4f9f127bf7ee57d58116a0c",
+    "source": "https://polyhaven.com/a/root_cluster_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryRoot02",
+    "source_triangles": 5958,
+    "triangles": 850,
+    "dimensions_m": [
+      0.23595,
+      0.38921,
+      0.05652
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_root_cluster_02_04",
+    "file": "Models/lib_root_cluster_02_04.fbx",
+    "sha256": "bf1af39c1cb148312034535e34a060dc9d766c796f473b61af5c9853ed557cea",
+    "source": "https://polyhaven.com/a/root_cluster_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryRoot02",
+    "source_triangles": 30754,
+    "triangles": 850,
+    "dimensions_m": [
+      0.31309,
+      0.97655,
+      0.11511
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_root_cluster_02_05",
+    "file": "Models/lib_root_cluster_02_05.fbx",
+    "sha256": "b15c89e2aad4596e714ad8ccd50f70156f02f115a335d35934bfa1abea344a66",
+    "source": "https://polyhaven.com/a/root_cluster_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryRoot02",
+    "source_triangles": 10635,
+    "triangles": 849,
+    "dimensions_m": [
+      0.29995,
+      0.40046,
+      0.05939
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_root_cluster_02_06",
+    "file": "Models/lib_root_cluster_02_06.fbx",
+    "sha256": "aab5defd131fb1ae1af3f9cebdcafc4c5fa5b723ddc593032547d4e8b1fd4566",
+    "source": "https://polyhaven.com/a/root_cluster_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryRoot02",
+    "source_triangles": 37478,
+    "triangles": 849,
+    "dimensions_m": [
+      0.32928,
+      1.25011,
+      0.13851
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_root_cluster_02_07",
+    "file": "Models/lib_root_cluster_02_07.fbx",
+    "sha256": "737a2301518c20bc95125bff7860bbf519a394f897613752b94a588d0c73be27",
+    "source": "https://polyhaven.com/a/root_cluster_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryRoot02",
+    "source_triangles": 12514,
+    "triangles": 850,
+    "dimensions_m": [
+      0.26956,
+      0.67662,
+      0.05818
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_root_cluster_02_08",
+    "file": "Models/lib_root_cluster_02_08.fbx",
+    "sha256": "1f258460d6b619971faa37e866b14e61d37e0977a5178944d24f331ff24c9f92",
+    "source": "https://polyhaven.com/a/root_cluster_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryRoot02",
+    "source_triangles": 10216,
+    "triangles": 849,
+    "dimensions_m": [
+      0.27483,
+      0.4475,
+      0.08578
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_gothic_statue",
+    "file": "Models/lib_gothic_statue.fbx",
+    "sha256": "abd289d6d2e87133e14e4be0df5b47ac37604a0b5fee6e839224dcc718bb86c9",
+    "source": "https://polyhaven.com/a/gothic_statue",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryStatue",
+    "source_triangles": 27739,
+    "triangles": 4499,
+    "dimensions_m": [
+      1.47746,
+      1.56376,
+      1.7399
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_rock_face_02",
+    "file": "Models/lib_rock_face_02.fbx",
+    "sha256": "f06fd256fe0c0ae488f49e95ce46bd7a54047a70184fce8cd60ad8a755c1ba1f",
+    "source": "https://polyhaven.com/a/rock_face_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryEscarpment",
+    "source_triangles": 29566,
+    "triangles": 3799,
+    "dimensions_m": [
+      2.7112,
+      2.1267,
+      2.47197
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_stone_01",
+    "file": "Models/lib_stone_01.fbx",
+    "sha256": "67ab8d02b3ae3665d757321c68d25fabedcf03685f5055e4727b4ceaa7a0a0c1",
+    "source": "https://polyhaven.com/a/stone_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryStone",
+    "source_triangles": 53520,
+    "triangles": 900,
+    "dimensions_m": [
+      0.14686,
+      0.08906,
+      0.0718
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_fern_02_01",
+    "file": "Models/lib_fern_02_01.fbx",
+    "sha256": "d8b7f81dc5813b8eede6105f66fff4f9dc35a5cef9352016b219b2e0504c7501",
+    "source": "https://polyhaven.com/a/fern_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryFern",
+    "source_triangles": 784,
+    "triangles": 650,
+    "dimensions_m": [
+      0.55194,
+      0.61342,
+      0.2868
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_fern_02_02",
+    "file": "Models/lib_fern_02_02.fbx",
+    "sha256": "98246fa258659d5b793afcbbbad0b6cd33fd97144a66d7c7fc14dfee16e3cd03",
+    "source": "https://polyhaven.com/a/fern_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryFern",
+    "source_triangles": 2384,
+    "triangles": 649,
+    "dimensions_m": [
+      0.98975,
+      0.89369,
+      0.42769
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_fern_02_03",
+    "file": "Models/lib_fern_02_03.fbx",
+    "sha256": "ea7527438b3d8a534de38d1060d8e05f63ff06e4c90ce29dff3124ffa013100d",
+    "source": "https://polyhaven.com/a/fern_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryFern",
+    "source_triangles": 2248,
+    "triangles": 650,
+    "dimensions_m": [
+      0.87433,
+      0.76523,
+      0.34902
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_fern_02_04",
+    "file": "Models/lib_fern_02_04.fbx",
+    "sha256": "aa89351ef2c4ed8d1f1eaa995fb4f4035f4c5af379c04010fd15584694827e2f",
+    "source": "https://polyhaven.com/a/fern_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryFern",
+    "source_triangles": 816,
+    "triangles": 649,
+    "dimensions_m": [
+      0.57278,
+      0.59328,
+      0.21309
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_coastal_cliff_02",
+    "file": "Models/lib_coastal_cliff_02.fbx",
+    "sha256": "599a027b5512bed44edba9f64ea8ec80fd192b740d03f5c5d9abbbf72a537184",
+    "source": "https://polyhaven.com/a/coastal_cliff_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryCliff",
+    "source_triangles": 943284,
+    "triangles": 4799,
+    "dimensions_m": [
+      40.92761,
+      8.64772,
+      10.05321
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_planter_pot_clay",
+    "file": "Models/lib_planter_pot_clay.fbx",
+    "sha256": "64921d338a215f7d4221b70c2ba14a7c5e1b0df7faaceb64dea8f6de44c8a7d1",
+    "source": "https://polyhaven.com/a/planter_pot_clay",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "LibraryPlanter",
+    "source_triangles": 3080,
+    "triangles": 1100,
+    "dimensions_m": [
+      0.266,
+      0.26346,
+      0.22187
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_kay_wall_arched",
+    "file": "Models/lib_kay_wall_arched.fbx",
+    "sha256": "963b8f3d8950af853a0c117e9ae443f7a98c32d4c2ff77d44d4dad4f88cf1f4c",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "material": "LibraryMasonry",
+    "source_triangles": 724,
+    "triangles": 740,
+    "dimensions_m": [
+      4.0,
+      1.0,
+      4.0
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_kay_wall_broken",
+    "file": "Models/lib_kay_wall_broken.fbx",
+    "sha256": "12a194878d904421a3a8323800eb71fe7729842421f09c5e3349dc989ad220ed",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "material": "LibraryMasonry",
+    "source_triangles": 784,
+    "triangles": 842,
+    "dimensions_m": [
+      4.0,
+      1.0,
+      4.0
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_kay_wall_cracked",
+    "file": "Models/lib_kay_wall_cracked.fbx",
+    "sha256": "3e286c4632a9926e84924489347ddfc7715fa18ce1f2b8939418efe2a7ac1623",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "material": "LibraryMasonry",
+    "source_triangles": 2010,
+    "triangles": 3202,
+    "dimensions_m": [
+      4.0,
+      1.25939,
+      4.0
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_kay_wall_archedwindow_gated",
+    "file": "Models/lib_kay_wall_archedwindow_gated.fbx",
+    "sha256": "e7511f2facd6e97bdd4631a8c1fd93f7c4f21850f3d8243566b7f9ae5500eb36",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "material": "LibraryMasonry",
+    "source_triangles": 732,
+    "triangles": 748,
+    "dimensions_m": [
+      4.0,
+      1.0,
+      4.0
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_kay_wall_pillar",
+    "file": "Models/lib_kay_wall_pillar.fbx",
+    "sha256": "dd6ef6022190ca2c9338eee32d217f65c04c588c05f2851ff0590acd78560efb",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "material": "LibraryMasonry",
+    "source_triangles": 540,
+    "triangles": 556,
+    "dimensions_m": [
+      4.0,
+      1.5,
+      4.0
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_kay_pillar",
+    "file": "Models/lib_kay_pillar.fbx",
+    "sha256": "7e188ccdf37fae4103f689e86a3c176f006b6a424e40343e618efd0781b5c168",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "material": "LibraryMasonry",
+    "source_triangles": 136,
+    "triangles": 136,
+    "dimensions_m": [
+      1.5,
+      1.5,
+      4.0
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_kay_pillar_decorated",
+    "file": "Models/lib_kay_pillar_decorated.fbx",
+    "sha256": "d33f011b524716786e4813cac7013030105896816585957afa45c2f60502c1fd",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "material": "LibraryMasonry",
+    "source_triangles": 761,
+    "triangles": 981,
+    "dimensions_m": [
+      2.232,
+      1.71016,
+      4.0
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_kay_column",
+    "file": "Models/lib_kay_column.fbx",
+    "sha256": "65b44b73819d8a38ca4e7c2dd5fd316756f44b01a86daec331d01b84bbd18519",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "material": "LibraryMasonry",
+    "source_triangles": 44,
+    "triangles": 44,
+    "dimensions_m": [
+      0.7,
+      0.7,
+      1.4
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_kay_stairs_wide",
+    "file": "Models/lib_kay_stairs_wide.fbx",
+    "sha256": "18e2f21ad1cb850cddd6739f4bf80a06d4afd1c399bff69a0c96994feef03ea5",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "material": "LibraryMasonry",
+    "source_triangles": 358,
+    "triangles": 358,
+    "dimensions_m": [
+      7.0,
+      4.0,
+      5.1
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_kay_stairs_narrow",
+    "file": "Models/lib_kay_stairs_narrow.fbx",
+    "sha256": "4d1ff85044ad663fe4c5906e1cdad76cdf644c5ed7b06ffa964382bfd6cfe037",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "material": "LibraryMasonry",
+    "source_triangles": 358,
+    "triangles": 358,
+    "dimensions_m": [
+      4.0,
+      4.0,
+      5.1
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_kay_floor_foundation_front",
+    "file": "Models/lib_kay_floor_foundation_front.fbx",
+    "sha256": "5f848bc597dc1bedd84fca7a1ab026c788f2a098406217435be057ce0580614a",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "material": "LibraryMossWall",
+    "source_triangles": 123,
+    "triangles": 123,
+    "dimensions_m": [
+      2.0,
+      2.1,
+      2.0
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_kay_floor_foundation_corner",
+    "file": "Models/lib_kay_floor_foundation_corner.fbx",
+    "sha256": "bfc1f71df0e692970becc5bd0c3d409f82e1637837fedf5060b86772a537cca2",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "material": "LibraryMossWall",
+    "source_triangles": 202,
+    "triangles": 202,
+    "dimensions_m": [
+      2.1,
+      2.1,
+      2.0
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_kay_floor_foundation_front_and_sides",
+    "file": "Models/lib_kay_floor_foundation_front_and_sides.fbx",
+    "sha256": "01dec7359a26b3cccf7c5e0ef5b4b6e9eb579252f33003852911d854cec746c2",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "material": "LibraryMossWall",
+    "source_triangles": 281,
+    "triangles": 281,
+    "dimensions_m": [
+      2.2,
+      2.1,
+      2.0
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_kay_rubble_large",
+    "file": "Models/lib_kay_rubble_large.fbx",
+    "sha256": "829aa95b71d23b0c1c3e552642b435b8f85a472413051e31dc4e1ac84eb1410d",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "material": "LibraryMasonry",
+    "source_triangles": 788,
+    "triangles": 1312,
+    "dimensions_m": [
+      8.12927,
+      3.18311,
+      3.49609
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_kay_rubble_half",
+    "file": "Models/lib_kay_rubble_half.fbx",
+    "sha256": "d285c49a388eab10dde5c2fc623a67d7557c0e4133fdc299d180324ed581bdd0",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "material": "LibraryMasonry",
+    "source_triangles": 390,
+    "triangles": 647,
+    "dimensions_m": [
+      3.99965,
+      3.0,
+      3.5
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_kay_barrier",
+    "file": "Models/lib_kay_barrier.fbx",
+    "sha256": "aa4811bd29556a02d0a572380d4a559ed85bd35d9559d2f23a312d6856568433",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "material": "LibraryMasonry",
+    "source_triangles": 90,
+    "triangles": 90,
+    "dimensions_m": [
+      4.0,
+      0.5,
+      1.1
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_kay_barrier_corner",
+    "file": "Models/lib_kay_barrier_corner.fbx",
+    "sha256": "de3c4885dee5ff93d7abecc6312c4fc357127ef01c8da252c5cf9fea1d36939a",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "material": "LibraryMasonry",
+    "source_triangles": 128,
+    "triangles": 128,
+    "dimensions_m": [
+      2.39497,
+      2.39497,
+      1.4
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_kay_floor_tile_small_broken_A",
+    "file": "Models/lib_kay_floor_tile_small_broken_A.fbx",
+    "sha256": "dc90ef61c9860e4a400219b4083ef2fa5232a3679ccfa5632cb319132e25fe49",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "material": "LibraryMasonry",
+    "source_triangles": 94,
+    "triangles": 100,
+    "dimensions_m": [
+      2.0,
+      2.0,
+      0.15
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_kay_floor_tile_small_broken_B",
+    "file": "Models/lib_kay_floor_tile_small_broken_B.fbx",
+    "sha256": "24de49c734133cb62dd16d5f0c33a089a26eb110f9dc859ebbb169b6619a11f1",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "material": "LibraryMasonry",
+    "source_triangles": 76,
+    "triangles": 76,
+    "dimensions_m": [
+      2.0,
+      2.0,
+      0.15
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_kay_banner_patternC_blue",
+    "file": "Models/lib_kay_banner_patternC_blue.fbx",
+    "sha256": "8850418bdddee822ad92edf12a46cc187a14e929fc19da989cf632a0c59b79b2",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "material": "LibraryKayAtlas",
+    "source_triangles": 97,
+    "triangles": 97,
+    "dimensions_m": [
+      1.5,
+      0.31189,
+      3.19608
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_kay_banner_patternA_blue",
+    "file": "Models/lib_kay_banner_patternA_blue.fbx",
+    "sha256": "146daea5a1ecd0c6dd73b0fa210421debe04d96c4a99b8112e5cbe1395cb2b23",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "material": "LibraryKayAtlas",
+    "source_triangles": 110,
+    "triangles": 110,
+    "dimensions_m": [
+      1.5,
+      0.31189,
+      3.19608
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_kay_banner_thin_blue",
+    "file": "Models/lib_kay_banner_thin_blue.fbx",
+    "sha256": "e16252344b89e86c73cb5d6129f8b84945288ac7b10702f6dd6d21de6a7412c9",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "material": "LibraryKayAtlas",
+    "source_triangles": 83,
+    "triangles": 83,
+    "dimensions_m": [
+      1.1,
+      0.36231,
+      3.17113
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_kay_torch_mounted",
+    "file": "Models/lib_kay_torch_mounted.fbx",
+    "sha256": "187df4f6659f36c915327f8701bbe53c4c2d0e5e00cb57b606f0cc2f175af308",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "material": "LibraryKayAtlas",
+    "source_triangles": 278,
+    "triangles": 278,
+    "dimensions_m": [
+      0.55028,
+      0.61584,
+      1.06247
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_kay_candle_triple",
+    "file": "Models/lib_kay_candle_triple.fbx",
+    "sha256": "aaeaf313bb11d22311057d72ad8892cd38da75c520639a61266f0833d1a45e92",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "material": "LibraryKayAtlas",
+    "source_triangles": 198,
+    "triangles": 198,
+    "dimensions_m": [
+      0.50118,
+      0.38992,
+      0.87298
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_kay_bottle_A_green",
+    "file": "Models/lib_kay_bottle_A_green.fbx",
+    "sha256": "f6e40f42ebaede9518031b48e4d495d870e34ca96fd553a96d514ca1fcf22185",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "material": "LibraryKayAtlas",
+    "source_triangles": 144,
+    "triangles": 144,
+    "dimensions_m": [
+      0.36841,
+      0.36841,
+      0.88571
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_kay_chest",
+    "file": "Models/lib_kay_chest.fbx",
+    "sha256": "803d2b47c72fe549f16ddcbe1bfbba14bcbb9707df6dbeba86d6bd9c6785d43b",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "material": "LibraryKayAtlas",
+    "source_triangles": 728,
+    "triangles": 728,
+    "dimensions_m": [
+      1.7,
+      1.4458,
+      1.3
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  },
+  {
+    "key": "lib_kay_barrel_small",
+    "file": "Models/lib_kay_barrel_small.fbx",
+    "sha256": "feab22f4a1a54e9e05344297b588fae4988332423eaeb200973ea0a5a9787593",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "material": "LibraryKayAtlas",
+    "source_triangles": 207,
+    "triangles": 207,
+    "dimensions_m": [
+      1.00136,
+      1.00136,
+      1.01766
+    ],
+    "uv": true,
+    "degenerate_triangles": 0,
+    "normals_finite": true
+  }
+]

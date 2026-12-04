@@ -133,6 +133,28 @@ namespace BrawlArcano.EditorTools {
                 else{m.DisableKeyword("_EMISSION");m.SetColor("_EmissionColor",Color.black);}
                 m.enableInstancing=true;EditorUtility.SetDirty(m);materials.Add(new MaterialEntry{key=key,material=m});
             }
+            void LibraryLit(string key,string map,string tint,float bump=.55f){
+                Lit(key,tint,map);
+                var m=materials.Last().material;
+                m.SetFloat("_BumpScale",bump);
+                var ao=Load<Texture2D>(Generated+"Textures/"+map+"_occlusion.png");
+                m.SetTexture("_OcclusionMap",ao);m.SetFloat("_OcclusionStrength",.68f);m.EnableKeyword("_OCCLUSIONMAP");
+                EditorUtility.SetDirty(m);
+            }
+            LibraryLit("LibraryRock01","library_rock01","#eee2d5");
+            LibraryLit("LibraryRock02","library_rock02","#e7dfd5");
+            LibraryLit("LibraryRoot01","library_root01","#ebdcc8");
+            LibraryLit("LibraryRoot02","library_root02","#e3d2b4");
+            LibraryLit("LibraryStatue","library_statue","#e2cbb8",.62f);
+            LibraryLit("LibraryEscarpment","library_escarpment","#d4c3bc");
+            LibraryLit("LibraryCliff","library_cliff","#d8c4bd");
+            LibraryLit("LibraryStone","library_stone","#d6c4b9");
+            LibraryLit("LibraryFern","library_fern","#c9c789",.45f);
+            LibraryLit("LibraryPlanter","library_planter","#e1c6a1");
+            LibraryLit("LibraryMasonry","library_masonry","#e1d1c5",.64f);
+            LibraryLit("LibraryMossWall","library_mosswall","#d6c9b6",.65f);
+            LibraryLit("LibraryRockSurface","library_rocksurface","#c8b9ba",.70f);
+            LibraryLit("LibraryKayAtlas","library_kayatlas","#e5d2b7",.0f);
             Lit("Sandstone","#dcd4d4","sandstone");Lit("StoneLight","#faefe3","sandstone");Lit("StoneDark","#abadb8","sandstone");
             Lit("CitadelPaving","#dfd4cf","citadel_paving");Lit("CitadelPavingWarm","#edcfb7","citadel_paving");Lit("Mortar","#92816e","sandstone");Lit("CitadelRock","#9290a0","slate");Lit("CitadelMoss","#a8ad75","moss");
             Lit("Slate","#c4c7d6","slate");Lit("Flagstone","#e5d8d0","flagstone");Lit("Bronze","#ffffff","bronze",.65f);
@@ -223,12 +245,12 @@ namespace BrawlArcano.EditorTools {
             AssetDatabase.SaveAssets();AssetDatabase.Refresh();
             Inspect();Debug.Log("BRAWL UNITY FOUNDATION GENERATED — 24 spells / 6 arena prefabs / original familiar / Training scene");
         }
-        [Serializable] sealed class Inspection{public int spells,arenas,models,structures,rigBones,terrainSectors,reinforcedSectors,stagedStructures;public string scene;}
+        [Serializable] sealed class Inspection{public int spells,arenas,models,structures,rigBones,terrainSectors,reinforcedSectors,stagedStructures,libraryModels,libraryPlacements,terraceColliders,citadelRenderers;public long citadelTriangles;public string scene;}
         [MenuItem("Brawl Arcano/Inspect Foundation")]
         public static void Inspect(){
             var data=Load<GameCatalog>(Baked+"Data/GameCatalog.asset");var art=Load<ArtCatalog>(Baked+"Data/ArtCatalog.asset");
             GameData.Validate(data.Book);
-            int structures=0,terrainSectors=0,reinforcedSectors=0,stagedStructures=0;
+            int structures=0,terrainSectors=0,reinforcedSectors=0,stagedStructures=0,libraryPlacements=0,terraceColliders=0,citadelRenderers=0;long citadelTriangles=0;
             foreach(var a in data.arenas){
                 GameData.Validate(a.spec);var ar=a.prefab.GetComponent<ArenaRuntime>();
                 if(!ar||ar.structures.Length!=a.spec.structures.Length)throw new InvalidOperationException("Invalid prefab "+a.spec.id);
@@ -236,12 +258,18 @@ namespace BrawlArcano.EditorTools {
                 structures+=ar.structures.Length;
                 stagedStructures+=ar.structures.Count(st=>st.HasStages);
                 terrainSectors+=ar.terrain.Length;reinforcedSectors+=ar.terrain.Count(t=>t.reinforced);
+                if(a.spec.id=="island"){
+                    libraryPlacements=ar.libraryPlacements;terraceColliders=ar.terraces.Length;
+                    citadelRenderers=ar.GetComponentsInChildren<Renderer>(true).Length;
+                    foreach(var mf in ar.GetComponentsInChildren<MeshFilter>(true))
+                        if(mf.sharedMesh)for(int i=0;i<mf.sharedMesh.subMeshCount;i++)citadelTriangles+=(long)mf.sharedMesh.GetIndexCount(i)/3;
+                }
                 foreach(var t in ar.terrain)if(!t.collision||!t.surface||t.stages.Length!=3||t.stages.Any(m=>!m))throw new InvalidOperationException("Invalid terrain sector "+t.name);
             }
             var actor=Load<GameObject>(Baked+"Prefabs/ArcaneFamiliar.prefab");
             var skin=actor.GetComponentInChildren<SkinnedMeshRenderer>();if(!skin||skin.bones.Length<17)throw new InvalidOperationException("Familiar skin/rig missing");
             if(!File.Exists(ScenePath))throw new FileNotFoundException(ScenePath);
-            var results=new Inspection{spells=data.spells.Length,arenas=data.arenas.Length,models=art.models.Length,structures=structures,rigBones=skin.bones.Length,terrainSectors=terrainSectors,reinforcedSectors=reinforcedSectors,stagedStructures=stagedStructures,scene=ScenePath};
+            var results=new Inspection{spells=data.spells.Length,arenas=data.arenas.Length,models=art.models.Length,structures=structures,rigBones=skin.bones.Length,terrainSectors=terrainSectors,reinforcedSectors=reinforcedSectors,stagedStructures=stagedStructures,libraryModels=art.models.Count(m=>m.key.StartsWith("lib_")),libraryPlacements=libraryPlacements,terraceColliders=terraceColliders,citadelRenderers=citadelRenderers,citadelTriangles=citadelTriangles,scene=ScenePath};
             var output=Path.Combine(Directory.GetParent(Application.dataPath).Parent.FullName,"art-review/unity-migration");Directory.CreateDirectory(output);
             File.WriteAllText(Path.Combine(output,"unity-inspection.json"),JsonUtility.ToJson(results,true));
             Debug.Log("BRAWL INSPECT "+JsonUtility.ToJson(results));

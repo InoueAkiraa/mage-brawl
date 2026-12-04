@@ -60,7 +60,7 @@ namespace BrawlArcano.World {
                 Fit(art,art.Model("damage_"+spec.kind)?"damage_"+spec.kind:spec.kind,visual.transform,size);
                 if(spec.kind=="tower"){
                     var instrument=Child("Celestial instrument",visual.transform);instrument.transform.localPosition=Vector3.up*spec.h;
-                    Fit(art,"tower_orrery",instrument.transform,new Vector3(4.9f,2.7f,4.9f));instrument.AddComponent<IdleOrbit>().degreesPerSecond=7;
+                    Fit(art,"tower_orrery",instrument.transform,new Vector3(6.0f,3.05f,6.0f));instrument.AddComponent<IdleOrbit>().degreesPerSecond=7;
                 }
             }
             Collider collider;
@@ -86,7 +86,12 @@ namespace BrawlArcano.World {
             var root=new GameObject("Arena · "+spec.name);var arena=root.AddComponent<ArenaRuntime>();
             var floorRoot=Child("Walkable floor",root.transform);var structuresRoot=Child("Destructible cover",root.transform);var deco=Child("Scenery (no colliders)",root.transform);
             var movers=new List<FloorMover>();var covers=new List<StructureView>();
-            if(spec.id=="island")arena.terrain=CitadelTerrain.Create(spec,art,floorRoot.transform,saveTerrain);
+            CitadelDressing dressing=null;
+            if(spec.id=="island"){
+                arena.terrain=CitadelTerrain.Create(spec,art,floorRoot.transform,saveTerrain);
+                arena.terraces=CitadelTerrace.Create(art,floorRoot.transform,saveTerrain);
+                dressing=new CitadelDressing(art,arena,saveTerrain);
+            }
             else for(int i=0;i<spec.floors.Length;i++){
                 var f=spec.floors[i];var floor=Child("Floor "+i,floorRoot.transform);floor.transform.localPosition=new Vector3(f.x,f.y,f.z);floor.transform.localRotation=Quaternion.Euler(0,f.ry*Mathf.Rad2Deg,0);
                 Material mat=art.Material(spec.id=="island"?"Flagstone":spec.id=="glacier"?"Ice":spec.id=="volcano"?"Basalt":spec.id=="forest"?"Moss":"Slate");
@@ -104,7 +109,7 @@ namespace BrawlArcano.World {
                 var placed=s;
                 if(spec.id=="island"){
                     placed=JsonUtility.FromJson<StructureSpec>(JsonUtility.ToJson(s));
-                    placed.y+=CitadelTerrain.Height(s.x,s.z)-.04f;
+                    placed.y+=(s.kind=="tower"?CitadelTerrace.Top:CitadelTerrain.Height(s.x,s.z))-.04f;
                 }
                 var cover=CreateStructure(placed,art,structuresRoot.transform);
                 if(spec.id=="island"&&s.kind!="crystal"){
@@ -120,10 +125,11 @@ namespace BrawlArcano.World {
                     if(cover.ruin==null)cover.ruin=foot.transform;
                     else foot.transform.SetParent(cover.ruin,true);
                 }
+                if(dressing!=null)dressing.Structure(cover);
                 covers.Add(cover);
             }
             arena.structures=covers.ToArray();arena.platforms=movers.ToArray();
-            if(spec.id=="island")DressCitadel(spec,art,deco.transform,arena.terrain);
+            if(spec.id=="island"){DressCitadel(spec,art,deco.transform,arena.terrain);dressing.Exterior(deco.transform);}
             // Other themes use their own palette & geometry; additional set dressing is a parity gate.
             return arena;
         }
@@ -139,7 +145,7 @@ namespace BrawlArcano.World {
                 var p=Child("Rim marker "+i,parent);p.transform.localPosition=new Vector3(Mathf.Sin(a)*31.8f,CitadelTerrain.Height(Mathf.Sin(a)*31.8f,Mathf.Cos(a)*31.8f),Mathf.Cos(a)*31.8f);p.transform.localRotation=Quaternion.Euler(0,a*Mathf.Rad2Deg,0);
                 Fit(art,i%3==0?"rim_crystal":"rim_post",p.transform,new Vector3(.6f,i%3==0?1.35f:.85f,.6f));
                 foreach(var t in terrain)if(t.Contains(p.transform.position.x,p.transform.position.z)){p.transform.SetParent(t.surface.transform,true);break;}
-                if(i%2==0){var vine=Child("Hanging ivy "+i,parent);vine.transform.localPosition=p.transform.localPosition+Vector3.down*4.5f;Fit(art,"hanging_vine",vine.transform,new Vector3(1.5f,4.5f,.6f));vine.transform.SetParent(p.transform,true);}
+
             }
             for(int i=0;i<12;i++){
                 float a=i*Mathf.PI*2/12+.16f;float rad=55+(float)rng.NextDouble()*38;

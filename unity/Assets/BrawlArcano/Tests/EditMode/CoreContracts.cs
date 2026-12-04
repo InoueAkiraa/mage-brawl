@@ -16,6 +16,12 @@ public sealed class CoreContracts {
         Assert.That(citadel.structures.Count(st=>st.spec.id.StartsWith("observatory_")),Is.EqualTo(12),"Unity-specific architectural expansion");
         Assert.That(citadel.structures.Length,Is.EqualTo(49));
         Assert.That(citadel.terrain.Length,Is.GreaterThan(100));
+        Assert.That(citadel.terraces.Length,Is.EqualTo(4));
+        Assert.That(citadel.libraryPlacements,Is.GreaterThan(100));
+        var art=AssetDatabase.LoadAssetAtPath<BrawlArcano.Art.ArtCatalog>(ProjectBuilder.Baked+"Data/ArtCatalog.asset");
+        Assert.That(art.models.Count(m=>m.key.StartsWith("lib_")),Is.EqualTo(58));
+        foreach(var obj in citadel.GetComponentsInChildren<Transform>(true).Where(t=>t.name.StartsWith("Library · ")))
+            Assert.That(obj.GetComponentsInChildren<Collider>(true).Length,Is.EqualTo(0),"Dressing must not hide collision");
         Assert.That(citadel.terrain.Count(t=>t.reinforced),Is.GreaterThanOrEqualTo(16));
         foreach(var spawn in c.Arena("island").spec.spawns)Assert.That(citadel.terrain.Any(t=>t.reinforced&&t.Contains(spawn.x,spawn.z)),Is.True);
         foreach(var a in c.arenas){GameData.Validate(a.spec);foreach(var st in a.prefab.GetComponent<ArenaRuntime>().structures){Assert.That(st.collision,Is.Not.Null);Assert.That(st.visual,Is.Not.Null);}}

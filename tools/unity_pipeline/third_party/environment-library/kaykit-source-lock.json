@@ -1,0 +1,120 @@
+{
+  "repo": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+  "commit": "b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07",
+  "author": "Kay Lousberg",
+  "license": "CC0-1.0",
+  "files": [
+    {
+      "file": "addons/kaykit_dungeon_remastered/Assets/gltf/wall_arched.gltf.glb",
+      "sha256": "916a7d81b8d6ebddb069440a0f9ecb14c9c2a1e5cd7769acf2218d630bd56cb8"
+    },
+    {
+      "file": "addons/kaykit_dungeon_remastered/Assets/gltf/wall_broken.gltf.glb",
+      "sha256": "ee7598ef2b88aaeb7b61e46d5f1da1a059de3860b080b38b7a507ca2f461302c"
+    },
+    {
+      "file": "addons/kaykit_dungeon_remastered/Assets/gltf/wall_cracked.gltf.glb",
+      "sha256": "344fb9a709a51b7f04131fded75a5ad38e829d74fcf1784d848f3df0703f804c"
+    },
+    {
+      "file": "addons/kaykit_dungeon_remastered/Assets/gltf/wall_archedwindow_gated.gltf.glb",
+      "sha256": "4edf28602a00b2666a9044322eeae170fe1dd606dfae7846ecda357f1b9eb266"
+    },
+    {
+      "file": "addons/kaykit_dungeon_remastered/Assets/gltf/wall_pillar.gltf.glb",
+      "sha256": "f85030386f9f183bbc03a0817a1967a40758f24828295ed2a1c88d4c004eb5eb"
+    },
+    {
+      "file": "addons/kaykit_dungeon_remastered/Assets/gltf/pillar.gltf.glb",
+      "sha256": "e31da496461921475384c62ce761cd23924892bd6f32aeea68bd913545caee33"
+    },
+    {
+      "file": "addons/kaykit_dungeon_remastered/Assets/gltf/pillar_decorated.gltf.glb",
+      "sha256": "eecf7d454a1b6767a113e2490cb1536134abea0b57329a50cf2250d3ed8e2f65"
+    },
+    {
+      "file": "addons/kaykit_dungeon_remastered/Assets/gltf/column.gltf.glb",
+      "sha256": "761adf0fcc1a86ab1c42740b7a8ad340d73982f94257e7892b2c7998f98c304e"
+    },
+    {
+      "file": "addons/kaykit_dungeon_remastered/Assets/gltf/stairs_wide.gltf.glb",
+      "sha256": "f3301f11a6bb6d9e64fbe625fbc2f0b61ba4f7e1de1ceba348d53c93325d4754"
+    },
+    {
+      "file": "addons/kaykit_dungeon_remastered/Assets/gltf/stairs_narrow.gltf.glb",
+      "sha256": "eded1b8c0347216ef82a9bf56f680bb2063fd6ff56e06b3516a380b1ccb622a8"
+    },
+    {
+      "file": "addons/kaykit_dungeon_remastered/Assets/gltf/floor_foundation_front.gltf.glb",
+      "sha256": "06e985c0fb17d4ffa69c2a057aef362d304df30f5711a32c3960e5d2fd56eed1"
+    },
+    {
+      "file": "addons/kaykit_dungeon_remastered/Assets/gltf/floor_foundation_corner.gltf.glb",
+      "sha256": "30eea50f41b2859b0dd5707e5ff0dd039ce81ad9f42824dae40f958f8336cbf4"
+    },
+    {
+      "file": "addons/kaykit_dungeon_remastered/Assets/gltf/floor_foundation_front_and_sides.gltf.glb",
+      "sha256": "8a1bf932d7e5c317c87ae6262c6cc8540f41dcdb163cfee525bc77669d72b1b1"
+    },
+    {
+      "file": "addons/kaykit_dungeon_remastered/Assets/gltf/rubble_large.gltf.glb",
+      "sha256": "0292da1b5788a5a52b616d5d27d3270c676a5fbf9e921b6dd3dc30364d355b54"
+    },
+    {
+      "file": "addons/kaykit_dungeon_remastered/Assets/gltf/rubble_half.gltf.glb",
+      "sha256": "7514ccbda643c13d5a782579e4f01ee6402eec5519590d3f048d396cdaedec24"
+    },
+    {
+      "file": "addons/kaykit_dungeon_remastered/Assets/gltf/barrier.gltf.glb",
+      "sha256": "2c6a1b89de1c87778c7ae9afc17fa9eabc4aa4148f3b8748f062b5c8ec7f6c00"
+    },
+    {
+      "file": "addons/kaykit_dungeon_remastered/Assets/gltf/barrier_corner.gltf.glb",
+      "sha256": "b78a21661f4acd0d76176cf0dc11fcfc3f5bd8a2de72d251f1551497aa78598c"
+    },
+    {
+      "file": "addons/kaykit_dungeon_remastered/Assets/gltf/floor_tile_small_broken_A.gltf.glb",
+      "sha256": "d1acc3407f941623b3b01ec9a1751c36a5ca82bb14721fc8f28e5559317edad4"
+    },
+    {
+      "file": "addons/kaykit_dungeon_remastered/Assets/gltf/floor_tile_small_broken_B.gltf.glb",
+      "sha256": "0ef8ee472371df027f7035726f913335f3d82df531004329f3c8bce77fcce1d5"
+    },
+    {
+      "file": "addons/kaykit_dungeon_remastered/Assets/gltf/banner_patternC_blue.gltf.glb",
+      "sha256": "708e80ab01f2135a902d83c8b275eb2301220f288ea3b2d0ee652252e23d2306"
+    },
+    {
+      "file": "addons/kaykit_dungeon_remastered/Assets/gltf/banner_patternA_blue.gltf.glb",
+      "sha256": "041c272b889fad4ae82d1b73817fe988759cb16129183a86fe5560e123eab75d"
+    },
+    {
+      "file": "addons/kaykit_dungeon_remastered/Assets/gltf/banner_thin_blue.gltf.glb",
+      "sha256": "e22a1381c5832a6cc3019c2b62d5406cee8a470b4bd2e53110e29231fcd18637"
+    },
+    {
+      "file": "addons/kaykit_dungeon_remastered/Assets/gltf/torch_mounted.gltf.glb",
+      "sha256": "a617c159e02932db48ca81ec46f1f100acc8904fb6ece43e919d2f93c13950e9"
+    },
+    {
+      "file": "addons/kaykit_dungeon_remastered/Assets/gltf/candle_triple.gltf.glb",
+      "sha256": "3536f0a55df50c728ec9c369c4a6a81c913b33a507ac4a192d418d28fd6677c2"
+    },
+    {
+      "file": "addons/kaykit_dungeon_remastered/Assets/gltf/bottle_A_green.gltf.glb",
+      "sha256": "32759c64c6e8fe5634753134748f4b759b698aafb1245b8ed9fe62afe390faa5"
+    },
+    {
+      "file": "addons/kaykit_dungeon_remastered/Assets/gltf/chest.glb",
+      "sha256": "f72fd2201cd42ad399928a0b7bcc34d5b0e6d0624aeaf824fef81852109955f8"
+    },
+    {
+      "file": "addons/kaykit_dungeon_remastered/Assets/gltf/barrel_small.gltf.glb",
+      "sha256": "f46d0c421e46080aff079286ce9459a22da25e1b4f3489a04243f17617175212"
+    },
+    {
+      "file": "addons/kaykit_dungeon_remastered/Assets/obj/dungeon_texture.png",
+      "sha256": "f9ae182518f908bd09461a56a430b9ca7369812ac10890224cc6f32e7da3e1ee"
+    }
+  ]
+}

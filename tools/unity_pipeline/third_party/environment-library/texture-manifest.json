@@ -1,0 +1,454 @@
+[
+  {
+    "file": "Textures/library_rock01_albedo.png",
+    "sha256": "ae01baa929db03af1f88b4552e21a2af03b3b1f165e609c1d62f26b25b3b50b5",
+    "source": "https://polyhaven.com/a/rock_moss_set_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "40cea65d8aa4ee73a93b04af19963834d061eee9779c3fc2c1cba76eef812ccc"
+  },
+  {
+    "file": "Textures/library_rock01_normal.png",
+    "sha256": "0c0b8e10cc20f1e72d0983d07eb2998a2e9dc8ab43a6e2d51d40504004757b15",
+    "source": "https://polyhaven.com/a/rock_moss_set_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "eb4aad3f207f1dc5b624d74ae240372171626a66912bd71adf7bd3e518181d6e"
+  },
+  {
+    "file": "Textures/library_rock01_metallicsmooth.png",
+    "sha256": "747b260292b533bbe38c8e2b2351e3e2330d991be9a1a4bca936543094019cd5",
+    "source": "https://polyhaven.com/a/rock_moss_set_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "4d6ec46623abd8e2cdb855f59c7ce31873ad61b36b60e4de579e9e776a497c6b"
+  },
+  {
+    "file": "Textures/library_rock01_occlusion.png",
+    "sha256": "74cdd27f201b985089239fdbd293285066c92724dc5bd2754081c6f9ebd3b7f9",
+    "source": "https://polyhaven.com/a/rock_moss_set_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "4d6ec46623abd8e2cdb855f59c7ce31873ad61b36b60e4de579e9e776a497c6b"
+  },
+  {
+    "file": "Textures/library_rock02_albedo.png",
+    "sha256": "76b9f20136cd4693dda38954c57f1b3b0bb7f5b9319a42d7cf21da6fa718c4db",
+    "source": "https://polyhaven.com/a/rock_moss_set_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "91dd2cc77d5198b067d77e5bdb3fa8ee7b8950aeff5aec2c1ccaddb76dcca481"
+  },
+  {
+    "file": "Textures/library_rock02_normal.png",
+    "sha256": "cc34d931eed833a5e147f3c5addc5bb5e15175919caa9b4abb90a76562314305",
+    "source": "https://polyhaven.com/a/rock_moss_set_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "dd2503789089fb72ef469efd14364d393e769c0de8781a251475cac7e0b6f51d"
+  },
+  {
+    "file": "Textures/library_rock02_metallicsmooth.png",
+    "sha256": "782439935595e8046e50862d0e8c7e22da7c30ac732f812815d1856e271d7da7",
+    "source": "https://polyhaven.com/a/rock_moss_set_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "12252219a98a560940359973e83af831abdcfab0ead3f0a2a7b135a0143105f1"
+  },
+  {
+    "file": "Textures/library_rock02_occlusion.png",
+    "sha256": "74cdd27f201b985089239fdbd293285066c92724dc5bd2754081c6f9ebd3b7f9",
+    "source": "https://polyhaven.com/a/rock_moss_set_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "12252219a98a560940359973e83af831abdcfab0ead3f0a2a7b135a0143105f1"
+  },
+  {
+    "file": "Textures/library_root01_albedo.png",
+    "sha256": "3ccbf1719019a94d4a149ec3e1beb60ba02613dee90c113d08bcef2c033d7de1",
+    "source": "https://polyhaven.com/a/root_cluster_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "3f4dbb0864982d228d37ee283125b8f8eb442b019fa5469249b332cb7b9d6d62"
+  },
+  {
+    "file": "Textures/library_root01_normal.png",
+    "sha256": "584f9a67be2b69fca1e425c0620931f096ebf94ccf74dd1a27e8a3a7b6e513ad",
+    "source": "https://polyhaven.com/a/root_cluster_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "4e16ca657a47112137cfbb2985e4473c1f2554631739826985fd61fc49c25e5b"
+  },
+  {
+    "file": "Textures/library_root01_metallicsmooth.png",
+    "sha256": "143a6a6d2f5eecc7315c099aaf1d0b44688e39c88fb1dfaa6cb4a2cb1824e24f",
+    "source": "https://polyhaven.com/a/root_cluster_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "493dde9d58cd89366af63277148bcdfef50e3df9167ce965742eecd111cbd798"
+  },
+  {
+    "file": "Textures/library_root01_occlusion.png",
+    "sha256": "d238aac646da1c608a5d87973e194deac62f5586e521a8b5ea80ffd209ee619a",
+    "source": "https://polyhaven.com/a/root_cluster_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "493dde9d58cd89366af63277148bcdfef50e3df9167ce965742eecd111cbd798"
+  },
+  {
+    "file": "Textures/library_root02_albedo.png",
+    "sha256": "d1126993e0d72b76b6972d8b790f3a3bc02538b2313fe54a87a43a5bfc231d3d",
+    "source": "https://polyhaven.com/a/root_cluster_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "c2b22b738aca52c7790775b9cfd59c606d9833f91dc81439df8d2239cfe4cab7"
+  },
+  {
+    "file": "Textures/library_root02_normal.png",
+    "sha256": "560bf312c4ec605204359b72a6aa519701f23c5ccd9bb00f95b86d183a99895e",
+    "source": "https://polyhaven.com/a/root_cluster_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "4e2aede53adcf750358ba7e92a646ed8247f0f118b806a5ef2836fa3ce3dac2e"
+  },
+  {
+    "file": "Textures/library_root02_metallicsmooth.png",
+    "sha256": "e3f542b17a0159cefc6e1f46cd308aa459a814e72c8f90d176764cee9d831715",
+    "source": "https://polyhaven.com/a/root_cluster_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "7f43dc2a6a7781e17c45bdbd009a582be405c3349bc9bc9371f7a22597f59373"
+  },
+  {
+    "file": "Textures/library_root02_occlusion.png",
+    "sha256": "ba290f8ad68c96b351dd00c621462c6ac2f85f7ad44f3e754ab8cb083aafbd5d",
+    "source": "https://polyhaven.com/a/root_cluster_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "7f43dc2a6a7781e17c45bdbd009a582be405c3349bc9bc9371f7a22597f59373"
+  },
+  {
+    "file": "Textures/library_statue_albedo.png",
+    "sha256": "675be3570540cc669c5a5a375c670c5c23f0f8cd22ab2d2474c3fae1fa9a7a10",
+    "source": "https://polyhaven.com/a/gothic_statue",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "7c74e5a4e5af689d5c7556bb8b0bd60c8cc6c0cac9d8445fbd9f153abd1eddf1"
+  },
+  {
+    "file": "Textures/library_statue_normal.png",
+    "sha256": "aaa2b2701d0d4d7722ed89e7f5d550bad193d7ee9752de3938160ef3e02ced36",
+    "source": "https://polyhaven.com/a/gothic_statue",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "f0d1de09cb49f38ea5de9fb3b0af80834837616188d0504f07ee0cfc39a1ca91"
+  },
+  {
+    "file": "Textures/library_statue_metallicsmooth.png",
+    "sha256": "3534748b31b5ff13604cbbb83fec4114b58ee5e6c135b2000de8381b215d1212",
+    "source": "https://polyhaven.com/a/gothic_statue",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "fbe7cec4c4745fb796c98a03209b6d664fca81b8b20d155e39509f85daa61fbb"
+  },
+  {
+    "file": "Textures/library_statue_occlusion.png",
+    "sha256": "609872e399bf627998c19be7f4d4ebac65e6589ca99bb0fde01cac7b26de3f8c",
+    "source": "https://polyhaven.com/a/gothic_statue",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "fbe7cec4c4745fb796c98a03209b6d664fca81b8b20d155e39509f85daa61fbb"
+  },
+  {
+    "file": "Textures/library_escarpment_albedo.png",
+    "sha256": "ae992a8d690f19164b280c056bee650d7d3fc98672b61c2bb391fc6e52ee9af5",
+    "source": "https://polyhaven.com/a/rock_face_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "d777f2c9b598773c2143751c34913cf5eef0ae392af31fb73c28b98afab6fb7b"
+  },
+  {
+    "file": "Textures/library_escarpment_normal.png",
+    "sha256": "4c5d89abe4b30374e43bb38b19dde4a5c1039265773807f0177369823bdcbda9",
+    "source": "https://polyhaven.com/a/rock_face_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "a9dc200810f5488395fdc928b5a9441c007c33047d0375d946f33dcd2ff1c853"
+  },
+  {
+    "file": "Textures/library_escarpment_metallicsmooth.png",
+    "sha256": "6b16fd5b845d278bbb938d971143df080fa647dbe75754fbcf2913643a5661f7",
+    "source": "https://polyhaven.com/a/rock_face_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "0f3f64b9f56e3c5cecbb99e45d8fa0d4cbf025d4455439d1c5f6672a408365ee"
+  },
+  {
+    "file": "Textures/library_escarpment_occlusion.png",
+    "sha256": "04d013c13b805c482d808dda5929fbadb2edecbec2b2fac95a878d56b6b1e248",
+    "source": "https://polyhaven.com/a/rock_face_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "0f3f64b9f56e3c5cecbb99e45d8fa0d4cbf025d4455439d1c5f6672a408365ee"
+  },
+  {
+    "file": "Textures/library_stone_albedo.png",
+    "sha256": "30b647f07451c5164c25de642192b5f511913eb62703d0110093797d9da2267d",
+    "source": "https://polyhaven.com/a/stone_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "c3171a6108bf1b3656b4a3576b329065d7acf6e337506a9e1a15511300c8fc88"
+  },
+  {
+    "file": "Textures/library_stone_normal.png",
+    "sha256": "9fa8ab2708a4d877756da9ef579dfbb1589e99429da45b0f8c9954fc586ecb90",
+    "source": "https://polyhaven.com/a/stone_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "4d08a934f846913e96152260c824f7d5e642350ede76569ce82d6dc50c45f535"
+  },
+  {
+    "file": "Textures/library_stone_metallicsmooth.png",
+    "sha256": "ea81fed8eec746384d7a2dccb8e10d9632c61d06aed5408b90b8daa38c23fe3f",
+    "source": "https://polyhaven.com/a/stone_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "1cb342823b2883e9885bf7bfe0ed12cd897d2f99a49d3c25b5e2c8f30f38263e"
+  },
+  {
+    "file": "Textures/library_stone_occlusion.png",
+    "sha256": "76916016f4f70f3da0e00a8f3f9a06921aff093615784adf50ad7966ef760d2a",
+    "source": "https://polyhaven.com/a/stone_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "1cb342823b2883e9885bf7bfe0ed12cd897d2f99a49d3c25b5e2c8f30f38263e"
+  },
+  {
+    "file": "Textures/library_fern_albedo.png",
+    "sha256": "ec31cfe3597a2cb52065f9e0afd84e7e831881b4e8dd5dc9a54e91775bec95ac",
+    "source": "https://polyhaven.com/a/fern_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "a828a6e7b4c01c826911e2eac4b3afc7457dab7b3b392a31c681ed88b7d50029"
+  },
+  {
+    "file": "Textures/library_fern_normal.png",
+    "sha256": "21433bacda782f10c7be173d65b22e2e54e887de9c13d5d23d49e8ffd743b3a9",
+    "source": "https://polyhaven.com/a/fern_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "45bce132c6e96a0864bc89ab5da51361ab3f4afa83a6669ae499ab5ca811f621"
+  },
+  {
+    "file": "Textures/library_fern_metallicsmooth.png",
+    "sha256": "86554be62ab527a963f5bb40996d3b048bf1e0d349ddb8d98c2912ca49c88343",
+    "source": "https://polyhaven.com/a/fern_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "ebfb5d76ce9cbdaec20bcd22dce9b755f0b1b8650ef29ca13555e3e6961025d7"
+  },
+  {
+    "file": "Textures/library_fern_occlusion.png",
+    "sha256": "4233813037e8c53d8b107414e9547e27b50c2986dfda935ef0dd0a67dbdf7ca3",
+    "source": "https://polyhaven.com/a/fern_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "ebfb5d76ce9cbdaec20bcd22dce9b755f0b1b8650ef29ca13555e3e6961025d7"
+  },
+  {
+    "file": "Textures/library_cliff_albedo.png",
+    "sha256": "93378145b398034a1f93c9fd9ebe38adac412c4f8ab78c79d58ef80dbb149bc6",
+    "source": "https://polyhaven.com/a/coastal_cliff_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "a84ddc407fd82d9218e10241a0ffa5d040a3a1ba8599659f743e568b7ed9cc4b"
+  },
+  {
+    "file": "Textures/library_cliff_normal.png",
+    "sha256": "8ebfb737a37ca3b20fde8fd846d5e46ff91a9649eb3a8ff335716a4c2d3ce6f9",
+    "source": "https://polyhaven.com/a/coastal_cliff_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "562bb505803d757bee0c4e4ef89b6405bffa6fdeedeab82b8eba993689537864"
+  },
+  {
+    "file": "Textures/library_cliff_metallicsmooth.png",
+    "sha256": "e130cac9cd659a2ba9bbf0f59e5f3e0eaee5a19fd6b0e35d1883408510d7d5e6",
+    "source": "https://polyhaven.com/a/coastal_cliff_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "b977af7302f04d93c8e8b11a1cbcd8207920358d5ba078f00e2a00cacdc24f8f"
+  },
+  {
+    "file": "Textures/library_cliff_occlusion.png",
+    "sha256": "8648e45465304abc7cc47e841e322c9e4a9999ff6fcbdd345d5a42882dfcfe89",
+    "source": "https://polyhaven.com/a/coastal_cliff_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "b977af7302f04d93c8e8b11a1cbcd8207920358d5ba078f00e2a00cacdc24f8f"
+  },
+  {
+    "file": "Textures/library_planter_albedo.png",
+    "sha256": "076258ab61aadee7d68200bfbcb8b599f87a5d2538909b7fcfde1b170b74b2ca",
+    "source": "https://polyhaven.com/a/planter_pot_clay",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "4f2962fd238401e49fd400596fdccd1ee9e2cca9ed21e44bb924dca3076f524c"
+  },
+  {
+    "file": "Textures/library_planter_normal.png",
+    "sha256": "10694c78de983cc34eb32b4805d9d84786651c5e0b9ce90619861fde26736520",
+    "source": "https://polyhaven.com/a/planter_pot_clay",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "25a564e55b247a94863b513853b1aeaad5c894dd78e92e1fd89e794b83b483c4"
+  },
+  {
+    "file": "Textures/library_planter_metallicsmooth.png",
+    "sha256": "1c792995ae51f5edadf71f7b3bd14c824e039d6e255f30b667e66d552cfd05a5",
+    "source": "https://polyhaven.com/a/planter_pot_clay",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "68e9e509db4e330b48924c606d4a9a99b54e105c1fe1690ff2811a05d95a0def"
+  },
+  {
+    "file": "Textures/library_planter_occlusion.png",
+    "sha256": "fd2f9a7f494064043962c4207e847b2f9968e40de665a7134a20daa8be6fd9ba",
+    "source": "https://polyhaven.com/a/planter_pot_clay",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "68e9e509db4e330b48924c606d4a9a99b54e105c1fe1690ff2811a05d95a0def"
+  },
+  {
+    "file": "Textures/library_masonry_albedo.png",
+    "sha256": "b86cdd40b0ae94e0f6e336f7fb44379defc1bc6922109956dc3a097ef0300805",
+    "source": "https://polyhaven.com/a/medieval_wall_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "c3123e0512b784dbfbb000fbe2cd7b5779c4b577ea2f221db6d59f3dbff2fd10",
+    "original_project_dependency": {
+      "source": "client/assets/art/citadel/textures/sandstone_albedo.png",
+      "sha256": "fb526e506858522fe24ccf7796c179b58d86a0057b43aca7088533b6afe2dcf3"
+    }
+  },
+  {
+    "file": "Textures/library_masonry_normal.png",
+    "sha256": "7bbca90f646c7cfda20194715afea6267302d9d90f9f1da25525179696705f9e",
+    "source": "https://polyhaven.com/a/medieval_wall_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "3da467a4b25408892beda4c5d931feaf0b75a5424376f09a33b6356022a63da9"
+  },
+  {
+    "file": "Textures/library_masonry_metallicsmooth.png",
+    "sha256": "7186bf790fdeef1f816f860c7100b5ecc9d2ba11631f4c7ecacf7ae59a492b6b",
+    "source": "https://polyhaven.com/a/medieval_wall_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "f0b4ef673a7d94c2013c5700ec0ad8ac7b1f96d4b1481106a7e9620c5a7ef883"
+  },
+  {
+    "file": "Textures/library_masonry_occlusion.png",
+    "sha256": "cde6138aad730624d487be1bcf1dd9f47b69eea9b16f3d77aea5fc14cd6d4932",
+    "source": "https://polyhaven.com/a/medieval_wall_02",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "f0b4ef673a7d94c2013c5700ec0ad8ac7b1f96d4b1481106a7e9620c5a7ef883"
+  },
+  {
+    "file": "Textures/library_mosswall_albedo.png",
+    "sha256": "a65903488451bd6b2ac1dff61309a7e0759c25015b055f7cf55dc75f6877e3a8",
+    "source": "https://polyhaven.com/a/mossy_stone_wall",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "7240e55cfc662ea403600fc7d5143f72983fbe8098d55fc6ccae75d21421dce4"
+  },
+  {
+    "file": "Textures/library_mosswall_normal.png",
+    "sha256": "0451b7eb77dbaeea86715c88bef7f3be062aefce5af0e5847162d6ca7c92680b",
+    "source": "https://polyhaven.com/a/mossy_stone_wall",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "e159e429269bc933743ee47051b4081261e6131e994242bf26e05ab0a0df4542"
+  },
+  {
+    "file": "Textures/library_mosswall_metallicsmooth.png",
+    "sha256": "8f9494e403c8d69b17d9c158a7b2bb4f254451d5a07d282c0858cb3c24d96b51",
+    "source": "https://polyhaven.com/a/mossy_stone_wall",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "06b19bedb07c6f81acdd8a461e73e7c3d5bfa0afedba8b4e9bda9cb50fb0b1fb"
+  },
+  {
+    "file": "Textures/library_mosswall_occlusion.png",
+    "sha256": "cde6138aad730624d487be1bcf1dd9f47b69eea9b16f3d77aea5fc14cd6d4932",
+    "source": "https://polyhaven.com/a/mossy_stone_wall",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "06b19bedb07c6f81acdd8a461e73e7c3d5bfa0afedba8b4e9bda9cb50fb0b1fb"
+  },
+  {
+    "file": "Textures/library_rocksurface_albedo.png",
+    "sha256": "c6438919866a641b415f67eb6199b2df53ca85e9099f23ec147cb80ae1249ed4",
+    "source": "https://polyhaven.com/a/mossy_rock",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "4dbf37f1b0465c9c8914213163923be159716f5b97fb6946437b6c5e143ef540"
+  },
+  {
+    "file": "Textures/library_rocksurface_normal.png",
+    "sha256": "0d393eeb49b3f9fae92fa8e2d98d59d0d164536f994fcc3de333fd6fbedfd4de",
+    "source": "https://polyhaven.com/a/mossy_rock",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "232cdd6a9fdfd01bb8bb1f8f604c53dbca79fa0d3d7995edf85c9945757aa8df"
+  },
+  {
+    "file": "Textures/library_rocksurface_metallicsmooth.png",
+    "sha256": "3298375067a7f37334bbd91f6d547e572e948eea65886d2f4486c5dbaab1ab10",
+    "source": "https://polyhaven.com/a/mossy_rock",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "0a18bdeb08444b730170b0477f13940ce6cd4d82d06137df661f96d1e2a6a66e"
+  },
+  {
+    "file": "Textures/library_rocksurface_occlusion.png",
+    "sha256": "cde6138aad730624d487be1bcf1dd9f47b69eea9b16f3d77aea5fc14cd6d4932",
+    "source": "https://polyhaven.com/a/mossy_rock",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "original_sha256": "0a18bdeb08444b730170b0477f13940ce6cd4d82d06137df661f96d1e2a6a66e"
+  },
+  {
+    "file": "Textures/library_kayatlas_albedo.png",
+    "sha256": "6aeaa5c01f345dd516b1e489ab6f748de829a8b99b84f762e56b4feb5018cfc4",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "original_sha256": "f9ae182518f908bd09461a56a430b9ca7369812ac10890224cc6f32e7da3e1ee"
+  },
+  {
+    "file": "Textures/library_kayatlas_normal.png",
+    "sha256": "3d873d67af1870e686e3e1b2aa7589f594d94b0c2775f71f2aaa88fe88fc4bab",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "original_sha256": "f9ae182518f908bd09461a56a430b9ca7369812ac10890224cc6f32e7da3e1ee"
+  },
+  {
+    "file": "Textures/library_kayatlas_metallicsmooth.png",
+    "sha256": "371ea43c28622cf0e626912a39474492cb0d98d9d66dd5ced55da57d5bd58175",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "original_sha256": "f9ae182518f908bd09461a56a430b9ca7369812ac10890224cc6f32e7da3e1ee"
+  },
+  {
+    "file": "Textures/library_kayatlas_occlusion.png",
+    "sha256": "c98a86e4558781ad0abe9c23ea463ac000cf38d25f2db7860e73661a1224ff46",
+    "source": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+    "provider": "KayKit",
+    "license": "CC0-1.0",
+    "original_sha256": "f9ae182518f908bd09461a56a430b9ca7369812ac10890224cc6f32e7da3e1ee"
+  }
+]

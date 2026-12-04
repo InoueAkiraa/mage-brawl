@@ -14,9 +14,9 @@ namespace BrawlArcano.World {
             bool island=arena.id=="island";
             fog=ArenaFactory.Parse(theme.fog,new Color(.44f,.36f,.57f));ambient=ArenaFactory.Parse(theme.skyHorizon,new Color(.59f,.57f,.65f));
             sunColor=ArenaFactory.Parse(theme.sun,new Color(1,.79f,.52f));sunIntensity=theme.sunEnergy>0?theme.sunEnergy:2.15f;
-            density=theme.fogDensity>0?theme.fogDensity:.0055f;
+            density=theme.fogDensity>0?theme.fogDensity:(island?.008f:.0055f);
             if(island&&art.skyPanorama){
-                sky=new Material(Shader.Find("Skybox/Panoramic"));sky.SetTexture("_MainTex",art.skyPanorama);sky.SetFloat("_Exposure",.85f);sky.SetFloat("_Rotation",18);
+                sky=new Material(Shader.Find("Skybox/Panoramic"));sky.SetTexture("_MainTex",art.skyPanorama);sky.SetFloat("_Exposure",.80f);sky.SetFloat("_Rotation",18);
                 skyTint=Color.white;sky.SetColor("_Tint",skyTint);
             }else{
                 sky=new Material(Shader.Find("Skybox/Procedural"));skyTint=ArenaFactory.Parse(theme.skyTop,new Color(.3f,.4f,.5f));
@@ -24,13 +24,13 @@ namespace BrawlArcano.World {
             }
             RenderSettings.skybox=sky;RenderSettings.ambientMode=AmbientMode.Flat;RenderSettings.fog=true;RenderSettings.fogMode=FogMode.ExponentialSquared;
             Restore();
-            if(sun)sun.transform.rotation=Quaternion.Euler(42,-29,0);
+            if(sun)sun.transform.rotation=Quaternion.Euler(island?31:42,-29,0);
             if(!fill){
                 var go=new GameObject("Atmospheric bounce");go.transform.SetParent(transform,false);
                 fill=go.AddComponent<Light>();fill.type=LightType.Directional;fill.shadows=LightShadows.None;
             }
             fill.transform.rotation=Quaternion.Euler(56,146,0);
-            fill.color=island?new Color(.72f,.79f,1f):Color.Lerp(fog,Color.white,.6f);fill.intensity=island?.78f:.43f;
+            fill.color=island?new Color(.72f,.79f,1f):Color.Lerp(fog,Color.white,.6f);fill.intensity=island?.68f:.43f;
         }
         public void Tint(Color value,float amount){
             amount=Mathf.Clamp01(amount);

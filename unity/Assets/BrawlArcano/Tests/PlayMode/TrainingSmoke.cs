@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using BrawlArcano.Gameplay;
 using BrawlArcano.Core;
+using BrawlArcano.World;
 public sealed class TrainingSmoke {
     [UnityTest] public IEnumerator NativeArenaAndSpellLoop(){
         yield return SceneManager.LoadSceneAsync("Training");
@@ -95,6 +96,24 @@ public sealed class TrainingSmoke {
             Assert.That(session.effects.GetComponentsInChildren<BrawlArcano.VFX.FxEnvelope>().Any(x=>x.name.Contains("• "+id)),Is.True,"Element signature "+id);
             if(id=="gravity")Assert.That(session.effects.GetComponentsInChildren<BrawlArcano.VFX.ZoneVisual>().Any(z=>z.element=="gravity"),Is.True);
         }
+        session.BackToLobby();yield return null;
+    }
+    [UnityTest] public IEnumerator WalkableObservatoryTerracesAndAttachedDressing(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var session=Object.FindAnyObjectByType<TrainingSession>();
+        session.ReviewControlled=true;session.Begin(GameData.Elements,session.catalog.presets[0].ultimate);
+        yield return new WaitForFixedUpdate();
+        for(int i=0;i<4;i++){
+            float x=CitadelTerrace.Radius-i*.62f-.22f;
+            Assert.That(session.Arena.TryFloor(x,0,session.Clock,out var y),Is.True);
+            Assert.That(y,Is.EqualTo(CitadelTerrace.Base+CitadelTerrace.Step*(i+1)).Within(.025f));
+            Assert.That(session.Arena.terrain.Any(t=>t.reinforced&&t.Contains(x,0)),Is.True);
+        }
+        var owner=session.Arena.terrain.First(t=>!t.reinforced&&t.surface.GetComponentsInChildren<Transform>(true).Any(x=>x.name.StartsWith("Library · ")));
+        var root=owner.surface.gameObject;
+        owner.Damage(200,session.Clock);
+        Assert.That(root.activeSelf,Is.False,"Outboard architecture/rubble must disappear with collapsed sector");
+        owner.Restore();Assert.That(root.activeSelf,Is.True);
         session.BackToLobby();yield return null;
     }
 }

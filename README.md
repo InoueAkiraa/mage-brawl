@@ -20,7 +20,7 @@ Um jogo de combate mágico em primeira pessoa, para até quatro jogadores, ambie
 
 ---
 
-> **Branch experimental Unity 6.3 LTS:** o jogo Godot e servidor originais permanecem preservados. Veja a [nova fundação em Unity](unity/README.md), as [concept arts e nova Cidadela](docs/unity/CITADEL_ART_DIRECTION.md) e o [relatório de validação real](docs/unity/VALIDATION.md). As capturas e instruções abaixo referem-se ao jogo Godot.
+> **Branch experimental Unity 6.3 LTS:** o jogo Godot e servidor originais permanecem preservados. Veja a [nova fundação em Unity](unity/README.md), as [concept arts e nova Cidadela](docs/unity/CITADEL_ART_DIRECTION.md), a [biblioteca CC0 adaptada](docs/unity/ENVIRONMENT_LIBRARY.md) e o [relatório de validação real](docs/unity/VALIDATION.md). As capturas e instruções abaixo referem-se ao jogo Godot.
 
 ## A batalha
 

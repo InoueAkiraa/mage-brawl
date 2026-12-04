@@ -12,7 +12,7 @@ namespace BrawlArcano.EditorTools {
             if(ui){t.textureType=TextureImporterType.Sprite;t.spriteImportMode=SpriteImportMode.Single;t.alphaIsTransparency=true;t.mipmapEnabled=false;t.maxTextureSize=2048;t.wrapMode=TextureWrapMode.Clamp;}
             else{
                 t.textureType=assetPath.EndsWith("_normal.png")?TextureImporterType.NormalMap:TextureImporterType.Default;
-                t.sRGBTexture=!assetPath.EndsWith("_normal.png")&&!assetPath.EndsWith("_roughness.png")&&!assetPath.EndsWith("_metallicsmooth.png");
+                t.sRGBTexture=!assetPath.EndsWith("_normal.png")&&!assetPath.EndsWith("_roughness.png")&&!assetPath.EndsWith("_metallicsmooth.png")&&!assetPath.EndsWith("_occlusion.png");
                 t.mipmapEnabled=true;t.maxTextureSize=assetPath.EndsWith("sky_citadel.png")?2048:1024;t.wrapMode=assetPath.EndsWith("sky_citadel.png")?TextureWrapMode.Clamp:TextureWrapMode.Repeat;
             }
             t.filterMode=FilterMode.Trilinear;t.textureCompression=TextureImporterCompression.Compressed;

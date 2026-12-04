@@ -143,6 +143,17 @@ def prepare():
             records[-1]["output_license"]="LicenseRef-Original-Project (with CC0 source)" if dependencies else "CC0-1.0"
             records[-1]["original_project_dependencies"]=[{"source":(base/"textures"/f).relative_to(ROOT).as_posix(),
                 "sha256":sha(base/"textures"/f)} for f in dependencies]
+        # Optimized CC0 library: reproducible offline from versioned derivative meshes/maps.
+        library=ROOT/"tools/unity_pipeline/third_party/environment-library"
+        for manifest_name in ("model-manifest.json","texture-manifest.json"):
+            for row in read(library/manifest_name):
+                f=library/row["file"]
+                add(f,row["file"],row["license"],row["provider"]+" | "+row["source"],row["sha256"])
+                records[-1].update({k:v for k,v in row.items() if k not in ("file","sha256","source","license")})
+                records[-1]["upstream_url"]=row["source"]
+                if row.get("original_project_dependency"):
+                    records[-1]["original_project_dependencies"]=[row["original_project_dependency"]]
+                    records[-1]["output_license"]="LicenseRef-Original-Project with CC0 inputs"
         # Import only known original artwork and OFL fonts, not arbitrary addons or caches.
         for folder,dest in [("spells","SpellArt"),("hud","HudArt"),("grimoire","Grimoire")]:
             for p in sorted((ROOT/"client/assets/art"/folder).iterdir()):

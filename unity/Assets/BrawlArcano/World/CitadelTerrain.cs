@@ -15,8 +15,16 @@ namespace BrawlArcano.World {
         const float Bed=-.13f;
         public static float Height(float x,float z){
             float r=Mathf.Sqrt(x*x+z*z);
-            return .31f*Mathf.Sin(x*.18f+z*.12f)+.24f*Mathf.Cos(z*.27f-x*.07f)+
+            float natural=.31f*Mathf.Sin(x*.18f+z*.12f)+.24f*Mathf.Cos(z*.27f-x*.07f)+
                 .19f*Mathf.Sin(x*.43f)*Mathf.Cos(z*.36f)+.75f*Mathf.Exp(-r*r/95f)+Mathf.SmoothStep(0,1,(r-5f)/24f)*(.41f*Mathf.Sin(x*.12f-z*.2f)+.35f*Mathf.Cos(z*.18f+x*.23f));
+            // Gentle raised shoulders for the four satellite sanctuary approaches.
+            // Smooth Gaussian rises preserve walkable slopes, rather than a flat disc.
+            for(int i=0;i<4;i++){
+                float a=i*Mathf.PI*.5f+Mathf.PI*.25f;
+                float dx=x-Mathf.Cos(a)*22f,dz=z-Mathf.Sin(a)*22f;
+                natural+=.73f*Mathf.Exp(-(dx*dx+dz*dz)/30f);
+            }
+            return Mathf.Lerp(CitadelTerrace.Base,natural,Mathf.SmoothStep(0,1,(r-6.25f)/2.5f));
         }
         static float Hash(int x,int z,int salt){
             unchecked{uint n=(uint)(x*73856093^z*19349663^salt*83492791);n^=n>>16;n*=2246822519u;n^=n>>13;return (n&65535)/65535f;}
@@ -124,7 +132,7 @@ namespace BrawlArcano.World {
                 var tile=root.AddComponent<TerrainTile>();tile.boundary=polygon.ToArray();tile.min=polygon[0];tile.max=polygon[0];
                 foreach(var point in polygon){tile.min=Vector2.Min(tile.min,point);tile.max=Vector2.Max(tile.max,point);}tile.radius=radius;
                 // A permanent central crossing and stable respawn platforms keep the match playable.
-                tile.reinforced=tile.Distance(0,0)<2.7f;
+                tile.reinforced=tile.Distance(0,0)<CitadelTerrace.Radius+.3f;
                 foreach(var spawn in spec.spawns)if(tile.Distance(spawn.x,spawn.z)<2.4f)tile.reinforced=true;
                 var shape=new Builder();var stages=new[]{new Builder(),new Builder(),new Builder()};
                 for(int j=0;j<3;j++)for(int i=0;i<3;i++){
@@ -196,7 +204,7 @@ namespace BrawlArcano.World {
                 for(int i=0;i<3;i++)tile.stages[i]=save(name+"_stage"+i,stages[i].Finish(name+"_stage"+i));
                 var display=new GameObject("Layered stone and geology");display.transform.SetParent(root.transform,false);
                 tile.surface=display.AddComponent<MeshFilter>();tile.surface.sharedMesh=tile.stages[0];
-                display.AddComponent<MeshRenderer>().sharedMaterials=new[]{art.Material("CitadelPaving"),art.Material("CitadelPavingWarm"),art.Material("Mortar"),art.Material("CitadelRock"),art.Material("CitadelMoss")};
+                display.AddComponent<MeshRenderer>().sharedMaterials=new[]{art.Material("CitadelPaving"),art.Material("CitadelPavingWarm"),art.Material("Mortar"),art.Material("LibraryRockSurface"),art.Material("CitadelMoss")};
                 tile.collision=root.AddComponent<MeshCollider>();tile.collision.sharedMesh=save(name+"_collision",shape.Finish(name+"_collision"));
                 list.Add(tile);
             }
