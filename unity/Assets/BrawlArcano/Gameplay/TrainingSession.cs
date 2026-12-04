@@ -28,6 +28,7 @@ namespace BrawlArcano.Gameplay {
         float clock,remaining;int selected;bool jumpQueued,dashQueued,ritualQueued,castHeld;
         Vector2 movement;
         public bool Playing{get;private set;}
+        public bool ReviewControlled{get;set;}
         public bool Finished{get;private set;}
         public float Clock=>clock;
         public float Remaining=>remaining;
@@ -50,7 +51,8 @@ namespace BrawlArcano.Gameplay {
             if(Playing)return;
             StopMatch();
             clock=0;remaining=180;selected=0;Winner="";Finished=false;Playing=true;
-            foreach(var st in arena.structures)if(!st.IsAlive)st.ApplyHp(st.spec.hp,clock,Color.clear);
+            foreach(var t in arena.terrain)t.Restore();
+            foreach(var st in arena.structures)st.ApplyHp(st.spec.hp,clock,Color.clear);
             var book=catalog.Book;var playerLoadout=GameData.ResolveLoadout(book,requested);
             if(catalog.Ritual(ultimate)==null)ultimate=catalog.ultimates[0].id;
             for(int i=0;i<4;i++){
@@ -91,7 +93,7 @@ namespace BrawlArcano.Gameplay {
             Cursor.lockState=captured?CursorLockMode.Locked:CursorLockMode.None;Cursor.visible=!captured;
         }
         void Update(){
-            if(input==null)return;
+            if(input==null||ReviewControlled)return;
             if(!Playing){
                 if(!Finished){previewAngle+=Time.deltaTime*.07f;var pos=new Vector3(Mathf.Sin(previewAngle)*30,11,Mathf.Cos(previewAngle)*30);
                     cameraRig.transform.position=pos;cameraRig.transform.rotation=Quaternion.LookRotation(new Vector3(0,2,0)-pos);}
@@ -141,7 +143,7 @@ namespace BrawlArcano.Gameplay {
                         if(castHeld)magic.TryCast(a,SelectedSpell,Aim(),clock);
                         if(ritualQueued)ritual.TryStart(a,clock,remaining);
                     }
-                }else Bot(a,dt,friction);
+                }else if(!ReviewControlled)Bot(a,dt,friction);
                 if(a.transform.position.y<arena.Spec.killY)a.State.Eliminate();
             }
             jumpQueued=dashQueued=ritualQueued=false;
@@ -165,7 +167,7 @@ namespace BrawlArcano.Gameplay {
             bool jump=false;
             var avoid=ritual.Avoid(a.transform.position,a);wish+=avoid;
             var test=a.transform.position+wish.normalized*3.0f;
-            if(!ArenaMath.TryFloor(arena.Spec,test.x,test.z,clock,out _))wish=-new Vector3(a.transform.position.x,0,a.transform.position.z).normalized;
+            if(!arena.TryFloor(test.x,test.z,clock,out _))wish=-new Vector3(a.transform.position.x,0,a.transform.position.z).normalized;
             if(Physics.Raycast(a.Center,wish.normalized,out var obstruction,1.8f)&&obstruction.collider.GetComponentInParent<StructureView>()){
                 wish=Vector3.Cross(Vector3.up,wish.normalized)*(a.Slot%2==0?-1:1);
                 jump=obstruction.collider.bounds.max.y-a.transform.position.y<1.8f;

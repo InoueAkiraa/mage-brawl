@@ -36,7 +36,8 @@ namespace BrawlArcano.World {
             return bounds;
         }
         public static GameObject Fit(ArtCatalog art,string modelKey,Transform parent,Vector3 size,bool fitY=true){
-            var model=art.InstantiateModel(modelKey,parent);
+            var model=Child(modelKey+" fitted",parent);
+            art.InstantiateModel(modelKey,model.transform);
             var bounds=BoundsInRoot(model,parent);
             var baseSize=bounds.size;
             model.transform.localScale=new Vector3(size.x/Mathf.Max(.001f,baseSize.x),fitY?size.y/Mathf.Max(.001f,baseSize.y):1,size.z/Mathf.Max(.001f,baseSize.z));
@@ -56,7 +57,7 @@ namespace BrawlArcano.World {
                     shard.transform.localRotation=Quaternion.Euler(0,15*(i%2),8*(i-2));
                 }
             }else{
-                Fit(art,spec.kind,visual.transform,size);
+                Fit(art,art.Model("damage_"+spec.kind)?"damage_"+spec.kind:spec.kind,visual.transform,size);
                 if(spec.kind=="tower"){
                     var instrument=Child("Celestial instrument",visual.transform);instrument.transform.localPosition=Vector3.up*spec.h;
                     Fit(art,"tower_orrery",instrument.transform,new Vector3(4.9f,2.7f,4.9f));instrument.AddComponent<IdleOrbit>().degreesPerSecond=7;
@@ -70,14 +71,23 @@ namespace BrawlArcano.World {
             }else{
                 var box=root.AddComponent<BoxCollider>();box.center=Vector3.up*spec.h*.5f;box.size=size;collider=box;
             }
-            var st=root.AddComponent<StructureView>();st.spec=spec;st.visual=visual.transform;st.collision=collider;st.temporary=temporary;return st;
+            var st=root.AddComponent<StructureView>();st.spec=spec;st.visual=visual.transform;st.collision=collider;st.temporary=temporary;
+            foreach(var t in visual.GetComponentsInChildren<Transform>(true)){
+                if(t.name=="DamageTop")st.top=t;
+                if(t.name=="DamageMiddle")st.middle=t;
+                if(t.name=="DamageLower")st.lower=t;
+                if(t.name=="RuinBase")st.ruin=t;
+                if(t.name=="Celestial instrument")st.instrument=t;
+            }
+            return st;
         }
-        public static ArenaRuntime Create(ArenaSpec spec,ArtCatalog art)
+        public static ArenaRuntime Create(ArenaSpec spec,ArtCatalog art,Func<string,Mesh,Mesh> saveTerrain)
         {
             var root=new GameObject("Arena · "+spec.name);var arena=root.AddComponent<ArenaRuntime>();
             var floorRoot=Child("Walkable floor",root.transform);var structuresRoot=Child("Destructible cover",root.transform);var deco=Child("Scenery (no colliders)",root.transform);
             var movers=new List<FloorMover>();var covers=new List<StructureView>();
-            for(int i=0;i<spec.floors.Length;i++){
+            if(spec.id=="island")arena.terrain=CitadelTerrain.Create(spec,art,floorRoot.transform,saveTerrain);
+            else for(int i=0;i<spec.floors.Length;i++){
                 var f=spec.floors[i];var floor=Child("Floor "+i,floorRoot.transform);floor.transform.localPosition=new Vector3(f.x,f.y,f.z);floor.transform.localRotation=Quaternion.Euler(0,f.ry*Mathf.Rad2Deg,0);
                 Material mat=art.Material(spec.id=="island"?"Flagstone":spec.id=="glacier"?"Ice":spec.id=="volcano"?"Basalt":spec.id=="forest"?"Moss":"Slate");
                 if(f.shape=="cyl"){
@@ -90,26 +100,46 @@ namespace BrawlArcano.World {
                 }
                 if(f.move!=null&&f.move.period>0)movers.Add(floor.AddComponent<FloorMover>());if(movers.Count>0&&movers[movers.Count-1].gameObject==floor)movers[movers.Count-1].floor=f;
             }
-            foreach(var s in spec.structures)covers.Add(CreateStructure(s,art,structuresRoot.transform));
+            foreach(var s in spec.structures){
+                var placed=s;
+                if(spec.id=="island"){
+                    placed=JsonUtility.FromJson<StructureSpec>(JsonUtility.ToJson(s));
+                    placed.y+=CitadelTerrain.Height(s.x,s.z)-.04f;
+                }
+                var cover=CreateStructure(placed,art,structuresRoot.transform);
+                if(spec.id=="island"&&s.kind!="crystal"){
+                    var foot=Child("Embedded rubble and mortar foundation",cover.visual);
+                    var w=s.shape=="cyl"?s.r*2:s.w;var d=s.shape=="cyl"?s.r*2:s.d;
+                    foot.transform.localPosition=Vector3.down*.13f;
+                    Fit(art,"rubble_cluster",foot.transform,new Vector3(w+.55f,.32f,d+.55f));
+                    if(s.kind!="tower"){
+                        var moss=Child("Weathered moss at plinth",foot.transform);
+                        moss.transform.localPosition=new Vector3(w*.34f,.04f,d*.36f);
+                        Fit(art,"moss_cluster",moss.transform,new Vector3(.8f,.20f,.6f));
+                    }
+                    if(cover.ruin==null)cover.ruin=foot.transform;
+                    else foot.transform.SetParent(cover.ruin,true);
+                }
+                covers.Add(cover);
+            }
             arena.structures=covers.ToArray();arena.platforms=movers.ToArray();
-            if(spec.id=="island")DressCitadel(spec,art,deco.transform);
+            if(spec.id=="island")DressCitadel(spec,art,deco.transform,arena.terrain);
             // Other themes use their own palette & geometry; additional set dressing is a parity gate.
             return arena;
         }
-        static void DressCitadel(ArenaSpec spec,ArtCatalog art,Transform parent)
+        static void DressCitadel(ArenaSpec spec,ArtCatalog art,Transform parent,TerrainTile[] terrain)
         {
-            var cliff=Child("Island geology",parent);cliff.transform.localPosition=Vector3.down*11.5f;
-            Fit(art,"island_cliff",cliff.transform,new Vector3(70,11.0f,70));
             foreach(var spawn in spec.spawns){
-                var seal=Child("Arcane spawn seal",parent);seal.transform.localPosition=new Vector3(spawn.x,.009f,spawn.z);
+                var seal=Child("Arcane spawn seal",parent);seal.transform.localPosition=new Vector3(spawn.x,CitadelTerrain.Height(spawn.x,spawn.z)+.09f,spawn.z);
                 art.InstantiateModel("spawn_marker",seal.transform);
             }
             var rng=new System.Random(867);
             for(int i=0;i<24;i++){
                 float a=i*Mathf.PI*2/24;
-                var p=Child("Rim marker "+i,parent);p.transform.localPosition=new Vector3(Mathf.Sin(a)*33.4f,-.15f,Mathf.Cos(a)*33.4f);p.transform.localRotation=Quaternion.Euler(0,a*Mathf.Rad2Deg,0);
+                var p=Child("Rim marker "+i,parent);p.transform.localPosition=new Vector3(Mathf.Sin(a)*31.8f,CitadelTerrain.Height(Mathf.Sin(a)*31.8f,Mathf.Cos(a)*31.8f),Mathf.Cos(a)*31.8f);p.transform.localRotation=Quaternion.Euler(0,a*Mathf.Rad2Deg,0);
                 Fit(art,i%3==0?"rim_crystal":"rim_post",p.transform,new Vector3(.6f,i%3==0?1.35f:.85f,.6f));
-                if(i%2==0){var vine=Child("Hanging ivy "+i,parent);vine.transform.localPosition=p.transform.localPosition+Vector3.down*4.5f;Fit(art,"hanging_vine",vine.transform,new Vector3(1.5f,4.5f,.6f));}
+                foreach(var t in terrain)if(t.Contains(p.transform.position.x,p.transform.position.z)){p.transform.SetParent(t.surface.transform,true);break;}
+                if(i%2==0){var vine=Child("Hanging ivy "+i,parent);vine.transform.localPosition=p.transform.localPosition+Vector3.down*4.5f;Fit(art,"hanging_vine",vine.transform,new Vector3(1.5f,4.5f,.6f));vine.transform.SetParent(p.transform,true);}
             }
             for(int i=0;i<12;i++){
                 float a=i*Mathf.PI*2/12+.16f;float rad=55+(float)rng.NextDouble()*38;

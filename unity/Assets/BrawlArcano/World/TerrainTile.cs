@@ -1,0 +1,59 @@
+using System;
+using System.Collections.Generic;
+using BrawlArcano.Art;
+using BrawlArcano.Core;
+using UnityEngine;
+
+namespace BrawlArcano.World {
+    /// <summary>One physically independent sector of the original Citadel. Render stages
+    /// expose the masonry foundation before the entire sector loses its collision.</summary>
+    public sealed class TerrainTile : MonoBehaviour {
+        public MeshFilter surface;
+        public MeshCollider collision;
+        public Mesh[] stages;
+        public Vector2 min,max;
+        public Vector2[] boundary;
+        public float radius;
+        public bool reinforced;
+        public float Hp{get;private set;}=160;
+        public float DownAt{get;private set;}
+        public int DamageStage{get;private set;}
+        public bool Alive=>Hp>0;
+        public const float MaxHp=160;
+        static float EdgeDistance(Vector2 p,Vector2 a,Vector2 b){
+            var d=b-a;return Vector2.Distance(p,a+d*Mathf.Clamp01(Vector2.Dot(p-a,d)/Mathf.Max(.00001f,d.sqrMagnitude)));
+        }
+        public bool Contains(float x,float z){
+            if(x<min.x-.002f||x>max.x+.002f||z<min.y-.002f||z>max.y+.002f)return false;
+            bool inside=false;var p=new Vector2(x,z);
+            for(int i=0,j=boundary.Length-1;i<boundary.Length;j=i++){
+                var a=boundary[j];var b=boundary[i];
+                if(EdgeDistance(p,a,b)<.002f)return true;
+                if((a.y>z)!=(b.y>z)&&x<(b.x-a.x)*(z-a.y)/(b.y-a.y)+a.x)inside=!inside;
+            }
+            return inside;
+        }
+        public float Distance(float x,float z){
+            if(Contains(x,z))return 0;
+            float best=float.MaxValue;var p=new Vector2(x,z);
+            for(int i=0;i<boundary.Length;i++)best=Mathf.Min(best,EdgeDistance(p,boundary[i],boundary[(i+1)%boundary.Length]));
+            return best;
+        }
+        public bool TryHeight(float x,float z,out float y){
+            y=0;
+            if(!Alive||!Contains(x,z))return false;
+            if(!collision.Raycast(new Ray(new Vector3(x,20,z),Vector3.down),out var hit,40))return false;
+            y=hit.point.y;return true;
+        }
+        public bool Damage(float amount,float now){
+            if(reinforced||!Alive||amount<=0)return false;
+            int previous=DamageStage;Hp=Mathf.Max(0,Hp-amount);
+            DamageStage=Hp<=0?3:Hp<MaxHp*.34f?2:Hp<MaxHp*.72f?1:0;
+            if(DamageStage==3){DownAt=now;collision.enabled=false;surface.gameObject.SetActive(false);}
+            else surface.sharedMesh=stages[DamageStage];
+            return previous!=DamageStage;
+        }
+        public void Restore(){Hp=MaxHp;DamageStage=0;surface.sharedMesh=stages[0];surface.gameObject.SetActive(true);collision.enabled=true;}
+    }
+
+}

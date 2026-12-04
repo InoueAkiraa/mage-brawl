@@ -89,6 +89,12 @@ def prepare():
             a=model_records[Path(row["source"]).stem];src=base/a["path"];dst="Models/"+row["output"]
             records.append({"source":src.relative_to(ROOT).as_posix(),"source_sha256":sha(src),"output":dst,"output_sha256":sha(stage/dst),
                 "license":a["license"],"origin":"Blender GLB -> FBX; original Godot asset",**{k:v for k,v in row.items() if k not in ("source","output")}})
+        fracture=ROOT/"tools/unity_pipeline/fracture_models.py"
+        checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",fracture,"--",source_models,stage/"Models",REVIEW/"fracture_roundtrip.json"],stdout=(REVIEW/"fracture-conversion.log").open("w"),stderr=subprocess.STDOUT)
+        for row in read(REVIEW/"fracture_roundtrip.json"):
+            a=model_records[Path(row["source"]).stem];src=base/a["path"];dst="Models/"+row["output"]
+            records.append({"source":src.relative_to(ROOT).as_posix(),"source_sha256":sha(src),"output":dst,"output_sha256":sha(stage/dst),
+                "license":a["license"],"origin":"Blender masonry fracture groups, original Godot asset","generator_sha256":sha(fracture),**{k:v for k,v in row.items() if k not in ("source","output")}})
         shutil.rmtree(source_models)
         marker_source=ROOT/"tools/unity_pipeline/procedural_marker.py"
         marker_folder=REVIEW/"procedural"
@@ -98,6 +104,45 @@ def prepare():
         records.append({"source":marker_source.relative_to(ROOT).as_posix(),"source_sha256":sha(marker_source),
             "output":"Models/spawn_marker.fbx","output_sha256":sha(marker),
             "origin":"Original parameterized Blender Python compass inlay","generator_version":1,**read(marker_folder/"spawn_marker.json")})
+        architecture=ROOT/"tools/unity_pipeline/citadel_architecture.py"
+        checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",architecture,"--",stage/"Models",REVIEW/"citadel_architecture.json"],stdout=(REVIEW/"citadel-architecture.log").open("w"),stderr=subprocess.STDOUT)
+        for row in read(REVIEW/"citadel_architecture.json"):
+            dst="Models/"+row["output"]
+            records.append({"source":architecture.relative_to(ROOT).as_posix(),"source_sha256":sha(architecture),
+                "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project",
+                "origin":"Original Blender procedural architecture; citadel-construction-sheet.png",
+                "concept_sha256":sha(ROOT/"docs/reference/citadel-construction-sheet.png"),
+                **{k:v for k,v in row.items() if k!="output"}})
+        # CC0 scanned microdetail, controlled palette: retained source maps with direct provenance.
+        cc0=ROOT/"tools/unity_pipeline/third_party/polyhaven-stone-floor"
+        def stone_albedo(src,dst):
+            from PIL import ImageEnhance,ImageFilter
+            # The concept asks for *single large stones*, not a tiny cobblestone grid
+            # tiled across a large geometry slab. Keep only a little CC0 wear detail.
+            with Image.open(src) as img:
+                scan=ImageEnhance.Brightness(ImageEnhance.Color(img.convert("RGB")).enhance(.27)).enhance(1.4)
+                with Image.open(stage/"Textures/sandstone_albedo.png") as sand,Image.open(stage/"Textures/slate_albedo.png") as slate:
+                    painted=Image.blend(sand.convert("RGB").resize(scan.size),slate.convert("RGB").resize(scan.size),.40)
+                painted=ImageEnhance.Brightness(painted).enhance(1.32)
+                Image.blend(painted,scan,.16).filter(ImageFilter.SMOOTH).save(dst)
+        def stone_normal(src,dst):
+            with Image.open(src) as scan,Image.open(stage/"Textures/sandstone_normal.png") as base:
+                Image.blend(base.convert("RGB").resize(scan.size),scan.convert("RGB"),.17).save(dst)
+        def roughness(src,dst):
+            with Image.open(src) as img:
+                r=ImageOps.invert(img.convert("L"))
+                zero=Image.new("L",r.size,0)
+                Image.merge("RGBA",(zero,zero,zero,r)).save(dst)
+        for file,out,fn in [
+            ("stone_floor_diff_1k.jpg","citadel_paving_albedo.png",stone_albedo),
+            ("stone_floor_nor_gl_1k.jpg","citadel_paving_normal.png",stone_normal),
+            ("stone_floor_rough_1k.jpg","citadel_paving_metallicsmooth.png",roughness)]:
+            add(cc0/file,"Textures/"+out,"CC0-1.0","Poly Haven Stone Floor / Dimitrios Savva; 1K source, painted original texture blend where applicable",convert=fn)
+            dependencies={"citadel_paving_albedo.png":["sandstone_albedo.png","slate_albedo.png"],
+                "citadel_paving_normal.png":["sandstone_normal.png"]}.get(out,[])
+            records[-1]["output_license"]="LicenseRef-Original-Project (with CC0 source)" if dependencies else "CC0-1.0"
+            records[-1]["original_project_dependencies"]=[{"source":(base/"textures"/f).relative_to(ROOT).as_posix(),
+                "sha256":sha(base/"textures"/f)} for f in dependencies]
         # Import only known original artwork and OFL fonts, not arbitrary addons or caches.
         for folder,dest in [("spells","SpellArt"),("hud","HudArt"),("grimoire","Grimoire")]:
             for p in sorted((ROOT/"client/assets/art"/folder).iterdir()):
@@ -133,6 +178,9 @@ def verify():
     for e in data["assets"]:
         for p,key in [(ROOT/e["source"],"source_sha256"),(GENERATED/e["output"],"output_sha256")]:
             if not p.is_file() or sha(p)!=e[key]:errors.append(str(p))
+        for dependency in e.get("original_project_dependencies",[]):
+            p=ROOT/dependency["source"]
+            if not p.is_file() or sha(p)!=dependency["sha256"]:errors.append(str(p))
     if errors:raise SystemExit("Changed/missing assets:\n"+"\n".join(errors))
     from collections import Counter
     print("UNITY PIPELINE PASS",len(data["assets"]),"assets",dict(Counter(e["output"].split("/")[0] for e in data["assets"])))

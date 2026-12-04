@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 namespace BrawlArcano.World {
     public sealed class MapAtmosphere : MonoBehaviour {
-        public Light sun;
+        public Light sun,fill;
         Material sky;Material eclipseMaterial;GameObject weatherRoot;ArtCatalog art;float arenaRadius;
         Color fog,ambient,sunColor,skyTint;
         float sunIntensity,density;
@@ -12,8 +12,8 @@ namespace BrawlArcano.World {
             if(sky)Destroy(sky);this.art=art;arenaRadius=arena.radius;
             var theme=arena.theme??new ThemeSpec();
             bool island=arena.id=="island";
-            fog=ArenaFactory.Parse(theme.fog,new Color(.44f,.36f,.57f));ambient=ArenaFactory.Parse(theme.skyHorizon,new Color(.42f,.35f,.50f));
-            sunColor=ArenaFactory.Parse(theme.sun,new Color(1,.79f,.52f));sunIntensity=theme.sunEnergy>0?theme.sunEnergy:1.8f;
+            fog=ArenaFactory.Parse(theme.fog,new Color(.44f,.36f,.57f));ambient=ArenaFactory.Parse(theme.skyHorizon,new Color(.59f,.57f,.65f));
+            sunColor=ArenaFactory.Parse(theme.sun,new Color(1,.79f,.52f));sunIntensity=theme.sunEnergy>0?theme.sunEnergy:2.15f;
             density=theme.fogDensity>0?theme.fogDensity:.0055f;
             if(island&&art.skyPanorama){
                 sky=new Material(Shader.Find("Skybox/Panoramic"));sky.SetTexture("_MainTex",art.skyPanorama);sky.SetFloat("_Exposure",.85f);sky.SetFloat("_Rotation",18);
@@ -24,7 +24,13 @@ namespace BrawlArcano.World {
             }
             RenderSettings.skybox=sky;RenderSettings.ambientMode=AmbientMode.Flat;RenderSettings.fog=true;RenderSettings.fogMode=FogMode.ExponentialSquared;
             Restore();
-            if(sun)sun.transform.rotation=Quaternion.Euler(36,-29,0);
+            if(sun)sun.transform.rotation=Quaternion.Euler(42,-29,0);
+            if(!fill){
+                var go=new GameObject("Atmospheric bounce");go.transform.SetParent(transform,false);
+                fill=go.AddComponent<Light>();fill.type=LightType.Directional;fill.shadows=LightShadows.None;
+            }
+            fill.transform.rotation=Quaternion.Euler(56,146,0);
+            fill.color=island?new Color(.72f,.79f,1f):Color.Lerp(fog,Color.white,.6f);fill.intensity=island?.78f:.43f;
         }
         public void Tint(Color value,float amount){
             amount=Mathf.Clamp01(amount);

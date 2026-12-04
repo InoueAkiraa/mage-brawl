@@ -134,6 +134,7 @@ namespace BrawlArcano.EditorTools {
                 m.enableInstancing=true;EditorUtility.SetDirty(m);materials.Add(new MaterialEntry{key=key,material=m});
             }
             Lit("Sandstone","#dcd4d4","sandstone");Lit("StoneLight","#faefe3","sandstone");Lit("StoneDark","#abadb8","sandstone");
+            Lit("CitadelPaving","#dfd4cf","citadel_paving");Lit("CitadelPavingWarm","#edcfb7","citadel_paving");Lit("Mortar","#92816e","sandstone");Lit("CitadelRock","#9290a0","slate");Lit("CitadelMoss","#a8ad75","moss");
             Lit("Slate","#c4c7d6","slate");Lit("Flagstone","#e5d8d0","flagstone");Lit("Bronze","#ffffff","bronze",.65f);
             Lit("Patina","#85ccb8","bronze",.5f);Lit("Iron","#46505c","",.65f,.35f);Lit("Wood","#ffffff","wood");
             Lit("Cloth","#ffffff","cloth");Lit("TeamCloth","#a097a2","robe");Lit("TeamTrim","#d3c09e","robe");
@@ -146,10 +147,16 @@ namespace BrawlArcano.EditorTools {
             Lit("Crystal","#55c9c2","",.13f,.72f,.65f);Lit("Rune","#55c9c2","",0,.55f,.45f);Lit("Amber","#ffbd6c","",0,.55f,.45f);
             // Persistent positive emission property also allows local hit pulses via property blocks.
             foreach(var key in new[]{"FxUnlit","FxParticle"}){
-                var m=MaterialAsset(key,"BrawlArcano/ArcaneVfx");m.SetColor("_BaseColor",Color.white);m.enableInstancing=true;materials.Add(new MaterialEntry{key=key,material=m});
+                var m=MaterialAsset(key,key=="FxParticle"?"BrawlArcano/ArcaneParticle":"BrawlArcano/ArcaneVfx");m.SetColor("_BaseColor",Color.white);m.enableInstancing=true;materials.Add(new MaterialEntry{key=key,material=m});
             }
             var solid=MaterialAsset("FxSolid","Universal Render Pipeline/Unlit");solid.SetColor("_BaseColor",Color.white);materials.Add(new MaterialEntry{key="FxSolid",material=solid});
             result.materials=materials.ToArray();EditorUtility.SetDirty(result);return result;
+        }
+        static Mesh SaveTerrainMesh(string key,Mesh mesh){
+            var path=Baked+"Art/Terrain/"+key+".asset";
+            var old=AssetDatabase.LoadAssetAtPath<Mesh>(path);
+            if(!old){AssetDatabase.CreateAsset(mesh,path);return mesh;}
+            EditorUtility.CopySerialized(mesh,old);Object.DestroyImmediate(mesh);EditorUtility.SetDirty(old);return old;
         }
         static GameCatalog BuildData(ArtCatalog art){
             var book=JsonUtility.FromJson<SpellBook>(Load<TextAsset>(Generated+"Data/spells.json").text);GameData.Validate(book);
@@ -159,9 +166,9 @@ namespace BrawlArcano.EditorTools {
             }).ToArray();
             var arenas=new List<ArenaAsset>();
             foreach(var file in Directory.GetFiles(Generated+"Data/arenas","*.json").OrderBy(x=>x)){
-                var a=JsonUtility.FromJson<ArenaSpec>(File.ReadAllText(file));GameData.Validate(a);
+                var a=JsonUtility.FromJson<ArenaSpec>(File.ReadAllText(file));GameData.Validate(a);CitadelLayout.AddObservatoryWings(a);GameData.Validate(a);
                 var catalog=Asset<ArenaAsset>(Baked+"Data/Arenas/"+a.id+".asset");catalog.spec=a;
-                var instance=ArenaFactory.Create(a,art);
+                var instance=ArenaFactory.Create(a,art,SaveTerrainMesh);
                 catalog.prefab=PrefabUtility.SaveAsPrefabAsset(instance.gameObject,Baked+"Prefabs/Arena_"+a.id+".prefab");
                 Object.DestroyImmediate(instance.gameObject);EditorUtility.SetDirty(catalog);arenas.Add(catalog);
             }
@@ -185,7 +192,7 @@ namespace BrawlArcano.EditorTools {
             if(EditorApplication.isPlayingOrWillChangePlaymode)throw new InvalidOperationException("Stop Play Mode first");
             if(!Application.isBatchMode&&!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())return;
             if(!Directory.Exists(Generated+"Models"))throw new DirectoryNotFoundException("Execute python3 tools/unity_pipeline/pipeline.py prepare a partir da raiz");
-            foreach(var dir in new[]{"Materials","Settings","Art","Data","Data/Spells","Data/Arenas","Prefabs","Scenes"})Folder(Baked+dir);
+            foreach(var dir in new[]{"Materials","Settings","Art","Art/Terrain","Data","Data/Spells","Data/Arenas","Prefabs","Scenes"})Folder(Baked+dir);
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             ConfigureUrp();
             // Temporary working scene; do not modify an existing hand-authored scene.
@@ -205,7 +212,7 @@ namespace BrawlArcano.EditorTools {
             var volume=new GameObject("Atmospheric color",typeof(Volume)).GetComponent<Volume>();volume.isGlobal=true;
             var profile=Asset<VolumeProfile>(Baked+"Settings/PostProfile.asset");
             if(!profile.TryGet<Bloom>(out var bloom)){bloom=profile.Add<Bloom>(true);AssetDatabase.AddObjectToAsset(bloom,profile);}
-            bloom.intensity.Override(.20f);bloom.threshold.Override(1.1f);bloom.scatter.Override(.55f);
+            bloom.intensity.Override(.43f);bloom.threshold.Override(1.05f);bloom.scatter.Override(.55f);
             if(!profile.TryGet<Tonemapping>(out var tone)){tone=profile.Add<Tonemapping>(true);AssetDatabase.AddObjectToAsset(tone,profile);}tone.mode.Override(TonemappingMode.ACES);
             volume.sharedProfile=profile;EditorUtility.SetDirty(profile);
             var sky=MaterialAsset("CitadelSky","Skybox/Panoramic");sky.SetTexture("_MainTex",art.skyPanorama);RenderSettings.skybox=sky;
@@ -216,22 +223,25 @@ namespace BrawlArcano.EditorTools {
             AssetDatabase.SaveAssets();AssetDatabase.Refresh();
             Inspect();Debug.Log("BRAWL UNITY FOUNDATION GENERATED — 24 spells / 6 arena prefabs / original familiar / Training scene");
         }
-        [Serializable] sealed class Inspection{public int spells,arenas,models,structures,rigBones;public string scene;}
+        [Serializable] sealed class Inspection{public int spells,arenas,models,structures,rigBones,terrainSectors,reinforcedSectors,stagedStructures;public string scene;}
         [MenuItem("Brawl Arcano/Inspect Foundation")]
         public static void Inspect(){
             var data=Load<GameCatalog>(Baked+"Data/GameCatalog.asset");var art=Load<ArtCatalog>(Baked+"Data/ArtCatalog.asset");
             GameData.Validate(data.Book);
-            int structures=0;
+            int structures=0,terrainSectors=0,reinforcedSectors=0,stagedStructures=0;
             foreach(var a in data.arenas){
                 GameData.Validate(a.spec);var ar=a.prefab.GetComponent<ArenaRuntime>();
                 if(!ar||ar.structures.Length!=a.spec.structures.Length)throw new InvalidOperationException("Invalid prefab "+a.spec.id);
                 foreach(var st in ar.structures)if(!st.collision||!st.visual)throw new InvalidOperationException("Missing structure collision "+st.spec.id);
                 structures+=ar.structures.Length;
+                stagedStructures+=ar.structures.Count(st=>st.HasStages);
+                terrainSectors+=ar.terrain.Length;reinforcedSectors+=ar.terrain.Count(t=>t.reinforced);
+                foreach(var t in ar.terrain)if(!t.collision||!t.surface||t.stages.Length!=3||t.stages.Any(m=>!m))throw new InvalidOperationException("Invalid terrain sector "+t.name);
             }
             var actor=Load<GameObject>(Baked+"Prefabs/ArcaneFamiliar.prefab");
             var skin=actor.GetComponentInChildren<SkinnedMeshRenderer>();if(!skin||skin.bones.Length<17)throw new InvalidOperationException("Familiar skin/rig missing");
             if(!File.Exists(ScenePath))throw new FileNotFoundException(ScenePath);
-            var results=new Inspection{spells=data.spells.Length,arenas=data.arenas.Length,models=art.models.Length,structures=structures,rigBones=skin.bones.Length,scene=ScenePath};
+            var results=new Inspection{spells=data.spells.Length,arenas=data.arenas.Length,models=art.models.Length,structures=structures,rigBones=skin.bones.Length,terrainSectors=terrainSectors,reinforcedSectors=reinforcedSectors,stagedStructures=stagedStructures,scene=ScenePath};
             var output=Path.Combine(Directory.GetParent(Application.dataPath).Parent.FullName,"art-review/unity-migration");Directory.CreateDirectory(output);
             File.WriteAllText(Path.Combine(output,"unity-inspection.json"),JsonUtility.ToJson(results,true));
             Debug.Log("BRAWL INSPECT "+JsonUtility.ToJson(results));

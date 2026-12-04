@@ -5,14 +5,20 @@ namespace BrawlArcano.World {
     public sealed class ArenaRuntime : MonoBehaviour {
         public StructureView[] structures;
         public FloorMover[] platforms;
+        public TerrainTile[] terrain=System.Array.Empty<TerrainTile>();
         public ArenaSpec Spec {get;private set;}
         public readonly List<StructureView> Cover=new List<StructureView>();
         public void Initialize(ArenaSpec spec){
-            Spec=spec;Cover.Clear();
+            Spec=spec;Cover.Clear();foreach(var t in terrain)t.Restore();
             foreach(var s in structures){s.Initialize();Cover.Add(s);}
         }
         public void Sample(float clock){foreach(var p in platforms)p.Sample(clock);}
-        public Vector3 Spawn(int index){var p=Spec.spawns[index%Spec.spawns.Length];return new Vector3(p.x,p.y,p.z);}
+        public bool TryFloor(float x,float z,float now,out float y){
+            if(terrain.Length==0)return ArenaMath.TryFloor(Spec,x,z,now,out y);
+            foreach(var t in terrain)if(t.TryHeight(x,z,out y))return true;
+            y=0;return false;
+        }
+        public Vector3 Spawn(int index){var p=Spec.spawns[index%Spec.spawns.Length];return new Vector3(p.x,TryFloor(p.x,p.z,0,out var y)?y+.16f:p.y,p.z);}
         public Vector3 GroundDelta(Vector3 feet) {
             foreach(var f in platforms){
                 var prev=f.transform.position-f.Delta;

@@ -19,3 +19,15 @@
 ProjectSettings/GraphicsSettings.asset
 ProjectSettings/QualitySettings.asset
 ProjectSettings/EditorBuildSettings.asset
+
+# Local editor-generated defaults / account integration; not authored project source.
+/Assets/DefaultVolumeProfile.asset
+/Assets/DefaultVolumeProfile.asset.meta
+/Assets/UniversalRenderPipelineGlobalSettings.asset
+/Assets/UniversalRenderPipelineGlobalSettings.asset.meta
+/Assets/BrawlArcano/Audio.meta
+/Assets/BrawlArcano/Combat.meta
+/Assets/BrawlArcano/Prefabs.meta
+/Assets/BrawlArcano/Scenes.meta
+/ProjectSettings/PackageManager.policy
+/ProjectSettings/UnityConnectSettings.asset

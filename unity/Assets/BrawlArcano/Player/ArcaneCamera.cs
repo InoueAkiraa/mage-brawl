@@ -8,13 +8,18 @@ namespace BrawlArcano.Player {
         public void Initialize(ArcaneActor a,ArtCatalog art){
             if(staff)Destroy(staff.gameObject);
             actor=a;view=GetComponent<Camera>();view.fieldOfView=78;view.nearClipPlane=.07f;view.farClipPlane=400;
-            var g=art.InstantiateModel("familiar_staff_fp",transform);
-            staff=g.transform;
-            staffRest=new Vector3(.37f,-.34f,.74f);staff.localPosition=staffRest;staff.localRotation=Quaternion.Euler(12,-10,-16);
+            var g=new GameObject("First person staff mount");g.transform.SetParent(transform,false);
+            art.InstantiateModel("familiar_staff_fp",g.transform);staff=g.transform;
+            staffRest=new Vector3(.40f,-.47f,.75f);staff.localPosition=staffRest;staff.localRotation=Quaternion.Euler(12,-10,-16);
             staff.localScale=Vector3.one*.65f;ResetLook();
         }
         public void ClearActor(){actor=null;if(staff){Destroy(staff.gameObject);staff=null;}}
         public void ResetLook(){yaw=actor.transform.eulerAngles.y;pitch=0;lastGround=actor.transform.position.y;}
+        public void LookAt(Vector3 target){
+            var direction=target-(actor.transform.position+Vector3.up*1.62f);
+            var angles=Quaternion.LookRotation(direction).eulerAngles;
+            yaw=angles.y;pitch=angles.x>180?angles.x-360:angles.x;
+        }
         public void Look(Vector2 delta){yaw+=delta.x*.12f;pitch=Mathf.Clamp(pitch-delta.y*.12f,-86,86);}
         public Vector3 FlatForward=>Quaternion.Euler(0,yaw,0)*Vector3.forward;
         public Vector3 FlatRight=>Quaternion.Euler(0,yaw,0)*Vector3.right;

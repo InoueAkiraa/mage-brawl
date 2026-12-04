@@ -50,10 +50,10 @@ Keep application networking independent of prefabs. No unnecessary third-party f
 
 ## 5. Phases and release gates
 1. **Diagnóstico — complete:** inventory and reference test logs.
-2. **Fundação — delivered source:** versioned Unity project, isolated assemblies, packages, Editor builder, editor/CLI automation and material/import policy; licensed engine build gate.
-3. **Migração — first slice:** authored offline Citadel FFA with all 24 choices and three rituals, C# adapter/schema, six map layouts. Next: validate native scene/physics, compare online client, hazards/traps, remote animation/score/lobby.
-4. **Arte — first pipeline:** Blender FBX roundtrip, original PBR/illustrations/19 WAVs, generator plus review; future modular dungeon kit, asset variants and thumbnail catalog based on actual needs.
-5. **Refino — pending:** tune visual effects and feedback in actual renderer, confirm rig/physics, polish grimoire, environment/economy, add more art only when needed.
-6. **Validação — gated:** actual Unity compilation, EditMode/PlayMode and desktop player, image comparison with Godot, all six maps and 2v2, capture same camera/time/sampling; profile GPU hardware (initial MX350 target) before choosing release engine. Submit build and provenance review.
+2. **Fundação — native Editor validated:** versioned Unity project, isolated assemblies, packages, Editor builder, editor/CLI automation and material/import policy; Unity Personal activated with authorization; native builder and Linux player run.
+3. **Migração — first slice:** authored offline Citadel FFA with all 24 choices and three rituals, C# adapter/schema, six map layouts. Native scene, physics and local casts validated. Next: connect online client and reconcile Unity-only ground/architecture with server authority, hazards/traps, remote animation/score/lobby.
+4. **Arte — first pipeline:** Blender FBX roundtrip, original PBR/illustrations/19 WAVs, generator and review, CC0 pavement texture, progressive fracture kit and two concept-led architectural modules; future modular dungeon kit, asset variants and thumbnail catalog based on actual needs.
+5. **Refino — first Citadel art pass delivered:** three original concept sheets, irregular ground with physical holes, 12 added pieces of cover, eight elemental VFX families, improved rig animation and first-person staff; continue concept-to-mesh fidelity, audio and user playtesting.
+6. **Validação — native baseline passed, release gated:** actual Unity compilation, EditMode/PlayMode and desktop player are working. Visual comparison is documented; online parity, all six maps and 2v2 still pending. Profile GPU hardware (initial MX350 target) before release. Submit build and provenance review.
 
 Release requires: no engine errors, deterministic test gates, real human playtest (movement/camera, spell timing and counters, audio, readable UI), parity checks with server, memory/draw calls/frame-time on actual target, complete licensing/Steam disclosure. Do not present offline scaffold as production multiplayer or Steam-ready.

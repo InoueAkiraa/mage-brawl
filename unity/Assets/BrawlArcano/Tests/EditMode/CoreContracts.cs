@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using System.Linq;
 using BrawlArcano.Core;
 using BrawlArcano.Data;
 using BrawlArcano.World;
@@ -10,7 +11,13 @@ public sealed class CoreContracts {
     [Test] public void CatalogContainsOriginalContracts(){
         var c=Load();Assert.That(c,Is.Not.Null,"Run Build Foundation first");
         GameData.Validate(c.Book);Assert.That(c.spells.Length,Is.EqualTo(24));Assert.That(c.arenas.Length,Is.EqualTo(6));
-        Assert.That(c.Arena("island").prefab.GetComponent<ArenaRuntime>().structures.Length,Is.EqualTo(37));
+        var citadel=c.Arena("island").prefab.GetComponent<ArenaRuntime>();
+        Assert.That(citadel.structures.Count(st=>st.spec.id.StartsWith("s")),Is.EqualTo(37),"Keep the canonical cover set");
+        Assert.That(citadel.structures.Count(st=>st.spec.id.StartsWith("observatory_")),Is.EqualTo(12),"Unity-specific architectural expansion");
+        Assert.That(citadel.structures.Length,Is.EqualTo(49));
+        Assert.That(citadel.terrain.Length,Is.GreaterThan(100));
+        Assert.That(citadel.terrain.Count(t=>t.reinforced),Is.GreaterThanOrEqualTo(16));
+        foreach(var spawn in c.Arena("island").spec.spawns)Assert.That(citadel.terrain.Any(t=>t.reinforced&&t.Contains(spawn.x,spawn.z)),Is.True);
         foreach(var a in c.arenas){GameData.Validate(a.spec);foreach(var st in a.prefab.GetComponent<ArenaRuntime>().structures){Assert.That(st.collision,Is.Not.Null);Assert.That(st.visual,Is.Not.Null);}}
     }
     [Test] public void ReactionsAndGlobalRecovery(){

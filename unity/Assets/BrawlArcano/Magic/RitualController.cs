@@ -33,7 +33,7 @@ namespace BrawlArcano.Magic {
             var color=ArenaFactory.Parse(def.color,Color.magenta);
             foreach(var p in positions){
                 if(marks.Count>=count)break;
-                if(!ArenaMath.TryFloor(arena.Spec,p.x,p.z,now,out var y))continue;
+                if(!arena.TryFloor(p.x,p.z,now,out var y))continue;
                 var pt=new Vector3(p.x,y,p.z);
                 if(marks.Exists(m=>Vector3.Distance(m.point,pt)<5))continue;
                 var m=new Mark{point=pt,radius=rad,at=start+marks.Count*(def.id=="meteorfall"?.8f:1.04f)};

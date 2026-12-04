@@ -8,16 +8,18 @@ Data: 04/12/2026. Referência Godot: `403b3dc`. A branch de migração não modi
 |---|---|---|
 | Godot e servidor originais | ✅ PASS | Godot 4.7.2: ART, EXTENDED ART, MENU KIT, LIVING ARENA, COMBAT RITUAL regressions — zero falhas; validação 87 assets originais e 24 pinturas. TypeScript typecheck, combat-balance, smoke FFA/2v2/hazards e ritual-network passaram. |
 | Ponte de assets Blender | ✅ PASS | 43 GLB importados, exportados FBX e reimportados, geometria/tris e materiais correspondentes. Normais/UV finitas, sem triângulos degenerados detectados. Familiar: 6.984 tri, 17 ossos, 7.770 vértices de skin examinados, nenhum sem peso. Objeto extra de exibição de ossos do Blender foi detectado e removido da exportação. |
-| Catálogo Unity | ✅ PASS | 143 entradas derivadas verificadas por SHA-256: 44 modelos (43 reaproveitados + selo procedural), 33 texturas, 19 áudios, 24 pinturas, 4 adornos de HUD, 2 pinturas de grimório, 4 arquivos de fonte/avisos, 6 de marca, 7 JSON. Sem pacote restrito. |
+| Catálogo Unity | ✅ PASS | 156 entradas derivadas verificadas por SHA-256: 54 modelos (43 reaproveitados, 8 versões de alvenaria, 2 módulos novos e selo procedural), 36 texturas, 19 áudios, 24 pinturas, 4 adornos de HUD, 2 pinturas de grimório, 4 arquivos de fonte/avisos, 6 de marca, 7 JSON. Sem pacote restrito. |
 | Novo recurso procedural | ✅ PASS | Selo de spawn 784 tri, 2,2 m de diâmetro, 1,9 cm de altura, UV, bronze e runas; .blend editável e FBX realmente gerados. Reimportado/renderizado no Blender. Não é collider. |
+| Novas estruturas e estágios | ✅ PASS | Dez FBX novos/derivados, quatro grupos de dano por peça, reimport Blender com UV, normais finitas, materiais e número de triângulos preservados; zero triângulos degenerados em todos os 10. Portal novo e ala de muralha modelados por Python/Blender a partir da prancha; corrigida uma face degenerada detectada na revisão do portal. |
 | C# Core | ✅ PASS | .NET 10.0.404 compilou/reexecutou **241 asserções**: todas as arenas, floor/box/cyl, plataforma móvel, slots/presets, mana/recarga global, queimadura, molhado/raio, congelamento, vapor, cura, escudo, imunidade, ring-out/ritual state. Corrigida premissa incorreta de quatro spawns para a Geleira (seis) e tick de dano de 0,5 s. |
 | C# API real da Unity | ✅ PASS | Roslyn compilou 6 assemblies (Core, Runtime, Editor, Networking, EditMode e PlayMode) contra **DLLs oficiais da versão 6000.3.30f1 instalada**, referências da template URP oficial, .NET Standard 2.1 e Colyseus 0.18.11. Valida C# e resolução de tipos/APIs; não é import de assets, execução da engine nem compilação de shader. |
 | Schema do servidor | ✅ PASS | Codegen 5.0.52 / TypeScript 6.0.3 isolado: 7 classes C# iguais ao contrato do TS (whitespace normalizado). TS7 do servidor não oferece API do compilador JSON/codegen; servidor não alterado. |
 | Conexão multiplayer real | ✅ PASS | Dois clientes .NET com as mesmas classes de transporte do Unity, sala Node real, parede replicada, projétil bloqueado, fogo derreteu, fase de partida, água molhou, 3 ring-outs creditados, marcas do ritual e multiplicador da gravidade em ambos, 4 jogadores com bots em outra sala. Último ensaio: 429 patches / 6 impactos (variável por timing). Não equivale a cliente Unity online completo. |
 | Instalação Unity | ✅ PASS | Editor 6000.3.30f1 baixado do CDN oficial (4,56 GB; MD5 conferido com API de release), extraído (~8,3 GiB); `Unity -version` devolveu 6000.3.30f1. Hub 4.0.2 instalado de DEB oficial (SHA256 conferido), CLI 1.0.1 executa. |
 | Infraestrutura AI-first | ✅ PASS parcial | CLI oficial adicionou `com.unity.pipeline` 1.0.1 ao manifesto. MCP stdio respondeu `initialize`, `tools/list` retornou `unity-cli-status` (sem Editor aberto). Analytics opt-out. Configuração opcional por projeto. |
-| Unity Editor batch | 🚧 BLOQUEADO | Execução real do Editor retornou código 198: `No valid Unity Editor license found. Please activate your license.` CLI confirmou nenhuma licença ativa/conta autenticada. Nenhuma tentativa de burlá-la; **cena/prefabs baked, import, compilação de shaders e testes dentro do Editor não foram executados**. |
-| Unity runtime e revisão visual | 🚧 PENDENTE | Aguardando licença legítima e display. Não há screenshot Unity nem FPS medido. As capturas abaixo são exclusivamente renders do modelo exportado no Blender. |
+| Unity Editor batch | ✅ PASS | Unity Personal ativada legitimamente após autorização. Corrigida a dependência UnityWebRequestModule do SDK; Editor real gera e inspeciona 6 arenas, 202 estruturas (190 originais + 12 locais), 54 modelos, 120 setores (20 reforçados), 53 estruturas de estágios e rig de 17 ossos. |
+| Unity EditMode/PlayMode | ✅ PASS | 3 testes EditMode e 3 PlayMode nativos. Teste de campo amostra 177 posições com piso íntegro, variação de altura física >1,1 m, valida perda gradual de alvenaria/altura/colisão, buraco real e queda de CharacterController, proteção de spawns e restauração. Todos os oito elementos realizam cast, impacto confirmado e geram sua assinatura visual. Campo gravitacional persistente verificado. |
+| Unity runtime e revisão visual | ✅ PASS parcial | Player Linux real e capturas OpenGLCore 1280×720 no display virtual privado do Cloud. Sem GPU dedicada; desempenho medido via llvmpipe software não representa o hardware alvo. Áudio não pôde ser ouvido no ambiente sem dispositivo de saída; logs indicaram fallback de FMOD. |
 
 ### Evidência visual de assets — Blender Cycles CPU, export FBX reimportado
 
@@ -25,7 +27,27 @@ Data: 04/12/2026. Referência Godot: `403b3dc`. A branch de migração não modi
 |---|---|---|
 | ![Familiar](media/familiar-blender.webp) | ![Torre](media/tower-blender.webp) | ![Selo](media/spawn_marker-blender.webp) |
 
-Os três modelos foram renderizados e inspecionados visualmente. Não são renders da Unity ou screenshots de jogo. Materiais nomeados e mapas originais reconectados no estúdio para conferência; direção de luz e aparência em URP ainda exigem julgamento na cena real.
+Os três modelos foram renderizados e inspecionados visualmente. Não são renders da Unity ou screenshots de jogo. Materiais nomeados e mapas originais reconectados no estúdio para conferência; as capturas Unity da seção seguinte são a avaliação independente dentro da engine.
+
+## Evidência visual real — Cidadela em Unity (player Linux)
+
+**Não são as pranchas de concept art.** Estas imagens foram capturadas do executável compilado a partir da cena Training, 1280×720, OpenGLCore, Xvfb privado/llvmpipe. Foram passadas por revisão visual e a segunda iteração do chão substituiu o padrão de quadrícula da primeira por placas poligonais irregulares, relevo, juntas e estratos. As imagens de arte continuam sendo o alvo máximo de qualidade ([prancha de chão](../reference/citadel-ground-production-sheet.png)).
+
+| Vista geral | Primeira pessoa |
+|---|---|
+| ![Arena real](media/citadel-runtime-overview.webp) | ![Piso e cajado reais](media/citadel-runtime-combat.webp) |
+
+| Colapso real demonstrado pela autoridade de treino | Impacto de fogo confirmado |
+|---|---|
+| ![Destruição](media/citadel-runtime-destruction.webp) | ![Fogo](media/citadel-runtime-impact-fire.webp) |
+
+![Gravidade persistente após impacto confirmado](media/citadel-runtime-impact-gravity.webp)
+
+A revisão de destruição injeta dano via a mesma autoridade local (não edita a imagem), o restante usa a cena real. A captura de gravidade conjura o feitiço pelo harness enquanto o slot padrão do HUD continua selecionado; o evento de impacto confirma o ID do feitiço. Testes PlayMode exercitam o caminho de cast das oito famílias; nenhum screenshot finge provar todos os 24 feitiços individuais.
+
+- Executável Linux compilado: 157.445.876 bytes (não versionado).
+- 90 frames por modo, relatórios [JSON](media/citadel-runtime-report.json): mediana overview 151,2 ms, primeira pessoa 179,5 ms, colapso 156,4 ms, fogo 169,7 ms, gravidade 172,2 ms. CPU em software, portanto **não são FPS-alvo**. A geometria e iluminação ficaram mais custosas que a primeira base nesse backend; revisar draw calls, sombras e GPU no hardware-alvo antes de liberar.
+- Arte ainda não final: referência exige maior monumentalidade, transições detalhadas de escadas/terraços, vegetação e silhueta geológica mais orgânicas. A primeira implementação entrega estrutura, textura, inclinação e destruição reais, não fidelidade completa à pintura. Iluminação por mapa permanece configurável por atmosfera. Multiplayer autoritativo e refinamento dos outros cinco mapas ainda pendentes.
 
 ## Reproduzir
 
@@ -44,11 +66,11 @@ python3 tools/unity_pipeline/pipeline.py reference_compile
 ```
 Os logs completos da sessão ficaram em `art-review/unity-migration/`. Arquivos derivados gerados ficam em `unity/Assets/BrawlArcano/Generated/` e não são duplicados no Git. O inventário versionado guarda origem, SHA da fonte, licença, métricas e caminho de saída.
 
-## Desbloquear a Unity na nuvem
+## Ativação e execução da Unity na nuvem
 Editor instalado: `~/Unity/Hub/Editor/6000.3.30f1/Editor/Unity`
 Unity Hub: `~/.local/bin/unityhub` · CLI: `~/.local/bin/unity`
 
-Faça login na interface oficial da Unity, e ative Unity Personal se elegível (ou licença já possuída). A máquina precisa de autorização legítima, não de senha enviada ao chat. O CLI oferece `unity auth login` (abre o navegador) e `unity license activate --personal` após a autenticação apropriada; leia os termos e confirme pessoalmente. Após licença ativa, executar:
+A licença Unity Personal foi ativada após autorização do usuário nesta máquina, usando o CLI oficial e o armazenamento seguro de sessão. Nenhum segredo ou licença foi versionado. Em outra máquina, faça login oficial e ative uma licença elegível no Hub/CLI. Para reproduzir após a ativação:
 
 ```sh
 python3 tools/unity_pipeline/pipeline.py build
@@ -61,7 +83,7 @@ python3 tools/unity_pipeline/pipeline.py player
 Abra o Editor, reinicie se o Input System exigir, e capture o lobby e combate via executável com `--review=lobby --capture=/path/lobby.png` / `--review=combat --capture=/path/combat.png`, sem `-nographics`. Revise controles, física, rig/FBX orientation/hand socket, HUD e clima de cada mapa. Se o teste falhar, corrija e reexecute; não promova a branch por causa de uma compilação isolada. Compare com `client/tests/visual_review.tscn` e partida Godot real; teste desempenho no hardware alvo e faça playtest. Migração integral e release Steam somente após essas etapas e ligação da apresentação multiplayer/6 arenas.
 
 ## Critérios de aceite de próxima etapa
-- Editor gera/inspeciona os seis prefabs, 190 estruturas e o familiar; PlayMode efetivamente reproduz física e callbacks.
+- Editor gera/inspeciona os seis prefabs, 190 estruturas canônicas + 12 locais e o familiar; PlayMode efetivamente reproduz física e callbacks.
 - Treino offline da Cidadela: grimoire/presets corretos, pelo menos um cast de cada tipo, dano e destruição verdadeira, gelo bloqueia e fogo derrete, respawn, vitória e rituais visíveis; comparar efeitos com originais.
 - Multiplayer: apresentação sincronizada, movimentação local, interpolação remota, reconexão/saída, erro do servidor, FFA/2v2; dois clientes Unity e combinação Godot+Unity para o mesmo servidor.
 - Mapas especiais: lava, obeliscos, plataformas, fricção, spawns, céu e perfis; catálogo de regras único.

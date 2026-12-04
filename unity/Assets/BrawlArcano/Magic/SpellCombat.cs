@@ -91,10 +91,10 @@ namespace BrawlArcano.Magic {
         bool CanPlaceWall(ArcaneActor a,SpellSpec s,Vector3 d,float len,float now,out Vector3 pos){
             pos=a.transform.position+d*Mathf.Clamp(len,2.5f,s.range);var w=s.wall;
             if(w==null||w.width<=0)return false;
-            if(!ArenaMath.TryFloor(arena.Spec,pos.x,pos.z,now,out var y)||Mathf.Abs(y-a.transform.position.y)>3)return false;
+            if(!arena.TryFloor(pos.x,pos.z,now,out var y)||Mathf.Abs(y-a.transform.position.y)>3)return false;
             pos.y=y;
             var side=Vector3.Cross(Vector3.up,d);
-            for(int i=-1;i<=1;i+=2){var edge=pos+side*i*(w.width*.5f+.2f);if(!ArenaMath.TryFloor(arena.Spec,edge.x,edge.z,now,out _))return false;}
+            for(int i=-1;i<=1;i+=2){var edge=pos+side*i*(w.width*.5f+.2f);if(!arena.TryFloor(edge.x,edge.z,now,out _))return false;}
             foreach(var f in arena.Spec.floors)if(f.move!=null&&f.move.period>0&&ArenaMath.Inside(f,pos.x,pos.z,now)>=0)return false;
             var center=pos+Vector3.up*(w.height*.5f+.06f);
             foreach(var c in Physics.OverlapBox(center,new Vector3(w.width*.5f,w.height*.5f-.06f,w.depth*.5f),Quaternion.LookRotation(d),Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)){
@@ -119,9 +119,35 @@ namespace BrawlArcano.Magic {
         public void DamageStructure(StructureView st,float amount,SpellAsset s,ArcaneActor owner,float now){
             if(!st||!st.IsAlive||st.spec.@fixed||amount<=0)return;
             if(st.temporary)amount*=s.spec.element=="fire"?1.8f:s.spec.element=="rock"?1.35f:s.spec.element=="ice"?.35f:1;
-            if(st.ApplyHp(st.Hp-amount,now,s.Color)){
-                var center=st.transform.position+Vector3.up*st.spec.h*.45f;fx.Fracture(center,s.Color);
-                if(st.spec.kind=="crystal")Crystal(st,s,owner,now);
+            int stage=st.DamageStage;
+            bool collapsed=st.ApplyHp(st.Hp-amount,now,s.Color);
+            if(collapsed||st.HasStages&&stage!=st.DamageStage){
+                var center=st.transform.position+Vector3.up*st.spec.h*(collapsed?.24f:stage==0?.78f:.48f);
+                fx.Fracture(center,s.Color,collapsed?10:5);
+                if(collapsed&&st.spec.kind=="crystal")Crystal(st,s,owner,now);
+            }
+        }
+        // Local training authority: masonry sectors absorb structure damage, never player damage.
+        // The permanent spawn sectors and core are protected. Holes stop being valid floors.
+        public void DamageTerrain(TerrainTile tile,float amount,SpellAsset spell,ArcaneActor owner,float now,Vector3 point){
+            if(!tile||!tile.Alive||tile.reinforced)return;
+            if(!tile.Damage(amount,now))return;
+            fx.Fracture(point,spell.Color,tile.Alive?5:13);
+            if(!tile.Alive){
+                foreach(var cover in arena.Cover)
+                    if(cover&&!cover.spec.@fixed&&tile.Contains(cover.spec.x,cover.spec.z))
+                        {DamageStructure(cover,cover.Hp+1,spell,owner,now);cover.visual.gameObject.SetActive(false);}
+            }
+        }
+        void TerrainImpact(ArcaneActor owner,SpellAsset spell,Vector3 p,float radius,float now,TerrainTile direct=null){
+            if(spell.spec.structure<=0||arena.terrain.Length==0)return;
+            if(direct!=null)DamageTerrain(direct,spell.spec.structure*.8f,spell,owner,now,p);
+            float reach=Mathf.Max(1,radius);
+            if(p.y>CitadelTerrain.Height(p.x,p.z)+1.4f+reach*.30f)return;
+            foreach(var tile in arena.terrain){
+                if(tile==direct||!tile.Alive||tile.reinforced)continue;
+                float d=tile.Distance(p.x,p.z);if(d>reach)continue;
+                DamageTerrain(tile,spell.spec.structure*.55f*(1-d/reach*.65f),spell,owner,now,p);
             }
         }
         void Crystal(StructureView crystal,SpellAsset s,ArcaneActor owner,float now){
@@ -138,8 +164,8 @@ namespace BrawlArcano.Magic {
                     DamageStructure(other,40*(1-distance/radius*.5f),s,owner,now);
             }
         }
-        void Explosion(ArcaneActor owner,SpellAsset spell,Vector3 p,float radius,float now,ArcaneActor direct,StructureView directStructure,bool nova=false){
-            var s=spell.spec;Impact(owner,spell,p,radius);
+        void Explosion(ArcaneActor owner,SpellAsset spell,Vector3 p,float radius,float now,ArcaneActor direct,StructureView directStructure,bool nova=false,TerrainTile directTile=null){
+            var s=spell.spec;Impact(owner,spell,p,radius);TerrainImpact(owner,spell,p,radius,now,directTile);
             if(radius>0){
                 foreach(var t in actors){
                     if(!t.State.Alive||t==direct||!owner.State.IsEnemy(t.State))continue;
@@ -162,8 +188,8 @@ namespace BrawlArcano.Magic {
         }
         void AddZone(ArcaneActor owner,SpellAsset spell,Vector3 p,ZoneSpec special=null,bool frost=false){
             var spec=special??spell.spec.zone;if(spec==null||spec.time<=0||spec.radius<=0)return;
-            if(ArenaMath.TryFloor(arena.Spec,p.x,p.z,0,out var y)&&p.y<y+2.5f)p.y=y;
-            zones.Add(new Zone{caster=owner,spell=spell,spec=spec,pos=p,remaining=spec.time,frost=frost,ring=fx.RingAt(fx.transform,p,spec.radius,spell.Color,0,.065f)});
+            if(arena.TryFloor(p.x,p.z,0,out var y)&&p.y<y+2.5f)p.y=y;
+            zones.Add(new Zone{caster=owner,spell=spell,spec=spec,pos=p,remaining=spec.time,frost=frost,ring=fx.ZoneAt(spell,p,spec.radius)});
         }
         public void FrostZone(ArcaneActor owner,SpellAsset ice,Vector3 point,float r)=>AddZone(owner,ice,point,new ZoneSpec{radius=r,time=3.1f,slow=.6f},true);
         public void RitualImpact(ArcaneActor owner,SpellAsset spell,Vector3 point,float radius,float now,string id){
@@ -182,6 +208,7 @@ namespace BrawlArcano.Magic {
             }
             foreach(var st in arena.Cover)if(st&&st.IsAlive&&ArenaMath.SurfaceDistance(st.spec,point.x,point.z)<=radius)
                 DamageStructure(st,id=="meteorfall"?58:id=="astral_shift"?28:14,spell,owner,now);
+            if(id=="meteorfall"||id=="astral_shift")TerrainImpact(owner,spell,point,radius,now);
             if(id=="frost_age")FrostZone(owner,spell,point,radius);
         }
         public void Tick(float now,float dt){
@@ -206,7 +233,7 @@ namespace BrawlArcano.Magic {
                     var st=hit.collider.GetComponentInParent<StructureView>();
                     if(st&&!st.IsAlive)continue;
                     if(st)DamageStructure(st,s.structure,shot.spell,shot.caster,now);
-                    Explosion(shot.caster,shot.spell,hit.point,s.aoe,now,null,st);stop=true;break;
+                    Explosion(shot.caster,shot.spell,hit.point,s.aoe,now,null,st,false,hit.collider.GetComponentInParent<TerrainTile>());stop=true;break;
                 }
                 shot.pos+=displacement;shot.travelled+=s.type=="lob"?Flat(displacement).magnitude:len;
                 if(!stop&&(shot.travelled>s.range||shot.age>=shot.maxAge||shot.pos.y<arena.Spec.killY)){Explosion(shot.caster,shot.spell,shot.pos,s.aoe,now,null,null);stop=true;}
@@ -235,7 +262,13 @@ namespace BrawlArcano.Magic {
                     arena.Cover.Remove(w.view);if(w.view) {w.view.collision.enabled=false;UnityEngine.Object.Destroy(w.view.gameObject);}walls.RemoveAt(i);
                 }
             }
+            foreach(var tile in arena.terrain){
+                if(tile.Alive||now-tile.DownAt<30)continue;
+                bool occupied=false;foreach(var a in actors)if(a.State.Alive&&tile.Contains(a.transform.position.x,a.transform.position.z)){occupied=true;break;}
+                if(!occupied)tile.Restore();
+            }
             foreach(var st in arena.structures){
+                if(arena.terrain.Length>0&&!arena.TryFloor(st.spec.x,st.spec.z,now,out _))continue;
                 if(st.IsAlive||now-st.DownAt<data.structureRespawn)continue;
                 bool occupied=false;foreach(var a in actors)if(a.State.Alive&&ArenaMath.SurfaceDistance(st.spec,a.transform.position.x,a.transform.position.z)<.8f){occupied=true;break;}
                 if(!occupied)st.ApplyHp(st.spec.hp,now,Color.clear);

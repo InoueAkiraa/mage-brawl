@@ -1,0 +1,79 @@
+{
+  "context": "Unity 6000.3.30f1, actual Linux player, OpenGLCore llvmpipe software, private Xvfb 1280x720. No GPU timing inferred.",
+  "inspection": {
+    "spells": 24,
+    "arenas": 6,
+    "models": 54,
+    "structures": 202,
+    "rigBones": 17,
+    "terrainSectors": 120,
+    "reinforcedSectors": 20,
+    "stagedStructures": 53,
+    "scene": "Assets/BrawlArcano/Baked/Scenes/Training.unity"
+  },
+  "frames": [
+    {
+      "mode": "combat",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 90,
+      "medianMs": 179.53707885742188,
+      "p90Ms": 203.93243408203125,
+      "p99Ms": 315.13726806640625,
+      "screenshot": "citadel-runtime-combat.webp"
+    },
+    {
+      "mode": "destruction",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 90,
+      "medianMs": 156.4071044921875,
+      "p90Ms": 171.76834106445312,
+      "p99Ms": 195.7537078857422,
+      "screenshot": "citadel-runtime-destruction.webp"
+    },
+    {
+      "mode": "impact-fire",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 90,
+      "medianMs": 169.73464965820312,
+      "p90Ms": 188.87498474121094,
+      "p99Ms": 216.6530303955078,
+      "screenshot": "citadel-runtime-impact-fire.webp"
+    },
+    {
+      "mode": "impact-gravity",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 90,
+      "medianMs": 172.1984100341797,
+      "p90Ms": 189.10411071777344,
+      "p99Ms": 196.23216247558594,
+      "screenshot": "citadel-runtime-impact-gravity.webp"
+    },
+    {
+      "mode": "overview",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 90,
+      "medianMs": 151.20448303222656,
+      "p90Ms": 167.40614318847656,
+      "p99Ms": 176.75775146484375,
+      "screenshot": "citadel-runtime-overview.webp"
+    }
+  ],
+  "editmode": "3/3",
+  "playmode": "3/3",
+  "core_assertions": 241
+}

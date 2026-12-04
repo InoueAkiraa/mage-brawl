@@ -2201,6 +2201,158 @@
       "roundtrip": "pass"
     },
     {
+      "source": "client/assets/art/citadel/models/tower.glb",
+      "source_sha256": "52be976a3ba47daf92d4e79535a14810ea6712b172c0881e21b5cc4c6b004dff",
+      "output": "Models/damage_tower.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender masonry fracture groups, original Godot asset",
+      "generator_sha256": "04e79ed7d4a645cd14fa183e5ef42bf37ecb5621abe0ff322b762a2bc9c75d01",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "triangles": 18344,
+      "degenerate_triangles": 0,
+      "uv": true,
+      "normals_finite": true,
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/column.glb",
+      "source_sha256": "f3c3e9551a4be0e53f8d60c754272f93ae50d854d313e2aff06b51d2a593f647",
+      "output": "Models/damage_column.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender masonry fracture groups, original Godot asset",
+      "generator_sha256": "04e79ed7d4a645cd14fa183e5ef42bf37ecb5621abe0ff322b762a2bc9c75d01",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "triangles": 2744,
+      "degenerate_triangles": 0,
+      "uv": true,
+      "normals_finite": true,
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/arcade.glb",
+      "source_sha256": "713e570e9536d0aeb7915f5f46a48a39d4157628fbad90696092541479aef2df",
+      "output": "Models/damage_arcade.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender masonry fracture groups, original Godot asset",
+      "generator_sha256": "04e79ed7d4a645cd14fa183e5ef42bf37ecb5621abe0ff322b762a2bc9c75d01",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "triangles": 4848,
+      "degenerate_triangles": 0,
+      "uv": true,
+      "normals_finite": true,
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/shrine.glb",
+      "source_sha256": "5d246a20394efb1a48d49516ebb406eab6c418023888e5d2fb5dc36a7f1ae84a",
+      "output": "Models/damage_shrine.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender masonry fracture groups, original Godot asset",
+      "generator_sha256": "04e79ed7d4a645cd14fa183e5ef42bf37ecb5621abe0ff322b762a2bc9c75d01",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "triangles": 3100,
+      "degenerate_triangles": 0,
+      "uv": true,
+      "normals_finite": true,
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/parapet.glb",
+      "source_sha256": "e29cfd4b745fec8b1bbb9ea37dacacf76b24c7ff85c40c658e3ad4adbd2b4bf9",
+      "output": "Models/damage_parapet.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender masonry fracture groups, original Godot asset",
+      "generator_sha256": "04e79ed7d4a645cd14fa183e5ef42bf37ecb5621abe0ff322b762a2bc9c75d01",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "triangles": 1172,
+      "degenerate_triangles": 0,
+      "uv": true,
+      "normals_finite": true,
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/ruin.glb",
+      "source_sha256": "cfcb82782916f836ca5551191a8526f3ea1d0f1c059375ebfd1f6407876cbdc9",
+      "output": "Models/damage_ruin.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender masonry fracture groups, original Godot asset",
+      "generator_sha256": "04e79ed7d4a645cd14fa183e5ef42bf37ecb5621abe0ff322b762a2bc9c75d01",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "triangles": 812,
+      "degenerate_triangles": 0,
+      "uv": true,
+      "normals_finite": true,
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/statue.glb",
+      "source_sha256": "5f610c61690aaa082f2a9b1135b4c9c813b4b552bb632ec809b523986072e874",
+      "output": "Models/damage_statue.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender masonry fracture groups, original Godot asset",
+      "generator_sha256": "04e79ed7d4a645cd14fa183e5ef42bf37ecb5621abe0ff322b762a2bc9c75d01",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "triangles": 10470,
+      "degenerate_triangles": 0,
+      "uv": true,
+      "normals_finite": true,
+      "roundtrip": "pass"
+    },
+    {
+      "source": "client/assets/art/citadel/models/reliquary.glb",
+      "source_sha256": "d6b381a494d47307cf45a268c359eb295ac8461b53b1ab23678437ca63dc15d5",
+      "output": "Models/damage_reliquary.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Blender masonry fracture groups, original Godot asset",
+      "generator_sha256": "04e79ed7d4a645cd14fa183e5ef42bf37ecb5621abe0ff322b762a2bc9c75d01",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "triangles": 1144,
+      "degenerate_triangles": 0,
+      "uv": true,
+      "normals_finite": true,
+      "roundtrip": "pass"
+    },
+    {
       "source": "tools/unity_pipeline/procedural_marker.py",
       "source_sha256": "3bdfb36c33f35580447250ae07b71401f32a594b76432ba409790bea91daca0a",
       "output": "Models/spawn_marker.fbx",
@@ -2215,6 +2367,101 @@
       ],
       "uv": true,
       "license": "LicenseRef-Original-Project"
+    },
+    {
+      "source": "tools/unity_pipeline/citadel_architecture.py",
+      "source_sha256": "67e90b10fc9ed1bad043be220820b8bc3c9c9a56638282cf9757256e11cee877",
+      "output": "Models/damage_observatory_gate.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original Blender procedural architecture; citadel-construction-sheet.png",
+      "concept_sha256": "e5a71e63ac7375a3efa8d326e56e535df4103d0979278c20d7c025e2121e1fe1",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "triangles": 7655,
+      "degenerate_triangles": 0,
+      "uv": true,
+      "normals_finite": true,
+      "materials": [
+        "Amber",
+        "Bronze",
+        "Crystal",
+        "Patina",
+        "Rune",
+        "Sandstone",
+        "StoneDark",
+        "StoneLight"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/citadel_architecture.py",
+      "source_sha256": "67e90b10fc9ed1bad043be220820b8bc3c9c9a56638282cf9757256e11cee877",
+      "output": "Models/damage_wing_wall.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original Blender procedural architecture; citadel-construction-sheet.png",
+      "concept_sha256": "e5a71e63ac7375a3efa8d326e56e535df4103d0979278c20d7c025e2121e1fe1",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "triangles": 3060,
+      "degenerate_triangles": 0,
+      "uv": true,
+      "normals_finite": true,
+      "materials": [
+        "Bronze",
+        "Sandstone",
+        "StoneDark",
+        "StoneLight"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/polyhaven-stone-floor/stone_floor_diff_1k.jpg",
+      "source_sha256": "e97eb20c1b7379a0326074991bdd3cb6a15a0af399bb6798a7f814051e0937e7",
+      "output": "Textures/citadel_paving_albedo.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven Stone Floor / Dimitrios Savva; 1K source, painted original texture blend where applicable",
+      "output_license": "LicenseRef-Original-Project (with CC0 source)",
+      "original_project_dependencies": [
+        {
+          "source": "client/assets/art/citadel/textures/sandstone_albedo.png",
+          "sha256": "fb526e506858522fe24ccf7796c179b58d86a0057b43aca7088533b6afe2dcf3"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/slate_albedo.png",
+          "sha256": "4dd6091544094ca54854d2e45313a35b3984c9db7a79a829efd4950d1278f778"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/polyhaven-stone-floor/stone_floor_nor_gl_1k.jpg",
+      "source_sha256": "17fab45a81634808342b809f3eba29d30c474ea7627ea32d629ec6b3d86bbcaf",
+      "output": "Textures/citadel_paving_normal.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven Stone Floor / Dimitrios Savva; 1K source, painted original texture blend where applicable",
+      "output_license": "LicenseRef-Original-Project (with CC0 source)",
+      "original_project_dependencies": [
+        {
+          "source": "client/assets/art/citadel/textures/sandstone_normal.png",
+          "sha256": "112d94b9614adcc88347e539508522f5aa1cdc3ea4bd56f471608e8c36cec51b"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/polyhaven-stone-floor/stone_floor_rough_1k.jpg",
+      "source_sha256": "5d001bac478b04277551829e7f9d20e9bc78b3fdd09a55ef9cd1de3ee4896784",
+      "output": "Textures/citadel_paving_metallicsmooth.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven Stone Floor / Dimitrios Savva; 1K source, painted original texture blend where applicable",
+      "output_license": "CC0-1.0",
+      "original_project_dependencies": []
     },
     {
       "source": "client/assets/art/spells/fire.webp",

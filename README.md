@@ -20,6 +20,8 @@ Um jogo de combate mágico em primeira pessoa, para até quatro jogadores, ambie
 
 ---
 
+> **Branch experimental Unity 6.3 LTS:** o jogo Godot e servidor originais permanecem preservados. Veja a [nova fundação em Unity](unity/README.md), as [concept arts e nova Cidadela](docs/unity/CITADEL_ART_DIRECTION.md) e o [relatório de validação real](docs/unity/VALIDATION.md). As capturas e instruções abaixo referem-se ao jogo Godot.
+
 ## A batalha
 
 Em Brawl Arcano, não basta acumular dano. Controle o espaço, combine elementos, destrua a cobertura inimiga e use o cenário a seu favor. Um bom empurrão pode valer tanto quanto uma explosão devastadora.
