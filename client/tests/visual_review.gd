@@ -14,14 +14,25 @@ func _run() -> void:
 		var kv := arg.trim_prefix("--").split("=", true, 1)
 		if kv.size() == 2:
 			opts[kv[0]] = kv[1]
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	Data.set_arena(opts.get("arena", "island"))
 	PackFx.enabled = false
 	var game := Game.new()
 	add_child(game)
-	game.apply_visual_presentation(opts.get("aa", "on") != "off")
+	game.apply_visual_presentation(opts.get("aa", "on") != "off", false, opts.get("economy", "off") == "on")
 	# Developer-only A/B capture. There is no in-game switch for the art finish.
 	if opts.get("finish", "on") == "off":
 		game.world_finish.visible = false
+	if opts.has("scale"):
+		var vp := get_viewport()
+		vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR
+		vp.scaling_3d_scale = clampf(float(opts.scale), 0.5, 1.0)
+	if opts.get("glow", "on") == "off":
+		for child in game.arena.get_children():
+			if child is WorldEnvironment:
+				(child as WorldEnvironment).environment.glow_enabled = false
+	if opts.get("shade", "on") == "off" and game.arena._citadel_floor:
+		game.arena._citadel_floor.set_shader_parameter("shade_count", 0)
 	# Runtime-only knobs for controlled shadow benchmarking without changing project settings.
 	for child in game.arena.get_children():
 		if child is DirectionalLight3D and child.shadow_enabled:
@@ -114,6 +125,11 @@ func _run() -> void:
 	samples.sort()
 	var median_ms := samples[frames >> 1]
 	var p90_ms := samples[mini(frames - 1, int(ceil(frames * 0.9)) - 1)]
+	var p99_ms := samples[mini(frames - 1, int(ceil(frames * 0.99)) - 1)]
+	var process_ms := Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
+	var physics_ms := Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0
+	var vram := int(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED))
+	var texmem := int(Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED))
 	if character and character._familiar_skeleton:
 		# Capture a repeatable, real pose of the live Godot skeleton rather than waiting
 		# for the software renderer to hit a short animation frame by chance.
@@ -138,7 +154,7 @@ func _run() -> void:
 		return
 	var path: String = opts.get("output", "user://visual-review.png")
 	var err := img.save_png(path)
-	print("REVIEW ", view, " sampled_fps=", "%.2f" % sample_fps, " median_ms=", "%.2f" % median_ms, " p90_ms=", "%.2f" % p90_ms, " objects=", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME), " primitives=", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME), " draw_calls=", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " path=", path, " result=", err)
+	print("REVIEW ", view, " sampled_fps=", "%.2f" % sample_fps, " median_ms=", "%.2f" % median_ms, " p90_ms=", "%.2f" % p90_ms, " p99_ms=", "%.2f" % p99_ms, " process_ms=", "%.2f" % process_ms, " physics_ms=", "%.2f" % physics_ms, " objects=", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME), " primitives=", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME), " draw_calls=", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " vram=", vram, " texmem=", texmem, " path=", path, " result=", err)
 	remove_child(game)
 	game.free()
 	await get_tree().process_frame
