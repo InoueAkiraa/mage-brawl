@@ -88,3 +88,12 @@ Abra o Editor, reinicie se o Input System exigir, e capture o lobby e combate vi
 - Multiplayer: apresentação sincronizada, movimentação local, interpolação remota, reconexão/saída, erro do servidor, FFA/2v2; dois clientes Unity e combinação Godot+Unity para o mesmo servidor.
 - Mapas especiais: lava, obeliscos, plataformas, fricção, spawns, céu e perfis; catálogo de regras único.
 - Medidas de frame time mediano/p90/p99, draws, triângulos, memória em Unity Profiler; perfil normal/econômico, hardware real. No Cloud sem GPU, não há comparação de FPS válida.
+
+## Atualização — biblioteca externa e segunda passagem da Cidadela
+
+A seção anterior documenta a primeira passagem e suas capturas históricas. A [segunda passagem](ENVIRONMENT_LIBRARY.md) importou e converteu a biblioteca CC0, gerou o pedestal navegável e substituiu o painel arqueado fechado por arcos curvos abertos, após comparação visual real. Novo inventário: 270 entradas (112 modelos, 92 texturas); 58 FBX de biblioteca reimportados e validados no Blender, zero degenerações; 120 setores (28 reforçados, 92 destrutíveis), 240 colocações de biblioteca, quatro colliders de degraus.
+
+- Unity 6000.3.30f1: Builder, inspeção, 3/3 EditMode, 4/4 PlayMode, build Linux nativo (196.879.220 bytes).
+- Núcleo C#: 241 asserções aprovadas.
+- Capturas reais 1280×720 e comparação: [ver galeria e relatório atual](ENVIRONMENT_LIBRARY.md#revisão-real-da-segunda-passagem).
+- Software llvmpipe, sem GPU dedicada; não extrapolar FPS-alvo. Áudio e multiplayer final continuam pendências de validação.

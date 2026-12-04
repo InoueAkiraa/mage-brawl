@@ -50,3 +50,19 @@ Para uso normal, basta o `prepare` da Unity (já inclui derivados versionados); 
 ## Critérios para continuar
 
 A fidelidade máxima deve ser comprovada comparando a cena real com as pranchas, nunca colocando a concept art como textura falsa. Os modelos-base simplificam a produção de escarpas e arquitetura, porém ainda há refinamento manual de detalhe, vegetação, silhueta e materiais. Perfil GPU real continua necessário, especialmente para hardware modesto; os dados de CPU software são apenas da máquina Cloud. Os demais mapas ainda não recebem essa composição da Cidadela.
+
+## Revisão real da segunda passagem
+
+| Referência de produção (arte conceitual) | Cena real em primeira pessoa (Unity) |
+|---|---|
+| ![Prancha original](../reference/citadel-ground-production-sheet.png) | ![Observatório, degraus e arcadas reais](media/citadel-library-reference.webp) |
+
+| Vista geral real | Ruína e buraco físico reais |
+|---|---|
+| ![Visão de cima](media/citadel-library-overview.webp) | ![Colapso testado](media/citadel-library-destruction.webp) |
+
+O painel de parede arqueado do kit era fechado — as primeiras capturas de longe evidenciaram que não servia de arcada aberta. Foi substituído por dois pilares KayKit com uma coroa original de 11 aduelas de pedra, mantendo leitura do céu através do vão. Os scans de escarpa foram combinados com volumes rochosos fechados para ancorar as construções à ilha. Não se trata de inserir a pintura de referência na cena.
+
+A engine foi compilada e executada: **3 EditMode + 4 PlayMode passaram, 241 asserções C# Core passaram**, inclusive quatro alturas reais do podium, terreno contínuo, destruição, restauração, desaparecimento de decoração junto ao setor e conjuração/impactos das oito famílias. 112 modelos e 270 entradas no catálogo da Unity. 240 colocações adaptadas; 704 renderers e 540.051 triângulos contabilizados no prefab completo (não são draw calls ou triângulos visíveis em cada frame). Build Linux real. Na mesma resolução/backend de software, o modo combate passou de 179,5 ms (primeira versão do terreno) para 190,2 ms neste passe, uma diferença de cerca de 6%; não equivale a uma medição no hardware-alvo. [Relatório JSON](media/citadel-library-report.json).
+
+**Ainda não é 100% da concept art.** A composição ganhou escadaria, camadas de escarpas, bases, arcadas e luzes, mas a pintura apresenta massa arquitetônica mais densa, entalhes maiores, vegetação mais rica e uma silhueta de ilha mais irregular. Esses são os próximos pontos de fidelidade que devem dirigir o trabalho; performance em GPU real é um gate obrigatório. Os demais cinco mapas ainda não receberam esta segunda passagem.

@@ -1,0 +1,80 @@
+{
+  "context": "Unity 6000.3.30f1 native Linux player, OpenGLCore llvmpipe software, private Xvfb 1280×720. Not target GPU measurements.",
+  "inspection": {
+    "spells": 24,
+    "arenas": 6,
+    "models": 112,
+    "structures": 202,
+    "rigBones": 17,
+    "terrainSectors": 120,
+    "reinforcedSectors": 28,
+    "stagedStructures": 53,
+    "libraryModels": 58,
+    "libraryPlacements": 240,
+    "terraceColliders": 4,
+    "citadelRenderers": 704,
+    "citadelTriangles": 540051,
+    "scene": "Assets/BrawlArcano/Baked/Scenes/Training.unity"
+  },
+  "library_distinct_models_in_citadel": 29,
+  "downloaded_kaykit_glbs": 203,
+  "downloaded_polyhaven_model_sets": 10,
+  "downloaded_polyhaven_textures": 3,
+  "optimized_fbx_models": 58,
+  "optimized_triangles_total": 54754,
+  "prepared_catalog_entries": 270,
+  "frames": [
+    {
+      "mode": "reference",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 90,
+      "medianMs": 166.93765258789062,
+      "p90Ms": 190.87864685058594,
+      "p99Ms": 336.2353820800781,
+      "screenshot": "citadel-library-reference.webp"
+    },
+    {
+      "mode": "overview",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 90,
+      "medianMs": 171.84603881835938,
+      "p90Ms": 192.60736083984375,
+      "p99Ms": 203.45144653320312,
+      "screenshot": "citadel-library-overview.webp"
+    },
+    {
+      "mode": "destruction",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 90,
+      "medianMs": 180.8544464111328,
+      "p90Ms": 202.0657196044922,
+      "p99Ms": 221.0886993408203,
+      "screenshot": "citadel-library-destruction.webp"
+    },
+    {
+      "mode": "combat",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 90,
+      "medianMs": 190.18809509277344,
+      "p90Ms": 208.041748046875,
+      "p99Ms": 279.49896240234375,
+      "screenshot": "citadel-library-combat.webp"
+    }
+  ],
+  "editmode": "3/3",
+  "playmode": "4/4",
+  "core_assertions": 241,
+  "build_bytes": 196879220
+}
