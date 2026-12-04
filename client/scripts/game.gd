@@ -54,6 +54,10 @@ var audio: ArcaneAudio
 var hud: Hud
 var hud_layer: CanvasLayer
 var world_finish: WorldFinish
+var cataclysms: CataclysmEffects
+var ice_walls: Dictionary = {}
+var _cast_ready_at := 0.0
+var _last_phase := ""
 var reticle: MeshInstance3D
 var reticle_mat: ShaderMaterial
 var crosshair: Crosshair
@@ -78,6 +82,9 @@ var _last_casts := {}        # id -> casts counter seen
 func _ready() -> void:
 	arena = Arena.new()
 	add_child(arena)
+	cataclysms = CataclysmEffects.new()
+	add_child(cataclysms)
+	cataclysms.bind_map(arena)
 	cam = CameraRig.new()
 	add_child(cam)
 	audio = ArcaneAudio.new()
@@ -126,11 +133,14 @@ func apply_visual_presentation(smooth_edges: bool, reduced_motion := false) -> v
 
 func start_online() -> void:
 	online = true
+	cast_held=false
 	hud.visible = true
 	reticle.visible = true
 	cam.first_person = true
 	selected = 0
 	cooldowns.clear()
+	_cast_ready_at=0.0
+	_last_phase=""
 	hud.refresh_spellbar()
 	cam.set_element(Data.equipped[selected].id)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -138,6 +148,7 @@ func start_online() -> void:
 
 func stop_online() -> void:
 	online = false
+	cast_held=false
 	audio.stop_feedback()
 	hud.visible = false
 	reticle.visible = false
@@ -149,6 +160,7 @@ func stop_online() -> void:
 	wizards.clear()
 	for p in projectiles.values():
 		p.node.queue_free()
+		if p.has("telegraph") and is_instance_valid(p.telegraph): p.telegraph.queue_free()
 	projectiles.clear()
 	for z in zones.values():
 		z.node.queue_free()
@@ -157,6 +169,8 @@ func stop_online() -> void:
 	local = null
 	cam.target = null
 	_clear_ragdolls()
+	_clear_walls()
+	cataclysms.clear()
 	state = {}
 
 
@@ -166,22 +180,50 @@ func _on_state(s: Dictionary) -> void:
 	if not online:
 		return
 	state = s
-	_sync_players(s.get("players", {}))
-	_sync_projectiles(s.get("projectiles", {}))
-	_sync_zones(s.get("zones", {}))
 	var arena_id: String = s.get("arena", arena.def.get("id", ""))
 	if arena_id != arena.def.get("id", ""):
 		swap_arena(arena_id)
+	var phase: String = s.get("phase", "lobby")
+	if phase=="countdown" and _last_phase!="countdown":
+		cooldowns.clear()
+		_cast_ready_at=0.0
+	_last_phase=phase
+	_sync_players(s.get("players", {}))
+	_sync_projectiles(s.get("projectiles", {}))
+	_sync_zones(s.get("zones", {}))
+	_sync_walls(s.get("walls", {}))
+	cataclysms.sync(s)
 	arena.sync_clock(float(s.get("clock", 0.0)))
 	arena.sync_structures(s.get("structures", {}))
 	hud.update_state(s, Net.session_id)
 	if local:
-		var phase: String = s.get("phase", "lobby")
 		local.input_enabled = phase == "lobby" or phase == "playing"
+		local.gravity_mult=float(s.get("gravityMult",1.0))
+		local.friction_mult=float(s.get("frictionMult",1.0))
 		hud.set_shield(local.alive and local.shield > 0.0)
 
 
-## Rebuilds the battlefield: the host picked another arena in the lobby (the server respawns everyone).
+func _clear_walls() -> void:
+	for node in ice_walls.values():
+		if is_instance_valid(node): node.queue_free()
+	ice_walls.clear()
+
+
+func _sync_walls(list: Dictionary) -> void:
+	for id in list:
+		var def: Dictionary = list[id]
+		if not ice_walls.has(id):
+			var wall:=IceWall.new()
+			add_child(wall)
+			wall.setup(def)
+			ice_walls[id]=wall
+		ice_walls[id].sync(def)
+	for id in ice_walls.keys():
+		if not list.has(id):
+			ice_walls[id].queue_free()
+			ice_walls.erase(id)
+
+
 func _clear_ragdolls() -> void:
 	for child in get_children():
 		if child is FamiliarRagdoll:
@@ -190,6 +232,8 @@ func _clear_ragdolls() -> void:
 
 func swap_arena(id: String) -> void:
 	_clear_ragdolls()
+	_clear_walls()
+	cataclysms.clear()
 	Data.set_arena(id)
 	var old := arena
 	remove_child(old)
@@ -197,6 +241,7 @@ func swap_arena(id: String) -> void:
 	arena = Arena.new()
 	add_child(arena)
 	move_child(arena, 0)
+	cataclysms.bind_map(arena)
 	audio.set_arena(str(arena.def.id))
 
 
@@ -219,7 +264,11 @@ func _sync_players(players: Dictionary) -> void:
 				w.set_first_person(true)
 				cam.yaw = float(p.ry) - PI
 				cam.pitch = -0.08
+		var was_alive := w.alive
 		w.apply_state(p)
+		if w.is_local and not was_alive and w.alive:
+			cooldowns.clear()
+			_cast_ready_at=0.0
 		if p.casts != _last_casts.get(id, p.casts) and not w.is_local:
 			w.play_cast(p.element)
 		_last_casts[id] = p.casts
@@ -241,6 +290,19 @@ func _sync_projectiles(list: Dictionary) -> void:
 			add_child(node)
 			node.global_position = pos
 			entry = {"node": node, "kind": p.kind}
+			var spell := Data.spell(str(p.kind))
+			if spell.get("type","")=="lob" and p.has("landX"):
+				var rad:=float(spell.get("zone",{}).get("radius",spell.get("aoe",0.0)))
+				if rad>0.5:
+					var warning:=MeshInstance3D.new()
+					var shape:=PlaneMesh.new()
+					shape.size=Vector2.ONE*rad*2.0
+					warning.mesh=shape
+					warning.material_override=Vfx.ring_material(Data.spell_color(str(p.kind)),1.15,.045,.12)
+					warning.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+					add_child(warning)
+					warning.global_position=Vector3(p.landX,p.landY+.045,p.landZ)
+					entry.telegraph=warning
 			projectiles[id] = entry
 		entry.pos = pos
 		entry.vel = vel
@@ -248,6 +310,7 @@ func _sync_projectiles(list: Dictionary) -> void:
 	for id in projectiles.keys():
 		if not list.has(id):
 			projectiles[id].node.queue_free()
+			if projectiles[id].has("telegraph"): projectiles[id].telegraph.queue_free()
 			projectiles.erase(id)
 
 
@@ -258,7 +321,7 @@ func _sync_zones(list: Dictionary) -> void:
 		var z: Dictionary = list[id]
 		var pos := Vector3(z.x, z.y, z.z)
 		if not zones.has(id):
-			var node := Vfx.make_zone(z.kind, z.radius)
+			var node := CataclysmEffects.frost_patch(float(z.radius)) if z.kind=="ult_frost_age" else Vfx.make_zone(z.kind, z.radius)
 			add_child(node)
 			node.global_position = pos
 			if cam.first_person and local and node.has_node("Pillar") and pos.distance_to(local.global_position) < 2.0:
@@ -267,7 +330,7 @@ func _sync_zones(list: Dictionary) -> void:
 		var def: Dictionary = Data.spell(z.kind).get("zone", {})
 		if def.get("pull", 0.0) > 0.0:
 			wells.append({"pos": pos + Vector3.UP * 1.2, "radius": float(z.radius)})
-			if local and _is_enemy(z.owner, Net.session_id):
+			if local and (int(z.team)!=local.team if z.has("team") else _is_enemy(z.owner, Net.session_id)):
 				pulls.append({"pos": pos, "radius": float(z.radius), "pull": float(def.pull)})
 	for id in zones.keys():
 		if not list.has(id):
@@ -304,15 +367,53 @@ func _on_message(type: String, data: Variant) -> void:
 	if not online or not (data is Dictionary):
 		return
 	match type:
+		"cast_rejected":
+			cooldowns[str(data.spell)]=clock+float(data.get("cooldown",0.0))
+			_cast_ready_at=maxf(_cast_ready_at,clock+float(data.get("recovery",0.0)))
+			if data.get("spell","")=="ice_freeze" and float(data.get("cooldown",0.0))<=0.01:
+				hud.ritual_notice("Muralha precisa de chão livre")
+		"wall_placed":
+			if local:
+				local.play_cast("ice_freeze")
+				cam.cast_kick()
+				audio.cast()
+				crosshair.kick()
+		"cataclysm":
+			var u := Data.ultimate(str(data.id))
+			if not u.is_empty():
+				hud.ritual_notice("%s invocou %s" % [data.name,u.name],Color(u.color))
+				audio.ritual(str(data.id))
+				cam.add_trauma(0.45)
+		"cataclysm_impact":
+			var at:=Vector3(data.x,data.y,data.z)
+			CataclysmEffects.impact(self,str(data.id),at,float(data.r))
+			var ult := Data.ultimate(str(data.id))
+			arena.react_spell(str(ult.get("element","fire")),at,float(data.r))
+			audio.world("fracture" if data.id=="meteorfall" else "crystal",at)
+			_trauma_at(at,0.66)
+		"reaction":
+			var target: Wizard = wizards.get(data.target)
+			if target:
+				var color:=Color("ffe67b") if data.kind=="conduct" else Color("b7efff")
+				if data.target==Net.session_id:
+					hud.ritual_notice("CONDUTOR" if data.kind=="conduct" else "CONGELADO" if data.kind=="freeze" else "VAPOR",color)
+				else:
+					Vfx.burst(self,target.global_position+Vector3.UP,{"amount":16,"lifetime":.5,"vmin":1,"vmax":3,"smin":.12,"smax":.19,"colors":[color,Color(color,0)]})
+		"wall_break":
+			var at:=Vector3(data.x,data.y+.6,data.z)
+			Vfx.spawn_impact(self,"ice",at)
+			audio.world("crystal",at)
 		"trap":
 			arena.arm_trap(str(data.id), float(data.get("t", 0.9)))
 		"impact":
 			var pos := Vector3(data.x, data.y, data.z)
 			arena.react_spell(str(data.kind), pos, float(data.get("r", 0.0)), Vector3(data.get("dx",0.0),0.0,data.get("dz",0.0)))
-			audio.world("impact", pos)
+			audio.spell_impact(str(data.kind),pos)
 			# A blast at your own feet (nova, leap) would cover the first-person view: rings only.
 			var at_eye := cam.first_person and local != null and local.alive 				and pos.distance_to(local.global_position) < 2.5
 			if at_eye:
+				if Data.spell(str(data.kind)).get("type","") in ["nova","leap"]:
+					SpellSignatures.impact(self,str(data.kind),pos,Vector3.ZERO)
 				Vfx.shockwave(self, pos + Vector3.UP * 0.1, Data.spell_color(data.kind), 3.0, 0.35, 0.1)
 				cam.add_trauma(0.2)
 			else:
@@ -406,7 +507,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	for i in Data.equipped.size():
 		if event.is_action_pressed("spell_%d" % (i + 1)):
 			_select(i)
-	if event.is_action_pressed("next_spell"):
+	if event.is_action_pressed("ultimate") and local and local.alive:
+		var me: Dictionary = state.get("players", {}).get(Net.session_id,{})
+		if state.get("phase","")=="playing" and int(me.get("ultCharge",0))>=int(Data.combat.get("ultimateKills",3)) and not me.get("ultUsed",false) and str(state.get("cataclysm","")).is_empty() and local.stun<=0.0:
+			Net.send("ultimate")
+	elif event.is_action_pressed("next_spell"):
 		_select((selected + 1) % Data.equipped.size())
 	elif event.is_action_pressed("prev_spell"):
 		_select((selected - 1 + Data.equipped.size()) % Data.equipped.size())
@@ -441,11 +546,15 @@ func _try_cast() -> void:
 		return
 	var spell: Dictionary = Data.equipped[selected]
 	var me: Dictionary = state.get("players", {}).get(Net.session_id, {})
-	if me.get("mana", 0.0) < spell.cost or clock < cooldowns.get(spell.id, 0.0):
+	if me.get("mana", 0.0) < spell.cost or clock < cooldowns.get(spell.id, 0.0) or clock < _cast_ready_at:
 		return
 	cooldowns[spell.id] = clock + float(spell.cooldown)
+	_cast_ready_at=clock+float(Data.combat.get("castRecovery",0.34))+0.025
 	Net.send("cast", {"spell": spell.id, "x": aim_point.x, "y": aim_point.y, "z": aim_point.z})
 	local.facing_ry = atan2(aim_point.x - local.global_position.x, aim_point.z - local.global_position.z)
+	if spell.type=="wall":
+		cast_held=false
+		return
 	local.play_cast(spell.id)
 	cam.cast_kick()
 	audio.cast()
@@ -476,12 +585,19 @@ func _update_aim() -> void:
 	reticle_mat.set_shader_parameter("color", c)
 	var size := 1.4
 	if spell.type == "lob":
-		size = float(spell.get("aoe", 1.0)) * 2.0
-	elif spell.type == "self":
-		size = float(spell.radius) * 2.0
+		size = float(spell.get("zone", {}).get("radius",spell.get("aoe",1.0))) * 2.0
+	elif spell.type in ["self","nova"]:
+		size = float(spell.get("aoe",spell.radius)) * 2.0
 	reticle.scale = Vector3(size / 1.4, 1, size / 1.4)
-	var at := local.global_position if (spell.type == "self" and local) else aim_point
-	reticle.global_position = Vector3(at.x, maxf(at.y, 0.0) + 0.06, at.z)
+	var at := local.global_position if (spell.type in ["self","nova"] and local) else aim_point
+	if spell.type=="wall" and local:
+		var v:=Vector3(aim_point.x-local.global_position.x,0,aim_point.z-local.global_position.z)
+		at=local.global_position+v.normalized()*clampf(v.length(),2.5,float(spell.range))
+		reticle.scale=Vector3(float(spell.wall.width)/1.4,1.0,float(spell.wall.depth)/1.4)
+		reticle.rotation.y=atan2(v.x,v.z)
+	else:
+		reticle.rotation.y=0.0
+	reticle.global_position = Vector3(at.x, at.y + 0.06, at.z)
 	# In first person the crosshair aims straight shots; the ground ring only shows areas.
 	reticle.visible = not fp or spell.type != "projectile"
 	crosshair.color = c.lightened(0.35)
@@ -503,6 +619,7 @@ func _process(dt: float) -> void:
 		var me: Dictionary = state.get("players", {}).get(Net.session_id, {})
 		hud.update_cooldowns(cooldowns, clock, me.get("mana", 0.0))
 		hud.update_dash(local.dash_cooldown)
+		hud.update_recovery(maxf(0.0,_cast_ready_at-clock))
 		_move_timer -= dt
 		if _move_timer <= 0.0 and local.alive:
 			_move_timer = MOVE_SEND_INTERVAL

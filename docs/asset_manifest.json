@@ -44,6 +44,70 @@
       "seconds": 1.1
     },
     {
+      "path": "audio/hit_fire.wav",
+      "bytes": 54728,
+      "sha256": "3f977ec4eb1ff3805d0f55cfe1b7b9e91958457be67b3217f1136ec8a308d099",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "seconds": 0.62
+    },
+    {
+      "path": "audio/hit_gravity.wav",
+      "bytes": 54728,
+      "sha256": "e56f8bf1a81e44ccaffeea89ba0961f9459465259d3c2793dcb247dc1e23ec3d",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "seconds": 0.62
+    },
+    {
+      "path": "audio/hit_ice.wav",
+      "bytes": 54728,
+      "sha256": "baee0bdf5dbcf4f9d11cd4284ade41c4ed306baf092bac4c237b54d6dad9a521",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "seconds": 0.62
+    },
+    {
+      "path": "audio/hit_light.wav",
+      "bytes": 54728,
+      "sha256": "c9ec3815ee109ec46ae58af37e80b0caf5df03f9211d2a9eb6eb42979085de83",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "seconds": 0.62
+    },
+    {
+      "path": "audio/hit_rock.wav",
+      "bytes": 54728,
+      "sha256": "d365a2f76bace92dcb19f6c7f831d10b8d5cc36bb188c492b2d5589a3c46ab24",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "seconds": 0.62
+    },
+    {
+      "path": "audio/hit_thunder.wav",
+      "bytes": 54728,
+      "sha256": "b20341954092085b1adfea5fd7674d758a3603847fda17410c04aa63a83eb069",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "seconds": 0.62
+    },
+    {
+      "path": "audio/hit_water.wav",
+      "bytes": 54728,
+      "sha256": "45959fae5201567543177a7f1336777dc1a49ba1c73ed9f7ddbc4705cb373cd1",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "seconds": 0.62
+    },
+    {
+      "path": "audio/hit_wind.wav",
+      "bytes": 54728,
+      "sha256": "3bc31ab8d5da4be5df93f7fac703d9138be75c9b81070bfd45957ca04dee487b",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "seconds": 0.62
+    },
+    {
       "path": "audio/impact.wav",
       "bytes": 57374,
       "sha256": "0e313881180dc44511584eb6f1210d7642f0a752cd4819cb1d51f3ec1c3e4130",
@@ -58,6 +122,30 @@
       "origin": "Original deterministic procedural production",
       "license": "LicenseRef-Original-Project",
       "seconds": 0.36
+    },
+    {
+      "path": "audio/ritual_astral_shift.wav",
+      "bytes": 247002,
+      "sha256": "d032c59f2e23040f6eb46b91a97b2d06a793d72a5367cb6dbe929f87eaf45ebd",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "seconds": 2.8
+    },
+    {
+      "path": "audio/ritual_frost_age.wav",
+      "bytes": 247002,
+      "sha256": "44177a3395d7626dc9039430c74b68e6e52ccca2088a97a7dd1a881d67688a76",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "seconds": 2.8
+    },
+    {
+      "path": "audio/ritual_meteorfall.wav",
+      "bytes": 247002,
+      "sha256": "ddff1ca0c46ba2f9be1f28ed0f9f6d34d10387c2ebae8787b0639a0ca61d75f1",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "seconds": 2.8
     },
     {
       "path": "audio/wind.wav",

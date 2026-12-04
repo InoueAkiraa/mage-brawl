@@ -20,7 +20,7 @@ func join(server_url: String, player_name: String, mode: String) -> void:
 	leave()
 	endpoint = server_url
 	client = Colyseus.Client.new(server_url)
-	room = client.join_or_create("brawl", {"name": player_name, "mode": mode, "loadout": Data.loadout_ids()})
+	room = client.join_or_create("brawl", {"name": player_name, "mode": mode, "loadout": Data.loadout_ids(), "ultimate": Data.ultimate_id})
 	if room == null:
 		connection_failed.emit("Falha ao criar a conexão (GDExtension carregada?)")
 		return

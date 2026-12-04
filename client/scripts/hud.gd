@@ -48,6 +48,11 @@ var score_grid: GridContainer
 var vignette: ColorRect
 var shield_frame: ColorRect   # subtle golden edge while Barreira is up
 
+var ritual_label: Label
+var weather_label: Label
+var status_label: Label
+var ritual_notice_label: Label
+var _notice_tween: Tween
 var _selected := 0
 var _last_phase := ""
 var _last_count := -1
@@ -65,6 +70,7 @@ func _ready() -> void:
 	_build_banner()
 	_build_vitals()
 	_build_spellbar()
+	_build_ritual()
 	_build_killfeed()
 	_build_lobby()
 	_build_scoreboard()
@@ -429,8 +435,50 @@ func _build_scoreboard() -> void:
 	scoreboard.add_child(score_grid)
 
 
+func _build_ritual() -> void:
+	var panel := VBoxContainer.new()
+	place(panel, Vector2(1,1),Vector2(-304,-118),Vector2(286,0))
+	panel.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	panel.add_theme_constant_override("separation",1)
+	add_child(panel)
+	var crest:=_art_texture("astral_crest",Vector2.ZERO,Vector2(112,26))
+	crest.custom_minimum_size=Vector2(112,23)
+	crest.size_flags_horizontal=Control.SIZE_SHRINK_END
+	panel.add_child(crest)
+	ritual_label=_label("",17,IVORY)
+	ritual_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+	panel.add_child(ritual_label)
+	status_label=_label("",15,Color("bde6f7"))
+	status_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+	panel.add_child(status_label)
+	weather_label=_label("",21,IVORY)
+	weather_label.add_theme_font_override("font",ArcaneTheme.DISPLAY)
+	weather_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	place(weather_label,Vector2(.5,0),Vector2(-340,102),Vector2(680,33))
+	add_child(weather_label)
+	ritual_notice_label=_label("",19,BRASS)
+	ritual_notice_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	place(ritual_notice_label,Vector2(.5,0),Vector2(-375,137),Vector2(750,29))
+	add_child(ritual_notice_label)
+
+
+func ritual_notice(msg:String,color: Color=BRASS) -> void:
+	if _notice_tween and _notice_tween.is_valid(): _notice_tween.kill()
+	ritual_notice_label.text=msg
+	ritual_notice_label.add_theme_color_override("font_color",color)
+	ritual_notice_label.modulate.a=1.0
+	_notice_tween=ritual_notice_label.create_tween()
+	_notice_tween.tween_interval(2.0)
+	_notice_tween.tween_property(ritual_notice_label,"modulate:a",0.0,.35)
+
+
+func update_recovery(left:float) -> void:
+	if spell_info:
+		spell_info.modulate.a=0.72 if left>0.02 else 1.0
+
+
 func _build_controls_hint() -> void:
-	controls_hint = _label("WASD mover · Mouse olhar · Clique conjurar · 1–8 magias · Espaço pular · Shift avançar", 14, Color("d5c6aa"))
+	controls_hint = _label("WASD mover · Mouse olhar · Clique conjurar · 1–8 magias · R ritual · Espaço pular · Shift avançar", 14, Color("d5c6aa"))
 	place(controls_hint, Vector2(0, 0), Vector2(18, 14), Vector2(890, 24))
 	controls_hint.modulate.a = 0.75
 	add_child(controls_hint)
@@ -497,6 +545,31 @@ func update_state(s: Dictionary, my_id: String) -> void:
 		elif not _my_alive and me.alive:
 			sub_banner.text = ""
 		_my_alive = me.alive
+		var status: Array[String]=[]
+		if me.get("burn",0)>0: status.append("EM CHAMAS")
+		if me.get("wet",0)>0: status.append("MOLHADO")
+		if me.get("frozen",0)>0: status.append("CONGELADO")
+		elif me.get("stun",0)>0: status.append("ATORDOADO")
+		if me.get("slow",0)>0: status.append("LENTO")
+		status_label.text="  ·  ".join(status)
+	var ult:=Data.ultimate(str(me.get("ultimate", Data.ultimate_id)))
+	var charge:=int(me.get("ultCharge",0))
+	var needed:=int(Data.combat.get("ultimateKills",3))
+	var active:=str(s.get("cataclysm",""))
+	if not ult.is_empty():
+		var ready: bool=charge>=needed and not me.get("ultUsed",false) and phase=="playing"
+		var dots:=""
+		for i in needed: dots+="◆ " if i<charge else "◇ "
+		var info := "USADO" if me.get("ultUsed",false) else "R · LIBERADO" if ready and active.is_empty() else "R · AGUARDE" if ready else dots.strip_edges()
+		ritual_label.text="%s  ·  %s" % [ult.name,info]
+		ritual_label.add_theme_color_override("font_color",Color(ult.color) if ready else TEXT_DIM)
+	if not active.is_empty():
+		var current:=Data.ultimate(active)
+		var remain:=float(s.get("cataclysmStart",0))-float(s.get("clock",0))
+		weather_label.text="%s · %s" % [current.get("name",active),"ATENÇÃO %.1fs"%remain if remain>0 else "ATIVO %.0fs"%maxf(0,float(s.get("cataclysmEnd",0))-float(s.get("clock",0)))]
+		weather_label.add_theme_color_override("font_color",Color(current.get("color","#ffffff")))
+	else:
+		weather_label.text=""
 
 	match phase:
 		"lobby":
@@ -532,7 +605,7 @@ func update_state(s: Dictionary, my_id: String) -> void:
 		var mine: int = me.get("kills", 0)
 		score_label.text = "Seus abates %d  ·  líder %d   (meta %d)" % [mine, best, target]
 
-	controls_hint.text = "WASD mover · Mouse olhar · Clique conjurar · 1–8 magias · Espaço pular · Shift avançar" if phase == "lobby" else "TAB  Placar   ·   ESC  Menu"
+	controls_hint.text = "WASD mover · Mouse olhar · Clique conjurar · 1–8 magias · R ritual · Espaço pular · Shift avançar" if phase == "lobby" else "TAB  Placar   ·   R  Ritual   ·   ESC  Menu"
 	lobby_panel.visible = phase == "lobby"
 	if lobby_panel.visible:
 		_update_lobby(s, players, my_id)

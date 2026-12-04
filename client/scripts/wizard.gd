@@ -17,6 +17,13 @@ var element := "fire"
 var burn := 0.0
 var slow := 0.0
 var stun := 0.0
+var wet := 0.0
+var frozen := 0.0
+var slow_mult := 1.0
+var gravity_mult := 1.0
+var friction_mult := 1.0
+var fx_wet: GPUParticles3D
+var frost_shell: MeshInstance3D
 
 ## Remote interpolation targets.
 var target_pos := Vector3.ZERO
@@ -200,6 +207,16 @@ func _build_model() -> void:
 	shield_bubble = _mesh(_ball(1.15, 20), Vfx.energy_material(Color("ffe9a8"), 1.1, 0.0, 2.6), Vector3(0, 1.05, 0), self)
 	shield_bubble.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	shield_bubble.visible = false
+	fx_wet = Vfx.particles({"amount": 10, "lifetime": 0.55, "radius": 0.45, "vmin": 0.1, "vmax": 0.6, "gravity": Vector3(0,-7,0), "smin":0.12,"smax":0.24,"colors":[Color("54a9e2"),Color("82d1ff"),Color(0.4,0.8,1,0)]})
+	fx_wet.position.y=1.0
+	fx_wet.emitting=false
+	add_child(fx_wet)
+	var frost := CapsuleMesh.new()
+	frost.radius = 0.60
+	frost.height = 2.0
+	frost_shell = _mesh(frost,Vfx.energy_material(Color("b8efff"),0.6,0.0,2.5),Vector3(0,1.0,0),self)
+	frost_shell.visible=false
+	frost_shell.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 func _build_legacy_visual(tc: Color, seed_val: int) -> void:
@@ -471,6 +488,9 @@ func apply_state(p: Dictionary) -> void:
 	burn = p.get("burn", 0.0)
 	slow = p.get("slow", 0.0)
 	stun = p.get("stun", 0.0)
+	wet = p.get("wet", 0.0)
+	frozen = p.get("frozen", 0.0)
+	slow_mult = p.get("slowMult", 1.0)
 	shield = p.get("shield", 0.0)
 	set_element(p.get("element", element))
 	var now_alive: bool = p.get("alive", true)
@@ -484,7 +504,9 @@ func apply_state(p: Dictionary) -> void:
 	hp_bar.set_instance_shader_parameter("fill", clampf(hp / float(Data.player.maxHp), 0.0, 1.0))
 	fx_burn.emitting = alive and burn > 0.0 and not first_person   # would fill the first-person view
 	fx_slow.emitting = alive and slow > 0.0
-	fx_stun.emitting = alive and stun > 0.0
+	fx_stun.emitting = alive and stun > 0.0 and frozen <= 0.0
+	fx_wet.emitting = alive and wet > 0.0 and not first_person
+	frost_shell.visible = alive and frozen > 0.0 and not first_person
 	# From inside, the shell would cover the whole view: first person shows it on the HUD instead.
 	shield_bubble.visible = alive and shield > 0.0 and not first_person
 
@@ -583,7 +605,7 @@ func _physics_process(dt: float) -> void:
 		var fwd := Vector3(-sin(view_yaw), 0, -cos(view_yaw))
 		var right := Vector3(cos(view_yaw), 0, -sin(view_yaw))
 		dir = right * input.x - fwd * input.y
-	var speed: float = tuning.moveSpeed * (0.45 if slow > 0.0 else 1.0)
+	var speed: float = tuning.moveSpeed * (slow_mult if slow > 0.0 else 1.0)
 
 	dash_cooldown -= dt
 	if can_act and Input.is_action_just_pressed("dash") and dash_cooldown <= 0.0:
@@ -600,7 +622,7 @@ func _physics_process(dt: float) -> void:
 		velocity.y = maxf(velocity.y, 0.0)
 	else:
 		# Ice arenas have little grip: slow to start, slow to stop.
-		var accel := 60.0 * float(Data.arena.get("friction", 1.0)) if is_on_floor() else 14.0
+		var accel := 60.0 * float(Data.arena.get("friction", 1.0)) * friction_mult if is_on_floor() else 14.0
 		if knock_timer > 0.0:
 			knock_timer -= dt
 			accel = 4.0
@@ -617,7 +639,7 @@ func _physics_process(dt: float) -> void:
 			velocity += to / d * z.pull * (1.0 - d / z.radius * 0.4) * dt * 4.0
 
 	if not is_on_floor():
-		velocity.y -= GRAVITY * dt
+		velocity.y -= GRAVITY * gravity_mult * dt
 	elif can_act and Input.is_action_just_pressed("jump"):
 		velocity.y = tuning.jumpVelocity
 	move_and_slide()

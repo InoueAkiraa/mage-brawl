@@ -589,7 +589,9 @@ static func pack_scene(id: String, part: String) -> Node3D:
 ## Visual for a projectile of spell `id`. The root faces +Z along its velocity unless it has the
 ## "upright" meta (tornado), which keeps it vertical.
 static func make_projectile(id: String) -> Node3D:
-	var root := pack_scene(id, "projectile")
+	var root := SpellSignatures.projectile(id, Data.spell_color(id))
+	if root == null:
+		root = pack_scene(id, "projectile")
 	if root == null:
 		root = PackFx.projectile(id)
 	if root == null:
@@ -763,6 +765,9 @@ static func _element_projectile(kind: String, c: Color) -> Node3D:
 static func spawn_impact(parent: Node, id: String, pos: Vector3, dir := Vector3.ZERO) -> float:
 	var spell_radius := maxf(1.15, float(Data.spell(id).get("aoe", 0.0)) * 0.63)
 	ArcaneVfx.impact_seal(parent, pos, Data.element_of(id), Color("55c9c2") if id == "crystal" else Data.spell_color(id), spell_radius)
+	var unique := SpellSignatures.impact(parent, id, pos, dir)
+	if unique >= 0.0:
+		return unique
 	var pack := pack_scene(id, "impact")
 	if pack:
 		parent.add_child(pack)

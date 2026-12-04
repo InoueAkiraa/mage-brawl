@@ -14,6 +14,10 @@ var elements: Array = []
 var spells_by_element: Dictionary = {}
 ## The grimoire: one spell dictionary per element, in hotbar order. Saved between sessions.
 var equipped: Array = []
+var combat: Dictionary = {}
+var ultimates: Array = []
+var presets: Array = []
+var ultimate_id := "meteorfall"
 
 const LOADOUT_PATH := "user://loadout.cfg"
 
@@ -27,6 +31,9 @@ func _ready() -> void:
 	var spell_file: Dictionary = _load_json("res://data/spells.json")
 	player = spell_file.get("player", {})
 	spells = spell_file.get("spells", [])
+	combat = spell_file.get("combat", {})
+	ultimates = spell_file.get("ultimates", [])
+	presets = spell_file.get("presets", [])
 	for s in spells:
 		spell_by_id[s.id] = s
 		if not spells_by_element.has(s.element):
@@ -36,6 +43,7 @@ func _ready() -> void:
 	var cfg := ConfigFile.new()
 	cfg.load(LOADOUT_PATH)
 	set_loadout(cfg.get_value("grimoire", "spells", []))
+	set_ultimate(str(cfg.get_value("grimoire", "ultimate", "meteorfall")))
 	_load_arenas()
 	_setup_input()
 
@@ -81,9 +89,31 @@ func set_loadout(ids: Array) -> void:
 		equipped.append(pick)
 
 
+func ultimate(id: String) -> Dictionary:
+	for u in ultimates:
+		if u.id == id:
+			return u
+	return {}
+
+
+func set_ultimate(id: String) -> void:
+	if not ultimate(id).is_empty():
+		ultimate_id = id
+
+
+func apply_preset(id: String) -> void:
+	for p in presets:
+		if p.id == id:
+			set_loadout(p.spells)
+			set_ultimate(p.ultimate)
+			save_loadout()
+			return
+
+
 func save_loadout() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("grimoire", "spells", loadout_ids())
+	cfg.set_value("grimoire", "ultimate", ultimate_id)
 	cfg.save(LOADOUT_PATH)
 
 
@@ -114,6 +144,7 @@ func _setup_input() -> void:
 	_key("prev_spell", [KEY_Q])
 	_key("next_spell", [KEY_E])
 	_key("scoreboard", [KEY_TAB])
+	_key("ultimate", [KEY_R])
 	for i in range(8):
 		_key("spell_%d" % (i + 1), [KEY_1 + i])
 	_mouse("cast", MOUSE_BUTTON_LEFT)

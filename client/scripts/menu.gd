@@ -16,6 +16,10 @@ var spell_preview: TextureRect
 var spell_preview_title: Label
 var spell_preview_meta: Label
 var spell_preview_stats: Label
+var spell_counter: Label
+var ritual_summary: Label
+var ultimate_picker: OptionButton
+var preset_buttons: Array[Button] = []
 var _preview_border: StyleBoxFlat
 var _preview_spell_id := ""
 ## element -> [{button, spell}]; the pressed one is the equipped spell.
@@ -453,9 +457,44 @@ func _build_grimoire(parent: Control) -> void:
 	sub.add_theme_font_size_override("font_size", 13)
 	sub.add_theme_color_override("font_color", GOLD)
 	v.add_child(sub)
-	var gap := Control.new()
-	gap.custom_minimum_size = Vector2(0, 5)
-	v.add_child(gap)
+	# Quick recipes are optional; all 24 individual choices remain visible.
+	var recipe := HBoxContainer.new()
+	recipe.add_theme_constant_override("separation", 5)
+	v.add_child(recipe)
+	var quick := _caption("Grimórios")
+	quick.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	recipe.add_child(quick)
+	for preset in Data.presets:
+		var b := Button.new()
+		b.text = preset.name
+		b.tooltip_text = preset.tip
+		b.custom_minimum_size = Vector2(115, 30)
+		b.add_theme_font_size_override("font_size", 14)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.add_theme_stylebox_override("normal", _choice_style(GOLD, false, false))
+		b.add_theme_stylebox_override("hover", _choice_style(GOLD, false, true))
+		b.pressed.connect(func(): _apply_preset(str(preset.id)))
+		_wire_feedback(b, false)
+		recipe.add_child(b)
+		preset_buttons.append(b)
+	var divider := _caption("   R · Ritual")
+	divider.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	recipe.add_child(divider)
+	ultimate_picker = OptionButton.new()
+	ultimate_picker.custom_minimum_size = Vector2(232, 30)
+	ultimate_picker.add_theme_font_size_override("font_size", 13)
+	ultimate_picker.add_theme_stylebox_override("normal", _choice_style(GOLD, false, false))
+	_style_popup(ultimate_picker.get_popup())
+	for u in Data.ultimates:
+		ultimate_picker.add_item(u.name)
+		ultimate_picker.get_popup().set_item_tooltip(ultimate_picker.item_count - 1, "%s\n%s" % [u.desc, u.counter])
+	ultimate_picker.item_selected.connect(func(i):
+		Data.set_ultimate(str(Data.ultimates[i].id))
+		Data.save_loadout()
+		_update_ultimate_picker()
+		_play_sfx(CONFIRM))
+	recipe.add_child(ultimate_picker)
+	_update_ultimate_picker()
 
 	var spread := HBoxContainer.new()
 	spread.add_theme_constant_override("separation", 13)
@@ -498,14 +537,14 @@ func _build_grimoire(parent: Control) -> void:
 			b.text = sp.name
 			b.toggle_mode = true
 			b.button_group = group
-			b.custom_minimum_size = Vector2(166, 41)
+			b.custom_minimum_size = Vector2(166, 37)
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			b.icon = SpellArt.texture(sp)
 			b.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 			b.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
 			b.expand_icon = true
 			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-			b.add_theme_constant_override("icon_max_width", 38)
+			b.add_theme_constant_override("icon_max_width", 34)
 			b.add_theme_constant_override("h_separation", 6)
 			b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 			b.clip_text = true
@@ -528,7 +567,17 @@ func _build_grimoire(parent: Control) -> void:
 			row.add_child(b)
 			entries.append({"button": b, "spell": sp})
 		_choice_buttons[el] = entries
-
+		for j in entries.size():
+			var b: Button = entries[j].button
+			b.focus_neighbor_left=b.get_path_to(entries[maxi(0,j-1)].button)
+			b.focus_neighbor_right=b.get_path_to(entries[mini(entries.size()-1,j+1)].button)
+	ritual_summary = Label.new()
+	ritual_summary.add_theme_font_size_override("font_size", 15)
+	ritual_summary.add_theme_color_override("font_color", GOLD)
+	ritual_summary.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	ritual_summary.custom_minimum_size.y=32
+	choices.add_child(ritual_summary)
+	_update_ultimate_picker()
 	# A focused full illustration and live spell data. The 24 choices stay visible
 	# and the preview never opens a modal or interferes with keyboard/controller input.
 	_build_spell_preview(spread)
@@ -556,7 +605,7 @@ func _build_spell_preview(parent: HBoxContainer) -> void:
 	column.add_child(spell_preview_meta)
 
 	var art_frame := PanelContainer.new()
-	art_frame.custom_minimum_size = Vector2(224, 224)
+	art_frame.custom_minimum_size = Vector2(218, 189)
 	art_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_preview_border = _field_style(Color("130e1f"), GOLD)
 	_preview_border.set_corner_radius_all(3)
@@ -567,7 +616,7 @@ func _build_spell_preview(parent: HBoxContainer) -> void:
 	art_frame.add_theme_stylebox_override("panel", _preview_border)
 	column.add_child(art_frame)
 	spell_preview = TextureRect.new()
-	spell_preview.custom_minimum_size = Vector2(220, 220)
+	spell_preview.custom_minimum_size = Vector2(214, 185)
 	spell_preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	spell_preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	spell_preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -582,15 +631,41 @@ func _build_spell_preview(parent: HBoxContainer) -> void:
 	spell_preview_stats.add_theme_font_size_override("font_size", 14)
 	spell_preview_stats.add_theme_color_override("font_color", GOLD)
 	spell_preview_stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	spell_preview_stats.custom_minimum_size.y = 35
+	spell_preview_stats.custom_minimum_size.y = 33
 	column.add_child(spell_preview_stats)
 	spell_detail = Label.new()
 	spell_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	spell_detail.custom_minimum_size = Vector2(0, 70)
+	spell_detail.custom_minimum_size = Vector2(0, 48)
 	spell_detail.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	spell_detail.add_theme_font_size_override("font_size", 15)
 	spell_detail.add_theme_color_override("font_color", Color("e6d8eb"))
 	column.add_child(spell_detail)
+	spell_counter = Label.new()
+	spell_counter.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	spell_counter.custom_minimum_size.y = 38
+	spell_counter.add_theme_font_size_override("font_size", 13)
+	spell_counter.add_theme_color_override("font_color", Color("c7e1cf"))
+	column.add_child(spell_counter)
+
+
+func _apply_preset(id: String) -> void:
+	Data.apply_preset(id)
+	refresh_grimoire()
+	_update_ultimate_picker()
+	_play_sfx(CONFIRM)
+
+
+func _update_ultimate_picker() -> void:
+	if not ultimate_picker:
+		return
+	for i in Data.ultimates.size():
+		if Data.ultimates[i].id == Data.ultimate_id:
+			ultimate_picker.select(i)
+			if ritual_summary:
+				var u:Dictionary=Data.ultimates[i]
+				ritual_summary.text="R  ·  3 abates  ·  %s  ·  %d s" % [u.subtitle,int(u.duration)]
+				ritual_summary.tooltip_text=u.desc+"\n"+u.counter
+			ultimate_picker.tooltip_text = "3 abates na partida · 1 uso · R\n%s\n%s" % [Data.ultimates[i].desc, Data.ultimates[i].counter]
 
 
 func _choice_style(color: Color, on: bool, hover: bool) -> StyleBoxFlat:
@@ -632,9 +707,16 @@ func _equip(sp: Dictionary) -> void:
 func _show_detail(sp: Dictionary) -> void:
 	var parts: Array = ["%d mana" % int(sp.cost), "recarga %s s" % str(snappedf(sp.cooldown, 0.01)).replace(".", ",")]
 	if sp.get("damage", 0) > 0:
-		parts.append("dano %d" % int(sp.damage))
+		var count := int(sp.get("multi", {}).get("count", 1))
+		parts.append("dano %d%s" % [int(sp.damage), " ×%d" % count if count>1 else ""])
+	elif sp.has("heal"):
+		parts.append("+%d PV" % int(sp.heal))
+	elif sp.has("wall"):
+		parts.append("%d PV de gelo" % int(sp.wall.hp))
+	elif sp.has("zone") and sp.zone.get("dps", 0)>0:
+		parts.append("%d/s" % int(sp.zone.dps))
 	var elements := {"fire":"FOGO", "water":"ÁGUA", "thunder":"RAIO", "rock":"TERRA", "ice":"GELO", "gravity":"GRAVIDADE", "wind":"VENTO", "light":"LUZ"}
-	var types := {"projectile":"PROJÉTIL", "lob":"ARREMESSO", "nova":"ÁREA", "self":"AURA", "leap":"MOBILIDADE"}
+	var types := {"projectile":"PROJÉTIL", "lob":"ARREMESSO", "nova":"ÁREA", "self":"AURA", "leap":"MOBILIDADE", "wall":"COBERTURA"}
 	var kind: String = types.get(sp.type, "FEITIÇO")
 	if sp.has("zone"):
 		kind = "ZONA" if sp.type != "self" else "AURA"
@@ -642,12 +724,13 @@ func _show_detail(sp: Dictionary) -> void:
 	spell_preview.texture = SpellArt.texture(sp)
 	spell_preview.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	spell_preview_title.text = sp.name
-	spell_preview_meta.text = "%s   /   %s" % [elements.get(sp.element, str(sp.element).to_upper()), kind]
+	spell_preview_meta.text = "%s   /   %s" % [elements.get(sp.element, str(sp.element).to_upper()), str(sp.get("role", kind)).to_upper()]
 	var accent := Data.spell_color(sp.id).lightened(0.18)
 	_preview_border.border_color = accent
 	spell_preview_meta.add_theme_color_override("font_color", accent)
 	spell_preview_stats.text = "  ·  ".join(parts)
 	spell_detail.text = sp.desc
+	spell_counter.text = "COUNTER · " + str(sp.get("counter", ""))
 
 
 ## Presses the button of each equipped spell (after loading the saved grimoire or --loadout).

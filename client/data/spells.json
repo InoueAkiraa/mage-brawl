@@ -2,7 +2,7 @@
   "player": {
     "maxHp": 100,
     "maxMana": 100,
-    "manaRegen": 14,
+    "manaRegen": 12,
     "moveSpeed": 7.0,
     "jumpVelocity": 9.0,
     "dashSpeed": 22.0,
@@ -19,21 +19,23 @@
       "name": "Bola de Fogo",
       "color": "#ff6a1a",
       "type": "projectile",
-      "cost": 14,
-      "cooldown": 0.45,
+      "cost": 16,
+      "cooldown": 0.85,
       "speed": 26,
       "radius": 0.45,
       "range": 32,
-      "damage": 11,
-      "knock": 4,
+      "damage": 12,
+      "knock": 3,
       "aoe": 2.6,
-      "aoeDamage": 6,
+      "aoeDamage": 5,
       "burn": {
-        "dps": 4,
+        "dps": 3,
         "time": 3
       },
-      "desc": "Bola de fogo que explode, queima o alvo e derruba construções.",
-      "structure": 45
+      "desc": "Explode e incendeia. 12 + até 9 de queimadura.",
+      "structure": 42,
+      "role": "Pressão",
+      "counter": "Água apaga; abrigo bloqueia."
     },
     {
       "id": "fire_meteor",
@@ -41,24 +43,26 @@
       "name": "Meteoro",
       "color": "#ff6a1a",
       "type": "lob",
-      "cost": 34,
-      "cooldown": 4.0,
+      "cost": 36,
+      "cooldown": 5.0,
       "speed": 15,
       "gravity": 30,
       "radius": 1.0,
       "range": 26,
-      "damage": 24,
-      "knock": 10,
-      "lift": 6,
+      "damage": 25,
+      "knock": 8,
+      "lift": 5,
       "aoe": 4.2,
       "aoeDamage": 18,
       "burn": {
-        "dps": 5,
+        "dps": 4,
         "time": 3
       },
-      "structure": 90,
+      "structure": 82,
       "vfxScale": 1.8,
-      "desc": "Rocha em chamas que cai em arco: explosão enorme, recarga longa."
+      "desc": "Meteoro pesado; explosão ampla e fogo residual.",
+      "role": "Cerco",
+      "counter": "Saia da marca. Água apaga o fogo."
     },
     {
       "id": "fire_fan",
@@ -70,8 +74,8 @@
         "count": 3,
         "spread": 0.2
       },
-      "cost": 18,
-      "cooldown": 0.9,
+      "cost": 19,
+      "cooldown": 1.3,
       "speed": 24,
       "radius": 0.35,
       "range": 15,
@@ -81,9 +85,11 @@
         "dps": 3,
         "time": 2
       },
-      "structure": 15,
+      "structure": 13,
       "vfxScale": 0.7,
-      "desc": "Três chamas curtas em leque. Forte de perto."
+      "desc": "Três chamas em leque; até 18 de impacto + queima.",
+      "role": "Curto alcance",
+      "counter": "Recue; água extingue a queima."
     },
     {
       "id": "water",
@@ -91,16 +97,18 @@
       "name": "Jato d'Água",
       "color": "#2f9bff",
       "type": "projectile",
-      "cost": 12,
-      "cooldown": 0.55,
+      "cost": 16,
+      "cooldown": 1.1,
       "speed": 21,
       "radius": 0.75,
       "range": 22,
-      "damage": 6,
-      "knock": 12,
-      "lift": 3,
-      "desc": "Jato pesado: pouco dano, empurra forte.",
-      "structure": 10
+      "damage": 7,
+      "knock": 10,
+      "lift": 2,
+      "desc": "Jato pesado molha, extingue chamas e empurra.",
+      "structure": 9,
+      "role": "Deslocamento",
+      "counter": "Muralha ou abrigo; barreira amortece."
     },
     {
       "id": "water_wave",
@@ -109,17 +117,19 @@
       "color": "#2f9bff",
       "type": "projectile",
       "pierce": true,
-      "cost": 26,
-      "cooldown": 3.0,
+      "cost": 29,
+      "cooldown": 4.0,
       "speed": 13,
       "radius": 1.8,
       "range": 18,
-      "damage": 5,
-      "knock": 15,
-      "lift": 4,
-      "structure": 25,
+      "damage": 7,
+      "knock": 13,
+      "lift": 3,
+      "structure": 22,
       "vfxScale": 2.2,
-      "desc": "Parede de água lenta que atravessa e arrasta todos no caminho."
+      "desc": "Onda larga atravessa rivais, molha e arrasta.",
+      "role": "Controle em linha",
+      "counter": "Salte para o lado; abrigo sólido."
     },
     {
       "id": "water_tide",
@@ -127,8 +137,8 @@
       "name": "Maré",
       "color": "#2f9bff",
       "type": "lob",
-      "cost": 22,
-      "cooldown": 4.0,
+      "cost": 23,
+      "cooldown": 5.0,
       "speed": 16,
       "gravity": 24,
       "radius": 0.6,
@@ -138,12 +148,15 @@
       "structure": 5,
       "zone": {
         "radius": 4.2,
-        "time": 4.0,
+        "time": 4.5,
         "pull": 0,
         "dps": 0,
-        "slow": 1.0
+        "slow": 0.65,
+        "wet": true
       },
-      "desc": "Poça que deixa lento quem pisar nela."
+      "desc": "Poça molha todos e apaga fogo; restringe inimigos.",
+      "role": "Preparação",
+      "counter": "Saia da poça; fogo seca o alvo."
     },
     {
       "id": "thunder",
@@ -152,15 +165,17 @@
       "color": "#ffd83a",
       "type": "projectile",
       "cost": 24,
-      "cooldown": 1.2,
-      "speed": 75,
+      "cooldown": 1.8,
+      "speed": 68,
       "radius": 0.35,
       "range": 40,
-      "damage": 16,
+      "damage": 17,
       "knock": 2,
-      "stun": 0.7,
-      "desc": "Raio quase instantâneo que paralisa.",
-      "structure": 35
+      "stun": 0.4,
+      "desc": "Raio veloz interrompe brevemente. +5 em molhados.",
+      "structure": 27,
+      "role": "Precisão",
+      "counter": "Paredes bloqueiam; não fique molhado."
     },
     {
       "id": "thunder_storm",
@@ -168,8 +183,8 @@
       "name": "Tempestade",
       "color": "#ffd83a",
       "type": "lob",
-      "cost": 30,
-      "cooldown": 6.0,
+      "cost": 32,
+      "cooldown": 6.5,
       "speed": 18,
       "gravity": 24,
       "radius": 0.5,
@@ -181,10 +196,12 @@
         "radius": 3.8,
         "time": 3.0,
         "pull": 0,
-        "dps": 12,
-        "structureDps": 12
+        "dps": 10,
+        "structureDps": 10
       },
-      "desc": "Nuvem que castiga a área com raios por 3 s."
+      "desc": "Nuvem de raios causa até 30 se você ficar na área.",
+      "role": "Negar espaço",
+      "counter": "Abandone o círculo; barreira reduz."
     },
     {
       "id": "thunder_chain",
@@ -196,17 +213,19 @@
         "count": 3,
         "spread": 0.12
       },
-      "cost": 20,
-      "cooldown": 1.0,
+      "cost": 21,
+      "cooldown": 1.5,
       "speed": 60,
       "radius": 0.25,
       "range": 30,
       "damage": 5,
       "knock": 1,
-      "stun": 0.25,
-      "structure": 10,
+      "stun": 0.22,
+      "structure": 9,
       "vfxScale": 0.6,
-      "desc": "Três faíscas rápidas. Cada uma paralisa por um instante."
+      "desc": "Três faíscas rápidas; até 15 de dano.",
+      "role": "Dispersão",
+      "counter": "Abrigo e distância; evite água."
     },
     {
       "id": "rock",
@@ -214,19 +233,21 @@
       "name": "Rocha",
       "color": "#a0773f",
       "type": "lob",
-      "cost": 22,
-      "cooldown": 1.1,
+      "cost": 24,
+      "cooldown": 1.5,
       "speed": 17,
       "gravity": 24,
       "radius": 0.7,
       "range": 24,
-      "damage": 18,
-      "knock": 9,
-      "lift": 5,
+      "damage": 20,
+      "knock": 8,
+      "lift": 4,
       "aoe": 2.8,
-      "aoeDamage": 12,
-      "desc": "Rocha arremessada em arco até o cursor.",
-      "structure": 55
+      "aoeDamage": 10,
+      "desc": "Rocha pesada em arco; quebra muralhas e pilares.",
+      "structure": 58,
+      "role": "Demolição",
+      "counter": "Desvie da trajetória; terreno elevado."
     },
     {
       "id": "rock_quake",
@@ -238,11 +259,13 @@
       "cooldown": 5.0,
       "radius": 0,
       "aoe": 5.5,
-      "damage": 12,
-      "knock": 11,
-      "lift": 8,
-      "structure": 45,
-      "desc": "Golpe no chão: dano e arremesso em volta de você."
+      "damage": 16,
+      "knock": 9,
+      "lift": 6,
+      "structure": 50,
+      "desc": "Terremoto no chão; levanta rivais e despedaça pedra.",
+      "role": "Defesa próxima",
+      "counter": "Pule antes do pulso; mantenha distância."
     },
     {
       "id": "rock_shards",
@@ -254,16 +277,18 @@
         "count": 5,
         "spread": 0.14
       },
-      "cost": 20,
-      "cooldown": 1.1,
+      "cost": 23,
+      "cooldown": 1.6,
       "speed": 30,
       "radius": 0.3,
       "range": 14,
-      "damage": 4,
+      "damage": 5,
       "knock": 3,
-      "structure": 12,
+      "structure": 13,
       "vfxScale": 0.45,
-      "desc": "Cinco lascas de pedra em leque. Espingarda de perto."
+      "desc": "Cinco fragmentos; até 25 de perto, quebra cobertura.",
+      "role": "Explosão curta",
+      "counter": "Fique fora do leque; ataque à distância."
     },
     {
       "id": "ice",
@@ -271,19 +296,21 @@
       "name": "Estalactite",
       "color": "#7ff4ff",
       "type": "projectile",
-      "cost": 11,
-      "cooldown": 0.5,
+      "cost": 14,
+      "cooldown": 0.95,
       "speed": 34,
       "radius": 0.35,
       "range": 30,
-      "damage": 9,
+      "damage": 10,
       "knock": 2,
       "slow": {
-        "mult": 0.45,
-        "time": 2.5
+        "mult": 0.65,
+        "time": 1.8
       },
-      "desc": "Estalactite de gelo que deixa o alvo lento.",
-      "structure": 14
+      "desc": "Estalactite desacelera. Congela brevemente molhados.",
+      "structure": 12,
+      "role": "Contenção",
+      "counter": "Fogo remove a geada; dash escapa."
     },
     {
       "id": "ice_nova",
@@ -291,36 +318,44 @@
       "name": "Nova Gélida",
       "color": "#7ff4ff",
       "type": "nova",
-      "cost": 26,
+      "cost": 27,
       "cooldown": 5.0,
       "radius": 0,
       "aoe": 5.0,
-      "damage": 7,
-      "knock": 4,
+      "damage": 10,
+      "knock": 3,
       "slow": {
-        "mult": 0.45,
-        "time": 3
+        "mult": 0.5,
+        "time": 2.1
       },
-      "structure": 10,
-      "desc": "Explosão de gelo em volta de você que deixa todos lentos."
+      "structure": 9,
+      "desc": "Pulso gelado trava a aproximação; congela molhados.",
+      "role": "Defesa próxima",
+      "counter": "Não se aproxime; fogo descongela."
     },
     {
       "id": "ice_freeze",
       "element": "ice",
-      "name": "Prisão de Gelo",
+      "name": "Muralha de Gelo",
       "color": "#7ff4ff",
-      "type": "projectile",
-      "cost": 30,
-      "cooldown": 6.0,
-      "speed": 22,
-      "radius": 0.5,
-      "range": 26,
-      "damage": 8,
+      "type": "wall",
+      "cost": 28,
+      "cooldown": 8.0,
+      "radius": 0,
+      "range": 12,
+      "damage": 0,
       "knock": 0,
-      "stun": 1.4,
-      "structure": 10,
-      "vfxScale": 1.4,
-      "desc": "Congela o alvo no lugar por 1,4 s."
+      "structure": 0,
+      "desc": "Ergue gelo sólido por 6 s. Bloqueia rivais e projéteis.",
+      "wall": {
+        "width": 4.8,
+        "depth": 0.75,
+        "height": 2.9,
+        "hp": 52,
+        "time": 6.0
+      },
+      "role": "Cobertura",
+      "counter": "Fogo derrete; rocha quebra; contorne."
     },
     {
       "id": "gravity",
@@ -329,7 +364,7 @@
       "color": "#9b4dff",
       "type": "projectile",
       "cost": 32,
-      "cooldown": 5.0,
+      "cooldown": 6.0,
       "speed": 15,
       "radius": 0.6,
       "range": 18,
@@ -338,12 +373,14 @@
       "zone": {
         "radius": 5.5,
         "time": 3.5,
-        "pull": 10,
-        "dps": 6,
-        "structureDps": 30
+        "pull": 7,
+        "dps": 5,
+        "structureDps": 24
       },
-      "desc": "Orbe que abre um poço gravitacional: puxa magos e engole construções.",
-      "structure": 20
+      "desc": "Poço puxa rivais e tritura estruturas; prepara combos.",
+      "structure": 20,
+      "role": "Agrupar",
+      "counter": "Salto do Vento ou dash para fora."
     },
     {
       "id": "gravity_repulse",
@@ -351,15 +388,17 @@
       "name": "Repulsão",
       "color": "#9b4dff",
       "type": "nova",
-      "cost": 28,
-      "cooldown": 5.0,
+      "cost": 29,
+      "cooldown": 5.5,
       "radius": 0,
       "aoe": 6.0,
-      "damage": 3,
-      "knock": 19,
-      "lift": 5,
+      "damage": 5,
+      "knock": 15,
+      "lift": 4,
       "structure": 20,
-      "desc": "Empurra para longe todos à sua volta."
+      "desc": "Pulso de afastamento muito forte, pouco dano.",
+      "role": "Ring-out",
+      "counter": "Não lute na beirada; use barreira."
     },
     {
       "id": "gravity_mass",
@@ -367,23 +406,25 @@
       "name": "Esfera Densa",
       "color": "#9b4dff",
       "type": "lob",
-      "cost": 24,
-      "cooldown": 2.5,
+      "cost": 25,
+      "cooldown": 2.8,
       "speed": 14,
       "gravity": 30,
       "radius": 0.8,
       "range": 22,
-      "damage": 14,
-      "knock": 6,
+      "damage": 17,
+      "knock": 5,
       "aoe": 3.0,
       "aoeDamage": 9,
       "slow": {
-        "mult": 0.45,
-        "time": 2.5
+        "mult": 0.72,
+        "time": 1.6
       },
       "structure": 40,
       "vfxScale": 1.3,
-      "desc": "Bola pesada em arco: dano em área e deixa lento."
+      "desc": "Esfera densa abranda o alvo e atinge a vizinhança.",
+      "role": "Peso",
+      "counter": "Evite o arco; saia do impacto."
     },
     {
       "id": "wind",
@@ -391,17 +432,19 @@
       "name": "Tornado",
       "color": "#c8ffd9",
       "type": "projectile",
-      "cost": 16,
-      "cooldown": 0.9,
+      "cost": 20,
+      "cooldown": 1.8,
       "speed": 23,
       "radius": 1.3,
       "range": 13,
-      "damage": 4,
-      "knock": 17,
-      "lift": 7,
+      "damage": 5,
+      "knock": 13,
+      "lift": 6,
       "pierce": true,
-      "desc": "Tornado que atravessa os alvos e arremessa para fora da arena.",
-      "structure": 18
+      "desc": "Tornado atravessa rivais e os lança para cima.",
+      "structure": 14,
+      "role": "Ring-out",
+      "counter": "Paredes e distância; barreira amortece."
     },
     {
       "id": "wind_gust",
@@ -409,17 +452,19 @@
       "name": "Rajada",
       "color": "#c8ffd9",
       "type": "projectile",
-      "cost": 9,
-      "cooldown": 0.35,
+      "cost": 12,
+      "cooldown": 0.9,
       "speed": 34,
       "radius": 0.5,
       "range": 16,
-      "damage": 2,
-      "knock": 10,
-      "lift": 2,
+      "damage": 3,
+      "knock": 8,
+      "lift": 1.8,
       "structure": 4,
       "vfxScale": 0.5,
-      "desc": "Sopro rápido e barato que empurra."
+      "desc": "Rajada rápida, empurrão modesto e barato.",
+      "role": "Espaçamento",
+      "counter": "Abrigo; mantenha distância das bordas."
     },
     {
       "id": "wind_leap",
@@ -427,15 +472,17 @@
       "name": "Salto do Vento",
       "color": "#c8ffd9",
       "type": "leap",
-      "cost": 22,
-      "cooldown": 4.0,
+      "cost": 23,
+      "cooldown": 5.0,
       "radius": 0,
       "leap": {
         "forward": 15,
         "up": 14
       },
       "structure": 0,
-      "desc": "Lança você para frente e para cima. Salva de cair da arena."
+      "desc": "Salto rompe a lentidão e resgata quedas.",
+      "role": "Mobilidade",
+      "counter": "Raio interrompe antes do salto; mire na chegada."
     },
     {
       "id": "light",
@@ -443,18 +490,20 @@
       "name": "Cura",
       "color": "#fff3d0",
       "type": "self",
-      "cost": 40,
-      "cooldown": 8.0,
+      "cost": 36,
+      "cooldown": 9.0,
       "radius": 5.0,
-      "heal": 28,
+      "heal": 24,
       "zone": {
         "radius": 5.0,
         "time": 1.2,
         "pull": 0,
         "dps": 0
       },
-      "desc": "Cura você e os aliados próximos.",
-      "structure": 0
+      "desc": "Cura 24 e purifica fogo, água e geada em aliados.",
+      "structure": 0,
+      "role": "Sustento",
+      "counter": "Pressione depois da cura; separe os aliados."
     },
     {
       "id": "light_lance",
@@ -463,14 +512,16 @@
       "color": "#fff3d0",
       "type": "projectile",
       "cost": 20,
-      "cooldown": 1.0,
+      "cooldown": 1.25,
       "speed": 55,
       "radius": 0.3,
       "range": 40,
-      "damage": 13,
-      "knock": 3,
-      "structure": 20,
-      "desc": "Lança rápida e precisa de longo alcance."
+      "damage": 16,
+      "knock": 2,
+      "structure": 18,
+      "desc": "Lança veloz, alcance longo, sem controle extra.",
+      "role": "Precisão",
+      "counter": "Abrigo, esquiva lateral ou barreira."
     },
     {
       "id": "light_barrier",
@@ -478,12 +529,12 @@
       "name": "Barreira",
       "color": "#fff3d0",
       "type": "self",
-      "cost": 34,
+      "cost": 33,
       "cooldown": 10.0,
       "radius": 5.0,
       "shield": {
-        "mult": 0.4,
-        "time": 3.5
+        "mult": 0.55,
+        "time": 3.2
       },
       "structure": 0,
       "zone": {
@@ -492,7 +543,9 @@
         "pull": 0,
         "dps": 0
       },
-      "desc": "Você e aliados próximos recebem 60% menos dano por 3,5 s."
+      "desc": "Aliados recebem 45% menos dano e 35% menos impulso de feitiços.",
+      "role": "Proteção",
+      "counter": "Espere o brilho sumir; controle o espaço."
     }
   ],
   "crystalBurst": {
@@ -500,5 +553,101 @@
     "knock": 24,
     "lift": 10
   },
-  "structureRespawn": 30
+  "structureRespawn": 30,
+  "combat": {
+    "castRecovery": 0.34,
+    "controlImmunity": 1.45,
+    "knockWindow": 0.4,
+    "knockRepeatMultiplier": 0.4,
+    "wetTime": 3.0,
+    "wetThunderBonus": 5,
+    "wetFreezeTime": 0.65,
+    "wetBurnMultiplier": 0.45,
+    "ultimateKills": 3,
+    "ultWarning": 1.8
+  },
+  "ultimates": [
+    {
+      "id": "meteorfall",
+      "name": "CHUVA DO FIM",
+      "subtitle": "Chuva de meteoros",
+      "color": "#ff8648",
+      "element": "fire",
+      "duration": 10,
+      "desc": "Meteoros rasgam o céu e destroem a arena em círculos sinalizados.",
+      "counter": "Fuja dos círculos; a chuva não é dano global."
+    },
+    {
+      "id": "astral_shift",
+      "name": "RUPTURA ASTRAL",
+      "subtitle": "Gravidade alterada",
+      "color": "#c69cff",
+      "element": "gravity",
+      "duration": 11,
+      "gravityMult": 0.46,
+      "desc": "Eclipse púrpura altera a gravidade de todos. Pulsos astrais fazem a arena flutuar visualmente.",
+      "counter": "Use cobertura; controle a aterrissagem."
+    },
+    {
+      "id": "frost_age",
+      "name": "ERA DO SILÊNCIO",
+      "subtitle": "Inverno súbito",
+      "color": "#b1f6ff",
+      "element": "ice",
+      "duration": 11,
+      "frictionMult": 0.36,
+      "desc": "Nevasca congela o piso e cria zonas glaciares; todos deslizam.",
+      "counter": "Fogo limpa a geada; avance com cuidado."
+    }
+  ],
+  "presets": [
+    {
+      "id": "duelist",
+      "name": "Duelista",
+      "tip": "Equilíbrio, pressão e sobrevivência",
+      "spells": [
+        "fire",
+        "water",
+        "thunder",
+        "rock",
+        "ice",
+        "gravity",
+        "wind_leap",
+        "light"
+      ],
+      "ultimate": "meteorfall"
+    },
+    {
+      "id": "warden",
+      "name": "Guardião",
+      "tip": "Cobertura, controle, defesa e um raio de longo alcance",
+      "spells": [
+        "fire_meteor",
+        "water_tide",
+        "thunder",
+        "rock_quake",
+        "ice_freeze",
+        "gravity_mass",
+        "wind_leap",
+        "light_barrier"
+      ],
+      "ultimate": "frost_age"
+    },
+    {
+      "id": "tempest",
+      "name": "Tempestade",
+      "tip": "Combos, deslocamento e ring-out",
+      "spells": [
+        "fire_fan",
+        "water_wave",
+        "thunder_chain",
+        "rock_shards",
+        "ice_nova",
+        "gravity_repulse",
+        "wind",
+        "light_lance"
+      ],
+      "ultimate": "astral_shift"
+    }
+  ]
 }

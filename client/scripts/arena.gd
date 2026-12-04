@@ -28,6 +28,7 @@ var theme: Dictionary
 var reactions: ArenaReactions
 var _citadel_floor: ShaderMaterial
 var _citadel_moss: ShaderMaterial
+var floor_surfaces: Array[Dictionary] = []
 var structures := {}            # id -> Structure
 ## Room time in seconds. Moving floors are a function of it; online it follows state.clock.
 var clock := 0.0
@@ -181,6 +182,7 @@ func _build_floor(f: Dictionary) -> void:
 	top.position.y = -0.3
 	top.layers = 1 | Vfx.FLOOR_LAYER      # decals (scorch, puddles, frost) only paint the floor
 	body.add_child(top)
+	floor_surfaces.append({"body":body,"def":f})
 	shape.position.y = -0.3
 	body.add_child(shape)
 	if CitadelArt.active() and not is_box:

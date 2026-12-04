@@ -24,7 +24,7 @@ export function surfaceDistance(s: StructureDef, x: number, z: number): number {
 
 /** True when the point is inside the structure grown by `pad`, below its top. */
 export function contains(s: StructureDef, x: number, y: number, z: number, pad: number): boolean {
-  if (y > s.h + pad || y < -1) return false;
+  if (y > (s.y ?? 0) + s.h + pad || y < (s.y ?? 0) - pad) return false;
   return surfaceDistance(s, x, z) <= pad;
 }
 
@@ -47,4 +47,18 @@ export function pushOut(s: StructureDef, x: number, z: number, pad: number): { x
 /** Point on the structure's axis/center at height y, used as an explosion origin. */
 export function center(s: StructureDef): { x: number; y: number; z: number } {
   return { x: s.x, y: s.h * 0.5, z: s.z };
+}
+
+/** Segment entry into expanded geometry; interval bounded below a fifth of the thinnest wall. */
+export function sweepStructure(s: StructureDef, ax:number, ay:number, az:number, bx:number, by:number, bz:number, pad:number): number | null {
+  // Broad phase rejects non-near structures before sampling.
+  const bound = s.shape === "cyl" ? (s.r ?? 1) : Math.hypot(s.w ?? 1,s.d ?? 1)*0.5;
+  const horizontal = Math.hypot(bx-ax,bz-az);
+  if (Math.hypot(ax-s.x,az-s.z) > bound+horizontal+pad) return null;
+  const n = Math.max(1, Math.ceil(Math.hypot(bx-ax,by-ay,bz-az)/0.12));
+  for(let i=0;i<=n;i++){
+    const t=i/n;
+    if(contains(s,ax+(bx-ax)*t,ay+(by-ay)*t,az+(bz-az)*t,pad)) return t;
+  }
+  return null;
 }

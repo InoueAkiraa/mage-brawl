@@ -13,6 +13,7 @@ const client = new Client(`ws://localhost:${process.env.PORT}`);
 const room: any = await client.joinOrCreate("brawl", { mode: "2v2", name: "Tester" });
 
 const seen: Record<string, number> = {};
+for (const t of ["cast_rejected","reaction","wall_placed","wall_break","cataclysm","cataclysm_impact"]) room.onMessage(t,()=>{});
 for (const type of ["hit", "impact", "kill", "knock", "respawn", "heal", "match_end", "struct_hit", "struct_break"]) {
   room.onMessage(type, () => { seen[type] = (seen[type] ?? 0) + 1; });
 }
@@ -96,6 +97,7 @@ await room.leave();
 const pick = ["fire_meteor", "water_tide", "thunder_storm", "rock_quake", "ice_nova", "gravity_repulse", "wind_leap", "light_barrier"];
 const r2: any = await client.joinOrCreate("brawl", { mode: "ffa", name: "Grimorio", loadout: pick });
 const ev2: Record<string, any[]> = { impact: [], knock: [] };
+for (const t of ["cast_rejected","reaction","wall_placed","wall_break","cataclysm","cataclysm_impact"]) r2.onMessage(t,()=>{});
 r2.onMessage("impact", (m: any) => ev2.impact.push(m));
 r2.onMessage("knock", (m: any) => ev2.knock.push(m));
 for (const t of ["hit", "kill", "respawn", "heal", "struct_hit", "struct_break", "match_end"]) r2.onMessage(t, () => {});
@@ -132,6 +134,7 @@ const readArena = (id: string) =>
   JSON.parse(fs.readFileSync(new URL(`../../client/data/arenas/${id}.json`, import.meta.url), "utf8"));
 const r3: any = await client.joinOrCreate("brawl", { mode: "ffa", name: "Arenas", arena: "volcano" });
 const ev3: Record<string, any[]> = { trap: [], hit: [] };
+for (const t of ["cast_rejected","reaction","wall_placed","wall_break","cataclysm","cataclysm_impact"]) r3.onMessage(t,()=>{});
 r3.onMessage("trap", (m: any) => ev3.trap.push(m));
 r3.onMessage("hit", (m: any) => ev3.hit.push(m));
 for (const t of ["impact", "kill", "knock", "respawn", "heal", "struct_hit", "struct_break", "match_end"]) r3.onMessage(t, () => {});

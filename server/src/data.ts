@@ -9,6 +9,7 @@ const dataDir = resolve(here, "../../client/data");
 export interface ZoneDef {
   radius: number; time: number; pull: number; dps: number;
   structureDps?: number;
+  wet?: boolean;
   slow?: number;       // seconds of slow refreshed on everyone standing inside
 }
 
@@ -17,7 +18,7 @@ export interface SpellDef {
   element: string;     // the loadout slot: one spell per element
   name: string;
   /** projectile/lob fly; self buffs around the caster; nova hits around the caster; leap throws the caster. */
-  type: "projectile" | "lob" | "self" | "nova" | "leap";
+  type: "projectile" | "lob" | "self" | "nova" | "leap" | "wall";
   cost: number;
   cooldown: number;
   speed?: number;
@@ -39,6 +40,7 @@ export interface SpellDef {
   multi?: { count: number; spread: number };   // several projectiles in a fan, spread in radians
   shield?: { mult: number; time: number };     // incoming damage multiplier while it lasts
   leap?: { forward: number; up: number };
+  wall?: { width: number; depth: number; height: number; hp: number; time: number };
 }
 
 export interface PlayerTuning {
@@ -58,6 +60,7 @@ export interface StructureDef {
   x: number;
   z: number;
   h: number;
+  y?: number;       // optional base height for temporary ice walls
   hp: number;
   r?: number;       // cyl
   w?: number;       // box: width along local X
@@ -102,6 +105,17 @@ export interface ArenaDef {
 
 const spellFile = JSON.parse(readFileSync(resolve(dataDir, "spells.json"), "utf8"));
 
+export interface UltimateDef {
+  id: string; name: string; subtitle: string; color: string; element: string;
+  duration: number; gravityMult?: number; frictionMult?: number;
+}
+export const COMBAT = spellFile.combat as {
+  castRecovery:number; controlImmunity:number; knockWindow:number; knockRepeatMultiplier:number;
+  wetTime:number; wetThunderBonus:number; wetFreezeTime:number; wetBurnMultiplier:number;
+  ultimateKills:number; ultWarning:number;
+};
+export const ULTIMATES = new Map<string, UltimateDef>((spellFile.ultimates as UltimateDef[]).map(u => [u.id,u]));
+export const DEFAULT_ULTIMATE = "meteorfall";
 export const PLAYER: PlayerTuning = spellFile.player;
 /** Shattered mana crystal: no damage, a shockwave that throws wizards outward (ring-out risk). */
 export const CRYSTAL_BURST: { radius: number; knock: number; lift: number } = spellFile.crystalBurst;

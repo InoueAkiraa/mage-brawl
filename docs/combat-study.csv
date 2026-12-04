@@ -1,0 +1,25 @@
+id,nome,função,mana,recarga_s,dano_contato,máximo_teórico_por_cast,dano_médio_12s_perto,dano_médio_12s_duelo,dano_médio_12s_longe,contrajogo
+fire,Bola de Fogo,Pressão,16,0.85,12,21,179.8,161.4,126.0,Água apaga; abrigo bloqueia.
+fire_meteor,Meteoro,Cerco,36,5.0,25,37,60.2,42.5,0.0,Saia da marca. Água apaga o fogo.
+fire_fan,Leque de Chamas,Curto alcance,19,1.3,6,24,163.8,98.8,0.0,Recue; água extingue a queima.
+water,Jato d'Água,Deslocamento,16,1.1,7,7,62.6,53.0,0.0,Muralha ou abrigo; barreira amortece.
+water_wave,Onda,Controle em linha,29,4.0,7,7,18.1,13.9,0.0,Salte para o lado; abrigo sólido.
+water_tide,Maré,Preparação,23,5.0,4,4.0,6.8,4.8,0.0,Saia da poça; fogo seca o alvo.
+thunder,Raio,Precisão,24,1.8,17,17,98.8,95.4,86.8,Paredes bloqueiam; não fique molhado.
+thunder_storm,Tempestade,Negar espaço,32,6.5,0,30.0,14.4,7.0,0.0,Abandone o círculo; barreira reduz.
+thunder_chain,Faíscas,Dispersão,21,1.5,5,15,88.3,51.2,21.3,Abrigo e distância; evite água.
+rock,Rocha,Demolição,24,1.5,20,20,87.4,60.8,0.0,Desvie da trajetória; terreno elevado.
+rock_quake,Terremoto,Defesa próxima,30,5.0,16,16,40.1,0.0,0.0,Pule antes do pulso; mantenha distância.
+rock_shards,Estilhaços,Explosão curta,23,1.6,5,25,144.1,79.0,0.0,Fique fora do leque; ataque à distância.
+ice,Estalactite,Contenção,14,0.95,10,10,104.6,94.7,76.6,Fogo remove a geada; dash escapa.
+ice_nova,Nova Gélida,Defesa próxima,27,5.0,10,10,25.1,0.0,0.0,Não se aproxime; fogo descongela.
+ice_freeze,Muralha de Gelo,Cobertura,28,8.0,0,0,0.0,0.0,0.0,Fogo derrete; rocha quebra; contorne.
+gravity,Poço Gravitacional,Agrupar,32,6.0,4,21.5,16.6,10.5,0.0,Salto do Vento ou dash para fora.
+gravity_repulse,Repulsão,Ring-out,29,5.5,5,5,12.5,0.0,0.0,Não lute na beirada; use barreira.
+gravity_mass,Esfera Densa,Peso,25,2.8,17,17,47.3,33.4,0.0,Evite o arco; saia do impacto.
+wind,Tornado,Ring-out,20,1.8,5,5,30.1,26.6,0.0,Paredes e distância; barreira amortece.
+wind_gust,Rajada,Espaçamento,12,0.9,3,3,34.2,31.2,0.0,Abrigo; mantenha distância das bordas.
+wind_leap,Salto do Vento,Mobilidade,23,5.0,0,0,0.0,0.0,0.0,Raio interrompe antes do salto; mire na chegada.
+light,Cura,Sustento,36,9.0,0,0.0,0.0,0.0,0.0,Pressione depois da cura; separe os aliados.
+light_lance,Lança de Luz,Precisão,20,1.25,16,16,130.8,124.3,109.2,"Abrigo, esquiva lateral ou barreira."
+light_barrier,Barreira,Proteção,33,10.0,0,0.0,0.0,0.0,0.0,Espere o brilho sumir; controle o espaço.

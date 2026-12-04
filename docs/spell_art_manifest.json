@@ -312,7 +312,7 @@
     {
       "id": "ice_freeze",
       "element": "ice",
-      "name": "Prisão de Gelo",
+      "name": "Muralha de Gelo",
       "path": "client/assets/art/spells/ice_freeze.webp",
       "dimensions": [
         512,

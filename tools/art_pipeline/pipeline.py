@@ -12,7 +12,7 @@ TOOL=Path(__file__).resolve().parent
 ART=ROOT/'client/assets/art/citadel'
 MODELS={'tower':20000,'tower_orrery':1400,'tower_core':150,'column':3500,'wall':5500,'statue':10500,'crystal':1800,'staff':5000,'staff_tassel':600,'island_cliff':7500,'sky_rock':1000,'sky_ruin':1600,'moss_cluster':200,'rubble_cluster':350,'wizard_torso':1800,'wizard_head':3200,'wizard_hat_tip':750,'wizard_cape':800,'wizard_upper_arm':350,'wizard_forearm':650,'wizard_leg':650,'wizard_staff':1500,'icepillar':900,'basalt':1100,'tree':2200,'bigtree':2200,'boulder':1000,'obelisk':3400,'ruin':1300,'fracture_chunk':120,'arcade':6000,'shrine':4500,'parapet':1800,'reliquary':2200,'arcane_familiar':7400,'familiar_staff_fp':4500}
 SURFACES=['flagstone','sandstone','slate','bronze','wood','cloth','robe','moss']
-AUDIO=['wind','cast','impact','fracture','crystal','footstep_1','footstep_2','landing']
+AUDIO=['wind','cast','impact','fracture','crystal','footstep_1','footstep_2','landing','hit_fire','hit_water','hit_thunder','hit_rock','hit_ice','hit_gravity','hit_wind','hit_light','ritual_meteorfall','ritual_astral_shift','ritual_frost_age']
 
 def run(args,**kw):
     print('+',' '.join(map(str,args)),flush=True);subprocess.run(list(map(str,args)),cwd=ROOT,check=True,**kw)
@@ -124,5 +124,6 @@ def main():
         run(['godot','--headless','--path','client','res://tests/menu_kit_regression.tscn'],timeout=120)
         run(['godot','--headless','--path','client','res://tests/arena_live_regression.tscn'],timeout=120)
         run(['godot','--headless','--path','client','res://tests/physical_motion_regression.tscn'],timeout=120)
+        run(['godot','--headless','--path','client','res://tests/combat_ritual_regression.tscn'],timeout=120)
         run(['npm','--prefix','server','run','typecheck'],timeout=120)
 if __name__=='__main__':main()

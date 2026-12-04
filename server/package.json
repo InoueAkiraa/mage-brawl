@@ -7,7 +7,7 @@
     "start": "tsx src/index.ts",
     "dev": "tsx watch src/index.ts",
     "typecheck": "tsc --noEmit",
-    "test": "tsx test/smoke.ts"
+    "test": "tsx test/combat-balance.ts && tsx test/smoke.ts && tsx test/ritual-network.ts"
   },
   "dependencies": {
     "@colyseus/schema": "^5.0.52",

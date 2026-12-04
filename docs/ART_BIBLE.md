@@ -53,3 +53,6 @@ Menu como grimório físico aberto, com folhas escuras, ornamentos pintados de b
 
 ## Cidadela viva — composição
 A versão expandida organiza os 37 objetos jogáveis em observatório, anel de guardiões, arcadas, focos rituais e quatro recintos periféricos de santuário. Pátios, selos, passeios e arquitetura destruível tornam o lugar legível como uma construção antiga, preservando o ring-out e os moods dos demais mapas. Consulte [ARENA_LIVE.md](ARENA_LIVE.md).
+
+## Rituais e identidade das magias
+As três catástrofes de partida alteram temporariamente a atmosfera do mapa: tempestade meteórica, eclipse astral e inverno súbito. O perfil visual original é restaurado exatamente depois. Avisos geométricos sobre o chão indicam impactos reais na posição/radius sincronizados pelo servidor; clima, detritos e céu são apresentação, não hitboxes escondidas. Muralhas de gelo são exceção explícita: têm colisão e HP sincronizados. As 24 escolhas têm papel e contrajogo no grimório; nova geometria de projéteis, pulsos e som identifica as variantes sem poluir a mira. Consulte [COMBAT_DESIGN.md](COMBAT_DESIGN.md).

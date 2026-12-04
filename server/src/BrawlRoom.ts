@@ -3,13 +3,13 @@
 // Each client owns its own movement and reports it ("move"); the server sends knockback
 // back to that client ("knock"), and the client applies it locally.
 import { Room, Client } from "colyseus";
-import { BrawlState, Player, Projectile, StructureState, Zone, type BrawlStateT, type PlayerT, type ProjectileT } from "./schema.js";
+import { BrawlState, Player, Projectile, StructureState, Zone, IceWall, CataclysmMark, type BrawlStateT, type PlayerT, type ProjectileT } from "./schema.js";
 import {
-  ARENAS, CRYSTAL_BURST, DEFAULT_ARENA, ELEMENTS, PLAYER, SPELLS, SPELLS_BY_ELEMENT, STRUCTURE_RESPAWN,
+  ARENAS, CRYSTAL_BURST, DEFAULT_ARENA, ELEMENTS, PLAYER, SPELLS, SPELLS_BY_ELEMENT, STRUCTURE_RESPAWN, COMBAT, ULTIMATES, DEFAULT_ULTIMATE,
   type ArenaDef, type SpellDef, type StructureDef, type TrapDef,
 } from "./data.js";
 import { floorAt, floorOffset, nearestFloor, type FloorHit } from "./floors.js";
-import { contains, pushOut, surfaceDistance } from "./structures.js";
+import { contains, pushOut, surfaceDistance, sweepStructure } from "./structures.js";
 
 const TICK_MS = 1000 / 30;
 const GRAVITY = 25;
@@ -28,7 +28,7 @@ const TRAP_LAUNCH_Y = 0.7;     // trap shots leave the obelisk's orb (cast heigh
 type Caster = { x: number; y: number; z: number; team: number };
 
 /** `ignore`: a structure the shot passes through (the obelisk that fired it). */
-interface ProjMeta { def: SpellDef; travelled: number; hit: Set<string>; ignore: string }
+interface ProjMeta { def: SpellDef; travelled: number; hit: Set<string>; ignore: string; fanControl: Set<string>; team: number }
 
 interface TrapRun { def: TrapDef; spell: SpellDef; x: number; z: number; next: number; armedAt: number }
 
@@ -38,6 +38,10 @@ interface PlayerMeta {
   respawnAt: number;
   cooldowns: Map<string, number>;
   loadout: Set<string>;   // the spell ids this wizard may cast, one per element
+  castAt: number;
+  controlUntil: number;
+  knockAt: number;
+  burnBy: string;
   burnDps: number;        // strength of the burn currently ticking
   burnKind: string;       // "burn" (spell) or "lava": reported with the damage
   shieldMult: number;     // incoming damage multiplier while p.shield > 0
@@ -58,7 +62,7 @@ interface BotBrain {
   hopUntil: number;   // mid-jump to another floor: no steering until then
 }
 
-export interface JoinOptions { name?: string; mode?: string; loadout?: unknown; arena?: string }
+export interface JoinOptions { name?: string; mode?: string; loadout?: unknown; arena?: string; ultimate?: unknown }
 
 /** One valid spell per element: the requested pick when it belongs to that element, else the element's first. */
 export function resolveLoadout(requested: unknown): string[] {
@@ -80,6 +84,8 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
   private meta = new Map<string, PlayerMeta>();
   private bots = new Map<string, BotBrain>();
   private zoneTimers = new Map<string, number>();
+  private zoneTeams = new Map<string, number>();
+  private cataclysmTeam = 0;
   private arena: ArenaDef = ARENAS.get(DEFAULT_ARENA)!;
   private structDefs = new Map<string, StructureDef>();
   private brokenAt = new Map<string, number>();
@@ -95,7 +101,16 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     cast: (client: Client, m: { spell: string; x: number; y: number; z: number }) => {
       const p = this.state.players.get(client.sessionId);
       if (!p || !m || ![m.x, m.y, m.z].every(Number.isFinite)) return;
-      this.cast(client.sessionId, p, String(m.spell), m.x, m.y, m.z);
+      const id=String(m.spell);
+      if (!this.cast(client.sessionId, p, id, m.x, m.y, m.z)) {
+        const meta=this.meta.get(client.sessionId);
+        const remaining=Math.max(0,(meta?.cooldowns.get(id)??0)-this.time);
+        client.send("cast_rejected",{spell:id,cooldown:remaining,recovery:Math.max(0,COMBAT.castRecovery-(this.time-(meta?.castAt??-99)))});
+      } else if(id==="ice_freeze") client.send("wall_placed",{spell:id});
+    },
+    ultimate: (client: Client) => {
+      const p = this.state.players.get(client.sessionId);
+      if (p) this.activateUltimate(client.sessionId, p);
     },
     select: (client: Client, m: { spell: string }) => {
       const p = this.state.players.get(client.sessionId);
@@ -103,10 +118,12 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       if (p && m && lo?.has(String(m.spell))) p.element = String(m.spell);
     },
     // The grimoire can be changed in the lobby, between matches.
-    loadout: (client: Client, m: { spells: unknown }) => {
+    loadout: (client: Client, m: { spells: unknown; ultimate?: unknown }) => {
       const meta = this.meta.get(client.sessionId);
       if (!meta || !m || this.state.phase === "countdown" || this.state.phase === "playing") return;
       meta.loadout = new Set(resolveLoadout(m.spells));
+      const p = this.state.players.get(client.sessionId);
+      if (p && ULTIMATES.has(String(m.ultimate))) p.ultimate = String(m.ultimate);
     },
     fill_bots: (client: Client) => {
       if (client.sessionId !== this.state.host || this.state.phase !== "lobby") return;
@@ -141,7 +158,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       if (botId) this.removePlayer(botId);
     }
     const name = String(options?.name ?? "").trim().slice(0, 14) || `Mago ${this.clients.length}`;
-    this.addPlayer(client.sessionId, name, false, resolveLoadout(options?.loadout));
+    this.addPlayer(client.sessionId, name, false, resolveLoadout(options?.loadout), String(options?.ultimate ?? DEFAULT_ULTIMATE));
     if (!this.state.host) this.state.host = client.sessionId;
   }
 
@@ -160,6 +177,9 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     this.projMeta.clear();
     this.state.zones.clear();
     this.zoneTimers.clear();
+    this.zoneTeams.clear();
+    this.state.walls.clear();
+    this.clearCataclysm();
     this.state.structures.clear();
     this.structDefs.clear();
     this.brokenAt.clear();
@@ -183,7 +203,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
 
   // ---------------------------------------------------------------- players
 
-  private addPlayer(id: string, name: string, bot: boolean, loadout: string[]) {
+  private addPlayer(id: string, name: string, bot: boolean, loadout: string[], ultimate = DEFAULT_ULTIMATE) {
     const p = new Player();
     p.name = name;
     p.bot = bot;
@@ -191,10 +211,11 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     p.hp = PLAYER.maxHp;
     p.mana = PLAYER.maxMana;
     p.element = loadout[0];
+    p.ultimate = ULTIMATES.has(ultimate) ? ultimate : DEFAULT_ULTIMATE;
     this.state.players.set(id, p);
     this.meta.set(id, {
       lastBy: "", lastAt: -99, respawnAt: 0, cooldowns: new Map(), loadout: new Set(loadout),
-      burnDps: 0, burnKind: "burn", shieldMult: 1, dotTimer: 0, zoneDamage: 0,
+      castAt: -99, controlUntil: -99, knockAt: -99, burnBy: "", burnDps: 0, burnKind: "burn", shieldMult: 1, dotTimer: 0, zoneDamage: 0,
       prevX: 0, prevZ: 0, velX: 0, velZ: 0,
     });
     if (bot) {
@@ -213,13 +234,14 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       const options = SPELLS_BY_ELEMENT.get(el) ?? [];
       return options[Math.floor(Math.random() * options.length)].id;
     });
-    this.addPlayer(`bot-${this.nextId++}`, name, true, loadout);
+    this.addPlayer(`bot-${this.nextId++}`, name, true, loadout, [...ULTIMATES.keys()][Math.floor(Math.random()*ULTIMATES.size)]);
   }
 
   private removePlayer(id: string) {
     this.state.players.delete(id);
     this.meta.delete(id);
     this.bots.delete(id);
+    for(const [wid,w] of this.state.walls)if(w.owner===id)this.state.walls.delete(wid);
   }
 
   private pickTeam(): number {
@@ -255,10 +277,10 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     p.ry = Math.atan2(-p.x, -p.z);
     p.hp = PLAYER.maxHp;
     p.mana = PLAYER.maxMana;
-    p.burn = 0; p.slow = 0; p.stun = 0; p.shield = 0;
+    p.burn = 0; p.slow = 0; p.stun = 0; p.shield = 0; p.wet = 0; p.frozen = 0; p.slowMult = 1; p.slowKind="";
     p.alive = true;
     const m = this.meta.get(id);
-    if (m) { m.lastBy = ""; m.prevX = p.x; m.prevZ = p.z; m.velX = 0; m.velZ = 0; }
+    if (m) { m.lastBy = ""; m.prevX = p.x; m.prevZ = p.z; m.velX = 0; m.velZ = 0; m.burnDps=0; m.burnBy=""; m.dotTimer=0; m.zoneDamage=0; m.castAt=-99; m.controlUntil=-99; m.knockAt=-99; m.cooldowns.clear(); }
     const bot = this.bots.get(id);
     if (bot) { bot.vx = 0; bot.vy = 0; bot.vz = 0; }
     this.clients.getById(id)?.send("respawn", { x: p.x, y: p.y, z: p.z, ry: p.ry });
@@ -274,17 +296,24 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     this.state.winner = "";
     this.state.projectiles.clear();
     this.state.zones.clear();
+    this.zoneTimers.clear();
+    this.zoneTeams.clear();
+    this.state.walls.clear();
+    this.clearCataclysm();
     this.projMeta.clear();
     this.restoreStructures(true);
     this.state.players.forEach((p, id) => {
       p.kills = 0;
       p.deaths = 0;
+      p.ultCharge = 0; p.ultUsed = false;
       this.respawn(id, p);
     });
     this.lock();
   }
 
   private endMatch(winner: string) {
+    this.clearCataclysm();
+    this.state.walls.clear();
     this.state.phase = "ended";
     this.state.winner = winner;
     this.state.timeLeft = END_TIME;
@@ -318,30 +347,32 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
 
   // ---------------------------------------------------------------- spells
 
-  private cast(id: string, p: PlayerT, spellId: string, tx: number, ty: number, tz: number) {
+  private cast(id: string, p: PlayerT, spellId: string, tx: number, ty: number, tz: number): boolean {
     const def = SPELLS.get(spellId);
     const m = this.meta.get(id);
-    if (!def || !m || !p.alive || p.stun > 0 || !m.loadout.has(spellId)) return;
-    if (this.state.phase === "countdown" || this.state.phase === "ended") return;
-    if (p.mana < def.cost || (m.cooldowns.get(spellId) ?? 0) > this.time) return;
-
-    p.mana -= def.cost;
-    p.casts = (p.casts + 1) % 60000;
-    p.element = spellId;
-    m.cooldowns.set(spellId, this.time + def.cooldown);
-
-    let dx = tx - p.x;
-    let dz = tz - p.z;
+    if (!def || !m || !p.alive || p.stun > 0 || !m.loadout.has(spellId)) return false;
+    if (this.state.phase === "countdown" || this.state.phase === "ended") return false;
+    if (p.mana < def.cost || (m.cooldowns.get(spellId) ?? 0) > this.time || this.time - m.castAt < COMBAT.castRecovery) return false;
+    let dx = tx - p.x, dz = tz - p.z;
     let len = Math.hypot(dx, dz);
     if (len < 0.01) { dx = Math.sin(p.ry); dz = Math.cos(p.ry); len = 1; }
     dx /= len; dz /= len;
+    if (def.id==="rock_quake"){
+      const floor=floorAt(this.arena,p.x,p.z,this.time);
+      if(!floor || Math.abs(p.y-floor.y)>0.65)return false;
+    }
+    if (def.type === "wall" && !this.buildWall(id,p,def,dx,dz,len)) return false;
+    p.mana -= def.cost;
+    p.casts = (p.casts + 1) % 60000;
+    p.element = spellId;
+    m.castAt = this.time;
+    m.cooldowns.set(spellId, this.time + def.cooldown);
     p.ry = Math.atan2(dx, dz);
-
-    if (def.type === "self") { this.castSelf(id, p, def); return; }
-    if (def.type === "nova") { this.castNova(id, p, def); return; }
-    if (def.type === "leap") { this.castLeap(id, p, def, dx, dz); return; }
-
-    this.launch(id, p, def, dx, dz, len, ty);
+    if (def.type === "self") this.castSelf(id,p,def);
+    else if (def.type === "nova") this.castNova(id,p,def);
+    else if (def.type === "leap") this.castLeap(id,p,def,dx,dz);
+    else if (def.type !== "wall") this.launch(id,p,def,dx,dz,len,ty,Math.abs(ty-p.y)>0.65 ? ty : undefined);
+    return true;
   }
 
   /** A fan: `count` shots spread evenly around the aim direction (lobs always fly alone). */
@@ -349,17 +380,18 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     aimY?: number, ignore = "") {
     const count = def.type === "lob" ? 1 : Math.max(1, def.multi?.count ?? 1);
     const spread = def.multi?.spread ?? 0;
+    const fanControl = new Set<string>();
     for (let i = 0; i < count; i++) {
       const a = (i - (count - 1) / 2) * spread;
       const sx = dx * Math.cos(a) + dz * Math.sin(a);
       const sz = -dx * Math.sin(a) + dz * Math.cos(a);
-      this.spawnProjectile(id, from, def, sx, sz, len, ty, aimY, ignore);
+      this.spawnProjectile(id, from, def, sx, sz, len, ty, aimY, ignore, fanControl);
     }
   }
 
   /** `aimY`: straight shots tilt to reach this height at the target (traps shoot down from the orb). */
   private spawnProjectile(id: string, p: Caster, def: SpellDef, dx: number, dz: number, len: number, ty: number,
-    aimY?: number, ignore = "") {
+    aimY?: number, ignore = "", fanControl = new Set<string>()) {
     const proj = new Projectile();
     proj.kind = def.id;
     proj.owner = id;
@@ -376,6 +408,8 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       proj.vx = (dx * range) / flight;
       proj.vz = (dz * range) / flight;
       proj.vy = (landY - proj.y + 0.5 * g * flight * flight) / flight;
+      proj.landX=proj.x+dx*range;proj.landZ=proj.z+dz*range;
+      proj.landY=floorAt(this.arena,proj.landX,proj.landZ,this.time+flight)?.y??landY;
     } else {
       proj.vx = dx * speed;
       proj.vz = dz * speed;
@@ -384,18 +418,18 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
 
     const pid = `p${this.nextId++}`;
     this.state.projectiles.set(pid, proj);
-    this.projMeta.set(pid, { def, travelled: 0, hit: new Set(), ignore });
+    this.projMeta.set(pid, { def, travelled: 0, hit: new Set(), ignore, fanControl, team: p.team });
   }
 
   /** Heal and/or barrier on the caster and nearby allies. */
   private castSelf(id: string, p: PlayerT, def: SpellDef) {
     this.state.players.forEach((o, oid) => {
       if (!o.alive || this.isEnemy(p, o)) return;
-      if (Math.hypot(o.x - p.x, o.z - p.z) > def.radius) return;
+      if (Math.hypot(o.x - p.x, o.y - p.y, o.z - p.z) > def.radius) return;
       if (def.heal) {
         const amount = Math.min(def.heal, PLAYER.maxHp - o.hp);
         o.hp += amount;
-        o.burn = 0;
+        this.cleanse(oid,o);
         this.broadcast("heal", { target: oid, amount: Math.round(amount) });
       }
       const om = this.meta.get(oid);
@@ -417,15 +451,20 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       const dx = t.x - p.x, dz = t.z - p.z;
       const d = Math.hypot(dx, t.y + PLAYER.hitHeight - cy, dz);
       if (d > r) return;
+      if (def.id==="rock_quake") {
+        const floor=floorAt(this.arena,t.x,t.z,this.time);
+        if (!floor || t.y>floor.y+0.7) return;
+      }
+      if (this.coverBetween(p.x,cy,p.z,t.x,t.y+PLAYER.hitHeight,t.z)) return;
       const falloff = 1 - (d / r) * 0.4;
-      this.damage(tid, t, (def.damage ?? 0) * falloff, id, def.id);
+      this.spellHit(tid,t,def,(def.damage ?? 0)*falloff,id,1);
       if (!t.alive) return;
-      this.applyStatus(tid, t, def, 1);
       const h = Math.hypot(dx, dz) || 1;
       const k = (def.knock ?? 0) * falloff;
-      if (k > 0 || def.lift) this.knock(tid, (dx / h) * k, k * 0.3 + (def.lift ?? 0) * falloff, (dz / h) * k);
+      if (k > 0 || def.lift) this.hostileKnock(tid, (dx / h) * k, k * 0.3 + (def.lift ?? 0) * falloff, (dz / h) * k);
     });
     if (def.structure) {
+      this.damageWallsInRadius(p.x,p.y,p.z,r,def.structure,def.id);
       for (const sd of this.arena.structures) {
         if (!this.structureAlive(sd.id)) continue;
         const d = surfaceDistance(sd, p.x, p.z);
@@ -440,28 +479,84 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
   private castLeap(id: string, p: PlayerT, def: SpellDef, dx: number, dz: number) {
     const f = def.leap?.forward ?? 12, up = def.leap?.up ?? 10;
     this.broadcast("impact", { kind: def.id, x: p.x, y: p.y + 0.1, z: p.z });
+    p.slow=0; p.slowMult=1;p.slowKind="";
     this.knock(id, dx * f, up, dz * f);
   }
 
-  /** Burn, slow and stun from a spell; `scale` shortens them for splash hits. */
-  private applyStatus(tid: string, target: PlayerT, def: SpellDef, scale: number) {
-    const m = this.meta.get(tid);
-    if (def.burn) {
-      target.burn = Math.max(target.burn, def.burn.time * scale);
-      if (m) { m.burnDps = Math.max(m.burnDps, def.burn.dps); m.burnKind = "burn"; }
-    }
-    if (def.slow) target.slow = Math.max(target.slow, def.slow.time * scale);
-    if (def.stun) target.stun = Math.max(target.stun, def.stun * scale);
+  private cleanse(tid:string,p:PlayerT) {
+    const m=this.meta.get(tid);
+    p.burn=0; p.wet=0; p.slow=0; p.slowMult=1;p.slowKind="";
+    if(p.frozen>0){p.stun=0; p.frozen=0;}
+    if(m){m.burnDps=0;m.burnBy="";m.dotTimer=0;}
+  }
+  private wetTarget(tid:string,p:PlayerT) {
+    const m=this.meta.get(tid);
+    p.wet=COMBAT.wetTime; p.burn=0;
+    if(m){m.burnDps=0;m.burnBy="";m.dotTimer=0;}
+  }
+  private slowTarget(p:PlayerT,mult:number,time:number,kind:string){
+    if(p.slow<=0 || mult<p.slowMult){p.slowMult=mult;p.slow=time;p.slowKind=kind;}
+    else if(mult===p.slowMult){p.slow=Math.max(time,p.slow);p.slowKind=kind;}
+  }
+  private stunTarget(tid:string,p:PlayerT,time:number,frozen=false){
+    const m=this.meta.get(tid);
+    if(!m || time<=0 || this.time<m.controlUntil) return;
+    p.stun=time; if(frozen) p.frozen=time;
+    m.controlUntil=this.time+time+COMBAT.controlImmunity;
   }
 
-  private addZone(kind: string, owner: string, x: number, y: number, z: number, radius: number, ttl: number) {
+  /** One reaction per target per fan. Pellets still do their individual damage. */
+  private spellHit(tid:string,p:PlayerT,def:SpellDef,amount:number,by:string,scale=1,control=true){
+    if (!p.alive) return;
+    const m=this.meta.get(tid);
+    if(control && def.element==="water") this.wetTarget(tid,p);
+    if(control && def.element==="thunder" && p.wet>0 && amount>0){
+      amount+=COMBAT.wetThunderBonus; p.wet=0;
+      this.broadcast("reaction",{target:tid,kind:"conduct"});
+    }
+    const wetFire=control && def.element==="fire" && p.wet>0;
+    const hotIce=control && def.element==="ice" && p.burn>0;
+    if(control && def.element==="fire"){
+      if(p.frozen>0){p.frozen=0;p.stun=0;}
+      if(p.slow>0 && p.slowKind==="ice"){p.slow=0;p.slowMult=1;p.slowKind="";}
+      if(wetFire){p.wet=0;this.broadcast("reaction",{target:tid,kind:"steam"});}
+    }
+    if(hotIce){p.burn=0;if(m){m.burnDps=0;m.burnBy="";m.dotTimer=0;}this.broadcast("reaction",{target:tid,kind:"steam"});}
+    this.damage(tid,p,amount,by,def.id);
+    if(!p.alive || !control) return;
+    if(def.burn && m){
+      const dps=def.burn.dps*(wetFire?COMBAT.wetBurnMultiplier:1);
+      if(p.burn<=0 || dps>=m.burnDps){
+        p.burn=Math.max(p.burn,def.burn.time*scale);
+        m.burnDps=dps;m.burnKind="burn";m.burnBy=by;
+      }
+    }
+    if(def.slow) this.slowTarget(p,hotIce?0.82:def.slow.mult,def.slow.time*scale*(hotIce?0.5:1),def.element);
+    if(def.element==="ice" && p.wet>0 && !hotIce && scale>=0.8){
+      p.wet=0;this.stunTarget(tid,p,COMBAT.wetFreezeTime,true);
+      this.broadcast("reaction",{target:tid,kind:"freeze"});
+    }
+    if(def.stun) this.stunTarget(tid,p,def.stun*scale);
+  }
+
+  private hostileKnock(tid:string,x:number,y:number,z:number){
+    const m=this.meta.get(tid),p=this.state.players.get(tid);
+    if(!m || !p?.alive)return;
+    let factor=(p.shield>0?0.65:1);
+    if(this.time-m.knockAt<COMBAT.knockWindow)factor*=COMBAT.knockRepeatMultiplier;
+    m.knockAt=this.time;
+    this.knock(tid,x*factor,y*factor,z*factor);
+  }
+
+  private addZone(kind: string, owner: string, x: number, y: number, z: number, radius: number, ttl: number, team = this.state.players.get(owner)?.team ?? 0) {
     const zone = new Zone();
-    zone.kind = kind; zone.owner = owner;
+    zone.kind = kind; zone.owner = owner; zone.team=team;
     zone.x = x; zone.y = y; zone.z = z;
     zone.radius = radius; zone.ttl = ttl;
     const zid = `z${this.nextId++}`;
     this.state.zones.set(zid, zone);
     this.zoneTimers.set(zid, 0);
+    this.zoneTeams.set(zid,team);
   }
 
   private updateProjectiles(dt: number) {
@@ -479,31 +574,41 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       proj.z += proj.vz * dt;
       meta.travelled += Math.hypot(proj.vx, proj.vz) * dt;
 
-      // Players: swept sphere test along this tick's segment, so fast bolts cannot tunnel.
-      for (const [tid, target] of this.state.players) {
-        if (tid === proj.owner || !target.alive || meta.hit.has(tid)) continue;
-        if (owner && !this.isEnemy(owner, target)) continue;
-        const r = PLAYER.hitRadius + def.radius;
-        const hit = segmentSphere(ox, oy, oz, proj.x, proj.y, proj.z, target.x, target.y + PLAYER.hitHeight, target.z, r);
-        if (hit === null) continue;
-        meta.hit.add(tid);
-        this.directHit(tid, target, proj, def);
-        if (!def.pierce) {
-          const hx = ox + (proj.x - ox) * hit, hy = oy + (proj.y - oy) * hit, hz = oz + (proj.z - oz) * hit;
-          this.explode(pid, proj, def, hx, hy, hz, tid);
-          toRemove.push(pid);
-          return;
+      // First collision in travel order, not map iteration order: cover really counters fast bolts.
+      let stop=1.001, obstacle:StructureDef|undefined;
+      for(const sd of this.liveCover()){
+        if(sd.id===meta.ignore)continue;
+        const t=sweepStructure(sd,ox,oy,oz,proj.x,proj.y,proj.z,def.radius*0.5);
+        if(t!==null && t<stop){stop=t;obstacle=sd;}
+      }
+      const victims:{id:string,p:PlayerT,t:number}[]=[];
+      for(const [tid,target] of this.state.players){
+        if(tid===proj.owner || !target.alive || target.team===meta.team || meta.hit.has(tid))continue;
+        const hit=segmentSphere(ox,oy,oz,proj.x,proj.y,proj.z,target.x,target.y+PLAYER.hitHeight,target.z,PLAYER.hitRadius+def.radius);
+        if(hit!==null && hit<stop)victims.push({id:tid,p:target,t:hit});
+      }
+      victims.sort((a,b)=>a.t-b.t);
+      for(const v of victims){
+        meta.hit.add(v.id);
+        const control=!meta.fanControl.has(v.id);
+        meta.fanControl.add(v.id);
+        this.directHit(v.id,v.p,proj,def,control);
+        if(def.pierce){
+          const length=Math.hypot(proj.vx,proj.vz)||1;
+          this.broadcast("impact",{kind:def.id,x:ox+(proj.x-ox)*v.t,y:oy+(proj.y-oy)*v.t,z:oz+(proj.z-oz)*v.t,dx:proj.vx/length,dz:proj.vz/length});
+        }
+        if(!def.pierce){
+          this.explode(pid,proj,def,ox+(proj.x-ox)*v.t,oy+(proj.y-oy)*v.t,oz+(proj.z-oz)*v.t,v.id);
+          toRemove.push(pid);return;
         }
       }
-
-      for (const sd of this.arena.structures) {
-        if (sd.id === meta.ignore) continue;
-        if (!this.structureAlive(sd.id) || !contains(sd, proj.x, proj.y, proj.z, def.radius * 0.5)) continue;
-        const len = Math.hypot(proj.vx, proj.vz) || 1;
-        this.damageStructure(sd.id, def.structure ?? 0, def.id, proj.owner, proj.x, proj.y, proj.z, proj.vx / len, proj.vz / len);
-        this.explode(pid, proj, def, proj.x, proj.y, proj.z, "", sd.id);
-        toRemove.push(pid);
-        return;
+      if(obstacle){
+        const hx=ox+(proj.x-ox)*stop,hy=oy+(proj.y-oy)*stop,hz=oz+(proj.z-oz)*stop;
+        const len=Math.hypot(proj.vx,proj.vz)||1;
+        if(this.state.walls.has(obstacle.id))this.damageWall(obstacle.id,def.structure??0,def.id);
+        else this.damageStructure(obstacle.id,def.structure??0,def.id,proj.owner,hx,hy,hz,proj.vx/len,proj.vz/len);
+        this.explode(pid,proj,def,hx,hy,hz,"",obstacle.id);
+        toRemove.push(pid);return;
       }
 
       const floor = floorAt(this.arena, proj.x, proj.z, this.time);
@@ -523,13 +628,12 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     }
   }
 
-  private directHit(tid: string, target: PlayerT, proj: ProjectileT, def: SpellDef) {
-    this.damage(tid, target, def.damage ?? 0, proj.owner, def.id);
-    if (!target.alive) return;
-    this.applyStatus(tid, target, def, 1);
+  private directHit(tid: string, target: PlayerT, proj: ProjectileT, def: SpellDef, control: boolean) {
+    this.spellHit(tid,target,def,def.damage??0,proj.owner,1,control);
+    if (!target.alive || !control) return;
     const len = Math.hypot(proj.vx, proj.vz) || 1;
     const k = def.knock ?? 0;
-    if (k > 0) this.knock(tid, (proj.vx / len) * k, k * 0.3 + (def.lift ?? 0), (proj.vz / len) * k);
+    if (k > 0) this.hostileKnock(tid, (proj.vx / len) * k, k * 0.3 + (def.lift ?? 0), (proj.vz / len) * k);
   }
 
   private explode(
@@ -537,26 +641,27 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
   ) {
     const sp = Math.hypot(proj.vx, proj.vz) || 1;   // flight direction: pack effects launch from behind
     this.broadcast("impact", { kind: def.id, x, y, z, dx: proj.vx / sp, dz: proj.vz / sp });
-    const owner = this.state.players.get(proj.owner);
+    const team = this.projMeta.get(_pid)?.team ?? 0;
 
     if (def.aoe) {
       this.state.players.forEach((t, tid) => {
         if (tid === directId || tid === proj.owner || !t.alive) return;
-        if (owner && !this.isEnemy(owner, t)) return;
+        if (team === t.team) return;
         const dx = t.x - x, dz = t.z - z;
         const dy = t.y + PLAYER.hitHeight - y;
         const d = Math.hypot(dx, dy, dz);
         if (d > (def.aoe ?? 0)) return;
         const falloff = 1 - (d / (def.aoe ?? 1)) * 0.5;
-        this.damage(tid, t, (def.aoeDamage ?? 0) * falloff, proj.owner, def.id);
-        if (t.alive) this.applyStatus(tid, t, { ...def, stun: 0 }, 0.5);
+        if (this.coverBetween(x,y,z,t.x,t.y+PLAYER.hitHeight,t.z,directStruct)) return;
+        this.spellHit(tid,t,{...def,stun:0},(def.aoeDamage??0)*falloff,proj.owner,0.5);
         const h = Math.hypot(dx, dz) || 1;
         const k = (def.knock ?? 0) * falloff;
-        if (k > 0) this.knock(tid, (dx / h) * k, k * 0.35 + (def.lift ?? 0) * falloff, (dz / h) * k);
+        if (k > 0) this.hostileKnock(tid, (dx / h) * k, k * 0.35 + (def.lift ?? 0) * falloff, (dz / h) * k);
       });
     }
 
     if (def.aoe && def.structure) {
+      this.damageWallsInRadius(x,y,z,def.aoe,def.structure,def.id,directStruct);
       for (const sd of this.arena.structures) {
         if (sd.id === directStruct || !this.structureAlive(sd.id) || y > sd.h + def.aoe) continue;
         const d = surfaceDistance(sd, x, z);
@@ -566,10 +671,17 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       }
     }
 
+    if (def.element==="fire"){
+      for(const [id,patch] of this.state.zones){
+        if(patch.kind==="ult_frost_age" && Math.hypot(patch.x-x,patch.z-z)<patch.radius && Math.abs(patch.y-y)<2.5){
+          this.state.zones.delete(id);this.zoneTimers.delete(id);this.zoneTeams.delete(id);
+        }
+      }
+    }
     if (def.zone) {
       const floor = floorAt(this.arena, x, z, this.time);
       const groundY = floor && y < floor.y + 2.5 ? floor.y : y;
-      this.addZone(def.id, proj.owner, x, groundY, z, def.zone.radius, def.zone.time);
+      this.addZone(def.id, proj.owner, x, groundY, z, def.zone.radius, def.zone.time, team);
     }
   }
 
@@ -578,9 +690,9 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     this.state.zones.forEach((zone, zid) => {
       zone.ttl -= dt;
       if (zone.ttl <= 0) { done.push(zid); return; }
-      const def = SPELLS.get(zone.kind)?.zone;
-      if (!def || (def.pull <= 0 && def.dps <= 0 && !def.slow && !def.structureDps)) return;
-      const owner = this.state.players.get(zone.owner);
+      const def = zone.kind==="ult_frost_age" ? {radius:zone.radius,time:3,pull:0,dps:0,slow:0.6,wet:false,structureDps:0} : SPELLS.get(zone.kind)?.zone;
+      if (!def || (def.pull <= 0 && def.dps <= 0 && !def.slow && !def.structureDps && !def.wet)) return;
+      const team = this.zoneTeams.get(zid) ?? 0;
       let tick = (this.zoneTimers.get(zid) ?? 0) + dt;
       const doDamage = tick >= DOT_INTERVAL;
       if (doDamage) tick -= DOT_INTERVAL;
@@ -594,10 +706,13 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       }
 
       this.state.players.forEach((t, tid) => {
-        if (!t.alive || (owner && !this.isEnemy(owner, t))) return;
+        if (!t.alive) return;
         const dx = zone.x - t.x, dz = zone.z - t.z;
         const d = Math.hypot(dx, dz);
-        if (d > zone.radius || Math.abs(t.y - zone.y) > 4) return;
+        if (d > zone.radius || Math.abs(t.y - zone.y) > 3) return;
+        if (def.wet && t.y-zone.y<0.7) this.wetTarget(tid,t);
+        if (t.team===team) return;
+        if (def.pull>0) this.tagAttacker(tid,zone.owner);
         // Clients pull themselves from the synced zone; the server only moves bots.
         const bot = this.bots.get(tid);
         if (bot && d > 0.3) {
@@ -605,13 +720,149 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
           bot.vx += (dx / d) * pull * dt * 4;
           bot.vz += (dz / d) * pull * dt * 4;
         }
-        if (def.slow) t.slow = Math.max(t.slow, def.slow);
-        if (doDamage && def.dps > 0) this.damage(tid, t, def.dps * DOT_INTERVAL, zone.owner, zone.kind);
+        if (def.slow && t.y-zone.y<0.7) this.slowTarget(t,0.70,def.slow,zone.kind==="ult_frost_age"?"ice":"water");
+        if (doDamage && def.dps > 0) this.spellHit(tid,t,SPELLS.get(zone.kind)!,def.dps*DOT_INTERVAL,zone.owner);
       });
     });
     for (const zid of done) {
       this.state.zones.delete(zid);
       this.zoneTimers.delete(zid);
+      this.zoneTeams.delete(zid);
+    }
+  }
+
+  // ---------------------------------------------------------------- temporary ice cover
+  private *liveCover(): Iterable<StructureDef>{
+    for(const sd of this.arena.structures)if(this.structureAlive(sd.id))yield sd;
+    for(const [id,w] of this.state.walls)yield {id,kind:"icewall",shape:"box",x:w.x,y:w.y,z:w.z,ry:w.ry,w:w.w,d:w.d,h:w.h,hp:w.hp};
+  }
+  private coverBetween(ax:number,ay:number,az:number,bx:number,by:number,bz:number,ignore=""){
+    for(const s of this.liveCover()){
+      if(s.id===ignore) {
+        // An explosion on the front face of a wall must not hit through it.
+        const mid=(t:number)=>contains(s,ax+(bx-ax)*t,ay+(by-ay)*t,az+(bz-az)*t,0);
+        if(mid(0.15)&&mid(0.35))return true;
+        continue;
+      }
+      const t=sweepStructure(s,ax,ay,az,bx,by,bz,0);
+      if(t!==null && t>0.001 && t<0.98)return true;
+    }
+    return false;
+  }
+  private buildWall(id:string,p:PlayerT,def:SpellDef,dx:number,dz:number,len:number){
+    const spec=def.wall;if(!spec)return false;
+    const distance=Math.max(2.5,Math.min(len,def.range??12));
+    const x=p.x+dx*distance,z=p.z+dz*distance,ry=Math.atan2(dx,dz);
+    const floor=floorAt(this.arena,x,z,this.time);
+    if(!floor || floor.floor.move || floor.inside<0.7 || Math.abs(floor.y-p.y)>3)return false;
+    for(const side of [-1,1]){
+      const ex=x+dz*(spec.width/2+0.2)*side,ez=z-dx*(spec.width/2+0.2)*side;
+      const edge=floorAt(this.arena,ex,ez,this.time);
+      if(!edge || edge.floor!==floor.floor || edge.inside<0.5)return false;
+    }
+    const box:StructureDef={id:"",kind:"icewall",shape:"box",x,y:floor.y,z,ry,w:spec.width,d:spec.depth,h:spec.height,hp:spec.hp};
+    for(const other of this.liveCover()){
+      if(surfaceDistance(other,x,z)<spec.width*0.5+0.35 && Math.abs((other.y??0)-floor.y)<spec.height)return false;
+    }
+    for(const [,o] of this.state.players)if(o.alive && Math.abs(o.y-floor.y)<2.9 && pushOut(box,o.x,o.z,0.7))return false;
+    for(const [wid,w] of this.state.walls)if(w.owner===id)this.state.walls.delete(wid);
+    const w=new IceWall();w.owner=id;w.x=x;w.y=floor.y;w.z=z;w.ry=ry;w.w=spec.width;w.d=spec.depth;w.h=spec.height;w.hp=spec.hp;w.maxHp=spec.hp;w.ttl=spec.time;
+    this.state.walls.set(`w${this.nextId++}`,w);
+    this.broadcast("impact",{kind:def.id,x,y:floor.y+0.1,z,r:spec.width*0.5});
+    return true;
+  }
+  private damageWall(id:string,amount:number,kind:string){
+    const w=this.state.walls.get(id);if(!w || amount<=0)return;
+    const e=SPELLS.get(kind)?.element;
+    w.hp-=amount*(e==="fire"?1.8:e==="rock"?1.35:e==="ice"?0.35:1);
+    if(w.hp<=0){this.state.walls.delete(id);this.broadcast("wall_break",{x:w.x,y:w.y,z:w.z,ry:w.ry});}
+  }
+  private damageWallsInRadius(x:number,y:number,z:number,r:number,damage:number,kind:string,ignore=""){
+    for(const sd of this.liveCover()){
+      if(sd.id===ignore || sd.kind!=="icewall" || Math.abs(y-(sd.y??0))>sd.h+r)continue;
+      const d=surfaceDistance(sd,x,z);if(d<r)this.damageWall(sd.id,damage*(1-d/r*0.5),kind);
+    }
+  }
+  private updateWalls(dt:number){
+    for(const [id,w] of this.state.walls){w.ttl-=dt;if(w.ttl<=0)this.state.walls.delete(id);}
+  }
+
+  // ---------------------------------------------------------------- cataclysms
+  private clearCataclysm(){
+    this.state.cataclysm="";this.state.cataclysmOwner="";this.state.cataclysmStart=0;this.state.cataclysmEnd=0;
+    this.state.gravityMult=1;this.state.frictionMult=1;this.state.marks.clear();this.cataclysmTeam=0;
+    for(const [id,z] of this.state.zones)if(z.kind==="ult_frost_age"){this.state.zones.delete(id);this.zoneTimers.delete(id);this.zoneTeams.delete(id);}
+  }
+  private activateUltimate(id:string,p:PlayerT){
+    const st=this.state,def=ULTIMATES.get(p.ultimate);
+    if(!def || st.phase!=="playing" || !p.alive || p.stun>0 || p.ultUsed || p.ultCharge<COMBAT.ultimateKills || st.cataclysm || st.timeLeft<6)return false;
+    st.cataclysm=def.id;st.cataclysmOwner=id;st.cataclysmStart=this.time+COMBAT.ultWarning;st.cataclysmEnd=st.cataclysmStart+def.duration;
+    this.cataclysmTeam=p.team;p.ultUsed=true;p.ultCharge=0;
+    this.broadcast("cataclysm",{id:def.id,by:id,name:p.name});
+    // Marks are authoritative state (late patches/late clients see the same warning circles).
+    let index=0;
+    const rivals=[...st.players.values()].filter(o=>o.alive && this.isEnemy(p,o));
+    const candidates:{x:number,y:number,z:number}[]=[];
+    for(const rival of rivals){
+      const f=floorAt(this.arena,rival.x,rival.z,this.time);
+      if(f&&!f.floor.move)candidates.push({x:rival.x,y:f.y,z:rival.z});
+    }
+    for(const point of this.arena.spawns){
+      const f=floorAt(this.arena,point[0],point[2],this.time);
+      if(f&&!f.floor.move)candidates.push({x:point[0],y:f.y,z:point[2]});
+    }
+    for(const sd of this.arena.structures){
+      if(sd.fixed)continue;
+      const x=sd.x+2.4,z=sd.z+0.8,f=floorAt(this.arena,x,z,this.time);
+      if(f&&!f.floor.move)candidates.push({x,y:f.y,z});
+    }
+    const used:{x:number,z:number}[]=[];
+    const count=def.id==="meteorfall"?8:def.id==="astral_shift"?6:7;
+    for(const c of candidates){
+      if(index>=count)break;
+      if(used.some(u=>Math.hypot(c.x-u.x,c.z-u.z)<5))continue;
+      used.push(c);
+      const mark=new CataclysmMark();mark.kind=def.id;mark.x=c.x;mark.y=c.y;mark.z=c.z;
+      mark.radius=def.id==="meteorfall"?4.0:def.id==="astral_shift"?4.8:4.4;
+      mark.at=st.cataclysmStart+index*(def.id==="meteorfall"?0.8:1.04);
+      st.marks.set(`c${this.nextId++}`,mark);index++;
+    }
+    return true;
+  }
+  private updateCataclysm(){
+    const st=this.state,def=ULTIMATES.get(st.cataclysm);
+    if(!def)return;
+    if(st.phase!=="playing" || this.time>=st.cataclysmEnd){this.clearCataclysm();return;}
+    if(this.time<st.cataclysmStart)return;
+    st.gravityMult=def.gravityMult??1;st.frictionMult=def.frictionMult??1;
+    for(const [id,mark] of st.marks){
+      if(this.time<mark.at)continue;
+      const kind="ult_"+def.id;
+      if(def.id==="frost_age")this.addZone(kind,st.cataclysmOwner,mark.x,mark.y,mark.z,mark.radius,3.1,this.cataclysmTeam);
+      this.broadcast("cataclysm_impact",{id:def.id,x:mark.x,y:mark.y,z:mark.z,r:mark.radius});
+      this.state.players.forEach((p,pid)=>{
+        if(st.phase!=="playing" || !p.alive || p.team===this.cataclysmTeam)return;
+        const dx=p.x-mark.x,dz=p.z-mark.z,d=Math.hypot(dx,p.y-mark.y,dz);
+        if(d>mark.radius || this.coverBetween(mark.x,mark.y+1,mark.z,p.x,p.y+1,p.z))return;
+        const f=1-0.35*d/mark.radius;
+        if(def.id==="meteorfall"){
+          this.spellHit(pid,p,{...SPELLS.get("fire")!,id:kind,burn:{dps:3,time:2}},27*f,st.cataclysmOwner);
+          const h=Math.hypot(dx,dz)||1;this.hostileKnock(pid,dx/h*5*f,3*f,dz/h*5*f);
+        }else if(def.id==="astral_shift"){
+          this.damage(pid,p,13*f,st.cataclysmOwner,kind);
+          this.hostileKnock(pid,dx/(d||1)*3,6*f,dz/(d||1)*3);
+        }else{
+          this.spellHit(pid,p,{...SPELLS.get("ice")!,id:kind,slow:{mult:0.52,time:2.2}},15*f,st.cataclysmOwner);
+        }
+      });
+      if(st.phase!=="playing")break;
+      for(const sd of this.arena.structures){
+        if(!this.structureAlive(sd.id) || surfaceDistance(sd,mark.x,mark.z)>mark.radius)continue;
+        this.damageStructure(sd.id,def.id==="meteorfall"?58:def.id==="astral_shift"?28:14,def.element,st.cataclysmOwner,mark.x,mark.y,mark.z,0,0);
+      }
+      this.damageWallsInRadius(mark.x,mark.y,mark.z,mark.radius,def.id==="meteorfall"?58:20,def.element);
+      st.marks.delete(id);
+      if(st.phase!=="playing")break;
     }
   }
 
@@ -714,15 +965,16 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
   private kill(tid: string, victim: PlayerT, by: string, kind: string) {
     victim.alive = false;
     victim.hp = 0;
-    victim.burn = 0; victim.slow = 0; victim.stun = 0; victim.shield = 0;
+    victim.burn = 0; victim.slow = 0; victim.stun = 0; victim.shield = 0; victim.frozen=0; victim.wet=0; victim.slowMult=1;victim.slowKind="";
     const m = this.meta.get(tid);
     if (m) m.respawnAt = this.time + PLAYER.respawnTime;
 
     const killer = by && by !== tid ? this.state.players.get(by) : undefined;
     if (this.state.phase === "playing") {
       victim.deaths++;
-      if (killer) {
+      if (killer && this.isEnemy(killer,victim)) {
         killer.kills++;
+        if(!killer.ultUsed && !kind.startsWith("ult_")) killer.ultCharge=Math.min(COMBAT.ultimateKills,killer.ultCharge+1);
         if (this.state.mode !== "2v2") { /* FFA scores by kills only */ }
         else if (killer.team === 1) this.state.scoreA++;
         else if (killer.team === 2) this.state.scoreB++;
@@ -755,6 +1007,8 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     }
 
     this.restoreStructures(false);
+    this.updateWalls(dt);
+    this.updateCataclysm();
 
     st.players.forEach((p, id) => {
       const m = this.meta.get(id);
@@ -768,6 +1022,8 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
 
       p.mana = Math.min(PLAYER.maxMana, p.mana + PLAYER.manaRegen * dt);
       p.slow = Math.max(0, p.slow - dt);
+      if(p.slow<=0){p.slowMult=1;p.slowKind="";}
+      p.wet=Math.max(0,p.wet-dt); p.frozen=Math.max(0,p.frozen-dt);
       p.stun = Math.max(0, p.stun - dt);
       p.shield = Math.max(0, p.shield - dt);
       if (p.burn > 0) {
@@ -775,12 +1031,13 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
         m.dotTimer += dt;
         if (m.dotTimer >= DOT_INTERVAL) {
           m.dotTimer -= DOT_INTERVAL;
-          const by = this.time - m.lastAt <= LAST_HIT_WINDOW ? m.lastBy : "";
+          const by = m.burnBy;
           this.damage(id, p, m.burnDps * DOT_INTERVAL, by, m.burnKind);
         }
       } else {
         m.dotTimer = 0;
         m.burnDps = 0;
+        m.burnBy = "";
       }
     });
 
@@ -817,7 +1074,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       for (const h of hazards) {
         if (Math.hypot(p.x - h.x, p.z - h.z) > h.r) continue;
         p.burn = Math.max(p.burn, h.burn);
-        if (m) { m.burnDps = Math.max(m.burnDps, h.dps); m.burnKind = "lava"; }
+        if (m) { m.burnDps = Math.max(m.burnDps, h.dps); m.burnKind = "lava"; m.burnBy=""; }
       }
     });
   }
@@ -896,6 +1153,21 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       const w = here ? 2.5 * (5 - here.inside) / 5 + 1 : 4;
       wx += (ex / el) * w; wz += (ez / el) * w;
     }
+    // Bots respect the exact same telegraphs as humans. No damage or position advantage.
+    if(p.team!==this.cataclysmTeam){
+      for(const mark of this.state.marks.values()){
+        if(mark.at-this.time>2.1)continue;
+        const dx=p.x-mark.x,dz=p.z-mark.z,d=Math.hypot(dx,dz),reach=mark.radius+2.0;
+        if(d<reach){const w=3*(reach-d)/reach;wx+=(dx/(d||1))*w;wz+=(dz/(d||1))*w;}
+      }
+    }
+    for (const [zid,zone] of this.state.zones) {
+      if(p.team===(this.zoneTeams.get(zid)??0))continue;
+      const zd=SPELLS.get(zone.kind)?.zone;
+      if(!zd && zone.kind!=="ult_frost_age")continue;
+      const dx=p.x-zone.x,dz=p.z-zone.z,d=Math.hypot(dx,dz);
+      if(d<zone.radius+1 && d>.01){const w=2.2*(zone.radius+1-d)/(zone.radius+1);wx+=dx/d*w;wz+=dz/d*w;}
+    }
     for (const h of this.arena.hazards ?? []) {
       const dx = p.x - h.x, dz = p.z - h.z, d = Math.hypot(dx, dz), reach = h.r + 2.5;
       if (d < reach && d > 0.01) { const w = 2.5 * (reach - d) / 2.5; wx += (dx / d) * w; wz += (dz / d) * w; }
@@ -910,9 +1182,9 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     const wl = Math.hypot(wx, wz);
     if (wl > 1) { wx /= wl; wz /= wl; }
 
-    const speed = PLAYER.moveSpeed * 0.85 * (p.slow > 0 ? 0.45 : 1) * (p.stun > 0 ? 0 : 1);
+    const speed = PLAYER.moveSpeed * 0.85 * (p.slow > 0 ? p.slowMult : 1) * (p.stun > 0 ? 0 : 1);
     const hopping = this.time < b.hopUntil;
-    const accel = hopping ? 0 : b.onGround ? 30 * (this.arena.friction ?? 1) : 4;
+    const accel = hopping ? 0 : b.onGround ? 30 * (this.arena.friction ?? 1) * this.state.frictionMult : 4;
     b.vx = approach(b.vx, wx * speed, accel * dt);
     b.vz = approach(b.vz, wz * speed, accel * dt);
     if (here && target && b.onGround && p.stun <= 0 && here.inside < 3 && Math.random() < dt * 2) {
@@ -925,7 +1197,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       const now = floorOffset(here.floor, this.time), before = floorOffset(here.floor, this.time - dt);
       p.x += now.x - before.x; p.z += now.z - before.z;
     }
-    b.vy -= GRAVITY * dt;
+    b.vy -= GRAVITY * this.state.gravityMult * dt;
     const prevY = p.y;
     p.x += b.vx * dt; p.y += b.vy * dt; p.z += b.vz * dt;
     const under = floorAt(this.arena, p.x, p.z, this.time);
@@ -934,14 +1206,18 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     } else if (!under || p.y > under.y + 0.01) {
       b.onGround = false;
     }
-    for (const sd of this.arena.structures) {
-      if (!this.structureAlive(sd.id) || p.y >= sd.h) continue;
+    for (const sd of this.liveCover()) {
+      if (p.y >= (sd.y??0)+sd.h || p.y+1.8<(sd.y??0)) continue;
       const out = pushOut(sd, p.x, p.z, 0.5);
       if (out) { p.x = out.x; p.z = out.z; }
     }
 
     // Casting: lead the target, prefer pushes near the edge, heal when hurt.
+    if(p.ultCharge>=COMBAT.ultimateKills && !p.ultUsed && !this.state.cataclysm && this.state.phase==="playing" && p.stun<=0) this.activateUltimate(id,p);
     b.castTimer -= dt;
+    if(!here && p.y>-7 && p.stun<=0 && this.meta.get(id)?.loadout.has("wind_leap")){
+      if(this.cast(id,p,"wind_leap",home.cx,home.y,home.cz)) b.castTimer=0.65;
+    }
     if (b.castTimer > 0 || !target || best > 28 || p.stun > 0) return;
     b.castTimer = 0.6 + Math.random() * 0.9;
     const m = this.meta.get(id)!;
@@ -957,6 +1233,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     const usable = (s: SpellDef) => s.type === "projectile" || s.type === "lob" || (s.type === "nova" && best < (s.aoe ?? 0) * 0.9);
     let pick: SpellDef | undefined;
     if (p.hp < 45) pick = ready.find((s) => s.type === "self");
+    if(!pick && p.hp<55 && best>6 && best<13)pick=ready.find(s=>s.type==="wall");
     if (!pick && nearEdge && best < 12) pick = ready.find((s) => usable(s) && (s.knock ?? 0) >= 10);
     if (!pick) {
       const offensive = ready.filter(usable);
@@ -966,7 +1243,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     const lead = best / (pick.speed ?? 20);
     const aimX = t.x + (tm?.velX ?? 0) * lead + (Math.random() - 0.5) * 1.5;
     const aimZ = t.z + (tm?.velZ ?? 0) * lead + (Math.random() - 0.5) * 1.5;
-    this.cast(id, p, pick.id, aimX, t.y, aimZ);
+    this.cast(id, p, pick.id, aimX, t.y+PLAYER.hitHeight, aimZ);
   }
 
   /**
