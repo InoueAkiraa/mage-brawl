@@ -8,21 +8,27 @@ signal start_pressed
 signal arena_picked(id: String)
 signal leave_pressed
 
-const BG := Color(0.05, 0.04, 0.09, 0.82)
-const EDGE := Color(1, 1, 1, 0.08)
-const TEXT_DIM := Color(0.75, 0.72, 0.85)
+const BG := Color(0.055, 0.044, 0.051, 0.88)
+const EDGE := Color(0.56, 0.42, 0.25, 0.52)
+const TEXT_DIM := Color("ded2b8")
+const IVORY := Color("fff0cf")
+const BRASS := Color("c9a56b")
+const HUD_ART := "res://assets/art/hud/"
 
 var timer_label: Label
 var score_label: Label
 var banner: Label
 var sub_banner: Label
-var hp_bar: ProgressBar
-var mana_bar: ProgressBar
+var hp_bar: ArcaneReservoir
+var mana_bar: ArcaneReservoir
 var hp_text: Label
 var mana_text: Label
 var dash_label: Label
-var spell_slots: Array = []        # [{panel, icon, cd, key, style, id}]
+var spell_slots: Array = []        # [{panel, medal, icon, frame, material, key, id}]
 var spell_info: Label
+var spell_tip: Label
+var _tip_tween: Tween
+var controls_hint: Label
 var spell_bar: HBoxContainer
 var killfeed: VBoxContainer
 var lobby_panel: PanelContainer
@@ -40,7 +46,7 @@ var _arena_id := ""
 var scoreboard: PanelContainer
 var score_grid: GridContainer
 var vignette: ColorRect
-var shield_frame: Panel   # golden screen edge while your Barreira is up
+var shield_frame: ColorRect   # subtle golden edge while Barreira is up
 
 var _selected := 0
 var _last_phase := ""
@@ -53,6 +59,7 @@ var _score_sig := ""
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	theme = ArcaneTheme.interface_theme()
 	_build_vignette()
 	_build_top()
 	_build_banner()
@@ -98,26 +105,34 @@ func _label(text: String, size := 18, color := Color.WHITE) -> Label:
 	l.text = text
 	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_color_override("font_color", color)
-	l.add_theme_constant_override("outline_size", 6 if size >= 22 else 0)
-	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+	l.add_theme_constant_override("outline_size", 4 if size >= 22 else 2)
+	l.add_theme_color_override("font_outline_color", Color(0.025, 0.017, 0.03, 0.88))
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return l
 
 
-func _bar(color: Color) -> ProgressBar:
-	var b := ProgressBar.new()
-	b.show_percentage = false
-	b.custom_minimum_size = Vector2(300, 18)
-	var bg := StyleBoxFlat.new()
-	bg.bg_color = Color(0, 0, 0, 0.55)
-	bg.set_corner_radius_all(4)
-	var fill := StyleBoxFlat.new()
-	fill.bg_color = color
-	fill.set_corner_radius_all(4)
-	b.add_theme_stylebox_override("background", bg)
-	b.add_theme_stylebox_override("fill", fill)
-	b.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return b
+func _art_texture(asset: String, at: Vector2, extent: Vector2) -> TextureRect:
+	var art := TextureRect.new()
+	art.texture = load(HUD_ART + asset + ".png") as Texture2D
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	art.position = at
+	art.size = extent
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	return art
+
+
+func _relic_number(text: String, at: Vector2, extent: Vector2, parent: Control) -> Label:
+	var label := _label(text, 23, IVORY)
+	label.add_theme_font_override("font", ArcaneTheme.DISPLAY)
+	label.add_theme_constant_override("outline_size", 5)
+	label.position = at
+	label.size = extent
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	parent.add_child(label)
+	return label
 
 
 func _button(text: String, accent: Color) -> Button:
@@ -150,18 +165,18 @@ func _build_vignette() -> void:
 	vignette = ColorRect.new()
 	vignette.set_anchors_preset(Control.PRESET_FULL_RECT)
 	vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	vignette.color = Color(0.9, 0.05, 0.1, 0.0)
+	vignette.color = Color(0.72, 0.025, 0.04, 0.0)
+	var fade := ShaderMaterial.new()
+	fade.shader = preload("res://shaders/arcane_damage_edge.gdshader")
+	vignette.material = fade
 	add_child(vignette)
-	shield_frame = Panel.new()
+	shield_frame = ColorRect.new()
 	shield_frame.set_anchors_preset(Control.PRESET_FULL_RECT)
 	shield_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var sb := StyleBoxFlat.new()
-	sb.draw_center = false
-	sb.border_color = Color(1, 0.88, 0.5, 0.55)
-	sb.set_border_width_all(10)
-	sb.shadow_color = Color(1, 0.85, 0.4, 0.25)
-	sb.shadow_size = 24
-	shield_frame.add_theme_stylebox_override("panel", sb)
+	shield_frame.color = Color(1.0, 0.72, 0.29, 0.22)
+	var shield_mat := ShaderMaterial.new()
+	shield_mat.shader = preload("res://shaders/arcane_damage_edge.gdshader")
+	shield_frame.material = shield_mat
 	shield_frame.visible = false
 	add_child(shield_frame)
 
@@ -177,20 +192,28 @@ func set_shield(on: bool) -> void:
 
 func _build_top() -> void:
 	var box := VBoxContainer.new()
-	place(box, Vector2(0.5, 0), Vector2(-200, 12), Vector2(400, 0))
+	place(box, Vector2(0.5, 0), Vector2(-200, 11), Vector2(400, 0))
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.add_theme_constant_override("separation", 0)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(box)
-	timer_label = _label("--:--", 34)
+	timer_label = _label("--:--", 32, IVORY)
+	timer_label.add_theme_font_override("font", ArcaneTheme.DISPLAY)
 	timer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(timer_label)
-	score_label = _label("", 20, TEXT_DIM)
+	var ornament := _art_texture("astral_crest", Vector2.ZERO, Vector2(150, 31))
+	ornament.custom_minimum_size = Vector2(150, 28)
+	ornament.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	ornament.modulate = Color(1.0, 0.92, 0.78, 0.88)
+	box.add_child(ornament)
+	score_label = _label("", 18, IVORY)
 	score_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(score_label)
 
 
 func _build_banner() -> void:
 	banner = _label("", 86)
+	banner.add_theme_font_override("font", ArcaneTheme.DISPLAY)
 	place(banner, Vector2(0.5, 0.5), Vector2(-450, -210), Vector2(900, 110))
 	banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	banner.add_theme_constant_override("outline_size", 14)
@@ -202,127 +225,127 @@ func _build_banner() -> void:
 
 
 func _build_vitals() -> void:
-	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", _panel_style())
-	place(panel, Vector2(0, 1), Vector2(20, -20), Vector2(0, 0))
-	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(panel)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 6)
-	panel.add_child(v)
-	var hp_row := HBoxContainer.new()
-	hp_bar = _bar(Color("3ee07a"))
-	hp_row.add_child(hp_bar)
-	hp_text = _label("100", 16)
-	hp_text.custom_minimum_size = Vector2(56, 0)
-	hp_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	hp_row.add_child(hp_text)
-	v.add_child(hp_row)
-	var mana_row := HBoxContainer.new()
-	mana_bar = _bar(Color("4f8dff"))
-	mana_bar.custom_minimum_size.y = 12
-	mana_row.add_child(mana_bar)
-	mana_text = _label("100", 14, TEXT_DIM)
-	mana_text.custom_minimum_size = Vector2(56, 0)
-	mana_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	mana_row.add_child(mana_text)
-	v.add_child(mana_row)
-	dash_label = _label("Shift: avanço pronto", 13, TEXT_DIM)
-	v.add_child(dash_label)
+	# Two small artifacts suspended at the edge of the view, no screen-covering panel.
+	var talismans := Control.new()
+	place(talismans, Vector2(0, 1), Vector2(22, -184), Vector2(185, 170))
+	talismans.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(talismans)
+	hp_bar = ArcaneReservoir.new()
+	hp_bar.configure(false)
+	hp_bar.position = Vector2(0, 0)
+	hp_bar.size = Vector2(78, 132)
+	talismans.add_child(hp_bar)
+	mana_bar = ArcaneReservoir.new()
+	mana_bar.configure(true)
+	mana_bar.position = Vector2(88, 9)
+	mana_bar.size = Vector2(73, 123)
+	talismans.add_child(mana_bar)
+	hp_text = _relic_number("100", Vector2(0, 48), Vector2(78, 31), talismans)
+	mana_text = _relic_number("100", Vector2(88, 54), Vector2(73, 30), talismans)
+	for i in 2:
+		var title := _label("VIDA" if i == 0 else "MANA", 14, IVORY)
+		title.add_theme_font_override("font", ArcaneTheme.DISPLAY)
+		title.position = Vector2(0 if i == 0 else 88, 128)
+		title.size = Vector2(78 if i == 0 else 73, 20)
+		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		talismans.add_child(title)
+	dash_label = _label("Shift · avanço pronto", 13, TEXT_DIM)
+	dash_label.position = Vector2(0, 150)
+	dash_label.size = Vector2(170, 19)
+	dash_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	talismans.add_child(dash_label)
 
 
 func _build_spellbar() -> void:
 	var holder := VBoxContainer.new()
-	place(holder, Vector2(0.5, 1), Vector2(-380, -22), Vector2(760, 0))
+	place(holder, Vector2(0.5, 1), Vector2(-376, -9), Vector2(752, 0))
 	holder.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	holder.alignment = BoxContainer.ALIGNMENT_END
+	holder.add_theme_constant_override("separation", 1)
 	add_child(holder)
-	spell_info = _label("", 16, TEXT_DIM)
+	# The explanation is briefly revealed on selection; the permanent text is
+	# limited to name + mana so combat never has a persistent paragraph of UI.
+	spell_tip = _label("", 14, TEXT_DIM)
+	spell_tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	spell_tip.custom_minimum_size.y = 21
+	holder.add_child(spell_tip)
+	spell_info = _label("", 20, IVORY)
+	spell_info.add_theme_constant_override("outline_size", 4)
+	spell_info.add_theme_font_override("font", ArcaneTheme.DISPLAY)
 	spell_info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	holder.add_child(spell_info)
 	var bar := HBoxContainer.new()
 	bar.alignment = BoxContainer.ALIGNMENT_CENTER
-	bar.add_theme_constant_override("separation", 8)
+	bar.add_theme_constant_override("separation", 4)
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	holder.add_child(bar)
 	spell_bar = bar
 	refresh_spellbar()
 
 
-## Rebuilds the eight slots from the equipped grimoire (it can change between matches).
+## Eight illustrated arcane seals in a shallow curve. They read as forged talismans
+## with real painted artwork, never uniform rectangular inventory tiles.
 func refresh_spellbar() -> void:
 	for c in spell_bar.get_children():
+		spell_bar.remove_child(c)
 		c.queue_free()
 	spell_slots.clear()
-	var bar := spell_bar
 	for i in Data.equipped.size():
 		var s: Dictionary = Data.equipped[i]
 		var color := Color(s.color)
-		var panel := Panel.new()
-		panel.custom_minimum_size = Vector2(76, 76)
+		var panel := Control.new()
+		panel.custom_minimum_size = Vector2(78, 96)
 		panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var style := _panel_style(color.darkened(0.3), 10)
-		style.bg_color = color.darkened(0.78)
-		style.set_border_width_all(2)
-		panel.add_theme_stylebox_override("panel", style)
-		bar.add_child(panel)
+		spell_bar.add_child(panel)
+		var curve := 3.0 + absf(float(i) - 3.5) * 1.7
+		var medal := Control.new()
+		medal.size = Vector2(78, 78)
+		medal.position = Vector2(0, curve)
+		medal.pivot_offset = Vector2(39, 39)
+		medal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		panel.add_child(medal)
+		# The frame has an actual alpha-cut opening. Art is octagon-masked underneath
+		# the painted bronze, preserving crisp material overlap and the cover image.
 		var icon := TextureRect.new()
 		icon.texture = SpellArt.texture(s)
 		icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		icon.set_anchors_preset(Control.PRESET_FULL_RECT)
-		icon.offset_left = 4
-		icon.offset_top = 4
-		icon.offset_right = -4
-		icon.offset_bottom = -4
-		# The painting already carries its element palette; avoid tinting it.
-		if not SpellArt.has_illustration(s.id):
-			icon.modulate = color.lightened(0.25)
+		icon.position = Vector2(9, 9)
+		icon.size = Vector2(60, 60)
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		panel.add_child(icon)
-		var cd := ColorRect.new()
-		cd.color = Color(0, 0, 0, 0.62)
-		cd.set_anchors_preset(Control.PRESET_FULL_RECT)
-		cd.anchor_top = 1.0
-		cd.offset_left = 4
-		cd.offset_right = -4
-		cd.offset_bottom = -4
-		cd.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		panel.add_child(cd)
-		# Readable key badge and name plaque remain above the cooldown layer.
-		var key_bg := ColorRect.new()
-		key_bg.color = Color(0.035, 0.024, 0.05, 0.82)
-		key_bg.position = Vector2(5, 5)
-		key_bg.size = Vector2(18, 19)
-		key_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		panel.add_child(key_bg)
-		var key := _label(str(i + 1), 13, Color.WHITE)
-		key.set_anchors_preset(Control.PRESET_FULL_RECT)
+		var sigil := ShaderMaterial.new()
+		sigil.shader = preload("res://shaders/spell_seal.gdshader")
+		sigil.set_shader_parameter("accent", color)
+		icon.material = sigil
+		medal.add_child(icon)
+		var frame := _art_texture("spell_seal", Vector2.ZERO, Vector2(78, 78))
+		medal.add_child(frame)
+		var countdown := _label("", 17, IVORY)
+		countdown.add_theme_font_override("font", ArcaneTheme.DISPLAY)
+		countdown.add_theme_constant_override("outline_size", 4)
+		countdown.position = Vector2(10, 26)
+		countdown.size = Vector2(58, 24)
+		countdown.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		countdown.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		countdown.visible = false
+		medal.add_child(countdown)
+		var key := _label(str(i + 1), 15, TEXT_DIM)
+		key.add_theme_font_override("font", ArcaneTheme.DISPLAY)
+		key.position = Vector2(0, 77)
+		key.size = Vector2(78, 19)
 		key.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		key.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		key_bg.add_child(key)
-		var name_bg := ColorRect.new()
-		name_bg.color = Color(0.035, 0.024, 0.05, 0.84)
-		name_bg.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-		name_bg.offset_left = 4
-		name_bg.offset_right = -4
-		name_bg.offset_top = -26
-		name_bg.offset_bottom = -4
-		name_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		panel.add_child(name_bg)
-		var name_l := _label(s.name, 10, Color(1, 1, 1, 0.9))
-		name_l.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-		name_l.offset_top = -26
-		name_l.offset_bottom = -4
-		name_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		name_l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		name_l.add_theme_constant_override("line_spacing", -3)
-		name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		panel.add_child(name_l)
-		spell_slots.append({"panel": panel, "icon": icon, "cd": cd, "style": style, "id": s.id, "color": color})
+		panel.add_child(key)
+		var marker := ColorRect.new()
+		marker.color = color.lightened(0.35)
+		marker.position = Vector2(39, 0)
+		marker.size = Vector2(5, 5)
+		marker.rotation = PI * 0.25
+		marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		marker.visible = false
+		panel.add_child(marker)
+		spell_slots.append({"panel": panel, "medal": medal, "icon": icon, "frame": frame, "material": sigil, "key": key, "marker": marker, "countdown": countdown, "curve": curve, "id": s.id, "color": color})
 	set_selected(0)
 
 
@@ -344,6 +367,7 @@ func _build_lobby() -> void:
 	v.add_theme_constant_override("separation", 8)
 	lobby_panel.add_child(v)
 	lobby_title = _label("Sala", 22)
+	lobby_title.add_theme_font_override("font", ArcaneTheme.DISPLAY)
 	v.add_child(lobby_title)
 	lobby_list = VBoxContainer.new()
 	v.add_child(lobby_list)
@@ -406,10 +430,10 @@ func _build_scoreboard() -> void:
 
 
 func _build_controls_hint() -> void:
-	var l := _label("WASD mover · Mouse olhar · Clique lançar · 1-8 / Q E / roda trocar magia · Espaço pular · Shift avanço · Tab placar · Esc solta o mouse",
-		13, Color(1, 1, 1, 0.45))
-	place(l, Vector2(0, 0), Vector2(16, 10), Vector2(880, 22))
-	add_child(l)
+	controls_hint = _label("WASD mover · Mouse olhar · Clique conjurar · 1–8 magias · Espaço pular · Shift avançar", 14, Color("d5c6aa"))
+	place(controls_hint, Vector2(0, 0), Vector2(18, 14), Vector2(890, 24))
+	controls_hint.modulate.a = 0.75
+	add_child(controls_hint)
 
 
 # ------------------------------------------------------------------ updates
@@ -419,14 +443,23 @@ func set_selected(i: int) -> void:
 	for j in spell_slots.size():
 		var slot: Dictionary = spell_slots[j]
 		var on := j == i
-		slot.style.border_color = Color.WHITE if on else slot.color.darkened(0.3)
-		slot.style.set_border_width_all(3 if on else 2)
-		slot.panel.pivot_offset = slot.panel.size * 0.5
-		var tw: Tween = slot.panel.create_tween()
-		tw.tween_property(slot.panel, "scale", Vector2.ONE * (1.12 if on else 1.0), 0.15) \
-			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		slot.material.set_shader_parameter("selected", on)
+		slot.frame.modulate = Color(1.19, 1.15, 0.96) if on else Color(0.85, 0.80, 0.73)
+		slot.key.add_theme_color_override("font_color", slot.color.lightened(0.35) if on else TEXT_DIM)
+		slot.marker.visible = on
+		var tw: Tween = slot.medal.create_tween().set_parallel(true)
+		tw.tween_property(slot.medal, "scale", Vector2.ONE * (1.15 if on else 1.0), 0.14)
+		tw.tween_property(slot.medal, "position:y", float(slot.curve) - (5.0 if on else 0.0), 0.14)
 	var s: Dictionary = Data.equipped[i]
-	spell_info.text = "%s · %d mana · %s" % [s.name, s.cost, s.desc]
+	spell_info.text = "%s   ·   %d mana" % [s.name, s.cost]
+	spell_info.add_theme_color_override("font_color", IVORY)
+	if _tip_tween and _tip_tween.is_valid():
+		_tip_tween.kill()
+	spell_tip.text = s.desc
+	spell_tip.modulate.a = 1.0
+	_tip_tween = spell_tip.create_tween()
+	_tip_tween.tween_interval(2.8)
+	_tip_tween.tween_property(spell_tip, "modulate:a", 0.0, 0.3)
 
 
 func update_cooldowns(cooldowns: Dictionary, now: float, mana: float) -> void:
@@ -434,12 +467,15 @@ func update_cooldowns(cooldowns: Dictionary, now: float, mana: float) -> void:
 		var s: Dictionary = Data.spell(slot.id)
 		var ready_at: float = cooldowns.get(slot.id, 0.0)
 		var left := maxf(0.0, ready_at - now)
-		slot.cd.anchor_top = 1.0 - clampf(left / float(s.cooldown), 0.0, 1.0)
+		slot.material.set_shader_parameter("cooldown", clampf(left / float(s.cooldown), 0.0, 1.0))
+		slot.countdown.visible = left > 0.06
+		slot.countdown.text = "%.1f" % left
 		slot.icon.modulate.a = 1.0 if mana >= s.cost else 0.3
 
 
 func update_dash(cooldown_left: float) -> void:
-	dash_label.text = "Shift: avanço pronto" if cooldown_left <= 0.0 else "Shift: avanço em %.1fs" % cooldown_left
+	dash_label.text = "Shift · avanço pronto" if cooldown_left <= 0.0 else "Shift · %.1fs" % cooldown_left
+	dash_label.modulate = Color(1, 1, 1, 0.9) if cooldown_left <= 0.0 else Color(0.77, 0.74, 0.70, 0.8)
 
 
 func update_state(s: Dictionary, my_id: String) -> void:
@@ -496,6 +532,7 @@ func update_state(s: Dictionary, my_id: String) -> void:
 		var mine: int = me.get("kills", 0)
 		score_label.text = "Seus abates %d  ·  líder %d   (meta %d)" % [mine, best, target]
 
+	controls_hint.text = "WASD mover · Mouse olhar · Clique conjurar · 1–8 magias · Espaço pular · Shift avançar" if phase == "lobby" else "TAB  Placar   ·   ESC  Menu"
 	lobby_panel.visible = phase == "lobby"
 	if lobby_panel.visible:
 		_update_lobby(s, players, my_id)
@@ -581,13 +618,13 @@ func show_banner(text: String, sub: String, color: Color, pop := true) -> void:
 
 
 func add_kill(killer: String, killer_color: Color, victim: String, victim_color: Color, kind: String) -> void:
-	var row := PanelContainer.new()
-	row.add_theme_stylebox_override("panel", _panel_style(EDGE, 6))
+	var row := HBoxContainer.new()
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 8)
-	h.alignment = BoxContainer.ALIGNMENT_END
-	row.add_child(h)
+	row.add_theme_constant_override("separation", 6)
+	row.alignment = BoxContainer.ALIGNMENT_END
+	var h := row
+	var mark := _label("◆", 12, BRASS)
+	h.add_child(mark)
 	if killer != "":
 		h.add_child(_label(killer, 16, killer_color))
 	var how := _verb(kind)

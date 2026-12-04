@@ -151,6 +151,7 @@ func _build_model() -> void:
 
 	# Name and health bar.
 	name_label = Label3D.new()
+	name_label.font = ArcaneTheme.BODY
 	name_label.text = display_name
 	name_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	name_label.no_depth_test = true

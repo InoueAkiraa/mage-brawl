@@ -11,6 +11,12 @@ Os 66 arquivos GLB, PNG e WAV de `client/assets/art/citadel/` são contribuiçõ
 
 Os 24 WebP de `client/assets/art/spells/` são pinturas originais AI-assisted produzidas para Brawl Arcano conforme direção de arte própria, sem reutilização de imagens, personagens, emblemas ou designs de outros jogos. Quatro PNGs-mestre intactos em `tools/art_pipeline/source/spell_art/` e o script de recorte preservam a fonte. O `docs/spell_art_manifest.json` registra por feitiço caminho, hash, região na folha e a licença local de contribuição original. Os SVGs legados continuam vinculados aos seus créditos originais e servem só de símbolos de categoria/fallback.
 
+## Identidade do HUD e tipografia
+
+- Os quatro PNGs em `client/assets/art/hud/` são pinturas originais AI-assisted dirigidas para a identidade Brawl Arcano. A folha-mestre transparente está em `tools/art_pipeline/source/hud_art/ornaments.png`; `hud_art.py` recorta e redimensiona sem alterar o desenho. Não são imagens extraídas de YAPYAP, R.E.P.O. ou de outros jogos. O manifesto `docs/hud_art_manifest.json` preserva origem e hashes.
+- **Marcellus Regular**, Brian J. Bonislawsky / Astigmatic: [distribuição oficial Google Fonts](https://github.com/google/fonts/tree/main/ofl/marcellus), SIL Open Font License 1.1. TTF original e texto integral em `client/assets/fonts/Marcellus-OFL.txt`.
+- **Alegreya Sans Medium**, Alegreya Sans Project Authors / Huerta Tipográfica: [distribuição oficial Google Fonts](https://github.com/google/fonts/tree/main/ofl/alegreyasans), SIL OFL 1.1. TTF original e texto integral em `client/assets/fonts/AlegreyaSans-OFL.txt`. As duas fontes permanecem sem modificações e podem ser redistribuídas com os seus avisos OFL.
+
 ## MenuKit fornecido pelo usuário
 O ZIP foi recebido diretamente e apenas `godot/arcano_menu/` foi incorporado como `client/arcano_menu/`. A logo e a versão leve são os PNGs originais sem redesenho; o kit declara origem original para símbolo, aura, áudio sintetizado e código. Veja hashes e contrato em [MENU_INTEGRATION.md](MENU_INTEGRATION.md). A referência de marca e direitos comerciais são de responsabilidade do titular do projeto.
 

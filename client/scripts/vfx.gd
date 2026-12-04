@@ -1283,6 +1283,7 @@ static func dust_cloud(parent: Node, pos: Vector3, radius: float, amount := 30) 
 ## Floating number: pops with overshoot, rises, fades. `big` for crits/kills.
 static func float_text(parent: Node, pos: Vector3, text: String, color: Color, big := false) -> void:
 	var l := Label3D.new()
+	l.font = ArcaneTheme.DISPLAY
 	l.text = text
 	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	l.no_depth_test = true

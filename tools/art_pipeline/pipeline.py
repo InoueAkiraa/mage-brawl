@@ -4,6 +4,7 @@ from pathlib import Path
 import argparse, hashlib, json, os, shutil, struct, subprocess, sys, wave
 from PIL import Image
 import spell_art
+import hud_art
 
 ROOT=Path(__file__).resolve().parents[2]
 TOOL=Path(__file__).resolve().parent
@@ -85,6 +86,7 @@ def validate(write=False):
     print(f'Playable familiar: {familiar_tris:,} triangles including staff; legacy wizard: {wizard_tris:,}.')
     print(f'Validated {len(result)} original assets; estimated arena kit {total:,} triangles (conservative upper bound).')
     spell_art.validate(write)
+    hud_art.validate(write)
 
 def generate(what):
     if what in ('all','textures'):run([sys.executable,TOOL/'textures.py'])
@@ -93,6 +95,7 @@ def generate(what):
         run(['blender','--background','--factory-startup','--python',TOOL/'familiar.py'])
     if what in ('all','audio'):run([sys.executable,TOOL/'audio.py'])
     if what in ('all','spells'):spell_art.generate()
+    if what in ('all','hud'):hud_art.generate()
     validate(True)
 
 def review(arena,view,output,renderer):
@@ -102,7 +105,7 @@ def review(arena,view,output,renderer):
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__);sub=ap.add_subparsers(dest='cmd',required=True)
-    sub.add_parser('preflight');g=sub.add_parser('generate');g.add_argument('what',choices=['all','textures','models','audio','spells'],default='all',nargs='?')
+    sub.add_parser('preflight');g=sub.add_parser('generate');g.add_argument('what',choices=['all','textures','models','audio','spells','hud'],default='all',nargs='?')
     v=sub.add_parser('validate');v.add_argument('--write-manifest',action='store_true')
     r=sub.add_parser('review');r.add_argument('--arena',default='island');r.add_argument('--view',choices=['ground','wide','edge','detail','character','reference','statue'],default='ground');r.add_argument('--output',default='art-review/ground.png');r.add_argument('--renderer',choices=['mobile','gl_compatibility','forward_plus'],default='mobile')
     sub.add_parser('check-game')

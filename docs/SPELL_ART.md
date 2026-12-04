@@ -29,7 +29,7 @@ python3 tools/art_pipeline/pipeline.py check-game
 
 ## Integração visual
 - **Grimório:** as oito famílias e 24 opções permanecem numa única tela. Cada variante tem miniatura original. Hover e foco de teclado/controle mudam a pintura maior, título, classificação, mana, recarga, dano quando aplicável e descrição vinda de Data. A seleção de equipe/loadout e o botão de entrada não mudaram de contrato.
-- **HUD:** arte da variante equipada por ID exato, dentro dos oito slots, com números e nomes em placas escuras, borda elemental e realce branco da seleção. A máscara de recarga e a opacidade reduzida por falta de mana continuam funcionais, sem perder contraste do nome.
+- **HUD:** arte da variante equipada por ID exato nos oito selos de bronze. As teclas ficam sob os selos, o feitiço ativo é elevado/iluminado e seu nome e custo aparecem no centro. A recarga radial com segundos, opacidade reduzida por falta de mana e destaque de seleção preservam a leitura. Ver [ARCANE_HUD.md](ARCANE_HUD.md).
 - As ilustrações não alteram magias, VFX de execução, dados compartilhados, colisão, rede nem comportamento do servidor. O logo do MenuKit e o tema ouro/púrpura foram preservados.
 - O teste estendido verifica 24 recursos distintos de 512×512, exibição exata por botão, inspeção e restauração no hover, dados de texto corretos, mapeamento do loadout no HUD, recarga, mana e seleção.
 

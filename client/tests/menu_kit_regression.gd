@@ -29,6 +29,7 @@ func _run() -> void:
 	check(logo.texture.resource_path.ends_with("/logo.png"), "Must use original uploaded logo")
 	check(logo.mouse_filter == Control.MOUSE_FILTER_IGNORE, "Title must not intercept input")
 	check(menu._choice_buttons.size() == 8, "Eight elements remain available")
+	check(menu.theme.default_font == ArcaneTheme.BODY and menu._heading_font == ArcaneTheme.DISPLAY, "Menu must use bundled original typography")
 	check(menu.settings_button.is_visible_in_tree() and menu.exit_button.is_visible_in_tree(), "Utility actions are visible")
 	var visible_rect := Rect2(Vector2.ZERO, menu.size)
 	for control in [menu.card, menu.grimoire, menu.settings_button, menu.exit_button]:
@@ -64,6 +65,12 @@ func _run() -> void:
 	var motion := _find_check(menu, "Reduzir movimento")
 	var economy := _find_check(menu, "Qualidade econômica")
 	var sounds := _find_check(menu, "Sons da interface")
+	var texture_toggle := _find_check(menu, "Acabamento texturizado")
+	var aa_toggle := _find_check(menu, "Suavizar contornos")
+	check(texture_toggle != null and aa_toggle != null, "Graphics presentation settings are available")
+	if texture_toggle and aa_toggle:
+		texture_toggle.button_pressed = false
+		aa_toggle.button_pressed = false
 	check(motion != null and economy != null and sounds != null, "Settings controls missing")
 	if motion and economy and sounds:
 		motion.button_pressed = true
@@ -83,11 +90,14 @@ func _run() -> void:
 	var restored := MenuPreferences.new()
 	restored.read(_prefs_path)
 	check(restored.reduced_motion and restored.economy_mode and not restored.sound_enabled and is_equal_approx(restored.sound_level, 0.35), "Settings persistence")
+	check(not restored.textured_world and not restored.smooth_edges, "Graphics options persisted")
 
 	menu._open_settings()
 	await get_tree().process_frame
 	_find_check(menu, "Reduzir movimento").button_pressed = false
 	_find_check(menu, "Qualidade econômica").button_pressed = false
+	_find_check(menu, "Acabamento texturizado").button_pressed = true
+	_find_check(menu, "Suavizar contornos").button_pressed = true
 	menu._close_modal()
 	await get_tree().process_frame
 	check(logo.texture.resource_path.ends_with("/logo.png") and title.is_processing(), "Restore normal texture and motion")

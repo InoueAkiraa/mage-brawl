@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "life_relic",
+      "path": "client/assets/art/hud/life_relic.png",
+      "dimensions": [
+        145,
+        245
+      ],
+      "sha256": "60ef3c9a27383c63e6cb62d3009f0a7fc709fde7d9a941fb302ad9eb65283128",
+      "source": "tools/art_pipeline/source/hud_art/ornaments.png",
+      "source_sha256": "01e881fe0282d7198447851de78f5004867b83e2abfa72b6d6e1e85dea97261d",
+      "crop_xyxy": [
+        132,
+        4,
+        494,
+        617
+      ],
+      "origin": "Original painted HUD ornament, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    },
+    {
+      "id": "mana_relic",
+      "path": "client/assets/art/hud/mana_relic.png",
+      "dimensions": [
+        146,
+        245
+      ],
+      "sha256": "3eb0836da25c4405e6438f68949844d38e84cc6c2639ef4cc2cbc004cf2b9946",
+      "source": "tools/art_pipeline/source/hud_art/ornaments.png",
+      "source_sha256": "01e881fe0282d7198447851de78f5004867b83e2abfa72b6d6e1e85dea97261d",
+      "crop_xyxy": [
+        790,
+        66,
+        1094,
+        575
+      ],
+      "origin": "Original painted HUD ornament, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    },
+    {
+      "id": "spell_seal",
+      "path": "client/assets/art/hud/spell_seal.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "sha256": "be31c9e50f259b302a12e7d8421c8cd8194db0952e5f0ebfda04444beb9892e3",
+      "source": "tools/art_pipeline/source/hud_art/ornaments.png",
+      "source_sha256": "01e881fe0282d7198447851de78f5004867b83e2abfa72b6d6e1e85dea97261d",
+      "crop_xyxy": [
+        15,
+        635,
+        620,
+        1240
+      ],
+      "origin": "Original painted HUD ornament, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    },
+    {
+      "id": "astral_crest",
+      "path": "client/assets/art/hud/astral_crest.png",
+      "dimensions": [
+        384,
+        155
+      ],
+      "sha256": "fd98ba2201bc84915fa9ff80b370ef3bda23fcced69c683a8315eb2a170ca6ee",
+      "source": "tools/art_pipeline/source/hud_art/ornaments.png",
+      "source_sha256": "01e881fe0282d7198447851de78f5004867b83e2abfa72b6d6e1e85dea97261d",
+      "crop_xyxy": [
+        637,
+        800,
+        1248,
+        1047
+      ],
+      "origin": "Original painted HUD ornament, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    }
+  ],
+  "fonts": [
+    {
+      "path": "client/assets/fonts/Marcellus-Regular.ttf",
+      "sha256": "1cf0cd10b17d35e852729962cc1ffaffed94514895972458345e2df34abb2f81",
+      "license_path": "client/assets/fonts/Marcellus-OFL.txt",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "client/assets/fonts/AlegreyaSans-Medium.ttf",
+      "sha256": "4b89fe7804fd1485ec2757795a53ffdb66e1206dd56f844c2d72b3c944815b43",
+      "license_path": "client/assets/fonts/AlegreyaSans-OFL.txt",
+      "license": "OFL-1.1"
+    }
+  ]
+}

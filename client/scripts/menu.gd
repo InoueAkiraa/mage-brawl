@@ -22,6 +22,7 @@ var _preview_spell_id := ""
 var _choice_buttons: Dictionary = {}
 signal exit_requested
 signal motion_changed(paused: bool)
+signal visual_settings_changed(textured: bool, smooth_edges: bool)
 
 const TITLE = preload("res://arcano_menu/scenes/ArcaneTitle.tscn")
 const ATMOSPHERE = preload("res://arcano_menu/shaders/atmosphere.gdshader")
@@ -33,7 +34,7 @@ const GOLD := Color("e3bf7b")
 const IVORY := Color("fff1ba")
 const MUTED := Color("c7a4ea")
 const TEAL := Color("c7a4ea")
-var _heading_font: SystemFont
+var _heading_font: Font
 var preferences := MenuPreferences.new()
 var preferences_path := MenuPreferences.DEFAULT_PATH
 var arcane_title: Control
@@ -58,9 +59,8 @@ var _exiting := false
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	preferences.read(preferences_path)
-	_heading_font = SystemFont.new()
-	_heading_font.font_names = PackedStringArray(["Georgia", "DejaVu Serif", "serif"])
-	_heading_font.font_weight = 600
+	theme = ArcaneTheme.interface_theme()
+	_heading_font = ArcaneTheme.DISPLAY
 	_shade = ColorRect.new()
 	_shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_shade.color = Color.WHITE
@@ -595,6 +595,7 @@ func _wire_feedback(button: BaseButton, confirm := true) -> void:
 
 
 func _style_popup(popup: PopupMenu) -> void:
+	popup.add_theme_font_override("font", ArcaneTheme.BODY)
 	popup.add_theme_stylebox_override("panel", _card_style(12))
 	popup.add_theme_stylebox_override("hover", _field_style(Color("3b2158"), GOLD))
 	popup.add_theme_color_override("font_color", Color("f0e3f9"))
@@ -610,7 +611,7 @@ func _process(delta: float) -> void:
 		_loader.rotation = _clock * 1.25
 
 
-## Apply only menu preferences. The game's audio/physics/hud state is not altered.
+## Apply presentation preferences only; simulation and network data remain unchanged.
 func _update_presentation(save := true) -> void:
 	if not is_instance_valid(arcane_title):
 		return
@@ -634,6 +635,7 @@ func _update_presentation(save := true) -> void:
 		_sfx.stop()
 	set_process(visible_menu and not modal_open and not preferences.reduced_motion and not preferences.economy_mode)
 	motion_changed.emit(visible_menu and (preferences.reduced_motion or modal_open))
+	visual_settings_changed.emit(preferences.textured_world, preferences.smooth_edges)
 	if save:
 		_save_pending = true
 
@@ -697,7 +699,7 @@ func _begin_modal(kind: String, caption: String, trigger: Control) -> VBoxContai
 	panel.add_theme_stylebox_override("panel", _card_style(30))
 	center.add_child(panel)
 	var list := VBoxContainer.new()
-	list.add_theme_constant_override("separation", 13)
+	list.add_theme_constant_override("separation", 8)
 	panel.add_child(list)
 	var title_row := HBoxContainer.new()
 	title_row.add_theme_constant_override("separation", 13)
@@ -712,7 +714,7 @@ func _begin_modal(kind: String, caption: String, trigger: Control) -> VBoxContai
 func _option(list: VBoxContainer, label: String, description: String, pressed: bool, action: Callable) -> CheckButton:
 	var check := CheckButton.new()
 	check.text = label
-	check.custom_minimum_size.y = 42
+	check.custom_minimum_size.y = 38
 	_style_button(check, false)
 	check.set_pressed_no_signal(pressed)
 	_wire_feedback(check, false)
@@ -733,6 +735,12 @@ func _open_settings() -> void:
 		_update_presentation())
 	_option(list, "Qualidade econômica", "Logo leve, menos partículas e sem parallax ou névoa procedural.", preferences.economy_mode, func(value):
 		preferences.economy_mode = value
+		_update_presentation())
+	_option(list, "Acabamento texturizado", "Grão e pigmento suave no cenário 3D; não desfoca a interface.", preferences.textured_world, func(value):
+		preferences.textured_world = value
+		_update_presentation())
+	_option(list, "Suavizar contornos", "SMAA no cenário, além do MSAA; desligue se precisar de desempenho.", preferences.smooth_edges, func(value):
+		preferences.smooth_edges = value
 		_update_presentation())
 	_option(list, "Sons da interface", "Entrada, foco, hover e confirmação; não altera o áudio da arena.", preferences.sound_enabled, func(value):
 		preferences.sound_enabled = value

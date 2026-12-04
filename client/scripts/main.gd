@@ -37,6 +37,8 @@ func _ready() -> void:
 	menu.exit_requested.connect(func(): get_tree().quit())
 	menu.motion_changed.connect(func(paused): game.cam.menu_orbit_paused = paused)
 	game.cam.menu_orbit_paused = menu.preferences.reduced_motion
+	menu.visual_settings_changed.connect(game.apply_visual_presentation)
+	game.apply_visual_presentation(menu.preferences.textured_world, menu.preferences.smooth_edges)
 	game.hud.leave_pressed.connect(_leave)
 
 	Net.connected.connect(_on_connected)

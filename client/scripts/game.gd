@@ -32,13 +32,17 @@ class Crosshair extends Control:
 
 	func _draw() -> void:
 		var c := get_viewport_rect().size * 0.5   # anchors under a CanvasLayer leave size at 0
-		var gap := 7.0 + _kick * 9.0
-		var outline := Color(0, 0, 0, 0.6)
-		draw_circle(c, 3.0, outline)
-		draw_circle(c, 2.0, color)
+		var gap := 5.5 + _kick * 7.0
+		var outline := Color(0.04, 0.025, 0.04, 0.75)
+		draw_circle(c, 2.0, outline, true, -1.0, true)
+		draw_circle(c, 1.15, color, true, -1.0, true)
 		for d in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
-			draw_line(c + d * gap, c + d * (gap + 8.0), outline, 4.0)
-			draw_line(c + d * gap, c + d * (gap + 8.0), color, 2.0)
+			var tangent: Vector2 = d.orthogonal()
+			var tip: Vector2 = c + d * gap
+			var outer: Vector2 = c + d * (gap + 3.2)
+			for side in [-1.0, 1.0]:
+				draw_line(tip, outer + tangent * 2.1 * side, outline, 2.6, true)
+				draw_line(tip, outer + tangent * 2.1 * side, color.lightened(0.2), 1.15, true)
 		if _hit > 0.0:
 			var hc := Color(1, 0.85, 0.3, _hit)
 			for d in [Vector2(1, 1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]:
@@ -49,6 +53,7 @@ var cam: CameraRig
 var audio: ArcaneAudio
 var hud: Hud
 var hud_layer: CanvasLayer
+var world_finish: WorldFinish
 var reticle: MeshInstance3D
 var reticle_mat: ShaderMaterial
 var crosshair: Crosshair
@@ -89,7 +94,11 @@ func _ready() -> void:
 	reticle.visible = false
 	add_child(reticle)
 
+	world_finish = WorldFinish.new()
+	add_child(world_finish)
+	apply_visual_presentation(true, true)
 	hud_layer = CanvasLayer.new()
+	hud_layer.layer = 5
 	add_child(hud_layer)
 	hud = Hud.new()
 	hud.visible = false
@@ -104,6 +113,14 @@ func _ready() -> void:
 
 	Net.state_updated.connect(_on_state)
 	Net.message.connect(_on_message)
+
+
+## Post-finish and native AA are local-only options. The 3D pass precedes both UI layers.
+func apply_visual_presentation(textured: bool, smooth_edges: bool) -> void:
+	if world_finish:
+		world_finish.set_enabled(textured)
+	if RenderingServer.get_current_rendering_method() != "gl_compatibility":
+		get_viewport().screen_space_aa = Viewport.SCREEN_SPACE_AA_SMAA if smooth_edges else Viewport.SCREEN_SPACE_AA_DISABLED
 
 
 func start_online() -> void:

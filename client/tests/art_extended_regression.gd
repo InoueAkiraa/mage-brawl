@@ -162,11 +162,19 @@ func _run() -> void:
 		check(slot.id == Data.equipped[i].id and slot.icon.texture == SpellArt.texture(Data.equipped[i]), "HUD must use the selected variant's art")
 	var first_slot: Dictionary = hud.spell_slots[0]
 	hud.update_cooldowns({first_slot.id: float(next.cooldown)}, 0.0, 0.0)
-	check(is_zero_approx(first_slot.cd.anchor_top) and is_equal_approx(first_slot.icon.modulate.a, 0.3), "Cooldown and low mana still dim art")
+	check(is_equal_approx(float(first_slot.material.get_shader_parameter("cooldown")), 1.0) and is_equal_approx(first_slot.icon.modulate.a, 0.3) and first_slot.countdown.visible, "Radial cooldown and low mana still dim art")
 	hud.update_cooldowns({}, 0.0, 999.0)
-	check(is_equal_approx(first_slot.cd.anchor_top, 1.0) and is_equal_approx(first_slot.icon.modulate.a, 1.0), "Ready spell restores original art")
+	check(is_zero_approx(float(first_slot.material.get_shader_parameter("cooldown"))) and is_equal_approx(first_slot.icon.modulate.a, 1.0) and not first_slot.countdown.visible, "Ready spell restores original art")
 	hud.set_selected(2)
-	check(hud.spell_slots[2].style.border_color == Color.WHITE, "Selected spell border must remain visible")
+	check(hud.spell_slots[2].material.get_shader_parameter("selected") and hud.spell_slots[2].marker.visible, "Selected arcane seal must remain visible")
+	check(not hud.spell_slots[0].marker.visible, "Only the active seal has its selection mark")
+	hud.hp_bar.max_value = 100.0
+	hud.hp_bar.value = 42.0
+	hud.mana_bar.value = 65.0
+	check(is_equal_approx(float(hud.hp_bar.material.get_shader_parameter("fill")), 0.42), "Vital gemstone must show real health")
+	check(is_equal_approx(float(hud.mana_bar.material.get_shader_parameter("fill")), 0.65), "Mana gemstone must show real mana")
+	check(hud.hp_bar.texture.resource_path.ends_with("life_relic.png") and hud.mana_bar.texture.resource_path.ends_with("mana_relic.png"), "Original resource relics must render")
+	check(hud.theme.default_font == ArcaneTheme.BODY and hud.timer_label.get_theme_font("font") == ArcaneTheme.DISPLAY, "HUD uses bundled fonts")
 	hud.queue_free()
 	var joined: Array = []
 	menu.join_requested.connect(func(url, player, mode): joined.append([url,player,mode]))

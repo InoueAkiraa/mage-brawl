@@ -3,6 +3,7 @@ extends Node
 ## -- --arena=island --view=ground|wide|edge|detail|character|reference|statue --output=/absolute/file.png
 ## Optional comparison: --shadow-mode=4|2|1 --shadow-distance=75 --lod-bias=0.75 --frames=24
 ## Character extras: --pose=idle|cast|run --angle=front|side|back --team=1..8
+## Presentation review: --finish=off --aa=off --hud=on
 
 func _ready() -> void:
 	call_deferred("_run")
@@ -17,6 +18,7 @@ func _run() -> void:
 	PackFx.enabled = false
 	var game := Game.new()
 	add_child(game)
+	game.apply_visual_presentation(opts.get("finish", "on") != "off", opts.get("aa", "on") != "off")
 	# Runtime-only knobs for controlled shadow benchmarking without changing project settings.
 	for child in game.arena.get_children():
 		if child is DirectionalLight3D and child.shadow_enabled:
@@ -84,6 +86,15 @@ func _run() -> void:
 		camera.set_element("water")
 		camera.position = wizard.position + Vector3.UP * CameraRig.EYE_HEIGHT
 		camera.look_toward(Vector3(0, 2.5, 0) if view in ["ground", "detail", "reference"] else Vector3(10, 2.0, -5))
+	if opts.get("hud", "off") == "on":
+		game.hud.visible = true
+		game.hud.update_state({"phase":"playing", "timeLeft":147, "mode":"ffa", "targetScore":8,
+			"players":{"review":{"hp":67.0, "mana":46.0, "alive":true, "kills":2}}}, "review")
+		game.hud.set_selected(5)
+		game.hud.update_cooldowns({Data.equipped[0].id:0.25, Data.equipped[2].id:1.1, Data.equipped[5].id:2.4}, 0.0, 46.0)
+		game.hud.update_dash(0.0)
+		game.crosshair.visible = true
+		game.crosshair.color = Data.spell_color(Data.equipped[5].id)
 	await get_tree().create_timer(2.5).timeout
 	for i in 3:
 		await RenderingServer.frame_post_draw

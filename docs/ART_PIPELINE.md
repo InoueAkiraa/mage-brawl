@@ -47,6 +47,10 @@ Para desenvolver no Windows, aponte os comandos para `python` e `blender`/`godot
 
 Quatro folhas-mestre pintadas de 1536×1024 (`tools/art_pipeline/source/spell_art/`) produzem as 24 obras independentes de 512×512, uma para cada ID de `client/data/spells.json`. A separação em WebP é determinística, sem retoque, por `spell_art.py`. Os PNGs-fonte e o manifesto separado conservam a origem e a região de recorte. `pipeline.py generate spells` reencoda a série; `validate` verifica os IDs, dimensões, unicidade, hashes e orçamento. O `SpellArt` compartilha as texturas no grimório e HUD, com fallback para os SVGs existentes. Veja [SPELL_ART.md](SPELL_ART.md).
 
+## Identidade do HUD e acabamento do cenário
+
+A folha-fonte `tools/art_pipeline/source/hud_art/ornaments.png` (RGBA) guarda os quatro ornamentos pintados originais (vida, mana, selo, estrela celeste). `pipeline.py generate hud` recorta/otimiza PNGs com transparência; `validate` verifica a identidade e os hashes dos recursos e das duas fontes OFL. Os shaders de preenchimento e recarga usam estado real, sem modificar eventos. `WorldFinish` fica na camada de canvas 0, abaixo do HUD (5) e menu (10). A suavização SMAA nativa é separada do acabamento texturizado e pode ser desativada no menu. Veja [ARCANE_HUD.md](ARCANE_HUD.md).
+
 ## Ferramentas avaliadas — o que adotar agora
 | Projeto | Avaliação e decisão |
 |---|---|
