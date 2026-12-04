@@ -123,6 +123,13 @@ def prepare():
                 "origin":"Original concept-led hero architecture; Blender geometry",
                 "concept_sha256":sha(ROOT/"docs/reference/citadel-construction-sheet.png"),
                 **{k:v for k,v in row.items() if k!="output"}})
+        extremes=ROOT/"tools/unity_pipeline/extreme_hero_models.py"
+        checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",extremes,"--",stage/"Models",REVIEW/"extreme-heroes.json"],stdout=(REVIEW/"extreme-heroes.log").open("w"),stderr=subprocess.STDOUT)
+        for row in read(REVIEW/"extreme-heroes.json"):
+            dst="Models/"+row["output"]
+            records.append({"source":extremes.relative_to(ROOT).as_posix(),"source_sha256":sha(extremes),"output":dst,"output_sha256":sha(stage/dst),
+                "license":"LicenseRef-Original-Project","origin":"Original concept-led glacial, volcanic and sanctuary architecture; Blender geometry",
+                "concept_sha256":sha(ROOT/"docs/reference/six-arena-mood-sheet.png"),**{k:v for k,v in row.items() if k!="output"}})
         # Source-based seamless mineral materials: original art + CC0 scan detail.
         material_script=ROOT/"tools/unity_pipeline/hero_materials.py"
         checkrun([sys.executable,material_script,stage/"Textures"])
@@ -183,6 +190,12 @@ def prepare():
         for manifest_name in ("model-manifest.json","texture-manifest.json"):
             for row in read(biome/manifest_name):
                 add(biome/row["file"],row["file"],row["license"],row["provider"]+" | "+row["source"],row["sha256"])
+                records[-1].update({k:v for k,v in row.items() if k not in ("file","sha256","source","license")})
+                records[-1]["upstream_url"]=row["source"]
+        extreme=ROOT/"tools/unity_pipeline/third_party/extreme-biomes"
+        for manifest_name in ("model-manifest.json","texture-manifest.json"):
+            for row in read(extreme/manifest_name):
+                add(extreme/row["file"],row["file"],row["license"],row["provider"]+" | "+row["source"],row["sha256"])
                 records[-1].update({k:v for k,v in row.items() if k not in ("file","sha256","source","license")})
                 records[-1]["upstream_url"]=row["source"]
         # Import only known original artwork and OFL fonts, not arbitrary addons or caches.

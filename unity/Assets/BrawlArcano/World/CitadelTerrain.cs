@@ -33,7 +33,18 @@ namespace BrawlArcano.World {
                 return .15f+.44f*Mathf.Exp(-r*r/140f)+waves*Mathf.Lerp(.40f,1.2f,Mathf.SmoothStep(0,1,(r-6)/22f));
             }
             if(arena=="sky")return .10f*Mathf.Sin(x*.58f+z*.13f)+.09f*Mathf.Cos(z*.56f-x*.12f);
+            if(arena=="glacier")return .035f+.17f*Mathf.Sin(x*.27f+z*.22f)+.12f*Mathf.Cos(z*.36f-x*.12f)+.08f*Mathf.Sin(x*.52f)*Mathf.Cos(z*.46f);
+            if(arena=="volcano")return .12f+.27f*Mathf.Sin(x*.26f+z*.22f)+.21f*Mathf.Cos(z*.34f-x*.15f)+.12f*Mathf.Sin(x*.42f)*Mathf.Cos(z*.39f);
+            if(arena=="traps")return .10f+.12f*Mathf.Sin(x*.25f+z*.19f)+.10f*Mathf.Cos(z*.28f-x*.17f)+.38f*Mathf.Exp(-r*r/115f);
             return Height(x,z);
+        }
+        public static float SurfaceHeight(ArenaSpec spec,float x,float z){
+            float height=HeightFor(spec.id,x,z);
+            if(spec.id=="volcano"&&spec.hazards!=null)foreach(var h in spec.hazards){
+                float d=Vector2.Distance(new Vector2(x,z),new Vector2(h.x,h.z));
+                if(d<h.r+.55f)height=Mathf.Lerp(-.17f,height,Mathf.SmoothStep(0,1,(d-h.r+.08f)/.63f));
+            }
+            return height;
         }
         static float Hash(int x,int z,int salt){
             unchecked{uint n=(uint)(x*73856093^z*19349663^salt*83492791);n^=n>>16;n*=2246822519u;n^=n>>13;return (n&65535)/65535f;}
@@ -67,6 +78,22 @@ namespace BrawlArcano.World {
             }
             return result;
         }
+        static List<Vector2> ClipFloor(List<Vector2> p,float radius,FloorSpec floor){
+            if(floor==null||floor.shape!="box")return ClipPolygon(p,radius);
+            p=HalfPlane(p,Vector2.right,floor.w*.5f);p=HalfPlane(p,Vector2.left,floor.w*.5f);
+            p=HalfPlane(p,Vector2.up,floor.d*.5f);return HalfPlane(p,Vector2.down,floor.d*.5f);
+        }
+        static List<Vector2> ClipLava(List<Vector2> p,HazardSpec hazard){
+            var c=new Vector2(hazard.x,hazard.z);
+            for(int side=0;side<48&&p.Count>=3;side++){
+                float a=(side+.5f)*Mathf.PI*2/48;var n=new Vector2(Mathf.Cos(a),Mathf.Sin(a));
+                p=HalfPlane(p,n,Vector2.Dot(c,n)+hazard.r*Mathf.Cos(Mathf.PI/48));
+            }
+            return p;
+        }
+        static float Area(List<Vector2> p){
+            float area=0;for(int i=0;i<p.Count;i++){var a=p[i];var b=p[(i+1)%p.Count];area+=a.x*b.y-a.y*b.x;}return Mathf.Abs(area)*.5f;
+        }
         // A hand-dressed irregular Voronoi pattern, inspired by the ground production sheet.
         // Sector/collision meshes remain separate so each sector can be removed atomically.
         static List<List<Vector2>> Slabs(List<Vector2> sector,int ix,int iz){
@@ -89,11 +116,11 @@ namespace BrawlArcano.World {
         static Vector2 Center(List<Vector2> p){var c=Vector2.zero;foreach(var v in p)c+=v;return c/p.Count;}
         sealed class Builder{
             readonly Func<float,float,float> height;
-            public Builder(Func<float,float,float> height){this.height=height;}
+            public Builder(Func<float,float,float> height,int materials=7){this.height=height;indices=new List<int>[materials];for(int i=0;i<materials;i++)indices[i]=new List<int>();}
             public Vector3 V(Vector2 p,float offset)=>new Vector3(p.x,height(p.x,p.y)+offset,p.y);
             readonly List<Vector3> vertices=new List<Vector3>();
             readonly List<Vector2> uv=new List<Vector2>();
-            readonly List<int>[] indices={new List<int>(),new List<int>(),new List<int>(),new List<int>(),new List<int>(),new List<int>(),new List<int>()};
+            readonly List<int>[] indices;
             void Add(Vector3 p,bool wall){vertices.Add(p);uv.Add(wall?new Vector2((p.x+p.z)*.46f,p.y*.54f):new Vector2(p.x*.54f,p.z*.54f));}
             public void Tri(Vector3 a,Vector3 b,Vector3 c,int mat,bool wall=false){
                 if(Vector3.Cross(b-a,c-a).sqrMagnitude<1e-8f)return;
@@ -133,8 +160,8 @@ namespace BrawlArcano.World {
         static List<Seal> BuildSeals(string style){
             var seals=new List<Seal>();
             for(int i=0;i<(style=="island"?4:1);i++){
-                float q=i*Mathf.PI*.5f;var c=style=="island"?new Vector2(7.8f*Mathf.Cos(q)-7f*Mathf.Sin(q),7.8f*Mathf.Sin(q)+7f*Mathf.Cos(q)):Vector2.zero;
-                float scale=style=="forest"?1.75f:style=="sky"?1.05f:1;
+                float q=i*Mathf.PI*.5f;var c=style=="island"?new Vector2(7.8f*Mathf.Cos(q)-7f*Mathf.Sin(q),7.8f*Mathf.Sin(q)+7f*Mathf.Cos(q)):style=="volcano"?new Vector2(0,6.4f):Vector2.zero;
+                float scale=style=="forest"?1.75f:style=="sky"||style=="glacier"?1.05f:style=="traps"?1.65f:style=="volcano"?1.3f:1;
                 var seal=new Seal{center=c};
                 Vector2 Point(float r,float a)=>c+new Vector2(Mathf.Cos(a),Mathf.Sin(a))*r*scale;
                 void Line(Vector2 a,Vector2 b,float w,int mat)=>seal.strokes.Add(new Stroke{a=a,b=b,width=w,material=mat});
@@ -195,9 +222,12 @@ namespace BrawlArcano.World {
             }
         }
         public static TerrainTile[] Create(ArenaSpec spec,ArtCatalog art,Transform parent,Func<string,Mesh,Mesh> save,FloorSpec floor=null,int floorIndex=0){
-            var list=new List<TerrainTile>();var radius=(floor??spec.floors[0]).r;var seals=BuildSeals(spec.id);
-            bool forest=spec.id=="forest",sky=spec.id=="sky";
-            Func<float,float,float> height=(x,z)=>HeightFor(spec.id,x,z);
+            var list=new List<TerrainTile>();var definition=floor??spec.floors[0];
+            var radius=definition.shape=="box"?new Vector2(definition.w,definition.d).magnitude*.5f:definition.r;var seals=BuildSeals(spec.id);
+            bool forest=spec.id=="forest",sky=spec.id=="sky",glacier=spec.id=="glacier",volcano=spec.id=="volcano",traps=spec.id=="traps";
+            bool local=sky||glacier,bridge=glacier&&definition.shape=="box"&&Mathf.Min(definition.w,definition.d)<4f;
+            Func<float,float,float> height=(x,z)=>{if(!glacier)return SurfaceHeight(spec,x,z);var p=parent.TransformPoint(new Vector3(x,0,z));return SurfaceHeight(spec,p.x,p.z);};
+            int materialCount=volcano?8:7;
             int count=Mathf.CeilToInt(radius/Sector);
             for(int iz=-count;iz<count;iz++)for(int ix=-count;ix<count;ix++){
                 var rim=new List<Vector2>();
@@ -205,21 +235,26 @@ namespace BrawlArcano.World {
                 for(int q=0;q<3;q++)rim.Add(Corner(ix*3+3,iz*3+q));
                 for(int q=3;q>0;q--)rim.Add(Corner(ix*3+q,iz*3+3));
                 for(int q=3;q>0;q--)rim.Add(Corner(ix*3,iz*3+q));
-                var polygon=ClipPolygon(rim,radius);if(polygon.Count<3)continue;
+                var polygon=ClipFloor(rim,radius,definition);if(polygon.Count<3||(glacier||volcano||traps)&&Area(polygon)<.008f)continue;
                 var name=spec.id=="island"?$"citadel_{ix+count}_{iz+count}":$"{spec.id}_{floorIndex}_{ix+count}_{iz+count}";
                 var root=new GameObject(name);root.transform.SetParent(parent,false);
-                var tile=root.AddComponent<TerrainTile>();tile.localCoordinates=sky;tile.boundary=polygon.ToArray();tile.min=polygon[0];tile.max=polygon[0];
+                var tile=root.AddComponent<TerrainTile>();tile.localCoordinates=local;tile.boundary=polygon.ToArray();tile.min=polygon[0];tile.max=polygon[0];
                 foreach(var point in polygon){tile.min=Vector2.Min(tile.min,point);tile.max=Vector2.Max(tile.max,point);}tile.radius=radius;
                 // A permanent central crossing and stable respawn platforms keep the match playable.
-                tile.reinforced=tile.Distance(0,0)<(spec.id=="island"?CitadelTerrace.Radius+.3f:sky?2.35f:5.0f);
+                tile.reinforced=tile.Distance(0,0)<(spec.id=="island"?CitadelTerrace.Radius+.3f:local?2.35f:5.0f);
                 foreach(var spawn in spec.spawns)if(tile.Distance(spawn.x,spawn.z)<2.4f)tile.reinforced=true;
-                if(forest)foreach(var fixedCover in spec.structures)if(fixedCover.@fixed&&tile.Distance(fixedCover.x,fixedCover.z)<fixedCover.r+.3f)tile.reinforced=true;
-                var shape=new Builder(height);var stages=new[]{new Builder(height),new Builder(height),new Builder(height)};
+                if(forest||traps)foreach(var fixedCover in spec.structures)if(fixedCover.@fixed&&tile.Distance(fixedCover.x,fixedCover.z)<fixedCover.r+.3f)tile.reinforced=true;
+                var shape=new Builder(height);var stages=new[]{new Builder(height,materialCount),new Builder(height,materialCount),new Builder(height,materialCount)};
                 for(int j=0;j<3;j++)for(int i=0;i<3;i++){
                     int u=ix*3+i,v=iz*3+j;
-                    var p=ClipPolygon(new List<Vector2>{Corner(u,v),Corner(u+1,v),Corner(u+1,v+1),Corner(u,v+1)},radius);if(p.Count<3)continue;
+                    var p=ClipFloor(new List<Vector2>{Corner(u,v),Corner(u+1,v),Corner(u+1,v+1),Corner(u,v+1)},radius,definition);if(p.Count<3||(glacier||volcano||traps)&&Area(p)<.003f)continue;
                     shape.Top(p,.025f,0);
                     foreach(var b in stages)b.Top(p,Bed,2);
+                    if(volcano&&spec.hazards!=null)foreach(var hazard in spec.hazards){
+                        if(Vector2.Distance(Center(p),new Vector2(hazard.x,hazard.z))>hazard.r+2.1f)continue;
+                        var lava=ClipLava(p,hazard);if(lava.Count>=3&&Area(lava)>.002f)
+                            foreach(var b in stages)b.Top(lava,.082f,7);
+                    }
                 }
                 int slabIndex=0;
                 foreach(var p in Slabs(polygon,ix,iz)){
@@ -234,6 +269,11 @@ namespace BrawlArcano.World {
                         bool paved=r<10.9f+variation*4.2f||(r<29&&path<1.6f+variation*1.8f);
                         if(!paved){foreach(var stage in stages)stage.Top(p,.022f,variation>.65f?4:2);continue;}
                     }
+                    if(volcano&&spec.hazards!=null){
+                        bool pool=false;foreach(var hazard in spec.hazards)if(Vector2.Distance(mid,new Vector2(hazard.x,hazard.z))<hazard.r+.24f){pool=true;break;}
+                        if(pool)continue;
+                    }
+                    if(glacier&&(variation>.83f||(mid.magnitude>radius*.77f&&variation>.44f)))material=4;
                     // Slab geometry is slightly irregular, not a texture-only illusion.
                     var inner=new List<Vector2>();var edge=new List<Vector2>();
                     for(int k=0;k<p.Count;k++){
@@ -271,7 +311,7 @@ namespace BrawlArcano.World {
                             var d=Vector2.Lerp(c,mid,.10f);b.Tri(b.V(a,top+.007f),b.V(d,top+.007f),b.V(c,top+.007f),4);
                             // A few low plant blades, all part of the sector mesh, contribute a natural silhouette.
                             // Warm, restrained tufts grow out of protected seams.
-                            int blades=4+Mathf.FloorToInt(chance*4);
+                            int blades=glacier||volcano||traps?0:4+Mathf.FloorToInt(chance*4);
                             for(int q=0;q<blades;q++){
                                 var basePoint=Vector2.Lerp(a,c,(q+.5f)/blades);
                                 float angle=Hash(ix*11+salt,iz*13,q+151)*Mathf.PI*2;
@@ -295,13 +335,13 @@ namespace BrawlArcano.World {
                     var a=polygon[k];var b=polygon[(k+1)%polygon.Count];
                     // Adjacent sky sectors share lower-ring samples, forming a continuous
                     // floating rock mass rather than separate narrow stalactites.
-                    var lowA=sky?a*.94f:Vector2.Lerp(a,center,.12f);var lowB=sky?b*.94f:Vector2.Lerp(b,center,.12f);
-                    var endA=sky?a*.23f:Vector2.Lerp(a,center,.48f);var endB=sky?b*.23f:Vector2.Lerp(b,center,.48f);
-                    float low=sky?-.85f:-1.2f,end=sky?(-1.8f-radius*.79f):-5.4f-Hash(ix,iz,23)*3.2f-5.8f*(1-Mathf.Clamp01(center.magnitude/radius));
+                    var lowA=local?a*.94f:Vector2.Lerp(a,center,.12f);var lowB=local?b*.94f:Vector2.Lerp(b,center,.12f);
+                    float taper=glacier?.53f:.23f;var endA=local?a*taper:Vector2.Lerp(a,center,.48f);var endB=local?b*taper:Vector2.Lerp(b,center,.48f);
+                    float low=local?-.85f:-1.2f,end=glacier?(bridge?-2.5f:-2.8f-radius*.64f):sky?(-1.8f-radius*.79f):-5.4f-Hash(ix,iz,23)*3.2f-5.8f*(1-Mathf.Clamp01(center.magnitude/radius));
                     foreach(var m in stages){
                         m.Quad(m.V(a,Bed),m.V(b,Bed),m.V(lowB,low),m.V(lowA,low),2);
                         m.Quad(m.V(lowA,low),m.V(lowB,low),m.V(endB,end),m.V(endA,end),3);
-                        m.Tri(m.V(sky?center*.23f:center,end),m.V(endA,end),m.V(endB,end),3);
+                        m.Tri(m.V(local?center*taper:center,end),m.V(endA,end),m.V(endB,end),3);
                     }
                 }
                 tile.stages=new Mesh[3];
@@ -310,6 +350,9 @@ namespace BrawlArcano.World {
                 tile.surface=display.AddComponent<MeshFilter>();tile.surface.sharedMesh=tile.stages[0];
                 var keys=forest?new[]{"ForestPaving","ForestPavingWarm","ForestSoil","ForestEarth","ForestMoss","Bronze","Rune"}:
                     sky?new[]{"SkyPaving","SkyPavingWarm","SkyMasonry","SkyCliff","CitadelMoss","Bronze","Rune"}:
+                    glacier?new[]{"GlacierPaving","GlacierPavingLight","GlacierRecess","GlacialIce","GlacierSnow","Bronze","TempleRuneIce"}:
+                    volcano?new[]{"VolcanicPaving","VolcanicPavingWarm","VolcanicMortar","VolcanicRock","TempleRuneFire","Bronze","TempleRuneFire","MoltenLava"}:
+                    traps?new[]{"SanctuaryPaving","SanctuaryPavingWarm","SanctuaryRecess","SanctuaryMasonry","SanctuaryRecess","Bronze","TempleRuneVoid"}:
                     new[]{"CitadelPaving","CitadelPavingWarm","Mortar","LibraryRockSurface","CitadelMoss","Bronze","Rune"};
                 var mats=new Material[keys.Length];for(int i=0;i<keys.Length;i++)mats[i]=art.Material(keys[i]);
                 display.AddComponent<MeshRenderer>().sharedMaterials=mats;

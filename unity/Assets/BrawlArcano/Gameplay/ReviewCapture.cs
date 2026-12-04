@@ -10,6 +10,30 @@ namespace BrawlArcano.Gameplay {
     public sealed class ReviewCapture:MonoBehaviour {
         [Serializable] sealed class Report{public string mode,arena,renderer,device;public int width,height,frames;public float medianMs,p90Ms,p99Ms;public string screenshot;}
         [Serializable] sealed class ElementReview{public string renderer;public string[] confirmed;public string[] screenshots;}
+        [Serializable] sealed class TrapReview{public string arena,renderer,spell;public bool charged,neutralImpact;public string[] screenshots;}
+        IEnumerator CaptureTrap(TrainingSession s,string path){
+            s.ReviewControlled=true;s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);s.hud.gameObject.SetActive(false);
+            s.cameraRig.ClearActor();yield return new WaitForFixedUpdate();
+            var trap=s.Arena.structures.First(t=>t.spec.id=="s4");var view=trap.GetComponent<BrawlArcano.World.TrapObeliskView>();
+            var p=trap.transform.position+Vector3.right*2.7f;
+            if(!s.Arena.TryFloor(p.x,p.z,s.Clock,out var y)){Application.Quit(4);yield break;}
+            s.Local.Respawn(new Vector3(p.x,y+.12f,p.z));Physics.SyncTransforms();
+            s.cameraRig.transform.position=trap.transform.position+new Vector3(5.9f,3.2f,4.2f);
+            s.cameraRig.transform.LookAt(trap.transform.position+Vector3.up*1.35f);
+            bool neutral=false;s.Magic.ImpactConfirmed+=(a,point,id)=>{if(!a&&id=="ice_nova")neutral=true;};
+            float deadline=Time.realtimeSinceStartup+25;
+            while((!view.Armed||view.Charge<.18f)&&Time.realtimeSinceStartup<deadline)yield return null;
+            if(!view.Armed){Debug.LogError("Trap review never armed");Application.Quit(5);yield break;}
+            yield return new WaitForEndOfFrame();ScreenCapture.CaptureScreenshot(path);
+            for(int i=0;i<120&&!File.Exists(path);i++)yield return null;
+            while(!neutral&&Time.realtimeSinceStartup<deadline)yield return null;
+            if(!neutral){Debug.LogError("Trap review never confirmed neutral ice nova");Application.Quit(6);yield break;}
+            string impact=Path.Combine(Path.GetDirectoryName(path),Path.GetFileNameWithoutExtension(path)+"-impact.png");
+            yield return new WaitForEndOfFrame();ScreenCapture.CaptureScreenshot(impact);
+            for(int i=0;i<120&&!File.Exists(impact);i++)yield return null;
+            var report=new TrapReview{arena=s.ArenaId,renderer=SystemInfo.graphicsDeviceName,spell="ice_nova",charged=true,neutralImpact=neutral,screenshots=new[]{path,impact}};
+            File.WriteAllText(Path.ChangeExtension(path,"json"),JsonUtility.ToJson(report,true));Debug.Log("BRAWL TRAP REVIEW "+JsonUtility.ToJson(report));Application.Quit(File.Exists(path)&&File.Exists(impact)?0:3);
+        }
         IEnumerator CaptureElements(TrainingSession s,string path){
             s.ReviewControlled=true;s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);s.hud.gameObject.SetActive(false);
             s.cameraRig.ClearActor();yield return new WaitForFixedUpdate();
@@ -54,6 +78,10 @@ namespace BrawlArcano.Gameplay {
             if(mode=="lobby")s.hud.ShowLobby();
             // Element and destruction technical captures use the established Citadel target geometry.
             if(s.ArenaId!="island"&&(mode=="elements"||mode=="destruction"||mode.StartsWith("impact-",StringComparison.Ordinal))){Debug.LogError("This review requires --arena=island");Application.Quit(6);yield break;}
+            if(mode=="trap"){
+                if(s.ArenaId!="traps"){Debug.LogError("Trap review requires --arena=traps");Application.Quit(6);yield break;}
+                yield return CaptureTrap(s,path);yield break;
+            }
             if(mode=="elements"){yield return CaptureElements(s,path);yield break;}
             bool impactMode=mode.StartsWith("impact-",StringComparison.Ordinal);
             bool arenaMode=mode=="overview"||mode=="destruction";
@@ -62,10 +90,13 @@ namespace BrawlArcano.Gameplay {
                 s.cameraRig.LookAt(new Vector3(0,1.9f,0));
                 if(mode=="reference"){
                     var feet=s.ArenaId=="island"?new Vector3(12.15f,0,8.35f):s.ArenaId=="forest"?new Vector3(4,0,9.4f):
-                        s.ArenaId=="sky"?new Vector3(5.3f,0,1.2f):s.Arena.Spawn(0);
+                        s.ArenaId=="sky"?new Vector3(5.3f,0,1.2f):s.ArenaId=="glacier"?new Vector3(7.0f,0,4.5f):
+                        s.ArenaId=="volcano"?new Vector3(0,0,4.8f):s.ArenaId=="traps"?new Vector3(0,0,-4.0f):s.Arena.Spawn(0);
                     if(s.Arena.TryFloor(feet.x,feet.z,s.Clock,out var y))feet.y=y+.16f;
                     s.Local.Respawn(feet);
-                    s.cameraRig.LookAt(s.ArenaId=="forest"?new Vector3(2.0f,3.3f,-12):s.ArenaId=="sky"?new Vector3(-16,2.7f,0):new Vector3(0,s.ArenaId=="island"?4.2f:2.5f,0));
+                    s.cameraRig.LookAt(s.ArenaId=="forest"?new Vector3(2.0f,3.3f,-12):s.ArenaId=="sky"?new Vector3(-16,2.7f,0):
+                        s.ArenaId=="glacier"?new Vector3(-6.2f,3.6f,0):s.ArenaId=="volcano"?new Vector3(0,4.3f,-19.5f):
+                        s.ArenaId=="traps"?new Vector3(0,4.1f,-23.0f):new Vector3(0,s.ArenaId=="island"?4.2f:2.5f,0));
                     s.hud.gameObject.SetActive(false);
                 }
             }

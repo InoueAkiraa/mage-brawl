@@ -114,3 +114,12 @@ A [passagem de biomas](BIOME_ART.md) trouxe seis novas fontes de modelo e quatro
 - 215 estruturas (145 com estágio); 366 setores físicos (139 reforçados), repartidos em 120 na Cidadela, 170 na Floresta e 76 nas Ruínas no Céu. Os quatro transportadores móveis preservados. Conteúdo novo local à Unity; JSON canônico e projeto Godot intactos.
 - Capturas reais dos seis ambientes: [comparação da prancha com o executável](media/six-arena-comparison.webp), [Floresta](media/biome-forest-reference.webp), [Ruínas no Céu](media/biome-sky-reference.webp), [relatório de captura](media/biome-review-report.json). As três últimas arenas ainda têm geometria de base e não atendem ao alvo artístico.
 - Processamento visual real por software llvmpipe; as métricas de tempo são de revisão, não FPS de hardware-alvo. Áudio e equivalência de hazards/armadilhas ainda não aprovados.
+
+## Atualização — terceira passagem de biomas e perigos canônicos
+
+A [Geleira, o Vulcão e o Santuário](EXTREME_BIOMES.md) recebem terreno desnível/destrutível, portais autorais, modelos geológicos CC0, nova atmosfera, materiais PBR e shaders de gelo/magma/erupção. Inventário atualizado: **408 recursos, 150 modelos, 192 texturas, 88 modelos externos adaptados**. Seis hero FBX originais e quatro FBX de biblioteca reimportados, dentro dos orçamentos de triângulos e UV/normais finitos.
+
+- Unity 6000.3.30f1: Editor Builder, 5/5 EditMode, 11/11 PlayMode, build Linux nativo de 352.068.868 bytes; 245 asserções C# do núcleo. Compilação e inspeção reais.
+- 222 estruturas (181 com estágios); 589 setores físicos, 223 reforçados: Cidadela 120, Floresta 170, Céu 76, Geleira 76, Vulcão 60, Santuário 87. 366 setores destrutíveis. Os 10 pisos/desníveis da Geleira, fendas e passagens rotacionadas foram testados; as nove piscinas de lava aplicam 12 DPS e 1,5 s de queimadura com dono neutro; os oito obeliscos armam por 0,9 s.
+- Teste novo mede o raio do círculo de aviso do obelisco de gelo: corresponde ao raio real da nova. [Captura real](media/extreme-trap-warning.webp) e confirmação de [impacto neutro](media/extreme-trap-warning-impact.webp); [JSON da revisão](media/extreme-review-report.json).
+- [Comparação das seis arenas após as passagens](media/six-arena-production-comparison.webp). A captura de cada arena usa o player Unity real, sem retoque ou imagens de geração substituindo o jogo. Métricas em llvmpipe, não performance de GPU-alvo. Ainda há diferença artística e falta de refinamento do VFX dos feitiços/rituais, além de áudio e multiplayer online.

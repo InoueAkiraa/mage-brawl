@@ -2474,6 +2474,159 @@
       "roundtrip": "pass"
     },
     {
+      "source": "tools/unity_pipeline/extreme_hero_models.py",
+      "source_sha256": "c20e764c107f5feb2efb70c60463d4888e26e5349cfc31be05e60d34780cd05b",
+      "output": "Models/damage_glacier_portal.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original concept-led glacial, volcanic and sanctuary architecture; Blender geometry",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "triangles": 12760,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "Bronze",
+        "GlacialIce",
+        "GlacierMasonry",
+        "GlacierRecess",
+        "GlacierTrim",
+        "TempleRuneIce"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/extreme_hero_models.py",
+      "source_sha256": "c20e764c107f5feb2efb70c60463d4888e26e5349cfc31be05e60d34780cd05b",
+      "output": "Models/damage_volcano_portal.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original concept-led glacial, volcanic and sanctuary architecture; Blender geometry",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "triangles": 12484,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "Bronze",
+        "TempleRuneFire",
+        "VolcanicMasonry",
+        "VolcanicRecess",
+        "VolcanicTrim"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/extreme_hero_models.py",
+      "source_sha256": "c20e764c107f5feb2efb70c60463d4888e26e5349cfc31be05e60d34780cd05b",
+      "output": "Models/damage_sanctuary_portal.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original concept-led glacial, volcanic and sanctuary architecture; Blender geometry",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "triangles": 12484,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "Bronze",
+        "SanctuaryMasonry",
+        "SanctuaryRecess",
+        "SanctuaryTrim",
+        "TempleRuneVoid"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/extreme_hero_models.py",
+      "source_sha256": "c20e764c107f5feb2efb70c60463d4888e26e5349cfc31be05e60d34780cd05b",
+      "output": "Models/damage_icepillar.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original concept-led glacial, volcanic and sanctuary architecture; Blender geometry",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "triangles": 748,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "GlacialIce",
+        "GlacierMasonry",
+        "GlacierTrim",
+        "TempleRuneIce"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/extreme_hero_models.py",
+      "source_sha256": "c20e764c107f5feb2efb70c60463d4888e26e5349cfc31be05e60d34780cd05b",
+      "output": "Models/damage_basalt.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original concept-led glacial, volcanic and sanctuary architecture; Blender geometry",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "triangles": 648,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "TempleRuneFire",
+        "VolcanicRecess",
+        "VolcanicRock",
+        "VolcanicTrim"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/extreme_hero_models.py",
+      "source_sha256": "c20e764c107f5feb2efb70c60463d4888e26e5349cfc31be05e60d34780cd05b",
+      "output": "Models/hero_obelisk.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original concept-led glacial, volcanic and sanctuary architecture; Blender geometry",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "groups": [
+        "Relic"
+      ],
+      "triangles": 568,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "Bronze",
+        "SanctuaryMasonry",
+        "SanctuaryRecess",
+        "SanctuaryTrim",
+        "TrapCore",
+        "TrapRune"
+      ],
+      "roundtrip": "pass"
+    },
+    {
       "source": "tools/unity_pipeline/hero_materials.py",
       "source_sha256": "e1ceed395a10bf24cd3010f1bc7ba863b6a2742cf05501e42aa055bfbd09dd24",
       "output": "Textures/hero_paving_albedo.png",
@@ -5433,6 +5586,590 @@
       "source": "tools/unity_pipeline/third_party/biome-library/Textures/sky_storm.png",
       "source_sha256": "ffd4e1b40d2b707c3dd03b1ebaec5483f87f18525b70bf59354a0f3fd17c9386",
       "output": "Textures/sky_storm.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/wasteland_clouds_puresky",
+      "provider": "Poly Haven",
+      "original_sha256": "67a239fff8c418514d9a709587130c9927ea66caa8671035bc99cdec826f2d19",
+      "upstream_url": "https://polyhaven.com/a/wasteland_clouds_puresky"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Models/lib_extreme_namaqualand_cliff_01.fbx",
+      "source_sha256": "966bd9f6f662559a8a1125abd682909d0da9c9567d828b8ef3ae8b1d9a5f7ca6",
+      "output": "Models/lib_extreme_namaqualand_cliff_01.fbx",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/namaqualand_cliff_01",
+      "key": "lib_extreme_namaqualand_cliff_01",
+      "provider": "Poly Haven",
+      "material": "ExtremeCliff",
+      "source_triangles": 94369,
+      "triangles": 4300,
+      "dimensions_m": [
+        8.27904,
+        4.39013,
+        4.96106
+      ],
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "upstream_url": "https://polyhaven.com/a/namaqualand_cliff_01"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Models/lib_extreme_rock_face_01.fbx",
+      "source_sha256": "e9bf592245300735bebde89f4a272b481ac399ce450f179051c8a9854428393b",
+      "output": "Models/lib_extreme_rock_face_01.fbx",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/rock_face_01",
+      "key": "lib_extreme_rock_face_01",
+      "provider": "Poly Haven",
+      "material": "ExtremeFace",
+      "source_triangles": 20174,
+      "triangles": 3598,
+      "dimensions_m": [
+        4.95351,
+        3.8273,
+        3.56405
+      ],
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "upstream_url": "https://polyhaven.com/a/rock_face_01"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Models/lib_extreme_rock_09.fbx",
+      "source_sha256": "15d899ed8c03fe71039641871eab4e7f769634885d2d2740751dd876c496d4e3",
+      "output": "Models/lib_extreme_rock_09.fbx",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/rock_09",
+      "key": "lib_extreme_rock_09",
+      "provider": "Poly Haven",
+      "material": "ExtremeBoulder",
+      "source_triangles": 12416,
+      "triangles": 1800,
+      "dimensions_m": [
+        0.07401,
+        0.14462,
+        0.03287
+      ],
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "upstream_url": "https://polyhaven.com/a/rock_09"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Models/lib_extreme_moon_rock_01.fbx",
+      "source_sha256": "b443e00a0605e78a947ae70b82ba54d962660046591c7135a4748493ca76fe9b",
+      "output": "Models/lib_extreme_moon_rock_01.fbx",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/moon_rock_01",
+      "key": "lib_extreme_moon_rock_01",
+      "provider": "Poly Haven",
+      "material": "ExtremeCrust",
+      "source_triangles": 18668,
+      "triangles": 1600,
+      "dimensions_m": [
+        0.21227,
+        0.1117,
+        0.07525
+      ],
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "upstream_url": "https://polyhaven.com/a/moon_rock_01"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_cliff_albedo.png",
+      "source_sha256": "a63f42cfb644bb4a03f61f267c6faacaeab702997f93976e80eb608d668f4d29",
+      "output": "Textures/extreme_cliff_albedo.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/namaqualand_cliff_01",
+      "provider": "Poly Haven",
+      "original_sha256": "188303dfc45530c2ed4d73be4b3c4fb3257c5fdbae9bc32a60af3688bf58162d",
+      "upstream_url": "https://polyhaven.com/a/namaqualand_cliff_01"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_cliff_normal.png",
+      "source_sha256": "3d394a964ffbea08b193af23267eba5cbce98c5c70d6bc02f50f7182ceae64a7",
+      "output": "Textures/extreme_cliff_normal.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/namaqualand_cliff_01",
+      "provider": "Poly Haven",
+      "original_sha256": "0a7f41c277c963a4300a83fe63adf2f7b74642e6285ea7c7db159b8e9a184a4d",
+      "upstream_url": "https://polyhaven.com/a/namaqualand_cliff_01"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_cliff_metallicsmooth.png",
+      "source_sha256": "41ef959d4447fd2e291dcbf54cf83c5f83e2a9c2c1e0a91008849c9a4171e33c",
+      "output": "Textures/extreme_cliff_metallicsmooth.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/namaqualand_cliff_01",
+      "provider": "Poly Haven",
+      "original_sha256": "42accffb1ad7d9a4faa8caada34427220ed3d90bf65eafcdd1bbed420d8dae2a",
+      "upstream_url": "https://polyhaven.com/a/namaqualand_cliff_01"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_cliff_occlusion.png",
+      "source_sha256": "11345a3a7de1b4fb8920af0e0ed41ff7acd275d14b831cb1e4e4c0f6c8a670e3",
+      "output": "Textures/extreme_cliff_occlusion.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/namaqualand_cliff_01",
+      "provider": "Poly Haven",
+      "original_sha256": "42accffb1ad7d9a4faa8caada34427220ed3d90bf65eafcdd1bbed420d8dae2a",
+      "upstream_url": "https://polyhaven.com/a/namaqualand_cliff_01"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_face_albedo.png",
+      "source_sha256": "73fdd7887df4a3d64cb710ecd3150ce54408582fb4a67855fc40d12a3231831b",
+      "output": "Textures/extreme_face_albedo.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/rock_face_01",
+      "provider": "Poly Haven",
+      "original_sha256": "41bd26ed2db1332b1ebb4b1326fd8af4d21f0f0eb57b8ea385033115c722cfdb",
+      "upstream_url": "https://polyhaven.com/a/rock_face_01"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_face_normal.png",
+      "source_sha256": "9ed9c09bf4c1094c2055dcfc6fc041300980fe732d02dc660257d4bf1ece5f62",
+      "output": "Textures/extreme_face_normal.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/rock_face_01",
+      "provider": "Poly Haven",
+      "original_sha256": "9a9d85b9a01f4e24fc9ceec8baf96c019f552bca69591ff544c7a725e28b1d97",
+      "upstream_url": "https://polyhaven.com/a/rock_face_01"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_face_metallicsmooth.png",
+      "source_sha256": "b7eb1b312c3c2c4144d1b819b510a009a2b92d2e47ffb651461b78e341853709",
+      "output": "Textures/extreme_face_metallicsmooth.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/rock_face_01",
+      "provider": "Poly Haven",
+      "original_sha256": "59128c79d207a50a69a38002986135ade3b19642d26158cec141eca41578c9ca",
+      "upstream_url": "https://polyhaven.com/a/rock_face_01"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_face_occlusion.png",
+      "source_sha256": "f1eb446645101c107b8617a7b68c54a8607dcf8c7e6ef475be95194b5ef62071",
+      "output": "Textures/extreme_face_occlusion.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/rock_face_01",
+      "provider": "Poly Haven",
+      "original_sha256": "59128c79d207a50a69a38002986135ade3b19642d26158cec141eca41578c9ca",
+      "upstream_url": "https://polyhaven.com/a/rock_face_01"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_boulder_albedo.png",
+      "source_sha256": "c2092de65ecf227823a51b411aedc77f40d0e13ed0d8b78a1f0cbe1ff404374b",
+      "output": "Textures/extreme_boulder_albedo.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/rock_09",
+      "provider": "Poly Haven",
+      "original_sha256": "afb7ae5ae82238d304aba589391ac6bc87f7cf1dbfe50980c21f762cfdd87efd",
+      "upstream_url": "https://polyhaven.com/a/rock_09"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_boulder_normal.png",
+      "source_sha256": "f47680d726fa566cc1b64ba1ed21ef1ab34b92fce94efc99870dfc89285b4061",
+      "output": "Textures/extreme_boulder_normal.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/rock_09",
+      "provider": "Poly Haven",
+      "original_sha256": "2195b5c7da3a23af2a5f93dbb20f38bc069028509b106397bc8d2aee0bc55729",
+      "upstream_url": "https://polyhaven.com/a/rock_09"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_boulder_metallicsmooth.png",
+      "source_sha256": "897329f5ced2d32db72fae02fb6ea8370d44aff8817b30d893408342af039996",
+      "output": "Textures/extreme_boulder_metallicsmooth.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/rock_09",
+      "provider": "Poly Haven",
+      "original_sha256": "594e2cec49e6bb40bd9bab2649e37dcc261079456cf4d6f680f56770c19db5ea",
+      "upstream_url": "https://polyhaven.com/a/rock_09"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_boulder_occlusion.png",
+      "source_sha256": "3d3db4cfe5d31cfd99db6a15897c0bde371ed6bd8da2b0840c00c9ce0ca01327",
+      "output": "Textures/extreme_boulder_occlusion.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/rock_09",
+      "provider": "Poly Haven",
+      "original_sha256": "594e2cec49e6bb40bd9bab2649e37dcc261079456cf4d6f680f56770c19db5ea",
+      "upstream_url": "https://polyhaven.com/a/rock_09"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_crust_albedo.png",
+      "source_sha256": "70b82fb2b1e430bf08817fb657d87035dd27082748e7b34f3bcc857d19d2a191",
+      "output": "Textures/extreme_crust_albedo.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/moon_rock_01",
+      "provider": "Poly Haven",
+      "original_sha256": "1cdcb7dea183431326751abc03d30f89f1c51e99ce5b851401d51bd38f606c0b",
+      "upstream_url": "https://polyhaven.com/a/moon_rock_01"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_crust_normal.png",
+      "source_sha256": "3e21fad44fd838c32abf2918499853fcc2bdf9c712c23acef4ab58dbca6afdae",
+      "output": "Textures/extreme_crust_normal.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/moon_rock_01",
+      "provider": "Poly Haven",
+      "original_sha256": "0b58d5009e7b317698eaff224bcf01c912c11ffc52203a728940e5e46a7494e9",
+      "upstream_url": "https://polyhaven.com/a/moon_rock_01"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_crust_metallicsmooth.png",
+      "source_sha256": "545e977d901b0e319de16628412d3e62bd9fda2be55202bec4a232c31af50023",
+      "output": "Textures/extreme_crust_metallicsmooth.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/moon_rock_01",
+      "provider": "Poly Haven",
+      "original_sha256": "168cbef24f61a6602068d634f858a297bfa7b3675a43be6230e0daf2e8953cf9",
+      "upstream_url": "https://polyhaven.com/a/moon_rock_01"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_crust_occlusion.png",
+      "source_sha256": "794657abc2fb6f4692e1665e0f4ca22599e02707e0d4e04b7fe7c0e8207b6094",
+      "output": "Textures/extreme_crust_occlusion.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/moon_rock_01",
+      "provider": "Poly Haven",
+      "original_sha256": "168cbef24f61a6602068d634f858a297bfa7b3675a43be6230e0daf2e8953cf9",
+      "upstream_url": "https://polyhaven.com/a/moon_rock_01"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_snow_albedo.png",
+      "source_sha256": "889557c3ed32d0bc172a829c3f4276fe6d283cb9ffd86f5999708f1ddb6791c2",
+      "output": "Textures/glacier_snow_albedo.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/snow_02",
+      "provider": "Poly Haven",
+      "original_sha256": "523a4e69c90b96d787dd69b897f29a2b3761a017024405c60aa630d1e8e9009a",
+      "upstream_url": "https://polyhaven.com/a/snow_02"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_snow_normal.png",
+      "source_sha256": "b17e0f184cb3c2064d7ac5cfc636cb5e6835786495bbb08665afe0b7ff10b655",
+      "output": "Textures/glacier_snow_normal.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/snow_02",
+      "provider": "Poly Haven",
+      "original_sha256": "9495ec680616b8340e2cbecbd151bff84c690cfad4209e90cc98d2d0ba81f810",
+      "upstream_url": "https://polyhaven.com/a/snow_02"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_snow_metallicsmooth.png",
+      "source_sha256": "52198d00f3bf69b62a58f516ecbcb44187a8771a1718b60601d02ff35fc79081",
+      "output": "Textures/glacier_snow_metallicsmooth.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/snow_02",
+      "provider": "Poly Haven",
+      "original_sha256": "b6dea8039ac2a5beaed6fd41834fb55540cc76b492edd1d48ba2da2f30f1cb75",
+      "upstream_url": "https://polyhaven.com/a/snow_02"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_snow_occlusion.png",
+      "source_sha256": "45d9dce681bca859cd7c2584bd0985da7524812d9824e71e6ed41192a69b2b12",
+      "output": "Textures/glacier_snow_occlusion.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/snow_02",
+      "provider": "Poly Haven",
+      "original_sha256": "b6dea8039ac2a5beaed6fd41834fb55540cc76b492edd1d48ba2da2f30f1cb75",
+      "upstream_url": "https://polyhaven.com/a/snow_02"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_crust_albedo.png",
+      "source_sha256": "00acedffda1dabb73f340eff53b5864b4f25af4869680af1d04fa9b286294d0b",
+      "output": "Textures/glacier_crust_albedo.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/snow_03",
+      "provider": "Poly Haven",
+      "original_sha256": "1210d17f1395c030c33c1a2c6dc3f5e0e9edac4c4365d163fc9ebb52416cddc3",
+      "upstream_url": "https://polyhaven.com/a/snow_03"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_crust_normal.png",
+      "source_sha256": "6932972db479877d7b9183889d6692a4a0261d02260f42eb782e09b6395efa75",
+      "output": "Textures/glacier_crust_normal.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/snow_03",
+      "provider": "Poly Haven",
+      "original_sha256": "f26e3f11af257e6b46920e470299f69e24949e628a4b23059305a87842e9e8be",
+      "upstream_url": "https://polyhaven.com/a/snow_03"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_crust_metallicsmooth.png",
+      "source_sha256": "2106aa180176cdd0cc25d18ab43570fa2edc31e79ff59014dc8ef6534cc03c57",
+      "output": "Textures/glacier_crust_metallicsmooth.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/snow_03",
+      "provider": "Poly Haven",
+      "original_sha256": "9ccf8f9879d94e0239918cfebbe12611239303277118c71402723f9a195f3866",
+      "upstream_url": "https://polyhaven.com/a/snow_03"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_crust_occlusion.png",
+      "source_sha256": "45d9dce681bca859cd7c2584bd0985da7524812d9824e71e6ed41192a69b2b12",
+      "output": "Textures/glacier_crust_occlusion.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/snow_03",
+      "provider": "Poly Haven",
+      "original_sha256": "9ccf8f9879d94e0239918cfebbe12611239303277118c71402723f9a195f3866",
+      "upstream_url": "https://polyhaven.com/a/snow_03"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_strata_albedo.png",
+      "source_sha256": "b4861a561ad014ab2b0aa61c56b941771f3f7251231336a7b2e59dd68f4d1396",
+      "output": "Textures/glacier_strata_albedo.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/rock_wall_02",
+      "provider": "Poly Haven",
+      "original_sha256": "4f1d2f80c07e502f5a5ecb4e58388cbf7f4cb33f507e39d024a17ea6d24539b5",
+      "upstream_url": "https://polyhaven.com/a/rock_wall_02"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_strata_normal.png",
+      "source_sha256": "fb056c49e72f4e01865d3f00d8380549f9ac20f822421aa7180d8492588b4b7e",
+      "output": "Textures/glacier_strata_normal.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/rock_wall_02",
+      "provider": "Poly Haven",
+      "original_sha256": "81888d4950cb395cfba7e47691299470034a9e0d97e553957d21531e8720bb71",
+      "upstream_url": "https://polyhaven.com/a/rock_wall_02"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_strata_metallicsmooth.png",
+      "source_sha256": "d5fbd3248252f0b51108060942bb2c16869deeb78ee4a4189fd36cb29d4a6304",
+      "output": "Textures/glacier_strata_metallicsmooth.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/rock_wall_02",
+      "provider": "Poly Haven",
+      "original_sha256": "5887a7f43a228aae2378cc2afee92012ef6a9f90d08bc7dfc9b7e3f6df14b60e",
+      "upstream_url": "https://polyhaven.com/a/rock_wall_02"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_strata_occlusion.png",
+      "source_sha256": "45d9dce681bca859cd7c2584bd0985da7524812d9824e71e6ed41192a69b2b12",
+      "output": "Textures/glacier_strata_occlusion.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/rock_wall_02",
+      "provider": "Poly Haven",
+      "original_sha256": "5887a7f43a228aae2378cc2afee92012ef6a9f90d08bc7dfc9b7e3f6df14b60e",
+      "upstream_url": "https://polyhaven.com/a/rock_wall_02"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/volcanic_paving_albedo.png",
+      "source_sha256": "3fe871a3cbc5fc51513d8c1e874c8470d48f950d06b9124704870e2cfa43c1eb",
+      "output": "Textures/volcanic_paving_albedo.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/volcanic_rock_tiles",
+      "provider": "Poly Haven",
+      "original_sha256": "fc0de61673330dd57e9414332d9fe5da377aebafca24f560ceb9b29f3efec1d2",
+      "upstream_url": "https://polyhaven.com/a/volcanic_rock_tiles"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/volcanic_paving_normal.png",
+      "source_sha256": "41559168465f896928be24533325e10967e4ca357d65cd731b7bf70cd55afe31",
+      "output": "Textures/volcanic_paving_normal.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/volcanic_rock_tiles",
+      "provider": "Poly Haven",
+      "original_sha256": "190151819832bcb342d16c7913e82cf3e1fd5708d91404038dddae137ec69ec0",
+      "upstream_url": "https://polyhaven.com/a/volcanic_rock_tiles"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/volcanic_paving_metallicsmooth.png",
+      "source_sha256": "8164ba64870d044e5f061d11985e91e04218e529cdb2f3d986c702733dc7f9d4",
+      "output": "Textures/volcanic_paving_metallicsmooth.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/volcanic_rock_tiles",
+      "provider": "Poly Haven",
+      "original_sha256": "57428e726ee5e32ebf3904250e8faef640166ce54ae1efbf7c46e9fb17aa70d1",
+      "upstream_url": "https://polyhaven.com/a/volcanic_rock_tiles"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/volcanic_paving_occlusion.png",
+      "source_sha256": "45d9dce681bca859cd7c2584bd0985da7524812d9824e71e6ed41192a69b2b12",
+      "output": "Textures/volcanic_paving_occlusion.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/volcanic_rock_tiles",
+      "provider": "Poly Haven",
+      "original_sha256": "57428e726ee5e32ebf3904250e8faef640166ce54ae1efbf7c46e9fb17aa70d1",
+      "upstream_url": "https://polyhaven.com/a/volcanic_rock_tiles"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/volcanic_ashlar_albedo.png",
+      "source_sha256": "e1117f6441cb9889ca85b576d04796a6aa40bc82cd9b497809770563b7ee3259",
+      "output": "Textures/volcanic_ashlar_albedo.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/volcanic_herringbone_01",
+      "provider": "Poly Haven",
+      "original_sha256": "1808e385be9a806a9c3629f3ca85bc92963b9aae922338f2eeab934cfaf4dc15",
+      "upstream_url": "https://polyhaven.com/a/volcanic_herringbone_01"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/volcanic_ashlar_normal.png",
+      "source_sha256": "db0379c75b53256ef5c255309ffcd53d699c7adda986a8c0b6e5bf236baad67b",
+      "output": "Textures/volcanic_ashlar_normal.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/volcanic_herringbone_01",
+      "provider": "Poly Haven",
+      "original_sha256": "01e9b01f0168110b24b1ce036d9aeb7ee0658dc1540c8c3b8bd84411b9e78601",
+      "upstream_url": "https://polyhaven.com/a/volcanic_herringbone_01"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/volcanic_ashlar_metallicsmooth.png",
+      "source_sha256": "f81aab2a47f6272cacad5865e3b27857301868ac0a2fabd873086c3ccdf4bdf7",
+      "output": "Textures/volcanic_ashlar_metallicsmooth.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/volcanic_herringbone_01",
+      "provider": "Poly Haven",
+      "original_sha256": "18ce2a617c08a43213cd4fb85b4abc130f82510061fedeb570cf4186595b44bc",
+      "upstream_url": "https://polyhaven.com/a/volcanic_herringbone_01"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/volcanic_ashlar_occlusion.png",
+      "source_sha256": "45d9dce681bca859cd7c2584bd0985da7524812d9824e71e6ed41192a69b2b12",
+      "output": "Textures/volcanic_ashlar_occlusion.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/volcanic_herringbone_01",
+      "provider": "Poly Haven",
+      "original_sha256": "18ce2a617c08a43213cd4fb85b4abc130f82510061fedeb570cf4186595b44bc",
+      "upstream_url": "https://polyhaven.com/a/volcanic_herringbone_01"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sanctuary_ashlar_albedo.png",
+      "source_sha256": "a3c675116a82be909e2787e82c03ee7dea5daa3f122f35d47940b011be16fff0",
+      "output": "Textures/sanctuary_ashlar_albedo.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/medieval_blocks_06",
+      "provider": "Poly Haven",
+      "original_sha256": "9a5e2d9fd0279722de2266d7865428e475042edf891b5a3c6ee78032e337452d",
+      "upstream_url": "https://polyhaven.com/a/medieval_blocks_06"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sanctuary_ashlar_normal.png",
+      "source_sha256": "85b03612c21008dbf91b0c2ff26a4e631bfe6ed49fa29758a91f681461f6e6d3",
+      "output": "Textures/sanctuary_ashlar_normal.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/medieval_blocks_06",
+      "provider": "Poly Haven",
+      "original_sha256": "6e06e9411d04007cc40f53978568b858d151abc9b08adeb0fbd2b9619d3ca935",
+      "upstream_url": "https://polyhaven.com/a/medieval_blocks_06"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sanctuary_ashlar_metallicsmooth.png",
+      "source_sha256": "879a860809461d5077465e8bd820430271ed8f07d8e437da251c2701d9c51d2d",
+      "output": "Textures/sanctuary_ashlar_metallicsmooth.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/medieval_blocks_06",
+      "provider": "Poly Haven",
+      "original_sha256": "977ef816302c826037c3f016f361bd293e675a89114237d0ce1f7ca686c6f156",
+      "upstream_url": "https://polyhaven.com/a/medieval_blocks_06"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sanctuary_ashlar_occlusion.png",
+      "source_sha256": "45d9dce681bca859cd7c2584bd0985da7524812d9824e71e6ed41192a69b2b12",
+      "output": "Textures/sanctuary_ashlar_occlusion.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/medieval_blocks_06",
+      "provider": "Poly Haven",
+      "original_sha256": "977ef816302c826037c3f016f361bd293e675a89114237d0ce1f7ca686c6f156",
+      "upstream_url": "https://polyhaven.com/a/medieval_blocks_06"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sanctuary_recess_albedo.png",
+      "source_sha256": "a987effb8884e5dba51a31be09038d122bcff3ae27d39a0059e9f2252880a3b9",
+      "output": "Textures/sanctuary_recess_albedo.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/castle_brick_broken_06",
+      "provider": "Poly Haven",
+      "original_sha256": "316405f7a082508efc8876bb16f250c93eda76f24cc8866769fcf5374a0aa590",
+      "upstream_url": "https://polyhaven.com/a/castle_brick_broken_06"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sanctuary_recess_normal.png",
+      "source_sha256": "fc592d0a075ac61efbdde8c5bea4de5410ff9734466de97732417fa59dc85d45",
+      "output": "Textures/sanctuary_recess_normal.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/castle_brick_broken_06",
+      "provider": "Poly Haven",
+      "original_sha256": "a246133eac342ad2f354a7c0313807c3e831e7bfa4b7c830fe1a17fa1b4ad9f5",
+      "upstream_url": "https://polyhaven.com/a/castle_brick_broken_06"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sanctuary_recess_metallicsmooth.png",
+      "source_sha256": "68cbbd4dcb41e900d17ddf66b6ac2ca9214bbad86c925b75eba75c397d979a69",
+      "output": "Textures/sanctuary_recess_metallicsmooth.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/castle_brick_broken_06",
+      "provider": "Poly Haven",
+      "original_sha256": "ab02992035992239c2a7efa361780d8a8998b147f942e8488e78df1f319d0e30",
+      "upstream_url": "https://polyhaven.com/a/castle_brick_broken_06"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sanctuary_recess_occlusion.png",
+      "source_sha256": "45d9dce681bca859cd7c2584bd0985da7524812d9824e71e6ed41192a69b2b12",
+      "output": "Textures/sanctuary_recess_occlusion.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/castle_brick_broken_06",
+      "provider": "Poly Haven",
+      "original_sha256": "ab02992035992239c2a7efa361780d8a8998b147f942e8488e78df1f319d0e30",
+      "upstream_url": "https://polyhaven.com/a/castle_brick_broken_06"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sanctuary_paving_albedo.png",
+      "source_sha256": "f705b0860d239e83ca4259144b2e9262b5b38eca6143d94687fdcc8ad92ef6cd",
+      "output": "Textures/sanctuary_paving_albedo.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/slate_floor_03",
+      "provider": "Poly Haven",
+      "original_sha256": "9d2394a0d382e0570ea080dc810c0a15984c5494dc0fe03e4eddefd3cc49cffc",
+      "upstream_url": "https://polyhaven.com/a/slate_floor_03"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sanctuary_paving_normal.png",
+      "source_sha256": "342e6e0483857c6def7e21afeab905afc278db724e4ad8c93cd8bd8a9469d75b",
+      "output": "Textures/sanctuary_paving_normal.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/slate_floor_03",
+      "provider": "Poly Haven",
+      "original_sha256": "cc597fe055d8c6f38f456bda3574ca191d107c6f39819d62d852dc01b5f365f4",
+      "upstream_url": "https://polyhaven.com/a/slate_floor_03"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sanctuary_paving_metallicsmooth.png",
+      "source_sha256": "cfb65de3a33c9cd66273c6e5d6d7e24ee8d9d11a705222c2e9c1c8d7741335d5",
+      "output": "Textures/sanctuary_paving_metallicsmooth.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/slate_floor_03",
+      "provider": "Poly Haven",
+      "original_sha256": "1eafa9f3b48b2913f450401f1494afdac8e4fa1412ca6de9241d1c3dea0c7d58",
+      "upstream_url": "https://polyhaven.com/a/slate_floor_03"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sanctuary_paving_occlusion.png",
+      "source_sha256": "45d9dce681bca859cd7c2584bd0985da7524812d9824e71e6ed41192a69b2b12",
+      "output": "Textures/sanctuary_paving_occlusion.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/slate_floor_03",
+      "provider": "Poly Haven",
+      "original_sha256": "1eafa9f3b48b2913f450401f1494afdac8e4fa1412ca6de9241d1c3dea0c7d58",
+      "upstream_url": "https://polyhaven.com/a/slate_floor_03"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sky_extreme_volcano.png",
+      "source_sha256": "1feacf6656df09508c456ce835e6056c5c6383239a5cde1a708a877fe98066d6",
+      "output": "Textures/sky_extreme_volcano.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven | https://polyhaven.com/a/wasteland_clouds_puresky",
+      "provider": "Poly Haven",
+      "original_sha256": "67a239fff8c418514d9a709587130c9927ea66caa8671035bc99cdec826f2d19",
+      "upstream_url": "https://polyhaven.com/a/wasteland_clouds_puresky"
+    },
+    {
+      "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sky_extreme_sanctuary.png",
+      "source_sha256": "2243c03629d65b05039fc96dfd1b4f72c61b121cc33e1743740576c15c206c08",
+      "output": "Textures/sky_extreme_sanctuary.png",
       "license": "CC0-1.0",
       "origin": "Poly Haven | https://polyhaven.com/a/wasteland_clouds_puresky",
       "provider": "Poly Haven",

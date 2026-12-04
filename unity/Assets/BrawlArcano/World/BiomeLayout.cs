@@ -23,6 +23,19 @@ namespace BrawlArcano.World {
                     Pier("sky_gate_"+i+"_r",v*32.1f-t*3.18f,4.8f,.82f);
                 }
             }
+            void Portal(string id,string kind,float x,float z,float w,float d,float height,float yaw)=>pieces.Add(new StructureSpec{
+                id=id,kind=kind,shape="box",x=x,z=z,w=w,d=d,h=height,ry=yaw,hp=360});
+            if(spec.id=="glacier"){
+                Portal("glacier_sanctuary","glacier_portal",-7.1f,0,5.3f,1.65f,7.25f,Mathf.PI*.5f);
+            }else if(spec.id=="volcano"){
+                Portal("volcano_sanctuary","volcano_portal",0,-20.8f,9.1f,2.5f,9.5f,0);
+                Pier("volcano_wing_l",new Vector3(-6.2f,0,-20.2f),5.5f,1.16f);
+                Pier("volcano_wing_r",new Vector3(6.2f,0,-20.2f),5.5f,1.16f);
+            }else if(spec.id=="traps"){
+                Portal("traps_sanctuary","sanctuary_portal",0,-25.2f,9.4f,2.2f,10.2f,0);
+                Pier("traps_wing_l",new Vector3(-6.6f,0,-24.1f),6.8f,1.24f);
+                Pier("traps_wing_r",new Vector3(6.6f,0,-24.1f),6.8f,1.24f);
+            }
             spec.structures=pieces.ToArray();
         }
     }

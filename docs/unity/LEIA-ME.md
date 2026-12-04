@@ -4,9 +4,9 @@
 ## O que foi implementado
 - Unity 6.3 LTS, URP, Input System, C#, ScriptableObjects, prefab/cena nativos via Editor Builder.
 - Núcleo de combate que reutiliza o JSON canônico, 24 feitiços, 8 elementos, 3 grimórios e 3 rituais; treino offline FFA de quatro familiares, dano/efeitos elementais, destructibility, física e HUD artístico.
-- Seis arenas acessíveis no treino e capturáveis; Cidadela, Floresta e Ruínas no Céu receberam passagens de produção visual, terreno físico e destruição. Arquitetura, rig e macros do jogo preservados.
+- Seis arenas acessíveis no treino e capturáveis; Todos os seis mapas receberam passagens de produção visual, terreno físico e destruição; lava e obeliscos são simulados pela autoridade local. Arquitetura, rig e macros do jogo preservados.
 - Reuso do servidor Colyseus e SDK C# reais, com schema gerado e teste ponta a ponta de transporte. O próximo trabalho é conectar a apresentação Unity à sala online.
-- Asset pipeline automatizado: 43 GLBs convertidos para FBX com Blender, 8 derivados de alvenaria e 2 módulos arquitetônicos inéditos em quatro estágios, 1 selo procedural, 348 entradas validadas (140 modelos; 84 adaptados de bibliotecas CC0), PBR, arte e áudio próprios.
+- Asset pipeline automatizado: 43 GLBs convertidos para FBX com Blender, 8 derivados de alvenaria e 2 módulos arquitetônicos inéditos em quatro estágios, 1 selo procedural, 408 entradas validadas (150 modelos; 88 adaptados de bibliotecas CC0), PBR, arte e áudio próprios.
 - Unity Editor, Hub, CLI e Pipeline/MCP oficiais instalados/configurados na nuvem, sem serviços pagos. Unity Personal ativada com autorização do usuário; Builder, testes nativos, player Linux e capturas gráficas executados de verdade.
 - Nova Cidadela: 120 setores de terreno variável procedurais, quatro degraus reais e 228 colocações de biblioteca adaptada, colapso físico, muralhas/portais, danos graduais, VFX elementais, material CC0 adaptado e pranchas de direção artística. Observatório autoral em quatro grupos de dano, coroa cristalina emissiva, cantaria PBR e quatro compassos integrados ao terreno.
 
@@ -17,6 +17,7 @@
 - [Direção artística, pesquisa de recursos gratuitos e nova Cidadela](CITADEL_ART_DIRECTION.md)
 - [Terceira passagem: observatório e revisão real dos oito elementos](HERO_OBSERVATORY.md)
 - [Produção da Floresta, Ruínas no Céu e biblioteca de biomas](BIOME_ART.md)
+- [Geleira, Vulcão e Santuário: arte e regras dos perigos](EXTREME_BIOMES.md)
 - [Critérios de fidelidade para os seis mapas](FIDELITY_TARGETS.md)
 - [Relatório de testes, capturas Blender, Unity e limitações](VALIDATION.md)
 - [Inventário de assets e proveniência](asset_inventory.json)

@@ -18,11 +18,11 @@
 | Arena | Elementos da referência indispensáveis | Estado |
 |---|---|---|
 | Cidadela | Observatório astronômico com fachada monumental dourada, coroa com cristal turquesa, estátuas e arcadas; piso de pedra roxa/âmbar, juntas naturais, inlay astral, degradação real, escarpas e raízes, pôr do sol. | Iterações reais de terreno, kitbash e hero; refinar estatuária, vegetação/grandes patamares, escala da arquitetura e silhueta. |
-| Geleira Partida | Montanhas nevadas, gelo estratificado, fendas reais entre plataformas, arcos partidos com cristal azul, neve sobre pedra e luz fria solar. | Acessível no treino e com céu/neve próprios; geometria, materiais e perigos específicos pendentes. |
-| Templo Vulcânico | Rocha basáltica irregular, falhas incandescentes e lava, templo/portal monumental em bronze escuro, tochas/brasas, montanhas e cinzas. | Acessível com céu vermelho e brasas; geologia, lava, perigos e arquitetura pendentes. |
+| Geleira Partida | Montanhas nevadas, gelo estratificado, fendas reais entre plataformas, arcos partidos com cristal azul, neve sobre pedra e luz fria solar. | Primeira passagem real: placas setorizadas, fendas, montanhas, portais partidos e gelo estratificado. Refinar detalhe das escarpas e realismo de neve. |
+| Templo Vulcânico | Rocha basáltica irregular, falhas incandescentes e lava, templo/portal monumental em bronze escuro, tochas/brasas, montanhas e cinzas. | Primeira passagem real: basalto setorizado, lava recortada e funcional, portal, braziers, caldeira e monte ativo. Refinar narrativa das ruínas e magma. |
 | Ruínas no Céu | Plataformas antigas separadas, rampas/escadas onde a física permite, pontes móveis, pilares e arcos em terraço solar, gramíneas, nuvens embaixo. | Primeira passagem real com plataformas móveis setorizadas, arcos sustentados e fundações; continuar ornamentos, nuvens, material e escala. |
 | Floresta Arcana | Uma grande árvore/raízes estruturantes e vegetação em níveis, ruínas de musgo, copa, luz filtrada, pedra e solo natural, partículas/fireflies e cristais. | Primeira passagem real com setorização, árvores de biblioteca adaptadas, ruína, ambiente e vegetação; continuar volume e refinamento material. |
-| Santuário das Armadilhas | Claustro sombrio, obeliscos/portal roxo, piso de cantaria com desenho de armadilhas legível, lâmpadas/névoa/torres, contraste âmbar-violeta. | Acessível com céu noturno e motes; geometria e armadilhas pendentes. |
+| Santuário das Armadilhas | Claustro sombrio, obeliscos/portal roxo, piso de cantaria com desenho de armadilhas legível, lâmpadas/névoa/torres, contraste âmbar-violeta. | Primeira passagem real: claustro, portal ogival, lua, piso e oito obeliscos funcionais com aviso. Refinar ornamentação e contraste. |
 
 Prancha: [seis mapas](../reference/six-arena-mood-sheet.png), [construção](../reference/citadel-construction-sheet.png), [chão](../reference/citadel-ground-production-sheet.png).
 

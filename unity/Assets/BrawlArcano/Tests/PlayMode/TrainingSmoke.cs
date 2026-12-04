@@ -167,6 +167,48 @@ public sealed class TrainingSmoke {
         tile.Restore();Assert.That(tile.collision.enabled,Is.True);
         s.BackToLobby();yield return null;
     }
+    [UnityTest] public IEnumerator GlacierHasRealPassagesAndDestructibleIce(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;s.SelectArena("glacier");
+        s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);yield return new WaitForFixedUpdate();
+        foreach(var f in s.Arena.Spec.floors)Assert.That(s.Arena.TryFloor(f.x,f.z,s.Clock,out _),Is.True,"All ten original floes and rotated passages have physical centers");
+        var fgap=new Vector2(0,0);bool gapFound=false;
+        for(int x=-25;x<=25&&!gapFound;x+=2)for(int z=-25;z<=25;z+=2)if(x*x+z*z<24*24&&!ArenaMath.TryFloor(s.Arena.Spec,x,z,0,out _)){
+            fgap=new Vector2(x,z);gapFound=true;break;}
+        Assert.That(gapFound,Is.True);Assert.That(s.Arena.TryFloor(fgap.x,fgap.y,s.Clock,out _),Is.False);
+        var tile=s.Arena.terrain.First(t=>!t.reinforced&&t.Contains(t.WorldCenter.x,t.WorldCenter.y)&&s.Arena.terrain.All(o=>o==t||!o.Contains(t.WorldCenter.x,t.WorldCenter.y)));
+        var p=tile.WorldCenter;Assert.That(s.Arena.TryFloor(p.x,p.y,s.Clock,out _),Is.True);tile.Damage(200,s.Clock);Physics.SyncTransforms();
+        Assert.That(s.Arena.TryFloor(p.x,p.y,s.Clock,out _),Is.False);tile.Restore();
+        var gate=s.Arena.structures.Single(st=>st.spec.id=="glacier_sanctuary");
+        s.Magic.DamageStructure(gate,gate.Hp*.4f,s.catalog.Spell("fire"),s.Local,s.Clock);Assert.That(gate.top.gameObject.activeSelf,Is.False);
+        s.BackToLobby();yield return null;
+    }
+    [UnityTest] public IEnumerator VolcanicLavaBurnsAndJumpingAvoidsIt(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;s.SelectArena("volcano");
+        s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);yield return new WaitForFixedUpdate();
+        var h=s.Arena.Spec.hazards[0];Assert.That(s.Arena.TryFloor(h.x,h.z,s.Clock,out var y),Is.True);
+        s.Local.Respawn(new Vector3(h.x,y+.08f,h.z));var st=s.Local.State;float hp=st.Hp;
+        s.MapMechanics.Tick(30);Assert.That(st.Burn,Is.EqualTo(h.burn).Within(.01f));Assert.That(st.BurnBy,Is.Empty);
+        st.Tick(30.5f,.5f);Assert.That(st.Hp,Is.EqualTo(hp-h.dps*.5f).Within(.03f));
+        st.Soak();s.Local.Respawn(new Vector3(h.x,y+1.25f,h.z));s.MapMechanics.Tick(31);Assert.That(st.Burn,Is.Zero);
+        s.BackToLobby();yield return null;
+    }
+    [UnityTest] public IEnumerator ObeliskWarningAndNeutralIceNova(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;s.SelectArena("traps");
+        s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);yield return new WaitForFixedUpdate();
+        var ob=s.Arena.structures.Single(st=>st.spec.id=="s4");var view=ob.GetComponent<TrapObeliskView>();
+        var edge=view.seal.GetPosition(0)-ob.transform.position;edge.y=0;
+        Assert.That(edge.magnitude,Is.EqualTo(s.catalog.Spell("ice_nova").spec.aoe).Within(.03f),"Telegraph radius matches actual neutral nova area");
+        var p=ob.transform.position+Vector3.right*2.7f;Assert.That(s.Arena.TryFloor(p.x,p.z,s.Clock,out var y),Is.True);
+        s.Local.Respawn(new Vector3(p.x,y+.08f,p.z));Physics.SyncTransforms();float hp=s.Local.State.Hp;
+        s.MapMechanics.Tick(100);Assert.That(view.Armed,Is.True);Assert.That(s.MapMechanics.ArmedCount,Is.GreaterThan(0));
+        s.MapMechanics.Tick(100.5f);Assert.That(view.Armed,Is.True);Assert.That(s.MapMechanics.Fired,Is.Zero);
+        s.MapMechanics.Tick(101);Assert.That(view.Armed,Is.False);Assert.That(s.MapMechanics.Fired,Is.GreaterThan(0));
+        Assert.That(s.Local.State.Hp,Is.LessThan(hp));Assert.That(s.Local.State.LastAttacker,Is.Empty);
+        s.BackToLobby();yield return null;
+    }
     [UnityTest] public IEnumerator ObservatoryCrownAndInlayFollowDestruction(){
         yield return SceneManager.LoadSceneAsync("Training");yield return null;
         var session=Object.FindAnyObjectByType<TrainingSession>();

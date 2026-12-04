@@ -80,6 +80,12 @@ namespace BrawlArcano.Core
         }
         public void Tag(string by,float now,string kind=""){if(!string.IsNullOrEmpty(by)&&by!=Id){LastAttacker=by;LastAttackTime=now;if(!string.IsNullOrEmpty(kind))LastAttackKind=kind;}}
         public void Soak(){Wet=rules.wetTime;Extinguish();}
+        /// <summary>Canonical lava keeps the existing burn refreshed. It never
+        /// creates a player attacker or bypasses shielding and the fixed tick cadence.</summary>
+        public void ApplyEnvironmentalBurn(float dps,float duration){
+            if(!Alive||dps<=0||duration<=0)return;
+            Burn=Math.Max(Burn,duration);burnDps=Math.Max(burnDps,dps);BurnBy="";burnKind="lava";
+        }
         void Extinguish(){Burn=burnDps=burnAccumulator=0;BurnBy="";}
         public void ClearSlow(){Slow=0;SlowMultiplier=1;SlowKind="";}
         public void ApplySlow(float mult,float time,string kind)

@@ -24,7 +24,7 @@ namespace BrawlArcano.Gameplay {
         readonly List<ArcaneActor> actors=new List<ArcaneActor>();
         readonly float[] nextBotCast=new float[4];
         readonly RaycastHit[] aimHits=new RaycastHit[64];
-        ArcaneInput input;ArenaRuntime arena;ArcaneActor local;SpellCombat magic;RitualController ritual;
+        ArcaneInput input;ArenaRuntime arena;ArcaneActor local;SpellCombat magic;RitualController ritual;MapMechanics mapMechanics;
         float clock,remaining;int selected;bool jumpQueued,dashQueued,ritualQueued,castHeld;
         Vector2 movement;
         public bool Playing{get;private set;}
@@ -41,6 +41,7 @@ namespace BrawlArcano.Gameplay {
         public string Winner{get;private set;}
         public SpellAsset SelectedSpell=>local?catalog.Spell(local.Loadout[selected]):null;
         public SpellCombat Magic=>magic;
+        public MapMechanics MapMechanics=>mapMechanics;
         float previewAngle,stepDistance;bool localWasGrounded;int stepIndex;
         void Start(){
             if(!catalog||!art||!actorPrefab||!cameraRig||!hud||!effects||!atmosphere)throw new InvalidOperationException("Run Brawl Arcano > Build Foundation before play.");
@@ -93,16 +94,16 @@ namespace BrawlArcano.Gameplay {
                 actors.Add(a);nextBotCast[i]=1+i*.3f;
             }
             local=actors[0];stepDistance=0;localWasGrounded=false;cameraRig.Initialize(local,art);
-            magic=new SpellCombat(catalog,art,arena,effects,actors);ritual=new RitualController(arena,effects,magic,catalog,atmosphere,actors);
+            magic=new SpellCombat(catalog,art,arena,effects,actors);ritual=new RitualController(arena,effects,magic,catalog,atmosphere,actors);mapMechanics=new MapMechanics(arena,catalog,magic,effects,actors);
             magic.CastConfirmed+=(a,s)=>{if(a==local)cameraRig.Kick();};
             magic.ImpactConfirmed+=(a,p,id)=>{if(local&&local.State.Alive)cameraRig.Shake(Mathf.Clamp01(1-Vector3.Distance(local.Center,p)/12)*.28f);};
             hud.ShowGame();Pointer(true);
         }
         public void StopMatch(){
             Playing=false;castHeld=jumpQueued=dashQueued=ritualQueued=false;movement=Vector2.zero;
-            ritual?.Clear();magic?.Reset();effects?.ResetEffects();FamiliarRagdoll.Clear();
+            ritual?.Clear();magic?.Reset();mapMechanics?.Clear();effects?.ResetEffects();FamiliarRagdoll.Clear();
             foreach(var a in actors)if(a){a.Controller.enabled=false;Destroy(a.gameObject);}actors.Clear();
-            local=null;magic=null;ritual=null;
+            local=null;magic=null;ritual=null;mapMechanics=null;
             cameraRig?.ClearActor();
             Pointer(false);
         }
@@ -166,7 +167,7 @@ namespace BrawlArcano.Gameplay {
                 if(a.transform.position.y<arena.Spec.killY)a.State.Eliminate();
             }
             jumpQueued=dashQueued=ritualQueued=false;
-            Physics.SyncTransforms();magic.Tick(clock,dt);
+            Physics.SyncTransforms();mapMechanics?.Tick(clock);magic.Tick(clock,dt);
             foreach(var a in actors)if(!a.State.Alive&&!a.DeathPresented)Death(a);
             foreach(var a in actors)if(a.State.Kills>=10){Finish(a.DisplayName);return;}
             if(remaining<=0){
@@ -185,6 +186,10 @@ namespace BrawlArcano.Gameplay {
             var wish=f*(dist>11?1:dist<5?-.6f:0)+lateral*Mathf.Sin(clock*.8f+a.Slot*3)*.65f;
             bool jump=false;
             var avoid=ritual.Avoid(a.transform.position,a);wish+=avoid;
+            if(arena.Spec.hazards!=null)foreach(var h in arena.Spec.hazards){
+                var away=a.transform.position-new Vector3(h.x,a.transform.position.y,h.z);float d=away.magnitude;
+                if(d<h.r+1.85f&&d>.05f)wish+=away/d*(1.25f-Mathf.Clamp01((d-h.r)/1.85f)*.7f);
+            }
             var test=a.transform.position+wish.normalized*3.0f;
             if(!arena.TryFloor(test.x,test.z,clock,out _))wish=-new Vector3(a.transform.position.x,0,a.transform.position.z).normalized;
             if(Physics.Raycast(a.Center,wish.normalized,out var obstruction,1.8f)&&obstruction.collider.GetComponentInParent<StructureView>()){
@@ -225,7 +230,7 @@ namespace BrawlArcano.Gameplay {
             a.Respawn(best);if(a==local)cameraRig.ResetLook();
         }
         void Finish(string winner){
-            Playing=false;Finished=true;Winner=winner;ritual.Clear();magic.Reset();Pointer(false);hud.ShowResult(winner);
+            Playing=false;Finished=true;Winner=winner;ritual.Clear();magic.Reset();mapMechanics?.Clear();Pointer(false);hud.ShowResult(winner);
         }
         void OnDestroy(){input?.Dispose();Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}
     }

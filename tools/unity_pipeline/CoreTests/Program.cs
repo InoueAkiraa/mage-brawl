@@ -31,6 +31,9 @@ static class Program
         var ice=GameData.Spell(book,"ice");var light=GameData.Spell(book,"light");
         CombatState Actor(string id,int team)=>new CombatState(id,team,book.player,book.combat,book.spells.Select(s=>s.id));
         var a1=Actor("a",1);var rival=Actor("b",2);var ally=Actor("c",1);
+        var lava=Actor("lava-test",1);lava.ApplyEnvironmentalBurn(12,1.5f);
+        Near(lava.Burn,1.5f,"lava refresh");lava.Tick(.5f,.5f);Near(lava.Hp,book.player.maxHp-6,"lava half second damage");
+        Assert(lava.BurnBy==""&&lava.LastAttacker=="","neutral lava ownership");lava.Soak();Near(lava.Burn,0,"water extinguishes lava burn");
         Assert(!a1.IsEnemy(ally)&&a1.IsEnemy(rival),"team rules");
         Assert(a1.TryCast(fire,1),"cast");Near(a1.Mana,100-fire.cost,"mana");
         Assert(a1.CanCast(water,1.1f)==CastRejection.Recovery,"global recovery");

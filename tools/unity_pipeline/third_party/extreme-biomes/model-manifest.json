@@ -1,0 +1,78 @@
+[
+  {
+    "key": "lib_extreme_namaqualand_cliff_01",
+    "file": "Models/lib_extreme_namaqualand_cliff_01.fbx",
+    "sha256": "966bd9f6f662559a8a1125abd682909d0da9c9567d828b8ef3ae8b1d9a5f7ca6",
+    "source": "https://polyhaven.com/a/namaqualand_cliff_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "ExtremeCliff",
+    "source_triangles": 94369,
+    "triangles": 4300,
+    "dimensions_m": [
+      8.27904,
+      4.39013,
+      4.96106
+    ],
+    "uv": true,
+    "normals_finite": true,
+    "degenerate_triangles": 0
+  },
+  {
+    "key": "lib_extreme_rock_face_01",
+    "file": "Models/lib_extreme_rock_face_01.fbx",
+    "sha256": "e9bf592245300735bebde89f4a272b481ac399ce450f179051c8a9854428393b",
+    "source": "https://polyhaven.com/a/rock_face_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "ExtremeFace",
+    "source_triangles": 20174,
+    "triangles": 3598,
+    "dimensions_m": [
+      4.95351,
+      3.8273,
+      3.56405
+    ],
+    "uv": true,
+    "normals_finite": true,
+    "degenerate_triangles": 0
+  },
+  {
+    "key": "lib_extreme_rock_09",
+    "file": "Models/lib_extreme_rock_09.fbx",
+    "sha256": "15d899ed8c03fe71039641871eab4e7f769634885d2d2740751dd876c496d4e3",
+    "source": "https://polyhaven.com/a/rock_09",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "ExtremeBoulder",
+    "source_triangles": 12416,
+    "triangles": 1800,
+    "dimensions_m": [
+      0.07401,
+      0.14462,
+      0.03287
+    ],
+    "uv": true,
+    "normals_finite": true,
+    "degenerate_triangles": 0
+  },
+  {
+    "key": "lib_extreme_moon_rock_01",
+    "file": "Models/lib_extreme_moon_rock_01.fbx",
+    "sha256": "b443e00a0605e78a947ae70b82ba54d962660046591c7135a4748493ca76fe9b",
+    "source": "https://polyhaven.com/a/moon_rock_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "material": "ExtremeCrust",
+    "source_triangles": 18668,
+    "triangles": 1600,
+    "dimensions_m": [
+      0.21227,
+      0.1117,
+      0.07525
+    ],
+    "uv": true,
+    "normals_finite": true,
+    "degenerate_triangles": 0
+  }
+]

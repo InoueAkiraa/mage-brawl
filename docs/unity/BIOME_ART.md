@@ -1,5 +1,7 @@
 # Floresta Arcana e Ruínas no Céu — produção de ambiente
 
+> A passagem posterior das três arenas restantes está em [EXTREME_BIOMES.md](EXTREME_BIOMES.md); os números e capturas desta página são históricos.
+
 Referência de produção: [prancha dos seis mapas](../reference/six-arena-mood-sheet.png), [matriz de fidelidade](FIDELITY_TARGETS.md). Nesta passagem a prioridade foi tornar todos os seis mapas acessíveis e criar duas identidades de ambiente independentes, com geometria e física de terreno reais.
 
 ## Biblioteca adicional

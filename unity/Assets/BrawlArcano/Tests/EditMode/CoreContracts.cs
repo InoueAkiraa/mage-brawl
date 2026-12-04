@@ -19,7 +19,7 @@ public sealed class CoreContracts {
         Assert.That(citadel.terraces.Length,Is.EqualTo(4));
         Assert.That(citadel.libraryPlacements,Is.GreaterThan(100));
         var art=AssetDatabase.LoadAssetAtPath<BrawlArcano.Art.ArtCatalog>(ProjectBuilder.Baked+"Data/ArtCatalog.asset");
-        Assert.That(art.models.Count(m=>m.key.StartsWith("lib_")),Is.EqualTo(84));
+        Assert.That(art.models.Count(m=>m.key.StartsWith("lib_")),Is.EqualTo(88));
         Assert.That(art.Model("hero_observatory"),Is.Not.Null);
         Assert.That(art.Model("hero_orrery"),Is.Not.Null);
         var hero=citadel.structures.First(s=>s.spec.kind=="tower");
@@ -46,6 +46,17 @@ public sealed class CoreContracts {
         Assert.That(sky.GetComponentsInChildren<LinkedArch>().Length,Is.EqualTo(5));
         var art=AssetDatabase.LoadAssetAtPath<BrawlArcano.Art.ArtCatalog>(ProjectBuilder.Baked+"Data/ArtCatalog.asset");
         Assert.That(art.skyDay&&art.skyForest&&art.skyNight&&art.skyStorm,Is.True);
+    }
+    [Test] public void ExtremeBiomePrefabContracts(){
+        var c=Load();var glacier=c.Arena("glacier").prefab.GetComponent<ArenaRuntime>();var volcano=c.Arena("volcano").prefab.GetComponent<ArenaRuntime>();var traps=c.Arena("traps").prefab.GetComponent<ArenaRuntime>();
+        Assert.That(glacier.structures.Count(s=>s.spec.id.StartsWith("s")),Is.EqualTo(12));Assert.That(glacier.terrain.Length,Is.GreaterThan(30));
+        Assert.That(glacier.terrain.All(t=>t.localCoordinates),Is.True);
+        Assert.That(glacier.structures.Single(s=>s.spec.id=="glacier_sanctuary").HasStages,Is.True);
+        Assert.That(volcano.structures.Count(s=>s.spec.id.StartsWith("s")),Is.EqualTo(18));Assert.That(volcano.terrain.Any(t=>t.stages[0].subMeshCount==8&&t.stages[0].GetIndexCount(7)>0),Is.True);
+        Assert.That(volcano.structures.Single(s=>s.spec.id=="volcano_sanctuary").HasStages,Is.True);
+        Assert.That(traps.structures.Count(s=>s.spec.id.StartsWith("s")),Is.EqualTo(18));Assert.That(traps.GetComponentsInChildren<TrapObeliskView>().Length,Is.EqualTo(8));
+        Assert.That(traps.structures.Single(s=>s.spec.id=="traps_sanctuary").HasStages,Is.True);
+        foreach(var st in traps.structures.Where(s=>s.spec.@fixed))Assert.That(traps.terrain.Any(t=>t.reinforced&&t.Contains(st.spec.x,st.spec.z)),Is.True);
     }
     [Test] public void ReactionsAndGlobalRecovery(){
         var c=Load();Assert.That(c,Is.Not.Null);var p=new CombatState("a",1,c.player,c.combat,c.presets[0].spells);

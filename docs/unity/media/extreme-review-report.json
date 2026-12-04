@@ -1,0 +1,93 @@
+{
+  "captures": [
+    {
+      "mode": "reference",
+      "arena": "glacier",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 24,
+      "medianMs": 151.00027465820312,
+      "p90Ms": 172.3796844482422,
+      "p99Ms": 427.58624267578125,
+      "screenshot": "extreme-glacier-reference.webp"
+    },
+    {
+      "mode": "overview",
+      "arena": "glacier",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 24,
+      "medianMs": 155.8033447265625,
+      "p90Ms": 173.42539978027344,
+      "p99Ms": 272.97454833984375,
+      "screenshot": "extreme-glacier-overview.webp"
+    },
+    {
+      "mode": "reference",
+      "arena": "volcano",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 24,
+      "medianMs": 156.80043029785156,
+      "p90Ms": 164.45794677734375,
+      "p99Ms": 245.37881469726562,
+      "screenshot": "extreme-volcano-reference.webp"
+    },
+    {
+      "mode": "overview",
+      "arena": "volcano",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 24,
+      "medianMs": 144.10018920898438,
+      "p90Ms": 155.82798767089844,
+      "p99Ms": 168.28944396972656,
+      "screenshot": "extreme-volcano-overview.webp"
+    },
+    {
+      "mode": "reference",
+      "arena": "traps",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 24,
+      "medianMs": 130.7086944580078,
+      "p90Ms": 147.93240356445312,
+      "p99Ms": 154.45584106445312,
+      "screenshot": "extreme-traps-reference.webp"
+    },
+    {
+      "mode": "overview",
+      "arena": "traps",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 24,
+      "medianMs": 127.4024429321289,
+      "p90Ms": 147.58102416992188,
+      "p99Ms": 153.91795349121094,
+      "screenshot": "extreme-traps-overview.webp"
+    }
+  ],
+  "trap": {
+    "arena": "traps",
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "spell": "ice_nova",
+    "charged": true,
+    "neutralImpact": true,
+    "screenshots": [
+      "extreme-trap-warning.webp",
+      "extreme-trap-warning-impact.webp"
+    ]
+  }
+}
