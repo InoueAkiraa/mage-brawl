@@ -3,11 +3,11 @@
 **Experimental migration, independent of the production Godot client.**
 Unity 6.3 LTS `6000.3.30f1` · URP 17.3 · C# · Input System · Blender · existing Colyseus 0.18 room.
 
-This directory is the authored Unity project. The current Godot game in `client/`, its balance/map JSON and `server/` are the functional reference. No files are moved or removed. Unity Editor 6.3.30f1, Hub 4.0.2 and official CLI 1.0.1 are already installed in the current Cloud; Unity Personal was activated in Cloud with the user’s permission; native Unity tests and a Linux desktop player were built and rendered. The first playable target is an **offline Citadel FFA training match** with four familiars, a pre-match grimoire (24 spells / 8 families / 3 presets), ring-outs, progressive destructible masonry, physical holes in uneven stone terrain, concept-inspired observatory wings, four physically walkable terrace steps, a curated CC0 environment library, eight elemental VFX families and rituals. Unity online **transport** is implemented separately, but the online presentation/room flow is not connected to this training scene yet.
+This directory is the authored Unity project. The current Godot game in `client/`, its balance/map JSON and `server/` are the functional reference. No files are moved or removed. Unity Editor 6.3.30f1, Hub 4.0.2 and official CLI 1.0.1 are already installed in the current Cloud; Unity Personal was activated in Cloud with the user’s permission; native Unity tests and a Linux desktop player were built and rendered. The first playable target is an **offline Citadel FFA training match** with four familiars, a pre-match grimoire (24 spells / 8 families / 3 presets), ring-outs, progressive destructible masonry, physical holes in uneven stone terrain, concept-led observatory, animated crystal crown, mineral paving and sector-clipped ritual inlays, four physically walkable terrace steps, a curated CC0 environment library, eight elemental VFX families and rituals. Unity online **transport** is implemented separately, but the online presentation/room flow is not connected to this training scene yet.
 
 ## Start locally
 
-Install Unity Hub and **Unity 6.3 LTS 6000.3.30f1** (desktop target module for your platform), and activate an eligible Unity license. Install [Blender](https://www.blender.org/download/) 4.3+ and Python 3.11+ with Pillow. From the repository root:
+Install Unity Hub and **Unity 6.3 LTS 6000.3.30f1** (desktop target module for your platform), and activate an eligible Unity license. Install [Blender](https://www.blender.org/download/) 4.3+ and Python 3.11+ with Pillow and NumPy (pinned in the requirements). From the repository root:
 
 ```sh
 python3 -m venv tools/unity_pipeline/.venv
@@ -47,7 +47,7 @@ python tools/unity_pipeline/pipeline.py playmode
 python tools/unity_pipeline/pipeline.py player
 ```
 
-Run the generated desktop player with `--review=lobby --capture=/absolute/path/lobby.png` or `--review=combat --capture=/absolute/path/combat.png`. Other deterministic review modes are `--review=reference` (close view without HUD), `--review=overview`, `--review=destruction`, `--review=impact-fire` and `--review=impact-gravity`. They use the real generated scene/confirmed local impact path and record a PNG and JSON frame-time report. The development destruction review deliberately applies damage via the training authority; it is not an edited screenshot. Do not use `-nographics` for screenshots. Unity test XML, logs and reports are under `art-review/unity-migration/`.
+Run the generated desktop player with `--review=lobby --capture=/absolute/path/lobby.png` or `--review=combat --capture=/absolute/path/combat.png`. Other deterministic review modes are `--review=reference` (close view without HUD), `--review=overview`, `--review=destruction`, `--review=impact-fire` and `--review=impact-gravity` and `--review=elements` (eight confirmed elemental casts). They use the real generated scene/confirmed local impact path and record a PNG and JSON frame-time report. The development destruction review deliberately applies damage via the training authority; it is not an edited screenshot. Do not use `-nographics` for screenshots. Unity test XML, logs and reports are under `art-review/unity-migration/`.
 
 ## Source map
 
@@ -59,4 +59,4 @@ Run the generated desktop player with `--review=lobby --capture=/absolute/path/l
 - `Editor/`, `Tests/`: native import and scene/prefab authoring, validation, build, EditMode/PlayMode tests.
 - `../tools/unity_pipeline/`: headless asset preparation, roundtrip validation, procedural marker, Blender render, test runners.
 
-[Migration diagnosis and roadmap](../docs/unity/MIGRATION.md) · [Tools / licenses](../docs/unity/AI_PIPELINE.md) · [CC0 environment library / kitbash](../docs/unity/ENVIRONMENT_LIBRARY.md) · [Citadel concept and art direction](../docs/unity/CITADEL_ART_DIRECTION.md) · [Validation evidence](../docs/unity/VALIDATION.md) · [Asset inventory](../docs/unity/asset_inventory.json)
+[Migration diagnosis and roadmap](../docs/unity/MIGRATION.md) · [Tools / licenses](../docs/unity/AI_PIPELINE.md) · [CC0 environment library / kitbash](../docs/unity/ENVIRONMENT_LIBRARY.md) · [Citadel concept and art direction](../docs/unity/CITADEL_ART_DIRECTION.md) · [Hero observatory and real elemental captures](../docs/unity/HERO_OBSERVATORY.md) · [Six-arena fidelity rubric](../docs/unity/FIDELITY_TARGETS.md) · [Validation evidence](../docs/unity/VALIDATION.md) · [Asset inventory](../docs/unity/asset_inventory.json)
