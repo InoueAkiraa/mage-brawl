@@ -16,7 +16,7 @@ Catálogo atual: 348 entradas verificadas, 140 modelos, 142 texturas; 84 modelos
 
 - 170 setores reais de solo/rocha, 91 protegidos (árvores de borda fixas, spawns e passagem central), 79 destrutíveis. Desnível natural, pedras irregulares na área ritual e caminhos que passam gradualmente para solo.
 - 88 coberturas canônicas; 5 objetos locais para a árvore ancestral e os pilares da ruína. Árvores com tronco/copa e estágios, raízes e tocos; arco sobre dois pilares físicos com cristal suspenso, ocultado quando qualquer suporte perde o topo; cogumelos autorais, samambaias, folhas/gramíneas e rochas de biblioteca.
-- Vegetação rasteira ligada aos setores; raízes de árvore ligadas ao estágio inferior. Luz filtrada por feixes suaves no espaço, vaga-lumes e neblina verde. A grade e o material da folha foram revistos após a primeira captura real, que apresentou folhas excessivamente pretas contra fundo muito claro.
+- Vegetação rasteira ligada aos setores; raízes de árvore ligadas ao estágio inferior. Terreno contínuo de ravinas e colinas, com árvores reais à distância, substitui o contorno isolado da arena na vista geral (paisagem inacessível, não altera o anel jogável). Luz filtrada por feixes suaves no espaço, vaga-lumes e neblina verde. A grade e o material da folha foram revistos após a primeira captura real, que apresentou folhas excessivamente pretas contra fundo muito claro.
 
 ## Ruínas no Céu
 
@@ -39,6 +39,21 @@ python tools/unity_pipeline/review_arenas.py --arena forest --arena sky --mode r
 
 Para o player em outro sistema, informar `--player /caminho/do/executável`. Ambiente gráfico real obrigatório.
 
+## Evidência das revisões reais
+
+![Floresta Arcana em Unity](media/biome-forest-reference.webp)
+
+![Ruínas no Céu em Unity](media/biome-sky-reference.webp)
+
+[Vista aérea da Floresta](media/biome-forest-overview.webp) · [Vista aérea das Ruínas](media/biome-sky-overview.webp) · [Grimório com seletor](media/biome-forest-lobby.webp) · [Comparação dos seis mapas com a concept](media/six-arena-comparison.webp) · [Relatório de captura](media/biome-review-report.json).
+
+Compare as primeiras capturas reais ([Floresta](media/biome-forest-first-pass.webp), [Céu](media/biome-sky-first-pass.webp)) às revisões acima. As imagens do executável não foram retocadas além de conversão de formato e redução no painel comparativo.
+
 ## Limites e próxima passagem
 
 Não se trata de aceite final da fidelidade: a Floresta ainda precisa de refinamento em massa de folhagem, textura, integração da ruína com a vegetação, variedade de detalhes; as Ruínas no Céu exigem leitura de volumes, silhuetas distantes e mais ornamento. Geleira, Templo Vulcânico e Santuário das Armadilhas já são acessíveis e têm climas próprios, mas suas geometrias e perigos específicos continuam no estágio de base. O treino não é ainda equivalência completa das regras do servidor, nem multiplayer final. A próxima passagem deve produzir essas três arquiteturas e superfícies específicas, conectar lava e armadilhas canônicas e elevar a assinatura visual das magias e rituais. Não publicar uma afirmação de fidelidade 100% sem comparação visual, performance em GPU e playtest.
+
+### Insumos já baixados para a próxima passagem
+O cache verificado contém 12 fontes CC0 adicionais (quatro modelos geológicos, oito conjuntos PBR de neve, rocha vulcânica, cantaria e ardósia). Ainda **não** foram convertidos/importados: não fazem parte das 348 entradas game-ready. [Proveniência e hashes](extreme-biomes-source-lock.json); refazer o cache com `python tools/unity_pipeline/fetch_extreme_biomes.py`.
+
+Contratos a preservar nas próximas arenas: Geleira tem dez superfícies (incluindo passarelas retangulares rotacionadas), fricção própria e fendas; Vulcão tem nove piscinas de lava com 12 DPS e 1,5 s de queimadura, conforme servidor canônico; Santuário tem oito obeliscos com feitiços, intervalo, alcance e aviso de armamento. Implementar esses comportamentos em Unity e alinhar seus telegráficos, geometria e colisão. As imagens de base das três mostram claramente os elementos ainda ausentes.

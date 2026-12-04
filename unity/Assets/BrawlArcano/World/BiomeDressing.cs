@@ -147,11 +147,36 @@ namespace BrawlArcano.World {
                 if(NearCover(p,1.25f)||NearSpawn(p,3)||Mathf.Min(Mathf.Abs(p.x),Mathf.Abs(p.z))<3.0f)continue;
                 Place(i%3==0?"lib_kay_floor_tile_small_broken_A":"lib_kay_rubble_half",Owner(p.x,p.z).surface.transform,p,new Vector3(Rand(1.1f,2.0f),Rand(.19f,.42f),Rand(.55f,1.12f)),a*Mathf.Rad2Deg, false,"ForestMasonry");
             }
-            // Distant banks beyond the playable boundary ground the forest in land, rather than a floating disc.
-            for(int i=0;i<14;i++){
-                float a=i*Mathf.PI*2/14;var p=new Vector3(Mathf.Cos(a)*46,-3.4f,Mathf.Sin(a)*46);
-                Place("sky_rock",backdrop,p-Vector3.up*6,new Vector3(19,9.4f,18),a*Mathf.Rad2Deg, false,"ForestEarth");
-                Place("lib_rock_face_02",backdrop,p-Vector3.up*2,new Vector3(15.0f,5.3f,5.0f),a*Mathf.Rad2Deg, false,"ForestEarth");
+            // The clearing belongs to a continuous forested canyon, not a floating disc.
+            // Outside the canonical arena this is scenic land below the kill plane at
+            // the near gorge, with distant hills unreachable from the arena.
+            var land=Group("Continuous woodland gorge and distant hills",backdrop,Vector3.zero);
+            land.AddComponent<MeshFilter>().sharedMesh=ForestLandscape(save);
+            var lr=land.AddComponent<MeshRenderer>();lr.sharedMaterials=new[]{art.Material("ForestEarth"),art.Material("ForestSoil"),art.Material("ForestMoss")};
+            lr.shadowCastingMode=ShadowCastingMode.Off;
+            for(int i=0;i<40;i++){
+                float a=i*Mathf.PI*2/40+Rand(-.10f,.10f),radius=Rand(58,105);
+                var pos=new Vector3(Mathf.Cos(a)*radius,LandscapeHeight(radius,a),Mathf.Sin(a)*radius);
+                float h=Rand(12,20);
+                Place("lib_forest_tree_"+(i%2+1),backdrop,pos,new Vector3(h*.93f,h,h*.93f),Rand(0,360));
+            }
+            // Lower-triangle original woodland models make the distant canopy dense
+            // without duplicating the costly near-field library trees at every point.
+            for(int i=0;i<64;i++){
+                float a=i*2.399963f,radius=Rand(90,174);
+                var pos=new Vector3(Mathf.Cos(a)*radius,LandscapeHeight(radius,a),Mathf.Sin(a)*radius);
+                float h=Rand(11,19);
+                var distant=Place("bigtree",backdrop,pos,new Vector3(h*.76f,h,h*.76f),Rand(0,360));
+                foreach(var r in distant.GetComponentsInChildren<Renderer>()){
+                    var mats=r.sharedMaterials;
+                    for(int j=0;j<mats.Length;j++)if(mats[j]&&(mats[j].name=="Leaf"||mats[j].name=="LeafDark"))mats[j]=art.Material("BiomeLeaf1");
+                    r.sharedMaterials=mats;
+                }
+            }
+            for(int i=0;i<10;i++){
+                float a=i*Mathf.PI*2/10+Rand(-.13f,.13f);
+                var p=new Vector3(Mathf.Cos(a)*46,LandscapeHeight(46,a)-.4f,Mathf.Sin(a)*46);
+                Place("lib_rock_face_02",backdrop,p,new Vector3(11.0f,7.0f,3.2f),90-a*Mathf.Rad2Deg,false,"ForestEarth");
             }
         }
         void SkyBuild(Transform backdrop){
@@ -223,6 +248,30 @@ namespace BrawlArcano.World {
             }
         }
         public void Build(Transform backdrop){if(Forest)ForestBuild(backdrop);else SkyBuild(backdrop);}
+        static readonly float[] LandRadii={41.6f,44.5f,51,62,76,100,155,220,300};
+        static readonly float[] LandHeights={-2.8f,-9.4f,-16.5f,-13.0f,-8,0,10,18,12};
+        static float LandscapeHeight(float radius,float angle){
+            int i=0;while(i<LandRadii.Length-2&&radius>LandRadii[i+1])i++;
+            float height=Mathf.Lerp(LandHeights[i],LandHeights[i+1],Mathf.InverseLerp(LandRadii[i],LandRadii[i+1],radius));
+            float rough=(Mathf.Sin(angle*9+radius*.091f)*1.25f+Mathf.Cos(angle*5-radius*.16f)*1.7f+Mathf.Sin(angle*3+radius*.047f)*2.2f);
+            return height+rough*Mathf.SmoothStep(.25f,1.25f,(radius-41)/48)*(1+Mathf.Clamp01((radius-65)/90)*1.8f);
+        }
+        static Mesh ForestLandscape(Func<string,Mesh,Mesh> save){
+            const int n=96;var v=new List<Vector3>();var uv=new List<Vector2>();var ids=new[]{new List<int>(),new List<int>(),new List<int>()};
+            for(int ring=0;ring<LandRadii.Length;ring++)for(int j=0;j<n;j++){
+                float a=j*Mathf.PI*2/n;float r=LandRadii[ring]+(ring==0?0:Mathf.Sin(a*7+ring*.73f)*1.1f+Mathf.Cos(a*13-ring*.31f)*.62f);
+                var p=new Vector3(Mathf.Cos(a)*r,LandscapeHeight(LandRadii[ring],a),Mathf.Sin(a)*r);
+                v.Add(p);uv.Add(new Vector2(p.x*.23f,p.z*.23f));
+            }
+            for(int ring=0;ring<LandRadii.Length-1;ring++)for(int j=0;j<n;j++){
+                int a=ring*n+j,b=ring*n+(j+1)%n,c=a+n,d=b+n;
+                int mat=ring<2?0:1; // coherent soil beyond the rocky ravine, no random wedge/checkerboard seams
+                ids[mat].AddRange(new[]{a,b,c,b,d,c});
+            }
+            var m=new Mesh{name="Forest landscape · sculpted continuous gorge"};m.SetVertices(v);m.SetUVs(0,uv);m.subMeshCount=3;
+            for(int i=0;i<3;i++)m.SetTriangles(ids[i],i);m.RecalculateNormals();m.RecalculateTangents();m.RecalculateBounds();
+            return save("forest_landscape_context",m);
+        }
         static Mesh CanopyBeam(Func<string,Mesh,Mesh> save){
             var v=new List<Vector3>();var uv=new List<Vector2>();var indices=new List<int>();
             for(int i=0;i<3;i++){

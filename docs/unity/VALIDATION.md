@@ -105,3 +105,12 @@ A [terceira passagem](HERO_OBSERVATORY.md) substituiu o observatório por uma fa
 - Unity 6000.3.30f1: Builder/inspect, 3/3 EditMode, 5/5 PlayMode, build Linux (210.572.516 bytes), 241 asserções do núcleo C#.
 - [Vista da fachada](media/citadel-hero-reference.webp), [destruição](media/citadel-hero-destruction.webp), [oito elementos confirmados](media/citadel-hero-elements.webp) e [JSON da sessão](media/citadel-hero-report.json).
 - Capturas reais em llvmpipe. VFX ainda requer nova passagem artística, especialmente a leitura de impactos em distância; áudio não foi ouvido na nuvem. O aceite de arte, GPU-alvo e demais mapas permanece aberto.
+
+## Atualização — seis arenas selecionáveis, Floresta e Ruínas no Céu
+
+A [passagem de biomas](BIOME_ART.md) trouxe seis novas fontes de modelo e quatro panoramas CC0, 26 FBX otimizados e 44 texturas/panoramas. O preparador verificou 348 entradas (140 modelos, 142 texturas, 84 modelos de biblioteca). Foram executados Blender 4.3.2, Unity 6000.3.30f1, Editor Builder e build Linux de 260.505.700 bytes.
+
+- 4/4 EditMode, 8/8 PlayMode, 241 asserções C# do núcleo. Novos testes verificam os seis spawns/arenas, uma arena ativa por vez, início de partida e bloqueio da troca em combate; dano da árvore ancestral, arcos vinculados a ambos os suportes, solo florestal; movimento e dano do setor/decoração na plataforma.
+- 215 estruturas (145 com estágio); 366 setores físicos (139 reforçados), repartidos em 120 na Cidadela, 170 na Floresta e 76 nas Ruínas no Céu. Os quatro transportadores móveis preservados. Conteúdo novo local à Unity; JSON canônico e projeto Godot intactos.
+- Capturas reais dos seis ambientes: [comparação da prancha com o executável](media/six-arena-comparison.webp), [Floresta](media/biome-forest-reference.webp), [Ruínas no Céu](media/biome-sky-reference.webp), [relatório de captura](media/biome-review-report.json). As três últimas arenas ainda têm geometria de base e não atendem ao alvo artístico.
+- Processamento visual real por software llvmpipe; as métricas de tempo são de revisão, não FPS de hardware-alvo. Áudio e equivalência de hazards/armadilhas ainda não aprovados.
