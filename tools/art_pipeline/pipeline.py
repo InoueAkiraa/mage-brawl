@@ -7,7 +7,7 @@ from PIL import Image
 ROOT=Path(__file__).resolve().parents[2]
 TOOL=Path(__file__).resolve().parent
 ART=ROOT/'client/assets/art/citadel'
-MODELS={'tower':20000,'tower_orrery':1400,'tower_core':150,'column':3500,'wall':5500,'statue':10500,'crystal':1800,'staff':5000,'staff_tassel':600,'island_cliff':7500,'sky_rock':1000,'sky_ruin':1600,'moss_cluster':200,'rubble_cluster':350,'wizard_torso':1800,'wizard_head':3200,'wizard_hat_tip':750,'wizard_cape':800,'wizard_upper_arm':350,'wizard_forearm':650,'wizard_leg':650,'wizard_staff':1500,'icepillar':900,'basalt':1100,'tree':2200,'bigtree':2200,'boulder':1000,'obelisk':3400,'ruin':1300,'fracture_chunk':120,'arcade':6000,'shrine':4500,'parapet':1800,'reliquary':2200}
+MODELS={'tower':20000,'tower_orrery':1400,'tower_core':150,'column':3500,'wall':5500,'statue':10500,'crystal':1800,'staff':5000,'staff_tassel':600,'island_cliff':7500,'sky_rock':1000,'sky_ruin':1600,'moss_cluster':200,'rubble_cluster':350,'wizard_torso':1800,'wizard_head':3200,'wizard_hat_tip':750,'wizard_cape':800,'wizard_upper_arm':350,'wizard_forearm':650,'wizard_leg':650,'wizard_staff':1500,'icepillar':900,'basalt':1100,'tree':2200,'bigtree':2200,'boulder':1000,'obelisk':3400,'ruin':1300,'fracture_chunk':120,'arcade':6000,'shrine':4500,'parapet':1800,'reliquary':2200,'arcane_familiar':7400,'familiar_staff_fp':4500}
 SURFACES=['flagstone','sandstone','slate','bronze','wood','cloth','robe','moss']
 AUDIO=['wind','cast','impact','fracture','crystal']
 
@@ -55,6 +55,10 @@ def validate(write=False):
                     tri+=doc['accessors'][primitive['indices']]['count']//3
             assert 0<tri<=MODELS[p.stem],f'Triangle budget exceeded: {rel} {tri}'
             record['triangles']=tri;tris[p.stem]=tri
+            if p.stem=='arcane_familiar':
+                assert len(doc.get('skins',[]))==1 and len(doc['skins'][0]['joints'])==17, 'Familiar must export one complete 17-bone skin'
+                assert all({'JOINTS_0','WEIGHTS_0'} <= prim['attributes'].keys() for mesh in doc['meshes'] for prim in mesh['primitives']), 'Unweighted skin surface'
+                record['bones']=len(doc['skins'][0]['joints'])
         elif p.suffix=='.png':
             with Image.open(p) as im:
                 assert im.size==((2048,1024) if p.stem=='sky_citadel' else ((1024,1024) if p.stem.startswith('flagstone_') else (512,512))),f'Bad resolution {rel}: {im.size}'
@@ -71,16 +75,20 @@ def validate(write=False):
     else:
         assert dest.exists() and json.loads(dest.read_text())==registry,'Asset manifest stale. Run validate --write-manifest after generation.'
     island=json.loads((ROOT/'client/data/arenas/island.json').read_text())
-    total=sum(tris[s['kind']] for s in island['structures'])+tris['island_cliff']+17*tris['sky_ruin']+(sum(7 if s['kind'] in ('wall','arcade') else 6 if s['kind']=='tower' else 5 if s['kind'] in ('ruin','shrine','parapet') else 3 if s['kind']!='crystal' else 0 for s in island['structures'])+60)*tris['moss_cluster']+sum(4 if s['kind'] in ('wall','arcade','tower') else 2 if s['kind'] in ('statue','ruin','shrine','parapet') else 0 for s in island['structures'])*tris['rubble_cluster']+tris['staff']+tris['staff_tassel']+tris['tower_orrery']+(1+sum(s['kind']=='reliquary' for s in island['structures']))*tris['tower_core']+sum(s['kind']=='shrine' for s in island['structures'])*240 # two subdivided banners and rods per shrine
+    total=sum(tris[s['kind']] for s in island['structures'])+tris['island_cliff']+17*tris['sky_ruin']+(sum(7 if s['kind'] in ('wall','arcade') else 6 if s['kind']=='tower' else 5 if s['kind'] in ('ruin','shrine','parapet') else 3 if s['kind']!='crystal' else 0 for s in island['structures'])+60)*tris['moss_cluster']+sum(4 if s['kind'] in ('wall','arcade','tower') else 2 if s['kind'] in ('statue','ruin','shrine','parapet') else 0 for s in island['structures'])*tris['rubble_cluster']+tris['familiar_staff_fp']+tris['staff_tassel']+tris['tower_orrery']+(1+sum(s['kind']=='reliquary' for s in island['structures']))*tris['tower_core']+sum(s['kind']=='shrine' for s in island['structures'])*240 # two subdivided banners and rods per shrine
     assert total<180000,f'Estimated island triangle budget: {total}'
     wizard_tris=tris['wizard_torso']+tris['wizard_head']+tris['wizard_hat_tip']+tris['wizard_cape']+2*(tris['wizard_upper_arm']+tris['wizard_forearm']+tris['wizard_leg'])+tris['wizard_staff']
     assert wizard_tris<8500,f'Wizard triangle budget: {wizard_tris}'
-    print(f'Articulated wizard mesh budget: {wizard_tris:,} triangles.')
+    familiar_tris=tris['arcane_familiar']+tris['wizard_staff']+tris['tower_core']
+    assert familiar_tris<8500,f'Familiar triangle budget: {familiar_tris}'
+    print(f'Playable familiar: {familiar_tris:,} triangles including staff; legacy wizard: {wizard_tris:,}.')
     print(f'Validated {len(result)} original assets; estimated arena kit {total:,} triangles (conservative upper bound).')
 
 def generate(what):
     if what in ('all','textures'):run([sys.executable,TOOL/'textures.py'])
-    if what in ('all','models'):run(['blender','--background','--factory-startup','--python',TOOL/'models.py'])
+    if what in ('all','models'):
+        run(['blender','--background','--factory-startup','--python',TOOL/'models.py'])
+        run(['blender','--background','--factory-startup','--python',TOOL/'familiar.py'])
     if what in ('all','audio'):run([sys.executable,TOOL/'audio.py'])
     validate(True)
 

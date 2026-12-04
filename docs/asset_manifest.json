@@ -52,6 +52,15 @@
       "triangles": 4848
     },
     {
+      "path": "models/arcane_familiar.glb",
+      "bytes": 470248,
+      "sha256": "59f18f7501a39d497ce04fa619b58d91c590fdfb509ce4f0d661c35914cf2393",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 6984,
+      "bones": 17
+    },
+    {
       "path": "models/basalt.glb",
       "bytes": 28236,
       "sha256": "5a724141f4bfa58c26f4eb0b8e95b3ac427ba0bdcc3357ba4d9bf8e4f0ce2223",
@@ -90,6 +99,14 @@
       "origin": "Original deterministic procedural production",
       "license": "LicenseRef-Original-Project",
       "triangles": 892
+    },
+    {
+      "path": "models/familiar_staff_fp.glb",
+      "bytes": 181964,
+      "sha256": "bce0c5527fd717c83b4b28913ff8419afcab70095c5c5602fb3fa37e5a19a025",
+      "origin": "Original deterministic procedural production",
+      "license": "LicenseRef-Original-Project",
+      "triangles": 3948
     },
     {
       "path": "models/fracture_chunk.glb",

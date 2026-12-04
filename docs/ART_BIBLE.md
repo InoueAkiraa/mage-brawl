@@ -1,7 +1,7 @@
 # Brawl Arcano — Art Bible v1: Cidadela Arcana
 
 ## Identidade
-Um duelo em primeira pessoa entre magos num mundo de santuários flutuantes, civilizações antigas e fenômenos elementais. O tom é sério, misterioso e artesanal; humor pode vir das silhuetas e da ação, nunca de uma estética escolar infantil. Referência de gênero: fantasia estilizada com leitura de gameplay e expressividade; nenhum personagem, mapa, interface ou asset de um jogo de referência é reproduzido.
+Um duelo em primeira pessoa entre familiares arcanos num mundo de santuários flutuantes, civilizações antigas e fenômenos elementais. O tom é sério, misterioso e artesanal; humor pode vir das silhuetas e da ação, nunca de uma estética escolar infantil. Referência de gênero: fantasia estilizada com leitura de gameplay e expressividade; nenhum personagem, mapa, interface ou asset de um jogo de referência é reproduzido.
 
 **Três pilares:** arquitetura arcana monumental, materiais esculpidos coerentes, magia com contraste e leitura imediata. A narrativa ambiental deve ser expressa por símbolos originais, estruturas desgastadas, diferentes camadas de construção e artefatos; não por excesso de detalhe.
 
@@ -10,7 +10,7 @@ Um duelo em primeira pessoa entre magos num mundo de santuários flutuantes, civ
 ## Linguagem de formas e proporção
 - Geometria primária robusta: octógonos, círculos celestes, pedras largas, bases e capitéis com diferentes massas, silhuetas legíveis contra o céu. Ornamentos em segundo plano: espirais de bronze, rosetas astrais, placas em relevo e incrustações de cristal.
 - Escala em metros, Godot Y+ para cima, Blender Z+ para cima. Pivô dos objetos está no centro da base; estruturas de jogo são ajustadas dentro do envelope da colisão original. Nenhuma soleira visual deve sugerir passagem se a colisão for sólida. Portas ornamentais são lacradas.
-- Personagens: escala humana estilizada, nariz e sobrancelhas expressivos, tecido pesado, chapéus assimétricos, mãos legíveis. O mago mantém cápsula de 0,45 m de raio/1,8 m de altura; câmera a 1,62 m. Distinção de equipes por contraste de cor e silhueta, sem confundir com a cor do feitiço. O cajado em primeira pessoa ocupa o quadrante inferior direito.
+- Personagens jogáveis: **familiares arcanos**, pequenas criaturas minerais de silhueta expressiva e não humana, olhos âmbar, orelhas em forma de aleta, três dedos largos e polegar, túnica de tecido pesado, capuz assimétrico e manto rúnico. A cápsula permanece de 0,45 m de raio/1,8 m de altura; câmera a 1,62 m. Variações de equipe por contraste da roupa, sem confundir com a cor do feitiço. O cajado em primeira pessoa mantém o quadrante inferior direito. Os magos veteranos continuam como estátuas históricas e fallback visual.
 - Criaturas futuras, quando houver mecânica aprovada, devem ter uma silhueta única e materiais do mesmo universo. Não acrescentar criaturas ou sistemas de interação sem pedido. A Cidadela viva recebeu novos obstáculos/arquitetura destrutíveis por pedido explícito do usuário, sincronizados em sua definição de arena.
 
 ## Paleta de materiais (sRGB, valores-base)
@@ -47,7 +47,7 @@ Renderer padrão Mobile. Um sol direcional com sombras, preenchimento frio, luze
 Menu com placas escuras, filetes de bronze, tipografia clara e acento elemental. O MenuKit original foi integrado com marca dourada/púrpura, atmosfera e efeitos animados, com modos de movimento reduzido e qualidade econômica. Não reescrever o HUD nesta etapa. Áudio da primeira entrega: vento em loop baixo, lançamento, impacto, pedra quebrada e cristal; áudio de impacto espacial e pool de 12 vozes. Ganho consistente, sem sons contínuos altos.
 
 ## Orçamento e critérios
-- Kit inicial: torre até 20.000 tri (mais orrery separado), coluna repetida até 3.500, parede até 5.500, estátua até 10.500, cristal até 1.500, cajado até 5.000, mago articulado completo até 8.500; total conservador de objetos da Ilha abaixo de 180.000 tri sem VFX/magos. Reuso, MultiMesh e material compartilhado para ornamentos repetidos. Ilhas distantes sombreadas sem projetar sombra.
+- Kit inicial: torre até 20.000 tri (mais orrery separado), coluna repetida até 3.500, parede até 5.500, estátua até 10.500, cristal até 1.500, cajado até 5.000, familiar articulado completo até 8.500; total conservador de objetos da Ilha abaixo de 180.000 tri sem VFX/magos. Reuso, MultiMesh e material compartilhado para ornamentos repetidos. Ilhas distantes sombreadas sem projetar sombra.
 - Manter colisões/HP/posição, estado de destruição, legibilidade e gameplay; teste headless das seis arenas e smoke de servidor. Medir antes/depois com mesma resolução/renderer. A nuvem usa software rendering; FPS desta máquina **não** equivale ao FPS de um PC com GPU. Perfil em hardware alvo antes de distribuição.
 - Revisão visual: ground, edge e wide; comparar com baseline, observar repetição, exposição, materiais, escala e alinhamento visual/colisão. Asset sem origem ou divergente do limite não entra no catálogo.
 

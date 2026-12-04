@@ -33,6 +33,9 @@ var _bob := 0.0
 # Viewmodel: hand + staff + orb, drawn in front of the eye.
 var _viewmodel: Node3D
 var _staff: Node3D
+var _familiar_sleeve: StandardMaterial3D
+var _familiar_cuff: StandardMaterial3D
+var _viewmodel_team := -1
 var _orb_mat: StandardMaterial3D
 var _orb_light: OmniLight3D
 var _orb: MeshInstance3D
@@ -128,6 +131,11 @@ func _process(dt: float) -> void:
 
 
 func _first_person(wiz: Wizard, dt: float) -> void:
+	if _familiar_sleeve and _viewmodel_team != wiz.team:
+		_viewmodel_team = wiz.team
+		var tc := Data.team_color(wiz.team)
+		_familiar_sleeve.albedo_color = tc.lerp(Color("68645d"), 0.30).darkened(0.12)
+		_familiar_cuff.albedo_color = tc.lerp(Color("c4b08d"), 0.60)
 	fov = lerpf(fov, FP_FOV, 1.0 - exp(-10.0 * dt))
 	var feet := wiz.global_position
 	# Smooth only the vertical: landing and steps ease in, horizontal stays locked to input.
@@ -145,7 +153,7 @@ func _first_person(wiz: Wizard, dt: float) -> void:
 	_sway = _sway.lerp(Vector2.ZERO, 1.0 - exp(-8.0 * dt))
 	var thrust := sin(minf(_kick, 1.0) * PI * 0.5)
 	# Hand low on the right, staff leaning forward so the orb sits right of the crosshair.
-	_viewmodel.position = Vector3(0.55 - _sway.x * 0.6, -0.74 + _sway.y * 0.4 + sin(_bob * 2.0) * 0.012 * bob_amt,
+	_viewmodel.position = Vector3(0.55 - _sway.x * 0.6, -0.50 + _sway.y * 0.4 + sin(_bob * 2.0) * 0.012 * bob_amt,
 		-0.65 - thrust * 0.14)
 	_staff.rotation = Vector3(-0.43 - thrust * 0.5, 0.1, 0.1 + sin(_bob) * 0.03 * bob_amt)
 	_orb.scale = Vector3.ONE * (1.0 + thrust * 0.8)
@@ -174,7 +182,11 @@ func _build_viewmodel() -> void:
 	add_child(_viewmodel)
 	_staff = Node3D.new()
 	_viewmodel.add_child(_staff)
-	var art := CitadelArt.make_model("staff")
+	_familiar_sleeve = CitadelArt.material("TeamCloth").duplicate() as StandardMaterial3D
+	_familiar_cuff = CitadelArt.material("TeamTrim").duplicate() as StandardMaterial3D
+	var art := CitadelArt.make_model("familiar_staff_fp", {"TeamCloth": _familiar_sleeve, "TeamTrim": _familiar_cuff})
+	if not art:
+		art = CitadelArt.make_model("staff")
 	if art:
 		_staff.add_child(art)
 		_tassel = CitadelArt.make_model("staff_tassel")
@@ -186,7 +198,7 @@ func _build_viewmodel() -> void:
 		for mesh in art.find_children("*", "MeshInstance3D", true, false):
 			(mesh as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	else:
-		var skin := Vfx.lit_material(Color(0.93, 0.76, 0.63), 0.0, 0.9)
+		var skin := Vfx.lit_material(Color("507972"), 0.0, 0.71)
 		var wood := Vfx.lit_material(Color(0.36, 0.22, 0.12), 0.0, 1.0)
 		_vm_mesh(_ball(0.065), skin, Vector3(0, -0.02, 0.02), Vector3.ZERO)
 		_vm_mesh(_cyl(0.018, 0.024, 1.0), wood, Vector3(0, 0.2, 0), Vector3.ZERO)

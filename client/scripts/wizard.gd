@@ -54,6 +54,13 @@ var shield := 0.0
 var ground_ring: MeshInstance3D
 var collider: CollisionShape3D
 var _art_rig := false
+# The playable familiar has an actual imported skin/skeleton, independent of its collider.
+var _familiar_skeleton: Skeleton3D
+var _familiar_bones: Dictionary = {}
+var _blink_clock := 0.0
+var _blink_seed := 0.0
+var _familiar_pose: Dictionary = {}
+const FAMILIAR_BONES := ["Root", "Torso", "Head", "HoodFold", "EyeL", "EyeR", "Mantle", "ShoulderL", "ShoulderR", "ElbowL", "ElbowR", "HandL", "HandR", "HipL", "HipR", "KneeL", "KneeR"]
 var _art_orb: Node3D
 var _art_orb_mat: StandardMaterial3D
 var _head: Node3D
@@ -70,6 +77,7 @@ var _cast_kick := 0.0
 var _hit_flash := 0.0
 var _last_pos := Vector3.ZERO
 var _speed_visual := 0.0
+var _vertical_visual := 0.0
 var _was_on_floor := true
 
 
@@ -128,7 +136,7 @@ func _build_model() -> void:
 	body = Node3D.new()
 	model.add_child(body)
 
-	if not _build_art_visual(tc, seed_val):
+	if not _build_familiar_visual(tc, seed_val) and not _build_art_visual(tc, seed_val):
 		_build_legacy_visual(tc, seed_val)
 
 	# Team ring on the ground: the local player's is brighter.
@@ -150,7 +158,7 @@ func _build_model() -> void:
 	name_label.pixel_size = 0.008
 	name_label.outline_size = 10
 	name_label.modulate = tc.lightened(0.35)
-	name_label.position.y = 3.2
+	name_label.position.y = 2.58 if _familiar_skeleton else 3.2
 	name_label.render_priority = 5
 	add_child(name_label)
 	if _bar_material == null:
@@ -162,7 +170,7 @@ func _build_model() -> void:
 	quad.size = Vector2(1.2, 0.16)
 	hp_bar.mesh = quad
 	hp_bar.material_override = _bar_material
-	hp_bar.position.y = 2.72
+	hp_bar.position.y = 2.22 if _familiar_skeleton else 2.72
 	hp_bar.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	hp_bar.set_instance_shader_parameter("fill_color", Color(0.35, 1.0, 0.45) if is_local else tc.lightened(0.2))
 	add_child(hp_bar)
@@ -183,7 +191,7 @@ func _build_model() -> void:
 	fx_stun = Vfx.particles({"amount": 16, "lifetime": 0.4, "radius": 0.35, "vmin": 0.0, "vmax": 0.2,
 		"tangential": 20.0, "local": true, "smin": 0.08, "smax": 0.16,
 		"colors": [Color(1, 1, 0.6, 1), Color(1, 0.95, 0.3, 0.9), Color(1, 0.9, 0.3, 0)]})
-	fx_stun.position.y = 2.45
+	fx_stun.position.y = 2.0 if _familiar_skeleton else 2.45
 	fx_stun.emitting = false
 	add_child(fx_stun)
 	shield_bubble = _mesh(_ball(1.15, 20), Vfx.energy_material(Color("ffe9a8"), 1.1, 0.0, 2.6), Vector3(0, 1.05, 0), self)
@@ -275,6 +283,58 @@ func _build_art_visual(tc: Color, seed_val: int) -> bool:
 	_left_leg = _joint(body, Vector3(-0.14, 0.60, 0), parts[8])
 	_right_leg = _joint(body, Vector3(0.14, 0.60, 0), parts[9])
 	staff_pivot = _joint(_right_elbow, Vector3(0.01, -0.315, 0.035), parts[10])
+	_setup_art_staff_orb()
+	_art_rig = true
+	return true
+
+
+## Load original skin and a real deform skeleton, then attach equipment at HandR.
+## No gameplay dimensions, physics or server messages are derived from the mesh.
+func _build_familiar_visual(tc: Color, seed_val: int) -> bool:
+	robe_mat = CitadelArt.material("TeamCloth").duplicate() as StandardMaterial3D
+	robe_mat.albedo_color = tc.lerp(Color("68645d"), 0.30).darkened(0.12)
+	robe_mat.emission_enabled = true
+	robe_mat.emission = Color.WHITE
+	robe_mat.emission_energy_multiplier = 0.0
+	var trim_mat := CitadelArt.material("TeamTrim").duplicate() as StandardMaterial3D
+	trim_mat.albedo_color = tc.lerp(Color("c4b08d"), 0.60)
+	var familiar := CitadelArt.make_model("arcane_familiar", {"TeamCloth": robe_mat, "TeamTrim": trim_mat})
+	var staff := CitadelArt.make_model("wizard_staff")
+	if not familiar or not staff:
+		if familiar: familiar.free()
+		if staff: staff.free()
+		return false
+	var skeletons := familiar.find_children("*", "Skeleton3D", true, false)
+	if skeletons.size() != 1:
+		familiar.free()
+		staff.free()
+		return false
+	var rig := skeletons[0] as Skeleton3D
+	var indices := {}
+	for bone_name in FAMILIAR_BONES:
+		var bone_idx := rig.find_bone(bone_name)
+		if bone_idx < 0:
+			familiar.free()
+			staff.free()
+			return false
+		indices[bone_name] = bone_idx
+	body.add_child(familiar)
+	_familiar_skeleton = rig
+	_familiar_bones = indices
+	_blink_seed = float(posmod(seed_val, 1009)) / 1009.0 * 3.5
+	var attachment := BoneAttachment3D.new()
+	attachment.name = "StaffSocket"
+	attachment.bone_name = "HandR"
+	attachment.bone_idx = int(indices["HandR"])
+	rig.add_child(attachment)
+	staff_pivot = attachment
+	attachment.add_child(staff)
+	_setup_art_staff_orb()
+	_art_rig = true
+	return true
+
+
+func _setup_art_staff_orb() -> void:
 	_art_orb_mat = CitadelArt.material("Crystal").duplicate() as StandardMaterial3D
 	var orb_color := Data.spell_color(element)
 	_art_orb_mat.albedo_color = orb_color.lightened(0.15)
@@ -299,8 +359,6 @@ func _build_art_visual(tc: Color, seed_val: int) -> bool:
 	orb_light.shadow_enabled = false
 	orb_light.position = Vector3(0, 0.98, 0)
 	staff_pivot.add_child(orb_light)
-	_art_rig = true
-	return true
 
 
 func _joint(parent: Node3D, at: Vector3, part: Node3D) -> Node3D:
@@ -335,6 +393,61 @@ func _animate_art_rig(moving: bool, swing: float, dt: float) -> void:
 	_head.rotation.z = sin(_anim_t * 0.43) * 0.035
 	_cape.rotation.x = lerpf(_cape.rotation.x, -0.10 - gait * 0.25 - swing * 0.14 + sin(_anim_t * 0.8) * 0.08, ease)
 	_cape.rotation.z = lerpf(_cape.rotation.z, sin(_anim_t * 0.55) * (0.03 + gait * 0.08), ease)
+
+
+## Set an additive local rotation relative to the bone's imported rest transform.
+func _familiar_rotate(bone: String, angles: Vector3, ease: float) -> void:
+	var idx: int = _familiar_bones[bone]
+	var current: Vector3 = _familiar_pose.get(bone, Vector3.ZERO)
+	current = current.lerp(angles, ease)
+	_familiar_pose[bone] = current
+	var rest := _familiar_skeleton.get_bone_rest(idx).basis.get_rotation_quaternion()
+	_familiar_skeleton.set_bone_pose_rotation(idx, rest * Quaternion.from_euler(current))
+
+
+## Original creature animation, driven by actual locomotion and cast/hit state.
+## Its eyes, loose hood and mantle have independent secondary motion.
+func _animate_familiar(moving: bool, swing: float, dt: float) -> void:
+	var gait := clampf(_speed_visual / 7.0, 0.0, 1.0) if moving else 0.0
+	var stride := sin(_anim_t) * 0.78 * gait
+	var airborne := 0.0
+	if is_local:
+		airborne = 0.60 if is_physics_processing() and not is_on_floor() else 0.0
+	else:
+		# Remote avatars have no physics-floor query. Use the interpolated vertical motion.
+		airborne = clampf((absf(_vertical_visual) - 0.35) * 0.22, 0.0, 0.60)
+	var ease := 1.0 - exp(-17.0 * dt)
+	var breathing := sin(_anim_t * 0.76) * 0.035
+	_familiar_rotate("Torso", Vector3(-0.045 * swing, 0, -stride * 0.038), ease)
+	_familiar_rotate("HipL", Vector3(stride - airborne * 0.32, 0, -0.05), ease)
+	_familiar_rotate("HipR", Vector3(-stride + airborne * 0.20, 0, 0.05), ease)
+	_familiar_rotate("KneeL", Vector3(maxf(0.0, -stride) * 0.66 + airborne * 0.65, 0, 0), ease)
+	_familiar_rotate("KneeR", Vector3(maxf(0.0, stride) * 0.66 + airborne * 0.65, 0, 0), ease)
+	# Left hand opens forward for casting; the right hand holds the actual staff socket.
+	_familiar_rotate("ShoulderL", Vector3(-0.16 - stride * 0.53 - swing * 1.02, 0.05, -0.27 - swing * 0.30), ease)
+	_familiar_rotate("ElbowL", Vector3(-0.39 - swing * 0.52, 0, -0.02), ease)
+	_familiar_rotate("HandL", Vector3(-0.13 - swing * 0.44, -swing * 0.28, 0.04), ease)
+	_familiar_rotate("ShoulderR", Vector3(-0.31 + stride * 0.19 - swing * 0.72, -0.02, 0.34 + swing * 0.12), ease)
+	_familiar_rotate("ElbowR", Vector3(-0.95 - swing * 0.26, 0, 0.01), ease)
+	_familiar_rotate("Head", Vector3(-body.rotation.x * 0.76 + breathing - swing * 0.14, stride * 0.036, sin(_anim_t * 0.43) * 0.055 - _hit_flash * 0.06), ease)
+	_familiar_rotate("HoodFold", Vector3(gait * 0.19 + sin(_anim_t * 0.86) * 0.08, 0, sin(_anim_t * 0.70) * (0.08 + gait * 0.12)), ease)
+	_familiar_rotate("Mantle", Vector3(0.10 + gait * 0.28 + swing * 0.14 + breathing, 0, sin(_anim_t * 0.55) * (0.045 + gait * 0.10)), ease)
+	# Deform the eyeball meshes briefly for an animated blink. Never changes collision or visibility.
+	_blink_clock += dt
+	var blink_phase := fposmod(_blink_clock + _blink_seed, 4.35)
+	var open_amount := 1.0
+	if blink_phase < 0.15:
+		open_amount = 1.0 - sin(blink_phase / 0.15 * PI) * 0.93
+	for eye in ["EyeL", "EyeR"]:
+		_familiar_skeleton.set_bone_pose_scale(int(_familiar_bones[eye]), Vector3(1.0, open_amount, 1.0))
+	# Counter-rotate the gripping hand to keep the staff upright in idle and follow cast
+	# forward even while the forearm runs through its gait. Socket follows skin automatically.
+	_familiar_skeleton.force_update_all_bone_transforms()
+	var elbow_pose := _familiar_skeleton.get_bone_global_pose(int(_familiar_bones["ElbowR"]))
+	var desired := Basis.from_euler(Vector3(swing * 1.1, 0, -0.06))
+	var hand_basis := elbow_pose.basis.inverse() * desired
+	_familiar_skeleton.set_bone_pose_rotation(int(_familiar_bones["HandR"]), hand_basis.orthonormalized().get_rotation_quaternion())
+	_familiar_skeleton.force_update_all_bone_transforms()
 
 
 func set_first_person(on: bool) -> void:
@@ -514,6 +627,7 @@ func _process(dt: float) -> void:
 	model.rotation.y = lerp_angle(model.rotation.y, facing_ry, 1.0 - exp(-20.0 * dt))
 
 	var moved := global_position - _last_pos
+	_vertical_visual = lerpf(_vertical_visual, moved.y / maxf(dt, 0.0001), 1.0 - exp(-10.0 * dt))
 	moved.y = 0.0
 	_last_pos = global_position
 	_speed_visual = lerpf(_speed_visual, moved.length() / maxf(dt, 0.0001), 1.0 - exp(-10.0 * dt))
@@ -524,12 +638,15 @@ func _process(dt: float) -> void:
 	var lean := clampf(_speed_visual / 8.0, 0.0, 1.0) * 0.16
 	body.rotation.x = lerpf(body.rotation.x, lean - _cast_kick * 0.12, 1.0 - exp(-12.0 * dt))
 	body.scale = body.scale.lerp(Vector3.ONE, 1.0 - exp(-14.0 * dt))
-	hat_tip.rotation.z = sin(_anim_t * 0.9) * (0.25 if moving else 0.08)
+	if hat_tip:
+		hat_tip.rotation.z = sin(_anim_t * 0.9) * (0.25 if moving else 0.08)
 
 	# Cast: staff swings forward (anticipation is the input frame), orb swells, body squashes.
 	_cast_kick = maxf(0.0, _cast_kick - dt * 4.5)
 	var swing := sin(minf(_cast_kick, 1.0) * PI * 0.5)
-	if _art_rig:
+	if _familiar_skeleton:
+		_animate_familiar(moving, swing, dt)
+	elif _art_rig:
 		_animate_art_rig(moving, swing, dt)
 	else:
 		staff_pivot.rotation.x = swing * 1.15

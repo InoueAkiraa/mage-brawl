@@ -1,0 +1,15 @@
+[
+  {
+    "name": "arcane_familiar",
+    "vertices": 3733,
+    "triangles": 6984,
+    "bones": 17,
+    "materials": 17
+  },
+  {
+    "name": "familiar_staff_fp",
+    "vertices": 2086,
+    "triangles": 3948,
+    "materials": 9
+  }
+]

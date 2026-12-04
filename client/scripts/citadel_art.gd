@@ -59,6 +59,25 @@ static func material(key: String) -> StandardMaterial3D:
 		"Hair":
 			mat.albedo_color = Color("d6cabc")
 			mat.roughness = 0.88
+		"FamiliarSkin", "FamiliarSkinLight", "FamiliarSkinDark":
+			mat.albedo_color = Color("507972") if key == "FamiliarSkin" else (Color("76968b") if key == "FamiliarSkinLight" else Color("375b5e"))
+			mat.roughness = 0.71
+		"FamiliarLip", "FamiliarPupil":
+			mat.albedo_color = Color("26383e") if key == "FamiliarLip" else Color("17252d")
+			mat.roughness = 0.8 if key == "FamiliarLip" else 0.25
+		"FamiliarIris":
+			mat.albedo_color = Color("dba052")
+			mat.roughness = 0.30
+			mat.emission_enabled = true
+			mat.emission = Color("cc882e")
+			mat.emission_energy_multiplier = 0.10
+		"FamiliarGlint", "FamiliarIvory":
+			mat.albedo_color = Color("ffeac0") if key == "FamiliarGlint" else Color("c8c6a0")
+			mat.roughness = 0.25 if key == "FamiliarGlint" else 0.78
+			if key == "FamiliarGlint":
+				mat.emission_enabled = true
+				mat.emission = Color("ffeac0")
+				mat.emission_energy_multiplier = 0.12
 		"Eye":
 			mat.albedo_color = Color("28262c")
 			mat.roughness = 0.44

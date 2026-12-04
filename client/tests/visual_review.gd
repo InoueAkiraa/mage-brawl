@@ -1,7 +1,8 @@
 extends Node
 ## Reproducible offline frame capture using the real Arena and CameraRig.
 ## -- --arena=island --view=ground|wide|edge|detail|character|reference|statue --output=/absolute/file.png
-## Optional comparison only: --shadow-mode=4|2|1 --shadow-distance=75 --lod-bias=0.75 --frames=24
+## Optional comparison: --shadow-mode=4|2|1 --shadow-distance=75 --lod-bias=0.75 --frames=24
+## Character extras: --pose=idle|cast|run --angle=front|side|back --team=1..8
 
 func _ready() -> void:
 	call_deferred("_run")
@@ -35,6 +36,7 @@ func _run() -> void:
 		print("ARENA LOD bias=", bias)
 	var camera := game.cam
 	var view: String = opts.get("view", "ground")
+	var character: Wizard
 	if view == "wide":
 		camera.set_process(false)
 		camera.position = Vector3(45, 24, 32)
@@ -49,7 +51,8 @@ func _run() -> void:
 		camera.look_at(focus+Vector3.UP*2.1)
 	elif view == "character":
 		var wizard := Wizard.new()
-		wizard.setup("character-review", "Review", 1, true)
+		wizard.setup("character-review", "Review", clampi(int(opts.get("team", 1)), 1, 8), true)
+		character = wizard
 		game.add_child(wizard)
 		wizard.input_enabled = false
 		wizard.set_physics_process(false)
@@ -61,7 +64,11 @@ func _run() -> void:
 		wizard.ground_ring.visible = false
 		wizard.set_element("water")
 		camera.set_process(false)
-		camera.position = wizard.position + Vector3(1.15, 1.55, 3.3)
+		var offset := Vector3(1.15, 1.55, 3.3)
+		match str(opts.get("angle", "front")):
+			"side": offset = Vector3(3.3, 1.55, 1.6)
+			"back": offset = Vector3(1.15, 1.55, -3.3)
+		camera.position = wizard.position + offset
 		camera.fov = 44.0
 		camera.look_at(wizard.position + Vector3(0, 1.08, 0))
 	else:
@@ -93,6 +100,23 @@ func _run() -> void:
 	samples.sort()
 	var median_ms := samples[frames >> 1]
 	var p90_ms := samples[mini(frames - 1, int(ceil(frames * 0.9)) - 1)]
+	if character and character._familiar_skeleton:
+		# Capture a repeatable, real pose of the live Godot skeleton rather than waiting
+		# for the software renderer to hit a short animation frame by chance.
+		var pose: String = opts.get("pose", "idle")
+		if pose != "idle":
+			character.set_process(false)
+			if pose == "cast":
+				character.set_element("water")
+				character._animate_familiar(false, 1.0, 0.30)
+				character._art_orb.scale = Vector3.ONE * 0.405
+				character._art_orb_mat.emission_energy_multiplier = 0.96
+			elif pose == "run":
+				character._anim_t = 1.1
+				character._speed_visual = 7.0
+				character._animate_familiar(true, 0.0, 0.30)
+			await RenderingServer.frame_post_draw
+			await RenderingServer.frame_post_draw
 	var img := get_viewport().get_texture().get_image()
 	if img.is_empty():
 		push_error("No frame available: run with a graphical renderer")

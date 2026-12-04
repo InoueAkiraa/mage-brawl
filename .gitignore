@@ -15,5 +15,6 @@ client/addons/colyseus/bin/libcolyseus_godot.linux.x86_64.debug.so
 client/addons/obssidian_free_vfx/
 # Generated tool work and Blender backups
 tools/art_pipeline/.venv/
+tools/art_pipeline/__pycache__/
 tools/art_pipeline/source/*.blend1
 art-review/

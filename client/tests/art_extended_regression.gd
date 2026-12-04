@@ -23,7 +23,46 @@ func _run() -> void:
 	check(wizard._art_rig, "Imported wizard art rig missing (legacy fallback)")
 	var cap := wizard.collider.shape as CapsuleShape3D
 	check(cap != null and is_equal_approx(cap.radius,0.45) and is_equal_approx(cap.height,1.8), "Wizard collider changed")
-	check(wizard._left_leg != null and wizard._right_elbow != null and wizard.hat_tip != null and wizard._cape != null, "Rig joints missing")
+	check(wizard._familiar_skeleton != null, "Original familiar must use imported skeleton, not the veteran fallback")
+	if wizard._familiar_skeleton:
+		var rig := wizard._familiar_skeleton
+		wizard.set_process(false)
+		check(rig.get_bone_count() == Wizard.FAMILIAR_BONES.size(), "Familiar rig bone count changed")
+		for bone in Wizard.FAMILIAR_BONES:
+			check(rig.find_bone(bone) >= 0, "Familiar bone missing: " + bone)
+		var skinned := false
+		for part in wizard.model.find_children("*", "MeshInstance3D", true, false):
+			if (part as MeshInstance3D).skin != null:
+				skinned = true
+		check(skinned, "Familiar has no actual skinned mesh")
+		check(wizard.staff_pivot is BoneAttachment3D and (wizard.staff_pivot as BoneAttachment3D).bone_name == "HandR", "Staff must follow gripping hand")
+		wizard._animate_familiar(false, 0.0, 0.3)
+		await get_tree().process_frame
+		var hand := rig.get_bone_global_pose(rig.find_bone("HandR"))
+		check(wizard.staff_pivot.global_position.distance_to(rig.to_global(hand.origin)) < 0.01, "Staff socket detached from animated hand")
+		check(wizard.orb_position().distance_to(wizard._art_orb.global_position) < 0.01, "Elemental cast origin detached from orb")
+		var idle_orb := wizard.orb_position()
+		wizard._animate_familiar(false, 1.0, 0.3)
+		await get_tree().process_frame
+		check(wizard.orb_position().distance_to(idle_orb) > 0.10, "Cast pose did not move staff")
+		wizard._anim_t = PI * 0.5
+		wizard._speed_visual = 7.0
+		wizard._animate_familiar(true, 0.0, 0.3)
+		var hip_left := rig.get_bone_pose_rotation(rig.find_bone("HipL"))
+		var hip_right := rig.get_bone_pose_rotation(rig.find_bone("HipR"))
+		check(hip_left.angle_to(hip_right) > 0.5, "Run gait needs opposing hip poses")
+		check(rig.get_bone_pose_rotation(rig.find_bone("KneeR")).angle_to(Quaternion.IDENTITY) > 0.2, "Run gait needs knee articulation")
+		wizard._speed_visual = 0.0
+		wizard._blink_clock = 4.35 - wizard._blink_seed + 0.075
+		wizard._animate_familiar(false, 0.0, 0.001)
+		check(rig.get_bone_pose_scale(rig.find_bone("EyeL")).y < 0.25, "Eye blink did not animate")
+		wizard.set_process(true)
+	var rival := Wizard.new()
+	rival.setup("rival-check", "Rival", 5, false)
+	stage.add_child(rival)
+	check(rival._familiar_skeleton != null and rival._familiar_skeleton != wizard._familiar_skeleton, "Remote familiar needs independent pose")
+	check(rival.robe_mat != wizard.robe_mat and not rival.robe_mat.albedo_color.is_equal_approx(wizard.robe_mat.albedo_color), "Team colours must remain per player")
+	rival.queue_free()
 	wizard.set_element("water")
 	check(wizard._art_orb_mat != null and wizard._art_orb_mat.emission.is_equal_approx(Data.spell_color("water")), "Animated staff element color")
 	wizard.set_first_person(false)
@@ -36,6 +75,22 @@ func _run() -> void:
 		check((part as MeshInstance3D).cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY, "First-person part should be shadow-only")
 	wizard.set_first_person(false)
 	check(wizard.name_label.visible, "Remote/third-person name must remain visible")
+	var camera := CameraRig.new()
+	stage.add_child(camera)
+	camera.target = wizard
+	camera.first_person = true
+	camera._first_person(wizard, 0.1)
+	var familiar_hand := false
+	for part in camera._staff.find_children("*", "MeshInstance3D", true, false):
+		var mi := part as MeshInstance3D
+		for i in mi.mesh.get_surface_count():
+			var mat := mi.get_surface_override_material(i)
+			if mat and mat.resource_name == "FamiliarSkin":
+				familiar_hand = true
+	check(familiar_hand, "First-person staff must have non-human hand")
+	check(camera._familiar_sleeve.albedo_color.is_equal_approx(wizard.robe_mat.albedo_color), "First person clothing must match team")
+	check(is_equal_approx(CameraRig.EYE_HEIGHT, 1.62), "Gameplay camera height changed")
+	camera.queue_free()
 
 	# Every existing spell gets a visual, not just the first variant.
 	PackFx.enabled = false
