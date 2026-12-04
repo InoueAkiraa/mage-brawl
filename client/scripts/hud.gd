@@ -269,33 +269,54 @@ func refresh_spellbar() -> void:
 		panel.add_theme_stylebox_override("panel", style)
 		bar.add_child(panel)
 		var icon := TextureRect.new()
-		var icon_path := "res://assets/icons/%s.svg" % s.id
-		if not ResourceLoader.exists(icon_path):
-			icon_path = "res://assets/icons/%s.svg" % s.element
-		icon.texture = load(icon_path)
+		icon.texture = SpellArt.texture(s)
+		icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		icon.set_anchors_preset(Control.PRESET_FULL_RECT)
-		icon.offset_left = 14
-		icon.offset_top = 10
-		icon.offset_right = -14
-		icon.offset_bottom = -24
-		icon.modulate = color.lightened(0.25)
+		icon.offset_left = 4
+		icon.offset_top = 4
+		icon.offset_right = -4
+		icon.offset_bottom = -4
+		# The painting already carries its element palette; avoid tinting it.
+		if not SpellArt.has_illustration(s.id):
+			icon.modulate = color.lightened(0.25)
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		panel.add_child(icon)
 		var cd := ColorRect.new()
 		cd.color = Color(0, 0, 0, 0.62)
 		cd.set_anchors_preset(Control.PRESET_FULL_RECT)
 		cd.anchor_top = 1.0
+		cd.offset_left = 4
+		cd.offset_right = -4
+		cd.offset_bottom = -4
 		cd.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		panel.add_child(cd)
-		var key := _label(str(i + 1), 13, Color(1, 1, 1, 0.8))
-		key.position = Vector2(6, 2)
-		panel.add_child(key)
+		# Readable key badge and name plaque remain above the cooldown layer.
+		var key_bg := ColorRect.new()
+		key_bg.color = Color(0.035, 0.024, 0.05, 0.82)
+		key_bg.position = Vector2(5, 5)
+		key_bg.size = Vector2(18, 19)
+		key_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		panel.add_child(key_bg)
+		var key := _label(str(i + 1), 13, Color.WHITE)
+		key.set_anchors_preset(Control.PRESET_FULL_RECT)
+		key.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		key.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		key_bg.add_child(key)
+		var name_bg := ColorRect.new()
+		name_bg.color = Color(0.035, 0.024, 0.05, 0.84)
+		name_bg.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+		name_bg.offset_left = 4
+		name_bg.offset_right = -4
+		name_bg.offset_top = -26
+		name_bg.offset_bottom = -4
+		name_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		panel.add_child(name_bg)
 		var name_l := _label(s.name, 10, Color(1, 1, 1, 0.9))
 		name_l.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 		name_l.offset_top = -26
-		name_l.offset_bottom = -2
+		name_l.offset_bottom = -4
 		name_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		name_l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		name_l.add_theme_constant_override("line_spacing", -3)

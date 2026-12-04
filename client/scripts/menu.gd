@@ -12,6 +12,12 @@ var status: Label
 var card: PanelContainer
 var grimoire: PanelContainer
 var spell_detail: Label
+var spell_preview: TextureRect
+var spell_preview_title: Label
+var spell_preview_meta: Label
+var spell_preview_stats: Label
+var _preview_border: StyleBoxFlat
+var _preview_spell_id := ""
 ## element -> [{button, spell}]; the pressed one is the equipped spell.
 var _choice_buttons: Dictionary = {}
 signal exit_requested
@@ -76,7 +82,7 @@ func _ready() -> void:
 	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(center)
 	_content = VBoxContainer.new()
-	_content.custom_minimum_size.x = 1240
+	_content.custom_minimum_size.x = 1484
 	_content.add_theme_constant_override("separation", 6)
 	_content.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	center.add_child(_content)
@@ -107,7 +113,7 @@ func _ready() -> void:
 	cards.add_theme_constant_override("separation", 26)
 	_content.add_child(cards)
 	card = PanelContainer.new()
-	card.custom_minimum_size.x = 438
+	card.custom_minimum_size.x = 390
 	card.add_theme_stylebox_override("panel", _card_style(20))
 	cards.add_child(card)
 	var v := VBoxContainer.new()
@@ -311,7 +317,7 @@ func _stop_entry() -> void:
 
 func _build_grimoire(parent: HBoxContainer) -> void:
 	grimoire = PanelContainer.new()
-	grimoire.custom_minimum_size.x = 776
+	grimoire.custom_minimum_size.x = 1068
 	grimoire.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	grimoire.add_theme_stylebox_override("panel", _card_style(20))
 	parent.add_child(grimoire)
@@ -325,19 +331,27 @@ func _build_grimoire(parent: HBoxContainer) -> void:
 	title.add_theme_font_size_override("font_size", 31)
 	title.add_theme_color_override("font_color", IVORY)
 	v.add_child(title)
-	var sub := _caption("Escolha um feitiço por elemento · Teclas 1–8 durante o duelo")
+	var sub := _caption("Escolha um feitiço por elemento · Passe o cursor para explorar · Teclas 1–8 no duelo")
 	v.add_child(sub)
 	var gap := Control.new()
 	gap.custom_minimum_size = Vector2(0, 4)
 	v.add_child(gap)
+
+	var spread := HBoxContainer.new()
+	spread.add_theme_constant_override("separation", 16)
+	v.add_child(spread)
+	var choices := VBoxContainer.new()
+	choices.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	choices.add_theme_constant_override("separation", 5)
+	spread.add_child(choices)
 
 	for i in Data.elements.size():
 		var el: String = Data.elements[i]
 		var options: Array = Data.spells_by_element[el]
 		var color := Data.spell_color(options[0].id)
 		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 8)
-		v.add_child(row)
+		row.add_theme_constant_override("separation", 7)
+		choices.add_child(row)
 
 		var key := Label.new()
 		key.text = str(i + 1)
@@ -348,7 +362,7 @@ func _build_grimoire(parent: HBoxContainer) -> void:
 		row.add_child(key)
 		var icon := TextureRect.new()
 		icon.texture = load("res://assets/icons/%s.svg" % el)
-		icon.custom_minimum_size = Vector2(30, 30)
+		icon.custom_minimum_size = Vector2(25, 25)
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -362,8 +376,16 @@ func _build_grimoire(parent: HBoxContainer) -> void:
 			b.text = sp.name
 			b.toggle_mode = true
 			b.button_group = group
-			b.custom_minimum_size = Vector2(174, 38)
+			b.custom_minimum_size = Vector2(188, 43)
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			b.icon = SpellArt.texture(sp)
+			b.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+			b.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
+			b.expand_icon = true
+			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			b.add_theme_constant_override("icon_max_width", 37)
+			b.add_theme_constant_override("h_separation", 8)
+			b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 			b.clip_text = true
 			b.focus_mode = Control.FOCUS_ALL
 			b.add_theme_stylebox_override("focus", _field_style(Color(0,0,0,0), TEAL, 2))
@@ -385,16 +407,68 @@ func _build_grimoire(parent: HBoxContainer) -> void:
 			entries.append({"button": b, "spell": sp})
 		_choice_buttons[el] = entries
 
-	v.add_child(_divider())
-	# Fixed height: hovering through spells must not make the card jump.
+	# A focused full illustration and live spell data. The 24 choices stay visible
+	# and the preview never opens a modal or interferes with keyboard/controller input.
+	_build_spell_preview(spread)
+	refresh_grimoire()
+
+
+func _build_spell_preview(parent: HBoxContainer) -> void:
+	var frame := PanelContainer.new()
+	frame.custom_minimum_size.x = 274
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var frame_style := _field_style(Color("100c1b"), Color("6d5145"))
+	frame_style.content_margin_left = 11
+	frame_style.content_margin_right = 11
+	frame_style.content_margin_top = 9
+	frame_style.content_margin_bottom = 9
+	frame.add_theme_stylebox_override("panel", frame_style)
+	parent.add_child(frame)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 5)
+	frame.add_child(column)
+	spell_preview_meta = Label.new()
+	spell_preview_meta.add_theme_font_size_override("font_size", 12)
+	spell_preview_meta.add_theme_color_override("font_color", GOLD)
+	spell_preview_meta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	column.add_child(spell_preview_meta)
+
+	var art_frame := PanelContainer.new()
+	art_frame.custom_minimum_size = Vector2(244, 244)
+	art_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_preview_border = _field_style(Color("130e1f"), GOLD)
+	_preview_border.set_corner_radius_all(3)
+	_preview_border.content_margin_left = 2
+	_preview_border.content_margin_right = 2
+	_preview_border.content_margin_top = 2
+	_preview_border.content_margin_bottom = 2
+	art_frame.add_theme_stylebox_override("panel", _preview_border)
+	column.add_child(art_frame)
+	spell_preview = TextureRect.new()
+	spell_preview.custom_minimum_size = Vector2(240, 240)
+	spell_preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	spell_preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	spell_preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	art_frame.add_child(spell_preview)
+	spell_preview_title = Label.new()
+	spell_preview_title.add_theme_font_override("font", _heading_font)
+	spell_preview_title.add_theme_font_size_override("font_size", 20)
+	spell_preview_title.add_theme_color_override("font_color", IVORY)
+	spell_preview_title.clip_text = true
+	column.add_child(spell_preview_title)
+	spell_preview_stats = Label.new()
+	spell_preview_stats.add_theme_font_size_override("font_size", 13)
+	spell_preview_stats.add_theme_color_override("font_color", GOLD)
+	spell_preview_stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	spell_preview_stats.custom_minimum_size.y = 35
+	column.add_child(spell_preview_stats)
 	spell_detail = Label.new()
 	spell_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	spell_detail.custom_minimum_size = Vector2(0, 50)
+	spell_detail.custom_minimum_size = Vector2(0, 70)
 	spell_detail.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-	spell_detail.add_theme_font_size_override("font_size", 15)
-	spell_detail.add_theme_color_override("font_color", IVORY)
-	v.add_child(spell_detail)
-	refresh_grimoire()
+	spell_detail.add_theme_font_size_override("font_size", 14)
+	spell_detail.add_theme_color_override("font_color", Color("e6d8eb"))
+	column.add_child(spell_detail)
 
 
 func _choice_style(color: Color, on: bool, hover: bool) -> StyleBoxFlat:
@@ -405,8 +479,10 @@ func _choice_style(color: Color, on: bool, hover: bool) -> StyleBoxFlat:
 	sb.border_color = color.lightened(0.08) if on else Color(0.73,0.65,0.53,0.14 if not hover else 0.32)
 	sb.set_border_width_all(2 if on else 1)
 	sb.set_corner_radius_all(8)
-	sb.content_margin_left = 10
-	sb.content_margin_right = 10
+	sb.content_margin_left = 5
+	sb.content_margin_right = 7
+	sb.content_margin_top = 3
+	sb.content_margin_bottom = 3
 	return sb
 
 
@@ -432,7 +508,21 @@ func _show_detail(sp: Dictionary) -> void:
 	var parts: Array = ["%d mana" % int(sp.cost), "recarga %s s" % str(snappedf(sp.cooldown, 0.01)).replace(".", ",")]
 	if sp.get("damage", 0) > 0:
 		parts.append("dano %d" % int(sp.damage))
-	spell_detail.text = "%s  ·  %s\n%s" % [sp.name, "  ·  ".join(parts), sp.desc]
+	var elements := {"fire":"FOGO", "water":"ÁGUA", "thunder":"RAIO", "rock":"TERRA", "ice":"GELO", "gravity":"GRAVIDADE", "wind":"VENTO", "light":"LUZ"}
+	var types := {"projectile":"PROJÉTIL", "lob":"ARREMESSO", "nova":"ÁREA", "self":"AURA", "leap":"MOBILIDADE"}
+	var kind: String = types.get(sp.type, "FEITIÇO")
+	if sp.has("zone"):
+		kind = "ZONA" if sp.type != "self" else "AURA"
+	_preview_spell_id = str(sp.id)
+	spell_preview.texture = SpellArt.texture(sp)
+	spell_preview.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	spell_preview_title.text = sp.name
+	spell_preview_meta.text = "%s   /   %s" % [elements.get(sp.element, str(sp.element).to_upper()), kind]
+	var accent := Data.spell_color(sp.id).lightened(0.18)
+	_preview_border.border_color = accent
+	spell_preview_meta.add_theme_color_override("font_color", accent)
+	spell_preview_stats.text = "  ·  ".join(parts)
+	spell_detail.text = sp.desc
 
 
 ## Presses the button of each equipped spell (after loading the saved grimoire or --loadout).

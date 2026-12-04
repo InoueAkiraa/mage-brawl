@@ -1,0 +1,533 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "fire",
+      "element": "fire",
+      "name": "Bola de Fogo",
+      "path": "client/assets/art/spells/fire.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 76594,
+      "sha256": "472b6f7ddbefb5c7c539cad09ae619e33a1fa94dec6b380c1f1c9e6818a395a9",
+      "source": "tools/art_pipeline/source/spell_art/fire_water.png",
+      "source_sha256": "13b3b0a909d8c526b9438eea5da23652bb116314f4a8341d875eb7584dab0788",
+      "crop_xyxy": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "origin": "Original AI-assisted spell illustration, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    },
+    {
+      "id": "fire_meteor",
+      "element": "fire",
+      "name": "Meteoro",
+      "path": "client/assets/art/spells/fire_meteor.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 97216,
+      "sha256": "e6a15c0ec1b40db00fbe906b43f40dbf6d86b905a1ced38dda8d97704291d6fc",
+      "source": "tools/art_pipeline/source/spell_art/fire_water.png",
+      "source_sha256": "13b3b0a909d8c526b9438eea5da23652bb116314f4a8341d875eb7584dab0788",
+      "crop_xyxy": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "origin": "Original AI-assisted spell illustration, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    },
+    {
+      "id": "fire_fan",
+      "element": "fire",
+      "name": "Leque de Chamas",
+      "path": "client/assets/art/spells/fire_fan.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 68512,
+      "sha256": "707553b8f1239d5ce8b76e10d2a4aef92f91ec77a24c66427fec27c10a7b151c",
+      "source": "tools/art_pipeline/source/spell_art/fire_water.png",
+      "source_sha256": "13b3b0a909d8c526b9438eea5da23652bb116314f4a8341d875eb7584dab0788",
+      "crop_xyxy": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "origin": "Original AI-assisted spell illustration, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    },
+    {
+      "id": "water",
+      "element": "water",
+      "name": "Jato d'Água",
+      "path": "client/assets/art/spells/water.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 96134,
+      "sha256": "5d2c8e31b30e0f29596178ea76f3c9100913b5173742b50876103740faa5f901",
+      "source": "tools/art_pipeline/source/spell_art/fire_water.png",
+      "source_sha256": "13b3b0a909d8c526b9438eea5da23652bb116314f4a8341d875eb7584dab0788",
+      "crop_xyxy": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "origin": "Original AI-assisted spell illustration, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    },
+    {
+      "id": "water_wave",
+      "element": "water",
+      "name": "Onda",
+      "path": "client/assets/art/spells/water_wave.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 115348,
+      "sha256": "c0da897bbe1f1a120be016de3c1dadf29a5b60d4deaedf0debe4af3d264f242d",
+      "source": "tools/art_pipeline/source/spell_art/fire_water.png",
+      "source_sha256": "13b3b0a909d8c526b9438eea5da23652bb116314f4a8341d875eb7584dab0788",
+      "crop_xyxy": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "origin": "Original AI-assisted spell illustration, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    },
+    {
+      "id": "water_tide",
+      "element": "water",
+      "name": "Maré",
+      "path": "client/assets/art/spells/water_tide.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 106754,
+      "sha256": "7fe669a72d69a5c6877cc49928038ce048b1d0dfce5c2fa60c8afc0f687585a8",
+      "source": "tools/art_pipeline/source/spell_art/fire_water.png",
+      "source_sha256": "13b3b0a909d8c526b9438eea5da23652bb116314f4a8341d875eb7584dab0788",
+      "crop_xyxy": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "origin": "Original AI-assisted spell illustration, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    },
+    {
+      "id": "thunder",
+      "element": "thunder",
+      "name": "Raio",
+      "path": "client/assets/art/spells/thunder.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 60170,
+      "sha256": "e63767dbddec6c9be24eb6355d2f8a3cbb67fe4d5b3429dc5a56d6cbd13864b6",
+      "source": "tools/art_pipeline/source/spell_art/thunder_rock.png",
+      "source_sha256": "cd702c9db90db46bfe9ed305fe6abdfc2226b4b0bec4bd8e5f35031b9816dcf3",
+      "crop_xyxy": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "origin": "Original AI-assisted spell illustration, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    },
+    {
+      "id": "thunder_storm",
+      "element": "thunder",
+      "name": "Tempestade",
+      "path": "client/assets/art/spells/thunder_storm.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 76288,
+      "sha256": "3781820e52244db3f29da27d2793188bb868656b95ea27d16595f95c3f18d5d2",
+      "source": "tools/art_pipeline/source/spell_art/thunder_rock.png",
+      "source_sha256": "cd702c9db90db46bfe9ed305fe6abdfc2226b4b0bec4bd8e5f35031b9816dcf3",
+      "crop_xyxy": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "origin": "Original AI-assisted spell illustration, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    },
+    {
+      "id": "thunder_chain",
+      "element": "thunder",
+      "name": "Faíscas",
+      "path": "client/assets/art/spells/thunder_chain.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 54014,
+      "sha256": "3f30280bf99f5dc847ed903640312699563c4acd38c2be4352a15fada51e67c6",
+      "source": "tools/art_pipeline/source/spell_art/thunder_rock.png",
+      "source_sha256": "cd702c9db90db46bfe9ed305fe6abdfc2226b4b0bec4bd8e5f35031b9816dcf3",
+      "crop_xyxy": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "origin": "Original AI-assisted spell illustration, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    },
+    {
+      "id": "rock",
+      "element": "rock",
+      "name": "Rocha",
+      "path": "client/assets/art/spells/rock.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 71676,
+      "sha256": "88978be188f5750e13263f2ffb2c938aebee29250c861911fb4613aa4065c0e5",
+      "source": "tools/art_pipeline/source/spell_art/thunder_rock.png",
+      "source_sha256": "cd702c9db90db46bfe9ed305fe6abdfc2226b4b0bec4bd8e5f35031b9816dcf3",
+      "crop_xyxy": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "origin": "Original AI-assisted spell illustration, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    },
+    {
+      "id": "rock_quake",
+      "element": "rock",
+      "name": "Terremoto",
+      "path": "client/assets/art/spells/rock_quake.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 91976,
+      "sha256": "4caefd629075f2a24863b5c8eb94d335c5aaab85be7bb35312c8445e9205427f",
+      "source": "tools/art_pipeline/source/spell_art/thunder_rock.png",
+      "source_sha256": "cd702c9db90db46bfe9ed305fe6abdfc2226b4b0bec4bd8e5f35031b9816dcf3",
+      "crop_xyxy": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "origin": "Original AI-assisted spell illustration, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    },
+    {
+      "id": "rock_shards",
+      "element": "rock",
+      "name": "Estilhaços",
+      "path": "client/assets/art/spells/rock_shards.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 62380,
+      "sha256": "d4ab665035480649ede87919fb44dfd7d8d62504d08434c5df72c9f9ffa4afed",
+      "source": "tools/art_pipeline/source/spell_art/thunder_rock.png",
+      "source_sha256": "cd702c9db90db46bfe9ed305fe6abdfc2226b4b0bec4bd8e5f35031b9816dcf3",
+      "crop_xyxy": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "origin": "Original AI-assisted spell illustration, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    },
+    {
+      "id": "ice",
+      "element": "ice",
+      "name": "Estalactite",
+      "path": "client/assets/art/spells/ice.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 74832,
+      "sha256": "869b01278015623590d520b266eef53e4f9bc5b4d222099bc7bfde9bb747367f",
+      "source": "tools/art_pipeline/source/spell_art/ice_gravity.png",
+      "source_sha256": "cb4736d8648008186bf08c2fff85c400f814d65313b927815ce7089dbe1a92b6",
+      "crop_xyxy": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "origin": "Original AI-assisted spell illustration, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    },
+    {
+      "id": "ice_nova",
+      "element": "ice",
+      "name": "Nova Gélida",
+      "path": "client/assets/art/spells/ice_nova.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 115144,
+      "sha256": "f2aaa6fb87291b29bd0eb99b8d3fd89b48d27c087ff00bc1ab700a0976b78701",
+      "source": "tools/art_pipeline/source/spell_art/ice_gravity.png",
+      "source_sha256": "cb4736d8648008186bf08c2fff85c400f814d65313b927815ce7089dbe1a92b6",
+      "crop_xyxy": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "origin": "Original AI-assisted spell illustration, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    },
+    {
+      "id": "ice_freeze",
+      "element": "ice",
+      "name": "Prisão de Gelo",
+      "path": "client/assets/art/spells/ice_freeze.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 98442,
+      "sha256": "b70d490e50c74131a50981c6e9a6580a7b7356e970e6b327b8f342c6f20a101e",
+      "source": "tools/art_pipeline/source/spell_art/ice_gravity.png",
+      "source_sha256": "cb4736d8648008186bf08c2fff85c400f814d65313b927815ce7089dbe1a92b6",
+      "crop_xyxy": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "origin": "Original AI-assisted spell illustration, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    },
+    {
+      "id": "gravity",
+      "element": "gravity",
+      "name": "Poço Gravitacional",
+      "path": "client/assets/art/spells/gravity.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 76014,
+      "sha256": "297dad416f523c6c763d52c937363f7b8cd37e2b76f5d77e1fdd31c856f558cd",
+      "source": "tools/art_pipeline/source/spell_art/ice_gravity.png",
+      "source_sha256": "cb4736d8648008186bf08c2fff85c400f814d65313b927815ce7089dbe1a92b6",
+      "crop_xyxy": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "origin": "Original AI-assisted spell illustration, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    },
+    {
+      "id": "gravity_repulse",
+      "element": "gravity",
+      "name": "Repulsão",
+      "path": "client/assets/art/spells/gravity_repulse.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 104952,
+      "sha256": "a861f78acafbe8bfdeaacf8ab64c814f9f88598ad060b2c6b6e70a81579d4a08",
+      "source": "tools/art_pipeline/source/spell_art/ice_gravity.png",
+      "source_sha256": "cb4736d8648008186bf08c2fff85c400f814d65313b927815ce7089dbe1a92b6",
+      "crop_xyxy": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "origin": "Original AI-assisted spell illustration, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    },
+    {
+      "id": "gravity_mass",
+      "element": "gravity",
+      "name": "Esfera Densa",
+      "path": "client/assets/art/spells/gravity_mass.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 71386,
+      "sha256": "53b09961ad3d6d39cb75fce7e3b2619c612b4786d0faf2af7f780e1c8b3cc248",
+      "source": "tools/art_pipeline/source/spell_art/ice_gravity.png",
+      "source_sha256": "cb4736d8648008186bf08c2fff85c400f814d65313b927815ce7089dbe1a92b6",
+      "crop_xyxy": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "origin": "Original AI-assisted spell illustration, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    },
+    {
+      "id": "wind",
+      "element": "wind",
+      "name": "Tornado",
+      "path": "client/assets/art/spells/wind.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 74500,
+      "sha256": "0d6af0a027a9b1a6a4c87d9b6aecb903ca4f91868249199c59ed595993e6cd49",
+      "source": "tools/art_pipeline/source/spell_art/wind_light.png",
+      "source_sha256": "7d2754dc3b459dc13b204501d2b94c6b0bcc6b2cfd6731d02ffaf838d2702283",
+      "crop_xyxy": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "origin": "Original AI-assisted spell illustration, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    },
+    {
+      "id": "wind_gust",
+      "element": "wind",
+      "name": "Rajada",
+      "path": "client/assets/art/spells/wind_gust.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 47344,
+      "sha256": "8f22ae91452572f1ac2bdace6b271889b9b03e99c1cd25941ab869893023b536",
+      "source": "tools/art_pipeline/source/spell_art/wind_light.png",
+      "source_sha256": "7d2754dc3b459dc13b204501d2b94c6b0bcc6b2cfd6731d02ffaf838d2702283",
+      "crop_xyxy": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "origin": "Original AI-assisted spell illustration, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    },
+    {
+      "id": "wind_leap",
+      "element": "wind",
+      "name": "Salto do Vento",
+      "path": "client/assets/art/spells/wind_leap.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 63360,
+      "sha256": "59f2a5770015fe81402c5bfebdb4a640db8a86376820355837daf0effa646bde",
+      "source": "tools/art_pipeline/source/spell_art/wind_light.png",
+      "source_sha256": "7d2754dc3b459dc13b204501d2b94c6b0bcc6b2cfd6731d02ffaf838d2702283",
+      "crop_xyxy": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "origin": "Original AI-assisted spell illustration, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    },
+    {
+      "id": "light",
+      "element": "light",
+      "name": "Cura",
+      "path": "client/assets/art/spells/light.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 72378,
+      "sha256": "19cf22f5332839c8a31d72e74055aa69f8f681cbae714fc068096948b376d6dc",
+      "source": "tools/art_pipeline/source/spell_art/wind_light.png",
+      "source_sha256": "7d2754dc3b459dc13b204501d2b94c6b0bcc6b2cfd6731d02ffaf838d2702283",
+      "crop_xyxy": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "origin": "Original AI-assisted spell illustration, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    },
+    {
+      "id": "light_lance",
+      "element": "light",
+      "name": "Lança de Luz",
+      "path": "client/assets/art/spells/light_lance.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 56640,
+      "sha256": "c8eed171ac56ed5adc12f29934b0b20781c6a903bd476d78575221d10a24b57b",
+      "source": "tools/art_pipeline/source/spell_art/wind_light.png",
+      "source_sha256": "7d2754dc3b459dc13b204501d2b94c6b0bcc6b2cfd6731d02ffaf838d2702283",
+      "crop_xyxy": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "origin": "Original AI-assisted spell illustration, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    },
+    {
+      "id": "light_barrier",
+      "element": "light",
+      "name": "Barreira",
+      "path": "client/assets/art/spells/light_barrier.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 77646,
+      "sha256": "10e8410067eccf53cca9fd2d9f1d141403a55f9ad0b856801cca002b83d806c1",
+      "source": "tools/art_pipeline/source/spell_art/wind_light.png",
+      "source_sha256": "7d2754dc3b459dc13b204501d2b94c6b0bcc6b2cfd6731d02ffaf838d2702283",
+      "crop_xyxy": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "origin": "Original AI-assisted spell illustration, art-directed for Brawl Arcano",
+      "license": "LicenseRef-Original-Project"
+    }
+  ]
+}

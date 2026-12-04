@@ -127,12 +127,47 @@ func _run() -> void:
 	add_child(menu)
 	await get_tree().process_frame
 	check(menu._choice_buttons.size() == 8, "Menu must expose all eight elements")
+	var illustrations := {}
+	await get_tree().process_frame
+	var grimoire_height := menu.grimoire.size.y
 	for element in Data.elements:
 		check(menu._choice_buttons[element].size() == Data.spells_by_element[element].size(), "Lost grimoire choices for " + str(element))
+		for entry in menu._choice_buttons[element]:
+			var sp: Dictionary = entry.spell
+			var tex := SpellArt.texture(sp)
+			check(SpellArt.has_illustration(sp.id), "Missing unique illustration: " + sp.id)
+			check(tex != null and tex.get_size() == Vector2(512, 512), "Wrong illustrated texture for " + sp.id)
+			if tex:
+				illustrations[tex.resource_path] = true
+			check(entry.button.icon == tex, "Choice must use the exact spell artwork")
+			entry.button.mouse_entered.emit()
+			check(menu._preview_spell_id == sp.id and menu.spell_preview.texture == tex, "Inspection must follow hovered spell")
+			check(menu.spell_preview_title.text == sp.name and menu.spell_detail.text == sp.desc, "Inspection must describe the actual spell")
+			await get_tree().process_frame
+			check(absf(menu.grimoire.size.y - grimoire_height) <= 1.0, "Inspection must not resize the grimoire: %s %s -> %s" % [sp.id, grimoire_height, menu.grimoire.size.y])
+			entry.button.mouse_exited.emit()
+			check(menu._preview_spell_id == menu._equipped_of(element).id, "Mouse exit must restore equipped spell")
+	check(illustrations.size() == Data.spells.size(), "All spells must have unique illustration resources")
+	print("SPELL ART CHECK ", illustrations.size(), " unique paintings")
 	var first: String = Data.elements[0]
 	var next: Dictionary = menu._choice_buttons[first][1].spell
 	menu._on_choice(true, next)
 	check(Data.equipped[0].id == next.id, "Menu does not persist selected spell")
+	var hud := Hud.new()
+	add_child(hud)
+	await get_tree().process_frame
+	check(hud.spell_slots.size() == 8, "HUD must retain eight spell slots")
+	for i in hud.spell_slots.size():
+		var slot: Dictionary = hud.spell_slots[i]
+		check(slot.id == Data.equipped[i].id and slot.icon.texture == SpellArt.texture(Data.equipped[i]), "HUD must use the selected variant's art")
+	var first_slot: Dictionary = hud.spell_slots[0]
+	hud.update_cooldowns({first_slot.id: float(next.cooldown)}, 0.0, 0.0)
+	check(is_zero_approx(first_slot.cd.anchor_top) and is_equal_approx(first_slot.icon.modulate.a, 0.3), "Cooldown and low mana still dim art")
+	hud.update_cooldowns({}, 0.0, 999.0)
+	check(is_equal_approx(first_slot.cd.anchor_top, 1.0) and is_equal_approx(first_slot.icon.modulate.a, 1.0), "Ready spell restores original art")
+	hud.set_selected(2)
+	check(hud.spell_slots[2].style.border_color == Color.WHITE, "Selected spell border must remain visible")
+	hud.queue_free()
 	var joined: Array = []
 	menu.join_requested.connect(func(url, player, mode): joined.append([url,player,mode]))
 	menu.name_edit.text = "  Teste  "

@@ -1,6 +1,6 @@
 extends Node
 ## Render the real Main scene and its Menu at the requested resolution, never the showcase.
-## -- --state=normal|settings|economy|exit --output=/absolute/path.png
+## -- --state=normal|settings|economy|exit --spell=gravity_mass --output=/absolute/path.png
 
 func _ready() -> void:
 	call_deferred("_run")
@@ -26,6 +26,8 @@ func _run() -> void:
 			menu.preferences.reduced_motion = true
 			menu._update_presentation(false)
 	await get_tree().create_timer(2.0).timeout
+	if opts.has("spell") and Data.spell_by_id.has(opts["spell"]):
+		menu._show_detail(Data.spell(opts["spell"]))
 	for i in 4: await RenderingServer.frame_post_draw
 	var start := Time.get_ticks_usec()
 	for i in 12: await RenderingServer.frame_post_draw

@@ -43,6 +43,10 @@ Para desenvolver no Windows, aponte os comandos para `python` e `blender`/`godot
 5. `pipeline.py validate --write-manifest` atualiza `docs/asset_manifest.json` com SHA-256, origem, dimensões, triângulos e hash das pinturas-fonte. Exigir manifesto atualizado; ele só cobre assets novos originais. `docs/ASSET_LICENSES.md` cobre dependências pré-existentes e restrições.
 6. Fazer captura da cena real, corrigir o que não atingir leitura e contraste, repetir. Testar mapas/efeitos, rodar server smoke e testar conexão com `net_probe.gd`. Com `npm --prefix server start` em outro terminal, use `godot --headless --path client res://tests/gameplay_probe.tscn` para exercitar Game + Net + bots reais. Não use captura do Blender ou imagem de conceito como se fosse screenshot do jogo.
 
+## Ilustrações de feitiços
+
+Quatro folhas-mestre pintadas de 1536×1024 (`tools/art_pipeline/source/spell_art/`) produzem as 24 obras independentes de 512×512, uma para cada ID de `client/data/spells.json`. A separação em WebP é determinística, sem retoque, por `spell_art.py`. Os PNGs-fonte e o manifesto separado conservam a origem e a região de recorte. `pipeline.py generate spells` reencoda a série; `validate` verifica os IDs, dimensões, unicidade, hashes e orçamento. O `SpellArt` compartilha as texturas no grimório e HUD, com fallback para os SVGs existentes. Veja [SPELL_ART.md](SPELL_ART.md).
+
 ## Ferramentas avaliadas — o que adotar agora
 | Projeto | Avaliação e decisão |
 |---|---|

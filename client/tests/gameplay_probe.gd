@@ -50,6 +50,10 @@ func _run() -> void:
 			await RenderingServer.frame_post_draw
 			var local := _game.local
 			if local and local.alive and local.global_position.y >= -0.1 and Vector2(local.global_position.x, local.global_position.z).length() < 31.5 and _game.cam.first_person:
+				# On respawn the mode flag can update before the camera finishes entering
+				# first person; only record a composed, level frame with the real viewmodel.
+				if not _game.cam._viewmodel.visible or absf(_game.cam.global_position.y - local.global_position.y - CameraRig.EYE_HEIGHT) > 0.22 or absf(_game.cam.pitch) > 0.6:
+					continue
 				var image := get_viewport().get_texture().get_image()
 				var saved := image.save_png(_capture)
 				print("GAMEPLAY CAPTURE ", _capture, " result=", saved)

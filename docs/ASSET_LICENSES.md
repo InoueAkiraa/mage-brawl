@@ -7,6 +7,10 @@ Os 66 arquivos GLB, PNG e WAV de `client/assets/art/citadel/` são contribuiçõ
 
 `arcane_familiar.glb` e `familiar_staff_fp.glb` foram modelados de forma original com Blender Python local (`tools/art_pipeline/familiar.py`). Incluem anatomia, roupas, fisionomia, rig, materiais e mão de três dedos própria; não incluem nenhuma malha, textura, esqueleto, animação ou outro asset de YAPYAP ou dos candidatos pesquisados. Os dois novos modelos usam o mesmo identificador local de contribuição original; o arquivo Blender editável, os números de geometria e o manifesto SHA-256 estão versionados.
 
+## Ilustrações originais de feitiços
+
+Os 24 WebP de `client/assets/art/spells/` são pinturas originais AI-assisted produzidas para Brawl Arcano conforme direção de arte própria, sem reutilização de imagens, personagens, emblemas ou designs de outros jogos. Quatro PNGs-mestre intactos em `tools/art_pipeline/source/spell_art/` e o script de recorte preservam a fonte. O `docs/spell_art_manifest.json` registra por feitiço caminho, hash, região na folha e a licença local de contribuição original. Os SVGs legados continuam vinculados aos seus créditos originais e servem só de símbolos de categoria/fallback.
+
 ## MenuKit fornecido pelo usuário
 O ZIP foi recebido diretamente e apenas `godot/arcano_menu/` foi incorporado como `client/arcano_menu/`. A logo e a versão leve são os PNGs originais sem redesenho; o kit declara origem original para símbolo, aura, áudio sintetizado e código. Veja hashes e contrato em [MENU_INTEGRATION.md](MENU_INTEGRATION.md). A referência de marca e direitos comerciais são de responsabilidade do titular do projeto.
 
