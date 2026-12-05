@@ -8,7 +8,7 @@ using BrawlArcano.Core;
 namespace BrawlArcano.Gameplay {
     /// <summary>Desktop-player review harness. Never claims a headless rendering as a screenshot.</summary>
     public sealed class ReviewCapture:MonoBehaviour {
-        [Serializable] sealed class Report{public string mode,arena,renderer,device;public int width,height,frames;public float medianMs,p90Ms,p99Ms;public string screenshot;public int rootStage=-1,winchStage=-1;public string rootTile;public bool cloudVolume;}
+        [Serializable] sealed class Report{public string mode,arena,renderer,device;public int width,height,frames;public float medianMs,p90Ms,p99Ms;public string screenshot;public int rootStage=-1,winchStage=-1;public string rootTile;public bool cloudVolume;public NativeProfile.Report performance;}
         [Serializable] sealed class ElementReview{public string renderer;public string[] confirmed;public string[] screenshots;public SpellPhase[] phases;}
         [Serializable] sealed class SpellPhase{public string id,flight,impact,aftermath;public int marks,vertices,draws,structureStage;public float flightVisibility;public bool accepted,confirmed;}
 
@@ -554,8 +554,10 @@ namespace BrawlArcano.Gameplay {
             yield return new WaitForSecondsRealtime(3);
             var frameArg=args.FirstOrDefault(a=>a.StartsWith("--review-frames=",StringComparison.Ordinal));
             int frameCount=90;if(frameArg!=null&&int.TryParse(frameArg.Substring(16),out int samples))frameCount=Mathf.Clamp(samples,20,300);
-            var frames=new List<float>(frameCount);
-            for(int i=0;i<frameCount;i++){yield return null;frames.Add(Time.unscaledDeltaTime*1000);}
+            var frames=new List<float>(frameCount);var profiler=args.Contains("--profile")?new NativeProfile():null;
+            for(int i=0;i<frameCount;i++){yield return null;frames.Add(Time.unscaledDeltaTime*1000);profiler?.Sample();}
+            NativeProfile.Report performance=null;
+            if(profiler!=null){performance=profiler.Finish(s,GraphicsQuality.Key(s.graphics.Current));profiler.Dispose();}
             if(mode=="destruction"){
                 var tile=s.Arena.terrain.Where(t=>!t.reinforced).OrderBy(t=>Vector2.Distance((t.min+t.max)*.5f,new Vector2(15,9))).First();
                 var center=(tile.min+tile.max)*.5f;var fire=s.catalog.Spell("fire");
@@ -617,7 +619,7 @@ namespace BrawlArcano.Gameplay {
             ScreenCapture.CaptureScreenshot(path);
             for(int i=0;i<120&&!File.Exists(path);i++)yield return null;
             frames.Sort();float Percentile(float p)=>frames[Mathf.Clamp(Mathf.CeilToInt(frames.Count*p)-1,0,frames.Count-1)];
-            var report=new Report{mode=mode,arena=s.ArenaId,renderer=SystemInfo.graphicsDeviceType.ToString(),device=SystemInfo.graphicsDeviceName,width=Screen.width,height=Screen.height,frames=frames.Count,medianMs=Percentile(.5f),p90Ms=Percentile(.9f),p99Ms=Percentile(.99f),screenshot=File.Exists(path)?path:"MISSING",rootStage=rootStage,rootTile=rootTile,winchStage=winchStage,cloudVolume=Shader.GetGlobalVector("_ArcaneCloudParams").x>.5f};
+            var report=new Report{mode=mode,arena=s.ArenaId,renderer=SystemInfo.graphicsDeviceType.ToString(),device=SystemInfo.graphicsDeviceName,width=Screen.width,height=Screen.height,frames=frames.Count,medianMs=Percentile(.5f),p90Ms=Percentile(.9f),p99Ms=Percentile(.99f),screenshot=File.Exists(path)?path:"MISSING",rootStage=rootStage,rootTile=rootTile,winchStage=winchStage,cloudVolume=Shader.GetGlobalVector("_ArcaneCloudParams").x>.5f,performance=performance};
             File.WriteAllText(Path.ChangeExtension(path,"json"),JsonUtility.ToJson(report,true));
             Debug.Log("BRAWL REVIEW "+JsonUtility.ToJson(report));
             Application.Quit(File.Exists(path)?0:3);

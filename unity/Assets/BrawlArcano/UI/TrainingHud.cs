@@ -25,6 +25,8 @@ namespace BrawlArcano.UI {
         Text spellMeta,statusText;float hpTrail=1;
         readonly Color vitality=new Color(.80f,.24f,.23f),essence=new Color(.24f,.70f,.90f);
         Sprite plainSprite;
+        readonly List<Image[]> qualitySelectors=new List<Image[]>();
+        readonly List<Text> qualityDescriptions=new List<Text>();
         public bool Paused=>pause&&pause.gameObject.activeSelf;
         public void Initialize(TrainingSession s,GameCatalog d,ArtCatalog a){
             session=s;data=d;art=a;
@@ -38,6 +40,7 @@ namespace BrawlArcano.UI {
             }
             loadout=GameData.ResolveLoadout(data.Book,data.presets[0].spells);selectedRitual=data.presets[0].ultimate;
             BuildLobby();BuildBattle();BuildPause();BuildResult();
+            session.graphics.Changed+=RefreshGraphics;RefreshGraphics(session.graphics.Current);
             Inspect(data.Spell(loadout[0]));RefreshChoices();
         }
         RectTransform Rect(Transform parent,string name,Vector2 size,Vector2 pos,Vector2 anchor){
@@ -70,6 +73,25 @@ namespace BrawlArcano.UI {
             if(!string.IsNullOrEmpty(title))Label(i.transform,"Label",title,17,paper,dim-Vector2.one*8,Vector2.zero);
             return i;
         }
+        void GraphicsSelector(Transform parent,Vector2 center,float width){
+            Label(parent,"Graphics caption","QUALIDADE GRÁFICA",14,gold,new Vector2(width,23),center+Vector2.up*38,title:true);
+            var buttons=new Image[3];float buttonWidth=(width-12)/3;
+            for(int i=0;i<3;i++){
+                var tier=(GraphicsTier)i;
+                buttons[i]=ButtonAt(parent,GraphicsQuality.Label(tier),new Vector2(buttonWidth,38),center+Vector2.right*((i-1)*(buttonWidth+6)),()=>session.graphics.Apply(tier));
+            }
+            qualitySelectors.Add(buttons);
+            qualityDescriptions.Add(Label(parent,"Graphics description","",13,paper,new Vector2(width+32,25),center-Vector2.up*34));
+        }
+        void RefreshGraphics(GraphicsTier tier){
+            foreach(var row in qualitySelectors)for(int i=0;i<row.Length;i++){
+                row[i].color=i==(int)tier?new Color(.47f,.31f,.13f,.98f):ink;
+                row[i].GetComponent<Button>().interactable=i!=(int)tier;
+            }
+            string detail=tier==GraphicsTier.Potato?"Leve · resolução e sombras reduzidas":tier==GraphicsTier.Medium?"Equilíbrio · iluminação e fluidez":"Detalhe completo · resolução nativa";
+            foreach(var label in qualityDescriptions)label.text=detail;
+        }
+        void OnDestroy(){if(session&&session.graphics)session.graphics.Changed-=RefreshGraphics;if(plainSprite)Destroy(plainSprite);}
         public static string ArenaTitle(ArenaSpec spec)=>spec.id=="island"?"Cidadela Astral":spec.name;
         void ChangeArena(int offset){
             int current=Array.FindIndex(data.arenas,a=>a.spec.id==session.ArenaId);
@@ -83,6 +105,7 @@ namespace BrawlArcano.UI {
             ImageAt(lobby,"Brawl Arcano",new Vector2(360,136),new Vector2(0,360),Color.white,art.logo);
             ImageAt(lobby,"Livro aberto",new Vector2(1520,666),new Vector2(0,-25),Color.white,art.grimoire);
             Label(lobby,"Edition","TREINO ARCANO  •  UNITY",20,gold,new Vector2(540,34),new Vector2(0,273),title:true);
+            GraphicsSelector(lobby,new Vector2(565,370),338);
             Label(lobby,"Prepare","PREPARAR\nO DUELO",29,gold,new Vector2(280,100),new Vector2(-530,174),title:true);
             Label(lobby,"Arena title","ESCOLHA A ARENA",15,gold,new Vector2(270,24),new Vector2(-530,111),title:true);
             ImageAt(lobby,"Arena panel",new Vector2(282,48),new Vector2(-530,70),ink);
@@ -178,10 +201,11 @@ namespace BrawlArcano.UI {
         }
         void BuildPause(){
             pause=Full(root,"Pause");var i=pause.gameObject.AddComponent<Image>();i.color=new Color(.03f,.02f,.05f,.72f);
-            Label(pause,"Title","GRIMÓRIO",42,gold,new Vector2(520,80),new Vector2(0,105),title:true);
-            Label(pause,"Text","No duelo, o grimório permanece equipado.\nO treino continua enquanto este painel está aberto.",20,paper,new Vector2(540,74),new Vector2(0,22));
-            ButtonAt(pause,"VOLTAR",new Vector2(260,50),new Vector2(0,-62),()=>{ShowPause(false);Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;});
-            ButtonAt(pause,"RECOMEÇAR TREINO",new Vector2(260,50),new Vector2(0,-126),()=>session.BackToLobby());
+            Label(pause,"Title","GRIMÓRIO",42,gold,new Vector2(520,80),new Vector2(0,185),title:true);
+            Label(pause,"Text","No duelo, o grimório permanece equipado.\nO treino continua enquanto este painel está aberto.",20,paper,new Vector2(540,74),new Vector2(0,108));
+            GraphicsSelector(pause,new Vector2(0,13),360);
+            ButtonAt(pause,"VOLTAR",new Vector2(260,50),new Vector2(0,-82),()=>{ShowPause(false);Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;});
+            ButtonAt(pause,"RECOMEÇAR TREINO",new Vector2(260,50),new Vector2(0,-144),()=>session.BackToLobby());
             pause.gameObject.SetActive(false);
         }
         void BuildResult(){
@@ -191,7 +215,6 @@ namespace BrawlArcano.UI {
             ButtonAt(result,"NOVA PARTIDA",new Vector2(290,65),new Vector2(0,-85),()=>session.BackToLobby(),art.goldPlate);
             result.gameObject.SetActive(false);
         }
-        void OnDestroy(){if(plainSprite)Destroy(plainSprite);}
         public void ShowLobby(){RefreshArena();lobby.gameObject.SetActive(true);battle.gameObject.SetActive(false);pause.gameObject.SetActive(false);result.gameObject.SetActive(false);}
         public void ShowGame(){lobby.gameObject.SetActive(false);battle.gameObject.SetActive(true);pause.gameObject.SetActive(false);result.gameObject.SetActive(false);
             hpTrail=1;for(int i=0;i<8;i++)slotPaint[i].sprite=data.Spell(session.Local.Loadout[i]).illustration;Refresh(false);}

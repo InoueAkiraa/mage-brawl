@@ -129,6 +129,7 @@ namespace BrawlArcano.VFX {
             }
         }
         void EmitBurst(Material material,Vector3 p,Color color,string element,float scale,int count,bool cloud){
+            count=BrawlArcano.Gameplay.GraphicsQuality.CosmeticCount(count,10);
             var ps=Borrow();if(!ps)return;ps.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);ps.transform.position=p;
             var m=ps.main;m.startLifetime=cloud?new ParticleSystem.MinMaxCurve(.48f,1.25f):new ParticleSystem.MinMaxCurve(.33f,1.06f);
             m.gravityModifier=cloud?.08f:element=="rock"||element=="ice"?1.15f:element=="water"?.5f:0;
@@ -180,6 +181,7 @@ namespace BrawlArcano.VFX {
             retiredShots.Add(g);Destroy(g,.85f);
         }
         public void Fracture(Vector3 p,Color color,int count=9,string surface="stone"){
+            count=BrawlArcano.Gameplay.GraphicsQuality.CosmeticCount(count,3);
             Play("fracture",p,.75f);
             debris.RemoveAll(x=>!x);
             for(int i=0;i<count&&debris.Count<96;i++){

@@ -29,7 +29,7 @@ namespace BrawlArcano.Player {
             weaponView=overlay.GetComponent<Camera>();weaponView.clearFlags=CameraClearFlags.Depth;weaponView.cullingMask=1<<ViewmodelLayer;
             weaponView.nearClipPlane=.025f;weaponView.farClipPlane=5;weaponView.fieldOfView=73;weaponView.allowHDR=true;weaponView.allowMSAA=true;
             var data=weaponView.GetUniversalAdditionalCameraData();data.renderType=CameraRenderType.Overlay;
-            data.SetRenderer(1);data.renderShadows=false;data.renderPostProcessing=true;data.antialiasing=AntialiasingMode.SubpixelMorphologicalAntiAliasing;data.requiresColorOption=CameraOverrideOption.Off;data.requiresDepthOption=CameraOverrideOption.Off;
+            data.SetRenderer(1);data.renderShadows=false;data.renderPostProcessing=true;data.antialiasing=BrawlArcano.Gameplay.GraphicsQuality.CameraAA;data.requiresColorOption=CameraOverrideOption.Off;data.requiresDepthOption=CameraOverrideOption.Off;
             view.cullingMask&=~(1<<ViewmodelLayer);
             var baseData=view.GetUniversalAdditionalCameraData();baseData.cameraStack.Add(weaponView);baseData.renderPostProcessing=false;
             var g=new GameObject("First person staff mount");g.transform.SetParent(overlay.transform,false);

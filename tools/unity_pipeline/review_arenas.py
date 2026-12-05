@@ -17,6 +17,8 @@ def main():
  p.add_argument("--width",type=int,default=1280)
  p.add_argument("--height",type=int,default=720)
  p.add_argument("--glcore",action="store_true")
+ p.add_argument("--profile",action="store_true")
+ p.add_argument("--quality",choices=("potato","medium","high"),default=None)
  a=p.parse_args()
  if not a.player.is_file():p.error("Build the native Unity player first, or set --player")
  out=a.out.resolve();out.mkdir(parents=True,exist_ok=True);reports=[]
@@ -41,6 +43,8 @@ def main():
    for path in (dest,report):path.unlink(missing_ok=True)
    cmd=[str(a.player.resolve()),f"--arena={id}",f"--review={mode}",f"--review-frames={a.frames}",f"--capture={dest}","-screen-width",str(a.width),"-screen-height",str(a.height),"-screen-fullscreen","0","-logFile",str(log)]
    if a.glcore:cmd.append("-force-glcore")
+   if a.profile:cmd.append("--profile")
+   if a.quality:cmd.append("--graphics="+a.quality)
    print("REVIEW",id,mode,flush=True);subprocess.run(cmd,check=True,timeout=240,stdout=subprocess.DEVNULL)
    if not dest.is_file() or dest.stat().st_size<1024 or not report.is_file():raise RuntimeError("Capture missing: "+str(dest))
    row=json.loads(report.read_text())

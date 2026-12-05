@@ -53,3 +53,21 @@ Depois de `prepare` completo, `python tools/unity_pipeline/pipeline.py refresh_v
 ### Validação física independente da arte
 
 O comando `inspect` agora registra `terrainFingerprint` por arena: hash determinístico dos buffers de posições e índices dos MeshColliders de terreno/terraços, com a flag de reforço dos setores. Capture a inspeção do prefab anterior antes de regenerar e compare as seis impressões depois do build; mudanças deliberadas de física exigem revisão própria, enquanto uma alteração de cantaria/vegetação deve deixá-las iguais. `visualSlabs` registra células da tesselação visual (na Floresta algumas são solo, não pedras). O modo `traps-camera` executa o disparo neutro real e registra três frames de contato em primeira pessoa; não use um quadro sem combate como prova de legibilidade de impacto.
+
+## Iteração incremental e perfil nativo
+
+O ponto de entrada para a rotina de desenvolvimento é `tools/unity_pipeline/dev.py` (a partir da raiz). Ele usa hashes de conteúdo dos inputs versionados e dos novos arquivos locais, valida o catálogo gerado, conserva um cache **local** em `art-review/dev-cache.json` e reconstrói somente as etapas necessárias. Não versionar o cache, Baked, Generated, Library ou executáveis.
+
+| Tarefa | Comando |
+|---|---|
+| Ver o que está atualizado | `python tools/unity_pipeline/dev.py status` |
+| Preparar biblioteca e reconstruir fundação se necessário | `python tools/unity_pipeline/dev.py sync` |
+| Produzir executável desktop atualizado | `python tools/unity_pipeline/dev.py build` |
+| Core, API C#, EditMode e PlayMode | `python tools/unity_pipeline/dev.py test` |
+| Preview rápido (960×540, 20 frames) | `python tools/unity_pipeline/dev.py preview --arena forest --mode forest-path` |
+| Preview de um perfil | `python tools/unity_pipeline/dev.py preview --arena traps --quality potato` |
+| Perfil comparável, três qualidades | `python tools/unity_pipeline/dev.py profile --arena island --arena forest --arena sky --arena traps --out art-review/performance-pass` |
+
+Use `--force-prepare`, `--force-foundation` ou `--force-player` para invalidar a etapa correspondente. `--reuse-prepared` adota explicitamente uma biblioteca já existente, após verificação SHA-256 dos originais/derivados, quando o cache foi perdido; por padrão uma receita nova passa pela preparação completa. Mudanças de scripts, shaders, settings ou catálogo invalidam a fundação conservadoramente; a próxima repetição sem mudanças reutiliza o player. Os perfis aceitam `--frames`, `--width`, `--height`, `--mode`, `--quality` e `--glcore`. Em Linux sem desktop, o script usa Xvfb se estiver disponível (ou `XVFB=/caminho/para/Xvfb`), nunca simula a renderização. Verifique o dispositivo registrado no JSON, pois um contexto GL de software não mede uma GPU de jogo.
+
+`BRAWL_BUILD_PATH` altera a saída; `BRAWL_BUILD_COMPRESSION=none|lz4|lz4hc` altera a compressão (LZ4HC é o padrão). Cada build gera `art-review/unity-migration/native-build-report.json`. A captura `--profile` inclui contadores nativos disponíveis, tempos de inicialização, orçamento de apresentação e frame timing; contadores não suportados são explicitamente listados, não preenchidos com zeros. Consulte [PERFORMANCE.md](PERFORMANCE.md) e a ferramenta `performance_report.py` para a comparação auditável.

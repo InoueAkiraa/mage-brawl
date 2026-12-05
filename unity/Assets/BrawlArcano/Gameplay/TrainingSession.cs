@@ -21,12 +21,16 @@ namespace BrawlArcano.Gameplay {
         [SerializeField] public MapAtmosphere atmosphere;
         [SerializeField] public ArcaneFx effects;
         [SerializeField] public TrainingHud hud;
+        [SerializeField] public GraphicsQuality graphics;
         readonly List<ArcaneActor> actors=new List<ArcaneActor>();
         readonly float[] nextBotCast=new float[4];
         readonly RaycastHit[] aimHits=new RaycastHit[64];
         ArcaneInput input;ArenaRuntime arena;ArcaneActor local;SpellCombat magic;RitualController ritual;MapMechanics mapMechanics;
         float clock,remaining;int selected;bool jumpQueued,dashQueued,ritualQueued,castHeld;
         Vector2 movement;
+        public double LobbyReadyMs{get;private set;}
+        public double LastArenaSetupMs{get;private set;}
+        public double LastMatchSetupMs{get;private set;}
         public bool Playing{get;private set;}
         public bool ReviewControlled{get;set;}
         public bool Finished{get;private set;}
@@ -48,11 +52,13 @@ namespace BrawlArcano.Gameplay {
         public SpellCombat Magic=>magic;
         public RitualController Ritual=>ritual;
         public MapMechanics MapMechanics=>mapMechanics;
+        ArenaVisualBudget visualBudget;
+        public ArenaVisualBudget VisualBudget=>visualBudget;
         float previewAngle,stepDistance;bool localWasGrounded;int stepIndex;
         void Start(){
-            if(!catalog||!art||!actorPrefab||!cameraRig||!hud||!effects||!atmosphere)throw new InvalidOperationException("Run Brawl Arcano > Build Foundation before play.");
-            GameData.Validate(catalog.Book);Time.fixedDeltaTime=1f/30f;input=new ArcaneInput();effects.Initialize(art);
-            SelectArena("island");hud.Initialize(this,catalog,art);hud.ShowLobby();Pointer(false);
+            if(!catalog||!art||!actorPrefab||!cameraRig||!hud||!effects||!atmosphere||!graphics)throw new InvalidOperationException("Run Brawl Arcano > Build Foundation before play.");
+            graphics.Initialize();graphics.Changed+=OnGraphicsChanged;GameData.Validate(catalog.Book);Time.fixedDeltaTime=1f/30f;input=new ArcaneInput();effects.Initialize(art);
+            SelectArena("island");hud.Initialize(this,catalog,art);hud.ShowLobby();Pointer(false);LobbyReadyMs=Time.realtimeSinceStartupAsDouble*1000;
         }
         /// <summary>Switch only outside a match. One physical arena and one weather profile
         /// are active, including during the frame in which the old prefab is destroyed.</summary>
@@ -60,14 +66,17 @@ namespace BrawlArcano.Gameplay {
             if(Playing)return false;
             var level=catalog.Arena(id);if(!level||!level.prefab)return false;
             if(arena&&arena.Spec.id==id)return true;
+            var timer=System.Diagnostics.Stopwatch.StartNew();
             StopMatch();Finished=false;
             if(arena){arena.gameObject.SetActive(false);Destroy(arena.gameObject);}
             arena=Instantiate(level.prefab).GetComponent<ArenaRuntime>();arena.Initialize(level.spec);
             arena.Sample(0);Physics.SyncTransforms();atmosphere.Apply(level.spec,art);
+            visualBudget=arena.gameObject.AddComponent<ArenaVisualBudget>();visualBudget.Initialize(cameraRig.view);
             previewAngle=.18f;
-            PreviewCamera();
+            PreviewCamera();LastArenaSetupMs=timer.Elapsed.TotalMilliseconds;
             return true;
         }
+        void OnGraphicsChanged(GraphicsTier tier){visualBudget?.Apply();atmosphere.ApplyVisualBudget();}
         void PreviewCamera(){
             float r=arena.Spec.radius;
             var pos=new Vector3(Mathf.Sin(previewAngle)*r*.92f,Mathf.Max(9,r*.33f),Mathf.Cos(previewAngle)*r*.92f);
@@ -75,6 +84,7 @@ namespace BrawlArcano.Gameplay {
         }
         public void Begin(string[] requested,string ultimate){
             if(Playing)return;
+            var timer=System.Diagnostics.Stopwatch.StartNew();
             StopMatch();
             clock=0;remaining=180;selected=0;Winner="";Finished=false;Playing=true;
             arena.Sample(0);Physics.SyncTransforms();
@@ -108,7 +118,7 @@ namespace BrawlArcano.Gameplay {
                 float strength=Mathf.Clamp(.20f+radius*.065f,.22f,.57f);
                 cameraRig.Shake(Mathf.Clamp01(1-Vector3.Distance(local.Center,p)/(10+radius*1.2f))*strength);
             };
-            hud.ShowGame();Pointer(true);
+            hud.ShowGame();Pointer(true);LastMatchSetupMs=timer.Elapsed.TotalMilliseconds;
         }
         public void StopMatch(){
             Playing=false;castHeld=jumpQueued=dashQueued=ritualQueued=false;movement=Vector2.zero;
@@ -243,6 +253,6 @@ namespace BrawlArcano.Gameplay {
         void Finish(string winner){
             Playing=false;Finished=true;Winner=winner;ritual.Clear();magic.Reset();mapMechanics?.Clear();Pointer(false);hud.ShowResult(winner);
         }
-        void OnDestroy(){input?.Dispose();Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}
+        void OnDestroy(){if(graphics)graphics.Changed-=OnGraphicsChanged;input?.Dispose();Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}
     }
 }

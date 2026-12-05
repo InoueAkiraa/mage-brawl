@@ -120,7 +120,57 @@ namespace BrawlArcano.EditorTools {
             urpData.FindProperty("m_SoftShadowsSupported").boolValue=true;
             urpData.FindProperty("m_SoftShadowQuality").enumValueIndex=(int)SoftShadowQuality.Low;
             urpData.ApplyModifiedPropertiesWithoutUndo();
-            GraphicsSettings.defaultRenderPipeline=urp;QualitySettings.renderPipeline=urp;EditorUtility.SetDirty(urp);
+            // Build each quality asset once; never mutate a shared URP asset
+            // while playing. The resolving viewmodel/pigment renderer is shared
+            // on purpose and the renderer indices remain 0/1 in every tier.
+            void Tier(string suffix,float scale,int msaa,int shadows,int cascades,float distance,int lights,bool contactShadows){
+                var world=Asset<UniversalRendererData>(Baked+"Settings/ArcaneRenderer"+suffix+".asset");
+                world.renderingMode=RenderingMode.Forward;
+                world.postProcessData=renderer.postProcessData;
+                ResourceReloader.ReloadAllNullIn(world,"Packages/com.unity.render-pipelines.universal");
+                Finish(world);
+                var atmosphere=world.rendererFeatures.OfType<FullScreenPassRendererFeature>().FirstOrDefault(x=>x.name=="Biome aerial perspective");
+                if(!atmosphere){atmosphere=ScriptableObject.CreateInstance<FullScreenPassRendererFeature>();atmosphere.name=veil.name;
+                    AssetDatabase.AddObjectToAsset(atmosphere,world);world.rendererFeatures.Insert(0,atmosphere);}
+                EditorUtility.CopySerialized(veil,atmosphere);atmosphere.SetActive(true);EditorUtility.SetDirty(atmosphere);
+                var contact=world.rendererFeatures.OfType<ScreenSpaceAmbientOcclusion>().FirstOrDefault();
+                if(!contact){contact=ScriptableObject.CreateInstance<ScreenSpaceAmbientOcclusion>();contact.name=ao.name;
+                    AssetDatabase.AddObjectToAsset(contact,world);world.rendererFeatures.Insert(1,contact);}
+                EditorUtility.CopySerialized(ao,contact);contact.SetActive(contactShadows);EditorUtility.SetDirty(contact);
+                FeatureIds(world);
+                var assetPath=Baked+"Settings/ArcaneURP"+suffix+".asset";
+                var asset=AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(assetPath);
+                if(!asset){asset=UniversalRenderPipelineAsset.Create(world);asset.name="Arcane "+suffix;AssetDatabase.CreateAsset(asset,assetPath);}
+                var data=new SerializedObject(asset);
+                var list=data.FindProperty("m_RendererDataList");list.arraySize=2;list.GetArrayElementAtIndex(0).objectReferenceValue=world;
+                list.GetArrayElementAtIndex(1).objectReferenceValue=viewRenderer;
+                data.FindProperty("m_DefaultRendererIndex").intValue=0;
+                data.FindProperty("m_SoftShadowsSupported").boolValue=contactShadows;
+                data.FindProperty("m_SoftShadowQuality").enumValueIndex=(int)SoftShadowQuality.Low;
+                data.ApplyModifiedPropertiesWithoutUndo();
+                asset.renderScale=scale;asset.msaaSampleCount=msaa;asset.shadowDistance=distance;asset.shadowCascadeCount=cascades;
+                if(cascades==2)asset.cascade2Split=.30f;
+                asset.mainLightShadowmapResolution=shadows;asset.maxAdditionalLightsCount=lights;
+                asset.shadowDepthBias=urp.shadowDepthBias;asset.shadowNormalBias=urp.shadowNormalBias;
+                asset.supportsCameraDepthTexture=true;asset.supportsHDR=true;asset.useSRPBatcher=true;
+                EditorUtility.SetDirty(asset);
+            }
+            Tier("Potato",.65f,1,512,1,24,2,false);
+            Tier("Medium",.83f,2,1024,2,44,4,true);
+            GraphicsSettings.defaultRenderPipeline=urp;
+            // Unity's URP build-time stripping enumerates configured quality-level
+            // pipelines; keep variants for the two alternate renderers in players.
+            var qualityProject=AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/QualitySettings.asset").FirstOrDefault();
+            if(qualityProject){
+                var qualityData=new SerializedObject(qualityProject);
+                var levels=qualityData.FindProperty("m_QualitySettings");
+                var potato=Load<UniversalRenderPipelineAsset>(Baked+"Settings/ArcaneURPPotato.asset");
+                var medium=Load<UniversalRenderPipelineAsset>(Baked+"Settings/ArcaneURPMedium.asset");
+                for(int i=0;i<levels.arraySize;i++)
+                    levels.GetArrayElementAtIndex(i).FindPropertyRelative("customRenderPipeline").objectReferenceValue=i<2?potato:i<4?medium:urp;
+                qualityData.ApplyModifiedPropertiesWithoutUndo();
+            }
+            QualitySettings.renderPipeline=urp;EditorUtility.SetDirty(urp);
             PlayerSettings.colorSpace=ColorSpace.Linear;
             PlayerSettings.productName="Brawl Arcano — Unity Foundation";PlayerSettings.companyName="Brawl Arcano";
             PlayerSettings.defaultScreenWidth=1600;PlayerSettings.defaultScreenHeight=900;
@@ -394,6 +444,8 @@ namespace BrawlArcano.EditorTools {
                     m.SetTexture("_"+map.Item1,Load<Texture2D>(Generated+"Textures/"+map.Item2+".png"));
                 m.SetColor("_EmissionColor",Color.black);EditorUtility.SetDirty(m);materials.Add(new MaterialEntry{key=pair.Item1,material=m});
             }
+            var sanctuaryPalette=materials.First(x=>x.key=="SanctuaryPaving").material;
+            sanctuaryPalette.SetFloat("_PavingPalette",1);sanctuaryPalette.SetColor("_Tint1",C("#e8d7ce"));EditorUtility.SetDirty(sanctuaryPalette);
             LibraryLit("SanctuaryMasonry","sanctuary_flagstone","#c4becf",1.02f);
             LibraryLit("SanctuaryTrim","sanctuary_flagstone","#ead3b9",1.08f);
             LibraryLit("SanctuaryRecess","sanctuary_lichen","#9b95ad",.88f);
@@ -414,6 +466,10 @@ namespace BrawlArcano.EditorTools {
                     m.SetTexture("_"+map.Item1,Load<Texture2D>(Generated+"Textures/"+map.Item2+".png"));
                 m.SetColor("_EmissionColor",Color.black);EditorUtility.SetDirty(m);materials.Add(new MaterialEntry{key=pair.Item1,material=m});
             }
+            var citadelPalette=materials.First(x=>x.key=="CitadelPaving").material;
+            citadelPalette.SetFloat("_PavingPalette",1);
+            citadelPalette.SetColor("_Tint1",C("#f3deca"));citadelPalette.SetColor("_Tint2",C("#cdd5e0"));
+            citadelPalette.SetColor("_Tint3",C("#fff0df"));citadelPalette.SetColor("_Tint4",C("#c7b9b3"));EditorUtility.SetDirty(citadelPalette);
             LibraryLit("CitadelMortar","citadel_joint_earth","#d8c9b2",1.08f);
             Lit("CitadelGrass","#c0c67e","moss");
             var citadelGrass=materials.Last().material;citadelGrass.SetFloat("_Cull",0);citadelGrass.doubleSidedGI=true;citadelGrass.SetShaderPassEnabled("ShadowCaster",false);EditorUtility.SetDirty(citadelGrass);
@@ -479,7 +535,11 @@ namespace BrawlArcano.EditorTools {
             var solid=MaterialAsset("FxSolid","Universal Render Pipeline/Unlit");solid.SetColor("_BaseColor",Color.white);materials.Add(new MaterialEntry{key="FxSolid",material=solid});
             result.materials=materials.ToArray();EditorUtility.SetDirty(result);return result;
         }
+        static long removedStageVertices;static int packedStageMeshes;
         static Mesh SaveTerrainMesh(string key,Mesh mesh){
+            if(key.EndsWith("_stage0")||key.EndsWith("_stage1")||key.EndsWith("_stage2")){
+                int removed=ExactMeshPacking.Pack(mesh);removedStageVertices+=removed;if(removed>0)packedStageMeshes++;
+            }
             var path=Baked+"Art/Terrain/"+key+".asset";
             var old=AssetDatabase.LoadAssetAtPath<Mesh>(path);
             if(!old){AssetDatabase.CreateAsset(mesh,path);return mesh;}
@@ -541,11 +601,16 @@ namespace BrawlArcano.EditorTools {
             ConfigureUrp();
             // Temporary working scene; do not modify an existing hand-authored scene.
             var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
-            var art=BuildArt();var catalog=BuildData(art);var actor=BuildActor(art);
+            removedStageVertices=0;packedStageMeshes=0;var art=BuildArt();var catalog=BuildData(art);var actor=BuildActor(art);
+            Debug.Log("BRAWL PACKING "+packedStageMeshes+" visual stage meshes; removed "+removedStageVertices+" identical vertices");
             var root=new GameObject("Brawl Arcano • Training authority");var s=root.AddComponent<TrainingSession>();
             s.catalog=catalog;s.art=art;s.actorPrefab=actor;
+            s.graphics=root.AddComponent<GraphicsQuality>();
+            s.graphics.high=Load<UniversalRenderPipelineAsset>(Baked+"Settings/ArcaneURP.asset");
+            s.graphics.medium=Load<UniversalRenderPipelineAsset>(Baked+"Settings/ArcaneURPMedium.asset");
+            s.graphics.potato=Load<UniversalRenderPipelineAsset>(Baked+"Settings/ArcaneURPPotato.asset");
             var camera=new GameObject("Main Camera",typeof(Camera),typeof(AudioListener),typeof(ArcaneCamera));camera.tag="MainCamera";
-            s.cameraRig=camera.GetComponent<ArcaneCamera>();s.cameraRig.view=camera.GetComponent<Camera>();
+            s.cameraRig=camera.GetComponent<ArcaneCamera>();s.cameraRig.view=camera.GetComponent<Camera>();s.graphics.cameraRig=s.cameraRig;
             camera.transform.position=new Vector3(25,18,25);camera.transform.LookAt(new Vector3(0,2,0));s.cameraRig.view.fieldOfView=78;
             var cameraData=s.cameraRig.view.GetUniversalAdditionalCameraData();cameraData.renderPostProcessing=true;cameraData.antialiasing=AntialiasingMode.SubpixelMorphologicalAntiAliasing;
             var sun=new GameObject("Citadel sun",typeof(Light));var light=sun.GetComponent<Light>();light.type=LightType.Directional;
@@ -569,7 +634,7 @@ namespace BrawlArcano.EditorTools {
             AssetDatabase.SaveAssets();AssetDatabase.Refresh();
             Inspect();Debug.Log("BRAWL UNITY FOUNDATION GENERATED — 24 spells / 6 arena prefabs / original familiar / Training scene");
         }
-        [Serializable] sealed class ArenaInspection{public string id;public int renderers,meshFilters,structures,terrainSectors,stagedStructures,libraryPlacements,visualSlabs;public long triangles;public string terrainFingerprint;}
+        [Serializable] sealed class ArenaInspection{public string id;public int renderers,meshFilters,structures,terrainSectors,stagedStructures,libraryPlacements,visualSlabs;public long triangles,meshVertices,stageVertices,nonEmptySubmeshes;public string terrainFingerprint;}
         [Serializable] sealed class Inspection{public ArenaInspection[] byArena;public int spells,arenas,models,structures,rigBones,terrainSectors,reinforcedSectors,stagedStructures,libraryModels,libraryPlacements,terraceColliders,citadelRenderers;public long citadelTriangles;public string scene;}
         [MenuItem("Brawl Arcano/Inspect Foundation")]
         // Hash exact baked floor/terrace collision buffers, independent of art.
@@ -605,6 +670,9 @@ namespace BrawlArcano.EditorTools {
                 var metrics=new ArenaInspection{id=a.spec.id,renderers=ar.GetComponentsInChildren<Renderer>(true).Length,meshFilters=filters.Length,
                     structures=ar.structures.Length,stagedStructures=ar.structures.Count(st=>st.HasStages),terrainSectors=ar.terrain.Length,libraryPlacements=ar.libraryPlacements,triangles=tri};
                 metrics.visualSlabs=ar.terrain.Sum(t=>t.visualSlabCount);metrics.terrainFingerprint=TerrainFingerprint(ar);
+                metrics.meshVertices=filters.Where(x=>x.sharedMesh).Sum(x=>(long)x.sharedMesh.vertexCount);
+                metrics.stageVertices=ar.terrain.Sum(t=>t.stages.Sum(m=>(long)m.vertexCount));
+                metrics.nonEmptySubmeshes=filters.Where(x=>x.sharedMesh).Sum(x=>Enumerable.Range(0,x.sharedMesh.subMeshCount).Count(i=>x.sharedMesh.GetIndexCount(i)>0));
                 arenaStats.Add(metrics);
                 if(a.spec.id=="island"){
                     libraryPlacements=ar.libraryPlacements;terraceColliders=ar.terraces.Length;
@@ -630,13 +698,21 @@ namespace BrawlArcano.EditorTools {
             }
             Debug.Log("BRAWL INSPECT "+JsonUtility.ToJson(results));
         }
+        [Serializable] sealed class BuildFileRow{public string path,role;public long size;}
+        [Serializable] sealed class NativeBuildSummary{public long bytes;public string compression;public double seconds;public BuildFileRow[] files;}
         public static void BuildPlayer(){
             Inspect();var target=EditorUserBuildSettings.activeBuildTarget;
             var dir=Path.GetFullPath("Builds");Directory.CreateDirectory(dir);
             var path=Environment.GetEnvironmentVariable("BRAWL_BUILD_PATH")??Path.Combine(dir,target==BuildTarget.StandaloneOSX?"BrawlArcano.app":target==BuildTarget.StandaloneWindows64?"BrawlArcano.exe":"BrawlArcano.x86_64");
             if(target!=BuildTarget.StandaloneOSX&&target!=BuildTarget.StandaloneWindows64&&target!=BuildTarget.StandaloneLinux64)throw new InvalidOperationException("Select an installed desktop target in Build Profiles");
-            var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=new[]{ScenePath},locationPathName=path,target=target,options=BuildOptions.None});
+            PlayerSettings.enableFrameTimingStats=true;
+            var compression=Environment.GetEnvironmentVariable("BRAWL_BUILD_COMPRESSION")??"lz4hc";
+            var options=compression=="lz4hc"?BuildOptions.CompressWithLz4HC:compression=="lz4"?BuildOptions.CompressWithLz4:BuildOptions.None;
+            var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=new[]{ScenePath},locationPathName=path,target=target,options=options|BuildOptions.DetailedBuildReport});
             if(report.summary.result!=BuildResult.Succeeded)throw new Exception("Build failed: "+report.summary.result);
+            var files=report.GetFiles().Select(f=>new BuildFileRow{path=f.path,size=(long)f.size,role=f.role}).OrderByDescending(f=>f.size).ToArray();
+            var summary=new NativeBuildSummary{bytes=(long)report.summary.totalSize,compression=compression,seconds=report.summary.totalTime.TotalSeconds,files=files};
+            File.WriteAllText(Path.Combine(Directory.GetParent(Application.dataPath).Parent.FullName,"art-review/unity-migration/native-build-report.json"),JsonUtility.ToJson(summary,true));
             Debug.Log("BRAWL BUILD "+path+" / "+report.summary.totalSize+" bytes");
         }
     }

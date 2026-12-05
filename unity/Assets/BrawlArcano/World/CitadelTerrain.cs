@@ -230,6 +230,20 @@ namespace BrawlArcano.World {
                 else if(order.Count>3){var rem=new List<Vector2>();foreach(var q in order)rem.Add(points[q]);Top(rem,y,mat);}
             }
             public Mesh Finish(string name){
+                // All slate/paving colour variants share maps, PBR response
+                // and shader. Encode only the per-material tint index in the
+                // previously unused alpha stream and coalesce their draws.
+                // Slot IDs stay stable for special materials and gameplay.
+                if(citadel){
+                    int[] paving=indices.Length==11?new[]{0,1,7,8,9}:new[]{0,1};
+                    for(int variant=0;variant<paving.Length;variant++){
+                        int slot=paving[variant];foreach(int v in indices[slot]){
+                            var c=colors[v];c.a=variant*.25f;colors[v]=c;
+                        }
+                        if(slot!=0){indices[0].AddRange(indices[slot]);indices[slot].Clear();}
+                    }
+                    if(indices.Length==9){indices[2].AddRange(indices[4]);indices[4].Clear();} // identical SanctuaryRecess material
+                }
                 var m=new Mesh{name=name};m.SetVertices(vertices);m.SetUVs(0,uv);if(woodland||cover!=null||citadel)m.SetColors(colors);m.subMeshCount=indices.Length;
                 for(int i=0;i<indices.Length;i++)m.SetTriangles(indices[i],i);
                 m.RecalculateNormals();m.RecalculateTangents();m.RecalculateBounds();return m;

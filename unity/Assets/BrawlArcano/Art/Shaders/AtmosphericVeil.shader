@@ -18,7 +18,7 @@ Shader "Hidden/BrawlArcano/AtmosphericVeil" {
    float4 _ArcaneSkyLook;
    half4 _ArcaneSkyTint;
    TEXTURE3D(_ArcaneCloudVolume);SAMPLER(sampler_ArcaneCloudVolume);
-   float4 _ArcaneCloudParams;
+   float4 _ArcaneCloudParams;float _ArcaneCloudQuality;
    half4 _ArcaneCloudTint;
    half4 FarSky(float2 uv,float depth,half4 original){
       if(_ArcaneSkyLook.z<.5) return original;
@@ -77,7 +77,10 @@ Shader "Hidden/BrawlArcano/AtmosphericVeil" {
       }
       float span=tEnd-tStart;
       if(span<.18)return original;
-      int count=(int)clamp(ceil(span/6.7),7,22);
+      // Scale the optical sampling budget, not the cloud volume or light.
+      // The high path remains byte-for-byte the original 7..22 steps.
+      float quality=_ArcaneCloudQuality>0?_ArcaneCloudQuality:1;
+      int count=(int)clamp(ceil(span/6.7*quality),max(3,ceil(7*quality)),max(5,ceil(22*quality)));
       float stepLength=span/count;
       // Stable pixel jitter avoids parallel slicing through the cloudfield.
       float jitter=frac(dot(pixel,float2(.06711056,.00583715))*52.9829189);
@@ -96,7 +99,7 @@ Shader "Hidden/BrawlArcano/AtmosphericVeil" {
           // makes shaded interiors blue and exposed billows warm, rather
           // than lighting the surface of an opaque mesh.
           float innerDensity=CloudDensity(p+toSun*3.4,wind,mip+.18);
-          float outerDensity=CloudDensity(p+toSun*9,wind,mip+.45);
+          float outerDensity=quality>.6?CloudDensity(p+toSun*9,wind,mip+.45):innerDensity*.72;
           float light=exp(-(innerDensity+outerDensity*.65)*2.5);
           float powder=1-exp(-density*3.0);
           half3 shade=half3(.27,.42,.72);

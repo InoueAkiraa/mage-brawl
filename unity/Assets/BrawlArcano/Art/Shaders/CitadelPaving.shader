@@ -7,6 +7,11 @@ Shader "BrawlArcano/CitadelPaving" {
   _MossNormal("Moss normal",2D)="bump"{}
   _MossSurface("Moss AO/roughness",2D)="white"{}
   _BaseColor("Mineral pigment",Color)=(1,1,1,1)
+  [HideInInspector]_PavingPalette("Batched mineral palette",Float)=0
+  [HideInInspector]_Tint1("Warm",Color)=(1,1,1,1)
+  [HideInInspector]_Tint2("Cool",Color)=(1,1,1,1)
+  [HideInInspector]_Tint3("Pale",Color)=(1,1,1,1)
+  [HideInInspector]_Tint4("Weathered",Color)=(1,1,1,1)
   _EmissionColor("Impact",Color)=(0,0,0,0)
   _BumpScale("Relief strength",Range(0,2))=1
   [HideInInspector]_Cull("Cull",Float)=2
@@ -31,7 +36,7 @@ Shader "BrawlArcano/CitadelPaving" {
    TEXTURE2D(_BaseMap);SAMPLER(sampler_BaseMap);
    TEXTURE2D(_BumpMap);TEXTURE2D(_StoneSurface);TEXTURE2D(_MossMap);TEXTURE2D(_MossNormal);TEXTURE2D(_MossSurface);
    CBUFFER_START(UnityPerMaterial)
-     half4 _BaseColor,_EmissionColor;float4 _BaseMap_ST;float _BumpScale;
+     half4 _BaseColor,_EmissionColor,_Tint1,_Tint2,_Tint3,_Tint4;float4 _BaseMap_ST;float _BumpScale,_PavingPalette;
    CBUFFER_END
    struct A{float4 pos:POSITION;float3 n:NORMAL;float4 tangent:TANGENT;float2 uv:TEXCOORD0;half4 color:COLOR;};
    struct V{float4 pos:SV_POSITION;float3 world:TEXCOORD0;half3 n:TEXCOORD1;half4 tangent:TEXCOORD2;float2 uv:TEXCOORD3;half4 weather:TEXCOORD4;half fog:TEXCOORD5;};
@@ -53,7 +58,14 @@ Shader "BrawlArcano/CitadelPaving" {
     float seam=saturate(i.weather.r),shelter=saturate(i.weather.g);
     float grain=saturate(albedo.r*1.7);
     float mossWeight=smoothstep(.15,.76,shelter*(.38+seam*.83)+grain*.14)*smoothstep(.07,.68,seam);
-    half3 rgb=albedo.rgb*_BaseColor.rgb*(.89+i.weather.b*.22);
+    // Vertex tint variants were formerly five separate material draws.
+    // Each triangle has a constant discrete palette index.
+    half3 tint=_BaseColor.rgb;
+    if(_PavingPalette>.5){
+      int variant=(int)round(i.weather.a*4);
+      tint=variant==1?_Tint1.rgb:variant==2?_Tint2.rgb:variant==3?_Tint3.rgb:variant==4?_Tint4.rgb:_BaseColor.rgb;
+    }
+    half3 rgb=albedo.rgb*tint*(.89+i.weather.b*.22);
     // Fine pale chipped shoulders catch light; darker damp seams retain AO.
     rgb*=lerp(1,.87,seam*seam*.78);
     rgb+=half3(.034,.028,.026)*smoothstep(.42,.8,seam)*(1-smoothstep(.89,1,seam));

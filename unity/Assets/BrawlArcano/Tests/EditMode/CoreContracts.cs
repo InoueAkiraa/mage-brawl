@@ -10,6 +10,62 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 public sealed class CoreContracts {
     GameCatalog Load()=>AssetDatabase.LoadAssetAtPath<GameCatalog>(ProjectBuilder.Baked+"Data/GameCatalog.asset");
+    [Test] public void GraphicsPresetsRetainIdentityAndUseIndependentBudgets(){
+        var names=new[]{"ArcaneURPPotato","ArcaneURPMedium","ArcaneURP"};
+        UniversalRendererData overlay=null;
+        for(int i=0;i<names.Length;i++){
+            var asset=AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(ProjectBuilder.Baked+"Settings/"+names[i]+".asset");
+            Assert.That(asset,Is.Not.Null);
+            Assert.That(asset.renderScale,Is.EqualTo(new[]{.65f,.83f,1f}[i]).Within(.001f));
+            Assert.That(asset.mainLightShadowmapResolution,Is.EqualTo(new[]{512,1024,2048}[i]));
+            var list=new SerializedObject(asset).FindProperty("m_RendererDataList");
+            Assert.That(list.arraySize,Is.EqualTo(2));
+            var world=(UniversalRendererData)list.GetArrayElementAtIndex(0).objectReferenceValue;
+            var view=(UniversalRendererData)list.GetArrayElementAtIndex(1).objectReferenceValue;
+            if(i==0)overlay=view;else Assert.That(view,Is.SameAs(overlay));
+            Assert.That(world.rendererFeatures.OfType<BrawlArcano.Art.FinalPigmentFeature>().Single().isActive,Is.True);
+            Assert.That(view.rendererFeatures.OfType<BrawlArcano.Art.FinalPigmentFeature>().Single().isActive,Is.True);
+            Assert.That(world.rendererFeatures.OfType<FullScreenPassRendererFeature>().Single(x=>x.name=="Biome aerial perspective").isActive,Is.True);
+            Assert.That(world.rendererFeatures.OfType<ScreenSpaceAmbientOcclusion>().Single().isActive,Is.EqualTo(i!=0));
+        }
+    }
+    [Test] public void BatchedPavingKeepsPerTrianglePigmentAndSpecialSlots(){
+        var catalog=Load();
+        foreach(var id in new[]{"island","traps"}){
+            var arena=catalog.Arena(id).prefab.GetComponent<ArenaRuntime>();
+            int seen=0;
+            foreach(var tile in arena.terrain)foreach(var mesh in tile.stages){
+                int[] empty=id=="island"?new[]{1,7,8,9}:new[]{1,4};
+                foreach(int slot in empty)Assert.That(mesh.GetIndexCount(slot),Is.EqualTo(0),mesh.name);
+                var color=mesh.colors;var indices=mesh.GetTriangles(0);
+                for(int i=0;i<indices.Length;i+=3){
+                    float a=color[indices[i]].a;
+                    if(a>.01f)seen++;
+                    if(color[indices[i+1]].a!=a||color[indices[i+2]].a!=a)
+                        Assert.Fail(mesh.name+" has a blended palette index within a triangle");
+                }
+            }
+            Assert.That(seen,Is.GreaterThan(0),id+" still contains varied paving pigments");
+        }
+    }
+    [Test] public void ExactStagePackingPreservesAttributeSeamsAndTriangles(){
+        var mesh=new Mesh();
+        try{
+            mesh.vertices=new[]{Vector3.zero,Vector3.right,Vector3.up,Vector3.zero,Vector3.right,Vector3.up};
+            mesh.normals=Enumerable.Repeat(Vector3.forward,6).ToArray();
+            mesh.tangents=Enumerable.Repeat(new Vector4(1,0,0,1),6).ToArray();
+            mesh.uv=new[]{Vector2.zero,Vector2.right,Vector2.up,Vector2.zero,Vector2.right,Vector2.up};
+            mesh.colors=new[]{Color.white,Color.white,Color.white,Color.red,Color.white,Color.white};
+            mesh.subMeshCount=2;mesh.SetTriangles(new[]{0,1,2},0);mesh.SetTriangles(new[]{3,4,5},1);
+            var b=mesh.bounds;
+            Assert.That(ExactMeshPacking.Pack(mesh),Is.EqualTo(2));
+            Assert.That(mesh.vertexCount,Is.EqualTo(4));
+            Assert.That(mesh.GetIndexCount(0),Is.EqualTo(3));Assert.That(mesh.GetIndexCount(1),Is.EqualTo(3));
+            Assert.That(mesh.bounds,Is.EqualTo(b));
+            Assert.That(mesh.colors[mesh.GetTriangles(1)[0]],Is.EqualTo(Color.red));
+            Assert.That(mesh.colors[mesh.GetTriangles(0)[0]],Is.EqualTo(Color.white));
+        }finally{Object.DestroyImmediate(mesh);}
+    }
     [Test] public void SanctuaryCoursesAndScannedFootingsBelongToSectors(){
         var c=Load();var a=c.Arena("traps").prefab.GetComponent<ArenaRuntime>();
         var art=AssetDatabase.LoadAssetAtPath<BrawlArcano.Art.ArtCatalog>(ProjectBuilder.Baked+"Data/ArtCatalog.asset");

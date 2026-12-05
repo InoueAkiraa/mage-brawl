@@ -75,3 +75,18 @@ Run the generated desktop player with `--review=lobby --capture=/absolute/path/l
 
 ### Primeira pessoa e HUD
 [Relicário do Guardião — cajado artesanal, mão articulada, câmera e instrumentos](../docs/unity/FIRST_PERSON_PRODUCTION.md). A nova peça usa dois scans CC0, uma ótica de cristal própria, gestos confirmados por autoridade. O HUD reflete estado real, e o acabamento pictórico permanente é aplicado uma vez à composição final.
+
+### Performance e fluxo incremental
+
+No grimório e no menu de pausa, escolha **Batata**, **Médio** ou **Alto**. A escolha é salva no dispositivo; Alto é o padrão. O acabamento pigmentado, a atmosfera, os telegráficos e as colisões continuam em todos os perfis. A qualidade controla resolução interna, sombras, mipmaps e orçamento cosmético — não o gameplay.
+
+A partir da raiz do repositório:
+
+```bash
+python tools/unity_pipeline/dev.py build
+python tools/unity_pipeline/dev.py test
+python tools/unity_pipeline/dev.py preview --arena forest --quality medium
+python tools/unity_pipeline/dev.py profile --arena island --arena forest --arena sky --arena traps
+```
+
+[Dados de performance, capturas e critérios de validação](../docs/unity/PERFORMANCE.md) · [Cache incremental e automação](../docs/unity/AI_PIPELINE.md#iteração-incremental-e-perfil-nativo)

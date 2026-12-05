@@ -7,9 +7,50 @@ using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using BrawlArcano.Gameplay;
+using GraphicsTier=BrawlArcano.Gameplay.GraphicsTier;
 using BrawlArcano.Core;
 using BrawlArcano.World;
 public sealed class TrainingSmoke {
+    [UnityTest] public IEnumerator GraphicsSelectionPersistsWithoutChangingTheMatch(){
+        bool saved=PlayerPrefs.HasKey(GraphicsQuality.PreferenceKey);
+        int old=PlayerPrefs.GetInt(GraphicsQuality.PreferenceKey,2);
+        try{
+            yield return SceneManager.LoadSceneAsync("Training");yield return null;
+            var session=Object.FindAnyObjectByType<TrainingSession>();
+            session.graphics.Apply(GraphicsTier.Potato,true);
+            Assert.That(PlayerPrefs.GetInt(GraphicsQuality.PreferenceKey),Is.EqualTo(0));
+            Assert.That(QualitySettings.renderPipeline,Is.SameAs(session.graphics.potato));
+            Assert.That(QualitySettings.globalTextureMipmapLimit,Is.EqualTo(2));
+            var medium=session.hud.GetComponentsInChildren<UnityEngine.UI.Button>(true).First(x=>x.gameObject.activeInHierarchy&&x.name=="MÉDIO");
+            medium.onClick.Invoke();
+            Assert.That(session.graphics.Current,Is.EqualTo(GraphicsTier.Medium));
+            Assert.That(PlayerPrefs.GetInt(GraphicsQuality.PreferenceKey),Is.EqualTo(1));
+            Assert.That(session.SelectArena("traps"),Is.True);
+            session.ReviewControlled=true;session.Begin(session.catalog.presets[0].spells,session.catalog.presets[0].ultimate);
+            yield return new WaitForFixedUpdate();
+            var arena=session.Arena;var sector=arena.terrain[0];var structure=arena.structures[0];var hp=structure.Hp;
+            var mesh=sector.collision.sharedMesh;var position=session.Local.transform.position;
+            session.hud.ShowPause(true);
+            var potato=session.hud.GetComponentsInChildren<UnityEngine.UI.Button>(true).First(x=>x.gameObject.activeInHierarchy&&x.name=="BATATA");
+            potato.onClick.Invoke();
+            Assert.That(session.graphics.Current,Is.EqualTo(GraphicsTier.Potato));
+            Assert.That(PlayerPrefs.GetInt(GraphicsQuality.PreferenceKey),Is.EqualTo(0));
+            Assert.That(session.hud.Paused,Is.True);
+            Assert.That(session.Arena,Is.SameAs(arena));Assert.That(sector.collision.sharedMesh,Is.SameAs(mesh));
+            Assert.That(structure.Hp,Is.EqualTo(hp));Assert.That(session.Local.transform.position,Is.EqualTo(position));
+            Assert.That(arena.terrain.Length,Is.EqualTo(87));Assert.That(arena.structures.Length,Is.EqualTo(27));
+            session.graphics.Apply(GraphicsTier.High,false);
+            Assert.That(session.VisualBudget.CulledDetails,Is.EqualTo(0));
+            Assert.That(QualitySettings.renderPipeline,Is.SameAs(session.graphics.high));
+            Assert.That(QualitySettings.globalTextureMipmapLimit,Is.EqualTo(0));
+            Assert.That(PlayerPrefs.GetInt(GraphicsQuality.PreferenceKey),Is.EqualTo(0));
+            session.hud.ShowPause(false);
+            session.BackToLobby();yield return null;
+        }finally{
+            if(saved)PlayerPrefs.SetInt(GraphicsQuality.PreferenceKey,old);else PlayerPrefs.DeleteKey(GraphicsQuality.PreferenceKey);
+            PlayerPrefs.Save();
+        }
+    }
     [UnityTest] public IEnumerator NativeArenaAndSpellLoop(){
         yield return SceneManager.LoadSceneAsync("Training");
         yield return null;

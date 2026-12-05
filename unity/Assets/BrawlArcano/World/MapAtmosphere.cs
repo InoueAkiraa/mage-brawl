@@ -85,17 +85,25 @@ namespace BrawlArcano.World {
             main.startLifetime=new ParticleSystem.MinMaxCurve(4f,8.5f);
             main.startSize=new ParticleSystem.MinMaxCurve(snow?.045f:.055f,snow?.135f:.17f);
             main.startColor=forest?new Color(.89f,.88f,.25f,.69f):snow?new Color(.82f,.92f,1,.66f):embers?new Color(1f,.40f,.075f,.76f):new Color(.82f,.49f,1,.47f);
-            main.startSpeed=0;main.maxParticles=forest?140:snow?300:160;
+            main.startSpeed=0;ambientCap=forest?140:snow?300:160;main.maxParticles=ambientCap;
             p.transform.position=Vector3.up*(snow?12:forest?2.0f:.75f);
             var shape=p.shape;shape.shapeType=ParticleSystemShapeType.Box;shape.scale=new Vector3(arenaRadius*1.5f,forest?3.2f:1.8f,arenaRadius*1.5f);
             var vel=p.velocityOverLifetime;vel.enabled=true;vel.space=ParticleSystemSimulationSpace.World;
             vel.x=new ParticleSystem.MinMaxCurve(-.34f,.42f);vel.y=new ParticleSystem.MinMaxCurve(snow?-2.3f:embers?.4f:-.1f,snow?-1.2f:embers?1.7f:.28f);vel.z=new ParticleSystem.MinMaxCurve(-.28f,.32f);
             var noise=p.noise;noise.enabled=true;noise.strength=forest?.30f:.18f;noise.frequency=.35f;
-            var em=p.emission;em.rateOverTime=forest?19:snow?45:embers?26:17;
+            var em=p.emission;ambientRate=forest?19:snow?45:embers?26:17;em.rateOverTime=ambientRate;
             var col=p.colorOverLifetime;col.enabled=true;var g=new Gradient();
             g.SetKeys(new[]{new GradientColorKey(Color.white,0),new GradientColorKey(Color.white,1)},new[]{new GradientAlphaKey(0,0),new GradientAlphaKey(1,.23f),new GradientAlphaKey(.8f,.67f),new GradientAlphaKey(0,1)});col.color=new ParticleSystem.MinMaxGradient(g);
             var r=p.GetComponent<ParticleSystemRenderer>();r.sharedMaterial=art.Material("FxParticle");r.shadowCastingMode=ShadowCastingMode.Off;
-            p.Play();p.Simulate(5f,true,false,true);p.Play();
+            ApplyVisualBudget();p.Play();p.Simulate(5f,true,false,true);p.Play();
+        }
+        int ambientCap;float ambientRate;
+        public void ApplyVisualBudget(){
+            if(!ambientRoot)return;
+            var p=ambientRoot.GetComponent<ParticleSystem>();if(!p)return;
+            float density=BrawlArcano.Gameplay.GraphicsQuality.CosmeticDensity;
+            var main=p.main;main.maxParticles=Mathf.Max(1,Mathf.RoundToInt(ambientCap*density));
+            var em=p.emission;em.rateOverTime=ambientRate*density;
         }
         public void Tint(Color value,float amount){
             amount=Mathf.Clamp01(amount);
