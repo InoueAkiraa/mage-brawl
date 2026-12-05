@@ -172,3 +172,9 @@ A [revisão de escarpas e distritos](SKY_DISTRICTS.md) substitui as três silhue
 ### Eventos ao vivo — seis arenas, ults e artefatos
 
 Os [doze fenômenos restantes](WORLD_PHENOMENA.md) completam o catálogo de 18. A [segunda família da Feira](FESTIVAL_V2.md) experimenta contraste de linguagem visual com objetos fictícios industriais, materiais PBR e inspeção original, preservando a pigmentação permanente e a conjuração. As [três ults ampliadas](ULTIMATES_V2.md) têm aproximação, transformação de céu, impacto real e retorno sem apagar destruição de gameplay. [Índice das capturas e métricas nativas](PHENOMENA_VALIDATION.md). Permanecem a revisão de contexto vertical do Santuário e de relevo alpino da Geleira, o teste em GPU física e a integração online Unity, além da possibilidade de refinamento artístico futuro. Não declarar identidade pixel-a-pixel com as pranchas.
+
+### Refinamento contextual e anomalia opcional
+
+A passagem de [Geleira e Santuário](CONTEXT_REFINEMENT.md) variou a silhueta do relevo alpino, combinou neve e rocha nas superfícies existentes e aprofundou os distritos góticos com sustentação visual. As fontes de luz e os seis fingerprints físicos permanecem canônicos. As bordas de alguns recortes de relevo na vista mais ampla e a variedade de detalhe distante continuam oportunidades de produção, não uma alegação de fidelidade total.
+
+A [vertical inicial de Anomalias de Caos](CHAOS_ANOMALY.md) separa uma surpresa global opt-in da rotação normal de 18 eventos: altera temporariamente as ações do equipamento, sem mudar a partida ou a física da arena. O próximo gate é permitir a seleção entre ambos os aparatos fictícios e dar ao catálogo outras assinaturas (permutação real do grimório e troca de posições seguras), com arte própria e provas independentes. Mantém-se a necessidade de teste humano e GPU física.

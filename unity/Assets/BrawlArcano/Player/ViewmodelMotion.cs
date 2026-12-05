@@ -1,7 +1,7 @@
 using BrawlArcano.Core;
 using UnityEngine;
 namespace BrawlArcano.Player {
-    public enum StaffGesture {Thrust,Heave,Sweep,Brace,Invocation,Leap}
+    public enum StaffGesture {Thrust,Heave,Sweep,Brace,Invocation,Leap,EnergyPulse,BladeArc}
     public readonly struct ViewmodelFrame {
         public readonly Vector3 Offset,Euler;
         public readonly Vector2 Pendant;
@@ -40,6 +40,10 @@ namespace BrawlArcano.Player {
                 "self"=>StaffGesture.Invocation,"leap"=>StaffGesture.Leap,_=>StaffGesture.Thrust
             };
         }
+        public void EquipmentAttack(bool blade){
+            castAge=0;castStrength=1;
+            gesture=blade?StaffGesture.BladeArc:StaffGesture.EnergyPulse;
+        }
         public ViewmodelFrame Step(float dt,Vector3 localVelocity,bool grounded,bool dashing){
             if(!(dt>0))return Current;
             clock+=dt;castAge=Mathf.Min(2,castAge+dt);
@@ -66,6 +70,8 @@ namespace BrawlArcano.Player {
             float settle=S(.17f,.24f,castAge)*(1-S(.245f,.46f,castAge));
             float w=castStrength,grip=Mathf.Clamp01(.14f+drive*.65f+recoil*.45f+dash*.20f);
             switch(gesture){
+                case StaffGesture.BladeArc: p+=new Vector3(-.052f*drive+.06f*recoil,.028f*drive-.025f*settle,.06f*drive-.055f*recoil)*w;r+=new Vector3(12*drive-8*recoil,-20*drive+15*recoil,-23*drive+11*settle)*w;break;
+                case StaffGesture.EnergyPulse: p+=new Vector3(-.012f*drive,.012f*drive,-.10f*recoil+.025f*drive)*w;r+=new Vector3(-5*drive+9*recoil,1.5f*drive,-3*recoil)*w;break;
                 case StaffGesture.Heave: p+=new Vector3(.020f*drive,.068f*drive-.018f*recoil,.025f*drive-.115f*recoil)*w;r+=new Vector3(-18*drive+10*recoil,3*drive,-9*drive+4*settle)*w;break;
                 case StaffGesture.Sweep: p+=new Vector3(.056f*drive-.018f*settle,.025f*drive,-.10f*recoil)*w;r+=new Vector3(-8*drive,-13*drive+5*recoil,-13*drive+5*settle)*w;break;
                 case StaffGesture.Brace: p+=new Vector3(.023f*drive,.038f*drive,-.12f*recoil)*w;r+=new Vector3(-8*drive+8*recoil,3*drive,-6*drive)*w;break;

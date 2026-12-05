@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using BrawlArcano.Core;
+using BrawlArcano.Player;
 using BrawlArcano.VFX;
 using BrawlArcano.World;
 using UnityEngine;
@@ -27,6 +28,13 @@ namespace BrawlArcano.Gameplay {
             public Phase[] phases;public NativeProfile.Report beforePerformance,performance;
             public bool inspectionStarted;public float inspectionDisplacement;public string inspectionScreenshot;
             public ArtifactShot[] artifactScreenshots;
+            // Optional global Chaos review: real attack acceptance, pose and
+            // target damage are separate from the normal event lifecycle.
+            public string chaosProfile,attackScreenshot,attackGesture,restoredCastScreenshot;
+            public bool attackStarted,attackCancelledInspection,preAttackRejected,warningAttackRejected,postAttackRejected,
+                chaosAssignmentCorrect,loadoutRestored,castRestored,damagePreserved,impactConfirmed,attackEffectPresent,cooldownRestored;
+            public float attackDisplacement,attackRotation,attackDamage,attackTargetHpBefore,attackTargetHpAfter,
+                attackManaBefore,attackManaAfter;
         }
         static string Other(string path,string suffix)=>Path.Combine(Path.GetDirectoryName(path),Path.GetFileNameWithoutExtension(path)+"-"+suffix+".png");
         static IEnumerator Save(string path){
@@ -50,29 +58,89 @@ namespace BrawlArcano.Gameplay {
                 carnivalCharms=s.Arena.GetComponentsInChildren<Transform>(true).Count(t=>t.name.StartsWith(ForestLiveEventVisual.CharmPrefix))};
         }
         static float P(List<float> f,float p){f.Sort();return f[Mathf.Clamp(Mathf.CeilToInt(f.Count*p)-1,0,f.Count-1)];}
+        static bool Standable(TrainingSession s,Vector3 candidate,out Vector3 feet){
+            feet=candidate;
+            if(!s.Arena.TryFloor(candidate.x,candidate.z,s.Clock,out var y))return false;
+            feet.y=y+.16f;
+            var p=feet; // do not capture the out parameter in query lambdas
+            if(s.Arena.Spec.hazards!=null&&s.Arena.Spec.hazards.Any(h=>Vector2.Distance(new Vector2(h.x,h.z),new Vector2(p.x,p.z))<h.r+.62f))return false;
+            if(s.Arena.structures.Any(st=>st.IsAlive&&ArenaMath.SurfaceDistance(st.spec,p.x,p.z)<.68f))return false;
+            // Review fixtures go on existing floor, never on a cover collider.
+            // Other two actors remain at their actual spawn positions.
+            if(s.Actors.Skip(2).Any(a=>Vector3.Distance(a.transform.position,p)<1.25f))return false;
+            return !Physics.OverlapCapsule(feet+Vector3.up*.48f,feet+Vector3.up*1.28f,.42f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)
+                .Any(c=>c&&!c.GetComponentInParent<ArcaneActor>());
+        }
+        static bool TryClearChaosPair(TrainingSession s,Vector3 preferred,Vector3 lookTarget,out Vector3 localFeet,out Vector3 targetFeet){
+            localFeet=targetFeet=Vector3.zero;
+            var candidates=new List<Vector3>{preferred};
+            for(int i=0;i<s.Arena.Spec.spawns.Length;i++){
+                var spawn=s.Arena.Spawn(i);candidates.Add(spawn);
+                for(int j=0;j<8;j++){
+                    float a=j*Mathf.PI/4;candidates.Add(spawn+new Vector3(Mathf.Cos(a),0,Mathf.Sin(a))*2.4f);
+                }
+            }
+            foreach(var candidate in candidates){
+                if(!Standable(s,candidate,out var a))continue;
+                var heading=lookTarget-a;heading.y=0;
+                if(heading.sqrMagnitude<.001f)heading=Vector3.forward;else heading.Normalize();
+                for(int i=0;i<16;i++){
+                    var d=Quaternion.Euler(0,(i==0?0:((i+1)/2)*22.5f*(i%2==1?1:-1)),0)*heading;
+                    if(!Standable(s,a+d*1.9f,out var b)||Mathf.Abs(a.y-b.y)>.28f)continue;
+                    var origin=a+Vector3.up*1.0f;var delta=b+Vector3.up*1.0f-origin;
+                    if(Physics.SphereCastAll(origin,.30f,delta.normalized,delta.magnitude,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)
+                        .Any(hit=>hit.collider&&!hit.collider.GetComponentInParent<ArcaneActor>()))continue;
+                    localFeet=a;targetFeet=b;return true;
+                }
+            }
+            return false;
+        }
+        static int ChaosMatchSeed(string arena,int variant){
+            // Sample the same schedule and PRNG as the authority; choose a
+            // seed, never replace the actual event seed or assign a mesh by hand.
+            for(int seed=400;seed<600;seed++){
+                var probe=new LiveEventSchedule(arena,seed,chaos:true);
+                if(probe.TryStart("chaos_relics",0,180,false)&&(probe.Current(0).Seed&1u)==(uint)variant)return seed;
+            }
+            return -1;
+        }
         public static IEnumerator Run(TrainingSession s,string mode,string path,string[] args){
             string id=mode switch {
+                "chaos-event-emitter"=>"chaos_relics","chaos-event-blade"=>"chaos_relics",
                 "sky-event-tide"=>"sky_tide","sky-event-leviathans"=>"sky_leviathans","sky-event-windturn"=>"sky_windturn",
                 "citadel-event-alignment"=>"citadel_alignment","citadel-event-parade"=>"citadel_parade","citadel-event-festival"=>"citadel_festival","citadel-event-festival-classic"=>"citadel_festival",
                 "glacier-event-aurora"=>"glacier_aurora","glacier-event-fracture"=>"glacier_fracture","glacier-event-giant"=>"glacier_giant",
                 "volcano-event-caldera"=>"volcano_caldera","volcano-event-ash"=>"volcano_ash","volcano-event-inversion"=>"volcano_inversion",
                 "forest-event-bloom"=>"forest_bloom","forest-event-walking"=>"forest_walking","forest-event-carnival"=>"forest_carnival",
                 "traps-event-ghostbells"=>"sanctuary_ghostbells","traps-event-resonance"=>"sanctuary_resonance","traps-event-mirror-moon"=>"sanctuary_mirror_moon",_=>""};
+            bool chaos=id=="chaos_relics";
+            int chaosVariant=mode=="chaos-event-blade"?1:0;
             var spec=LiveEventCatalog.Find(id);
-            if(spec==null||s.ArenaId!=spec.Arena){Debug.LogError("Unknown event review: "+mode);Application.Quit(4);yield break;}
+            if(spec==null||(!chaos&&s.ArenaId!=spec.Arena)){Debug.LogError("Unknown event review: "+mode);Application.Quit(4);yield break;}
             int frames=30;
             var arg=args.FirstOrDefault(a=>a.StartsWith("--review-frames=",StringComparison.Ordinal));
             if(arg!=null&&int.TryParse(arg.Substring(16),out var count))frames=Mathf.Clamp(count,8,120);
-            s.ReviewControlled=true;s.Begin(s.catalog.presets[0].spells,s.catalog.presets[0].ultimate,mode=="citadel-event-festival-classic"?400:401);
+            int matchSeed=chaos?ChaosMatchSeed(s.ArenaId,chaosVariant):mode=="citadel-event-festival-classic"?400:401;
+            if(matchSeed<0){Debug.LogError("Could not find deterministic Chaos profile seed");Application.Quit(4);yield break;}
+            s.ReviewControlled=true;
+            if(chaos)s.SetChaosEnabled(true);
+            s.Begin(s.catalog.presets[0].spells,s.catalog.presets[0].ultimate,matchSeed);
             yield return new WaitForFixedUpdate();
             bool citadel=s.ArenaId=="island";var feet=s.ArenaId switch{
                 "island"=>new Vector3(12.15f,0,8.35f),"sky"=>new Vector3(5.3f,0,1.2f),
                 "forest"=>id=="forest_bloom"?new Vector3(3,0,-5):id=="forest_walking"?new Vector3(0,0,-8):new Vector3(4,0,9.4f),"glacier"=>new Vector3(7,0,4.5f),
                 "volcano"=>new Vector3(0,0,4.8f),"traps"=>new Vector3(0,0,-4),_=>s.Arena.Spawn(0)};
-            if(s.Arena.TryFloor(feet.x,feet.z,s.Clock,out var floor))feet.y=floor+.16f;else feet=s.Arena.Spawn(0);
-            s.Local.Respawn(feet);s.cameraRig.LookAt(s.ArenaId switch{
+            var lookTarget=s.ArenaId switch{
                 "island"=>new Vector3(0,4.2f,0),"sky"=>new Vector3(-16,3.5f,0),"forest"=>id=="forest_bloom"?new Vector3(12,3,2):id=="forest_walking"?new Vector3(0,14,55):new Vector3(0,4.1f,-12),
-                "glacier"=>id=="glacier_giant"?new Vector3(-55,22,12):new Vector3(-6.2f,3.6f,0),"volcano"=>id=="volcano_inversion"?new Vector3(0,5.2f,-19.5f):new Vector3(-16,22,-68),"traps"=>id=="sanctuary_mirror_moon"?new Vector3(0,10,-33):new Vector3(0,7,-27),_=>Vector3.zero});
+                "glacier"=>id=="glacier_giant"?new Vector3(-55,22,12):new Vector3(-6.2f,3.6f,0),"volcano"=>id=="volcano_inversion"?new Vector3(0,5.2f,-19.5f):new Vector3(-16,22,-68),"traps"=>id=="sanctuary_mirror_moon"?new Vector3(0,10,-33):new Vector3(0,7,-27),_=>Vector3.zero};
+            ArcaneActor attackTarget=null;
+            if(chaos){
+                if(!TryClearChaosPair(s,feet,lookTarget,out var clearFeet,out var targetFeet)){
+                    Debug.LogError("No clear Chaos attack fixture on the real floor");Application.Quit(4);yield break;
+                }
+                feet=clearFeet;attackTarget=s.Actors[1];attackTarget.Respawn(targetFeet);
+            }else if(s.Arena.TryFloor(feet.x,feet.z,s.Clock,out var floor))feet.y=floor+.16f;else feet=s.Arena.Spawn(0);
+            s.Local.Respawn(feet);Physics.SyncTransforms();s.cameraRig.LookAt(lookTarget);
             yield return null;yield return null;
             s.enabled=false; // controlled camera; timeline comes from the real authority
             s.cameraRig.Present(.033f);s.hud.Refresh(false);
@@ -89,6 +157,16 @@ namespace BrawlArcano.Gameplay {
             var districts=s.Arena.GetComponentsInChildren<Transform>(true).Where(v=>v.name.StartsWith(CitadelLiveEventVisual.DistrictPrefix,StringComparison.Ordinal))
                 .ToDictionary(v=>v,v=>(position:v.localPosition,rotation:v.localRotation,scale:v.localScale));
             var artifactShots=new List<ArtifactShot>();string inspectFile="";bool inspectStarted=false;float inspectOffset=0;
+            string attackFile="",attackGesture="",castFile="",chaosProfile=chaos?(chaosVariant==0?"emitter":"blade"):"";
+            bool preRejected=false,warningRejected=false,postRejected=false,attackStarted=false,attackCancelledInspect=false,
+                assignmentCorrect=false,loadoutRestored=false,castRestored=false,damagePreserved=false,environmentBeforeAttack=true,
+                impactConfirmed=false,attackEffectPresent=false,cooldownRestored=false;
+            float attackOffset=0,attackAngle=0,attackHpBefore=0,attackHpAfter=0,attackManaBefore=0,attackManaAfter=0;
+            var originalLoadouts=s.Actors.Select(a=>a.Loadout.ToArray()).ToArray();
+            var originalSpell=s.SelectedSpell;int originalSlot=s.Selected;
+            var originalCooldowns=s.Local.Loadout.Select(spell=>s.Local.State.Remaining(spell,s.Clock)).ToArray();
+            // The independent Chaos attacks must be rejected before the event.
+            if(chaos)preRejected=!s.TryChaosAttackForReview(attackTarget.Center);
             var phaseRows=new List<Phase>();var beforeTimes=new List<float>();var activeTimes=new List<float>();
             string quality=GraphicsQuality.Key(s.graphics.Current);
             NativeProfile.Report baseline;
@@ -100,6 +178,7 @@ namespace BrawlArcano.Gameplay {
             float start=s.Clock;
             if(!s.TryReviewLiveEvent(id)){Debug.LogError("Director rejected review event");Application.Quit(5);yield break;}
             s.SampleLiveEventForReview(start+spec.Warning*.86f);s.hud.Refresh(false);
+            if(chaos)warningRejected=!s.TryChaosAttackForReview(attackTarget.Center);
             yield return null;yield return null;
             var warning=Other(path,"warning");yield return Save(warning);phaseRows.Add(Snapshot(s,"warning",warning,districts));
             float middle=start+spec.Warning+spec.Duration*.48f;
@@ -113,20 +192,56 @@ namespace BrawlArcano.Gameplay {
                 activeProfile=prof.Finish(s,quality);
             }
             yield return Save(path);phaseRows.Add(Snapshot(s,"active",path,districts));
-            if(id=="citadel_festival"){
-                var initial=s.cameraRig.StaffMount.localPosition;inspectStarted=s.cameraRig.TryInspectArtifact();
-                if(!inspectStarted){Debug.LogError("Festival inspection missing");Application.Quit(7);yield break;}
+            if(id=="citadel_festival"||chaos){
+                // A live optical artifact uses the existing I-inspection API.
+                var initial=s.cameraRig.StaffMount.localPosition;var initialRot=s.cameraRig.StaffMount.localRotation;
+                if(chaos){
+                    var artifacts=s.Actors.Select(a=>a.staffRelic.FestivalArtifact).ToArray();
+                    string emitter=FestivalRelicMesh.ChaosName(FestivalRelicMesh.ChaosProjectorId),blade=FestivalRelicMesh.ChaosName(FestivalRelicMesh.ChaosLightBladeId);
+                    string expected=chaosVariant==0?emitter:blade;
+                    assignmentCorrect=(s.LiveEvent.Seed&1u)==(uint)chaosVariant
+                        &&artifacts.Count(n=>n==emitter)==2&&artifacts.Count(n=>n==blade)==2
+                        &&s.Local.staffRelic.FestivalArtifact==expected&&s.cameraRig.Relic.FestivalArtifact==expected;
+                }
+                inspectStarted=s.cameraRig.TryInspectArtifact();
+                if(!inspectStarted){Debug.LogError("Relic inspection missing");Application.Quit(7);yield break;}
                 for(int i=0;i<(mode=="citadel-event-festival-classic"?20:30);i++)s.cameraRig.Present(.035f);
                 inspectOffset=Vector3.Distance(initial,s.cameraRig.StaffMount.localPosition);
                 var inspect=Other(path,"inspect");yield return Save(inspect);inspectFile=Path.GetFileName(inspect);
-                s.cameraRig.CancelInspect();for(int i=0;i<20;i++)s.cameraRig.Present(.035f);
+                if(chaos){
+                    // Stop on the real authority's attack confirmation, not a
+                    // fake cinematic pose. The attack must cancel inspection.
+                    environmentBeforeAttack=colliderCount==s.Arena.GetComponentsInChildren<Collider>(true).Length
+                        &&Mathf.Abs(s.Arena.structures.Sum(t=>t.Hp)-structureHp)<.01f&&Mathf.Abs(s.Arena.terrain.Sum(t=>t.Hp)-terrainHp)<.01f;
+                    s.cameraRig.LookAt(attackTarget.Center);Physics.SyncTransforms();
+                    attackHpBefore=attackTarget.State.Hp;attackManaBefore=s.Local.State.Mana;
+                    string attackId=chaosVariant==0?"chaos_pulse":"chaos_blade";
+                    Action<ArcaneActor,Vector3,string> impact=(actor,point,impactId)=>{if(actor==s.Local&&impactId==attackId)impactConfirmed=true;};
+                    s.Magic.ImpactConfirmed+=impact;
+                    try{attackStarted=s.TryChaosAttackForReview(attackTarget.Center);}
+                    finally{s.Magic.ImpactConfirmed-=impact;}
+                    attackEffectPresent=s.effects.GetComponentsInChildren<Transform>(true)
+                        .Any(t=>t.name.StartsWith(chaosVariant==0?"Chaos prismatic pulse":"Chaos optical crescent",StringComparison.Ordinal));
+                    attackHpAfter=attackTarget.State.Hp;attackManaAfter=s.Local.State.Mana;
+                    attackCancelledInspect=!s.cameraRig.Inspecting;
+                    for(int i=0;i<5;i++)s.cameraRig.Present(.033f);
+                    attackGesture=s.cameraRig.Gesture.ToString();
+                    attackOffset=Vector3.Distance(initial,s.cameraRig.StaffMount.localPosition);
+                    attackAngle=Quaternion.Angle(initialRot,s.cameraRig.StaffMount.localRotation);
+                    var attack=Other(path,"attack");yield return Save(attack);attackFile=Path.GetFileName(attack);
+                    // An intentional accepted hit is authoritative; compare
+                    // later restoration to the new HP, never resurrect damage.
+                    structureHp=s.Arena.structures.Sum(t=>t.Hp);terrainHp=s.Arena.terrain.Sum(t=>t.Hp);
+                    s.cameraRig.LookAt(lookTarget);
+                }
+                s.cameraRig.CancelInspect();for(int i=0;i<(chaos?30:20);i++)s.cameraRig.Present(.035f);
             }
             // Separate cinematic angle at the same active phase, with no
             // HUD/staff hiding the actual horizon or scenery interaction.
             var cam=s.cameraRig.transform;var pos=cam.position;var rot=cam.rotation;float fov=s.cameraRig.view.fieldOfView;
             var staff=s.cameraRig.StaffMount;if(staff)staff.gameObject.SetActive(false);s.hud.gameObject.SetActive(false);
             var wide=Other(path,"wide");
-            if(id=="citadel_festival"||id=="forest_carnival"){
+            if(id=="citadel_festival"||id=="forest_carnival"||chaos){
                 // Actual three remote/world magos in the match, not a
                 // preview mannequin and not an isolated Blender render.
                 s.cameraRig.view.fieldOfView=48;
@@ -176,11 +291,41 @@ namespace BrawlArcano.Gameplay {
                 &&districts.All(d=>d.Key&&d.Key.localPosition==d.Value.position&&d.Key.localRotation==d.Value.rotation&&d.Key.localScale==d.Value.scale)
                 &&s.Arena.GetComponentsInChildren<CrownAmbience>(true).All(c=>c.EventAlignment==0)
                 &&s.Actors.All(a=>a.staffRelic.FestivalArtifact=="")&&s.cameraRig.Relic.FestivalArtifact==""&&!s.cameraRig.Inspecting;
+            if(chaos){
+                postRejected=!s.TryChaosAttackForReview(attackTarget.Center);
+                damagePreserved=Mathf.Abs(attackTarget.State.Hp-attackHpAfter)<.01f;
+                loadoutRestored=originalLoadouts.Length==s.Actors.Count
+                    &&s.Actors.Select((a,i)=>a.Loadout.SequenceEqual(originalLoadouts[i])).All(v=>v)
+                    &&s.Selected==originalSlot&&s.SelectedSpell==originalSpell;
+                cooldownRestored=s.Local.Loadout.Length==originalCooldowns.Length
+                    &&s.Local.Loadout.Select((spell,i)=>Mathf.Abs(s.Local.State.Remaining(spell,s.Clock)-originalCooldowns[i])<.001f).All(v=>v);
+                bool allAttacksValid=assignmentCorrect&&preRejected&&warningRejected&&postRejected
+                    &&attackStarted&&attackCancelledInspect&&impactConfirmed&&attackEffectPresent&&attackHpAfter<attackHpBefore-.01f
+                    &&attackGesture==(chaosVariant==0?"EnergyPulse":"BladeArc")&&(attackOffset>.005f||attackAngle>1f)
+                    &&Mathf.Abs(attackManaBefore-attackManaAfter)<.01f&&damagePreserved&&environmentBeforeAttack;
+                // Separately prove that the exact original spell can be
+                // accepted after the event. This deliberate cast occurs
+                // AFTER baseline/after snapshots and preservation checks.
+                float mana=s.Local.State.Mana;
+                castRestored=s.Magic.TryCast(s.Local,originalSpell,attackTarget.Center,s.Clock)
+                    &&Mathf.Abs(s.Local.State.Mana-(mana-originalSpell.spec.cost))<.01f;
+                if(castRestored){
+                    for(int i=0;i<5;i++)s.cameraRig.Present(.033f);
+                    var cast=Other(path,"cast-restored");yield return Save(cast);castFile=Path.GetFileName(cast);
+                }
+                restored&=allAttacksValid&&loadoutRestored&&cooldownRestored&&castRestored;
+            }
             var report=new Report{mode=mode,arena=s.ArenaId,eventId=id,renderer=SystemInfo.graphicsDeviceType.ToString(),device=SystemInfo.graphicsDeviceName,
                 screenshot=path,quality=quality,width=Screen.width,height=Screen.height,frames=frames,matchSeed=s.MatchSeed,
                 baselineMs=P(beforeTimes,.5f),medianMs=P(activeTimes,.5f),p90Ms=P(activeTimes,.9f),p99Ms=P(activeTimes,.99f),
                 restored=restored,collidersBefore=colliderCount,collidersAfter=afterCount,phases=phaseRows.ToArray(),beforePerformance=baseline,performance=activeProfile,
-                inspectionStarted=inspectStarted,inspectionDisplacement=inspectOffset,inspectionScreenshot=inspectFile,artifactScreenshots=artifactShots.ToArray()};
+                inspectionStarted=inspectStarted,inspectionDisplacement=inspectOffset,inspectionScreenshot=inspectFile,artifactScreenshots=artifactShots.ToArray(),
+                chaosProfile=chaosProfile,attackScreenshot=attackFile,attackGesture=attackGesture,restoredCastScreenshot=castFile,
+                attackStarted=attackStarted,attackCancelledInspection=attackCancelledInspect,preAttackRejected=preRejected,warningAttackRejected=warningRejected,
+                postAttackRejected=postRejected,chaosAssignmentCorrect=assignmentCorrect,loadoutRestored=loadoutRestored,castRestored=castRestored,
+                damagePreserved=damagePreserved,impactConfirmed=impactConfirmed,attackEffectPresent=attackEffectPresent,cooldownRestored=cooldownRestored,
+                attackDisplacement=attackOffset,attackRotation=attackAngle,attackDamage=attackHpBefore-attackHpAfter,
+                attackTargetHpBefore=attackHpBefore,attackTargetHpAfter=attackHpAfter,attackManaBefore=attackManaBefore,attackManaAfter=attackManaAfter};
             File.WriteAllText(Path.ChangeExtension(path,"json"),JsonUtility.ToJson(report,true));
             Debug.Log("LIVE_EVENT_REVIEW "+id+" "+quality+" restored="+restored);
             s.BackToLobby();Application.Quit(restored?0:6);

@@ -99,3 +99,7 @@ python tools/unity_pipeline/dev.py profile --arena island --arena forest --arena
 ### Ruínas Celestes e luz coerente
 
 [Escarpas, distritos, cascatas e travessia real](../docs/unity/SKY_DISTRICTS.md) · [Auditoria do céu e da direção de sombra](../docs/unity/CELESTIAL_LIGHTING.md) · [Diagnóstico das ults e direção de produção dos eventos ao vivo](../docs/unity/LIVE_EVENTS_DESIGN.md). Os [três eventos das Ruínas Celestes](../docs/unity/LIVE_SKY_EVENTS.md), os [três da Cidadela](../docs/unity/LIVE_CITADEL_EVENTS.md) e os [doze das quatro outras arenas](../docs/unity/WORLD_PHENOMENA.md) estão integrados ao duelo local: **18/18**, três por arena. Na [Feira v2](../docs/unity/FESTIVAL_V2.md), I / D-pad acima inspeciona oito artefatos em duas famílias, sem interferir na conjuração. As [três ults refinadas](../docs/unity/ULTIMATES_V2.md) transformam a atmosfera e a arena durante sua antecipação e clímax, com efeitos reais e restauração. [Índice de testes, capturas e métricas](../docs/unity/PHENOMENA_VALIDATION.md).
+
+### Anomalias opcionais e profundidade ambiental
+
+Ative **ANOMALIAS DE CAOS** no grimório para permitir surpresas globais aleatórias no duelo normal; a opção começa desligada. No Curto-circuito da Realidade, o mouse esquerdo executa a ação virtual temporária e **I** / D-pad acima inspeciona o aparato fictício. A conjuração normal retorna após a fase ativa. [Regras, arte, capturas e medições](../docs/unity/CHAOS_ANOMALY.md) · [Geleira e Santuário](../docs/unity/CONTEXT_REFINEMENT.md).

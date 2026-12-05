@@ -13,6 +13,11 @@ namespace BrawlArcano.VFX {
         // A seed selects one complete cohort so every mage still has a distinct
         // artifact; the same authority seed produces the same optical/world prop.
         public static int GroupBase(uint seed)=>(seed&4u)==0?4:0;
+        // Optional Chaos-only IDs. The eight Festival IDs and deterministic
+        // group rules are deliberately unchanged, including Names.Length.
+        public const int ChaosProjectorId=8,ChaosLightBladeId=9;
+        public static string ChaosName(int id)=>id==ChaosProjectorId?"Projetor do Paradoxo":
+            id==ChaosLightBladeId?"Lâmina do Horizonte Partido":throw new System.ArgumentOutOfRangeException(nameof(id));
         public static int BuildVariant(uint seed,int slot)=>GroupBase(seed)+(slot+(int)(seed%4))%4;
         static readonly string[] Slots={"StaffLeather","StaffBronze","StaffGoldEdge","FestivalPorcelain","FestivalEnamel","FestivalInk",
             "FestivalRubber","FestivalMachined","FestivalChrome","FestivalPolymer","FestivalOptic","FestivalDisplay","FestivalLabel","FestivalOrange"};
@@ -124,6 +129,31 @@ namespace BrawlArcano.VFX {
                     if(!Glyphs.TryGetValue(value[i],out var glyph))continue;
                     for(int row=0;row<5;row++)for(int col=0;col<3;col++)if(glyph[row*3+col]=='1')
                         Quad(mat,center+right*(x0+(i*4+col+.5f)*pixel)+up*((2-row)*pixel),right,up,pixel*.83f,pixel*.84f);
+                }
+            }
+            // A flat facet with its own normal and UV projection. The
+            // separated light shards below are volumetric, not sprite cards.
+            void Facet(int mat,Vector3 a,Vector3 b,Vector3 c){
+                int first=vertices.Count;var n=Vector3.Cross(b-a,c-a).normalized;
+                foreach(var p in new[]{a,b,c}){
+                    exactNormals[vertices.Count]=n;vertices.Add(p);uv.Add(new Vector2(p.x*2+.5f,p.y));
+                }
+                triangles[mat].AddRange(new[]{first,first+1,first+2});
+            }
+            public void LightShard(int face,int highlight,int rim,Vector2[] border,float z,float thickness,float ridge){
+                // CCW convex contours; both faces have ridges and individually
+                // faceted lighting. Thin metallic-looking rim is cosmetic.
+                var centroid=Vector2.zero;foreach(var p in border)centroid+=p;centroid/=border.Length;
+                var front=new Vector3(centroid.x,centroid.y,z+ridge);
+                var back=new Vector3(centroid.x,centroid.y,z-ridge);
+                float hz=thickness*.5f;
+                for(int i=0;i<border.Length;i++){
+                    var a=border[i];var b=border[(i+1)%border.Length];
+                    var fa=new Vector3(a.x,a.y,z+hz);var fb=new Vector3(b.x,b.y,z+hz);
+                    var ba=new Vector3(a.x,a.y,z-hz);var bb=new Vector3(b.x,b.y,z-hz);
+                    int material=i%3==0?highlight:face;
+                    Facet(material,front,fa,fb);Facet(material,back,bb,ba);
+                    Facet(rim,fa,ba,bb);Facet(rim,fa,bb,fb);
                 }
             }
             public void Loft(Vector3[] path,Vector2[] radii,int material,int sides=16,bool closed=false){
@@ -429,6 +459,106 @@ namespace BrawlArcano.VFX {
             f.Profile(Machined,(.625f,.042f),(.647f,.052f),(.681f,.046f),(.699f,.039f));
             f.AxisProfile(Chrome,new Vector3(0,.690f,0),Vector3.up,28,(-.006f,.046f),(0,.051f),(.008f,.046f));
             return f.Finish(Names[variant]);
+        }
+        // Original Chaos-only cosmetic instruments. They intentionally
+        // have neither colliders nor a parallel gameplay system. The
+        // caller retains StaffCore, fingers, StaffFocusFx and spell authority.
+        public static Mesh BuildChaos(int id){
+            var f=new Forge();ModernGrip(f);
+            switch(id){
+                case ChaosProjectorId:MakeChaosProjector(f);break;
+                case ChaosLightBladeId:MakeChaosLightBlade(f);break;
+                default:throw new System.ArgumentOutOfRangeException(nameof(id));
+            }
+            // Crystal is still the actual character-owned elemental jewel at
+            // local Y=.747 and stays visible in the existing inspection pose.
+            f.Profile(Machined,(.625f,.042f),(.647f,.052f),(.681f,.046f),(.699f,.039f));
+            f.AxisProfile(Chrome,new Vector3(0,.690f,0),Vector3.up,28,(-.006f,.046f),(0,.051f),(.008f,.046f));
+            return f.Finish(ChaosName(id));
+        }
+        static void ApertureArc(Forge f,int mat,Vector3 center,float radius,float first,float degrees,float tube,float depth,int samples=18){
+            // An interrupted torus of impossible aether field. The opening
+            // is intentionally empty/open; no barrel or mechanical internals.
+            var path=new Vector3[samples+1];var radii=new Vector2[path.Length];
+            for(int i=0;i<path.Length;i++){
+                float a=(first+degrees*i/samples)*Mathf.Deg2Rad;
+                path[i]=center+new Vector3(Mathf.Cos(a)*radius,Mathf.Sin(a)*radius,depth);
+                radii[i]=Vector2.one*tube;
+            }
+            f.Loft(path,radii,mat,8);
+        }
+        static void MakeChaosProjector(Forge f){
+            // Industrial, optical, arcane. Floating segmented aperture and
+            // unrelated gravity-defying geometry make a silhouette specific
+            // to this fictional universe rather than a real-life weapon.
+            f.Box(Polymer,new Vector3(0,.430f,-.039f),new Vector3(.324f,.294f,.257f),.033f,3);
+            f.Box(Machined,new Vector3(0,.585f,-.041f),new Vector3(.286f,.036f,.230f),.009f,2);
+            f.Box(Machined,new Vector3(0,.281f,-.024f),new Vector3(.272f,.038f,.214f),.010f,2);
+            f.Box(Orange,new Vector3(0,.620f,0),new Vector3(.228f,.042f,.150f),.008f,2);
+            Screen(f,new Vector3(0,.459f,-.176f),new Vector2(.223f,.126f),"VOID 07","MANA");
+            foreach(float side in new[]{-1f,1f}){
+                // Rounded suspended fins are purely a sculptural housing.
+                f.Box(Orange,new Vector3(side*.173f,.436f,.105f),new Vector3(.075f,.127f,.234f),.016f,
+                    Quaternion.Euler(0,side*13f,side*6f),2);
+                f.Box(Machined,new Vector3(side*.200f,.436f,.16f),new Vector3(.046f,.079f,.168f),.009f,
+                    Quaternion.Euler(0,side*13f,side*6f),2);
+                for(int i=0;i<4;i++){
+                    f.Box(Rubber,new Vector3(side*.167f,.342f+i*.047f,-.061f),new Vector3(.016f,.017f,.115f),.005f,1);
+                }
+                Fastener(f,new Vector3(side*.122f,.555f,-.171f),.009f);
+            }
+            var aperture=new Vector3(0,.456f,.287f);
+            for(int i=0;i<3;i++){
+                float angle=i*120f+16f;
+                ApertureArc(f,Machined,aperture,.158f,angle,88f,.034f,0,18);
+                ApertureArc(f,Chrome,aperture,.173f,angle+6f,76f,.010f,.024f,15);
+                // Lacquer and glass inlays are separate surfaces catching
+                // the live arena reflection, not texture-baked illumination.
+                ApertureArc(f,Optic,aperture,.141f,angle+10f,66f,.008f,.024f,12);
+                ApertureArc(f,Label,aperture,.112f,angle+16f,53f,.005f,.018f,9);
+                float a=(angle+44)*Mathf.Deg2Rad;
+                var p=aperture+new Vector3(Mathf.Cos(a)*.088f,Mathf.Sin(a)*.088f,.050f);
+                // Three disconnected aether embers hang across the opening;
+                // leave the centre visibly empty for the magic silhouette.
+                f.AxisProfile(Label,p,Vector3.forward,12,(-.019f,.010f),(0,.019f),(.019f,.006f));
+            }
+            // Non-operating manufacturer mark, readable mainly on inspection.
+            f.Type(Label,"ARC 07",new Vector3(0,.573f,-.167f),Vector3.left,Vector3.up,.006f);
+            f.Quad(Orange,new Vector3(0,.337f,-.17f),Vector3.left,Vector3.up,.075f,.007f);
+        }
+        static void MakeChaosLightBlade(Forge f){
+            // Broken light held by a compact industrial arcana casing. Three
+            // disconnected prisms describe a curved fantasy crescent, never
+            // an actual metal blade. The wide gap beside the real gem keeps
+            // elemental state legible, including during an inspect turn.
+            f.Box(Polymer,new Vector3(0,.269f,0),new Vector3(.173f,.063f,.124f),.016f,2);
+            f.Box(Machined,new Vector3(.077f,.308f,0),new Vector3(.185f,.065f,.095f),.012f,Quaternion.Euler(0,0,28),2);
+            f.Box(Orange,new Vector3(.137f,.340f,0),new Vector3(.099f,.064f,.075f),.013f,Quaternion.Euler(0,0,22),2);
+            // Small exposed enamel backplate and inactive diagnostic seal.
+            f.Box(Polymer,new Vector3(0,.420f,.012f),new Vector3(.106f,.245f,.100f),.014f,2);
+            f.Box(Machined,new Vector3(0,.552f,.01f),new Vector3(.119f,.027f,.111f),.005f,1);
+            f.Profile(Polymer,(.517f,.035f),(.568f,.039f),(.633f,.041f));
+            f.Type(Label,"LUX",new Vector3(0,.407f,-.043f),Vector3.left,Vector3.up,.007f);
+            f.Quad(Label,new Vector3(0,.372f,-.043f),Vector3.left,Vector3.up,.056f,.004f);
+            f.LightShard(Optic,Label,Chrome,new[]{
+                new Vector2(.091f,.386f),new Vector2(.229f,.377f),new Vector2(.301f,.525f),
+                new Vector2(.216f,.575f),new Vector2(.130f,.498f)
+            },.004f,.014f,.038f);
+            f.LightShard(Optic,Label,Machined,new[]{
+                new Vector2(.178f,.602f),new Vector2(.310f,.566f),
+                new Vector2(.303f,.776f),new Vector2(.225f,.827f)
+            },.004f,.013f,.041f);
+            f.LightShard(Label,Optic,Chrome,new[]{
+                new Vector2(.220f,.850f),new Vector2(.293f,.807f),
+                new Vector2(.251f,.984f),new Vector2(.183f,.938f)
+            },.004f,.011f,.033f);
+            // Thin geometrical light rims stay separate from the body.
+            f.Pipe(Label,.0043f,new Vector3(.226f,.406f,.048f),new Vector3(.272f,.515f,.047f),
+                new Vector3(.268f,.545f,.048f));
+            f.Pipe(Label,.0043f,new Vector3(.281f,.598f,.048f),new Vector3(.275f,.747f,.052f),new Vector3(.242f,.784f,.042f));
+            // Detached mineral flake emphasizes the impossible crescent.
+            f.LightShard(Optic,Label,Machined,new[]{new Vector2(-.183f,.504f),new Vector2(-.125f,.482f),
+                new Vector2(-.113f,.594f),new Vector2(-.163f,.629f)},.013f,.010f,.024f);
         }
         public static int Triangles(Mesh m){int count=0;for(int i=0;i<m.subMeshCount;i++)count+=(int)m.GetIndexCount(i)/3;return count;}
     }

@@ -31,6 +31,10 @@ namespace BrawlArcano.Magic {
         readonly List<TerrainTile> impactTiles=new List<TerrainTile>();
         readonly RaycastHit[] hits=new RaycastHit[128], projectileHits=new RaycastHit[128];
         static readonly IComparer<RaycastHit> HitOrder=Comparer<RaycastHit>.Create((x,y)=>x.distance.CompareTo(y.distance));
+        /// <summary>Set by match authority during active optional chaos. The
+        /// normal spell entry point refuses player casts before any mutation;
+        /// neutral obelisks and separately accepted rituals are unaffected.</summary>
+        public bool SuppressPlayerMagic{get;set;}
         public event Action<ArcaneActor,SpellAsset> CastConfirmed;
         public event Action<ArcaneActor,Vector3,string> ImpactConfirmed;
         public SpellCombat(GameCatalog data,ArtCatalog art,ArenaRuntime arena,ArcaneFx fx,List<ArcaneActor> actors)
@@ -49,7 +53,7 @@ namespace BrawlArcano.Magic {
         }
         public bool TryCast(ArcaneActor a,SpellAsset spell,Vector3 aim,float now)
         {
-            if(!a||a.State.CanCast(spell?.spec,now)!=CastRejection.None)return false;
+            if(SuppressPlayerMagic||!a||a.State.CanCast(spell?.spec,now)!=CastRejection.None)return false;
             var s=spell.spec;var pos=a.transform.position;var d=Flat(aim-pos);
             float len=d.magnitude;d=len>.01f?d/len:a.transform.forward;
             if(s.id=="rock_quake"&&!a.Controller.isGrounded)return false;
@@ -79,6 +83,47 @@ namespace BrawlArcano.Magic {
                     }
                     break;
             }
+            return true;
+        }
+        /// <summary>Single abstract contact of the optional virtual-light
+        /// minigame. Uses the same actor/team/shield, cover, neutral damage,
+        /// structural stages and terrain ownership as ordinary combat, but
+        /// no spell energy, elemental reaction, residue, projectile or zone.</summary>
+        internal bool TryChaosContact(ArcaneActor actor,SpellAsset descriptor,Vector3 aim,float now,bool blade){
+            if(!SuppressPlayerMagic||!actor||actor.State==null||!actor.State.Alive||actor.State.Stun>0||!descriptor
+                ||descriptor.spec==null||descriptor.spec.element!=ChaosCombat.NeutralElement
+                ||descriptor.spec.id!=(blade?ChaosCombat.BladeId:ChaosCombat.PulseId))return false;
+            var s=descriptor.spec;var origin=actor.Center;var delta=aim-origin;
+            Vector3 d=delta.sqrMagnitude>.0025f?delta.normalized:actor.transform.forward;
+            if(!GameData.Finite(d.x)||!GameData.Finite(d.y)||!GameData.Finite(d.z)||d.sqrMagnitude<.01f)return false;
+            Vector3 p=origin+d*s.range;bool touched=false;
+            int count=Physics.SphereCastNonAlloc(origin,s.radius,d,projectileHits,s.range,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore);
+            Array.Sort(projectileHits,0,count,HitOrder);
+            for(int i=0;i<count;i++){
+                var hit=projectileHits[i];if(!hit.collider)continue;
+                var rival=hit.collider.GetComponentInParent<ArcaneActor>();
+                if(rival){
+                    if(!rival.State.Alive||!Enemy(actor,rival))continue;
+                    // A forgiving crescent still cannot reach through
+                    // actual defensive scenery or living cover.
+                    if(Covered(origin,rival.Center))continue;
+                    p=hit.distance<=.0001f&&hit.point==Vector3.zero?hit.collider.ClosestPoint(origin):hit.point;
+                    var push=Flat(d).normalized*s.knock+Vector3.up*s.lift;
+                    HitActor(actor,rival,descriptor,s.damage,push,now,1,true,false);
+                    touched=true;break;
+                }
+                var cover=hit.collider.GetComponentInParent<StructureView>();
+                if(cover&&!cover.IsAlive)continue;
+                var tile=hit.collider.GetComponentInParent<TerrainTile>();
+                if(tile&&!tile.Alive)continue;
+                p=hit.distance<=.0001f&&hit.point==Vector3.zero?hit.collider.ClosestPoint(origin):hit.point;
+                if(cover)DamageStructure(cover,s.structure,descriptor,actor,now,p,hit.normal);
+                else if(tile)DamageTerrain(tile,s.structure*.80f,descriptor,actor,now,p);
+                // Any actual solid scene contact terminates the projection.
+                touched=true;break;
+            }
+            fx.ChaosAttack(origin,d,p,blade,touched);
+            if(touched)ImpactConfirmed?.Invoke(actor,p,s.id);
             return true;
         }
         void Launch(ArcaneActor a,SpellAsset spell,Vector3 feet,Vector3 aim,Vector3 d,float len,HashSet<string> fan,StructureView source=null){
@@ -170,6 +215,10 @@ namespace BrawlArcano.Magic {
             }
         }
         void MarkStructureContact(StructureView st,SpellAsset spell,Vector3 origin,Vector3? normal,float amount){
+            // The event's virtual contacts use normal stage/HP destruction
+            // without painting elemental burn/steam marks, including crystal
+            // chains propagated through DamageStructure.
+            if(spell.spec.element==ChaosCombat.NeutralElement)return;
             Vector3 center=st.collision.bounds.center;
             Vector3 outwards=normal??(origin-center).normalized;
             if(outwards.sqrMagnitude<.01f)outwards=Vector3.up;
@@ -361,6 +410,7 @@ namespace BrawlArcano.Magic {
             return best!=null?best.visual.transform:null;
         }
         public void Reset(){
+            SuppressPlayerMagic=false;
             foreach(var s in shots)if(s.visual)UnityEngine.Object.Destroy(s.visual);shots.Clear();
             foreach(var z in zones)if(z.ring)UnityEngine.Object.Destroy(z.ring);zones.Clear();
             foreach(var w in walls){arena.Cover.Remove(w.view);if(w.view){w.view.collision.enabled=false;UnityEngine.Object.Destroy(w.view.gameObject);}}walls.Clear();

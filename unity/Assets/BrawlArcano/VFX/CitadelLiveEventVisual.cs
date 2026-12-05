@@ -22,7 +22,7 @@ namespace BrawlArcano.VFX {
             readonly StaffRelic owner;readonly GameObject root;
             readonly List<(Renderer renderer,bool wasOff)> original=new List<(Renderer,bool)>();
             public bool Visible=>root&&root.activeInHierarchy;
-            public RelicSwap(StaffRelic owner,Mesh mesh,Material[] materials,int variant){
+            public RelicSwap(StaffRelic owner,Mesh mesh,Material[] materials,string name,ArtifactPresentation presentation){
                 this.owner=owner;
                 if(!owner.CrystalPivot)throw new InvalidOperationException("Festival requires a real staff crystal");
                 // Preserve the actual grip/sleeve/digits and animated jewel.
@@ -32,7 +32,7 @@ namespace BrawlArcano.VFX {
                 foreach(var r in source)if(groups.Contains(r.name))original.Add((r,r.forceRenderingOff));
                 if(!original.Any(x=>x.renderer.name=="KeeperSceptre"))throw new InvalidOperationException("Missing original sceptre visual");
                 var housing=original.First(x=>x.renderer.name=="KeeperSceptre").renderer;
-                root=new GameObject("Feira • "+FestivalRelicMesh.Names[variant]);
+                root=new GameObject((presentation==ArtifactPresentation.Emitter||presentation==ArtifactPresentation.Blade?"Anomalia • ":"Feira • ")+name);
                 root.layer=owner.gameObject.layer;root.transform.SetParent(owner.transform,false);
                 var core=owner.transform.InverseTransformPoint(owner.CrystalPivot.position);
                 root.transform.localRotation=Quaternion.FromToRotation(Vector3.up,core.normalized);
@@ -41,7 +41,7 @@ namespace BrawlArcano.VFX {
                 var renderer=root.AddComponent<MeshRenderer>();renderer.sharedMaterials=materials;
                 renderer.shadowCastingMode=housing.shadowCastingMode;renderer.receiveShadows=housing.receiveShadows;
                 foreach(var x in original)x.renderer.forceRenderingOff=true;
-                owner.SetFestivalArtifact(FestivalRelicMesh.Names[variant]);
+                owner.SetFestivalArtifact(name,presentation);
             }
             public void Dispose(){
                 foreach(var x in original)if(x.renderer)x.renderer.forceRenderingOff=x.wasOff;
@@ -84,10 +84,11 @@ namespace BrawlArcano.VFX {
                         WorldPosition=t.position,WorldRotation=t.rotation,Wake=Add("Scenic island wake",wake,art.Material("LiveCelestialTrace"))});
                 }
                 if(districts.Count!=10)throw new InvalidOperationException("Expected ten nonphysical Citadel districts");
-            }else if(id=="citadel_festival"){
+            }else if(id=="citadel_festival"||id=="chaos_relics"){
                 if(camera==null||actors==null)throw new InvalidOperationException("Festival requires match actors and optical layer");
                 relicMaterials=FestivalRelicMesh.Materials(art);
-                for(int i=0;i<4;i++)Keep(FestivalRelicMesh.Build(FestivalRelicMesh.GroupBase(seed)+i));
+                if(id=="chaos_relics"){Keep(FestivalRelicMesh.BuildChaos(FestivalRelicMesh.ChaosProjectorId));Keep(FestivalRelicMesh.BuildChaos(FestivalRelicMesh.ChaosLightBladeId));}
+                else for(int i=0;i<4;i++)Keep(FestivalRelicMesh.Build(FestivalRelicMesh.GroupBase(seed)+i));
             }
             cue=LiveEventAudio.Create(id,seed);
             source=root.AddComponent<AudioSource>();source.clip=cue;source.playOnAwake=false;source.spatialBlend=0;source.volume=.35f;source.Play();
@@ -118,9 +119,13 @@ namespace BrawlArcano.VFX {
             // appear in a four-mage match. Local artifact is identical in
             // world shadow and first-person optical layer.
             foreach(var a in actors)if(a&&a.staffRelic){
-                int variant=FestivalRelicMesh.BuildVariant(seed,a.Slot);
-                swaps.Add(new RelicSwap(a.staffRelic,meshes[variant%4],relicMaterials,variant));
-                if(a.Local&&camera.Relic)swaps.Add(new RelicSwap(camera.Relic,meshes[variant%4],relicMaterials,variant));
+                bool chaos=id=="chaos_relics";bool blade=((seed+(uint)a.Slot)&1u)!=0;
+                int variant=chaos?(blade?FestivalRelicMesh.ChaosLightBladeId:FestivalRelicMesh.ChaosProjectorId):FestivalRelicMesh.BuildVariant(seed,a.Slot);
+                var name=chaos?FestivalRelicMesh.ChaosName(variant):FestivalRelicMesh.Names[variant];
+                var presentation=chaos?(blade?ArtifactPresentation.Blade:ArtifactPresentation.Emitter):variant>=4?ArtifactPresentation.Modern:ArtifactPresentation.Classic;
+                var mesh=meshes[chaos?(blade?1:0):variant%4];
+                swaps.Add(new RelicSwap(a.staffRelic,mesh,relicMaterials,name,presentation));
+                if(a.Local&&camera.Relic)swaps.Add(new RelicSwap(camera.Relic,mesh,relicMaterials,name,presentation));
             }
         }
         public LiveAtmosphereFrame Apply(LiveEventFrame f){
@@ -160,6 +165,12 @@ namespace BrawlArcano.VFX {
                     Style(d.Wake,s*.83f,t+i*.35f,new Color(.92f,.82f,.66f,.88f));
                 }
                 return new LiveAtmosphereFrame(new Color(.78f,.83f,1),s*.20f,1-s*.10f);
+            }
+            if(id=="chaos_relics"){
+                // During warning and recovery the ordinary identities and
+                // controls remain valid; equipment is live only in Active.
+                SetFestival(f.Phase==LiveEventPhase.Active);
+                return new LiveAtmosphereFrame(new Color(.52f,.84f,.92f),s*.19f,1+s*.035f);
             }
             if(id=="citadel_festival"){
                 SetFestival(f.Phase==LiveEventPhase.Active||(f.Phase==LiveEventPhase.Recovery&&s>.35f));

@@ -424,6 +424,8 @@ namespace BrawlArcano.EditorTools {
             var alpine=MaterialAsset("GlacierAlpineRock","BrawlArcano/GlacierAlpineRock");
             alpine.SetTexture("_RockMap",Load<Texture2D>(Generated+"Textures/glacier_alpine_rock_albedo.png"));
             alpine.SetTexture("_SnowMap",Load<Texture2D>(Generated+"Textures/glacier_powder_albedo.png"));
+            alpine.SetTexture("_RockNormal",Load<Texture2D>(Generated+"Textures/glacier_alpine_rock_normal.png"));
+            alpine.SetTexture("_RockSurface",Load<Texture2D>(Generated+"Textures/glacier_alpine_rock_metallicsmooth.png"));
             alpine.SetColor("_BaseColor",Color.white);EditorUtility.SetDirty(alpine);materials.Add(new MaterialEntry{key="GlacierAlpineRock",material=alpine});
             Lit("GlacierGorge","#284a69","glacier_strata");
             var gorgeMist=MaterialAsset("GlacierGorgeMist","BrawlArcano/GlacierGorgeMist");gorgeMist.SetColor("_BaseColor",new Color(.48f,.76f,.94f,.24f));

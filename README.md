@@ -276,3 +276,7 @@ Consulte [ASSET_LICENSES.md](docs/ASSET_LICENSES.md) antes de redistribuir o pro
 **Que o seu grimório faça história.**
 
 </div>
+
+### Anomalias experimentais (opcionais)
+
+O seletor **Anomalias de Caos** no grimório habilita surpresas aleatórias dentro do próprio duelo. O [Curto-circuito da Realidade](docs/unity/CHAOS_ANOMALY.md) muda temporariamente equipamento, ações, HUD e inspeção, devolvendo o grimório sem apagar o resultado do combate. A [revisão contextual da Geleira e do Santuário](docs/unity/CONTEXT_REFINEMENT.md) preserva os seis fingerprints físicos.

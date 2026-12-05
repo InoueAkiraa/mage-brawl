@@ -394,7 +394,7 @@ namespace BrawlArcano.Gameplay {
             var arenaArg=args.FirstOrDefault(a=>a.StartsWith("--arena=",StringComparison.Ordinal));
             if(arenaArg!=null&&!s.SelectArena(arenaArg.Substring(8))){Debug.LogError("Unknown review arena: "+arenaArg);Application.Quit(6);yield break;}
             if(mode=="stress"){yield return CaptureStress(s,path,args);yield break;}
-            if(mode=="lobby")s.hud.ShowLobby();
+            if(mode=="lobby"||mode=="lobby-chaos"){s.SetChaosEnabled(mode=="lobby-chaos");s.hud.ShowLobby();}
             // Element and destruction technical captures use the established Citadel target geometry.
             if(s.ArenaId!="island"&&(mode=="elements"||mode=="spellbook"||mode=="destruction"||mode.StartsWith("impact-",StringComparison.Ordinal))){Debug.LogError("This review requires --arena=island");Application.Quit(6);yield break;}
             if(mode=="trap"){

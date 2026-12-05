@@ -34,6 +34,12 @@ namespace BrawlArcano.UI {
         Sprite plainSprite;
         readonly List<Image[]> qualitySelectors=new List<Image[]>();
         readonly List<Text> qualityDescriptions=new List<Text>();
+        Image anomaliesOffButton,anomaliesOnButton;
+        Text chaosExplanation,battleModeText;
+        RectTransform spellCaptionGround;
+        bool shownChaosActive,shownChaosStun;
+        string shownChaosEquipment;
+        int shownChaosAttackTime=int.MinValue,shownChaosCharge=int.MinValue;
         public bool Paused=>pause&&pause.gameObject.activeSelf;
         public void Initialize(TrainingSession s,GameCatalog d,ArtCatalog a){
             session=s;data=d;art=a;
@@ -48,6 +54,7 @@ namespace BrawlArcano.UI {
             loadout=GameData.ResolveLoadout(data.Book,data.presets[0].spells);selectedRitual=data.presets[0].ultimate;
             BuildLobby();BuildBattle();BuildPause();BuildResult();
             session.graphics.Changed+=RefreshGraphics;RefreshGraphics(session.graphics.Current);
+            RefreshChaos();
             Inspect(data.Spell(loadout[0]));RefreshChoices();
         }
         RectTransform Rect(Transform parent,string name,Vector2 size,Vector2 pos,Vector2 anchor){
@@ -93,6 +100,43 @@ namespace BrawlArcano.UI {
             qualitySelectors.Add(buttons);
             qualityDescriptions.Add(Label(parent,"Graphics description","",13,paper,new Vector2(width+32,25),center-Vector2.up*34));
         }
+        void ChaosSelector(Transform parent,Vector2 center,float width){
+            // A counterpart to the graphics setting on the opposite side
+            // of the logo, above the book and away from spell choices.
+            ImageAt(parent,"Anomaly plate bevel",new Vector2(width+22,108),center+Vector2.up*3,new Color(.40f,.28f,.14f,.89f));
+            ImageAt(parent,"Anomaly plate ink",new Vector2(width+18,104),center+Vector2.up*3,new Color(.035f,.025f,.055f,.96f));
+            Label(parent,"Anomaly caption","ANOMALIAS DE CAOS",14,gold,new Vector2(width,23),center+Vector2.up*38,title:true);
+            float buttonWidth=(width-6)*.5f;
+            anomaliesOffButton=ButtonAt(parent,"DESATIVADAS",new Vector2(buttonWidth,38),
+                center-Vector2.right*((buttonWidth+6)*.5f),()=>{session.SetChaosEnabled(false);RefreshChaos();});
+            anomaliesOnButton=ButtonAt(parent,"ATIVADAS",new Vector2(buttonWidth,38),
+                center+Vector2.right*((buttonWidth+6)*.5f),()=>{session.SetChaosEnabled(true);RefreshChaos();});
+            chaosExplanation=Label(parent,"Anomaly explanation","",13,paper,new Vector2(width+4,25),center-Vector2.up*34);
+        }
+        void RefreshChaos(){
+            bool chaos=session.ChaosEnabled;
+            Color chaosAccent=new Color(.75f,.91f,.98f);
+            if(anomaliesOffButton&&anomaliesOnButton){
+                for(int i=0;i<2;i++){
+                    var image=i==0?anomaliesOffButton:anomaliesOnButton;
+                    bool selected=i==(chaos?1:0);
+                    image.color=selected?(i==0?new Color(.47f,.31f,.13f,.98f):new Color(.31f,.23f,.53f,.98f)):ink;
+                    var button=image.GetComponent<Button>();var colors=button.colors;
+                    colors.disabledColor=Color.white;button.colors=colors;button.interactable=!selected;
+                    var title=image.GetComponentInChildren<Text>();
+                    title.text=i==0?"DESATIVADAS":"ATIVADAS";
+                    title.color=selected?(i==0?new Color(1,.86f,.54f):chaosAccent):paper;
+                }
+            }
+            if(chaosExplanation){
+                chaosExplanation.text="Duelo normal · anomalias aleatórias temporárias";
+                chaosExplanation.color=chaos?chaosAccent:paper;
+            }
+            if(battleModeText){
+                battleModeText.text=chaos?"TREINO OFFLINE  ·  CAOS HABILITADO  ·  G  GRIMÓRIO":"TREINO OFFLINE  ·  G  GRIMÓRIO";
+                battleModeText.color=chaos?chaosAccent:new Color(.93f,.86f,.74f,.88f);
+            }
+        }
         void RefreshGraphics(GraphicsTier tier){
             foreach(var row in qualitySelectors)for(int i=0;i<row.Length;i++){
                 row[i].color=i==(int)tier?new Color(.47f,.31f,.13f,.98f):ink;
@@ -116,6 +160,7 @@ namespace BrawlArcano.UI {
             ImageAt(lobby,"Brawl Arcano",new Vector2(360,136),new Vector2(0,360),Color.white,art.logo);
             ImageAt(lobby,"Livro aberto",new Vector2(1520,666),new Vector2(0,-25),Color.white,art.grimoire);
             Label(lobby,"Edition","TREINO ARCANO  •  UNITY",20,gold,new Vector2(540,34),new Vector2(0,273),title:true);
+            ChaosSelector(lobby,new Vector2(-565,370),338);
             GraphicsSelector(lobby,new Vector2(565,370),338);
             Label(lobby,"Prepare","PREPARAR\nO DUELO",29,gold,new Vector2(280,100),new Vector2(-530,174),title:true);
             Label(lobby,"Arena title","ESCOLHA A ARENA",15,gold,new Vector2(270,24),new Vector2(-530,111),title:true);
@@ -195,7 +240,7 @@ namespace BrawlArcano.UI {
                 slotCooldown[i]=Label(slot,"Cooldown seconds","",20,paper,new Vector2(48,30),Vector2.zero,title:true);
                 slotCooldown[i].gameObject.SetActive(false);
             }
-            Dial(battle,"Tonal ground for selected spell",ArcaneDialKind.CaptionGround,new Vector2(300,67),new Vector2(-33,113),low);
+            spellCaptionGround=Dial(battle,"Tonal ground for selected spell",ArcaneDialKind.CaptionGround,new Vector2(300,67),new Vector2(-33,113),low).rectTransform;
             spellText=Label(battle,"Selected spell","",22,new Color(.98f,.87f,.66f),new Vector2(520,34),new Vector2(-33,123),title:true,anchor:low);
             spellMeta=Label(battle,"Selected spell state","",15,paper,new Vector2(460,24),new Vector2(-33,101),anchor:low);
             crossHair=Dial(battle,"Arcane aim reticle",ArcaneDialKind.Reticle,new Vector2(18,18),Vector2.zero,new Vector2(.5f,.5f));
@@ -220,7 +265,7 @@ namespace BrawlArcano.UI {
             worldProgress.type=Image.Type.Filled;worldProgress.fillMethod=Image.FillMethod.Horizontal;
             worldEvent.gameObject.SetActive(false);
             scoreText=Label(battle,"Scores","",18,paper,new Vector2(310,210),new Vector2(171,-148),TextAnchor.UpperLeft,anchor:new Vector2(0,1));
-            Label(battle,"Mode","TREINO OFFLINE  ·  G  GRIMÓRIO",13,new Color(.93f,.86f,.74f,.88f),new Vector2(270,25),new Vector2(-149,-21),TextAnchor.MiddleRight,anchor:new Vector2(1,1));
+            battleModeText=Label(battle,"Mode","TREINO OFFLINE  ·  G  GRIMÓRIO",13,new Color(.93f,.86f,.74f,.88f),new Vector2(400,25),new Vector2(-214,-21),TextAnchor.MiddleRight,anchor:new Vector2(1,1));
         }
         void BuildPause(){
             pause=Full(root,"Pause");var i=pause.gameObject.AddComponent<Image>();i.color=new Color(.03f,.02f,.05f,.72f);
@@ -238,9 +283,12 @@ namespace BrawlArcano.UI {
             ButtonAt(result,"NOVA PARTIDA",new Vector2(290,65),new Vector2(0,-85),()=>session.BackToLobby(),art.goldPlate);
             result.gameObject.SetActive(false);
         }
-        public void ShowLobby(){RefreshArena();lobby.gameObject.SetActive(true);battle.gameObject.SetActive(false);pause.gameObject.SetActive(false);result.gameObject.SetActive(false);}
-        public void ShowGame(){lobby.gameObject.SetActive(false);battle.gameObject.SetActive(true);pause.gameObject.SetActive(false);result.gameObject.SetActive(false);
+        public void ShowLobby(){RefreshArena();RefreshChaos();lobby.gameObject.SetActive(true);battle.gameObject.SetActive(false);pause.gameObject.SetActive(false);result.gameObject.SetActive(false);}
+        public void ShowGame(){RefreshChaos();lobby.gameObject.SetActive(false);battle.gameObject.SetActive(true);pause.gameObject.SetActive(false);result.gameObject.SetActive(false);
             hpTrail=1;shownHp=shownMana=shownSecond=shownMetaTime=int.MinValue;shownMetaSpell=null;hasScoreHash=false;
+            // A match may have ended before the anomaly's presentation
+            // recovered. Never keep its collapsed spell row into a new duel.
+            PresentAnomaly(false,true);
             for(int i=0;i<8;i++){shownCooldown[i]=int.MinValue;slotPaint[i].sprite=data.Spell(session.Local.Loadout[i]).illustration;}
             for(int i=0;i<shownStatus.Length;i++)shownStatus[i]=int.MinValue;
             Refresh(false);}
@@ -263,6 +311,24 @@ namespace BrawlArcano.UI {
             }
             worldProgress.fillAmount=1-frame.Progress;
         }
+        void PresentAnomaly(bool active,bool force=false){
+            if(!force&&shownChaosActive==active)return;
+            shownChaosActive=active;
+            // Roots own the entire painted well, radial ink, key and rim.
+            // Hiding only the paints would leave stale spell information.
+            for(int i=0;i<slotRoots.Length;i++){
+                if(slotRoots[i])slotRoots[i].gameObject.SetActive(!active);
+                shownCooldown[i]=int.MinValue;
+            }
+            spellCaptionGround.sizeDelta=active?new Vector2(470,67):new Vector2(300,67);
+            spellCaptionGround.anchoredPosition=new Vector2(-33,active?76:113);
+            spellText.rectTransform.anchoredPosition=new Vector2(-33,active?86:123);
+            spellMeta.rectTransform.anchoredPosition=new Vector2(-33,active?64:101);
+            // Force metadata and remaining cooldown labels to reflect actual
+            // timers after the anomaly, even if the selected spell is unchanged.
+            shownMetaSpell=null;shownMetaTime=int.MinValue;
+            shownChaosEquipment=null;shownChaosAttackTime=shownChaosCharge=int.MinValue;shownChaosStun=false;
+        }
         public void Refresh(bool score){
             if(!isActiveAndEnabled||!session.Local||!battle.gameObject.activeSelf)return;
             RefreshWorldEvent();
@@ -275,30 +341,50 @@ namespace BrawlArcano.UI {
             if(shownMana!=displayMana){shownMana=displayMana;manaText.text=displayMana.ToString();}
             int sec=Mathf.CeilToInt(session.Remaining);
             if(shownSecond!=sec){shownSecond=sec;clockText.text=$"{sec/60:00}:{sec%60:00}";}
-            var s=session.SelectedSpell;float rem=st.Remaining(s.spec.id,session.Clock);
-            var rejection=st.CanCast(s.spec,session.Clock);
-            spellText.text=st.Alive?s.spec.name:"RESPAWN EM BREVE";
-            spellText.color=st.Alive?Color.Lerp(new Color(.98f,.90f,.73f),s.Color,.21f):paper;
-            int metaTime=rem>.06f?Mathf.RoundToInt(rem*10):-1;
-            if(shownMetaSpell!=s||shownAlive!=st.Alive||shownRejection!=rejection||shownMetaTime!=metaTime){
-                shownMetaSpell=s;shownAlive=st.Alive;shownRejection=rejection;shownMetaTime=metaTime;
-                spellMeta.text=!st.Alive?"":rejection==CastRejection.Mana?$"{s.spec.cost:0} MANA  ·  INSUFICIENTE":
-                    rem>.06f?$"{s.spec.cost:0} MANA  ·  {rem:0.0}s":rejection==CastRejection.Stunned?"CONJURAÇÃO INTERROMPIDA":
-                    rejection==CastRejection.Recovery?$"{s.spec.cost:0} MANA  ·  RECUPERAÇÃO":$"{s.spec.cost:0} MANA  ·  PRONTO";
-            }
-            crossHair.State(1,1,s.Color,rejection==CastRejection.None);crossHair.gameObject.SetActive(st.Alive);
-            for(int i=0;i<8;i++){
-                var equipped=data.Spell(a.Loadout[i]);float until=st.Remaining(equipped.spec.id,session.Clock);
-                cooldown[i].fillAmount=Mathf.Clamp01(until/equipped.spec.cooldown);
-                bool active=i==session.Selected;
-                slotFrame[i].State(1,1,equipped.Color,active);
-                slotPaint[i].color=st.Mana>=equipped.spec.cost?Color.white:new Color(.44f,.43f,.42f);
-                slotRoots[i].anchoredPosition=new Vector2((i-3.5f)*61f-33f,active?64:59);
-                slotRoots[i].localScale=Vector3.one*(active?1.09f:1);
-                slotKeys[i].color=active?Color.Lerp(gold,equipped.Color,.27f):new Color(.82f,.76f,.65f);
-                slotCooldown[i].gameObject.SetActive(until>.12f);
-                int ticks=until<=.12f?-1:until>=1?1000+Mathf.CeilToInt(until):Mathf.RoundToInt(until*10);
-                if(shownCooldown[i]!=ticks){shownCooldown[i]=ticks;if(ticks>=0)slotCooldown[i].text=until>=1?Mathf.CeilToInt(until).ToString():until.ToString("0.0");}
+            bool anomaly=session.ChaosActive;
+            PresentAnomaly(anomaly);
+            if(anomaly){
+                string equipment=session.ChaosEquipmentName;
+                if(string.IsNullOrEmpty(equipment))equipment="EQUIPAMENTO TEMPORÁRIO";
+                float remaining=Mathf.Max(0,session.ChaosAttackRemaining);
+                int ticks=Mathf.CeilToInt(remaining*10),charge=Mathf.FloorToInt(session.ChaosCharge);
+                bool stunned=st.Stun>0,readyAttack=st.Alive&&!stunned&&remaining<=0;
+                if(shownChaosEquipment!=equipment||shownAlive!=st.Alive||shownChaosAttackTime!=ticks||shownChaosCharge!=charge||shownChaosStun!=stunned){
+                    shownChaosEquipment=equipment;shownAlive=st.Alive;shownChaosAttackTime=ticks;shownChaosCharge=charge;shownChaosStun=stunned;
+                    var accent=new Color(.76f,.92f,.99f);
+                    spellText.text=st.Alive?equipment:"RESPAWN EM BREVE";
+                    spellText.color=st.Alive?accent:paper;
+                    spellMeta.text=!st.Alive?"":stunned?$"CARGA {charge}/100  ·  AÇÃO INTERROMPIDA":
+                        ticks>0?$"CARGA {charge}/100  ·  RECARGA {ticks*.1f:0.0}s":$"CARGA {charge}/100  ·  MOUSE ATACAR  ·  I INSPECIONAR";
+                }
+                crossHair.State(1,1,new Color(.72f,.88f,.98f),readyAttack);
+                crossHair.gameObject.SetActive(st.Alive);
+            }else{
+                var s=session.SelectedSpell;float rem=st.Remaining(s.spec.id,session.Clock);
+                var rejection=st.CanCast(s.spec,session.Clock);
+                spellText.text=st.Alive?s.spec.name:"RESPAWN EM BREVE";
+                spellText.color=st.Alive?Color.Lerp(new Color(.98f,.90f,.73f),s.Color,.21f):paper;
+                int metaTime=rem>.06f?Mathf.RoundToInt(rem*10):-1;
+                if(shownMetaSpell!=s||shownAlive!=st.Alive||shownRejection!=rejection||shownMetaTime!=metaTime){
+                    shownMetaSpell=s;shownAlive=st.Alive;shownRejection=rejection;shownMetaTime=metaTime;
+                    spellMeta.text=!st.Alive?"":rejection==CastRejection.Mana?$"{s.spec.cost:0} MANA  ·  INSUFICIENTE":
+                        rem>.06f?$"{s.spec.cost:0} MANA  ·  {rem:0.0}s":rejection==CastRejection.Stunned?"CONJURAÇÃO INTERROMPIDA":
+                        rejection==CastRejection.Recovery?$"{s.spec.cost:0} MANA  ·  RECUPERAÇÃO":$"{s.spec.cost:0} MANA  ·  PRONTO";
+                }
+                crossHair.State(1,1,s.Color,rejection==CastRejection.None);crossHair.gameObject.SetActive(st.Alive);
+                for(int i=0;i<8;i++){
+                    var equipped=data.Spell(a.Loadout[i]);float until=st.Remaining(equipped.spec.id,session.Clock);
+                    cooldown[i].fillAmount=Mathf.Clamp01(until/equipped.spec.cooldown);
+                    bool active=i==session.Selected;
+                    slotFrame[i].State(1,1,equipped.Color,active);
+                    slotPaint[i].color=st.Mana>=equipped.spec.cost?Color.white:new Color(.44f,.43f,.42f);
+                    slotRoots[i].anchoredPosition=new Vector2((i-3.5f)*61f-33f,active?64:59);
+                    slotRoots[i].localScale=Vector3.one*(active?1.09f:1);
+                    slotKeys[i].color=active?Color.Lerp(gold,equipped.Color,.27f):new Color(.82f,.76f,.65f);
+                    slotCooldown[i].gameObject.SetActive(until>.12f);
+                    int ticks=until<=.12f?-1:until>=1?1000+Mathf.CeilToInt(until):Mathf.RoundToInt(until*10);
+                    if(shownCooldown[i]!=ticks){shownCooldown[i]=ticks;if(ticks>=0)slotCooldown[i].text=until>=1?Mathf.CeilToInt(until).ToString():until.ToString("0.0");}
+                }
             }
             string activeRitual=session.ActiveRitual;bool ready=st.RitualCharge>=data.combat.ultimateKills&&!st.RitualUsed;
             string ritualId=!string.IsNullOrEmpty(activeRitual)?activeRitual:a.RitualId;

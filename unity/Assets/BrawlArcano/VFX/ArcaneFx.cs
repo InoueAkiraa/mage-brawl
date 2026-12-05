@@ -171,6 +171,114 @@ namespace BrawlArcano.VFX {
                 ps.Emit(new ParticleSystem.EmitParams{position=start,velocity=dir*speed,startColor=tint},1);
             }
         }
+        /// <summary>Short, abstract holographic lines for the optional
+        /// optical minigame. No smoke, bullets, real weapon audio, physics,
+        /// recoil simulation, or elemental residue. Geometry is truncated
+        /// at the authoritative contact rather than extending through walls.</summary>
+        public void ChaosAttack(Vector3 origin,Vector3 direction,Vector3 end,bool blade,bool touched){
+            PlayChaosCue(blade,origin);
+            chaosAttacks.RemoveAll(g=>!g);if(chaosAttacks.Count>=12)return;
+            var g=new GameObject(blade?"Chaos optical crescent":"Chaos prismatic pulse");g.transform.SetParent(transform,false);
+            Color light=blade?new Color(1.38f,.62f,1.48f,.92f):new Color(.22f,1.35f,1.56f,.90f);
+            Color rim=new Color(light.r,light.g,light.b,.32f);
+            Vector3 d=direction.normalized,side=Vector3.Cross(Vector3.up,d).normalized;
+            if(side.sqrMagnitude<.001f)side=Vector3.right;
+            Vector3 up=Vector3.Cross(d,side).normalized;
+            float length=Vector3.Distance(origin,end);
+            if(blade){
+                float reach=Mathf.Clamp(length,.14f,ChaosCombatReach());
+                Vector3[] arc=new Vector3[19],edge=new Vector3[19];
+                for(int i=0;i<arc.Length;i++){
+                    float a=Mathf.Lerp(-54,54,i/(float)(arc.Length-1))*Mathf.Deg2Rad;
+                    Vector3 radial=d*Mathf.Cos(a)+side*Mathf.Sin(a);
+                    float lift=.10f*Mathf.Sin(a*1.8f);
+                    arc[i]=origin+radial*reach+up*lift;
+                    edge[i]=origin+radial*(reach*.83f)+up*(lift-.08f);
+                }
+                ChaosLine(g.transform,arc,light,.072f,false);
+                ChaosLine(g.transform,edge,rim,.22f,false);
+            }else{
+                Vector3 from=origin+d*Mathf.Min(.68f,length*.17f)+side*.12f;
+                ChaosLine(g.transform,new[]{from,end},light,.068f,false);
+                ChaosLine(g.transform,new[]{from,end},rim,.14f,false);
+                int loops=BrawlArcano.Gameplay.GraphicsQuality.CosmeticCount(3,2);
+                for(int n=0;n<loops;n++){
+                    Vector3 c=Vector3.Lerp(from,end,(n+1)/(float)(loops+2));
+                    Vector3[] ring=new Vector3[6];float r=.105f+.037f*n;
+                    for(int i=0;i<ring.Length;i++){
+                        float a=i*2*Mathf.PI/ring.Length+n*.23f;
+                        ring[i]=c+side*(r*Mathf.Cos(a))+up*(r*Mathf.Sin(a));
+                    }
+                    ChaosLine(g.transform,ring,light,.024f,true);
+                }
+            }
+            if(touched){
+                // A simple six-sided contact annunciator, distinct from the
+                // arena's elemental impact glyphs and damage-bearing zones.
+                Vector3[] ring=new Vector3[6];float radius=blade?.36f:.24f;
+                for(int i=0;i<ring.Length;i++){
+                    float a=i*2*Mathf.PI/ring.Length;
+                    ring[i]=end-d*.015f+side*(radius*Mathf.Cos(a))+up*(radius*Mathf.Sin(a));
+                }
+                ChaosLine(g.transform,ring,new Color(1.2f,1.3f,1.4f,.82f),.042f,true);
+            }
+            var fade=g.AddComponent<FxEnvelope>();fade.life=blade?.36f:.28f;fade.startScale=fade.endScale=1;chaosAttacks.Add(g);
+        }
+        static float ChaosCombatReach()=>BrawlArcano.Magic.ChaosCombat.BladeReach;
+        void ChaosLine(Transform parent,Vector3[] points,Color color,float width,bool loop){
+            var node=new GameObject("Holographic contour");node.transform.SetParent(parent,false);
+            var l=node.AddComponent<LineRenderer>();l.sharedMaterial=rings;l.useWorldSpace=true;l.loop=loop;
+            l.positionCount=points.Length;l.SetPositions(points);l.startColor=l.endColor=color;l.widthMultiplier=width;
+            l.numCapVertices=2;l.shadowCastingMode=ShadowCastingMode.Off;
+        }
+        readonly List<GameObject> chaosAttacks=new List<GameObject>();
+        AudioClip chaosPulseCue,chaosCrescentCue;
+        // Two short original electronic motifs, not weapon recordings.
+        // Allocate once on active-event entry, reuse the existing spatial
+        // voice pool, stop/destroy only these owned clips on interruption.
+        public void BeginChaosAttacks(){
+            if(!chaosPulseCue)chaosPulseCue=SynthChaosCue(false);
+            if(!chaosCrescentCue)chaosCrescentCue=SynthChaosCue(true);
+        }
+        static AudioClip SynthChaosCue(bool blade){
+            const int rate=22050;float duration=blade?.34f:.27f;
+            int count=Mathf.RoundToInt(duration*rate);float[] samples=new float[count];
+            float phase=0,smoothed=0,peak=.001f;uint rng=blade?0x72db3823u:0x7162dd41u;
+            for(int i=0;i<count;i++){
+                float t=i/(float)rate,u=t/duration;
+                unchecked{rng^=rng<<13;rng^=rng>>17;rng^=rng<<5;}
+                float noise=(rng&65535)/32767.5f-1;
+                smoothed=Mathf.Lerp(smoothed,noise,.19f);
+                float frequency=blade?Mathf.Lerp(220,690,Mathf.Sin(Mathf.PI*u)):
+                    Mathf.Lerp(890,330,u)+42*Mathf.Sin(u*12);
+                phase+=2*Mathf.PI*frequency/rate;
+                // Pulse: tiny descending synthesized two-note confirmation.
+                // Crescent: air-light bell glissando with a soft noise ribbon.
+                float tone=blade?(.52f*Mathf.Sin(phase)+.23f*Mathf.Sin(phase*1.512f)+.22f*(noise-smoothed)*Mathf.Sin(Mathf.PI*u)):
+                    (.63f*Mathf.Sin(phase)+.21f*Mathf.Sin(phase*2.01f)+.12f*Mathf.Sin(phase*1.335f)*Mathf.Exp(-t*7));
+                float env=Mathf.Min(1,t*(blade?36:85))*Mathf.Pow(Mathf.Clamp01(1-u),1.45f);
+                samples[i]=tone*env;peak=Mathf.Max(peak,Mathf.Abs(samples[i]));
+            }
+            for(int i=0;i<count;i++)samples[i]*=.62f/peak;
+            var clip=AudioClip.Create(blade?"Original optical crescent cue":"Original prism pulse cue",count,1,rate,false);
+            clip.SetData(samples,0);return clip;
+        }
+        void PlayChaosCue(bool blade,Vector3 origin){
+            var clip=blade?chaosCrescentCue:chaosPulseCue;
+            if(!clip||voices==null||voices.Length==0)return;
+            var voice=voices[nextVoice++%voices.Length];
+            voice.Stop();voice.transform.position=origin;voice.clip=clip;voice.volume=blade?.45f:.40f;voice.Play();
+        }
+        public void ClearChaosAttacks(){
+            foreach(var g in chaosAttacks)if(g){g.SetActive(false);Destroy(g);}chaosAttacks.Clear();
+            if(voices!=null)foreach(var voice in voices)
+                if(voice&&((chaosPulseCue&&voice.clip==chaosPulseCue)||(chaosCrescentCue&&voice.clip==chaosCrescentCue))){
+                    voice.Stop();voice.clip=null;
+                }
+            if(chaosPulseCue)Destroy(chaosPulseCue);
+            if(chaosCrescentCue)Destroy(chaosCrescentCue);
+            chaosPulseCue=chaosCrescentCue=null;
+        }
         public GameObject ZoneAt(SpellAsset spell,Vector3 point,float radius){
             var g=RingAt(transform,point+Vector3.up*.018f,radius,spell.Color,0,.035f);
             var zone=visuals.BuildZone(g.transform,spell,radius);
@@ -218,13 +326,13 @@ namespace BrawlArcano.VFX {
         }
         void Update()=>residue?.Tick(Time.deltaTime);
         public void ResetEffects(){
-            residue?.Clear();
+            ClearChaosAttacks();residue?.Clear();
             foreach(var g in retiredShots)if(g)Destroy(g);retiredShots.Clear();
             foreach(var p in pool)p.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
             foreach(var d in debris)if(d)Destroy(d);debris.Clear();
             foreach(var g in signatures)if(g)Destroy(g);signatures.Clear();foreach(var g in casts)if(g)Destroy(g);casts.Clear();
             if(voices!=null)foreach(var v in voices)v.Stop();
         }
-        void OnDestroy(){residue?.Clear();visuals?.Dispose();foreach(var m in elementParticles.Values)Destroy(m);}
+        void OnDestroy(){ClearChaosAttacks();residue?.Clear();visuals?.Dispose();foreach(var m in elementParticles.Values)Destroy(m);}
     }
 }

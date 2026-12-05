@@ -20,9 +20,9 @@ namespace BrawlArcano.Gameplay {
         public int VisibleObjects=>visual?.VisibleObjects??0;
         public int MeshTriangles=>visual?.MeshTriangles??0;
         public int EventsStarted=>schedule.EventsStarted;
-        public LiveEventDirector(ArenaRuntime arena,ArtCatalog art,MapAtmosphere atmosphere,int seed,IReadOnlyList<ArcaneActor> actors,ArcaneCamera camera){
+        public LiveEventDirector(ArenaRuntime arena,ArtCatalog art,MapAtmosphere atmosphere,int seed,IReadOnlyList<ArcaneActor> actors,ArcaneCamera camera,bool chaos=false){
             this.arena=arena;this.art=art;this.atmosphere=atmosphere;this.actors=actors;this.camera=camera;
-            schedule=new LiveEventSchedule(arena.Spec.id,seed);
+            schedule=new LiveEventSchedule(arena.Spec.id,seed,chaos:chaos);
         }
         public void Tick(float now,float remaining,bool ritualPending,bool automatic){
             var frame=schedule.Tick(now,remaining,ritualPending||atmosphere.ActiveWeather!="",automatic);
@@ -40,7 +40,8 @@ namespace BrawlArcano.Gameplay {
                 try{
                     // Future arenas append specialized factories here;
                     // registering a design alone cannot enter the schedule.
-                    if(frame.Spec.Arena=="sky")visual=new SkyLiveEventVisual(frame,arena,art);
+                    if(frame.Spec.Id=="chaos_relics")visual=new CitadelLiveEventVisual(frame,arena,art,actors,camera);
+                    else if(frame.Spec.Arena=="sky")visual=new SkyLiveEventVisual(frame,arena,art);
                     else if(frame.Spec.Arena=="island")visual=new CitadelLiveEventVisual(frame,arena,art,actors,camera);
                     else if(frame.Spec.Arena=="glacier")visual=new GlacierLiveEventVisual(frame,arena,art);
                     else if(frame.Spec.Arena=="volcano")visual=new VolcanoLiveEventVisual(frame,arena,art);

@@ -41,13 +41,18 @@ namespace BrawlArcano.Core {
             new LiveEventSpec("sanctuary_resonance","traps","RESSONÂNCIA DOS OITO ALTARES","O santuário começa a cantar em oito cores","Luzes elementais · regras intactas",3.8f,13f,4f,1f,1f),
             new LiveEventSpec("sanctuary_mirror_moon","traps","LUA ESPELHADA","Do outro lado do céu surge um reflexo","Miragem lunar · nenhuma inversão de controle",4f,14f,4f,1f,1f)
         };
+        // This additional phenomenon is opt-in, experimental and map-
+        // independent. It does not change the 18 canonical local events.
+        static readonly LiveEventSpec chaosRelics=new LiveEventSpec("chaos_relics","*","CURTO-CIRCUITO DA REALIDADE",
+            "Os equipamentos vão mudar; prepare-se","MOUSE · Atacar  |  I · Inspecionar",3.5f,18f,3.5f);
         public static LiveEventSpec Find(string id){
             foreach(var s in implemented)if(s.Id==id)return s;
-            return null;
+            return id==chaosRelics.Id?chaosRelics:null;
         }
-        public static LiveEventSpec[] ForArena(string arena){
-            var result=new List<LiveEventSpec>(3);
+        public static LiveEventSpec[] ForArena(string arena,bool chaos=false){
+            var result=new List<LiveEventSpec>(chaos?4:3);
             foreach(var s in implemented)if(s.Arena==arena)result.Add(s);
+            if(chaos&&result.Count>0)result.Add(chaosRelics);
             return result.ToArray();
         }
     }
@@ -84,6 +89,7 @@ namespace BrawlArcano.Core {
     public sealed class LiveEventSchedule {
         readonly LiveEventSpec[] order;
         readonly string arena;
+        readonly bool chaos;
         uint rng;
         int index;
         float start,next;
@@ -92,8 +98,9 @@ namespace BrawlArcano.Core {
         LiveEventSpec active;
         public float NextTime=>next;
         public int EventsStarted{get;private set;}
-        public LiveEventSchedule(string arena,int seed,float now=0){
-            this.arena=arena;order=LiveEventCatalog.ForArena(arena);
+        public LiveEventSchedule(string arena,int seed,float now=0,bool chaos=false){
+            this.arena=arena;order=LiveEventCatalog.ForArena(arena,chaos);
+            this.chaos=Array.Exists(order,s=>s.Arena=="*");
             rng=unchecked((uint)seed)^0x9e3779b9u;if(rng==0)rng=1;
             for(int i=order.Length-1;i>0;i--){int j=(int)(Next()%(uint)(i+1));var t=order[i];order[i]=order[j];order[j]=t;}
             next=now+30+(Next()%11);
@@ -108,7 +115,8 @@ namespace BrawlArcano.Core {
         // review mode, not a player input binding.
         public bool TryStart(string id,float now,float remaining,bool blocked){
             var spec=LiveEventCatalog.Find(id);
-            if(active!=null||blocked||spec==null||spec.Arena!=arena||remaining<spec.Total+2)return false;
+            if(active!=null||blocked||spec==null||
+                (spec.Arena=="*"? !chaos : spec.Arena!=arena)||remaining<spec.Total+2)return false;
             Begin(spec,now);return true;
         }
         public LiveEventFrame Tick(float now,float remaining,bool blocked,bool automatic){

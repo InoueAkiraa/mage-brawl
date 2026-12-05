@@ -362,6 +362,36 @@ public sealed class TrainingSmoke {
         Assert.That(indexedChecks,Is.LessThan(linearChecks/3));
         Debug.Log($"BRAWL SPATIAL PARITY {indexedChecks} indexed vs {linearChecks} linear candidate checks");
     }
+    [UnityTest] public IEnumerator AlpineAndSanctuaryContextIsSceneryNotNewAuthority(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();
+        s.graphics.Apply(GraphicsTier.High,false);
+        Assert.That(s.SelectArena("glacier"),Is.True);yield return null;
+        var mountainRoots=s.Arena.GetComponentsInChildren<Transform>(true).Where(t=>t.name.StartsWith("Biome · glacier_massif_")).ToArray();
+        Assert.That(mountainRoots.Length,Is.EqualTo(10));
+        var near=mountainRoots.Where(t=>!t.name.StartsWith("Biome · glacier_massif_low_")).ToArray();
+        var far=mountainRoots.Where(t=>t.name.StartsWith("Biome · glacier_massif_low_")).ToArray();
+        Assert.That(near.Length,Is.EqualTo(5));Assert.That(far.Length,Is.EqualTo(5));
+        Assert.That(mountainRoots.All(t=>t.GetComponentsInChildren<Collider>(true).Length==0),Is.True);
+        Assert.That(near.All(t=>new Vector2(t.position.x,t.position.z).magnitude>60),Is.True);
+        Assert.That(far.All(t=>new Vector2(t.position.x,t.position.z).magnitude>100),Is.True);
+        var heights=near.Select(t=>t.GetComponentInChildren<MeshRenderer>(true).bounds.max.y).ToArray();
+        Assert.That(heights.Max()-heights.Min(),Is.GreaterThan(10));
+        var alpine=near[0].GetComponentInChildren<MeshRenderer>(true).sharedMaterial;
+        Assert.That(alpine.HasProperty("_RockNormal")&&alpine.HasProperty("_RockSurface"),Is.True);
+        Assert.That(alpine.GetTexture("_RockNormal"),Is.Not.Null);Assert.That(alpine.GetTexture("_RockSurface"),Is.Not.Null);
+        Assert.That(s.SelectArena("traps"),Is.True);yield return null;
+        var districts=s.Arena.GetComponentsInChildren<Transform>(true).Where(t=>t.name=="Distant Sanctuary district • no gameplay collision").ToArray();
+        Assert.That(districts.Length,Is.EqualTo(4));
+        Assert.That(districts.All(t=>t.GetComponentsInChildren<Collider>(true).Length==0),Is.True);
+        Assert.That(districts.All(t=>t.GetComponentsInChildren<Light>(true).Length==0),Is.True);
+        Assert.That(districts.SelectMany(t=>t.GetComponentsInChildren<Renderer>(true)).All(r=>r.shadowCastingMode==ShadowCastingMode.Off),Is.True);
+        var roots=districts.SelectMany(t=>t.GetComponentsInChildren<Transform>(true)).ToArray();
+        Assert.That(roots.Count(t=>t.name.StartsWith("Biome · sanctuary_cloister_")),Is.EqualTo(12));
+        Assert.That(roots.Count(t=>t.name.StartsWith("Biome · sanctuary_gothic_vault")),Is.EqualTo(2));
+        Assert.That(roots.Count(t=>t.name.StartsWith("Biome · hero_sanctuary_pier")),Is.EqualTo(4));
+        Assert.That(districts.All(t=>new Vector2(t.position.x,t.position.z).magnitude>50),Is.True);
+    }
     [UnityTest] public IEnumerator RealSceneryLodRestoresFullMeshWithoutAuthorityChanges(){
         yield return SceneManager.LoadSceneAsync("Training");yield return null;
         var session=Object.FindAnyObjectByType<TrainingSession>();

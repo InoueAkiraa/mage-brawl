@@ -4,6 +4,7 @@ using UnityEngine;
 namespace BrawlArcano.Player {
     /// <summary>Actual, named FBX pivots for the floating crystal, forged orbits,
     /// grip, sleeve and pendant. Accepted casts feed only the visual mechanism.</summary>
+    public enum ArtifactPresentation { Classic, Modern, Emitter, Blade }
     public sealed class StaffRelic:MonoBehaviour {
         Transform core,orbitA,orbitB,pendant,palm,sleeve,thumb;
         Transform[] digits;
@@ -17,7 +18,8 @@ namespace BrawlArcano.Player {
         public float Pulse=>pulse;
         public Transform CrystalPivot=>core;
         public string FestivalArtifact{get;private set;}="";
-        public void SetFestivalArtifact(string name){FestivalArtifact=name??"";}
+        public ArtifactPresentation Presentation{get;private set;}
+        public void SetFestivalArtifact(string name,ArtifactPresentation presentation=ArtifactPresentation.Classic){FestivalArtifact=name??"";Presentation=presentation;}
         public float GripWeight=>grip;
         public Color ElementColor=>current;
         public bool HasMechanism=>core&&orbitA&&orbitB&&pendant;

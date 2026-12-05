@@ -119,15 +119,27 @@ namespace BrawlArcano.World {
             // Bright blue ice walls below the floes, not new collision.
             MeshObject("Deep frozen gorge",backdrop,new Vector3(0,spec.theme.belowY-5.2f,0),Disk(save,"glacier_gorge",145),new[]{"GlacierGorge"},0,false);
             MeshObject("Fractured basin below the gorge",backdrop,new Vector3(0,spec.theme.belowY-3.1f,0),GlacialBasin(save),new[]{"GlacierDeepIce"},0,false);
-            // Real SRTM relief in two resolutions, with intentional overlap of
-            // the distant ridges. All scenery is beyond the arena floor.
+            // Five detailed foreground mountain walls, five broader distant
+            // snow-capped ranges. Intentional separate contours and valleys
+            // replace the regular sawtooth ring without adding assets or
+            // triangles. Each tapered DEM cut sinks into the low gorge.
+            // The west/northwest valley (~2.92rad) remains clear in front of
+            // the distant range for the rising titan live event.
+            var ridgeAngles=new[]{.05f,.70f,1.45f,1.94f,2.28f,2.95f,3.68f,4.40f,5.08f,5.75f};
+            var ridgeRadius=new[]{72f,115f,73f,129f,82f,135f,80f,119f,70f,132f};
+            var ridgeWidth=new[]{87f,130f,77f,146f,90f,149f,78f,132f,88f,144f};
+            var ridgeHeight=new[]{56f,96f,72f,108f,48f,106f,46f,91f,63f,105f};
+            var ridgeDepth=new[]{42f,66f,46f,70f,49f,77f,42f,71f,47f,75f};
             for(int i=0;i<10;i++){
-                float a=(i+.18f)*Mathf.PI*2/10+Rand(-.075f,.075f),r=i%2==0?Rand(65,79):Rand(98,120);
-                var p=new Vector3(Mathf.Cos(a)*r,-22+Rand(-3,3),Mathf.Sin(a)*r);
-                float width=i%2==0?Rand(72,88):Rand(96,125);
-                Place((i%2==0?"glacier_massif_":"glacier_massif_low_")+(1+i%3),
-                    backdrop,p,new Vector3(width,i%2==0?Rand(53,66):Rand(59,82),i%2==0?Rand(37,53):Rand(53,73)),
-                    90-a*Mathf.Rad2Deg+Rand(-9,9));
+                bool near=i%2==0;
+                // Preserve seven random draws per placement, hence the
+                // exact procedural positions of the independent serac/ice
+                // dressing later in this method.
+                float a=ridgeAngles[i]+Rand(-.026f,.026f),r=ridgeRadius[i]+Rand(-2f,2f);
+                var p=new Vector3(Mathf.Cos(a)*r,(near?-28f:-31f)+Rand(-2,2),Mathf.Sin(a)*r);
+                float width=ridgeWidth[i]+Rand(-3f,3f);
+                Place((near?"glacier_massif_":"glacier_massif_low_")+(1+i%3),backdrop,p,
+                    new Vector3(width,ridgeHeight[i]+Rand(-3f,3f),ridgeDepth[i]+Rand(-2f,2f)),90-a*Mathf.Rad2Deg+Rand(-5,5));
             }
             // Irregular blue glacial headwalls below and behind the outer
             // floes, with tall serrated silhouettes and real snow mantles.
@@ -520,17 +532,59 @@ namespace BrawlArcano.World {
             var mc=moon.GetComponent<Collider>();mc.enabled=false;UnityEngine.Object.DestroyImmediate(mc);
             var mr=moon.GetComponent<Renderer>();mr.sharedMaterial=art.Material("SanctuaryMoon");mr.shadowCastingMode=ShadowCastingMode.Off;
             var mountain=Mountain(save,"sanctuary_mountain",false);
-            // Broken towers silhouette the ancient city; rugged hills are
-            // pushed into a secondary depth layer behind the architecture.
-            for(int i=0;i<14;i++){
-                float a=i*Mathf.PI*2/14+.28f;float r=Rand(47,64);
-                var p=new Vector3(Mathf.Cos(a)*r,Rand(-8,-2),Mathf.Sin(a)*r);
-                Place("sanctuary_cloister_"+(i%2+1),backdrop,p,new Vector3(Rand(11,16),Rand(15,22),Rand(4.5f,6.5f)),90-a*Mathf.Rad2Deg);
-            }
+            // Four authored districts replace the uniform ring of fourteen
+            // isolated towers. Keep the existing hill placement/seed sequence
+            // unchanged (the old tower loop consumed five samples per tower).
+            SanctuaryDistricts(backdrop);
+            for(int i=0;i<14*5;i++)rng.NextDouble();
             for(int i=0;i<9;i++){
                 float a=i*Mathf.PI*2/9+.13f;float r=Rand(76,102);var p=new Vector3(Mathf.Cos(a)*r,-14,Mathf.Sin(a)*r);
                 var hill=MeshObject("Remote slate escarpment",backdrop,p,mountain,new[]{"SanctuaryRock","SanctuaryMasonry","SanctuaryRecess"},Rand(0,360),false);
                 hill.transform.localScale=new Vector3(Rand(30,44),Rand(21,31),Rand(26,39));
+            }
+        }
+        void SanctuaryDistricts(Transform backdrop){
+            // The precinct is a distant ruined city, not walkable cover.
+            // Each skyline group has a solid slate mass from below killY,
+            // two near silhouettes of different widths, and a taller rear keep.
+            // The north pair deliberately leaves an open optical corridor for
+            // both the actual moon and the reflected event's secondary phase.
+            for(int q=0;q<4;q++){
+                int side=q%2==0?-1:1;
+                bool north=q<2;
+                float azimuth=north?(side<0?225:315):(side<0?135:45);
+                float yaw=90-azimuth;
+                int variant=1+(q%2);
+                float foundationX=north?56:42,foundationZ=north?-54:49;
+                var group=Group("Distant Sanctuary district • no gameplay collision",backdrop,new Vector3(side*foundationX,0,foundationZ));
+                Place("sanctuary_escarpment_"+variant,group.transform,new Vector3(side*foundationX,-36,foundationZ),
+                    north?new Vector3(46,25,65):new Vector3(45,25,55),0);
+                // The plinth top is at -11m. Bury every block base slightly
+                // in it; no new platform/collider or unsupported facade.
+                var front=north?new Vector3(side*55,-11.5f,-49):new Vector3(side*31,-11.5f,46);
+                var shoulder=north?new Vector3(side*65,-11.5f,-37):new Vector3(side*45,-11.5f,35);
+                var rear=north?new Vector3(side*56,-11.5f,-70):new Vector3(side*49,-11.5f,65);
+                Place("sanctuary_cloister_"+variant,group.transform,front,
+                    new Vector3(14.2f,north?(side<0?35:32):27,8.2f),yaw+side*6);
+                Place("sanctuary_cloister_"+(3-variant),group.transform,shoulder,
+                    new Vector3(17.2f,north?25:23,9.2f),yaw-side*7);
+                Place("sanctuary_cloister_"+variant,group.transform,rear,
+                    new Vector3(12.6f,north?(side<0?40:43):35,8.5f),yaw+side*3);
+
+                // Only the open northern shoulders have a high arcade.
+                // Its two dedicated, plinth-rooted piers actually intersect
+                // the springings; never fake an unsupported floating bridge.
+                if(north){
+                    var center=new Vector3(side*59,-11.5f,-55);
+                    var tangent=new Vector3(side*.7071068f,0,.7071068f);
+                    float archYaw=-Mathf.Atan2(tangent.z,tangent.x)*Mathf.Rad2Deg;
+                    const float pierHeight=21;
+                    for(int sign=-1;sign<=1;sign+=2)
+                        Place("hero_sanctuary_pier",group.transform,center+tangent*(sign*6.1f),
+                            new Vector3(2.65f,pierHeight,2.65f),archYaw);
+                    Place("sanctuary_gothic_vault",group.transform,center+Vector3.up*(pierHeight-.15f),
+                        new Vector3(13.9f,8,3.1f),archYaw);
+                }
             }
         }
         public void Build(Transform backdrop){if(spec.id=="glacier")Glacier(backdrop);else if(spec.id=="volcano")Volcano(backdrop);else Sanctuary(backdrop);}

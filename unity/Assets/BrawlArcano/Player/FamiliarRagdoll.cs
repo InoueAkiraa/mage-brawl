@@ -11,6 +11,19 @@ namespace BrawlArcano.Player {
             live.RemoveAll(x=>!x);if(live.Count>=8){Object.Destroy(live[0]);live.RemoveAt(0);}
             var clone=Object.Instantiate(actor.visual.gameObject,actor.visual.position,actor.visual.rotation);
             clone.name="Familiar • ragdoll";clone.transform.localScale=actor.visual.lossyScale;live.Add(clone);
+            // Temporary artifact meshes belong to the event, not to a
+            // corpse that can outlive its event lease. Clone only permanent
+            // visual presentation, without touching the living actor.
+            if(actor.staffRelic&&!string.IsNullOrEmpty(actor.staffRelic.FestivalArtifact)){
+                foreach(var t in clone.GetComponentsInChildren<Transform>(true))
+                    if(t.name.StartsWith("Anomalia • ",System.StringComparison.Ordinal)||t.name.StartsWith("Feira • ",System.StringComparison.Ordinal)){
+                        t.gameObject.SetActive(false);t.SetParent(null,false);Object.Destroy(t.gameObject);
+                    }
+                foreach(var r in clone.GetComponentsInChildren<Renderer>(true))
+                    if(r.name=="KeeperSceptre"||r.name=="StaffOrbitA"||r.name=="StaffOrbitB"||r.name=="StaffPendant")r.forceRenderingOff=false;
+                var relic=clone.GetComponentInChildren<StaffRelic>(true);
+                if(relic)relic.SetFestivalArtifact("");
+            }
             var bones=new Dictionary<string,Transform>();
             foreach(var t in clone.GetComponentsInChildren<Transform>(true)){t.gameObject.layer=2;if(!bones.ContainsKey(t.name))bones[t.name]=t;}
             foreach(var r in clone.GetComponentsInChildren<Renderer>())r.shadowCastingMode=ShadowCastingMode.On;

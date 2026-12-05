@@ -12,7 +12,7 @@ namespace BrawlArcano.Player {
         readonly LookDynamics look=new LookDynamics();
         readonly ViewmodelMotion motion=new ViewmodelMotion();
         float phase,trauma,kick,gait,eyeY,lastGround,groundBlend,airLanding,inspectAge=3,inspectSpan=1.45f;
-        bool modernInspect;
+        ArtifactPresentation inspectStyle;
         Vector3 staffRest,lastFeet,eyeXZ;
         bool eyeInitialized;
         public StaffRelic Relic=>relic;
@@ -27,8 +27,9 @@ namespace BrawlArcano.Player {
         // weapon animation. No movement, aiming or cast command is blocked.
         public bool TryInspectArtifact(){
             if(!actor||!actor.State.Alive||actor.Dashing||!relic||string.IsNullOrEmpty(relic.FestivalArtifact))return false;
-            modernInspect=System.Array.IndexOf(BrawlArcano.VFX.FestivalRelicMesh.Names,relic.FestivalArtifact)>=4;
-            inspectSpan=modernInspect?2.05f:1.45f;inspectAge=0;return true;
+            inspectStyle=relic.Presentation;
+            inspectSpan=inspectStyle==ArtifactPresentation.Blade?2.25f:inspectStyle==ArtifactPresentation.Classic?1.45f:2.05f;
+            inspectAge=0;return true;
         }
         public void CancelInspect()=>inspectAge=3;
         public void Initialize(ArcaneActor a,ArtCatalog art){
@@ -80,6 +81,13 @@ namespace BrawlArcano.Player {
         public Vector3 FlatForward=>Quaternion.Euler(0,look.Yaw,0)*Vector3.forward;
         public Vector3 FlatRight=>Quaternion.Euler(0,look.Yaw,0)*Vector3.right;
         public void SelectStaff(Color color)=>relic?.Select(color);
+        public void ConfirmChaosAttack(bool blade){
+            CancelInspect();motion.EquipmentAttack(blade);
+            // Graphic energy response only: no simulation of a real weapon
+            // or copied attack/inspection choreography.
+            kick=blade?.18f:.48f;trauma=Mathf.Clamp01(trauma+(blade?.11f:.14f));
+            relic?.Cast(blade?new Color(.71f,.84f,.95f):new Color(1,.71f,.32f));
+        }
         public void ConfirmCast(SpellAsset spell){
             if(!spell)return;
             CancelInspect();motion.Cast(spell.spec);kick=Mathf.Clamp(.58f+spell.spec.cost*.013f,.65f,1);
@@ -128,10 +136,23 @@ namespace BrawlArcano.Player {
                     // The modern artifact is brought inward and turned to
                     // reveal optical/mechanical details. Original, distinct
                     // two-second inspect; hand and crystal share the mount.
-                    var inspectOffset=modernInspect?new Vector3(-.225f,.105f,-.025f):new Vector3(-.095f,.045f,-.035f);
-                    var inspectAngles=modernInspect?new Vector3(-18,104,-27):new Vector3(-12,31,-12);
-                    staff.localPosition=Vector3.Lerp(staff.localPosition,staffRest+frame.Offset+inspectOffset*inspect,1-Mathf.Exp(-24*dt));
-                    staff.localRotation=Quaternion.Slerp(staff.localRotation,Quaternion.Euler(new Vector3(12,-10,-19)+frame.Euler+inspectAngles*inspect),1-Mathf.Exp(-25*dt));
+                    var inspectOffset=inspectStyle switch {
+                        ArtifactPresentation.Blade=>new Vector3(-.24f,.015f,.13f),
+                        ArtifactPresentation.Emitter=>new Vector3(-.20f,.075f,.015f),
+                        ArtifactPresentation.Modern=>new Vector3(-.225f,.105f,-.025f),
+                        _=>new Vector3(-.095f,.045f,-.035f)};
+                    var inspectAngles=inspectStyle switch {
+                        ArtifactPresentation.Blade=>new Vector3(24,-82,53),
+                        ArtifactPresentation.Emitter=>new Vector3(-9,89,-39),
+                        ArtifactPresentation.Modern=>new Vector3(-18,104,-27),
+                        _=>new Vector3(-12,31,-12)};
+                    if(inspectStyle==ArtifactPresentation.Blade)inspectAngles+=new Vector3(0,16,-13)*Mathf.Sin(Mathf.PI*2*inspectAge/inspectSpan)*inspect;
+                    // The longer fictional blade tilts away from the center
+                    // of the view even at rest. The hand, grip and mesh share
+                    // a single mount; no broken fingers or detached equipment.
+                    var chaosRest=relic?.Presentation==ArtifactPresentation.Blade?new Vector3(.055f,-.105f,.075f):Vector3.zero;
+                    staff.localPosition=Vector3.Lerp(staff.localPosition,staffRest+chaosRest+frame.Offset+inspectOffset*inspect,1-Mathf.Exp(-24*dt));
+                    staff.localRotation=Quaternion.Slerp(staff.localRotation,Quaternion.Euler(new Vector3(12,-10,-19)+(relic?.Presentation==ArtifactPresentation.Blade?new Vector3(14,0,-12):Vector3.zero)+frame.Euler+inspectAngles*inspect),1-Mathf.Exp(-25*dt));
                     relic?.PresentGrip(frame.Grip,frame.Pendant,dt);focus?.Present(dt);
                 }
             }else{
