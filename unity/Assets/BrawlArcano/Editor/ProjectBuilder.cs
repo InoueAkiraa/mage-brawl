@@ -372,12 +372,28 @@ namespace BrawlArcano.EditorTools {
             Lit("Patina","#85ccb8","bronze",.5f);Lit("ObservatoryPanel","#9a9888","bronze",.28f,.36f);Lit("Iron","#46505c","",.65f,.35f);Lit("Wood","#ffffff","wood");
             Lit("Cloth","#ffffff","cloth");Lit("TeamCloth","#a097a2","robe");Lit("TeamTrim","#d3c09e","robe");
             Lit("Leather","#8a7a70","wood");Lit("Hair","#d6cabc");Lit("FamiliarSkin","#507972");Lit("FamiliarSkinLight","#76968b");Lit("FamiliarSkinDark","#375b5e");
+            LibraryLit("MineralTeamWool","familiar_wool","#495f71",.66f);
+            LibraryLit("MineralBurgundy","familiar_wool","#855553",.64f);
+            LibraryLit("MineralWoolShadow","familiar_wool","#45464c",.57f);
+            LibraryLit("MineralBinding","familiar_wool","#caa26b",.43f);
+            LibraryLit("MineralLeather","familiar_leather","#ac8d6e",.74f);
+            LibraryLit("MineralLeatherDark","familiar_leather","#746252",.73f);
+            LibraryLit("MineralSkin","familiar_mineral","#bacdb7",.94f);
+            LibraryLit("MineralSkinLight","familiar_mineral","#dfdfc3",.87f);
+            LibraryLit("MineralSkinDark","familiar_mineral","#829b81",.88f);
+            Lit("MineralSocket","#242320");Lit("MineralIris","#eba73d","",.05f,.60f,.10f);
+            Lit("MineralPupil","#171a1b","",0,.66f);Lit("MineralGlint","#ffdfae","",0,.78f,.11f);
+            Lit("MineralBronze","#cbb080","bronze",.68f,.40f);Lit("MineralIvory","#c3b48d");
+            Lit("MineralAmulet","#73b5b6","",.17f,.55f,.33f);
             Lit("FamiliarLip","#26383e");Lit("FamiliarPupil","#17252d");Lit("FamiliarIris","#dba052","",0,.7f,.1f);
             Lit("FamiliarGlint","#ffeac0","",0,.64f,.12f);Lit("FamiliarIvory","#c8c6a0");Lit("Eye","#28262c");Lit("Sclera","#ded5bf");
             Lit("DarkTeal","#4d8f8c","bronze",.36f);Lit("Bark","#ab9e8c","wood");Lit("Leaf","#8cffaa","moss");Lit("LeafDark","#61ba7d","moss");
             Lit("Basalt","#877d78","slate");Lit("Ice","#98c4db","",.16f,.75f);Lit("IceLight","#d5eaf0","",.16f,.75f);
             Lit("LavaRune","#f58b42","",0,.5f,.75f);Lit("Moss","#ffffdb","moss");Lit("Skin","#b98c74");
             var astralGem=MaterialAsset("AstralCrystal","BrawlArcano/AstralGem");astralGem.SetColor("_BaseColor",new Color(.24f,.83f,.77f));astralGem.SetColor("_EmissionColor",Color.black);EditorUtility.SetDirty(astralGem);materials.Add(new MaterialEntry{key="AstralCrystal",material=astralGem});
+            var staffGem=MaterialAsset("StaffCrystal","BrawlArcano/StaffGem");
+            staffGem.SetColor("_BaseColor",new Color(.36f,.8f,.73f));staffGem.SetColor("_EmissionColor",Color.black);
+            EditorUtility.SetDirty(staffGem);materials.Add(new MaterialEntry{key="StaffCrystal",material=staffGem});
             Lit("Crystal","#55c9c2","",.13f,.72f,.65f);Lit("Rune","#55c9c2","",0,.55f,.45f);Lit("Amber","#ffbd6c","",0,.55f,.45f);
             // Persistent positive emission property also allows local hit pulses via property blocks.
             foreach(var key in new[]{"FxUnlit","FxParticle"}){
@@ -417,12 +433,29 @@ namespace BrawlArcano.EditorTools {
             var actor=new GameObject("Arcane familiar");
             var controller=actor.AddComponent<CharacterController>();controller.height=1.8f;controller.radius=.45f;controller.center=Vector3.up*.9f;controller.skinWidth=.035f;controller.stepOffset=.25f;controller.slopeLimit=45;
             var visual=new GameObject("Familiar visual");visual.transform.SetParent(actor.transform,false);
-            var model=art.InstantiateModel("arcane_familiar",visual.transform);
+            var model=art.InstantiateModel("hero_mineral_familiar",visual.transform);
+            // Align the actual sculpt's face rather than guessing the FBX handedness.
+            // The authority forward and visible gaze coincide; no rotated collision.
+            var transforms=model.GetComponentsInChildren<Transform>(true);
+            var head=transforms.Single(t=>t.name=="Head");
+            var eyes=(transforms.Single(t=>t.name=="EyeL").position+transforms.Single(t=>t.name=="EyeR").position)*.5f;
+            var facing=eyes-head.position;facing.y=0;
+            if(facing.sqrMagnitude<.01f)throw new InvalidOperationException("Familiar face basis is invalid");
+            model.transform.rotation=Quaternion.FromToRotation(facing.normalized,actor.transform.forward)*model.transform.rotation;
             // Preserve the original meter scale; the ears/hood extend above the gameplay capsule.
             var hand=model.GetComponentsInChildren<Transform>(true).FirstOrDefault(t=>t.name=="HandR");
             if(!hand)throw new InvalidOperationException("Imported familiar lacks HandR bone");
-            var staff=art.InstantiateModel("wizard_staff",hand);staff.transform.localScale=Vector3.one;
-            var a=actor.AddComponent<ArcaneActor>();a.visual=visual.transform;a.pose=actor.AddComponent<FamiliarPose>();
+            var staff=art.InstantiateModel("hero_staff_world",hand);
+            staff.transform.position=hand.position+actor.transform.forward*.085f-Vector3.up*.025f;
+            staff.transform.rotation=actor.transform.rotation*Quaternion.Euler(0,0,-5);
+            // FBX generic bones can carry a centimetre-to-metre scale
+            // (this source imports with 100 on the armature). Attach at
+            // real-world scale, not at an arbitrary local scale.
+            var hs=hand.lossyScale;
+            staff.transform.localScale=new Vector3(.90f/Mathf.Abs(hs.x),.90f/Mathf.Abs(hs.y),.90f/Mathf.Abs(hs.z));
+            StaffRelic.UseElementalMaterial(staff,art.Material("StaffCrystal"));
+            var relic=staff.AddComponent<StaffRelic>();
+            var a=actor.AddComponent<ArcaneActor>();a.visual=visual.transform;a.pose=actor.AddComponent<FamiliarPose>();a.staffRelic=relic;
             var saved=PrefabUtility.SaveAsPrefabAsset(actor,Baked+"Prefabs/ArcaneFamiliar.prefab").GetComponent<ArcaneActor>();
             Object.DestroyImmediate(actor);return saved;
         }

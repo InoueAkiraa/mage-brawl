@@ -1,0 +1,96 @@
+[
+  {
+    "directory": "wizard",
+    "title": "Wizard Creation",
+    "author": "Johannes Nienaber Creations",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://opengameart.org/content/wizard-creation",
+    "archive": "https://opengameart.org/sites/default/files/wizzardcreation.zip",
+    "commit": null,
+    "usage": "ready garment, hat, boots and original bone weights",
+    "files": [
+      {
+        "name": "atlass_1.png",
+        "bytes": 543841,
+        "sha256": "771c8fd42c23df78c9ac0876909df0802d38b3cbd683ce278375e0a1314b1508"
+      },
+      {
+        "name": "wizzard_1.fbx",
+        "bytes": 391020,
+        "sha256": "0dc9e0f9dfb037eb3a23ede41c371b077fe4593778755ed9af33eeb4f154bc92"
+      }
+    ]
+  },
+  {
+    "directory": "lizard",
+    "title": "Wizard Lizard",
+    "author": "mess110",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://opengameart.org/content/wizard-lizard-0",
+    "archive": "https://opengameart.org/sites/default/files/wizard-lizard.tar_0.gz",
+    "commit": null,
+    "usage": "ready creature head geometry, modified",
+    "files": [
+      {
+        "name": "LICENSE",
+        "bytes": 31,
+        "sha256": "9a41e03aa0bb6d48c7ed988e2b24fd49a3cda5548a05e23f2880b3238491507c"
+      },
+      {
+        "name": "wizard-lizard.blend",
+        "bytes": 3322328,
+        "sha256": "e3e0a58553d86c6391a77c1b543fe904861a38f4a205987d0822518561dd6926"
+      },
+      {
+        "name": "wizard-lizard.png",
+        "bytes": 1102080,
+        "sha256": "d06fa598159eb39f21fe5c01ec31f90af409f828b697ff92fb766c6cd06a3e54"
+      }
+    ]
+  },
+  {
+    "directory": "goblin",
+    "title": "Goblins",
+    "author": "Daniel Gruginski",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://github.com/danielgruginski/Goblins",
+    "archive": null,
+    "commit": "080a8e45e0fda8f1cbb269463bd9bd9b6e658b20",
+    "usage": "future enemy only, not imported",
+    "files": [
+      {
+        "name": "Goblin.fbx",
+        "bytes": 866796,
+        "sha256": "53286e87a2aae19a94bcc36deffd7932cde52a38890b718e529d050af38f8657"
+      },
+      {
+        "name": "Goblin@Shaman_Chant.fbx",
+        "bytes": 819164,
+        "sha256": "513dbbdfc2062a1e46489d69cb213a7a2c57e83767e27341f62d1815e7e8d403"
+      },
+      {
+        "name": "Goblin@Shaman_Hex.fbx",
+        "bytes": 677916,
+        "sha256": "f03c49be591bc553e28aa3351842950a80225b74397955a972be16c5f47ea74c"
+      },
+      {
+        "name": "LICENSE",
+        "bytes": 7048,
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+      },
+      {
+        "name": "T_Goblin_Gear.png",
+        "bytes": 4736168,
+        "sha256": "aac819b1f05e5e147c9f0dcd10b1fa1fa6359cef65aa071d94bc35f5ab863cd5"
+      },
+      {
+        "name": "T_Goblin_Skin.png",
+        "bytes": 963800,
+        "sha256": "bc966b4c284d690e8bd390d6f36da007f0b4a467f682b4179bfd3ecf2c9f43a5"
+      }
+    ]
+  }
+]

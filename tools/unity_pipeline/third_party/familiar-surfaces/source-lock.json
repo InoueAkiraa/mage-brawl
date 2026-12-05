@@ -1,0 +1,81 @@
+[
+  {
+    "asset": "poly_wool_herringbone",
+    "source": "https://polyhaven.com/a/poly_wool_herringbone",
+    "authors": {
+      "colormass": "Photography",
+      "Rico Cilliers": "Processing"
+    },
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "files": [
+      {
+        "file": "albedo.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/poly_wool_herringbone/poly_wool_herringbone_diff_1k.jpg",
+        "bytes": 942966,
+        "md5": "5c0981092ba0129d5951720ea23d50c2",
+        "sha256": "fd889a46f617efd331e522e36b8ad2548e16e1cb018c001872f17537d7666af5"
+      },
+      {
+        "file": "normal.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/poly_wool_herringbone/poly_wool_herringbone_nor_gl_1k.jpg",
+        "bytes": 1045151,
+        "md5": "a6371d03b033a1c20e1c2758136ac757",
+        "sha256": "314ac7c1b7c101a48106e05199bfdb24e33671e58a6ccb334249b441d8e8ac98"
+      },
+      {
+        "file": "roughness.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/poly_wool_herringbone/poly_wool_herringbone_rough_1k.jpg",
+        "bytes": 857426,
+        "md5": "9f85f667517ee9c7f3cc85214058a7d8",
+        "sha256": "028b4fb92c322a31b5374171f62f43af2cfd6a012748be175fd44dbf1109903c"
+      },
+      {
+        "file": "occlusion.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/poly_wool_herringbone/poly_wool_herringbone_ao_1k.jpg",
+        "bytes": 931071,
+        "md5": "b0afe88f0c5040e45946043246a0bd20",
+        "sha256": "dd9616be0ebef6752b64d45cecedab4d8ecc19bf6d50799c4df838227a5a3cf2"
+      }
+    ]
+  },
+  {
+    "asset": "brown_leather",
+    "source": "https://polyhaven.com/a/brown_leather",
+    "authors": {
+      "Rob Tuytel": "All"
+    },
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "files": [
+      {
+        "file": "albedo.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_leather/brown_leather_albedo_1k.jpg",
+        "bytes": 503348,
+        "md5": "080b3bf1372766ff2c7ff121ed07b5e8",
+        "sha256": "7e9e1d6566d1fd91d4ceb4966c4820361e85d53a7a828b6bab3b2a093a876cd1"
+      },
+      {
+        "file": "normal.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_leather/brown_leather_nor_gl_1k.jpg",
+        "bytes": 863280,
+        "md5": "b63ae0121a415c23d74eed0b07fc6065",
+        "sha256": "506a0b7650c2dea285e247f26ed2d0d6ec38fc10dd584359f0d203e9c082236d"
+      },
+      {
+        "file": "roughness.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_leather/brown_leather_rough_1k.jpg",
+        "bytes": 686142,
+        "md5": "0f3a0148c8d2d25fbeca67e64e79bca0",
+        "sha256": "f9739ef2da2e3d17b9ec253f5042f61b10dc10f3ae28f6cf6491650d3d1b0ca3"
+      },
+      {
+        "file": "occlusion.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_leather/brown_leather_ao_1k.jpg",
+        "bytes": 421319,
+        "md5": "1852002bfccee92642945b43f713fe54",
+        "sha256": "97492c06efca0ab7bdee4d948bcb8e440615065d0b71cd755958dc1e5c2f343c"
+      }
+    ]
+  }
+]

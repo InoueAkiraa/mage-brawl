@@ -273,7 +273,7 @@ def cliff_strata(glyph=False):
         line([(-.42,z+.31),(.42,z+.31)],.022)
     return {"Rock foundation and roots":m}
 
-def staff():
+def staff(with_hand=True):
     m=Mesh("Carved first-person astral staff")
     # Same grip and axis as the established familiar viewmodel. The shape,
     # hardware and actual luminous gemstone now follow the concept close-up.
@@ -290,8 +290,8 @@ def staff():
             m.sphere((cos(a)*(r+.002),sin(a)*(r+.002),z+.025),(.008,.008,.009),"Bronze",7,4)
     # Two asymmetric swept prongs are genuine solid bronze/wood curls.
     for sign in (-1,1):
-        tip=.854 if sign<0 else .820
-        pts=[(0,0,.509),(sign*.047,0,.537),(sign*.091,-.007,.565),(sign*.136,0,.617),(sign*.153,.007,.679),(sign*.140,.007,.742),(sign*.100,.001,.793),(sign*.057,-.007,tip-.018),(sign*.022,-.012,tip)]
+        tip=.925 if sign<0 else .888
+        pts=[(0,0,.509),(sign*.047,0,.537),(sign*.091,-.007,.565),(sign*.176,0,.617),(sign*.196,.007,.689),(sign*.182,.007,.773),(sign*.139,.001,.838),(sign*.076,-.007,tip-.018),(sign*.042,-.012,tip)]
         m.tube(pts,[.037,.046,.046,.041,.033,.028,.020,.011,.004],"Wood",16)
         m.tube([(x,y-.032,z) for x,y,z in pts],[.013,.018,.019,.017,.014,.011,.008,.0045,.0028],"Bronze",10)
         m.tube([(x,y+.024,z) for x,y,z in pts],[.010,.012,.013,.013,.012,.009,.006,.004,.0025],"Patina",8)
@@ -303,7 +303,19 @@ def staff():
         m.tube(q,[.0073*(1-k/48) for k in range(24)],"Bronze",7)
     m.profile((0,0,0),[(.541,.056),(.557,.071),(.579,.074),(.594,.058)],"Patina",16)
     m.circle((0,0,.593),.059,.010,"Bronze",(0,0,1),24)
-    m.gem((0,0,.586),.076,.211,"AstralCrystal",pi/6,6)
+    # A suspended, articulated astrolabe around a larger faceted crystal.
+    # Each moving object is exported at its actual center of rotation.
+    core=Mesh("StaffCore");core.gem((0,0,-.135),.090,.273,"AstralCrystal",pi/6,7)
+    core.circle((0,0,-.078),.064,.007,"Bronze",(0,0,1),18)
+    orbit_a=Mesh("StaffOrbitA");orbit_a.circle((0,0,0),.142,.011,"Bronze",(0,1,0),40)
+    orbit_b=Mesh("StaffOrbitB");orbit_b.circle((0,0,0),.165,.008,"Patina",(.25,.65,.72),36)
+    for j in range(8):
+        a=j*tau/8;x=.142*cos(a);z=.142*sin(a)
+        orbit_a.gem((x,-.005,z-.015),.015,.030,"AstralCrystal",pi/4,4)
+        orbit_a.tube([(x,0,z),(.129*cos(a),0,.129*sin(a))],.007,"Bronze",5)
+    for j in range(4):
+        a=j*tau/4;orbit_b.sphere((.161*cos(a),.04*sin(a),.12*sin(a)),(.011,.011,.011),"Bronze",8,5)
+
     # One smaller gilded bead and low cloth tassel hang below the head,
     # preserving the right-hand silhouette while adding the reference's ornament.
     m.circle((.041,-.018,.444),.028,.007,"Bronze",(0,1,0),18)
@@ -312,28 +324,35 @@ def staff():
     for k in range(7):
         x=.084+(k-3)*.006
         m.tube([(x,-.040,.317),(x+.008*sin(k),-.047,.272),(x+.013*sin(k*1.2),-.044,.220-random.Random(k+13).random()*.025)],[.007,.007,.003],"Cloth",7)
-    # Faithful original three-finger familiar hand; no imported humanoid or
-    # skin asset and no change to the existing locomotion rig.
-    m.sphere((-.050,.006,.015),(.066,.046,.070),"FamiliarSkin",18,10)
-    for k in range(3):
-        z=-.051+k*.051
-        m.tube([(-.068,.002,z),(-.042,-.043,z),(.024,-.039,z),(.042,.006,z)],[.023,.024,.021,.017],"FamiliarSkinLight",10)
-        m.sphere((.033,-.035,z+.006),(.013,.012,.009),"FamiliarIvory",8,5)
-    m.tube([(-.074,.034,-.012),(-.035,.066,.007),(.024,.05,.039)],[.025,.024,.019],"FamiliarSkin",10)
-    m.tube([(-.070,.008,-.025),(-.112,.041,-.091),(-.178,.094,-.171)],[.052,.071,.093],"TeamCloth",14)
-    m.tube([(-.103,.04,-.081),(-.113,.046,-.098)],[.074,.078],"TeamTrim",14)
-    return {"Sceptre and hand":m}
+    if with_hand:
+        # Faithful original three-finger familiar hand; no imported humanoid or
+        # skin asset and no change to the existing locomotion rig.
+        m.sphere((-.050,.006,.015),(.066,.046,.070),"MineralSkin",18,10)
+        for k in range(3):
+            z=-.051+k*.051
+            m.tube([(-.068,.002,z),(-.042,-.043,z),(.024,-.039,z),(.042,.006,z)],[.023,.024,.021,.017],"MineralSkinLight",10)
+            m.sphere((.033,-.035,z+.006),(.013,.012,.009),"MineralIvory",8,5)
+        m.tube([(-.074,.034,-.012),(-.035,.066,.007),(.024,.05,.039)],[.025,.024,.019],"MineralSkin",10)
+        m.tube([(-.070,.008,-.025),(-.112,.041,-.091),(-.178,.094,-.171)],[.052,.071,.093],"MineralTeamWool",14)
+        m.tube([(-.103,.04,-.081),(-.113,.046,-.098)],[.074,.078],"MineralBinding",14)
+    return {"Sceptre and hand" if with_hand else "World sceptre":m,"StaffCore":core,"StaffOrbitA":orbit_a,"StaffOrbitB":orbit_b}
 
 def export(out,report):
     out=Path(out);out.mkdir(parents=True,exist_ok=True);data=[]
-    jobs=[("hero_buttress",buttress,18000),("hero_guardian_astrolabe",lambda:guardian(0),14000),("hero_guardian_crystal",lambda:guardian(1),14000),("hero_staff_fp",staff,12500),("citadel_cliff_strata",lambda:cliff_strata(False),6000),("citadel_cliff_glyph",lambda:cliff_strata(True),6500)]
+    jobs=[("hero_buttress",buttress,18000),("hero_guardian_astrolabe",lambda:guardian(0),14000),("hero_guardian_crystal",lambda:guardian(1),14000),("hero_staff_fp",staff,12500),("hero_staff_world",lambda:staff(False),11000),("citadel_cliff_strata",lambda:cliff_strata(False),6000),("citadel_cliff_glyph",lambda:cliff_strata(True),6500)]
     jobs += [(f"citadel_far_monument_{i+1}",lambda i=i:island(i),14000) for i in range(3)]
     for name,fn,budget in jobs:
         bpy.ops.wm.read_factory_settings(use_empty=True);mats=make_materials()
-        for key,src in [("CitadelAshlar","Sandstone"),("CitadelTrim","StoneLight"),("CitadelRecess","StoneDark"),("ObservatoryPanel","Bronze"),("AstralCrystal","Crystal"),("FamiliarSkin","Patina"),("FamiliarSkinLight","Patina"),("FamiliarIvory","StoneLight"),("LibraryRockSurface","Slate"),("CitadelInlayRune","Rune")]:
+        for key,src in [("CitadelAshlar","Sandstone"),("CitadelTrim","StoneLight"),("CitadelRecess","StoneDark"),("ObservatoryPanel","Bronze"),("AstralCrystal","Crystal"),("FamiliarSkin","Patina"),("FamiliarSkinLight","Patina"),("FamiliarIvory","StoneLight"),("MineralSkin","Patina"),("MineralSkinLight","Patina"),("MineralIvory","StoneLight"),("MineralTeamWool","TeamCloth"),("MineralBinding","TeamTrim"),("LibraryRockSurface","Slate"),("CitadelInlayRune","Rune")]:
             mats[key]=mats[src].copy();mats[key].name=key
         groups=fn()
-        for m in groups.values():m.obj(mats)
+        for m in groups.values():
+            ob=m.obj(mats)
+            if name in ("hero_staff_fp","hero_staff_world"):
+                for p in ob.data.polygons:
+                    if ob.data.materials[p.material_index].name.startswith("Mineral"):
+                        for li in p.loop_indices:ob.data.uv_layers.active.data[li].uv*=3.0
+            if m.name in ("StaffCore","StaffOrbitA","StaffOrbitB"):ob.location.z=.717
         before=stats();dest=out/(name+".fbx")
         bpy.ops.export_scene.fbx(filepath=str(dest),object_types={"MESH"},axis_forward="-Z",axis_up="Y",apply_unit_scale=True,add_leaf_bones=False,bake_anim=False)
         bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.fbx(filepath=str(dest))

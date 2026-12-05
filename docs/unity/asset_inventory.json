@@ -2477,7 +2477,7 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "55513e8eedfb0f69f5bf86622b746b5f128d6e14dbb7606888a0504626572e87",
+      "source_sha256": "e6d2d011817d1c62bf8d8fea85e7da319aac702cd51f515a3361186ad5d7cc28",
       "output": "Models/hero_buttress.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
@@ -2508,7 +2508,7 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "55513e8eedfb0f69f5bf86622b746b5f128d6e14dbb7606888a0504626572e87",
+      "source_sha256": "e6d2d011817d1c62bf8d8fea85e7da319aac702cd51f515a3361186ad5d7cc28",
       "output": "Models/hero_guardian_astrolabe.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
@@ -2536,7 +2536,7 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "55513e8eedfb0f69f5bf86622b746b5f128d6e14dbb7606888a0504626572e87",
+      "source_sha256": "e6d2d011817d1c62bf8d8fea85e7da319aac702cd51f515a3361186ad5d7cc28",
       "output": "Models/hero_guardian_crystal.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
@@ -2564,15 +2564,18 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "55513e8eedfb0f69f5bf86622b746b5f128d6e14dbb7606888a0504626572e87",
+      "source_sha256": "e6d2d011817d1c62bf8d8fea85e7da319aac702cd51f515a3361186ad5d7cc28",
       "output": "Models/hero_staff_fp.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
       "concept_sha256": "4e31c4f0ea11e812dd56469f556b7eed13a7221470335909ef1143bb71ed2a9b",
       "groups": [
-        "Sceptre and hand"
+        "Sceptre and hand",
+        "StaffCore",
+        "StaffOrbitA",
+        "StaffOrbitB"
       ],
-      "triangles": 6702,
+      "triangles": 8496,
       "uv": true,
       "normals_finite": true,
       "degenerate_triangles": 0,
@@ -2580,20 +2583,47 @@
         "AstralCrystal",
         "Bronze",
         "Cloth",
-        "FamiliarIvory",
-        "FamiliarSkin",
-        "FamiliarSkinLight",
         "Leather",
+        "MineralBinding",
+        "MineralIvory",
+        "MineralSkin",
+        "MineralSkinLight",
+        "MineralTeamWool",
         "Patina",
-        "TeamCloth",
-        "TeamTrim",
         "Wood"
       ],
       "roundtrip": "pass"
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "55513e8eedfb0f69f5bf86622b746b5f128d6e14dbb7606888a0504626572e87",
+      "source_sha256": "e6d2d011817d1c62bf8d8fea85e7da319aac702cd51f515a3361186ad5d7cc28",
+      "output": "Models/hero_staff_world.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original staged Citadel monuments and distant island geometry; Blender",
+      "concept_sha256": "4e31c4f0ea11e812dd56469f556b7eed13a7221470335909ef1143bb71ed2a9b",
+      "groups": [
+        "World sceptre",
+        "StaffCore",
+        "StaffOrbitA",
+        "StaffOrbitB"
+      ],
+      "triangles": 7580,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "AstralCrystal",
+        "Bronze",
+        "Cloth",
+        "Leather",
+        "Patina",
+        "Wood"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/citadel_monuments.py",
+      "source_sha256": "e6d2d011817d1c62bf8d8fea85e7da319aac702cd51f515a3361186ad5d7cc28",
       "output": "Models/citadel_cliff_strata.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
@@ -2615,7 +2645,7 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "55513e8eedfb0f69f5bf86622b746b5f128d6e14dbb7606888a0504626572e87",
+      "source_sha256": "e6d2d011817d1c62bf8d8fea85e7da319aac702cd51f515a3361186ad5d7cc28",
       "output": "Models/citadel_cliff_glyph.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
@@ -2638,7 +2668,7 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "55513e8eedfb0f69f5bf86622b746b5f128d6e14dbb7606888a0504626572e87",
+      "source_sha256": "e6d2d011817d1c62bf8d8fea85e7da319aac702cd51f515a3361186ad5d7cc28",
       "output": "Models/citadel_far_monument_1.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
@@ -2664,7 +2694,7 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "55513e8eedfb0f69f5bf86622b746b5f128d6e14dbb7606888a0504626572e87",
+      "source_sha256": "e6d2d011817d1c62bf8d8fea85e7da319aac702cd51f515a3361186ad5d7cc28",
       "output": "Models/citadel_far_monument_2.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
@@ -2689,7 +2719,7 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "55513e8eedfb0f69f5bf86622b746b5f128d6e14dbb7606888a0504626572e87",
+      "source_sha256": "e6d2d011817d1c62bf8d8fea85e7da319aac702cd51f515a3361186ad5d7cc28",
       "output": "Models/citadel_far_monument_3.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
@@ -4891,6 +4921,465 @@
         {
           "source": "tools/unity_pipeline/third_party/forest-surfaces/bark_brown_02/roughness.jpg",
           "sha256": "68125592de36e15bae7aa6db85c4d135aeb7e5653199ba226483a70f6d69837d"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/mineral_familiar.py",
+      "source_sha256": "bd8abb1258bc4eb6f4a092a4016ba5992d382347403101a2e23717e7ee3da8ea",
+      "output": "Models/hero_mineral_familiar.fbx",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Adapted CC0 Wizard Creation robe, hat and weights; Wizard Lizard nonhuman head; 22-bone rig and original wide eyes, ornaments; Blender FBX roundtrip",
+      "concept_sha256": "4607a8f5c4574cb019b38de335953ef61d84b73004dfe2e5b25f8df7b187aace",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/character-library/source-lock.json",
+          "sha256": "921e31c75ed10c0ffbe353ced553a55f68c01595b542013288dec60fa5036651"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/character-library/wizard/atlass_1.png",
+          "sha256": "771c8fd42c23df78c9ac0876909df0802d38b3cbd683ce278375e0a1314b1508"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/character-library/wizard/wizzard_1.fbx",
+          "sha256": "0dc9e0f9dfb037eb3a23ede41c371b077fe4593778755ed9af33eeb4f154bc92"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/character-library/lizard/LICENSE",
+          "sha256": "9a41e03aa0bb6d48c7ed988e2b24fd49a3cda5548a05e23f2880b3238491507c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/character-library/lizard/wizard-lizard.blend",
+          "sha256": "e3e0a58553d86c6391a77c1b543fe904861a38f4a205987d0822518561dd6926"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/character-library/lizard/wizard-lizard.png",
+          "sha256": "d06fa598159eb39f21fe5c01ec31f90af409f828b697ff92fb766c6cd06a3e54"
+        }
+      ],
+      "triangles": 12669,
+      "meshes": 1,
+      "uv": true,
+      "materials": [
+        "MineralAmulet",
+        "MineralBinding",
+        "MineralBronze",
+        "MineralBurgundy",
+        "MineralGlint",
+        "MineralIris",
+        "MineralIvory",
+        "MineralLeather",
+        "MineralLeatherDark",
+        "MineralPupil",
+        "MineralSkin",
+        "MineralSkinDark",
+        "MineralSocket",
+        "MineralTeamWool",
+        "MineralWoolShadow"
+      ],
+      "bones": [
+        "BrowL",
+        "BrowR",
+        "CapeTip",
+        "ElbowL",
+        "ElbowR",
+        "EyeL",
+        "EyeR",
+        "FootL",
+        "FootR",
+        "HandL",
+        "HandR",
+        "Head",
+        "HipL",
+        "HipR",
+        "HoodFold",
+        "KneeL",
+        "KneeR",
+        "Mantle",
+        "Root",
+        "ShoulderL",
+        "ShoulderR",
+        "Torso"
+      ],
+      "degenerate_triangles": 0,
+      "normals_finite": true,
+      "uv_finite": true,
+      "skin_vertices_checked": 6498,
+      "unweighted_vertices": 0,
+      "pivots_blender_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bounds_blender_m": {
+        "min": [
+          -0.4502379596233368,
+          -0.43048346042633057,
+          -0.011230429634451866
+        ],
+        "max": [
+          0.49910759925842285,
+          0.41984304785728455,
+          1.9547511339187622
+        ]
+      },
+      "wizardSourceTriangles": 3827,
+      "wizardSourceVertices": 1955,
+      "lizardSourceTriangles": 4788,
+      "lizardSourceVertices": 2440,
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/familiar_surface_material.py",
+      "source_sha256": "d3465c77a1a5b3804ad512f9aa1f5726c0cf261b107383687374a069b147ab8c",
+      "output": "Textures/familiar_wool_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Verified CC0 woven wool, leather and mineral PBR surfaces, original pigment and veins",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/source-lock.json",
+          "sha256": "5a466c032b549c7f35f1a41ebc3d27a09f0e4a9a41b0ac052c4e273acea565f7"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/poly_wool_herringbone/albedo.jpg",
+          "sha256": "fd889a46f617efd331e522e36b8ad2548e16e1cb018c001872f17537d7666af5"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/poly_wool_herringbone/normal.jpg",
+          "sha256": "314ac7c1b7c101a48106e05199bfdb24e33671e58a6ccb334249b441d8e8ac98"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/poly_wool_herringbone/occlusion.jpg",
+          "sha256": "dd9616be0ebef6752b64d45cecedab4d8ecc19bf6d50799c4df838227a5a3cf2"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/poly_wool_herringbone/roughness.jpg",
+          "sha256": "028b4fb92c322a31b5374171f62f43af2cfd6a012748be175fd44dbf1109903c"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/familiar_surface_material.py",
+      "source_sha256": "d3465c77a1a5b3804ad512f9aa1f5726c0cf261b107383687374a069b147ab8c",
+      "output": "Textures/familiar_wool_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Verified CC0 woven wool, leather and mineral PBR surfaces, original pigment and veins",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/source-lock.json",
+          "sha256": "5a466c032b549c7f35f1a41ebc3d27a09f0e4a9a41b0ac052c4e273acea565f7"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/poly_wool_herringbone/albedo.jpg",
+          "sha256": "fd889a46f617efd331e522e36b8ad2548e16e1cb018c001872f17537d7666af5"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/poly_wool_herringbone/normal.jpg",
+          "sha256": "314ac7c1b7c101a48106e05199bfdb24e33671e58a6ccb334249b441d8e8ac98"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/poly_wool_herringbone/occlusion.jpg",
+          "sha256": "dd9616be0ebef6752b64d45cecedab4d8ecc19bf6d50799c4df838227a5a3cf2"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/poly_wool_herringbone/roughness.jpg",
+          "sha256": "028b4fb92c322a31b5374171f62f43af2cfd6a012748be175fd44dbf1109903c"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/familiar_surface_material.py",
+      "source_sha256": "d3465c77a1a5b3804ad512f9aa1f5726c0cf261b107383687374a069b147ab8c",
+      "output": "Textures/familiar_wool_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Verified CC0 woven wool, leather and mineral PBR surfaces, original pigment and veins",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/source-lock.json",
+          "sha256": "5a466c032b549c7f35f1a41ebc3d27a09f0e4a9a41b0ac052c4e273acea565f7"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/poly_wool_herringbone/albedo.jpg",
+          "sha256": "fd889a46f617efd331e522e36b8ad2548e16e1cb018c001872f17537d7666af5"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/poly_wool_herringbone/normal.jpg",
+          "sha256": "314ac7c1b7c101a48106e05199bfdb24e33671e58a6ccb334249b441d8e8ac98"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/poly_wool_herringbone/occlusion.jpg",
+          "sha256": "dd9616be0ebef6752b64d45cecedab4d8ecc19bf6d50799c4df838227a5a3cf2"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/poly_wool_herringbone/roughness.jpg",
+          "sha256": "028b4fb92c322a31b5374171f62f43af2cfd6a012748be175fd44dbf1109903c"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/familiar_surface_material.py",
+      "source_sha256": "d3465c77a1a5b3804ad512f9aa1f5726c0cf261b107383687374a069b147ab8c",
+      "output": "Textures/familiar_wool_occlusion.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Verified CC0 woven wool, leather and mineral PBR surfaces, original pigment and veins",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/source-lock.json",
+          "sha256": "5a466c032b549c7f35f1a41ebc3d27a09f0e4a9a41b0ac052c4e273acea565f7"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/poly_wool_herringbone/albedo.jpg",
+          "sha256": "fd889a46f617efd331e522e36b8ad2548e16e1cb018c001872f17537d7666af5"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/poly_wool_herringbone/normal.jpg",
+          "sha256": "314ac7c1b7c101a48106e05199bfdb24e33671e58a6ccb334249b441d8e8ac98"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/poly_wool_herringbone/occlusion.jpg",
+          "sha256": "dd9616be0ebef6752b64d45cecedab4d8ecc19bf6d50799c4df838227a5a3cf2"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/poly_wool_herringbone/roughness.jpg",
+          "sha256": "028b4fb92c322a31b5374171f62f43af2cfd6a012748be175fd44dbf1109903c"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/familiar_surface_material.py",
+      "source_sha256": "d3465c77a1a5b3804ad512f9aa1f5726c0cf261b107383687374a069b147ab8c",
+      "output": "Textures/familiar_leather_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Verified CC0 woven wool, leather and mineral PBR surfaces, original pigment and veins",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/source-lock.json",
+          "sha256": "5a466c032b549c7f35f1a41ebc3d27a09f0e4a9a41b0ac052c4e273acea565f7"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/brown_leather/albedo.jpg",
+          "sha256": "7e9e1d6566d1fd91d4ceb4966c4820361e85d53a7a828b6bab3b2a093a876cd1"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/brown_leather/normal.jpg",
+          "sha256": "506a0b7650c2dea285e247f26ed2d0d6ec38fc10dd584359f0d203e9c082236d"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/brown_leather/occlusion.jpg",
+          "sha256": "97492c06efca0ab7bdee4d948bcb8e440615065d0b71cd755958dc1e5c2f343c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/brown_leather/roughness.jpg",
+          "sha256": "f9739ef2da2e3d17b9ec253f5042f61b10dc10f3ae28f6cf6491650d3d1b0ca3"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/familiar_surface_material.py",
+      "source_sha256": "d3465c77a1a5b3804ad512f9aa1f5726c0cf261b107383687374a069b147ab8c",
+      "output": "Textures/familiar_leather_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Verified CC0 woven wool, leather and mineral PBR surfaces, original pigment and veins",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/source-lock.json",
+          "sha256": "5a466c032b549c7f35f1a41ebc3d27a09f0e4a9a41b0ac052c4e273acea565f7"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/brown_leather/albedo.jpg",
+          "sha256": "7e9e1d6566d1fd91d4ceb4966c4820361e85d53a7a828b6bab3b2a093a876cd1"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/brown_leather/normal.jpg",
+          "sha256": "506a0b7650c2dea285e247f26ed2d0d6ec38fc10dd584359f0d203e9c082236d"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/brown_leather/occlusion.jpg",
+          "sha256": "97492c06efca0ab7bdee4d948bcb8e440615065d0b71cd755958dc1e5c2f343c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/brown_leather/roughness.jpg",
+          "sha256": "f9739ef2da2e3d17b9ec253f5042f61b10dc10f3ae28f6cf6491650d3d1b0ca3"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/familiar_surface_material.py",
+      "source_sha256": "d3465c77a1a5b3804ad512f9aa1f5726c0cf261b107383687374a069b147ab8c",
+      "output": "Textures/familiar_leather_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Verified CC0 woven wool, leather and mineral PBR surfaces, original pigment and veins",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/source-lock.json",
+          "sha256": "5a466c032b549c7f35f1a41ebc3d27a09f0e4a9a41b0ac052c4e273acea565f7"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/brown_leather/albedo.jpg",
+          "sha256": "7e9e1d6566d1fd91d4ceb4966c4820361e85d53a7a828b6bab3b2a093a876cd1"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/brown_leather/normal.jpg",
+          "sha256": "506a0b7650c2dea285e247f26ed2d0d6ec38fc10dd584359f0d203e9c082236d"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/brown_leather/occlusion.jpg",
+          "sha256": "97492c06efca0ab7bdee4d948bcb8e440615065d0b71cd755958dc1e5c2f343c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/brown_leather/roughness.jpg",
+          "sha256": "f9739ef2da2e3d17b9ec253f5042f61b10dc10f3ae28f6cf6491650d3d1b0ca3"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/familiar_surface_material.py",
+      "source_sha256": "d3465c77a1a5b3804ad512f9aa1f5726c0cf261b107383687374a069b147ab8c",
+      "output": "Textures/familiar_leather_occlusion.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Verified CC0 woven wool, leather and mineral PBR surfaces, original pigment and veins",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/source-lock.json",
+          "sha256": "5a466c032b549c7f35f1a41ebc3d27a09f0e4a9a41b0ac052c4e273acea565f7"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/brown_leather/albedo.jpg",
+          "sha256": "7e9e1d6566d1fd91d4ceb4966c4820361e85d53a7a828b6bab3b2a093a876cd1"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/brown_leather/normal.jpg",
+          "sha256": "506a0b7650c2dea285e247f26ed2d0d6ec38fc10dd584359f0d203e9c082236d"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/brown_leather/occlusion.jpg",
+          "sha256": "97492c06efca0ab7bdee4d948bcb8e440615065d0b71cd755958dc1e5c2f343c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/familiar-surfaces/brown_leather/roughness.jpg",
+          "sha256": "f9739ef2da2e3d17b9ec253f5042f61b10dc10f3ae28f6cf6491650d3d1b0ca3"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/familiar_surface_material.py",
+      "source_sha256": "d3465c77a1a5b3804ad512f9aa1f5726c0cf261b107383687374a069b147ab8c",
+      "output": "Textures/familiar_mineral_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Verified CC0 woven wool, leather and mineral PBR surfaces, original pigment and veins",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/source-lock.json",
+          "sha256": "a72114fa093b70b514b8f9e721e75bc1b75e7ad552aec0bfd567a017068aab46"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/albedo.jpg",
+          "sha256": "cf381bbcf60aac570ce895719025a2b7adae7c03369b3d545b4f52f94e57e0e9"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/normal.jpg",
+          "sha256": "cb983540cae33979e79862fe27b4ec23a5d41c627230d3730e9d5ff6671859f9"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/occlusion.jpg",
+          "sha256": "b2b0577e85c1ae95d088cc06e5d013730a98b75dc9735b72b76268299b387b87"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/roughness.jpg",
+          "sha256": "4995b3ce148ceef48ea3bc0b83a8799fd0bf38e00c75677ff2de857a7d4cbdbb"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/familiar_surface_material.py",
+      "source_sha256": "d3465c77a1a5b3804ad512f9aa1f5726c0cf261b107383687374a069b147ab8c",
+      "output": "Textures/familiar_mineral_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Verified CC0 woven wool, leather and mineral PBR surfaces, original pigment and veins",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/source-lock.json",
+          "sha256": "a72114fa093b70b514b8f9e721e75bc1b75e7ad552aec0bfd567a017068aab46"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/albedo.jpg",
+          "sha256": "cf381bbcf60aac570ce895719025a2b7adae7c03369b3d545b4f52f94e57e0e9"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/normal.jpg",
+          "sha256": "cb983540cae33979e79862fe27b4ec23a5d41c627230d3730e9d5ff6671859f9"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/occlusion.jpg",
+          "sha256": "b2b0577e85c1ae95d088cc06e5d013730a98b75dc9735b72b76268299b387b87"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/roughness.jpg",
+          "sha256": "4995b3ce148ceef48ea3bc0b83a8799fd0bf38e00c75677ff2de857a7d4cbdbb"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/familiar_surface_material.py",
+      "source_sha256": "d3465c77a1a5b3804ad512f9aa1f5726c0cf261b107383687374a069b147ab8c",
+      "output": "Textures/familiar_mineral_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Verified CC0 woven wool, leather and mineral PBR surfaces, original pigment and veins",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/source-lock.json",
+          "sha256": "a72114fa093b70b514b8f9e721e75bc1b75e7ad552aec0bfd567a017068aab46"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/albedo.jpg",
+          "sha256": "cf381bbcf60aac570ce895719025a2b7adae7c03369b3d545b4f52f94e57e0e9"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/normal.jpg",
+          "sha256": "cb983540cae33979e79862fe27b4ec23a5d41c627230d3730e9d5ff6671859f9"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/occlusion.jpg",
+          "sha256": "b2b0577e85c1ae95d088cc06e5d013730a98b75dc9735b72b76268299b387b87"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/roughness.jpg",
+          "sha256": "4995b3ce148ceef48ea3bc0b83a8799fd0bf38e00c75677ff2de857a7d4cbdbb"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/familiar_surface_material.py",
+      "source_sha256": "d3465c77a1a5b3804ad512f9aa1f5726c0cf261b107383687374a069b147ab8c",
+      "output": "Textures/familiar_mineral_occlusion.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Verified CC0 woven wool, leather and mineral PBR surfaces, original pigment and veins",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/source-lock.json",
+          "sha256": "a72114fa093b70b514b8f9e721e75bc1b75e7ad552aec0bfd567a017068aab46"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/albedo.jpg",
+          "sha256": "cf381bbcf60aac570ce895719025a2b7adae7c03369b3d545b4f52f94e57e0e9"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/normal.jpg",
+          "sha256": "cb983540cae33979e79862fe27b4ec23a5d41c627230d3730e9d5ff6671859f9"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/occlusion.jpg",
+          "sha256": "b2b0577e85c1ae95d088cc06e5d013730a98b75dc9735b72b76268299b387b87"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/roughness.jpg",
+          "sha256": "4995b3ce148ceef48ea3bc0b83a8799fd0bf38e00c75677ff2de857a7d4cbdbb"
         }
       ]
     },

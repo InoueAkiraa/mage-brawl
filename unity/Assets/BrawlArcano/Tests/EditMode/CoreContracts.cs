@@ -184,6 +184,28 @@ public sealed class CoreContracts {
         Assert.That(a.GetComponent<CharacterController>().height,Is.EqualTo(1.8f));
         Assert.That(UnityEngine.Rendering.GraphicsSettings.defaultRenderPipeline,Is.Not.Null);
     }
+    [Test] public void SelectedWizardRigAndArticulatedSceptrePreserveCapsule(){
+        var a=AssetDatabase.LoadAssetAtPath<GameObject>(ProjectBuilder.Baked+"Prefabs/ArcaneFamiliar.prefab");
+        var actor=a.GetComponent<BrawlArcano.Player.ArcaneActor>();
+        Assert.That(actor.visual.GetComponentsInChildren<Collider>(true).Length,Is.Zero);
+        var ts=actor.visual.GetComponentsInChildren<Transform>(true);
+        foreach(var name in new[]{"hero_mineral_familiar","BrowL","BrowR","FootL","FootR","CapeTip","StaffCore","StaffOrbitA","StaffOrbitB"})
+            Assert.That(ts.Any(t=>t.name==name),Is.True,name);
+        var head=ts.Single(t=>t.name=="Head");
+        var face=(ts.Single(t=>t.name=="EyeL").position+ts.Single(t=>t.name=="EyeR").position)*.5f-head.position;
+        face.y=0;Assert.That(Vector3.Dot(face.normalized,a.transform.forward),Is.GreaterThan(.98f),"Visible gaze aligned to actual actor forward");
+        Assert.That(a.GetComponent<CharacterController>().radius,Is.EqualTo(.45f));
+        Assert.That(actor.staffRelic,Is.Not.Null);
+        var staffScale=actor.staffRelic.transform.lossyScale;
+        Assert.That(staffScale.x,Is.EqualTo(.90f).Within(.015f));
+        Assert.That(staffScale.y,Is.EqualTo(.90f).Within(.015f));
+        Assert.That(staffScale.z,Is.EqualTo(.90f).Within(.015f));
+        var art=AssetDatabase.LoadAssetAtPath<BrawlArcano.Art.ArtCatalog>(ProjectBuilder.Baked+"Data/ArtCatalog.asset");
+        Assert.That(art.Model("hero_mineral_familiar"),Is.Not.Null);Assert.That(art.Model("hero_staff_world"),Is.Not.Null);
+        Assert.That(art.models.Any(m=>m.key.Contains("Goblin")||m.key.Contains("goblin")),Is.False,"Reserved goblin source is not a player asset");
+        Assert.That(art.Material("MineralTeamWool").GetTexture("_BumpMap"),Is.Not.Null);
+        Assert.That(art.Material("MineralSkin").GetTexture("_BaseMap"),Is.Not.Null);
+    }
     [Test] public void BiomeLookHasOnePermanentFinishAndSixPrefilteredEnvironments(){
         var renderer=AssetDatabase.LoadAssetAtPath<UniversalRendererData>(ProjectBuilder.Baked+"Settings/ArcaneRenderer.asset");
         Assert.That(renderer.rendererFeatures.Count(x=>x is ScreenSpaceAmbientOcclusion&&x.isActive),Is.EqualTo(1));

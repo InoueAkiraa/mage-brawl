@@ -69,3 +69,6 @@ Run the generated desktop player with `--review=lobby --capture=/absolute/path/l
 
 ### Ruínas no Céu — volume e mecanismos
 [Mar de nuvens tridimensional, arenito CC0, novas ruínas e guinchos físicos](../docs/unity/SKY_VOLUMETRIC.md). A atmosfera volumétrica é parte da identidade da arena, não uma opção estética a desabilitar. As escadas e os mecanismos respondem à destruição dos setores e estruturas reais.
+
+### Familiar e cajado astrolábio
+[Adaptação do Wizard Creation CC0, cabeça não humana, 22 ossos e física de ragdoll](../docs/unity/FAMILIAR_PRODUCTION.md). O Goblin CC0 está guardado como fonte futura para inimigos, não como avatar jogável.

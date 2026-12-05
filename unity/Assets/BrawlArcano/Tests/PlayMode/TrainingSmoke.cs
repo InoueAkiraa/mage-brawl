@@ -645,4 +645,48 @@ public sealed class TrainingSmoke {
         winch.owner.ApplyHp(winch.owner.spec.hp,s.Clock,Color.clear);winch.Refresh();Assert.That(winch.wheel.gameObject.activeInHierarchy&&winch.cable.enabled,Is.True);
         s.enabled=true;s.BackToLobby();yield return null;
     }
+
+    [UnityTest] public IEnumerator AdaptedFamiliarGaitCastStaffAndConnectedRagdoll(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();
+        s.ReviewControlled=true;s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);yield return new WaitForFixedUpdate();
+        var a=s.Actors[2];var p=new Vector3(12.15f,0,8.35f);
+        Assert.That(s.Arena.TryFloor(p.x,p.z,s.Clock,out var y),Is.True);p.y=y+.06f;
+        a.Respawn(p);a.transform.rotation=Quaternion.LookRotation(new Vector3(.65f,0,.76f));
+        for(int i=0;i<5;i++){yield return new WaitForFixedUpdate();a.Step(Vector3.zero,false,false,Time.fixedDeltaTime,s.Clock,1,1,s.Arena);}
+        var hip=a.visual.GetComponentsInChildren<Transform>().First(t=>t.name=="HipL");var rest=hip.localRotation;
+        var start=a.transform.position;
+        for(int i=0;i<18;i++){yield return new WaitForFixedUpdate();a.Step(a.transform.forward,false,false,Time.fixedDeltaTime,s.Clock,1,1,s.Arena);a.pose.Sample(Time.fixedDeltaTime);}
+        Assert.That(Vector3.Distance(start,a.transform.position),Is.GreaterThan(.5f));Assert.That(a.pose.Gait,Is.GreaterThan(.25f));
+        Assert.That(Quaternion.Angle(rest,hip.localRotation),Is.GreaterThan(2));
+        Assert.That(a.staffRelic.HasMechanism,Is.True);Assert.That(s.cameraRig.Relic.HasMechanism,Is.True);
+        var staffRenderers=a.staffRelic.GetComponentsInChildren<Renderer>();
+        var bounds=staffRenderers[0].bounds;foreach(var r in staffRenderers)bounds.Encapsulate(r.bounds);
+        Assert.That(bounds.size.magnitude,Is.InRange(.85f,1.85f),"World staff must be an artefact, not a 100-metre FBX mount");
+        var skin=a.visual.GetComponentInChildren<SkinnedMeshRenderer>();
+        Assert.That(skin.bounds.size.y,Is.InRange(1.0f,3.0f),"Skin bounds in world metres");
+        var orbit=a.staffRelic.GetComponentsInChildren<Transform>().Single(t=>t.name=="StaffOrbitA");var angle=orbit.localRotation;
+        var spell=s.catalog.Spell(a.Loadout[0]);
+        Assert.That(s.Magic.TryCast(a,spell,a.transform.position+a.transform.forward*7,s.Clock),Is.True);
+        Assert.That(a.staffRelic.Pulse,Is.GreaterThan(.9f));a.staffRelic.Sample(.16f);
+        Assert.That(Quaternion.Angle(angle,orbit.localRotation),Is.GreaterThan(10));Assert.That(a.pose.CastWeight,Is.GreaterThan(.1f));
+        var gem=staffRenderers.First(r=>r.sharedMaterials.Any(m=>m&&m.name=="StaffCrystal"));
+        var mi=System.Array.FindIndex(gem.sharedMaterials,m=>m&&m.name=="StaffCrystal");var block=new MaterialPropertyBlock();gem.GetPropertyBlock(block,mi);
+        Assert.That(gem.sharedMaterials[mi].shader.name,Is.EqualTo("BrawlArcano/StaffGem"));
+        Assert.That(Vector4.Distance(a.staffRelic.ElementColor,spell.Color),Is.LessThan(.015f));
+        Assert.That(block.GetColor("_EmissionColor").maxColorComponent,Is.GreaterThan(.15f));
+        var cam=s.cameraRig;cam.Present(.033f);
+        Assert.That(cam.transform.position.y-s.Local.transform.position.y,Is.InRange(1.40f,1.84f));
+        a.Impulse(-a.transform.forward*4+Vector3.up*3,s.Clock,false);a.State.Eliminate();
+        yield return new WaitForFixedUpdate();yield return null;
+        Assert.That(a.DeathPresented,Is.True);
+        var rag=GameObject.Find("Familiar • ragdoll");Assert.That(rag,Is.Not.Null);
+        Assert.That(rag.GetComponentsInChildren<Rigidbody>().Length,Is.EqualTo(10));
+        var joints=rag.GetComponentsInChildren<CharacterJoint>();Assert.That(joints.Length,Is.EqualTo(9));
+        Assert.That(joints.All(j=>j.connectedBody&&j.gameObject.layer==2),Is.True);
+        Assert.That(joints.Where(j=>j.name=="HipL"||j.name=="HipR").All(j=>j.connectedBody.name=="Torso"),Is.True);
+        for(int i=0;i<10;i++)yield return new WaitForFixedUpdate();
+        Assert.That(rag.GetComponentsInChildren<Rigidbody>().All(b=>float.IsFinite(b.position.x)&&float.IsFinite(b.position.y)&&float.IsFinite(b.position.z)),Is.True);
+        s.BackToLobby();yield return null;Assert.That(BrawlArcano.Player.FamiliarRagdoll.ActiveCount,Is.Zero);
+    }
 }

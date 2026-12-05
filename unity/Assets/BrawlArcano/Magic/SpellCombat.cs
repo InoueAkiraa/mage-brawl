@@ -54,7 +54,7 @@ namespace BrawlArcano.Magic {
             if(s.id=="rock_quake"&&!a.Controller.isGrounded)return false;
             if(s.type=="wall"&&!CanPlaceWall(a,s,d,len,now,out var wallPos))return false;
             if(!a.State.TryCast(s,now))return false;
-            a.CastPose();fx.Play("cast",a.Center,.58f);fx.Cast(spell,a.Center,d,a.Local);CastConfirmed?.Invoke(a,spell);
+            a.CastPose(spell.Color);fx.Play("cast",a.Center,.58f);fx.Cast(spell,a.Center,d,a.Local);CastConfirmed?.Invoke(a,spell);
             switch(s.type){
                 case "self":
                     foreach(var t in actors)if(t.State.Alive&&!a.State.IsEnemy(t.State)&&Vector3.Distance(t.transform.position,pos)<=s.radius){
@@ -133,6 +133,7 @@ namespace BrawlArcano.Magic {
         {
             if(!target.State.Alive||!Enemy(owner,target))return;
             var result=target.State.Hit(spell.spec,amount,ActorId(owner),now,scale,control,stun);
+            if(result.Damage>0){if(target.State.Alive)target.pose?.Impact(impulse,result.Damage*.024f);else target.RememberFatalImpulse(impulse);}
             if(control&&impulse.sqrMagnitude>0&&target.State.Alive){target.State.Tag(ActorId(owner),now,spell.spec.id);target.Impulse(impulse,now);}
             if(result.Reaction!=Reaction.None)fx.RingAt(fx.transform,target.Center,.75f,spell.Color,.35f,.06f);
         }

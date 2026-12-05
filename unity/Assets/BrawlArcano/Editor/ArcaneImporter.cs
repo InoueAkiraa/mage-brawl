@@ -4,7 +4,7 @@ using UnityEngine;
 namespace BrawlArcano.EditorTools {
     public sealed class ArcaneImporter:AssetPostprocessor {
         const string Prefix="Assets/BrawlArcano/Generated/";
-        public override uint GetVersion()=>5;
+        public override uint GetVersion()=>6;
         bool Relevant=>assetPath.StartsWith(Prefix,System.StringComparison.Ordinal);
         void OnPreprocessTexture(){
             if(!Relevant)return;
@@ -38,7 +38,7 @@ namespace BrawlArcano.EditorTools {
             m.materialImportMode=ModelImporterMaterialImportMode.ImportStandard;
             m.materialLocation=ModelImporterMaterialLocation.InPrefab;m.addCollider=false;m.isReadable=false;
             m.globalScale=1;m.useFileScale=true;m.bakeAxisConversion=true;
-            m.importAnimation=false;m.animationType=assetPath.EndsWith("arcane_familiar.fbx")?ModelImporterAnimationType.Generic:ModelImporterAnimationType.None;
+            m.importAnimation=false;m.animationType=(assetPath.EndsWith("arcane_familiar.fbx")||assetPath.EndsWith("hero_mineral_familiar.fbx"))?ModelImporterAnimationType.Generic:ModelImporterAnimationType.None;
             m.optimizeGameObjects=false;
         }
         void OnPreprocessAudio(){

@@ -8,6 +8,7 @@ namespace BrawlArcano.Player {
     public sealed class ArcaneActor : MonoBehaviour {
         public Transform visual;
         public FamiliarPose pose;
+        public StaffRelic staffRelic;
         public CombatState State {get;private set;}
         public string[] Loadout {get;private set;}
         public string RitualId {get;private set;}
@@ -18,6 +19,9 @@ namespace BrawlArcano.Player {
         public bool DeathPresented {get;set;}
         public CharacterController Controller {get;private set;}
         public Vector3 Velocity {get;private set;}
+        public bool Dashing=>dashLeft>0;
+        public Vector3 DeathImpulse {get;private set;}
+        public void RememberFatalImpulse(Vector3 force){if(!State.Alive)DeathImpulse=force;}
         public Vector3 Center=>transform.position+Vector3.up*1f;
         public float DashRemaining(float time)=>Mathf.Max(0,dashReady-time);
         PlayerSpec tuning;
@@ -35,17 +39,17 @@ namespace BrawlArcano.Player {
         {
             Controller.enabled=false;transform.position=position;
             var inward=-new Vector3(position.x,0,position.z);if(inward.sqrMagnitude>0)transform.rotation=Quaternion.LookRotation(inward);
-            State.Respawn();Velocity=Vector3.zero;dashLeft=dashReady=knockLeft=0;DeathPresented=false;
-            visual.gameObject.SetActive(true);Controller.enabled=true;
+            State.Respawn();Velocity=Vector3.zero;DeathImpulse=Vector3.zero;dashLeft=dashReady=knockLeft=0;DeathPresented=false;
+            visual.gameObject.SetActive(true);pose?.ResetPose();Controller.enabled=true;
         }
         public void PresentDeath(){
             Controller.enabled=false;visual.gameObject.SetActive(false);DeathPresented=true;
         }
-        public void CastPose()=>pose?.Cast();
+        public void CastPose(Color color){pose?.Cast();staffRelic?.Cast(color);}
         public void Impulse(Vector3 force,float clock,bool hostile=true)
         {
             if(!State.Alive)return;
-            if(hostile)force*=State.KnockScale(clock);
+            if(hostile){force*=State.KnockScale(clock);pose?.Impact(force,force.magnitude*.16f);}
             Velocity=new Vector3(Velocity.x+force.x,Mathf.Max(Velocity.y,0)+force.y,Velocity.z+force.z);
             knockLeft=.40f;dashLeft=0;
         }

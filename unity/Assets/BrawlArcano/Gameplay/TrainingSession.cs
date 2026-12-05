@@ -87,7 +87,7 @@ namespace BrawlArcano.Gameplay {
                 a.Respawn(arena.Spawn(i));effects.AttachStatus(a);
                 if(i!=0){
                     var block=new MaterialPropertyBlock();
-                    var tint=new[]{Color.white,new Color(.75f,.34f,.20f),new Color(.20f,.55f,.65f),new Color(.52f,.35f,.68f)}[i];
+                    var tint=new[]{Color.white,new Color(.68f,.35f,.23f),new Color(.28f,.57f,.58f),new Color(.57f,.37f,.65f)}[i];
                     foreach(var r in a.visual.GetComponentsInChildren<Renderer>()){
                         var mats=r.sharedMaterials;for(int m=0;m<mats.Length;m++)if(mats[m]&&mats[m].name.Contains("Team")){block.SetColor("_BaseColor",tint);r.SetPropertyBlock(block,m);}
                     }
@@ -96,7 +96,7 @@ namespace BrawlArcano.Gameplay {
             }
             local=actors[0];stepDistance=0;localWasGrounded=false;cameraRig.Initialize(local,art);
             magic=new SpellCombat(catalog,art,arena,effects,actors);ritual=new RitualController(arena,effects,magic,catalog,atmosphere,actors);mapMechanics=new MapMechanics(arena,catalog,magic,effects,actors);
-            magic.CastConfirmed+=(a,s)=>{if(a==local)cameraRig.Kick();};
+            magic.CastConfirmed+=(a,s)=>{if(a==local)cameraRig.Kick(s.Color);};
             magic.ImpactConfirmed+=(a,p,id)=>{
                 if(!local||!local.State.Alive)return;
                 var spell=catalog.Spell(id);float radius=spell?Mathf.Max(spell.spec.aoe,spell.spec.radius):4f;
@@ -134,7 +134,7 @@ namespace BrawlArcano.Gameplay {
             selected=input.Select(selected);movement=input.Move;
             jumpQueued|=input.Jump;dashQueued|=input.Dash;ritualQueued|=input.Ritual;castHeld=input.Cast;
         }
-        void LateUpdate(){if(Playing||Finished)cameraRig.Present(Time.deltaTime);if(local)hud.Refresh(input!=null&&input.Score);}
+        void LateUpdate(){if(Playing||Finished){if(SelectedSpell)cameraRig.SelectStaff(SelectedSpell.Color);cameraRig.Present(Time.deltaTime);}if(local)hud.Refresh(input!=null&&input.Score);}
         Vector3 Aim(){
             var c=cameraRig.view;var ray=new Ray(c.transform.position,c.transform.forward);
             int count=Physics.RaycastNonAlloc(ray,aimHits,85,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore);

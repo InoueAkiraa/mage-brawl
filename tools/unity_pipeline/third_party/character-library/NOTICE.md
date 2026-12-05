@@ -1,0 +1,6 @@
+# Character source library
+- **Wizard Creation**, Johannes Nienaber Creations — [author's listing, CC0](https://opengameart.org/content/wizard-creation). The actual FBX and palette are archived here; the adapter retains and resculpts the source outfit, hat, footwear and skin weights. The source palette is used as a material-region reference, not as the runtime cloth texture.
+- **Wizard Lizard**, mess110 — [author's listing, CC0](https://opengameart.org/content/wizard-lizard-0). The archive supplies the original rigged reptilian head topology, not the original avatar body, tongue or animations. Reshape and replace the materials and eyes for Brawl Arcano. Original public-domain notice preserved.
+- **Goblins**, Daniel Gruginski — [author's repository, CC0](https://github.com/danielgruginski/Goblins). Saved for future enemies only at the user's request; currently **not imported or instantiated as the player**. Includes the actual game-ready FBX, two hand-painted textures, shaman spell clips and full CC0 license; source commit and file hashes are pinned.
+
+The source-lock records licenses, URLs, original archive, authors, revision and SHA-256. No YAPYAP assets or proprietary meshes are copied.

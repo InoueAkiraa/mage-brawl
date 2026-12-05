@@ -215,6 +215,29 @@ def prepare():
                     "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project with CC0 inputs",
                     "origin":"Graded Poly Haven CC0 woodland surface, tangent normal/AO and packed roughness; verified source lock",
                     "original_project_dependencies":[{"source":f.relative_to(ROOT).as_posix(),"sha256":sha(f)} for f in forest_inputs(key)]})
+        familiar=ROOT/"tools/unity_pipeline/mineral_familiar.py"
+        checkrun([blender,"--background","--factory-startup","--disable-autoexec","--python-exit-code","1","--python",familiar,"--",stage/"Models",REVIEW/"mineral-familiar.json"],stdout=(REVIEW/"mineral-familiar.log").open("w"),stderr=subprocess.STDOUT)
+        for row in read(REVIEW/"mineral-familiar.json"):
+            dst="Models/"+row["output"]
+            records.append({"source":familiar.relative_to(ROOT).as_posix(),"source_sha256":sha(familiar),
+                "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project with CC0 inputs",
+                "origin":"Adapted CC0 Wizard Creation robe, hat and weights; Wizard Lizard nonhuman head; 22-bone rig and original wide eyes, ornaments; Blender FBX roundtrip",
+                "concept_sha256":sha(ROOT/"docs/reference/mineral-familiar-concept.png"),
+                "original_project_dependencies":[{"source":p.relative_to(ROOT).as_posix(),"sha256":sha(p)} for p in
+                    [ROOT/"tools/art_pipeline/models.py",ROOT/"tools/unity_pipeline/third_party/character-library/source-lock.json",
+                     *sorted((ROOT/"tools/unity_pipeline/third_party/character-library/wizard").glob("*")),
+                     *sorted((ROOT/"tools/unity_pipeline/third_party/character-library/lizard").glob("*"))]],
+                **{k:v for k,v in row.items() if k!="output"}})
+        familiar_material=ROOT/"tools/unity_pipeline/familiar_surface_material.py"
+        checkrun([sys.executable,familiar_material,stage/"Textures"])
+        from familiar_surface_material import SETS as FAMILIAR_SURFACES,inputs as familiar_inputs
+        for key in FAMILIAR_SURFACES:
+            for suffix in ("albedo","normal","metallicsmooth","occlusion"):
+                dst="Textures/"+key+"_"+suffix+".png"
+                records.append({"source":familiar_material.relative_to(ROOT).as_posix(),"source_sha256":sha(familiar_material),
+                    "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project with CC0 inputs",
+                    "origin":"Verified CC0 woven wool, leather and mineral PBR surfaces, original pigment and veins",
+                    "original_project_dependencies":[{"source":f.relative_to(ROOT).as_posix(),"sha256":sha(f)} for f in familiar_inputs(key)]})
         sky_production=ROOT/"tools/unity_pipeline/sky_production.py"
         checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",sky_production,"--",stage/"Models",REVIEW/"sky-production.json"],stdout=(REVIEW/"sky-production.log").open("w"),stderr=subprocess.STDOUT)
         for row in read(REVIEW/"sky-production.json"):

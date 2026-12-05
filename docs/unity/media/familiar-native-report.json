@@ -1,0 +1,22 @@
+{
+  "arena": "island",
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "screenshots": [
+    "familiar-front.png",
+    "familiar-face.png",
+    "familiar-back.png",
+    "familiar-run.png",
+    "familiar-cast.png",
+    "familiar-ragdoll.png",
+    "familiar-ragdoll-landed.png",
+    "familiar-first-person.png"
+  ],
+  "travelled": 3.9197745323181152,
+  "castConfirmed": true,
+  "firstPersonCast": true,
+  "deathPresented": true,
+  "ragdollFound": true,
+  "staffMechanism": true,
+  "ragdollBodies": 10,
+  "ragdollJoints": 9
+}

@@ -34,6 +34,7 @@
 - [Passagem anterior do Céu: calcário, degraus e cascatas](SKY_PRODUCTION.md)
 - [Santuário das Armadilhas: arquitetura e avisos dos oito elementos](SANCTUARY_PRODUCTION.md)
 - [Iluminação integrada: seis perfis, sombras, reflexos e atmosfera](INTEGRATED_LIGHTING.md)
+- [Personagem: Wizard CC0 adaptado, olhos expressivos, cajado e ragdoll](FAMILIAR_PRODUCTION.md)
 - [Critérios de fidelidade para os seis mapas](FIDELITY_TARGETS.md)
 - [Relatório de testes, capturas Blender, Unity e limitações](VALIDATION.md)
 - [Inventário de assets e proveniência](asset_inventory.json)

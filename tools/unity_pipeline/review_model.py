@@ -28,6 +28,9 @@ def main(model,output,texture_dir=None):
     mapping.update({"SkyMoss":"moss","SkyRoot":"wood","SkyBronze":"bronze","SkyBanner":"robe"})
     for key in ("SanctuaryMasonry","SanctuaryTrim","SanctuaryRecess","SanctuaryRock"):mapping[key]="sanctuary_weathered"
     mapping.update({"SanctuaryBronze":"bronze","SanctuaryBanner":"robe"})
+    for key in ("MineralTeamWool","MineralBurgundy","MineralWoolShadow","MineralBinding"):mapping[key]="familiar_wool"
+    for key in ("MineralLeather","MineralLeatherDark"):mapping[key]="familiar_leather"
+    for key in ("MineralSkin","MineralSkinLight","MineralSkinDark"):mapping[key]="familiar_mineral"
     for mat in bpy.data.materials:
         folder=Path(texture_dir) if texture_dir else None
         if mat.name in ("TempleRuneVoid","SanctuaryPortalCrystal","TrapRune","TrapCore","SanctuaryEmber"):
@@ -62,7 +65,7 @@ def main(model,output,texture_dir=None):
             n=nodes.new("ShaderNodeTexImage");n.image=bpy.data.images.load(str(p.resolve()),check_existing=True)
             if suffix=="albedo":
                 mix=nodes.new("ShaderNodeMixRGB");mix.blend_type="MULTIPLY";mix.inputs[0].default_value=1
-                tint={"TeamCloth":(.34,.23,.36,1),"TeamTrim":(.63,.49,.33,1),"StoneDark":(.67,.68,.72,1),
+                tint={"MineralTeamWool":(.13,.22,.31,1),"MineralBurgundy":(.33,.13,.12,1),"MineralWoolShadow":(.22,.24,.27,1),"MineralBinding":(.66,.44,.22,1),"MineralLeather":(.44,.29,.17,1),"MineralLeatherDark":(.25,.16,.10,1),"MineralSkin":(.87,.94,.85,1),"MineralSkinLight":(1.07,1.08,.98,1),"MineralSkinDark":(.59,.73,.64,1),"TeamCloth":(.34,.23,.36,1),"TeamTrim":(.63,.49,.33,1),"StoneDark":(.67,.68,.72,1),
                       "SanctuaryRecess":(.49,.46,.57,1),"SanctuaryBronze":(.90,.62,.33,1),"SanctuaryBanner":(.48,.15,.27,1),
                       "SkyCliffDeep":(.59,.60,.72,1),"SkyBronze":(.88,.69,.39,1),"SkyBanner":(.78,.23,.13,1),
                       "ForestBarkDark":(.55,.43,.26,1),"ForestBarkMoss":(.58,.76,.30,1),"ForestLeafDeep":(.65,.81,.50,1),"ForestLeafGold":(.90,.74,.29,1),
