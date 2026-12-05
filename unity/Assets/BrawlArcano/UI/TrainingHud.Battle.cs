@@ -111,6 +111,16 @@ namespace BrawlArcano.UI {
             var scale=Vector3.one*(active?1.07f:1);
             if(slotRoots[i].anchoredPosition!=position)slotRoots[i].anchoredPosition=position;
             if(slotRoots[i].localScale!=scale)slotRoots[i].localScale=scale;
+            // In two rows the lower seals cover the old external indices
+            // of the upper row. Give those four an inset corner legend,
+            // away from the central cooldown numeral; bottom indices
+            // and the wide single row retain their external placement.
+            var key=slotKeys[i].rectTransform;
+            bool inset=compactBattle&&i<4;
+            var keyPosition=inset?new Vector2(-18,18):new Vector2(0,-40);
+            var keySize=inset?new Vector2(25,20):new Vector2(50,23);
+            if(key.anchoredPosition!=keyPosition)key.anchoredPosition=keyPosition;
+            if(key.sizeDelta!=keySize)key.sizeDelta=keySize;
         }
         void ArrangeSpellReadouts(bool anomaly){
             float width=anomaly?Mathf.Clamp(hudAvailable-400,300,580):compactBattle?380:510;

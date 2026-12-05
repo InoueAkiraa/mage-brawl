@@ -50,3 +50,11 @@ python tools/unity_pipeline/review_grimoire_arenas.py report
 ```
 
 As capturas são retomáveis e vinculadas por hashes ao player e aos arquivos nativos. A matriz de fenômenos é uma revisão representativa após o HUD; as matrizes integrais de eventos anteriores permanecem documentadas.
+
+## Correção do layout compacto — novo checkpoint
+
+A revisão visual em 1024×768 mostrou que a segunda fila de selos encobria os atalhos 1–4. Esses quatro números agora ficam no canto interno do próprio selo; a recarga mantém o centro livre, e os atalhos 5–8 e a fila larga preservam suas posições. A rota nativa passou a exigir os oito números corretos, tamanho mínimo, limites da tela e ausência de sobreposição com os demais selos.
+
+O novo player LZ4HC tem **356.335.924 bytes** (+1.930), fingerprint `60440d7761d230c2631fdb7c4b453b95158e641c1eaafd6331327cf97491a310`, mesmas seis assinaturas físicas. 19 EditMode + 57 PlayMode aprovados, 1.118 asserções Core e 122 scripts analisados. O piloto curto em Alto 4:3 passou com entrada real (40 cliques, 95 controles verificados) e inspeção visual dos oito atalhos, inclusive durante recarga. [Imagem nativa](media/grimoire-compact-keys.webp) · [Relatório do piloto](grimoire-compact-fix-report.json).
+
+As três rotas completas e as medições anteriores acima são do checkpoint anterior à correção. A matriz completa está sendo recapturada com a nova fingerprint; não se reutilizam as medições anteriores como evidência deste novo executável.

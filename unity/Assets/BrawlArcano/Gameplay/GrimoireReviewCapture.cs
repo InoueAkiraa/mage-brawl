@@ -311,6 +311,24 @@ namespace BrawlArcano.Gameplay {
             CheckBook(s,r);r.controlsChecked+=driver.CheckVisible(controls);r.projectionProved=true;
             if(proveTurn)yield return Record(s,path,"turn-settled",shots);
         }
+        static void CheckBattleKeys(TrainingSession s){
+            Canvas.ForceUpdateCanvases();
+            var rects=s.hud.GetComponentsInChildren<RectTransform>(false);
+            Rect Bounds(RectTransform t){
+                var corners=new Vector3[4];t.GetWorldCorners(corners);
+                var points=corners.Select(c=>RectTransformUtility.WorldToScreenPoint(null,c)).ToArray();
+                return Rect.MinMaxRect(points.Min(p=>p.x),points.Min(p=>p.y),points.Max(p=>p.x),points.Max(p=>p.y));
+            }
+            var slots=Enumerable.Range(1,8).Select(i=>rects.Single(t=>t.name=="Grimoire seal "+i)).ToArray();
+            for(int i=0;i<slots.Length;i++){
+                var key=slots[i].GetComponentsInChildren<Text>(false).Single(t=>t.name=="Key "+i);
+                Require(key.text==(i+1).ToString(),"Battle slot key identity lost");
+                var bounds=Bounds(key.rectTransform);
+                Require(bounds.width>=9&&bounds.height>=9&&bounds.xMin>=0&&bounds.yMin>=0&&bounds.xMax<=Screen.width&&bounds.yMax<=Screen.height,"Battle key outside screen");
+                for(int j=0;j<slots.Length;j++)if(i!=j)
+                    Require(!bounds.Overlaps(Bounds(slots[j])),"Battle key covered by another seal: "+(i+1));
+            }
+        }
         static string[] Loadout(TrainingSession s)=>s.hud.GrimoireLoadoutSnapshot?.ToArray()??Array.Empty<string>();
         static bool Canonical(TrainingSession s,string[] ids)=>ids.Length==8&&GameData.ResolveLoadout(s.catalog.Book,ids).SequenceEqual(ids)
             &&ids.Distinct().Count()==8;
@@ -465,7 +483,7 @@ namespace BrawlArcano.Gameplay {
                         &&s.graphics.Current==originalTier&&!s.hud.GrimoireVisible&&s.cameraRig.WeaponCamera&&s.cameraRig.WeaponCamera.enabled
                         &&BookDetached(s,bookCamera),"Match used wrong settings or book still in battle");
                     if(native)Require(Cursor.lockState==CursorLockMode.Locked,"Native match did not capture pointer");
-                    r.beginProved=true;r.battleHudProved=true;
+                    r.beginProved=true;CheckBattleKeys(s);r.battleHudProved=true;
                     yield return Record(s,path,"battle",shots);
                     // Genuine input action (native). Editor may not have a
                     // focused game window, so its fallback is only a state

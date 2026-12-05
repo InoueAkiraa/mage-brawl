@@ -1,0 +1,2264 @@
+{
+  "native": true,
+  "nativeFingerprint": "60440d7761d230c2631fdb7c4b453b95158e641c1eaafd6331327cf97491a310",
+  "fullRoute": false,
+  "samePhysicalGeometry": true,
+  "buildBytes": 356335924,
+  "tests": {
+    "editmode": {
+      "total": 19,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0
+    },
+    "playmode": {
+      "total": 57,
+      "passed": 57,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "reviews": [
+    {
+      "mode": "menu-book-flow",
+      "arena": "island",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "screenshot": "/workspace/mage-brawl/art-review/art-next/grimoire-3d/pilot-compact/high/4x3/island-menu-book-flow.png",
+      "quality": "high",
+      "width": 1024,
+      "height": 768,
+      "frames": 8,
+      "medianMs": 459.2583312988281,
+      "p90Ms": 531.8037719726562,
+      "p99Ms": 531.8037719726562,
+      "bookThickness": 0.3499999940395355,
+      "turnDepth": 1.4776568412780762,
+      "turnNonplanarity": 0.6248552799224854,
+      "turnFreeEdgeTravel": 1.519310474395752,
+      "bookVertices": 13659,
+      "bookTriangles": 4553,
+      "turnVertices": 2567,
+      "turnTriangles": 2756,
+      "realClicks": 40,
+      "controlsChecked": 95,
+      "spellsTested": 8,
+      "presetsTested": 1,
+      "ritualsTested": 1,
+      "arenasTested": 2,
+      "qualitiesTested": 3,
+      "fullRoute": false,
+      "passed": true,
+      "geometryProved": true,
+      "projectionProved": true,
+      "turnProved": true,
+      "turnGateProved": true,
+      "keyboardFocusProved": true,
+      "keyboardPauseProved": true,
+      "selectionsPreserved": true,
+      "arenaPreviewProved": true,
+      "qualityPersisted": true,
+      "chaosOptional": true,
+      "beginProved": true,
+      "battleHudProved": true,
+      "castByMouse": true,
+      "pauseNoCast": true,
+      "pauseClockContinues": true,
+      "pauseQualityProved": true,
+      "resumeProved": true,
+      "returnProved": true,
+      "resultProved": true,
+      "reentryProved": true,
+      "cleanupProved": true,
+      "keyboardPageTurnProved": true,
+      "submitDuringTurnBlocked": true,
+      "turnCancelledOnHide": true,
+      "turnReentryProved": true,
+      "turnDisableReentryProved": true,
+      "inputDevicesRestored": true,
+      "bookCameraRestored": true,
+      "inputs": [
+        {
+          "id": "chapter-loadout",
+          "hit": "Grimoire control · chapter-loadout",
+          "focus": "",
+          "screen": {
+            "x": 457.3133850097656,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chapter-loadout",
+          "hit": "Grimoire control · chapter-loadout",
+          "focus": "",
+          "screen": {
+            "x": 457.3133850097656,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chapter-duel",
+          "hit": "Grimoire control · chapter-duel",
+          "focus": "",
+          "screen": {
+            "x": 347.94012451171875,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "arena-next",
+          "hit": "Grimoire control · arena-next",
+          "focus": "Grimoire control · arena-next",
+          "screen": {
+            "x": 447.7619323730469,
+            "y": 488.52874755859375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "arena-next",
+          "hit": "Grimoire control · arena-next",
+          "focus": "Grimoire control · arena-next",
+          "screen": {
+            "x": 447.7619323730469,
+            "y": 488.52874755859375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "arena-prev",
+          "hit": "Grimoire control · arena-prev",
+          "focus": "Grimoire control · arena-prev",
+          "screen": {
+            "x": 201.27365112304688,
+            "y": 488.52874755859375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "arena-next",
+          "hit": "Grimoire control · arena-next",
+          "focus": "Grimoire control · arena-next",
+          "screen": {
+            "x": 447.7619323730469,
+            "y": 488.52874755859375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "arena-next",
+          "hit": "Grimoire control · arena-next",
+          "focus": "Grimoire control · arena-next",
+          "screen": {
+            "x": 447.7619323730469,
+            "y": 488.52874755859375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "arena-next",
+          "hit": "Grimoire control · arena-next",
+          "focus": "Grimoire control · arena-next",
+          "screen": {
+            "x": 447.7619323730469,
+            "y": 488.52874755859375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "arena-next",
+          "hit": "Grimoire control · arena-next",
+          "focus": "Grimoire control · arena-next",
+          "screen": {
+            "x": 447.7619323730469,
+            "y": 488.52874755859375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "arena-next",
+          "hit": "Grimoire control · arena-next",
+          "focus": "Grimoire control · arena-next",
+          "screen": {
+            "x": 447.7619323730469,
+            "y": 488.52874755859375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "preset-warden",
+          "hit": "Grimoire control · preset-warden",
+          "focus": "Grimoire control · preset-warden",
+          "screen": {
+            "x": 324.51776123046875,
+            "y": 290.04833984375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chapter-loadout",
+          "hit": "Grimoire control · chapter-loadout",
+          "focus": "",
+          "screen": {
+            "x": 457.3133850097656,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-fire",
+          "hit": "Grimoire control · spell-fire",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 227.06893920898438,
+            "y": 496.41064453125
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-water",
+          "hit": "Grimoire control · spell-water",
+          "focus": "Grimoire control · spell-water",
+          "screen": {
+            "x": 227.06893920898438,
+            "y": 435.5050964355469
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-thunder_storm",
+          "hit": "Grimoire control · spell-thunder_storm",
+          "focus": "Grimoire control · spell-thunder_storm",
+          "screen": {
+            "x": 324.51776123046875,
+            "y": 374.59954833984375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-rock",
+          "hit": "Grimoire control · spell-rock",
+          "focus": "Grimoire control · spell-rock",
+          "screen": {
+            "x": 227.06893920898438,
+            "y": 313.69403076171875
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-ice",
+          "hit": "Grimoire control · spell-ice",
+          "focus": "Grimoire control · spell-ice",
+          "screen": {
+            "x": 602.0335083007812,
+            "y": 496.41064453125
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-gravity",
+          "hit": "Grimoire control · spell-gravity",
+          "focus": "Grimoire control · spell-gravity",
+          "screen": {
+            "x": 602.0335083007812,
+            "y": 435.5050964355469
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-wind",
+          "hit": "Grimoire control · spell-wind",
+          "focus": "Grimoire control · spell-wind",
+          "screen": {
+            "x": 602.0335083007812,
+            "y": 374.59954833984375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-light",
+          "hit": "Grimoire control · spell-light",
+          "focus": "Grimoire control · spell-light",
+          "screen": {
+            "x": 602.0335083007812,
+            "y": 313.69403076171875
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chapter-rituals",
+          "hit": "Grimoire control · chapter-rituals",
+          "focus": "",
+          "screen": {
+            "x": 566.6866455078125,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "ritual-meteorfall",
+          "hit": "Grimoire control · ritual-meteorfall",
+          "focus": "Grimoire control · ritual-meteorfall",
+          "screen": {
+            "x": 324.51776123046875,
+            "y": 490.6783447265625
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chapter-settings",
+          "hit": "Grimoire control · chapter-settings",
+          "focus": "",
+          "screen": {
+            "x": 676.0598754882812,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "quality-potato",
+          "hit": "Grimoire control · quality-potato",
+          "focus": "",
+          "screen": {
+            "x": 237.57809448242188,
+            "y": 489.9617919921875
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "quality-medium",
+          "hit": "Grimoire control · quality-medium",
+          "focus": "",
+          "screen": {
+            "x": 324.517578125,
+            "y": 489.9617919921875
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "quality-high",
+          "hit": "Grimoire control · quality-high",
+          "focus": "",
+          "screen": {
+            "x": 411.457275390625,
+            "y": 489.9617919921875
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chaos-on",
+          "hit": "Grimoire control · chaos-on",
+          "focus": "",
+          "screen": {
+            "x": 389.72235107421875,
+            "y": 388.21368408203125
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chaos-off",
+          "hit": "Grimoire control · chaos-off",
+          "focus": "",
+          "screen": {
+            "x": 259.31280517578125,
+            "y": 388.21368408203125
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chaos-on",
+          "hit": "Grimoire control · chaos-on",
+          "focus": "",
+          "screen": {
+            "x": 389.72235107421875,
+            "y": 388.21368408203125
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "settings-duel",
+          "hit": "Grimoire control · settings-duel",
+          "focus": "",
+          "screen": {
+            "x": 324.517578125,
+            "y": 208.3631591796875
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "begin",
+          "hit": "Grimoire control · begin",
+          "focus": "",
+          "screen": {
+            "x": 699.4822998046875,
+            "y": 225.5601806640625
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "pause-quality-potato",
+          "hit": "Grimoire control · pause-quality-potato",
+          "focus": "",
+          "screen": {
+            "x": 421.8409729003906,
+            "y": 392.86810302734375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "pause-quality-high",
+          "hit": "Grimoire control · pause-quality-high",
+          "focus": "",
+          "screen": {
+            "x": 602.1589965820312,
+            "y": 392.86810302734375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "pause-resume",
+          "hit": "Grimoire control · pause-resume",
+          "focus": "",
+          "screen": {
+            "x": 512.0,
+            "y": 323.40130615234375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "pause-restart",
+          "hit": "Grimoire control · pause-restart",
+          "focus": "Grimoire control · arena-prev",
+          "screen": {
+            "x": 512.0,
+            "y": 277.5827941894531
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "begin",
+          "hit": "Grimoire control · begin",
+          "focus": "",
+          "screen": {
+            "x": 699.4822998046875,
+            "y": 225.56015014648438
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "result-new",
+          "hit": "Grimoire control · result-new",
+          "focus": "Grimoire control · arena-prev",
+          "screen": {
+            "x": 512.0,
+            "y": 321.1842956542969
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "begin",
+          "hit": "Grimoire control · begin",
+          "focus": "",
+          "screen": {
+            "x": 699.4823608398438,
+            "y": 225.56011962890625
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "pause-restart",
+          "hit": "Grimoire control · pause-restart",
+          "focus": "Grimoire control · arena-prev",
+          "screen": {
+            "x": 512.0,
+            "y": 277.5827941894531
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "arena-next",
+          "hit": "Grimoire control · arena-next",
+          "focus": "Grimoire control · arena-prev",
+          "screen": {
+            "x": 447.7619323730469,
+            "y": 488.52874755859375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "arena-prev",
+          "hit": "Grimoire control · arena-prev",
+          "focus": "Grimoire control · arena-prev",
+          "screen": {
+            "x": 201.27365112304688,
+            "y": 488.52874755859375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "begin",
+          "hit": "Grimoire control · begin",
+          "focus": "Grimoire control · arena-prev",
+          "screen": {
+            "x": 699.4823608398438,
+            "y": 225.56011962890625
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chapter-loadout",
+          "hit": "Grimoire control · chapter-loadout",
+          "focus": "Grimoire control · arena-prev",
+          "screen": {
+            "x": 457.3133850097656,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chapter-rituals",
+          "hit": "Grimoire control · chapter-rituals",
+          "focus": "Grimoire control · arena-prev",
+          "screen": {
+            "x": 566.6866455078125,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chapter-settings",
+          "hit": "Grimoire control · chapter-settings",
+          "focus": "Grimoire control · arena-prev",
+          "screen": {
+            "x": 676.0598754882812,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "duel-loadout",
+          "hit": "Grimoire control · duel-loadout",
+          "focus": "Grimoire control · arena-prev",
+          "screen": {
+            "x": 699.4823608398438,
+            "y": 329.4577941894531
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "duel-rituals",
+          "hit": "Grimoire control · duel-rituals",
+          "focus": "Grimoire control · arena-prev",
+          "screen": {
+            "x": 699.4823608398438,
+            "y": 286.4656677246094
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "next-chapter",
+          "hit": "Grimoire control · next-chapter",
+          "focus": "Grimoire control · arena-prev",
+          "screen": {
+            "x": 755.8727416992188,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "preset-duelist",
+          "hit": "Grimoire control · preset-duelist",
+          "focus": "Grimoire control · arena-prev",
+          "screen": {
+            "x": 324.51776123046875,
+            "y": 336.6231689453125
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "preset-tempest",
+          "hit": "Grimoire control · preset-tempest",
+          "focus": "Grimoire control · arena-prev",
+          "screen": {
+            "x": 324.51776123046875,
+            "y": 243.4735107421875
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "preset-warden",
+          "hit": "Grimoire control · preset-warden",
+          "focus": "Grimoire control · arena-prev",
+          "screen": {
+            "x": 324.51776123046875,
+            "y": 290.04833984375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chapter-duel",
+          "hit": "Grimoire control · chapter-duel",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 347.94012451171875,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chapter-rituals",
+          "hit": "Grimoire control · chapter-rituals",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 566.6866455078125,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chapter-settings",
+          "hit": "Grimoire control · chapter-settings",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 676.0598754882812,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "loadout-duel",
+          "hit": "Grimoire control · loadout-duel",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 324.51776123046875,
+            "y": 196.18214416503906
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "next-chapter",
+          "hit": "Grimoire control · next-chapter",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 755.8727416992188,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "previous-chapter",
+          "hit": "Grimoire control · previous-chapter",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 268.12725830078125,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-fire",
+          "hit": "Grimoire control · spell-fire",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 227.06893920898438,
+            "y": 496.41064453125
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-fire_fan",
+          "hit": "Grimoire control · spell-fire_fan",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 421.96661376953125,
+            "y": 496.41064453125
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-fire_meteor",
+          "hit": "Grimoire control · spell-fire_meteor",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 324.51776123046875,
+            "y": 496.41064453125
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-gravity",
+          "hit": "Grimoire control · spell-gravity",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 602.0335083007812,
+            "y": 435.5050964355469
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-gravity_mass",
+          "hit": "Grimoire control · spell-gravity_mass",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 796.9312744140625,
+            "y": 435.5050964355469
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-gravity_repulse",
+          "hit": "Grimoire control · spell-gravity_repulse",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 699.4823608398438,
+            "y": 435.5050964355469
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-ice",
+          "hit": "Grimoire control · spell-ice",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 602.0335083007812,
+            "y": 496.41064453125
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-ice_freeze",
+          "hit": "Grimoire control · spell-ice_freeze",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 796.9312744140625,
+            "y": 496.41064453125
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-ice_nova",
+          "hit": "Grimoire control · spell-ice_nova",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 699.4823608398438,
+            "y": 496.41064453125
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-light",
+          "hit": "Grimoire control · spell-light",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 602.0335083007812,
+            "y": 313.69403076171875
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-light_barrier",
+          "hit": "Grimoire control · spell-light_barrier",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 796.9312744140625,
+            "y": 313.69403076171875
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-light_lance",
+          "hit": "Grimoire control · spell-light_lance",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 699.4823608398438,
+            "y": 313.69403076171875
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-rock",
+          "hit": "Grimoire control · spell-rock",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 227.06893920898438,
+            "y": 313.69403076171875
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-rock_quake",
+          "hit": "Grimoire control · spell-rock_quake",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 324.51776123046875,
+            "y": 313.69403076171875
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-rock_shards",
+          "hit": "Grimoire control · spell-rock_shards",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 421.96661376953125,
+            "y": 313.69403076171875
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-thunder",
+          "hit": "Grimoire control · spell-thunder",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 227.06893920898438,
+            "y": 374.59954833984375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-thunder_chain",
+          "hit": "Grimoire control · spell-thunder_chain",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 421.96661376953125,
+            "y": 374.59954833984375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-thunder_storm",
+          "hit": "Grimoire control · spell-thunder_storm",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 324.51776123046875,
+            "y": 374.59954833984375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-water",
+          "hit": "Grimoire control · spell-water",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 227.06893920898438,
+            "y": 435.5050964355469
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-water_tide",
+          "hit": "Grimoire control · spell-water_tide",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 421.96661376953125,
+            "y": 435.5050964355469
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-water_wave",
+          "hit": "Grimoire control · spell-water_wave",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 324.51776123046875,
+            "y": 435.5050964355469
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-wind",
+          "hit": "Grimoire control · spell-wind",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 602.0335083007812,
+            "y": 374.59954833984375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-wind_gust",
+          "hit": "Grimoire control · spell-wind_gust",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 699.4823608398438,
+            "y": 374.59954833984375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "spell-wind_leap",
+          "hit": "Grimoire control · spell-wind_leap",
+          "focus": "Grimoire control · spell-fire",
+          "screen": {
+            "x": 796.9312744140625,
+            "y": 374.59954833984375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chapter-duel",
+          "hit": "Grimoire control · chapter-duel",
+          "focus": "Grimoire control · ritual-meteorfall",
+          "screen": {
+            "x": 347.94012451171875,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chapter-loadout",
+          "hit": "Grimoire control · chapter-loadout",
+          "focus": "Grimoire control · ritual-meteorfall",
+          "screen": {
+            "x": 457.3133850097656,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chapter-settings",
+          "hit": "Grimoire control · chapter-settings",
+          "focus": "Grimoire control · ritual-meteorfall",
+          "screen": {
+            "x": 676.0598754882812,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "next-chapter",
+          "hit": "Grimoire control · next-chapter",
+          "focus": "Grimoire control · ritual-meteorfall",
+          "screen": {
+            "x": 755.8727416992188,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "previous-chapter",
+          "hit": "Grimoire control · previous-chapter",
+          "focus": "Grimoire control · ritual-meteorfall",
+          "screen": {
+            "x": 268.12725830078125,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "ritual-astral_shift",
+          "hit": "Grimoire control · ritual-astral_shift",
+          "focus": "Grimoire control · ritual-meteorfall",
+          "screen": {
+            "x": 324.51776123046875,
+            "y": 410.42633056640625
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "ritual-frost_age",
+          "hit": "Grimoire control · ritual-frost_age",
+          "focus": "Grimoire control · ritual-meteorfall",
+          "screen": {
+            "x": 324.51776123046875,
+            "y": 330.1743469238281
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "ritual-meteorfall",
+          "hit": "Grimoire control · ritual-meteorfall",
+          "focus": "Grimoire control · ritual-meteorfall",
+          "screen": {
+            "x": 324.51776123046875,
+            "y": 490.6783447265625
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "rituals-duel",
+          "hit": "Grimoire control · rituals-duel",
+          "focus": "Grimoire control · ritual-meteorfall",
+          "screen": {
+            "x": 324.51776123046875,
+            "y": 213.37901306152344
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chaos-on",
+          "hit": "Grimoire control · chaos-on",
+          "focus": "Grimoire control · quality-potato",
+          "screen": {
+            "x": 389.7225341796875,
+            "y": 388.2137451171875
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chapter-duel",
+          "hit": "Grimoire control · chapter-duel",
+          "focus": "Grimoire control · quality-potato",
+          "screen": {
+            "x": 347.94012451171875,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chapter-loadout",
+          "hit": "Grimoire control · chapter-loadout",
+          "focus": "Grimoire control · quality-potato",
+          "screen": {
+            "x": 457.3133850097656,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chapter-rituals",
+          "hit": "Grimoire control · chapter-rituals",
+          "focus": "Grimoire control · quality-potato",
+          "screen": {
+            "x": 566.6866455078125,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "previous-chapter",
+          "hit": "Grimoire control · previous-chapter",
+          "focus": "Grimoire control · quality-potato",
+          "screen": {
+            "x": 268.12725830078125,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "quality-medium",
+          "hit": "Grimoire control · quality-medium",
+          "focus": "Grimoire control · quality-potato",
+          "screen": {
+            "x": 324.51776123046875,
+            "y": 489.9617919921875
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "quality-potato",
+          "hit": "Grimoire control · quality-potato",
+          "focus": "Grimoire control · quality-potato",
+          "screen": {
+            "x": 237.57809448242188,
+            "y": 489.9617919921875
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "settings-duel",
+          "hit": "Grimoire control · settings-duel",
+          "focus": "Grimoire control · quality-potato",
+          "screen": {
+            "x": 324.51776123046875,
+            "y": 208.36325073242188
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chaos-on",
+          "hit": "Grimoire control · chaos-on",
+          "focus": "",
+          "screen": {
+            "x": 389.72235107421875,
+            "y": 388.21368408203125
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chapter-duel",
+          "hit": "Grimoire control · chapter-duel",
+          "focus": "",
+          "screen": {
+            "x": 347.94012451171875,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chapter-loadout",
+          "hit": "Grimoire control · chapter-loadout",
+          "focus": "",
+          "screen": {
+            "x": 457.3133850097656,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chapter-rituals",
+          "hit": "Grimoire control · chapter-rituals",
+          "focus": "",
+          "screen": {
+            "x": 566.6866455078125,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "previous-chapter",
+          "hit": "Grimoire control · previous-chapter",
+          "focus": "",
+          "screen": {
+            "x": 268.12725830078125,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "quality-high",
+          "hit": "Grimoire control · quality-high",
+          "focus": "",
+          "screen": {
+            "x": 411.457275390625,
+            "y": 489.9617919921875
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "quality-medium",
+          "hit": "Grimoire control · quality-medium",
+          "focus": "",
+          "screen": {
+            "x": 324.517578125,
+            "y": 489.9617919921875
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "settings-duel",
+          "hit": "Grimoire control · settings-duel",
+          "focus": "",
+          "screen": {
+            "x": 324.517578125,
+            "y": 208.3631591796875
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chaos-on",
+          "hit": "Grimoire control · chaos-on",
+          "focus": "",
+          "screen": {
+            "x": 389.72235107421875,
+            "y": 388.21368408203125
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chapter-duel",
+          "hit": "Grimoire control · chapter-duel",
+          "focus": "",
+          "screen": {
+            "x": 347.94012451171875,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chapter-loadout",
+          "hit": "Grimoire control · chapter-loadout",
+          "focus": "",
+          "screen": {
+            "x": 457.3133850097656,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chapter-rituals",
+          "hit": "Grimoire control · chapter-rituals",
+          "focus": "",
+          "screen": {
+            "x": 566.6866455078125,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "previous-chapter",
+          "hit": "Grimoire control · previous-chapter",
+          "focus": "",
+          "screen": {
+            "x": 268.12725830078125,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "quality-high",
+          "hit": "Grimoire control · quality-high",
+          "focus": "",
+          "screen": {
+            "x": 411.457275390625,
+            "y": 489.9617919921875
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "quality-potato",
+          "hit": "Grimoire control · quality-potato",
+          "focus": "",
+          "screen": {
+            "x": 237.577880859375,
+            "y": 489.9617919921875
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "settings-duel",
+          "hit": "Grimoire control · settings-duel",
+          "focus": "",
+          "screen": {
+            "x": 324.517578125,
+            "y": 208.3631591796875
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chaos-on",
+          "hit": "Grimoire control · chaos-on",
+          "focus": "",
+          "screen": {
+            "x": 389.72235107421875,
+            "y": 388.21368408203125
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chapter-duel",
+          "hit": "Grimoire control · chapter-duel",
+          "focus": "",
+          "screen": {
+            "x": 347.94012451171875,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chapter-loadout",
+          "hit": "Grimoire control · chapter-loadout",
+          "focus": "",
+          "screen": {
+            "x": 457.3133850097656,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chapter-rituals",
+          "hit": "Grimoire control · chapter-rituals",
+          "focus": "",
+          "screen": {
+            "x": 566.6866455078125,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "previous-chapter",
+          "hit": "Grimoire control · previous-chapter",
+          "focus": "",
+          "screen": {
+            "x": 268.12725830078125,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "quality-medium",
+          "hit": "Grimoire control · quality-medium",
+          "focus": "",
+          "screen": {
+            "x": 324.517578125,
+            "y": 489.9617919921875
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "quality-potato",
+          "hit": "Grimoire control · quality-potato",
+          "focus": "",
+          "screen": {
+            "x": 237.577880859375,
+            "y": 489.9617919921875
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "settings-duel",
+          "hit": "Grimoire control · settings-duel",
+          "focus": "",
+          "screen": {
+            "x": 324.517578125,
+            "y": 208.3631591796875
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "arena-next",
+          "hit": "Grimoire control · arena-next",
+          "focus": "Grimoire control · arena-prev",
+          "screen": {
+            "x": 447.76177978515625,
+            "y": 488.5287170410156
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "arena-prev",
+          "hit": "Grimoire control · arena-prev",
+          "focus": "Grimoire control · arena-prev",
+          "screen": {
+            "x": 201.27340698242188,
+            "y": 488.5287170410156
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "begin",
+          "hit": "Grimoire control · begin",
+          "focus": "Grimoire control · arena-prev",
+          "screen": {
+            "x": 699.4822998046875,
+            "y": 225.5601806640625
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chapter-loadout",
+          "hit": "Grimoire control · chapter-loadout",
+          "focus": "Grimoire control · arena-prev",
+          "screen": {
+            "x": 457.3133850097656,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chapter-rituals",
+          "hit": "Grimoire control · chapter-rituals",
+          "focus": "Grimoire control · arena-prev",
+          "screen": {
+            "x": 566.6866455078125,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "chapter-settings",
+          "hit": "Grimoire control · chapter-settings",
+          "focus": "Grimoire control · arena-prev",
+          "screen": {
+            "x": 676.0598754882812,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "duel-loadout",
+          "hit": "Grimoire control · duel-loadout",
+          "focus": "Grimoire control · arena-prev",
+          "screen": {
+            "x": 699.4822998046875,
+            "y": 329.4578552246094
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "duel-rituals",
+          "hit": "Grimoire control · duel-rituals",
+          "focus": "Grimoire control · arena-prev",
+          "screen": {
+            "x": 699.4822998046875,
+            "y": 286.4656982421875
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "next-chapter",
+          "hit": "Grimoire control · next-chapter",
+          "focus": "Grimoire control · arena-prev",
+          "screen": {
+            "x": 755.8727416992188,
+            "y": 21.431243896484375
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "preset-duelist",
+          "hit": "Grimoire control · preset-duelist",
+          "focus": "Grimoire control · arena-prev",
+          "screen": {
+            "x": 324.517578125,
+            "y": 336.6230773925781
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "preset-tempest",
+          "hit": "Grimoire control · preset-tempest",
+          "focus": "Grimoire control · arena-prev",
+          "screen": {
+            "x": 324.517578125,
+            "y": 243.47341918945312
+          },
+          "raycast": true,
+          "interactable": true
+        },
+        {
+          "id": "preset-warden",
+          "hit": "Grimoire control · preset-warden",
+          "focus": "Grimoire control · arena-prev",
+          "screen": {
+            "x": 324.517578125,
+            "y": 290.0482482910156
+          },
+          "raycast": true,
+          "interactable": true
+        }
+      ],
+      "shots": [
+        {
+          "phase": "duel",
+          "screenshot": "island-menu-book-flow.png",
+          "spread": "Duel",
+          "arena": "island",
+          "ritual": "meteorfall",
+          "quality": "high",
+          "spells": [
+            "fire",
+            "water",
+            "thunder",
+            "rock",
+            "ice",
+            "gravity",
+            "wind_leap",
+            "light"
+          ],
+          "turning": false,
+          "bookVisible": true,
+          "playing": false,
+          "paused": false,
+          "finished": false,
+          "chaos": false,
+          "turnProgress": 1.0
+        },
+        {
+          "phase": "preset",
+          "screenshot": "island-menu-book-flow-preset.png",
+          "spread": "Duel",
+          "arena": "island",
+          "ritual": "frost_age",
+          "quality": "high",
+          "spells": [
+            "fire_meteor",
+            "water_tide",
+            "thunder",
+            "rock_quake",
+            "ice_freeze",
+            "gravity_mass",
+            "wind_leap",
+            "light_barrier"
+          ],
+          "turning": false,
+          "bookVisible": true,
+          "playing": false,
+          "paused": false,
+          "finished": false,
+          "chaos": false,
+          "turnProgress": 1.0
+        },
+        {
+          "phase": "turn-mid",
+          "screenshot": "island-menu-book-flow-turn-mid.png",
+          "spread": "Duel",
+          "arena": "island",
+          "ritual": "frost_age",
+          "quality": "high",
+          "spells": [
+            "fire_meteor",
+            "water_tide",
+            "thunder",
+            "rock_quake",
+            "ice_freeze",
+            "gravity_mass",
+            "wind_leap",
+            "light_barrier"
+          ],
+          "turning": true,
+          "bookVisible": true,
+          "playing": false,
+          "paused": false,
+          "finished": false,
+          "chaos": false,
+          "turnProgress": 0.3700000047683716
+        },
+        {
+          "phase": "turn-settled",
+          "screenshot": "island-menu-book-flow-turn-settled.png",
+          "spread": "Loadout",
+          "arena": "island",
+          "ritual": "frost_age",
+          "quality": "high",
+          "spells": [
+            "fire_meteor",
+            "water_tide",
+            "thunder",
+            "rock_quake",
+            "ice_freeze",
+            "gravity_mass",
+            "wind_leap",
+            "light_barrier"
+          ],
+          "turning": false,
+          "bookVisible": true,
+          "playing": false,
+          "paused": false,
+          "finished": false,
+          "chaos": false,
+          "turnProgress": 1.0
+        },
+        {
+          "phase": "loadout",
+          "screenshot": "island-menu-book-flow-loadout.png",
+          "spread": "Loadout",
+          "arena": "island",
+          "ritual": "frost_age",
+          "quality": "high",
+          "spells": [
+            "fire",
+            "water",
+            "thunder_storm",
+            "rock",
+            "ice",
+            "gravity",
+            "wind",
+            "light"
+          ],
+          "turning": false,
+          "bookVisible": true,
+          "playing": false,
+          "paused": false,
+          "finished": false,
+          "chaos": false,
+          "turnProgress": 1.0
+        },
+        {
+          "phase": "rituals",
+          "screenshot": "island-menu-book-flow-rituals.png",
+          "spread": "Rituals",
+          "arena": "island",
+          "ritual": "meteorfall",
+          "quality": "high",
+          "spells": [
+            "fire",
+            "water",
+            "thunder_storm",
+            "rock",
+            "ice",
+            "gravity",
+            "wind",
+            "light"
+          ],
+          "turning": false,
+          "bookVisible": true,
+          "playing": false,
+          "paused": false,
+          "finished": false,
+          "chaos": false,
+          "turnProgress": 1.0
+        },
+        {
+          "phase": "settings",
+          "screenshot": "island-menu-book-flow-settings.png",
+          "spread": "Settings",
+          "arena": "island",
+          "ritual": "meteorfall",
+          "quality": "high",
+          "spells": [
+            "fire",
+            "water",
+            "thunder_storm",
+            "rock",
+            "ice",
+            "gravity",
+            "wind",
+            "light"
+          ],
+          "turning": false,
+          "bookVisible": true,
+          "playing": false,
+          "paused": false,
+          "finished": false,
+          "chaos": true,
+          "turnProgress": 1.0
+        },
+        {
+          "phase": "battle",
+          "screenshot": "island-menu-book-flow-battle.png",
+          "spread": "Duel",
+          "arena": "island",
+          "ritual": "meteorfall",
+          "quality": "high",
+          "spells": [
+            "fire",
+            "water",
+            "thunder_storm",
+            "rock",
+            "ice",
+            "gravity",
+            "wind",
+            "light"
+          ],
+          "turning": false,
+          "bookVisible": false,
+          "playing": true,
+          "paused": false,
+          "finished": false,
+          "chaos": true,
+          "turnProgress": 1.0
+        },
+        {
+          "phase": "battle-cast",
+          "screenshot": "island-menu-book-flow-battle-cast.png",
+          "spread": "Duel",
+          "arena": "island",
+          "ritual": "meteorfall",
+          "quality": "high",
+          "spells": [
+            "fire",
+            "water",
+            "thunder_storm",
+            "rock",
+            "ice",
+            "gravity",
+            "wind",
+            "light"
+          ],
+          "turning": false,
+          "bookVisible": false,
+          "playing": true,
+          "paused": false,
+          "finished": false,
+          "chaos": true,
+          "turnProgress": 1.0
+        },
+        {
+          "phase": "pause-settings",
+          "screenshot": "island-menu-book-flow-pause-settings.png",
+          "spread": "Duel",
+          "arena": "island",
+          "ritual": "meteorfall",
+          "quality": "potato",
+          "spells": [
+            "fire",
+            "water",
+            "thunder_storm",
+            "rock",
+            "ice",
+            "gravity",
+            "wind",
+            "light"
+          ],
+          "turning": false,
+          "bookVisible": false,
+          "playing": true,
+          "paused": true,
+          "finished": false,
+          "chaos": true,
+          "turnProgress": 1.0
+        },
+        {
+          "phase": "resumed",
+          "screenshot": "island-menu-book-flow-resumed.png",
+          "spread": "Duel",
+          "arena": "island",
+          "ritual": "meteorfall",
+          "quality": "high",
+          "spells": [
+            "fire",
+            "water",
+            "thunder_storm",
+            "rock",
+            "ice",
+            "gravity",
+            "wind",
+            "light"
+          ],
+          "turning": false,
+          "bookVisible": false,
+          "playing": true,
+          "paused": false,
+          "finished": false,
+          "chaos": true,
+          "turnProgress": 1.0
+        },
+        {
+          "phase": "returned-lobby",
+          "screenshot": "island-menu-book-flow-returned-lobby.png",
+          "spread": "Duel",
+          "arena": "island",
+          "ritual": "meteorfall",
+          "quality": "high",
+          "spells": [
+            "fire",
+            "water",
+            "thunder_storm",
+            "rock",
+            "ice",
+            "gravity",
+            "wind",
+            "light"
+          ],
+          "turning": false,
+          "bookVisible": true,
+          "playing": false,
+          "paused": false,
+          "finished": false,
+          "chaos": true,
+          "turnProgress": 1.0
+        },
+        {
+          "phase": "result",
+          "screenshot": "island-menu-book-flow-result.png",
+          "spread": "Duel",
+          "arena": "island",
+          "ritual": "meteorfall",
+          "quality": "high",
+          "spells": [
+            "fire",
+            "water",
+            "thunder_storm",
+            "rock",
+            "ice",
+            "gravity",
+            "wind",
+            "light"
+          ],
+          "turning": false,
+          "bookVisible": false,
+          "playing": false,
+          "paused": false,
+          "finished": true,
+          "chaos": true,
+          "turnProgress": 1.0
+        },
+        {
+          "phase": "result-return",
+          "screenshot": "island-menu-book-flow-result-return.png",
+          "spread": "Duel",
+          "arena": "island",
+          "ritual": "meteorfall",
+          "quality": "high",
+          "spells": [
+            "fire",
+            "water",
+            "thunder_storm",
+            "rock",
+            "ice",
+            "gravity",
+            "wind",
+            "light"
+          ],
+          "turning": false,
+          "bookVisible": true,
+          "playing": false,
+          "paused": false,
+          "finished": false,
+          "chaos": true,
+          "turnProgress": 1.0
+        },
+        {
+          "phase": "reentry",
+          "screenshot": "island-menu-book-flow-reentry.png",
+          "spread": "Duel",
+          "arena": "island",
+          "ritual": "meteorfall",
+          "quality": "high",
+          "spells": [
+            "fire",
+            "water",
+            "thunder_storm",
+            "rock",
+            "ice",
+            "gravity",
+            "wind",
+            "light"
+          ],
+          "turning": false,
+          "bookVisible": false,
+          "playing": true,
+          "paused": false,
+          "finished": false,
+          "chaos": true,
+          "turnProgress": 1.0
+        }
+      ],
+      "idlePerformance": {
+        "quality": "high",
+        "renderScale": 1.0,
+        "msaa": 2,
+        "shadowResolution": 2048,
+        "shadowCascades": 3,
+        "additionalLights": 8,
+        "mipLimit": 0,
+        "eligibleDetails": 55,
+        "culledDetails": 0,
+        "ambientEmitters": 1,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 64.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 77,
+        "movingSectors": 0,
+        "shadowBatches": 120,
+        "shadowSlotsAvoided": 379,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 120,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 3076.3438776802727,
+        "arenaSetupMs": 37.0858,
+        "matchSetupMs": 50.243500000000004,
+        "visualBudgetSetupMs": 0.3068000000000026,
+        "totalAllocatedBytes": 334060814,
+        "totalReservedBytes": 458649600,
+        "monoUsedBytes": 9236480,
+        "monoHeapBytes": 10555392,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 459235551.0,
+            "p90": 531799878.0,
+            "peak": 531799878.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 6597.0,
+            "p90": 6597.0,
+            "peak": 6597.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 167.0,
+            "p90": 167.0,
+            "peak": 167.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 6597.0,
+            "p90": 6597.0,
+            "peak": 6597.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 2112093.0,
+            "p90": 2112097.0,
+            "peak": 2112097.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 3955297.0,
+            "p90": 3955305.0,
+            "peak": 3955305.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 2021.0,
+            "p90": 2021.0,
+            "peak": 2021.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 343297389.0,
+            "p90": 343300415.0,
+            "peak": 343300415.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 469204992.0,
+            "p90": 469204992.0,
+            "peak": 469204992.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 47578628.0,
+            "p90": 57015812.0,
+            "peak": 57015812.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 444.812941,
+            "p90": 498.054544,
+            "peak": 498.054544
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "turnPerformance": {
+        "quality": "high",
+        "renderScale": 1.0,
+        "msaa": 2,
+        "shadowResolution": 2048,
+        "shadowCascades": 3,
+        "additionalLights": 8,
+        "mipLimit": 0,
+        "eligibleDetails": 55,
+        "culledDetails": 0,
+        "ambientEmitters": 1,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 64.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 77,
+        "movingSectors": 0,
+        "shadowBatches": 120,
+        "shadowSlotsAvoided": 379,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 120,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 3076.3438776802727,
+        "arenaSetupMs": 8.7029,
+        "matchSetupMs": 50.243500000000004,
+        "visualBudgetSetupMs": 0.0015999999999998238,
+        "totalAllocatedBytes": 267539354,
+        "totalReservedBytes": 475426816,
+        "monoUsedBytes": 10063872,
+        "monoHeapBytes": 10555392,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 508350228.0,
+            "p90": 514654370.0,
+            "peak": 514654370.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 6514.0,
+            "p90": 6514.0,
+            "peak": 6514.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 146.0,
+            "p90": 146.0,
+            "peak": 146.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 6514.0,
+            "p90": 6514.0,
+            "peak": 6514.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 2024150.0,
+            "p90": 2024154.0,
+            "peak": 2024154.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 3787839.0,
+            "p90": 3787847.0,
+            "peak": 3787847.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1610.0,
+            "p90": 1610.0,
+            "peak": 1610.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 277598875.0,
+            "p90": 277603379.0,
+            "peak": 277603379.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 485982208.0,
+            "p90": 485982208.0,
+            "peak": 485982208.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 47578628.0,
+            "p90": 47578628.0,
+            "peak": 47578628.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 509.565264,
+            "p90": 561.54197,
+            "peak": 561.54197
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "nativeImageSmoke": {
+        "centralLuminanceDeviation": {
+          "duel": 66.7835,
+          "preset": 60.5061,
+          "turn-mid": 43.8089,
+          "turn-settled": 59.9005,
+          "loadout": 59.7412,
+          "rituals": 61.6146,
+          "settings": 59.4404,
+          "battle": 54.2541,
+          "battle-cast": 54.5633,
+          "pause-settings": 35.6356,
+          "resumed": 55.5551,
+          "returned-lobby": 62.0417,
+          "result": 31.8278,
+          "result-return": 62.2649,
+          "reentry": 54.1985
+        },
+        "phaseDifferences": {
+          "turn-mid -> turn-settled": {
+            "meanAbsolutePixelDifference": 32.5635,
+            "fractionChangedAt6of255": 0.4407
+          },
+          "duel -> loadout": {
+            "meanAbsolutePixelDifference": 46.8775,
+            "fractionChangedAt6of255": 0.947
+          },
+          "loadout -> rituals": {
+            "meanAbsolutePixelDifference": 28.0971,
+            "fractionChangedAt6of255": 0.3577
+          },
+          "rituals -> settings": {
+            "meanAbsolutePixelDifference": 15.0507,
+            "fractionChangedAt6of255": 0.2501
+          },
+          "settings -> battle": {
+            "meanAbsolutePixelDifference": 73.139,
+            "fractionChangedAt6of255": 0.9572
+          },
+          "battle -> pause-settings": {
+            "meanAbsolutePixelDifference": 65.0204,
+            "fractionChangedAt6of255": 0.973
+          },
+          "resumed -> result": {
+            "meanAbsolutePixelDifference": 77.2167,
+            "fractionChangedAt6of255": 0.9889
+          }
+        }
+      },
+      "aspect": "4x3"
+    }
+  ]
+}
