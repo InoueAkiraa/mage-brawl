@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using BrawlArcano.Art;
 using BrawlArcano.Core;
 using UnityEngine;
@@ -63,6 +64,7 @@ namespace BrawlArcano.World {
                     biome=="forest"&&spec.kind=="crystal"?"hero_forest_crystal":
                     biome=="sky"&&spec.kind=="column"?"hero_sky_pier":
                     biome=="sky"&&spec.kind=="crystal"?"hero_sky_relic":
+                    biome=="sky"&&spec.kind=="sky_winch"?"hero_sky_winch":
                     biome=="glacier"&&spec.kind=="glacier_portal"?"hero_glacier_gateway":
                     biome=="glacier"&&spec.kind=="glacier_buttress"?"hero_glacier_wing":
                     biome=="glacier"&&spec.kind=="icepillar"?"hero_glacier_pier":
@@ -175,7 +177,7 @@ namespace BrawlArcano.World {
                 if(f.move!=null&&f.move.period>0)movers.Add(floor.AddComponent<FloorMover>());if(movers.Count>0&&movers[movers.Count-1].gameObject==floor)movers[movers.Count-1].floor=f;
             }
             if(sky||glacier)arena.terrain=platformTiles.ToArray();
-            if(sky)arena.terraces=SkyTerrace.Create(art,floorRoot.transform,saveTerrain);
+            if(sky)arena.terraces=SkyTerrace.Create(art,floorRoot.transform,saveTerrain).Concat(SkyGateSteps.Create(spec,art,floorRoot.transform,saveTerrain)).ToArray();
             if(traps)arena.terraces=SanctuaryStairs.Create(art,arena.terrain,saveTerrain);
             if(forest)arena.terraces=ForestRootLayout.Create(spec,art,arena.terrain,saveTerrain);
             foreach(var s in spec.structures){
@@ -198,6 +200,7 @@ namespace BrawlArcano.World {
                         }
                         if(nearest!=null)placed.y+=CitadelTerrain.HeightFor("sky",s.x-nearest.x,s.z-nearest.z)-.035f;
                         if(s.id=="s16")placed.y=SkyTerrace.Top-.035f;
+                        if(s.id.StartsWith("sky_gate_"))placed.y+=SkyGateSteps.TopOffset;
                     }
                 }
                 var cover=CreateStructure(placed,art,structuresRoot.transform,citadel:spec.id=="island",biome:spec.id);

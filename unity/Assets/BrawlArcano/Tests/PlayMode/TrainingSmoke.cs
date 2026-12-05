@@ -493,7 +493,7 @@ public sealed class TrainingSmoke {
         Assert.That(link.crown.activeSelf,Is.False);link.first.ApplyHp(link.first.spec.hp,s.Clock,Color.clear);yield return null;Assert.That(link.crown.activeSelf,Is.True);
         var streams=s.Arena.GetComponentsInChildren<Transform>().Where(t=>t.name.StartsWith("Falling spring")).ToArray();Assert.That(streams.Length,Is.EqualTo(5));
         foreach(var stream in streams)Assert.That(stream.GetComponentInParent<TerrainTile>(),Is.Not.Null);
-        foreach(var cloud in s.Arena.GetComponentsInChildren<SkyCloudDrift>())Assert.That(cloud.GetComponentsInChildren<Collider>(),Is.Empty);
+        var cloud=s.Arena.GetComponentInChildren<SkyCloudSea>();Assert.That(cloud,Is.Not.Null);Assert.That(cloud.GetComponentsInChildren<Collider>(),Is.Empty);
         s.BackToLobby();yield return null;
     }
 
@@ -534,7 +534,9 @@ public sealed class TrainingSmoke {
         foreach(var id in new[]{"island","glacier","volcano","sky","forest","traps","island"}){
             Assert.That(s.SelectArena(id),Is.True);yield return null;
             var a=s.atmosphere;var look=BiomeLook.For(id);
-            Assert.That(a.Look.Id,Is.EqualTo(id));Assert.That(RenderSettings.ambientMode,Is.EqualTo(AmbientMode.Trilight));
+            Assert.That(a.Look.Id,Is.EqualTo(id));
+            Assert.That(Shader.GetGlobalVector("_ArcaneCloudParams").x,Is.EqualTo(id=="sky"?1:0));
+            Assert.That(RenderSettings.ambientMode,Is.EqualTo(AmbientMode.Trilight));
             Assert.That(RenderSettings.ambientSkyColor,Is.EqualTo(look.Sky));
             Assert.That(RenderSettings.ambientEquatorColor,Is.EqualTo(look.Equator));
             Assert.That(RenderSettings.ambientGroundColor,Is.EqualTo(look.Ground));
@@ -547,11 +549,13 @@ public sealed class TrainingSmoke {
             var original=RenderSettings.skybox;var cube=RenderSettings.customReflectionTexture;
             a.BeginWeather("frost_age",Color.cyan,s.Arena);a.Tint(Color.cyan,.9f);
             Assert.That(Shader.GetGlobalVector("_ArcaneSkyLook").z,Is.EqualTo(0));
+            if(id=="sky")Assert.That(Shader.GetGlobalVector("_ArcaneCloudParams").z,Is.GreaterThan(1));
             Assert.That(RenderSettings.ambientSkyColor,Is.Not.EqualTo(look.Sky));
             Assert.That(Shader.GetGlobalVector("_ArcaneVeilParams").x,Is.GreaterThan(look.Mist.x));
             a.Restore();
             Assert.That(RenderSettings.skybox,Is.SameAs(original));
             Assert.That(RenderSettings.customReflectionTexture,Is.SameAs(cube));
+            Assert.That(Shader.GetGlobalVector("_ArcaneCloudParams").z,Is.EqualTo(1));
             Assert.That(RenderSettings.ambientSkyColor,Is.EqualTo(look.Sky));
             Assert.That(Shader.GetGlobalVector("_ArcaneVeilParams"),Is.EqualTo(look.Mist));
             Assert.That(Shader.GetGlobalVector("_ArcaneSkyLook").z,Is.EqualTo(1));
@@ -605,5 +609,40 @@ public sealed class TrainingSmoke {
         Assert.That(ward.IsAlive,Is.False);Assert.That(ward.collision.enabled,Is.False);
         ward.ApplyHp(ward.spec.hp,s.Clock,Color.clear);Assert.That(ward.collision.enabled,Is.True);
         s.BackToLobby();yield return null;
+    }
+    [UnityTest] public IEnumerator SkyOuterTreadsAndWinchesFollowCanonicalFloorOffsets(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;s.SelectArena("sky");
+        s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);yield return new WaitForFixedUpdate();
+        float[] at={1.75f,2.66f,4.10f},level={.17f,.335f,.50f};
+        for(int k=0;k<4;k++){
+            var dir=new Vector2(Mathf.Cos(k*Mathf.PI/2),Mathf.Sin(k*Mathf.PI/2));
+            for(int i=0;i<3;i++){
+                var local=dir*at[i];var world=dir*28+local;
+                Assert.That(s.Arena.TryFloor(world.x,world.y,s.Clock,out var h),Is.True);
+                Assert.That(h,Is.EqualTo(CitadelTerrain.HeightFor("sky",local.x,local.y)+level[i]).Within(.055f));
+            }
+        }
+        var fragment=s.Arena.terraces.First(c=>c.name.StartsWith("Sky outer stair")&&!c.GetComponentInParent<TerrainTile>().reinforced);
+        var tile=fragment.GetComponentInParent<TerrainTile>();
+        var center=fragment.transform.TransformPoint(fragment.GetComponent<MeshFilter>().sharedMesh.vertices[0]);
+        var fire=s.catalog.Spell("fire");
+        Assert.That(s.Arena.TryFloor(center.x,center.z,s.Clock,out _),Is.True);
+        s.Magic.DamageTerrain(tile,200,fire,s.Local,s.Clock,center);Physics.SyncTransforms();
+        Assert.That(fragment.gameObject.activeInHierarchy,Is.False);Assert.That(s.Arena.TryFloor(center.x,center.z,s.Clock,out _),Is.False);
+        tile.Restore();Physics.SyncTransforms();Assert.That(fragment.gameObject.activeInHierarchy,Is.True);
+        var winch=s.Arena.GetComponentsInChildren<SkyWinchMotion>().First(w=>w.owner.IsAlive&&!w.anchor.reinforced);
+        s.enabled=false;winch.carrier.Sample(0);winch.Refresh();var start=winch.wheel.localRotation;
+        var end=winch.cable.GetPosition(winch.cable.positionCount-1);
+        winch.carrier.Sample(3);Physics.SyncTransforms();winch.Refresh();
+        Assert.That(Quaternion.Angle(start,winch.wheel.localRotation),Is.GreaterThan(10));
+        Assert.That(Vector3.Distance(end,winch.cable.GetPosition(winch.cable.positionCount-1)),Is.GreaterThan(.50f));
+        winch.anchor.Damage(200,s.Clock);winch.Refresh();Assert.That(winch.cable.enabled,Is.False);
+        winch.anchor.Restore();winch.Refresh();Assert.That(winch.cable.enabled,Is.True);
+        s.Magic.DamageStructure(winch.owner,winch.owner.Hp*.35f,fire,s.Local,s.Clock);winch.Refresh();
+        Assert.That(winch.wheel.gameObject.activeInHierarchy||winch.cable.enabled,Is.False);
+        Assert.That(winch.owner.collision.enabled,Is.True);
+        winch.owner.ApplyHp(winch.owner.spec.hp,s.Clock,Color.clear);winch.Refresh();Assert.That(winch.wheel.gameObject.activeInHierarchy&&winch.cable.enabled,Is.True);
+        s.enabled=true;s.BackToLobby();yield return null;
     }
 }

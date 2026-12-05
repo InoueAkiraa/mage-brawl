@@ -1,5 +1,5 @@
-"""Original suspended limestone ruins, carved open arches and actual billowing
-cloud volumes. All geometry is Blender-authored and verified by FBX roundtrip."""
+"""Original suspended limestone ruins, carved arches, ivy and bronze mechanisms.
+All geometry is Blender-authored and verified by FBX roundtrip."""
 from pathlib import Path
 import sys,math,random,json,bpy
 from math import pi,tau,sin,cos
@@ -15,6 +15,54 @@ def vine(m,pts,seed,thickness=.045):
         x,y,z=p;sign=-1 if j%2 else 1;s=rng.uniform(.075,.13)
         vs=[(x,y,z),(x+sign*s*1.6,y-.025,z+s*.75),(x+sign*s*2.2,y-.04,z),(x+sign*s*1.3,y-.022,z-s*.75),(x+sign*s,y-.04,z)]
         m.add(vs,[(0,1,4),(1,2,4),(2,3,4),(3,0,4)],MOSS,True)
+
+def ivy_cluster(variant):
+    rng=random.Random(1400+variant);m=Mesh("Hanging ivy with actual stems and folded leaves")
+    for k in range(7):
+        x=(k-3)*.31+rng.uniform(-.11,.11);depth=rng.uniform(2.0,3.85)
+        points=[(x+.14*sin(j*.46+k),-.05+.115*cos(j*.52+k),-j*depth/14) for j in range(15)]
+        m.tube(points,.027,ROOT,5)
+        for j in range(2,14):
+            px,py,pz=points[j];side=-1 if (j+k)%2 else 1
+            size=rng.uniform(.10,.19);c=(px+side*.13,py-.055,pz+.03)
+            # Broad pointed heart-shaped leaves on a branch, folded central rib.
+            vs=[(px,py,pz),(c[0]+side*size*.38,c[1],c[2]+size*.61),
+                (c[0]+side*size*1.48,c[1]-.05,c[2]+size*.04),
+                (c[0]+side*size*.46,c[1],c[2]-size*.68),
+                (c[0],c[1]-.09,c[2])]
+            m.add(vs,[(0,1,4),(1,2,4),(2,3,4),(3,0,4)],"SkyIvySun" if j%3==0 else "SkyIvyShade",True)
+    return {m.name:m}
+
+def winch():
+    # The axle and moving wheel are separate nodes with a real pivot. The
+    # damage top owns the wheel; the scene binds rotation to carrier offset.
+    g=groups();base,low,mid,top=g.values()
+    for z,r,h,mat in [(.10,.79,.20,DARK),(.27,.75,.15,STONE),(.39,.64,.12,TRIM)]:
+        base.profile((0,0,0),[(z-h/2,r*.97),(z+h/2,r)],mat,8,pi/8)
+    low.block((0,0,.57),(1.18,.94,.28),STONE,.055)
+    for side in (-1,1):
+        low.block((side*.56,0,.83),(.21,.63,.66),GOLD,.034)
+        mid.block((side*.54,0,1.24),(.19,.38,.62),ROOT,.045)
+        mid.tube([(side*.53,-.30,.64),(side*.43,-.24,1.03),(side*.28,-.10,1.40)],.055,GOLD,7)
+        mid.tube([(side*.53,.30,.64),(side*.43,.24,1.03),(side*.28,.10,1.40)],.055,GOLD,7)
+    top.profile((0,0,0),[(1.14,.17),(1.35,.20),(1.48,.17)],GOLD,10,pi/10)
+    top.gem((0,-.37,1.36),.10,.22,RUNE,n=5)
+    wheel=Mesh("WinchWheelPivot")
+    for face in (-1,1):
+        wheel.circle((0,face*.27,0),.60,.061,GOLD,normal=(0,1,0),n=32)
+        wheel.circle((0,face*.30,0),.43,.035,GOLD,normal=(0,1,0),n=28)
+        wheel.circle((0,face*.31,0),.19,.054,TRIM,normal=(0,1,0),n=18)
+        for i in range(8):
+            a=i*tau/8
+            wheel.tube([(.15*cos(a),face*.30,.15*sin(a)),(.56*cos(a),face*.27,.56*sin(a))],.044,GOLD,6)
+        for i in range(16):
+            a=i*tau/16
+            wheel.gem((.62*cos(a),face*.27,.62*sin(a)),.046,.13,GOLD,a,n=5)
+    for i in range(8):
+        a=i*tau/8
+        wheel.tube([(.43*cos(a),-.26,.43*sin(a)),(.43*cos(a),.26,.43*sin(a))],.038,ROOT,5)
+    wheel.tube([(0,-.42,0),(0,.42,0)],.14,GOLD,12)
+    return g,wheel
 
 def banner(m,c,w,h,seed):
     rng=random.Random(seed);x,y,z=c;rows=[]
@@ -50,6 +98,10 @@ def cliff(variant):
         x=(k-2.5)*.75+rng.uniform(-.12,.10);y=-.97+rng.uniform(-.12,.08);h=rng.uniform(3.1,6)
         data=[(-h,.11),(-h*.68,.30),(-h*.36,.42),(-.52,.50),(-.21,.34)]
         m.profile((x,y,0),data,ROCK if k%3 else DARK,6,pi/6+k*.35,ridge=.13,ell=(1,.83))
+    # Diagonal splintered strata break the long straight plank silhouette.
+    for k in range(5):
+        x=(k-2)*.91+rng.uniform(-.13,.13);z=rng.uniform(-3.2,-1.3);h=rng.uniform(1.3,2.8)
+        m.profile((x,-1.12,0),[(z-h,.13),(z-h*.44,.38),(z,.55),(z+.24,.25)],TRIM if k%2 else ROCK,7,pi/7+k*.19,ridge=.18)
     # Fine weathered seams and moss ledges below actual walking lip.
     for j in range(3):
         z=-.62-j*1.35
@@ -145,6 +197,19 @@ def scenic(variant):
     for k in range(7):
         a=k*tau/7;pt=(cos(a)*5.5,sin(a)*3.5,0)
         vine(m,[(pt[0]+.10*sin(j),pt[1]+.04*cos(j),-.10-j*.39) for j in range(6)],441+k,.064)
+    # A second set of lower terraces and broken side walls gives each island
+    # an authored ruin silhouette rather than an empty circular slab.
+    for k in range(6):
+        a=k*tau/6+.13;x=cos(a)*5.1;y=sin(a)*3.15
+        m.block((x,y,.18),(.76,.64,.39),"SkyMasonryMoss" if k%2==0 else STONE,.05,a)
+        pts=[(x+.20*sin(j*.65+k),y+.10*cos(j*.54),-.10-j*.31) for j in range(10)]
+        vine(m,pts,700+variant*30+k,.054)
+    for side in (-1,1):
+        x=side*4.1;y=.89 if variant!=1 else -.65
+        m.block((x,y,.35),(1.15,1.08,.53),STONE,.07)
+        h=1.9 if variant==2 else 1.15
+        m.profile((x,y,0),[(.56,.48),(.75,.42),(.75+h,.35),(.88+h,.52)],TRIM,8,pi/8)
+        m.block((x,y,.95+h),(.81,.72,.28),"SkyMasonryMoss",.045)
     # Actual raised terraces and stairway in the distant ruin silhouette.
     m.block((0,.40,.25),(8.5,4.3,.50),STONE,.10)
     for j in range(5):
@@ -154,7 +219,7 @@ def scenic(variant):
         x=side*2.40
         for z,r,h,mat in [(1.18,.72,.31,DARK),(1.45,.61,.24,TRIM),(2.69,.47,2.25,STONE),(3.92,.68,.26,TRIM)]:
             m.profile((x,.64,0),[(z-h*.5,r*.97),(z+h*.5,r)],mat,8,pi/8)
-    if variant==0:
+    if variant!=1:
         for j in range(11):
             a=(j+.05)*pi/11;b=(j+.95)*pi/11
             def q(r,t,y):return (cos(t)*r,y+.64,4.04+sin(t)*r)
@@ -163,6 +228,12 @@ def scenic(variant):
         banner(m,(-.99,.14,5.25),.65,1.28,391)
         m.gem((0,.64,4.52),.23,.81,RUNE,n=5)
         m.circle((0,.64,4.96),.72,.045,GOLD,normal=(0,1,0),n=24)
+        if variant==2:
+            for j in range(7):
+                a=(j+.07)*pi/12;b=(j+.93)*pi/12
+                def q2(r,t,y):return (cos(t)*r+1.9,y-1.28,2.85+sin(t)*r)
+                m.rows([[q2(1.45,a,-.30),q2(1.45,b,-.30),q2(1.94,b,-.30),q2(1.94,a,-.30)],
+                        [q2(1.45,a,.30),q2(1.45,b,.30),q2(1.94,b,.30),q2(1.94,a,.30)]],TRIM)
     else:
         for x in (-2.4,2.4):
             m.block((x,.64,4.31),(1.15,1.25,.53),TRIM,.055)
@@ -172,31 +243,6 @@ def scenic(variant):
         m.block((-.97,.62,1.47),(1.17,1.14,.36),TRIM,.055)
         m.gem((-.97,.62,1.67),.21,.69,RUNE,n=5)
     return {m.name:m}
-
-def cloud(seed):
-    rng=random.Random(seed)
-    data=bpy.data.metaballs.new("Cumulus volume");data.resolution=.15;data.render_resolution=.13;data.threshold=.82
-    ob=bpy.data.objects.new("Cumulus bank",data);bpy.context.collection.objects.link(ob)
-    # Interpenetrating ellipsoid fields produce genuine seamless billows.
-    for j in range(19):
-        el=data.elements.new(type="ELLIPSOID")
-        x=(j%6-2.5)*1.62+rng.uniform(-.51,.44);y=(j//6-1.1)*1.53+rng.uniform(-.51,.44)
-        el.co=(x,y,rng.uniform(-.23,.57));el.radius=rng.uniform(1.52,2.05)
-        el.size_x=rng.uniform(.82,1.22);el.size_y=rng.uniform(.80,1.12);el.size_z=rng.uniform(.64,1.0);el.stiffness=2.0
-    # Taller puffs on the sunlit side, low rolled edges.
-    for j in range(6):
-        el=data.elements.new(type="ELLIPSOID");el.co=((j-2.5)*1.4+rng.uniform(-.3,.30),rng.uniform(-1.2,1.0),rng.uniform(.65,1.38))
-        el.radius=rng.uniform(1.23,1.68);el.size_x=1;el.size_y=.91;el.size_z=rng.uniform(.91,1.17);el.stiffness=2
-    # Smaller attached lobes break the homogeneous silhouette and give
-    # billows at several radii. They are volumetric unions, not flat sprites.
-    for j in range(17):
-        el=data.elements.new(type="ELLIPSOID");el.co=((j%6-2.5)*1.50+rng.uniform(-.47,.47),rng.uniform(-1.85,1.85),rng.uniform(.58,1.65))
-        el.radius=rng.uniform(.72,1.08);el.size_x=rng.uniform(.78,1.08);el.size_y=rng.uniform(.80,1.13);el.size_z=rng.uniform(.86,1.19);el.stiffness=1.8
-    bpy.ops.object.select_all(action="DESELECT");ob.select_set(True);bpy.context.view_layer.objects.active=ob;bpy.ops.object.convert(target="MESH")
-    ob=bpy.context.object;simplify(ob,3000);clean(ob)
-    for p in ob.data.polygons:p.use_smooth=True
-    uv_world(ob)
-    mats=make_materials();m=mats["IceLight"].copy();m.name="SkyCloudNear";ob.data.materials.append(m)
 
 def export(out,report):
     out=Path(out);out.mkdir(parents=True,exist_ok=True);rows=[]
@@ -210,16 +256,21 @@ def export(out,report):
         if abs(before["triangles"]-after["triangles"])>2:raise ValueError((name,before["triangles"],after["triangles"]))
         rows.append({"output":p.name,"triangles":after["triangles"],"pre_export_triangles":before["triangles"],"uv":True,"normals_finite":True,"degenerate_triangles":0,"materials":after["materials"],"roundtrip":"pass"})
         print("SKY PRODUCTION PASS",name,after["triangles"],flush=True)
-    jobs=[("hero_sky_pier",pier,8500,True),("hero_sky_relic",relic,3500,True),("sky_carved_vault",vault,6000,False)]
+    jobs=[("hero_sky_pier",pier,8500,True),("hero_sky_relic",relic,3500,True),("hero_sky_winch",winch,5500,True),("sky_carved_vault",vault,6000,False)]
     jobs += [(f"sky_limestone_cliff_{i+1}",lambda i=i:cliff(i),3500,False) for i in range(2)]
-    jobs += [(f"sky_scenic_island_{i+1}",lambda i=i:scenic(i),9000,False) for i in range(2)]
+    jobs += [(f"sky_scenic_island_{i+1}",lambda i=i:scenic(i),9000,False) for i in range(3)]
+    jobs += [(f"sky_hanging_ivy_{i+1}",lambda i=i:ivy_cluster(i),2500,False) for i in range(2)]
     for name,fn,budget,staged in jobs:
         fresh();mats=make_materials()
-        for key,src in [(STONE,"Sandstone"),(TRIM,"StoneLight"),(DARK,"Slate"),(ROCK,"Sandstone"),(GOLD,"Bronze"),(MOSS,"Moss"),(ROOT,"Wood"),(RUNE,"Rune"),("SkyBanner","Cloth"),("AstralCrystal","Crystal")]:
+        for key,src in [(STONE,"Sandstone"),(TRIM,"StoneLight"),(DARK,"Slate"),(ROCK,"Sandstone"),(GOLD,"Bronze"),(MOSS,"Moss"),(ROOT,"Wood"),(RUNE,"Rune"),("SkyBanner","Cloth"),("AstralCrystal","Crystal"),("SkyMasonryMoss","Moss"),("SkyIvySun","Leaf"),("SkyIvyShade","LeafDark")]:
             mats[key]=mats[src].copy();mats[key].name=key
-        for m in fn().values():m.obj(mats)
+        result=fn()
+        if name=="hero_sky_winch":
+            group,wheel=result
+            for m in group.values():m.obj(mats)
+            ob=wheel.obj(mats);ob.parent=bpy.data.objects["DamageTop"];ob.location.z=1.38
+        else:
+            for m in result.values():m.obj(mats)
         finish(name,budget,staged)
-    for i in range(4):
-        fresh();cloud(2001+i*72);finish(f"sky_cloud_bank_{i+1}",3400)
     Path(report).write_text(json.dumps(rows,indent=2)+"\n")
 if __name__=="__main__":export(*sys.argv[sys.argv.index("--")+1:])

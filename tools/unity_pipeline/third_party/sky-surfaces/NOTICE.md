@@ -1,0 +1,3 @@
+# Sandstone surface source scans
+
+Original 1k JPEG albedo, tangent-space OpenGL normals, roughness and ambient occlusion of [sandstone_cracks](https://polyhaven.com/a/sandstone_cracks) and [mossy_sandstone](https://polyhaven.com/a/mossy_sandstone), from the official [Poly Haven library](https://polyhaven.com/) under [CC0 1.0](https://polyhaven.com/license). Full source URLs, authors, official MD5, SHA-256 and byte counts in `source-lock.json`. The scans are graded by `sky_surface_material.py`; the generator verifies every original byte before producing Unity PBR maps. Commercial reuse and modification permitted by CC0. No paid service or assets copied from another game.

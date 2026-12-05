@@ -244,6 +244,13 @@ namespace BrawlArcano.World {
                     var cliff=root.TransformPoint(dir*(radius-.16f)+Vector3.down*(depth-height+.14f));
                     float width=radius*(moving?Rand(1.08f,1.33f):Rand(.61f,.86f));
                     Place("sky_limestone_cliff_"+(1+j%2),owner,cliff,new Vector3(width,depth,1.95f),270-angle*Mathf.Rad2Deg);
+                    if(j%2==0){
+                        float length=moving?Rand(1.24f,2.10f):Rand(2.2f,3.6f);
+                        var ivy=root.TransformPoint(dir*(radius+.11f)+Vector3.down*(length+.11f-height));
+                        // All vegetation hangs under the walking lip and follows
+                        // the exact physical sector on both moving and static islands.
+                        Place("sky_hanging_ivy_"+(1+(j/2)%2),owner,ivy,new Vector3(moving?1.15f:1.65f,length,.47f),90-angle*Mathf.Rad2Deg,false);
+                    }
                     if(!moving&&j%3==0){
                         var p=root.TransformPoint(dir*(radius-.73f)-Vector3.up*.77f);
                         Place("lib_kay_floor_foundation_front",owner,p,new Vector3(radius*.68f,.56f,1.12f),90-angle*Mathf.Rad2Deg,false,"SkyMasonry");
@@ -285,45 +292,44 @@ namespace BrawlArcano.World {
                     Place("lib_kay_floor_foundation_corner",owner.surface.transform,p-Vector3.up*.54f,new Vector3(w+.38f,.51f,w+.38f),0,false,"SkyMasonry");
                 }
             }
+            // Real destructible windlass covers. A cable ends at the actual
+            // moving tile; neither the line nor its gear creates traversable floor.
+            foreach(var st in arena.structures.Where(s=>s.spec.id.StartsWith("sky_winch_"))){
+                var carrier=arena.platforms.OrderBy(m=>Vector2.Distance(new Vector2(m.floor.x,m.floor.z),new Vector2(st.spec.x,st.spec.z))).First();
+                var anchor=carrier.GetComponentsInChildren<TerrainTile>().OrderBy(t=>t.reinforced?1:0).ThenBy(t=>t.Distance(st.spec.x,st.spec.z)).First();
+                var wheel=st.visual.GetComponentsInChildren<Transform>(true).FirstOrDefault(t=>t.name=="WinchWheelPivot");
+                if(!wheel)throw new InvalidOperationException("Missing windlass wheel pivot");
+                var cable=Group("Cable of the moving carrier",st.top,wheel.position).AddComponent<LineRenderer>();
+                cable.useWorldSpace=true;cable.loop=false;cable.positionCount=17;cable.widthMultiplier=.065f;cable.sharedMaterial=art.Material("SkyRoot");
+                cable.textureMode=LineTextureMode.Tile;cable.generateLightingData=true;cable.shadowCastingMode=ShadowCastingMode.Off;
+                var motion=st.gameObject.AddComponent<SkyWinchMotion>();motion.owner=st;motion.carrier=carrier;motion.anchor=anchor;motion.wheel=wheel;
+                motion.cable=cable;motion.rest=wheel.localRotation;
+            }
             SkyLink(Cover("s13"),Cover("s14"),backdrop);
             for(int i=0;i<4;i++)SkyLink(Cover("sky_gate_"+i+"_l"),Cover("sky_gate_"+i+"_r"),backdrop);
             // Sculpted whole scenic islands, not naked rocks. Each contains
             // geology, ancient ruin silhouette, stone stairs, ivy and terrace.
-            for(int i=0;i<14;i++){
-                float a=(i+.15f)*Mathf.PI*2/14+Rand(-.14f,.14f),rad=i%2==0?Rand(54,71):Rand(84,117);
-                float h=i%2==0?Rand(18,26):Rand(13,22);float y=i%4==0?Rand(8,19):Rand(-6,9);
-                var pos=new Vector3(Mathf.Cos(a)*rad,y-h*.62f,Mathf.Sin(a)*rad);
-                var width=i%2==0?Rand(19,27):Rand(15,22);
-                Place("sky_scenic_island_"+(1+i%2),backdrop,pos,new Vector3(width,h,width*.72f),90-a*Mathf.Rad2Deg+Rand(-12,12));
+            for(int i=0;i<18;i++){
+                float a=(i+.15f)*Mathf.PI*2/18+Rand(-.105f,.105f);
+                float rad=i>=14?Rand(125,166):i%2==0?Rand(53,70):Rand(81,112);
+                float h=i%2==0?Rand(21,29):Rand(16,25);
+                float y=i>=14?Rand(23,39):i%3==0?Rand(11,22):Rand(-1,12);
+                var direction=new Vector3(Mathf.Cos(a),0,Mathf.Sin(a));
+                var pos=direction*rad+Vector3.up*(y-h*.62f);
+                var width=i%2==0?Rand(21,30):Rand(17,25);
+                var island=Place("sky_scenic_island_"+(1+i%3),backdrop,pos,new Vector3(width,h,width*.72f),90-a*Mathf.Rad2Deg+Rand(-12,12));
+                if(i%3==0){
+                    var origin=pos+Vector3.up*(h*.62f-.40f)-direction*width*.27f;
+                    var stream=Group("Scenic waterfall",island.transform,origin,90-a*Mathf.Rad2Deg);
+                    stream.transform.localScale=new Vector3(Rand(.95f,1.65f),Rand(16,26),1);
+                    stream.AddComponent<MeshFilter>().sharedMesh=cascadeMesh;
+                    var r=stream.AddComponent<MeshRenderer>();r.sharedMaterial=art.Material("SkyCascade");r.shadowCastingMode=ShadowCastingMode.Off;
+                }
             }
-            // Forty-two sculpted vapor banks in four depth layers. A low
-            // continuous bed of larger banks fills gaps below the closer
-            // billows. All are non-physical and outside traversable space.
-            for(int i=0;i<10;i++){
-                float a=(i+.26f)*Mathf.PI*2/10;float r=i%2==0?Rand(12,24):Rand(40,59);
-                var p=new Vector3(Mathf.Cos(a)*r,Rand(-37,-31),Mathf.Sin(a)*r);
-                SkyCloud(backdrop,p,new Vector3(Rand(47,68),Rand(10,15),Rand(36,51)),i+32,true);
-            }
-            for(int i=0;i<12;i++){
-                float a=(i+.16f)*Mathf.PI*2/12;float r=i%2==0?Rand(19,37):Rand(39,53);
-                float h=Rand(12,17);var p=new Vector3(Mathf.Cos(a)*r,-26f+Rand(-5,0),Mathf.Sin(a)*r);
-                SkyCloud(backdrop,p,new Vector3(Rand(29,41),h,Rand(21,29)),i,false);
-            }
-            for(int i=0;i<12;i++){
-                float a=(i+.56f)*Mathf.PI*2/12;float r=Rand(62,91);
-                var p=new Vector3(Mathf.Cos(a)*r,Rand(-27,-17),Mathf.Sin(a)*r);
-                SkyCloud(backdrop,p,new Vector3(Rand(36,52),Rand(15,23),Rand(24,36)),i+12,i%2==0);
-            }
-            for(int i=0;i<8;i++){
-                float a=i*Mathf.PI*2/8+.2f;float r=Rand(115,155);
-                var p=new Vector3(Mathf.Cos(a)*r,Rand(-31,-16),Mathf.Sin(a)*r);
-                SkyCloud(backdrop,p,new Vector3(Rand(54,83),Rand(21,32),Rand(35,56)),i+24,true);
-            }
-        }
-        void SkyCloud(Transform backdrop,Vector3 pos,Vector3 size,int index,bool far){
-            var cloud=Place("sky_cloud_bank_"+(index%4+1),backdrop,pos,size,Rand(0,360));
-            foreach(var r in cloud.GetComponentsInChildren<Renderer>()){r.sharedMaterial=art.Material(far?"SkyCloudFar":"SkyCloudNear");r.shadowCastingMode=ShadowCastingMode.Off;r.receiveShadows=false;}
-            var drift=cloud.AddComponent<SkyCloudDrift>();drift.phase=index*.71f;drift.amplitude=far?2.7f:1.45f;
+            // One depth-clipped real density field replaces all 42 solid
+            // cloud meshes. Only sky's presentation enables it.
+            var sea=Group("Three-dimensional cloud sea • nonphysical",backdrop,Vector3.zero);
+            sea.AddComponent<SkyCloudSea>().density=art.skyCloudVolume;
         }
         static Mesh SkyCascade(Func<string,Mesh,Mesh> save){
             var verts=new List<Vector3>();var uv=new List<Vector2>();var ids=new List<int>();

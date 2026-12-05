@@ -1,0 +1,80 @@
+[
+  {
+    "asset": "sandstone_cracks",
+    "source": "https://polyhaven.com/a/sandstone_cracks",
+    "authors": {
+      "Rob Tuytel": "All"
+    },
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "files": [
+      {
+        "file": "albedo.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sandstone_cracks/sandstone_cracks_diff_1k.jpg",
+        "bytes": 696657,
+        "md5": "94619de4f4d33ad9fe6711d3ad88ec4a",
+        "sha256": "cf381bbcf60aac570ce895719025a2b7adae7c03369b3d545b4f52f94e57e0e9"
+      },
+      {
+        "file": "normal.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sandstone_cracks/sandstone_cracks_nor_gl_1k.jpg",
+        "bytes": 1307622,
+        "md5": "e778ce4e2ecc6a2837800022196b4118",
+        "sha256": "cb983540cae33979e79862fe27b4ec23a5d41c627230d3730e9d5ff6671859f9"
+      },
+      {
+        "file": "roughness.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sandstone_cracks/sandstone_cracks_rough_1k.jpg",
+        "bytes": 352483,
+        "md5": "800ad67a79fb6f976b9aeba32d197260",
+        "sha256": "4995b3ce148ceef48ea3bc0b83a8799fd0bf38e00c75677ff2de857a7d4cbdbb"
+      },
+      {
+        "file": "occlusion.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sandstone_cracks/sandstone_cracks_ao_1k.jpg",
+        "bytes": 538037,
+        "md5": "a4d643e24da5e15d2be3e58272d8d081",
+        "sha256": "b2b0577e85c1ae95d088cc06e5d013730a98b75dc9735b72b76268299b387b87"
+      }
+    ]
+  },
+  {
+    "asset": "mossy_sandstone",
+    "source": "https://polyhaven.com/a/mossy_sandstone",
+    "authors": {
+      "Dimitrios Savva": "All"
+    },
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "files": [
+      {
+        "file": "albedo.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mossy_sandstone/mossy_sandstone_diff_1k.jpg",
+        "bytes": 764526,
+        "md5": "c5fecb142f49694839236182d2449deb",
+        "sha256": "61ccd3b5ec1f8d27ceee79bef9ced8064c7555570ea53d86ebac35fc337e2997"
+      },
+      {
+        "file": "normal.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mossy_sandstone/mossy_sandstone_nor_gl_1k.jpg",
+        "bytes": 1060228,
+        "md5": "cc30004b15373b0f42ad26bdc232673e",
+        "sha256": "67911c1de7fb7f5e2a98ec72ce7f77eaa15941a724e3ceeb2080966f7ebfcb3e"
+      },
+      {
+        "file": "roughness.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mossy_sandstone/mossy_sandstone_rough_1k.jpg",
+        "bytes": 412423,
+        "md5": "791f76663a4e483b4e8605f75e9436d8",
+        "sha256": "f497744283f4d3e2351e5e55034dde78ef568e2add1a9dfbe9cc8089eeafac6e"
+      },
+      {
+        "file": "occlusion.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mossy_sandstone/mossy_sandstone_ao_1k.jpg",
+        "bytes": 641784,
+        "md5": "b88e2bdfde1367b5c840c4e6dd0631ed",
+        "sha256": "30d36d5c84224540afe86582726a9ac09a3a1b67d51d4d1616cd4d5068c14a4f"
+      }
+    ]
+  }
+]

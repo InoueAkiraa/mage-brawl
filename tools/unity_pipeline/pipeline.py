@@ -48,6 +48,8 @@ def prepare():
     blender=blender_path()
     if not blender: raise SystemExit("Instale Blender 4.3+ gratuito e defina BLENDER.")
     REVIEW.mkdir(parents=True,exist_ok=True)
+    previous=GENERATED/"asset_catalog.json"
+    prior_outputs={e["output"] for e in read(previous)["assets"]} if previous.is_file() else set()
     records=[]
     def add(src,dst,license,origin,expected=None,convert=None):
         src=ROOT/src if not Path(src).is_absolute() else Path(src)
@@ -219,7 +221,7 @@ def prepare():
             dst="Models/"+row["output"]
             records.append({"source":sky_production.relative_to(ROOT).as_posix(),"source_sha256":sha(sky_production),
                 "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project",
-                "origin":"Original limestone suspension strata, carved arches, scenic ruined islands and metaball cloud volumes, Blender roundtrip",
+                "origin":"Original suspension strata, carved arches, mechanisms, ivy and scenic ruined islands, Blender roundtrip",
                 "concept_sha256":sha(ROOT/"docs/reference/six-arena-mood-sheet.png"),**{k:v for k,v in row.items() if k!="output"}})
         sky_material=ROOT/"tools/unity_pipeline/sky_material.py"
         checkrun([sys.executable,sky_material,stage/"Textures"])
@@ -231,6 +233,22 @@ def prepare():
                 "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project with CC0 inputs" if inputs else "LicenseRef-Original-Project",
                 "origin":"Original limestone PBR, periodic cloud density field and sunlit sky panorama",
                 "original_project_dependencies":[{"source":f.relative_to(ROOT).as_posix(),"sha256":sha(f)} for f in inputs]})
+        sky_surface=ROOT/"tools/unity_pipeline/sky_surface_material.py"
+        checkrun([sys.executable,sky_surface,stage/"Textures"])
+        from sky_surface_material import SETS as SKY_SURFACES,inputs as sky_inputs
+        for key in SKY_SURFACES:
+            for suffix in ("albedo","normal","metallicsmooth","occlusion"):
+                dst="Textures/"+key+"_"+suffix+".png"
+                records.append({"source":sky_surface.relative_to(ROOT).as_posix(),"source_sha256":sha(sky_surface),
+                    "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project with CC0 inputs",
+                    "origin":"Graded Poly Haven sandstone material, official source lock and verified hashes",
+                    "original_project_dependencies":[{"source":f.relative_to(ROOT).as_posix(),"sha256":sha(f)} for f in sky_inputs(key)]})
+        cloud_volume=ROOT/"tools/unity_pipeline/sky_cloud_volume.py"
+        checkrun([sys.executable,cloud_volume,stage/"Textures"])
+        dst="Textures/sky_cloud_density_atlas.png"
+        records.append({"source":cloud_volume.relative_to(ROOT).as_posix(),"source_sha256":sha(cloud_volume),
+            "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project",
+            "origin":"64 cubed periodic cellular and fBm density, four linear channels; 512px atlas converted into native Texture3D by Unity Builder"})
         sanctuary=ROOT/"tools/unity_pipeline/sanctuary_production.py"
         checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",sanctuary,"--",stage/"Models",REVIEW/"sanctuary-production.json"],stdout=(REVIEW/"sanctuary-production.log").open("w"),stderr=subprocess.STDOUT)
         for row in read(REVIEW/"sanctuary-production.json"):
@@ -349,6 +367,18 @@ def prepare():
             if p.is_file():
                 dest=GENERATED/p.relative_to(stage);dest.parent.mkdir(parents=True,exist_ok=True)
                 if not dest.exists() or sha(dest)!=sha(p):shutil.copy2(p,dest)
+        # Remove only retired, previously catalog-owned derivatives and
+        # their Unity metas, never untracked authored files. The exact old
+        # cloud bank names cover workspaces that ran the pre-prune builder.
+        retired=prior_outputs-{e["output"] for e in records}
+        retired.update("Models/sky_cloud_bank_"+str(i)+".fbx" for i in range(1,5))
+        current={e["output"] for e in records}
+        for rel in sorted(retired-current):
+            safe=Path(rel)
+            if safe.is_absolute() or ".." in safe.parts:raise ValueError("Unsafe retired path: "+rel)
+            target=GENERATED/safe
+            for file in (target,Path(str(target)+".meta")):
+                if file.is_file() and file.resolve().is_relative_to(GENERATED.resolve()):file.unlink()
         # A source-only catalog is committed; output hashes are local because exporters can embed timestamps.
         source_catalog=[{k:v for k,v in row.items() if k!="output_sha256"} for row in records]
         write(ROOT/"docs/unity/asset_inventory.json",{"schema_version":1,"assets":source_catalog})

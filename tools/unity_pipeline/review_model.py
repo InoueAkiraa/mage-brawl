@@ -24,6 +24,7 @@ def main(model,output,texture_dir=None):
                     "ForestMasonry":"library_mosswall","ForestCarvedStone":"forest_weathered_paving","ForestRuinRecess":"library_mosswall",
                     "ForestMasonryMoss":"forest_moss_carpet","ForestBronze":"bronze","ForestLeafDeep":"forest_leaf_vein","ForestLeafGold":"forest_leaf_vein","ForestLeafSun":"forest_leaf_vein"})
     for key in ("SkyMasonry","SkyCarvedStone","SkyCliff","SkyCliffDeep"):mapping[key]="sky_limestone"
+    mapping.update({"SkyMasonryMoss":"sky_masonry_moss","SkyIvySun":"forest_leaf_vein","SkyIvyShade":"forest_leaf_vein"})
     mapping.update({"SkyMoss":"moss","SkyRoot":"wood","SkyBronze":"bronze","SkyBanner":"robe"})
     for key in ("SanctuaryMasonry","SanctuaryTrim","SanctuaryRecess","SanctuaryRock"):mapping[key]="sanctuary_weathered"
     mapping.update({"SanctuaryBronze":"bronze","SanctuaryBanner":"robe"})

@@ -14,6 +14,7 @@ namespace BrawlArcano.Art {
         public Sprite lifeRelic,manaRelic,spellSeal,astralCrest,grimoire,goldPlate,logo;
         public Mesh diskMesh;
         public Texture2D skyPanorama,skyDay,skyForest,skyNight,skyStorm,skyVolcano,skySanctuary,skyRuins;
+        public Texture3D skyCloudVolume;
         public ReflectionEntry[] reflections;
         public Cubemap Reflection(string arena){if(reflections!=null)foreach(var r in reflections)if(r.arena==arena)return r.cube;return null;}
         public Texture2D Panorama(string arena)=>arena=="island"?skyPanorama:arena=="forest"?skyForest:arena=="sky"?skyRuins:arena=="glacier"?skyDay:arena=="traps"?skySanctuary:arena=="volcano"?skyVolcano:null;

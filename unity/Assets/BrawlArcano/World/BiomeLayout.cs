@@ -31,6 +31,9 @@ namespace BrawlArcano.World {
                     var v=new Vector3(Mathf.Cos(a),0,Mathf.Sin(a));var t=Vector3.Cross(Vector3.up,v);
                     Pier("sky_gate_"+i+"_l",v*32.1f+t*3.18f,6.2f,.92f);
                     Pier("sky_gate_"+i+"_r",v*32.1f-t*3.18f,6.2f,.92f);
+                    var w=v*26.6f+t*3.64f;
+                    pieces.Add(new StructureSpec{id="sky_winch_"+i,kind="sky_winch",shape="cyl",
+                        x=w.x,z=w.z,r=.82f,h=1.95f,hp=95,ry=-a+Mathf.PI*.5f});
                 }
             }
             void Portal(string id,string kind,float x,float z,float w,float d,float height,float yaw)=>pieces.Add(new StructureSpec{

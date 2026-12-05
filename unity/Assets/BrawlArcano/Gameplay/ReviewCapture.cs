@@ -8,7 +8,7 @@ using BrawlArcano.Core;
 namespace BrawlArcano.Gameplay {
     /// <summary>Desktop-player review harness. Never claims a headless rendering as a screenshot.</summary>
     public sealed class ReviewCapture:MonoBehaviour {
-        [Serializable] sealed class Report{public string mode,arena,renderer,device;public int width,height,frames;public float medianMs,p90Ms,p99Ms;public string screenshot;public int rootStage=-1;public string rootTile;}
+        [Serializable] sealed class Report{public string mode,arena,renderer,device;public int width,height,frames;public float medianMs,p90Ms,p99Ms;public string screenshot;public int rootStage=-1,winchStage=-1;public string rootTile;public bool cloudVolume;}
         [Serializable] sealed class ElementReview{public string renderer;public string[] confirmed;public string[] screenshots;}
         [Serializable] sealed class TrapReview{public string arena,renderer,spell,trapId;public bool charged,neutralImpact;public string[] screenshots;}
         IEnumerator CaptureTrap(TrainingSession s,string path,string trapId){
@@ -128,7 +128,7 @@ namespace BrawlArcano.Gameplay {
             var report=new ElementReview{renderer=SystemInfo.graphicsDeviceName,confirmed=impacts.ToArray(),screenshots=names.ToArray()};
             File.WriteAllText(Path.ChangeExtension(path,"json"),JsonUtility.ToJson(report,true));Application.Quit(0);
         }
-        [Serializable] sealed class RitualReview {public string renderer;public string[] confirmed,screenshots;public bool restored;}
+        [Serializable] sealed class RitualReview {public string renderer,arena;public string[] confirmed,screenshots;public bool restored;}
         IEnumerator CaptureRituals(TrainingSession s,string path){
             Time.captureFramerate=15;s.ReviewControlled=true;
             var names=new List<string>();var confirmed=new List<string>();
@@ -152,16 +152,22 @@ namespace BrawlArcano.Gameplay {
                 FrameImpact(s,point,new Vector3(10,0,5),6.5f,false);
                 yield return null;yield return null;yield return null;
                 string actual=ReviewFile(path,ritual.id+"-impact");yield return SaveFrame(actual);names.Add(actual);
-                s.cameraRig.transform.position=new Vector3(23,6.8f,25);
-                s.cameraRig.transform.LookAt(ritual.id=="astral_shift"?new Vector3(2,15,-18):new Vector3(0,8,-5));
+                if(s.ArenaId=="sky"){
+                    s.cameraRig.transform.position=new Vector3(18,10,22);
+                    s.cameraRig.transform.LookAt(new Vector3(0,1.5f,-6));
+                }else{
+                    s.cameraRig.transform.position=new Vector3(23,6.8f,25);
+                    s.cameraRig.transform.LookAt(ritual.id=="astral_shift"?new Vector3(2,15,-18):new Vector3(0,8,-5));
+                }
                 yield return null;
                 string weather=ReviewFile(path,ritual.id+"-weather");yield return SaveFrame(weather);names.Add(weather);
                 if(ritual.id=="frost_age"&&s.atmosphere.FrostedSlots<=0){Debug.LogError("No frost coating");Application.Quit(5);yield break;}
                 s.Ritual.Clear();
                 restored&=s.atmosphere.ActiveWeather==""&&RenderSettings.skybox==baseSky&&RenderSettings.fogColor==baseFog&&!s.Ritual.running;
+                if(s.ArenaId=="sky"){var cloud=Shader.GetGlobalVector("_ArcaneCloudParams");restored&=cloud.x>.5f&&Mathf.Abs(cloud.z-1)<.001f;}
                 confirmed.Add(ritual.id);Debug.Log("BRAWL RITUAL CONFIRMED "+ritual.id);
             }
-            var report=new RitualReview{renderer=SystemInfo.graphicsDeviceName,confirmed=confirmed.ToArray(),screenshots=names.ToArray(),restored=restored};
+            var report=new RitualReview{renderer=SystemInfo.graphicsDeviceName,arena=s.ArenaId,confirmed=confirmed.ToArray(),screenshots=names.ToArray(),restored=restored};
             File.WriteAllText(Path.ChangeExtension(path,"json"),JsonUtility.ToJson(report,true));Application.Quit(restored&&names.All(File.Exists)?0:3);
         }
         IEnumerator Start(){
@@ -177,7 +183,7 @@ namespace BrawlArcano.Gameplay {
             if(arenaArg!=null&&!s.SelectArena(arenaArg.Substring(8))){Debug.LogError("Unknown review arena: "+arenaArg);Application.Quit(6);yield break;}
             if(mode=="lobby")s.hud.ShowLobby();
             // Element and destruction technical captures use the established Citadel target geometry.
-            if(s.ArenaId!="island"&&(mode=="elements"||mode=="spellbook"||mode=="rituals"||mode=="destruction"||mode.StartsWith("impact-",StringComparison.Ordinal))){Debug.LogError("This review requires --arena=island");Application.Quit(6);yield break;}
+            if(s.ArenaId!="island"&&(mode=="elements"||mode=="spellbook"||mode=="destruction"||mode.StartsWith("impact-",StringComparison.Ordinal))){Debug.LogError("This review requires --arena=island");Application.Quit(6);yield break;}
             if(mode=="trap"){
                 if(s.ArenaId!="traps"){Debug.LogError("Trap review requires --arena=traps");Application.Quit(6);yield break;}
                 var trapArg=args.FirstOrDefault(a=>a.StartsWith("--trap-id=",StringComparison.Ordinal));
@@ -186,11 +192,11 @@ namespace BrawlArcano.Gameplay {
             if(mode=="spellbook"){yield return CaptureSpellbook(s,path);yield break;}
             if(mode=="rituals"){yield return CaptureRituals(s,path);yield break;}
             if(mode=="elements"){yield return CaptureElements(s,path);yield break;}
-            bool impactMode=mode.StartsWith("impact-",StringComparison.Ordinal);int rootStage=-1;string rootTile="";
+            bool impactMode=mode.StartsWith("impact-",StringComparison.Ordinal);int rootStage=-1,winchStage=-1;string rootTile="";
             bool composition=mode=="composition"||mode=="ground-detail";
             bool sanctuaryReview=mode=="traps-approach"||mode=="traps-obelisk"||mode=="traps-break";
             if(sanctuaryReview&&s.ArenaId!="traps"){Debug.LogError("Sanctuary review requires --arena=traps");Application.Quit(6);yield break;}
-            bool skyReview=mode=="sky-crossing"||mode=="sky-edge"||mode=="sky-break";
+            bool skyReview=mode=="sky-crossing"||mode=="sky-edge"||mode=="sky-break"||mode=="sky-clouds"||mode=="sky-clouds-clear"||mode=="sky-horizon"||mode=="sky-winch"||mode=="sky-winch-break"||mode=="sky-approach";
             if(skyReview&&s.ArenaId!="sky"){Debug.LogError("Sky review requires --arena=sky");Application.Quit(6);yield break;}
             bool forestReview=mode=="forest-court"||mode=="forest-oak"||mode=="forest-break"||mode=="forest-path"||mode=="forest-roots"||mode=="forest-root-break"||mode=="forest-approach";
             if(forestReview&&s.ArenaId!="forest"){Debug.LogError("Forest review requires --arena=forest");Application.Quit(6);yield break;}
@@ -199,7 +205,7 @@ namespace BrawlArcano.Gameplay {
             bool glacierReview=mode=="glacier-edge"||mode=="glacier-bridge"||mode=="glacier-break";
             if(glacierReview&&s.ArenaId!="glacier"){Debug.LogError("Glacier review requires --arena=glacier");Application.Quit(6);yield break;}
             if((composition||mode=="edge"||mode=="edge-glyph")&&s.ArenaId!="island"){Debug.LogError("Citadel composition review requires --arena=island");Application.Quit(6);yield break;}
-            bool arenaMode=mode=="overview"||mode=="destruction"||mode=="edge"||mode=="edge-glyph"||mode=="glacier-edge"||mode=="glacier-break"||mode=="volcano-edge"||mode=="volcano-break"||mode=="forest-break"||mode=="sky-edge"||mode=="sky-break"||mode=="traps-break";
+            bool arenaMode=mode=="overview"||mode=="destruction"||mode=="edge"||mode=="edge-glyph"||mode=="glacier-edge"||mode=="glacier-break"||mode=="volcano-edge"||mode=="volcano-break"||mode=="forest-break"||mode=="sky-edge"||mode=="sky-break"||mode=="sky-clouds"||mode=="sky-clouds-clear"||mode=="sky-horizon"||mode=="sky-winch"||mode=="sky-winch-break"||mode=="sky-approach"||mode=="traps-break";
             if(mode=="combat"||mode=="reference"||composition||glacierReview||volcanoReview||forestReview||skyReview||sanctuaryReview||impactMode||mode=="destruction"||mode=="edge"||mode=="edge-glyph"){
                 s.ReviewControlled=true;s.Begin(s.catalog.presets[0].spells,s.catalog.presets[0].ultimate);
                 s.cameraRig.LookAt(new Vector3(0,1.9f,0));
@@ -292,6 +298,34 @@ namespace BrawlArcano.Gameplay {
                 if(mode=="sky-edge"){
                     s.cameraRig.transform.position=new Vector3(14.5f,4.8f,15.5f);
                     s.cameraRig.transform.LookAt(new Vector3(0,-3.2f,0));
+                }
+                if(mode=="sky-clouds"||mode=="sky-clouds-clear"){
+                    s.cameraRig.transform.position=new Vector3(19,13.5f,21);
+                    s.cameraRig.transform.LookAt(new Vector3(1,-12,-2));
+                    if(mode=="sky-clouds-clear"){
+                        // Diagnostic-only A/B, not a user-facing art toggle.
+                        var data=Shader.GetGlobalVector("_ArcaneCloudParams");data.x=0;Shader.SetGlobalVector("_ArcaneCloudParams",data);
+                    }
+                }
+                if(mode=="sky-horizon"){
+                    s.cameraRig.transform.position=new Vector3(13,7,12);
+                    s.cameraRig.transform.LookAt(new Vector3(52,-1,53));
+                }
+                if(mode=="sky-approach"){
+                    s.cameraRig.transform.position=new Vector3(24.5f,2.7f,4.8f);
+                    s.cameraRig.transform.LookAt(new Vector3(32.4f,3.9f,0));
+                }
+                if(mode=="sky-winch"||mode=="sky-winch-break"){
+                    var mechanism=s.Arena.GetComponentsInChildren<BrawlArcano.World.SkyWinchMotion>().First(w=>w.owner.spec.id=="sky_winch_0");
+                    mechanism.carrier.Sample(2.5f);Physics.SyncTransforms();mechanism.Refresh();
+                    var p=mechanism.owner.transform.position;
+                    s.cameraRig.transform.position=p+new Vector3(3.2f,2.85f,-2.7f);
+                    s.cameraRig.transform.LookAt(p+new Vector3(-1.7f,.83f,.25f));
+                    if(mode=="sky-winch-break"){
+                        s.Magic.DamageStructure(mechanism.owner,mechanism.owner.Hp*.35f,s.catalog.Spell("fire"),s.Local,s.Clock);mechanism.Refresh();
+                        if(mechanism.owner.DamageStage!=1||mechanism.cable.enabled){Application.Quit(6);yield break;}
+                    }
+                    winchStage=mechanism.owner.DamageStage;
                 }
                 if(mode=="sky-break"){
                     s.cameraRig.transform.position=new Vector3(31,18,27);
@@ -390,7 +424,7 @@ namespace BrawlArcano.Gameplay {
             ScreenCapture.CaptureScreenshot(path);
             for(int i=0;i<120&&!File.Exists(path);i++)yield return null;
             frames.Sort();float Percentile(float p)=>frames[Mathf.Clamp(Mathf.CeilToInt(frames.Count*p)-1,0,frames.Count-1)];
-            var report=new Report{mode=mode,arena=s.ArenaId,renderer=SystemInfo.graphicsDeviceType.ToString(),device=SystemInfo.graphicsDeviceName,width=Screen.width,height=Screen.height,frames=frames.Count,medianMs=Percentile(.5f),p90Ms=Percentile(.9f),p99Ms=Percentile(.99f),screenshot=File.Exists(path)?path:"MISSING",rootStage=rootStage,rootTile=rootTile};
+            var report=new Report{mode=mode,arena=s.ArenaId,renderer=SystemInfo.graphicsDeviceType.ToString(),device=SystemInfo.graphicsDeviceName,width=Screen.width,height=Screen.height,frames=frames.Count,medianMs=Percentile(.5f),p90Ms=Percentile(.9f),p99Ms=Percentile(.99f),screenshot=File.Exists(path)?path:"MISSING",rootStage=rootStage,rootTile=rootTile,winchStage=winchStage,cloudVolume=Shader.GetGlobalVector("_ArcaneCloudParams").x>.5f};
             File.WriteAllText(Path.ChangeExtension(path,"json"),JsonUtility.ToJson(report,true));
             Debug.Log("BRAWL REVIEW "+JsonUtility.ToJson(report));
             Application.Quit(File.Exists(path)?0:3);

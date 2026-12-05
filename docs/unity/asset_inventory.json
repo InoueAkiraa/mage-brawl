@@ -4896,10 +4896,10 @@
     },
     {
       "source": "tools/unity_pipeline/sky_production.py",
-      "source_sha256": "f9cc1092a77e94201d38addd1b20ab8bf79edf05fa1b4529d3a1115c726d326f",
+      "source_sha256": "69ddd44df44958672b2866916d9a5e87b14559c8dea709a568139474c9e0938f",
       "output": "Models/hero_sky_pier.fbx",
       "license": "LicenseRef-Original-Project",
-      "origin": "Original limestone suspension strata, carved arches, scenic ruined islands and metaball cloud volumes, Blender roundtrip",
+      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined islands, Blender roundtrip",
       "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
       "triangles": 2414,
       "pre_export_triangles": 2414,
@@ -4919,10 +4919,10 @@
     },
     {
       "source": "tools/unity_pipeline/sky_production.py",
-      "source_sha256": "f9cc1092a77e94201d38addd1b20ab8bf79edf05fa1b4529d3a1115c726d326f",
+      "source_sha256": "69ddd44df44958672b2866916d9a5e87b14559c8dea709a568139474c9e0938f",
       "output": "Models/hero_sky_relic.fbx",
       "license": "LicenseRef-Original-Project",
-      "origin": "Original limestone suspension strata, carved arches, scenic ruined islands and metaball cloud volumes, Blender roundtrip",
+      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined islands, Blender roundtrip",
       "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
       "triangles": 962,
       "pre_export_triangles": 962,
@@ -4940,10 +4940,32 @@
     },
     {
       "source": "tools/unity_pipeline/sky_production.py",
-      "source_sha256": "f9cc1092a77e94201d38addd1b20ab8bf79edf05fa1b4529d3a1115c726d326f",
+      "source_sha256": "69ddd44df44958672b2866916d9a5e87b14559c8dea709a568139474c9e0938f",
+      "output": "Models/hero_sky_winch.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined islands, Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 4474,
+      "pre_export_triangles": 4474,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "SkyBronze",
+        "SkyCarvedStone",
+        "SkyCliffDeep",
+        "SkyMasonry",
+        "SkyRoot",
+        "SkyRune"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/sky_production.py",
+      "source_sha256": "69ddd44df44958672b2866916d9a5e87b14559c8dea709a568139474c9e0938f",
       "output": "Models/sky_carved_vault.fbx",
       "license": "LicenseRef-Original-Project",
-      "origin": "Original limestone suspension strata, carved arches, scenic ruined islands and metaball cloud volumes, Blender roundtrip",
+      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined islands, Blender roundtrip",
       "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
       "triangles": 2758,
       "pre_export_triangles": 2758,
@@ -4963,13 +4985,13 @@
     },
     {
       "source": "tools/unity_pipeline/sky_production.py",
-      "source_sha256": "f9cc1092a77e94201d38addd1b20ab8bf79edf05fa1b4529d3a1115c726d326f",
+      "source_sha256": "69ddd44df44958672b2866916d9a5e87b14559c8dea709a568139474c9e0938f",
       "output": "Models/sky_limestone_cliff_1.fbx",
       "license": "LicenseRef-Original-Project",
-      "origin": "Original limestone suspension strata, carved arches, scenic ruined islands and metaball cloud volumes, Blender roundtrip",
+      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined islands, Blender roundtrip",
       "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
-      "triangles": 1682,
-      "pre_export_triangles": 1682,
+      "triangles": 1942,
+      "pre_export_triangles": 1942,
       "uv": true,
       "normals_finite": true,
       "degenerate_triangles": 0,
@@ -4985,13 +5007,13 @@
     },
     {
       "source": "tools/unity_pipeline/sky_production.py",
-      "source_sha256": "f9cc1092a77e94201d38addd1b20ab8bf79edf05fa1b4529d3a1115c726d326f",
+      "source_sha256": "69ddd44df44958672b2866916d9a5e87b14559c8dea709a568139474c9e0938f",
       "output": "Models/sky_limestone_cliff_2.fbx",
       "license": "LicenseRef-Original-Project",
-      "origin": "Original limestone suspension strata, carved arches, scenic ruined islands and metaball cloud volumes, Blender roundtrip",
+      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined islands, Blender roundtrip",
       "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
-      "triangles": 1682,
-      "pre_export_triangles": 1682,
+      "triangles": 1942,
+      "pre_export_triangles": 1942,
       "uv": true,
       "normals_finite": true,
       "degenerate_triangles": 0,
@@ -5007,13 +5029,13 @@
     },
     {
       "source": "tools/unity_pipeline/sky_production.py",
-      "source_sha256": "f9cc1092a77e94201d38addd1b20ab8bf79edf05fa1b4529d3a1115c726d326f",
+      "source_sha256": "69ddd44df44958672b2866916d9a5e87b14559c8dea709a568139474c9e0938f",
       "output": "Models/sky_scenic_island_1.fbx",
       "license": "LicenseRef-Original-Project",
-      "origin": "Original limestone suspension strata, carved arches, scenic ruined islands and metaball cloud volumes, Blender roundtrip",
+      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined islands, Blender roundtrip",
       "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
-      "triangles": 2990,
-      "pre_export_triangles": 2990,
+      "triangles": 4622,
+      "pre_export_triangles": 4622,
       "uv": true,
       "normals_finite": true,
       "degenerate_triangles": 0,
@@ -5024,6 +5046,7 @@
         "SkyCliff",
         "SkyCliffDeep",
         "SkyMasonry",
+        "SkyMasonryMoss",
         "SkyMoss",
         "SkyRoot",
         "SkyRune"
@@ -5032,13 +5055,13 @@
     },
     {
       "source": "tools/unity_pipeline/sky_production.py",
-      "source_sha256": "f9cc1092a77e94201d38addd1b20ab8bf79edf05fa1b4529d3a1115c726d326f",
+      "source_sha256": "69ddd44df44958672b2866916d9a5e87b14559c8dea709a568139474c9e0938f",
       "output": "Models/sky_scenic_island_2.fbx",
       "license": "LicenseRef-Original-Project",
-      "origin": "Original limestone suspension strata, carved arches, scenic ruined islands and metaball cloud volumes, Blender roundtrip",
+      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined islands, Blender roundtrip",
       "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
-      "triangles": 2506,
-      "pre_export_triangles": 2506,
+      "triangles": 4138,
+      "pre_export_triangles": 4138,
       "uv": true,
       "normals_finite": true,
       "degenerate_triangles": 0,
@@ -5047,6 +5070,7 @@
         "SkyCliff",
         "SkyCliffDeep",
         "SkyMasonry",
+        "SkyMasonryMoss",
         "SkyMoss",
         "SkyRoot",
         "SkyRune"
@@ -5055,69 +5079,65 @@
     },
     {
       "source": "tools/unity_pipeline/sky_production.py",
-      "source_sha256": "f9cc1092a77e94201d38addd1b20ab8bf79edf05fa1b4529d3a1115c726d326f",
-      "output": "Models/sky_cloud_bank_1.fbx",
+      "source_sha256": "69ddd44df44958672b2866916d9a5e87b14559c8dea709a568139474c9e0938f",
+      "output": "Models/sky_scenic_island_3.fbx",
       "license": "LicenseRef-Original-Project",
-      "origin": "Original limestone suspension strata, carved arches, scenic ruined islands and metaball cloud volumes, Blender roundtrip",
+      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined islands, Blender roundtrip",
       "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
-      "triangles": 3000,
-      "pre_export_triangles": 3000,
+      "triangles": 4706,
+      "pre_export_triangles": 4706,
       "uv": true,
       "normals_finite": true,
       "degenerate_triangles": 0,
       "materials": [
-        "SkyCloudNear"
+        "SkyBanner",
+        "SkyBronze",
+        "SkyCarvedStone",
+        "SkyCliff",
+        "SkyCliffDeep",
+        "SkyMasonry",
+        "SkyMasonryMoss",
+        "SkyMoss",
+        "SkyRoot",
+        "SkyRune"
       ],
       "roundtrip": "pass"
     },
     {
       "source": "tools/unity_pipeline/sky_production.py",
-      "source_sha256": "f9cc1092a77e94201d38addd1b20ab8bf79edf05fa1b4529d3a1115c726d326f",
-      "output": "Models/sky_cloud_bank_2.fbx",
+      "source_sha256": "69ddd44df44958672b2866916d9a5e87b14559c8dea709a568139474c9e0938f",
+      "output": "Models/sky_hanging_ivy_1.fbx",
       "license": "LicenseRef-Original-Project",
-      "origin": "Original limestone suspension strata, carved arches, scenic ruined islands and metaball cloud volumes, Blender roundtrip",
+      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined islands, Blender roundtrip",
       "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
-      "triangles": 3000,
-      "pre_export_triangles": 3000,
+      "triangles": 1358,
+      "pre_export_triangles": 1358,
       "uv": true,
       "normals_finite": true,
       "degenerate_triangles": 0,
       "materials": [
-        "SkyCloudNear"
+        "SkyIvyShade",
+        "SkyIvySun",
+        "SkyRoot"
       ],
       "roundtrip": "pass"
     },
     {
       "source": "tools/unity_pipeline/sky_production.py",
-      "source_sha256": "f9cc1092a77e94201d38addd1b20ab8bf79edf05fa1b4529d3a1115c726d326f",
-      "output": "Models/sky_cloud_bank_3.fbx",
+      "source_sha256": "69ddd44df44958672b2866916d9a5e87b14559c8dea709a568139474c9e0938f",
+      "output": "Models/sky_hanging_ivy_2.fbx",
       "license": "LicenseRef-Original-Project",
-      "origin": "Original limestone suspension strata, carved arches, scenic ruined islands and metaball cloud volumes, Blender roundtrip",
+      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined islands, Blender roundtrip",
       "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
-      "triangles": 3000,
-      "pre_export_triangles": 3000,
+      "triangles": 1358,
+      "pre_export_triangles": 1358,
       "uv": true,
       "normals_finite": true,
       "degenerate_triangles": 0,
       "materials": [
-        "SkyCloudNear"
-      ],
-      "roundtrip": "pass"
-    },
-    {
-      "source": "tools/unity_pipeline/sky_production.py",
-      "source_sha256": "f9cc1092a77e94201d38addd1b20ab8bf79edf05fa1b4529d3a1115c726d326f",
-      "output": "Models/sky_cloud_bank_4.fbx",
-      "license": "LicenseRef-Original-Project",
-      "origin": "Original limestone suspension strata, carved arches, scenic ruined islands and metaball cloud volumes, Blender roundtrip",
-      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
-      "triangles": 3000,
-      "pre_export_triangles": 3000,
-      "uv": true,
-      "normals_finite": true,
-      "degenerate_triangles": 0,
-      "materials": [
-        "SkyCloudNear"
+        "SkyIvyShade",
+        "SkyIvySun",
+        "SkyRoot"
       ],
       "roundtrip": "pass"
     },
@@ -5277,6 +5297,245 @@
           "sha256": "02b8977759b99102be8a9b7f766f77680be55e7c6148d96564c9dc93275f4eb4"
         }
       ]
+    },
+    {
+      "source": "tools/unity_pipeline/sky_surface_material.py",
+      "source_sha256": "248c6a2b24681435343aefd7a79114bffed74ecd79eece8e9422be3892a001f4",
+      "output": "Textures/sky_sandstone_weathered_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven sandstone material, official source lock and verified hashes",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/source-lock.json",
+          "sha256": "a72114fa093b70b514b8f9e721e75bc1b75e7ad552aec0bfd567a017068aab46"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/albedo.jpg",
+          "sha256": "cf381bbcf60aac570ce895719025a2b7adae7c03369b3d545b4f52f94e57e0e9"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/normal.jpg",
+          "sha256": "cb983540cae33979e79862fe27b4ec23a5d41c627230d3730e9d5ff6671859f9"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/occlusion.jpg",
+          "sha256": "b2b0577e85c1ae95d088cc06e5d013730a98b75dc9735b72b76268299b387b87"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/roughness.jpg",
+          "sha256": "4995b3ce148ceef48ea3bc0b83a8799fd0bf38e00c75677ff2de857a7d4cbdbb"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/sky_surface_material.py",
+      "source_sha256": "248c6a2b24681435343aefd7a79114bffed74ecd79eece8e9422be3892a001f4",
+      "output": "Textures/sky_sandstone_weathered_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven sandstone material, official source lock and verified hashes",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/source-lock.json",
+          "sha256": "a72114fa093b70b514b8f9e721e75bc1b75e7ad552aec0bfd567a017068aab46"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/albedo.jpg",
+          "sha256": "cf381bbcf60aac570ce895719025a2b7adae7c03369b3d545b4f52f94e57e0e9"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/normal.jpg",
+          "sha256": "cb983540cae33979e79862fe27b4ec23a5d41c627230d3730e9d5ff6671859f9"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/occlusion.jpg",
+          "sha256": "b2b0577e85c1ae95d088cc06e5d013730a98b75dc9735b72b76268299b387b87"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/roughness.jpg",
+          "sha256": "4995b3ce148ceef48ea3bc0b83a8799fd0bf38e00c75677ff2de857a7d4cbdbb"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/sky_surface_material.py",
+      "source_sha256": "248c6a2b24681435343aefd7a79114bffed74ecd79eece8e9422be3892a001f4",
+      "output": "Textures/sky_sandstone_weathered_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven sandstone material, official source lock and verified hashes",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/source-lock.json",
+          "sha256": "a72114fa093b70b514b8f9e721e75bc1b75e7ad552aec0bfd567a017068aab46"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/albedo.jpg",
+          "sha256": "cf381bbcf60aac570ce895719025a2b7adae7c03369b3d545b4f52f94e57e0e9"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/normal.jpg",
+          "sha256": "cb983540cae33979e79862fe27b4ec23a5d41c627230d3730e9d5ff6671859f9"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/occlusion.jpg",
+          "sha256": "b2b0577e85c1ae95d088cc06e5d013730a98b75dc9735b72b76268299b387b87"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/roughness.jpg",
+          "sha256": "4995b3ce148ceef48ea3bc0b83a8799fd0bf38e00c75677ff2de857a7d4cbdbb"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/sky_surface_material.py",
+      "source_sha256": "248c6a2b24681435343aefd7a79114bffed74ecd79eece8e9422be3892a001f4",
+      "output": "Textures/sky_sandstone_weathered_occlusion.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven sandstone material, official source lock and verified hashes",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/source-lock.json",
+          "sha256": "a72114fa093b70b514b8f9e721e75bc1b75e7ad552aec0bfd567a017068aab46"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/albedo.jpg",
+          "sha256": "cf381bbcf60aac570ce895719025a2b7adae7c03369b3d545b4f52f94e57e0e9"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/normal.jpg",
+          "sha256": "cb983540cae33979e79862fe27b4ec23a5d41c627230d3730e9d5ff6671859f9"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/occlusion.jpg",
+          "sha256": "b2b0577e85c1ae95d088cc06e5d013730a98b75dc9735b72b76268299b387b87"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/sandstone_cracks/roughness.jpg",
+          "sha256": "4995b3ce148ceef48ea3bc0b83a8799fd0bf38e00c75677ff2de857a7d4cbdbb"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/sky_surface_material.py",
+      "source_sha256": "248c6a2b24681435343aefd7a79114bffed74ecd79eece8e9422be3892a001f4",
+      "output": "Textures/sky_masonry_moss_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven sandstone material, official source lock and verified hashes",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/source-lock.json",
+          "sha256": "a72114fa093b70b514b8f9e721e75bc1b75e7ad552aec0bfd567a017068aab46"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/mossy_sandstone/albedo.jpg",
+          "sha256": "61ccd3b5ec1f8d27ceee79bef9ced8064c7555570ea53d86ebac35fc337e2997"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/mossy_sandstone/normal.jpg",
+          "sha256": "67911c1de7fb7f5e2a98ec72ce7f77eaa15941a724e3ceeb2080966f7ebfcb3e"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/mossy_sandstone/occlusion.jpg",
+          "sha256": "30d36d5c84224540afe86582726a9ac09a3a1b67d51d4d1616cd4d5068c14a4f"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/mossy_sandstone/roughness.jpg",
+          "sha256": "f497744283f4d3e2351e5e55034dde78ef568e2add1a9dfbe9cc8089eeafac6e"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/sky_surface_material.py",
+      "source_sha256": "248c6a2b24681435343aefd7a79114bffed74ecd79eece8e9422be3892a001f4",
+      "output": "Textures/sky_masonry_moss_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven sandstone material, official source lock and verified hashes",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/source-lock.json",
+          "sha256": "a72114fa093b70b514b8f9e721e75bc1b75e7ad552aec0bfd567a017068aab46"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/mossy_sandstone/albedo.jpg",
+          "sha256": "61ccd3b5ec1f8d27ceee79bef9ced8064c7555570ea53d86ebac35fc337e2997"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/mossy_sandstone/normal.jpg",
+          "sha256": "67911c1de7fb7f5e2a98ec72ce7f77eaa15941a724e3ceeb2080966f7ebfcb3e"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/mossy_sandstone/occlusion.jpg",
+          "sha256": "30d36d5c84224540afe86582726a9ac09a3a1b67d51d4d1616cd4d5068c14a4f"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/mossy_sandstone/roughness.jpg",
+          "sha256": "f497744283f4d3e2351e5e55034dde78ef568e2add1a9dfbe9cc8089eeafac6e"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/sky_surface_material.py",
+      "source_sha256": "248c6a2b24681435343aefd7a79114bffed74ecd79eece8e9422be3892a001f4",
+      "output": "Textures/sky_masonry_moss_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven sandstone material, official source lock and verified hashes",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/source-lock.json",
+          "sha256": "a72114fa093b70b514b8f9e721e75bc1b75e7ad552aec0bfd567a017068aab46"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/mossy_sandstone/albedo.jpg",
+          "sha256": "61ccd3b5ec1f8d27ceee79bef9ced8064c7555570ea53d86ebac35fc337e2997"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/mossy_sandstone/normal.jpg",
+          "sha256": "67911c1de7fb7f5e2a98ec72ce7f77eaa15941a724e3ceeb2080966f7ebfcb3e"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/mossy_sandstone/occlusion.jpg",
+          "sha256": "30d36d5c84224540afe86582726a9ac09a3a1b67d51d4d1616cd4d5068c14a4f"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/mossy_sandstone/roughness.jpg",
+          "sha256": "f497744283f4d3e2351e5e55034dde78ef568e2add1a9dfbe9cc8089eeafac6e"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/sky_surface_material.py",
+      "source_sha256": "248c6a2b24681435343aefd7a79114bffed74ecd79eece8e9422be3892a001f4",
+      "output": "Textures/sky_masonry_moss_occlusion.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven sandstone material, official source lock and verified hashes",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/source-lock.json",
+          "sha256": "a72114fa093b70b514b8f9e721e75bc1b75e7ad552aec0bfd567a017068aab46"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/mossy_sandstone/albedo.jpg",
+          "sha256": "61ccd3b5ec1f8d27ceee79bef9ced8064c7555570ea53d86ebac35fc337e2997"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/mossy_sandstone/normal.jpg",
+          "sha256": "67911c1de7fb7f5e2a98ec72ce7f77eaa15941a724e3ceeb2080966f7ebfcb3e"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/mossy_sandstone/occlusion.jpg",
+          "sha256": "30d36d5c84224540afe86582726a9ac09a3a1b67d51d4d1616cd4d5068c14a4f"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/sky-surfaces/mossy_sandstone/roughness.jpg",
+          "sha256": "f497744283f4d3e2351e5e55034dde78ef568e2add1a9dfbe9cc8089eeafac6e"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/sky_cloud_volume.py",
+      "source_sha256": "39b4c5d9c358c91362a2aed51caa9432ed065b7a52242e81f9815c8a7ebb065d",
+      "output": "Textures/sky_cloud_density_atlas.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "64 cubed periodic cellular and fBm density, four linear channels; 512px atlas converted into native Texture3D by Unity Builder"
     },
     {
       "source": "tools/unity_pipeline/sanctuary_production.py",

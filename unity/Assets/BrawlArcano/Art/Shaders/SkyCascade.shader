@@ -14,8 +14,8 @@ Shader "BrawlArcano/SkyCascade"{
     half4 _BaseColor;
    CBUFFER_END
    struct In{float4 positionOS:POSITION;float2 uv:TEXCOORD0;};
-   struct Out{float4 positionCS:SV_POSITION;float2 uv:TEXCOORD0;half fog:TEXCOORD1;};
-   Out Vert(In v){Out o;o.positionCS=TransformObjectToHClip(v.positionOS.xyz);o.uv=v.uv;o.fog=ComputeFogFactor(o.positionCS.z);return o;}
+   struct Out{float4 positionCS:SV_POSITION;float2 uv:TEXCOORD0;half fog:TEXCOORD1;float3 pos:TEXCOORD2;};
+   Out Vert(In v){Out o;o.positionCS=TransformObjectToHClip(v.positionOS.xyz);o.uv=v.uv;o.fog=ComputeFogFactor(o.positionCS.z);o.pos=TransformObjectToWorld(v.positionOS.xyz);return o;}
    half4 Frag(Out i):SV_Target{
     float2 p=i.uv;float t=_Time.y*.55;
     half3 field=SAMPLE_TEXTURE2D(_FlowMap,sampler_FlowMap,float2(p.x*2.2,p.y*4.0-t)).rgb;
@@ -24,7 +24,12 @@ Shader "BrawlArcano/SkyCascade"{
     half tail=1-smoothstep(.72,1,p.y);
     half stream=smoothstep(.22,.74,field.r*.64+grain*.36);
     half3 c=lerp(_BaseColor.rgb*.68,half3(1.05,1.17,1.23),stream*.55+field.b*.18);
-    half alpha=_BaseColor.a*edge*tail*(.42+.53*stream);
+    // Transparent water is composed after the cloud pass. Fade it into
+    // the cloud band's height instead of painting a bright line on top.
+    float far=smoothstep(45,78,length(i.pos.xz));
+    float ceiling=lerp(-8.1,14,far);
+    half cloudFade=smoothstep(ceiling-15,ceiling+1.0,i.pos.y);
+    half alpha=_BaseColor.a*edge*tail*(.42+.53*stream)*cloudFade;
     return half4(MixFog(c,i.fog),alpha);
    }
    ENDHLSL

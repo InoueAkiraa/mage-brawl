@@ -18,7 +18,8 @@ namespace BrawlArcano.World {
         ColorAdjustments grade;
         static readonly int VeilParams=Shader.PropertyToID("_ArcaneVeilParams"),VeilColor=Shader.PropertyToID("_ArcaneVeilColor"),
             VeilScattering=Shader.PropertyToID("_ArcaneVeilScattering"),VeilLightDir=Shader.PropertyToID("_ArcaneVeilLightDir"),
-            SkyTexture=Shader.PropertyToID("_ArcaneSkyPanorama"),SkyLook=Shader.PropertyToID("_ArcaneSkyLook"),SkyTint=Shader.PropertyToID("_ArcaneSkyTint");
+            SkyTexture=Shader.PropertyToID("_ArcaneSkyPanorama"),SkyLook=Shader.PropertyToID("_ArcaneSkyLook"),SkyTint=Shader.PropertyToID("_ArcaneSkyTint"),
+            CloudVolume=Shader.PropertyToID("_ArcaneCloudVolume"),CloudParams=Shader.PropertyToID("_ArcaneCloudParams"),CloudTint=Shader.PropertyToID("_ArcaneCloudTint");
         public void Apply(ArenaSpec arena,ArtCatalog art){
             EndWeather();if(sky)Destroy(sky);this.art=art;arenaRadius=arena.radius;
             Look=BiomeLook.For(arena.id);fog=Look.Fog;sunColor=Look.Key;sunIntensity=Look.KeyEnergy;density=Look.FogDensity;skyTint=Look.SkyTint;
@@ -55,7 +56,15 @@ namespace BrawlArcano.World {
             Shader.SetGlobalVector(SkyLook,new Vector4(Look.PanoramaExposure,Look.PanoramaRotation/360f,enabled&&panorama?1:0,0));
             Shader.SetGlobalColor(SkyTint,tint.linear);
         }
+        void CloudSea(Color tint,float amount){
+            bool active=Look.Id=="sky"&&art&&art.skyCloudVolume&&SystemInfo.supports3DTextures;
+            if(active)Shader.SetGlobalTexture(CloudVolume,art.skyCloudVolume);
+            Shader.SetGlobalVector(CloudParams,new Vector4(active?1:0,SkyCloudSea.MaxDistance,
+                1+amount*(runningWeather=="frost_age"?.48f:.13f),.22f));
+            Shader.SetGlobalColor(CloudTint,Color.Lerp(Color.white,tint,amount*.60f).linear);
+        }
         void ApplySkylight(Color tint,float amount){
+            CloudSea(tint,amount);
             RenderSettings.ambientSkyColor=Color.Lerp(Look.Sky,tint,amount*.38f);
             RenderSettings.ambientEquatorColor=Color.Lerp(Look.Equator,tint,amount*.28f);
             RenderSettings.ambientGroundColor=Color.Lerp(Look.Ground,tint,amount*.20f);
@@ -128,6 +137,6 @@ namespace BrawlArcano.World {
             if(sun){sun.color=sunColor;sun.intensity=sunIntensity;}
             if(sky)sky.SetColor(sky.HasProperty("_Tint")?"_Tint":"_SkyTint",skyTint);CompositeSky(true,skyTint);
         }
-        void OnDestroy(){EndWeather();Shader.SetGlobalVector(VeilParams,Vector4.zero);Shader.SetGlobalVector(SkyLook,Vector4.zero);if(ambientRoot)Destroy(ambientRoot);if(sky)Destroy(sky);}
+        void OnDestroy(){EndWeather();Shader.SetGlobalVector(VeilParams,Vector4.zero);Shader.SetGlobalVector(SkyLook,Vector4.zero);Shader.SetGlobalVector(CloudParams,Vector4.zero);if(ambientRoot)Destroy(ambientRoot);if(sky)Destroy(sky);}
     }
 }

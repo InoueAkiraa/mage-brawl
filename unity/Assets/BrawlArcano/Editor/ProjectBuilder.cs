@@ -181,10 +181,37 @@ namespace BrawlArcano.EditorTools {
             }
             return result.ToArray();
         }
+        // The atlas is a reproducible source-data format, not the surface
+        // of a quad. Decode CPU-side to native linear Texture3D mip data.
+        static Texture3D BuildCloudVolume(){
+            const int n=64,w=512;
+            var source=new Texture2D(2,2,TextureFormat.RGBA32,false,true);
+            try{
+                if(!ImageConversion.LoadImage(source,File.ReadAllBytes(Generated+"Textures/sky_cloud_density_atlas.png"))||source.width!=w||source.height!=w)
+                    throw new InvalidDataException("Invalid 64³ cloud atlas");
+                var pixels=source.GetPixels32();var volume=new Color32[n*n*n];
+                for(int z=0;z<n;z++)for(int y=0;y<n;y++)for(int x=0;x<n;x++){
+                    int sx=z%8*n+x,sy=w-1-(z/8*n+y);
+                    volume[x+n*(y+n*z)]=pixels[sx+sy*w];
+                }
+                string path=Baked+"Settings/SkyCloudDensity.asset";var tex=AssetDatabase.LoadAssetAtPath<Texture3D>(path);
+                if(!tex){
+                    tex=new Texture3D(n,n,n,UnityEngine.Experimental.Rendering.GraphicsFormat.R8G8B8A8_UNorm,UnityEngine.Experimental.Rendering.TextureCreationFlags.MipChain);
+                    tex.name="64³ cellular cloud density";AssetDatabase.CreateAsset(tex,path);
+                }
+                if(tex.width!=n||tex.height!=n||tex.depth!=n)throw new InvalidOperationException("Recreate incompatible derived density asset");
+                tex.SetPixels32(volume);tex.Apply(true,false);tex.wrapMode=TextureWrapMode.Repeat;tex.filterMode=FilterMode.Trilinear;
+                EditorUtility.SetDirty(tex);return tex;
+            }finally{Object.DestroyImmediate(source);}
+        }
+        [Serializable] sealed class GeneratedItem {public string output;}
+        [Serializable] sealed class GeneratedInventory {public GeneratedItem[] assets;}
         static ArtCatalog BuildArt(){
             var result=Asset<ArtCatalog>(Baked+"Data/ArtCatalog.asset");result.diskMesh=Disk();
-            result.models=Directory.GetFiles(Generated+"Models","*.fbx").OrderBy(x=>x).Select(p=>new ModelEntry{key=Path.GetFileNameWithoutExtension(p),model=Load<GameObject>(p.Replace('\\','/'))}).ToArray();
-            result.audio=Directory.GetFiles(Generated+"Audio","*.wav").OrderBy(x=>x).Select(p=>new AudioEntry{key=Path.GetFileNameWithoutExtension(p),clip=Load<AudioClip>(p.Replace('\\','/'))}).ToArray();
+            var generated=JsonUtility.FromJson<GeneratedInventory>(File.ReadAllText(Generated+"asset_catalog.json"));
+            var paths=generated.assets.Select(x=>x.output).OrderBy(x=>x,StringComparer.Ordinal).ToArray();
+            result.models=paths.Where(x=>x.StartsWith("Models/")&&x.EndsWith(".fbx")).Select(p=>new ModelEntry{key=Path.GetFileNameWithoutExtension(p),model=Load<GameObject>(Generated+p)}).ToArray();
+            result.audio=paths.Where(x=>x.StartsWith("Audio/")&&x.EndsWith(".wav")).Select(p=>new AudioEntry{key=Path.GetFileNameWithoutExtension(p),clip=Load<AudioClip>(Generated+p)}).ToArray();
             result.titleFont=Load<Font>(Generated+"Fonts/Marcellus-Regular.ttf");result.bodyFont=Load<Font>(Generated+"Fonts/AlegreyaSans-Medium.ttf");
             result.lifeRelic=Load<Sprite>(Generated+"HudArt/life_relic.png");result.manaRelic=Load<Sprite>(Generated+"HudArt/mana_relic.png");
             result.spellSeal=Load<Sprite>(Generated+"HudArt/spell_seal.png");result.astralCrest=Load<Sprite>(Generated+"HudArt/astral_crest.png");
@@ -193,7 +220,7 @@ namespace BrawlArcano.EditorTools {
             result.skyDay=Load<Texture2D>(Generated+"Textures/sky_day.png");result.skyRuins=Load<Texture2D>(Generated+"Textures/sky_ruins_clouds.png");result.skyForest=Load<Texture2D>(Generated+"Textures/sky_forest_canopy.png");
             result.skyNight=Load<Texture2D>(Generated+"Textures/sky_night.png");result.skyStorm=Load<Texture2D>(Generated+"Textures/sky_storm.png");
             result.skyVolcano=Load<Texture2D>(Generated+"Textures/sky_volcanic_caldera.png");result.skySanctuary=Load<Texture2D>(Generated+"Textures/sky_sanctuary_moonlight.png");
-            result.reflections=BuildReflections(result);
+            result.reflections=BuildReflections(result);result.skyCloudVolume=BuildCloudVolume();
             var materials=new List<MaterialEntry>();
             void Lit(string key,string tint,string map="",float metal=0,float smooth=.32f,float emission=0){
                 var m=MaterialAsset(key,"Universal Render Pipeline/Lit");var color=C(tint);
@@ -275,17 +302,20 @@ namespace BrawlArcano.EditorTools {
             }
             Lit("MushroomStem","#e3d1aa","wood");Lit("MushroomCap","#df9844","bronze",0,.39f,.18f);Lit("MushroomGills","#c18b50","wood");
             LibraryLit("ForestPaving","forest_weathered_paving","#d8d1c8",.96f);LibraryLit("ForestPavingWarm","forest_weathered_paving","#e5c7ae",.86f);
-            LibraryLit("SkyPaving","sky_limestone","#e0d6d1",.86f);LibraryLit("SkyPavingWarm","sky_limestone","#f3dfbd",.80f);
+            LibraryLit("SkyPaving","sky_limestone","#e0d6d1",.86f);LibraryLit("SkyPavingWarm","sky_sandstone_weathered","#ebd6bf",.93f);
             LibraryLit("SkyMasonry","sky_limestone","#e6d6c5",.85f);
-            LibraryLit("SkyCarvedStone","sky_limestone","#edd9ae",.84f);
-            LibraryLit("SkyCliff","sky_limestone","#bcaeb0",.96f);LibraryLit("SkyCliffDeep","sky_limestone","#9b9cae",.87f);
+            LibraryLit("SkyCarvedStone","sky_sandstone_weathered","#ecdbc6",.88f);
+            LibraryLit("SkyCliff","sky_sandstone_weathered","#c9b8b1",1.04f);LibraryLit("SkyCliffDeep","sky_sandstone_weathered","#a6a9bb",.98f);
+            LibraryLit("SkyMasonryMoss","sky_masonry_moss","#c8c99e",.88f);
             Lit("SkyMoss","#a6b77a","moss");Lit("SkyRoot","#b6a187","wood");Lit("SkyBronze","#d0ad6f","bronze",.63f,.42f);
+            foreach(var leaf in new[]{("SkyIvySun","#c8d37e"),("SkyIvyShade","#90ac67")}){
+                var m=MaterialAsset(leaf.Item1,"BrawlArcano/ForestFoliage");m.SetColor("_BaseColor",C(leaf.Item2));
+                m.SetTexture("_BaseMap",Load<Texture2D>(Generated+"Textures/forest_leaf_vein_albedo.png"));
+                m.SetTexture("_OcclusionMap",Load<Texture2D>(Generated+"Textures/forest_leaf_vein_occlusion.png"));
+                m.doubleSidedGI=true;EditorUtility.SetDirty(m);materials.Add(new MaterialEntry{key=leaf.Item1,material=m});
+            }
             Lit("SkyRune","#5bd5ec","",.07f,.57f,1.2f);
             Lit("SkyBanner","#c24f3d","robe",0,.28f);materials.Last().material.SetFloat("_Cull",0);materials.Last().material.doubleSidedGI=true;EditorUtility.SetDirty(materials.Last().material);
-            foreach(var cloud in new[]{("SkyCloudNear",new Color(1.17f,1.12f,1.06f),new Color(.48f,.63f,.90f),.12f),("SkyCloudFar",new Color(.91f,.95f,1f),new Color(.65f,.77f,.96f),.55f)}){
-                var mat=MaterialAsset(cloud.Item1,"BrawlArcano/SkyCloud");mat.SetColor("_BaseColor",cloud.Item2);mat.SetColor("_ShadeColor",cloud.Item3);mat.SetFloat("_Depth",cloud.Item4);
-                mat.SetTexture("_FlowMap",Load<Texture2D>(Generated+"Textures/sky_cloud_flow_field.png"));EditorUtility.SetDirty(mat);materials.Add(new MaterialEntry{key=cloud.Item1,material=mat});
-            }
             var cascade=MaterialAsset("SkyCascade","BrawlArcano/SkyCascade");cascade.SetColor("_BaseColor",new Color(.41f,.76f,1f,.64f));cascade.SetTexture("_FlowMap",Load<Texture2D>(Generated+"Textures/sky_cloud_flow_field.png"));EditorUtility.SetDirty(cascade);materials.Add(new MaterialEntry{key="SkyCascade",material=cascade});
             foreach(var e in materials.Where(x=>x.key.StartsWith("ForestPaving")||x.key.StartsWith("SkyPaving"))){e.material.SetFloat("_BumpScale",.9f);EditorUtility.SetDirty(e.material);}
             var shaft=MaterialAsset("CanopyShaft","BrawlArcano/CanopyShaft");shaft.SetColor("_BaseColor",new Color(1f,.91f,.60f,.18f));materials.Add(new MaterialEntry{key="CanopyShaft",material=shaft});

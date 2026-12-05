@@ -4,7 +4,7 @@ using UnityEngine;
 namespace BrawlArcano.EditorTools {
     public sealed class ArcaneImporter:AssetPostprocessor {
         const string Prefix="Assets/BrawlArcano/Generated/";
-        public override uint GetVersion()=>4;
+        public override uint GetVersion()=>5;
         bool Relevant=>assetPath.StartsWith(Prefix,System.StringComparison.Ordinal);
         void OnPreprocessTexture(){
             if(!Relevant)return;
@@ -28,6 +28,9 @@ namespace BrawlArcano.EditorTools {
                 }
             }
             t.filterMode=FilterMode.Trilinear;t.textureCompression=TextureImporterCompression.Compressed;
+            if(assetPath.EndsWith("sky_cloud_density_atlas.png")){
+                t.sRGBTexture=false;t.mipmapEnabled=false;t.maxTextureSize=512; t.textureCompression=TextureImporterCompression.Uncompressed;
+            }
         }
         void OnPreprocessModel(){
             if(!Relevant)return;var m=(ModelImporter)assetImporter;

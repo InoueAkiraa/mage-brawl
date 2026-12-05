@@ -7,12 +7,14 @@
     "width": 1280,
     "height": 720,
     "frames": 20,
-    "medianMs": 273.0714111328125,
-    "p90Ms": 288.7573547363281,
-    "p99Ms": 294.1294250488281,
+    "medianMs": 304.6546325683594,
+    "p90Ms": 313.7484130859375,
+    "p99Ms": 334.3623962402344,
     "screenshot": "island-reference.png",
     "rootStage": -1,
-    "rootTile": ""
+    "winchStage": -1,
+    "rootTile": "",
+    "cloudVolume": false
   },
   {
     "mode": "reference",
@@ -22,12 +24,14 @@
     "width": 1280,
     "height": 720,
     "frames": 20,
-    "medianMs": 207.59054565429688,
-    "p90Ms": 226.86463928222656,
-    "p99Ms": 235.5652618408203,
+    "medianMs": 214.890869140625,
+    "p90Ms": 238.184326171875,
+    "p99Ms": 242.3084716796875,
     "screenshot": "glacier-reference.png",
     "rootStage": -1,
-    "rootTile": ""
+    "winchStage": -1,
+    "rootTile": "",
+    "cloudVolume": false
   },
   {
     "mode": "reference",
@@ -37,12 +41,14 @@
     "width": 1280,
     "height": 720,
     "frames": 20,
-    "medianMs": 246.61988830566406,
-    "p90Ms": 262.0112609863281,
-    "p99Ms": 271.7923583984375,
+    "medianMs": 263.11492919921875,
+    "p90Ms": 276.4146423339844,
+    "p99Ms": 300.1031494140625,
     "screenshot": "volcano-reference.png",
     "rootStage": -1,
-    "rootTile": ""
+    "winchStage": -1,
+    "rootTile": "",
+    "cloudVolume": false
   },
   {
     "mode": "reference",
@@ -52,12 +58,14 @@
     "width": 1280,
     "height": 720,
     "frames": 20,
-    "medianMs": 217.75140380859375,
-    "p90Ms": 252.2095184326172,
-    "p99Ms": 270.67022705078125,
+    "medianMs": 265.3429870605469,
+    "p90Ms": 301.40869140625,
+    "p99Ms": 428.2957763671875,
     "screenshot": "sky-reference.png",
     "rootStage": -1,
-    "rootTile": ""
+    "winchStage": -1,
+    "rootTile": "",
+    "cloudVolume": true
   },
   {
     "mode": "reference",
@@ -67,12 +75,14 @@
     "width": 1280,
     "height": 720,
     "frames": 20,
-    "medianMs": 469.9092102050781,
-    "p90Ms": 567.1217651367188,
-    "p99Ms": 655.9755249023438,
+    "medianMs": 446.8850402832031,
+    "p90Ms": 461.7971496582031,
+    "p99Ms": 494.1787109375,
     "screenshot": "forest-reference.png",
     "rootStage": -1,
-    "rootTile": ""
+    "winchStage": -1,
+    "rootTile": "",
+    "cloudVolume": false
   },
   {
     "mode": "reference",
@@ -82,11 +92,13 @@
     "width": 1280,
     "height": 720,
     "frames": 20,
-    "medianMs": 208.93443298339844,
-    "p90Ms": 229.92002868652344,
-    "p99Ms": 258.96722412109375,
+    "medianMs": 210.52247619628906,
+    "p90Ms": 234.80699157714844,
+    "p99Ms": 244.65609741210938,
     "screenshot": "traps-reference.png",
     "rootStage": -1,
-    "rootTile": ""
+    "winchStage": -1,
+    "rootTile": "",
+    "cloudVolume": false
   }
 ]
