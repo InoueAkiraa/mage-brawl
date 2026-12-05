@@ -59,3 +59,7 @@ O scan [Coastal Cliff 01](https://polyhaven.com/a/coastal_cliff_01), por Rob Tuy
 
 ### Unity — ardósia/lichen do Santuário
 Oito derivados de material usam os scans tileable CC0 `rock_boulder_cracked` e `rock_pitted_mossy` já registrados em [citadel-surfaces](../tools/unity_pipeline/third_party/citadel-surfaces/NOTICE.md) e no [lock](../tools/unity_pipeline/third_party/citadel-surfaces/source-lock.json). A montagem de escarpa reaproveita os três recortes de [Coastal Cliff 01](../tools/unity_pipeline/third_party/volcanic-cliff/NOTICE.md), sem outra cópia da fonte; os plintos e fragmentos usam a biblioteca licenciada KayKit. A geração registra os hashes exatos dos insumos e derivações. Não há novo recurso com restrição de uso comercial ou territorial.
+
+### Eventos ao vivo (Unity)
+
+As malhas procedurais dos Leviatãs e fitas de vento, shaders de apresentação e clipes sintetizados em runtime são autoria do projeto (`unity/Assets/BrawlArcano/VFX/LiveEventMesh.cs`, `LiveEventAudio.cs`, `Art/Shaders/CloudLeviathan.shader` e `SkyWind.shader`). Reutilizam o campo volumétrico e materiais de autoria já inventariados; não houve importação de fonte/asset externo, gravação de animal, modelo proprietário ou API de geração paga. A biblioteca de 624 assets permanece com a mesma proveniência.

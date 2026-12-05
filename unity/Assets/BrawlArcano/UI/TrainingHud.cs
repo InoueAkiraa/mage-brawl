@@ -22,7 +22,9 @@ namespace BrawlArcano.UI {
         Image[] choices=new Image[24],ritualFrames=new Image[3];
         Text arenaName,itemName,itemDescription,itemMetrics,itemCounter,healthText,manaText,spellText,ritualText,clockText,scoreText,resultText;
         Image largeArt;ArcaneDialGraphic healthDial,manaDial,crossHair;
-        Text spellMeta,statusText;float hpTrail=1;
+        Text spellMeta,statusText,worldTitle,worldNotice,worldSeconds;
+        RectTransform worldEvent;ArcaneDialGraphic worldSeal;Image worldProgress;
+        string shownEvent="";LiveEventPhase shownEventPhase;int shownEventSecond=-1;float hpTrail=1;
         int shownHp=int.MinValue,shownMana=int.MinValue,shownSecond=int.MinValue,shownMetaTime=int.MinValue;
         readonly int[] shownCooldown=new int[8],shownStatus=new int[6];
         readonly System.Text.StringBuilder statusBuilder=new System.Text.StringBuilder(180),scoreBuilder=new System.Text.StringBuilder(120);
@@ -205,6 +207,18 @@ namespace BrawlArcano.UI {
             ritualMarks=new ArcaneDialGraphic[Mathf.Max(1,data.combat.ultimateKills)];
             for(int i=0;i<ritualMarks.Length;i++)
                 ritualMarks[i]=Dial(battle,"Ritual engraving "+i,ArcaneDialKind.RitualMark,new Vector2(20,16),new Vector2((i-(ritualMarks.Length-1)*.5f)*23,-54),top);
+            // Compact engraved world-event notice beneath the match clock:
+            // no generic overlay and no obstruction in the aiming quadrant.
+            worldEvent=Rect(battle,"Live world event",new Vector2(496,93),new Vector2(0,-144),top);
+            Dial(worldEvent,"World engraving ground",ArcaneDialKind.CaptionGround,new Vector2(486,86),Vector2.zero,new Vector2(.5f,.5f));
+            worldSeal=Dial(worldEvent,"World event seal",ArcaneDialKind.RitualMark,new Vector2(29,24),new Vector2(-210,12),new Vector2(.5f,.5f));
+            worldTitle=Label(worldEvent,"World event title","",24,gold,new Vector2(420,34),new Vector2(0,23),title:true);
+            worldNotice=Label(worldEvent,"World event rule","",17,paper,new Vector2(450,26),new Vector2(0,-6));
+            worldSeconds=Label(worldEvent,"World event phase","",14,paper,new Vector2(420,21),new Vector2(0,-30),title:true);
+            var bar=ImageAt(worldEvent,"World progress dark",new Vector2(224,2.8f),new Vector2(0,-44),new Color(.13f,.10f,.15f,.81f));
+            worldProgress=ImageAt(bar.transform,"World progress gold",new Vector2(224,2.8f),Vector2.zero,gold);
+            worldProgress.type=Image.Type.Filled;worldProgress.fillMethod=Image.FillMethod.Horizontal;
+            worldEvent.gameObject.SetActive(false);
             scoreText=Label(battle,"Scores","",18,paper,new Vector2(310,210),new Vector2(171,-148),TextAnchor.UpperLeft,anchor:new Vector2(0,1));
             Label(battle,"Mode","TREINO OFFLINE  ·  G  GRIMÓRIO",13,new Color(.93f,.86f,.74f,.88f),new Vector2(270,25),new Vector2(-149,-21),TextAnchor.MiddleRight,anchor:new Vector2(1,1));
         }
@@ -232,8 +246,26 @@ namespace BrawlArcano.UI {
             Refresh(false);}
         public void ShowPause(bool show)=>pause.gameObject.SetActive(show);
         public void ShowResult(string winner){pause.gameObject.SetActive(false);resultText.text=winner=="Empate"?"Empate":"Vitória: "+winner;result.gameObject.SetActive(true);}
+        void RefreshWorldEvent(){
+            var frame=session.LiveEvent;
+            bool active=frame.IsActive;
+            if(worldEvent.gameObject.activeSelf!=active)worldEvent.gameObject.SetActive(active);
+            if(!active){shownEvent="";shownEventSecond=-1;return;}
+            int seconds=Mathf.CeilToInt(frame.SecondsLeft);
+            if(shownEvent!=frame.Spec.Id||shownEventPhase!=frame.Phase||shownEventSecond!=seconds){
+                shownEvent=frame.Spec.Id;shownEventPhase=frame.Phase;shownEventSecond=seconds;
+                bool warning=frame.Phase==LiveEventPhase.Warning;
+                worldTitle.text=frame.Spec.Title;
+                worldNotice.text=warning?frame.Spec.WarningText:frame.Phase==LiveEventPhase.Recovery?"O fenômeno está se dissipando":frame.Spec.ActiveText;
+                worldSeconds.text=(warning?"AVISO":frame.Phase==LiveEventPhase.Active?"EVENTO ATIVO":"RETORNO")+"  ·  "+seconds+"s";
+                var color=warning?gold:new Color(.71f,.88f,.96f);
+                worldTitle.color=color;worldProgress.color=color;worldSeal.State(1,1,color,true);
+            }
+            worldProgress.fillAmount=1-frame.Progress;
+        }
         public void Refresh(bool score){
             if(!isActiveAndEnabled||!session.Local||!battle.gameObject.activeSelf)return;
+            RefreshWorldEvent();
             var a=session.Local;var st=a.State;
             float hp=Mathf.Clamp01(st.Hp/data.player.maxHp),mana=Mathf.Clamp01(st.Mana/data.player.maxMana);
             hpTrail=Mathf.Max(hp,Mathf.MoveTowards(hpTrail,hp,Time.unscaledDeltaTime*.40f));

@@ -25,7 +25,7 @@ namespace BrawlArcano.Gameplay {
         readonly List<ArcaneActor> actors=new List<ArcaneActor>();
         readonly float[] nextBotCast=new float[4];
         readonly RaycastHit[] aimHits=new RaycastHit[64];
-        ArcaneInput input;ArenaRuntime arena;ArcaneActor local;SpellCombat magic;RitualController ritual;MapMechanics mapMechanics;
+        ArcaneInput input;ArenaRuntime arena;ArcaneActor local;SpellCombat magic;RitualController ritual;MapMechanics mapMechanics;LiveEventDirector liveEvents;
         float clock,remaining;int selected;bool jumpQueued,dashQueued,ritualQueued,castHeld;
         Vector2 movement;
         public double LobbyReadyMs{get;private set;}
@@ -54,6 +54,18 @@ namespace BrawlArcano.Gameplay {
         public SpellCombat Magic=>magic;
         public RitualController Ritual=>ritual;
         public MapMechanics MapMechanics=>mapMechanics;
+        public LiveEventDirector LiveEvents=>liveEvents;
+        public LiveEventFrame LiveEvent=>liveEvents?.Frame??default;
+        public int MatchSeed{get;private set;}
+        public float MatchGravity=>(ritual?.Gravity??1)*(liveEvents?.Gravity??1);
+        public float MatchFriction=>(arena&&arena.Spec.friction>0?arena.Spec.friction:1)*(ritual?.Friction??1)*(liveEvents?.Friction??1);
+        public bool TryReviewLiveEvent(string id)=>ReviewControlled&&Playing&&liveEvents.TryStartReview(id,clock,remaining,ritual.ActiveId!="");
+        // The actual director is sampled by native review and tests with a
+        // controlled simulation time. Regular gameplay has no debug trigger.
+        public bool SampleLiveEventForReview(float now){
+            if(!ReviewControlled||!Playing||liveEvents==null)return false;
+            liveEvents.Tick(now,Mathf.Max(0,180-now),ritual.ActiveId!="",false);return true;
+        }
         ArenaVisualBudget visualBudget;
         public ArenaVisualBudget VisualBudget=>visualBudget;
         float previewAngle,stepDistance;bool localWasGrounded;int stepIndex;
@@ -87,17 +99,18 @@ namespace BrawlArcano.Gameplay {
             LastArenaSetupMs=timer.Elapsed.TotalMilliseconds;
             return true;
         }
-        void OnGraphicsChanged(GraphicsTier tier){visualBudget?.Apply();atmosphere.ApplyVisualBudget();}
+        void OnGraphicsChanged(GraphicsTier tier){visualBudget?.Apply();atmosphere.ApplyVisualBudget();liveEvents?.ApplyBudget();}
         void PreviewCamera(){
             float r=arena.Spec.radius;
             var pos=new Vector3(Mathf.Sin(previewAngle)*r*.92f,Mathf.Max(9,r*.33f),Mathf.Cos(previewAngle)*r*.92f);
             cameraRig.transform.position=pos;cameraRig.transform.rotation=Quaternion.LookRotation(new Vector3(0,2,0)-pos);
         }
-        public void Begin(string[] requested,string ultimate){
+        public void Begin(string[] requested,string ultimate,int? matchSeed=null){
             if(Playing)return;
             var timer=System.Diagnostics.Stopwatch.StartNew();
             StopMatch();
             clock=0;remaining=180;selected=0;Winner="";Finished=false;Playing=true;
+            MatchSeed=matchSeed??(ReviewControlled?401:Guid.NewGuid().GetHashCode());
             arena.Sample(0);Physics.SyncTransforms();
             foreach(var t in arena.terrain)t.Restore();
             foreach(var st in arena.structures)st.ApplyHp(st.spec.hp,clock,Color.clear);
@@ -122,6 +135,8 @@ namespace BrawlArcano.Gameplay {
             }
             local=actors[0];stepDistance=0;localWasGrounded=false;cameraRig.Initialize(local,art);
             magic=new SpellCombat(catalog,art,arena,effects,actors);ritual=new RitualController(arena,effects,magic,catalog,atmosphere,actors);mapMechanics=new MapMechanics(arena,catalog,magic,effects,actors);
+            liveEvents=new LiveEventDirector(arena,art,atmosphere,MatchSeed);
+            ritual.Accepted+=liveEvents.Interrupt;
             magic.CastConfirmed+=(a,s)=>{if(a==local)cameraRig.ConfirmCast(s);};
             magic.ImpactConfirmed+=(a,p,id)=>{
                 if(!local||!local.State.Alive)return;
@@ -133,7 +148,7 @@ namespace BrawlArcano.Gameplay {
         }
         public void StopMatch(){
             Playing=false;castHeld=jumpQueued=dashQueued=ritualQueued=false;movement=Vector2.zero;
-            ritual?.Clear();magic?.Reset();mapMechanics?.Clear();effects?.ResetEffects();FamiliarRagdoll.Clear();
+            liveEvents?.Dispose();liveEvents=null;ritual?.Clear();magic?.Reset();mapMechanics?.Clear();effects?.ResetEffects();FamiliarRagdoll.Clear();
             foreach(var a in actors)if(a){a.Controller.enabled=false;Destroy(a.gameObject);}actors.Clear();
             local=null;magic=null;ritual=null;mapMechanics=null;
             cameraRig?.ClearActor();
@@ -175,15 +190,19 @@ namespace BrawlArcano.Gameplay {
         void FixedUpdate(){
             if(!Playing)return;
             float dt=Time.fixedDeltaTime;clock+=dt;remaining=Mathf.Max(0,remaining-dt);
-            arena.Sample(clock);ritual.Tick(clock);Physics.SyncTransforms();
-            float friction=(arena.Spec.friction>0?arena.Spec.friction:1)*ritual.Friction;
+            arena.Sample(clock);ritual.Tick(clock);
+            liveEvents.Tick(clock,remaining,ritual.ActiveId!="",!ReviewControlled);
+            Physics.SyncTransforms();
+            // Snapshot one rule set for local and bots throughout a tick,
+            // even if a ritual is accepted during one actor's input.
+            float gravity=MatchGravity,friction=MatchFriction;
             for(int i=0;i<actors.Count;i++){
                 var a=actors[i];a.State.Tick(clock,dt);
                 if(!a.State.Alive){if(!a.DeathPresented)Death(a);if(clock>=a.RespawnAt)Respawn(a);continue;}
                 if(a.Local){
                     var wish=hud.Paused?Vector3.zero:cameraRig.FlatForward*movement.y+cameraRig.FlatRight*movement.x;
                     a.transform.rotation=Quaternion.LookRotation(cameraRig.FlatForward);
-                    a.Step(wish,jumpQueued&&!hud.Paused,dashQueued&&!hud.Paused,dt,clock,ritual.Gravity,friction,arena);
+                    a.Step(wish,jumpQueued&&!hud.Paused,dashQueued&&!hud.Paused,dt,clock,gravity,friction,arena);
                     bool grounded=a.Controller.isGrounded;
                     if(grounded&&!localWasGrounded){effects.Play("landing",a.transform.position,.32f);cameraRig.Shake(.045f);}
                     localWasGrounded=grounded;
@@ -195,7 +214,7 @@ namespace BrawlArcano.Gameplay {
                         if(castHeld)magic.TryCast(a,SelectedSpell,Aim(),clock);
                         if(ritualQueued)ritual.TryStart(a,clock,remaining);
                     }
-                }else if(!ReviewControlled)Bot(a,dt,friction);
+                }else if(!ReviewControlled)Bot(a,dt,gravity,friction);
                 if(a.transform.position.y<arena.Spec.killY)a.State.Eliminate();
             }
             jumpQueued=dashQueued=ritualQueued=false;
@@ -209,11 +228,11 @@ namespace BrawlArcano.Gameplay {
                 Finish(tie?"Empate":best.DisplayName);
             }
         }
-        void Bot(ArcaneActor a,float dt,float friction){
+        void Bot(ArcaneActor a,float dt,float gravity,float friction){
             ArcaneActor rival=null;float dist=999;
             foreach(var b in actors)if(b.State.Alive&&a.State.IsEnemy(b.State)){
                 float d=Vector3.Distance(a.transform.position,b.transform.position);if(d<dist){dist=d;rival=b;}}
-            if(!rival){a.Step(Vector3.zero,false,false,dt,clock,ritual.Gravity,friction,arena);return;}
+            if(!rival){a.Step(Vector3.zero,false,false,dt,clock,gravity,friction,arena);return;}
             var dir=rival.transform.position-a.transform.position;dir.y=0;var f=dir.normalized;var lateral=Vector3.Cross(Vector3.up,f);
             var wish=f*(dist>11?1:dist<5?-.6f:0)+lateral*Mathf.Sin(clock*.8f+a.Slot*3)*.65f;
             bool jump=false;
@@ -229,7 +248,7 @@ namespace BrawlArcano.Gameplay {
                 jump=obstruction.collider.bounds.max.y-a.transform.position.y<1.8f;
             }
             var face=dir.normalized;if(face.sqrMagnitude>.001f)a.transform.rotation=Quaternion.LookRotation(face);
-            a.Step(wish,jump,false,dt,clock,ritual.Gravity,friction,arena);
+            a.Step(wish,jump,false,dt,clock,gravity,friction,arena);
             if(clock<nextBotCast[a.Slot]||a.State.Stun>0)return;
             nextBotCast[a.Slot]=clock+.65f+UnityEngine.Random.value*.55f;
             int offset=UnityEngine.Random.Range(0,a.Loadout.Length);
@@ -262,8 +281,8 @@ namespace BrawlArcano.Gameplay {
             a.Respawn(best);if(a==local)cameraRig.ResetLook();
         }
         void Finish(string winner){
-            Playing=false;Finished=true;Winner=winner;ritual.Clear();magic.Reset();mapMechanics?.Clear();Pointer(false);hud.ShowResult(winner);
+            Playing=false;Finished=true;Winner=winner;liveEvents?.Dispose();liveEvents=null;ritual.Clear();magic.Reset();mapMechanics?.Clear();Pointer(false);hud.ShowResult(winner);
         }
-        void OnDestroy(){if(graphics)graphics.Changed-=OnGraphicsChanged;input?.Dispose();Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}
+        void OnDestroy(){liveEvents?.Dispose();if(graphics)graphics.Changed-=OnGraphicsChanged;input?.Dispose();Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}
     }
 }

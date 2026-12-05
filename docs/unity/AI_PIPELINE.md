@@ -107,3 +107,7 @@ O modo stress não usa `Time.captureFramerate`: coleta tempos reais durante oito
 ### Incremental: Ruínas Celestes
 
 `python tools/unity_pipeline/pipeline.py refresh_sky_geometry` regenera e verifica apenas os onze FBX da família Céu, com a mesma receita do preparo integral, preservando a identidade do catálogo. Modos nativos `sky-district`, `sky-drain` e `light-study` permitem revisar geometria distante, conexão da água e origem da luz. Consulte [Sky districts](SKY_DISTRICTS.md) e [luz celeste](CELESTIAL_LIGHTING.md).
+
+### Revisão de fenômenos ao vivo
+
+`python tools/unity_pipeline/review_live_events.py capture --glcore` executa as três variantes de gráficos e seis fases por evento implementado, com display virtual real quando necessário. `report` valida arquivos nativos, perfil, restauração e inspeção dos seis prefabs, e compõe galerias. Opções `--quality`, `--mode`, `--width`, `--height`, `--frames` permitem um piloto curto do player Iteration. [Escopo e comandos](LIVE_SKY_EVENTS.md).

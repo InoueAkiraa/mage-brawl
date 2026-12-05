@@ -19,6 +19,9 @@ Shader "Hidden/BrawlArcano/AtmosphericVeil" {
    half4 _ArcaneSkyTint;
    TEXTURE3D(_ArcaneCloudVolume);SAMPLER(sampler_ArcaneCloudVolume);
    float4 _ArcaneCloudParams;float _ArcaneCloudQuality;
+   // Live event: distant bank rise, density addition, and continuous
+   // horizontal displacement of the existing optical field. Zero = base.
+   float4 _ArcaneLiveCloud;
    half4 _ArcaneCloudTint;
    half4 FarSky(float2 uv,float depth,half4 original){
       if(_ArcaneSkyLook.z<.5) return original;
@@ -44,26 +47,29 @@ Shader "Hidden/BrawlArcano/AtmosphericVeil" {
       float far=smoothstep(45,78,length(p.xz));
       // Do not let the cloud sea conceal the safe walking lip or any
       // moving floor. Only scenic banks beyond the combat boundary rise.
-      if(p.y>lerp(-5.5,17,far)||p.y<-47) return 0;
+      float rise=far*max(0,_ArcaneLiveCloud.x);
+      if(rise>0)rise*=.80+.20*sin(p.x*.048+p.z*.026+_ArcaneLiveCloud.w*.04);
+      if(p.y>lerp(-5.5,17,far)+rise||p.y<-47) return 0;
       float4 n=SAMPLE_TEXTURE3D_LOD(_ArcaneCloudVolume,sampler_ArcaneCloudVolume,
           (p+wind)*float3(.016,.032,.016),mip);
       float coverage=smoothstep(.28,.72,n.b);
-      float ceiling=lerp(-11.7,10,far)+coverage*6.0;
+      float ceiling=lerp(-11.7,10,far)+coverage*6.0+rise;
       float h=saturate((p.y+47)/max(1,ceiling+47));
       float vertical=smoothstep(0,.18,h)*(1-smoothstep(.79,1,h));
       float billow=n.r*.82+n.g*.18+(coverage-.5)*.20+(n.a-.5)*.065;
       float threshold=.505+(1-vertical)*.11+(1-coverage)*.045;
-      return smoothstep(threshold,threshold+.125,billow)*vertical*(.43+.57*coverage)*_ArcaneCloudParams.z;
+      return smoothstep(threshold,threshold+.125,billow)*vertical*(.43+.57*coverage)*(_ArcaneCloudParams.z+far*_ArcaneLiveCloud.y);
    }
    half3 CloudSea(float3 eye,float3 dir,float sceneDistance,half3 original,float2 pixel){
       if(_ArcaneCloudParams.x<.5) return original;
       float tStart=0,tEnd=min(sceneDistance,_ArcaneCloudParams.y);
+      float top=17+max(0,_ArcaneLiveCloud.x);
       // Intersection with the full atmospheric slab; skip all rays that
       // do not reach it, including the foreground's opaque geometry.
       if(abs(dir.y)<.0001){
-        if(eye.y>17||eye.y<-47)return original;
+        if(eye.y>top||eye.y<-47)return original;
       }else {
-        float a=(-47-eye.y)/dir.y,b=(17-eye.y)/dir.y;
+        float a=(-47-eye.y)/dir.y,b=(top-eye.y)/dir.y;
         tStart=max(0,min(a,b));tEnd=min(tEnd,max(a,b));
       }
       // No volume can exist above the safe island ceiling within 45m.
@@ -86,7 +92,7 @@ Shader "Hidden/BrawlArcano/AtmosphericVeil" {
       float jitter=frac(dot(pixel,float2(.06711056,.00583715))*52.9829189);
       float t=tStart+stepLength*(.25+jitter*.50);
       half3 scattered=0;float transmission=1;
-      float3 wind=float3(_Time.y*_ArcaneCloudParams.w,0,_Time.y*.11);
+      float3 wind=float3(_Time.y*_ArcaneCloudParams.w+_ArcaneLiveCloud.z,0,_Time.y*.11+_ArcaneLiveCloud.w);
       float3 toSun=normalize(_ArcaneVeilLightDir.xyz+float3(0,.10,0));
       float phase=pow(saturate(dot(dir,toSun)),7);
       [loop] for(int k=0;k<22;k++){

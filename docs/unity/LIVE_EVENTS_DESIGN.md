@@ -1,6 +1,6 @@
 # Eventos ao vivo e catástrofes — direção de produção
 
-**Estado:** diagnóstico de código e desenho de produção, não implementação dos 18 eventos. A revisão nativa de cada evento, seus testes e a ligação à autoridade Unity são gates futuros. Não alterar tacitamente as regras do Godot ou servidor atual.
+**Estado:** diagnóstico e backlog de 18 eventos; [três das Ruínas Celestes implementados](LIVE_SKY_EVENTS.md), os outros quinze ainda em projeto. A revisão nativa, testes e ligação à autoridade são gates por evento. Não alterar tacitamente as regras do Godot ou servidor atual.
 
 ## O que existe realmente
 
@@ -58,3 +58,7 @@ Eventos de mundo independem de eliminações. Devem parecer fenômenos locais, n
 6. Revisão automática: capturas de aviso/clímax/saída, perfil nos três níveis, retorno de céu/iluminação/gradação/MPBs, ausência de objetos órfãos; início/fim/pausa/ult/troca de arena/partida terminada, teste de determinismo e regras de dano; native driver e dispositivo explícitos. Para artefatos cômicos, inspeção e troca/restauração provadas em primeira pessoa e em terceira pessoa. Não aprovar só com Blender/conceito.
 
 Este desenho amplia a identidade autoral e não altera o gate de fidelidade ou de desempenho já contratado.
+
+## Primeiro checkpoint implementado
+
+O catálogo habilita agora apenas os três eventos das Ruínas Celestes — [Maré, Leviatãs e Virada dos Ventos](LIVE_SKY_EVENTS.md). Diretor, arbitragem, HUD, áudio e pipeline nativo de seis fases foram introduzidos. Os outros quinze permanecem como especificações de produção; não os contabilizar como jogáveis.

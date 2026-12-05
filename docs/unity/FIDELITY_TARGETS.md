@@ -160,3 +160,7 @@ As [seis novas capturas](media/six-arena-current-comparison.webp) orientam a pr�
 A [revisão de escarpas e distritos](SKY_DISTRICTS.md) substitui as três silhuetas cônicas por geologia em camadas e arquiteturas diferentes, com drenos reais, heras e seis grupos de profundidade. A travessia real continua descontínua. A [auditoria celeste](CELESTIAL_LIGHTING.md) determina a direção da sombra a partir das aberturas do céu, cratera e lua; a luz de preenchimento não cria segunda sombra.
 
 **Novo gate solicitado:** eventos ao vivo (3 por arena) e escala/identidade das ults, com autoridade, avisos, dinâmica física e visual, arbitragens e restauração testadas. [Diagnóstico e 18 propostas distintas](LIVE_EVENTS_DESIGN.md). Próximo passo: diretor determinístico e primeira vertical de três eventos nas Ruínas Celestes, antes de expandir. O Santuário e a Geleira permanecem gates de fidelidade contextual, e a GPU física continua necessária.
+
+### Eventos ao vivo — vertical das Ruínas Celestes
+
+[Produção e validação dos três eventos](LIVE_SKY_EVENTS.md): a máquina de fases, catálogo por arena, arbitragem com ults e a propriedade de atmosfera estão implementados. Maré volumétrica, criaturas do céu e vento com gravidade real são assinaturas distintas. O próximo gate é expandir os outros quinze eventos (Cidadela primeiro, incluindo comédia de artefatos) e refinar as ults no mesmo sistema de antecipação e restauração. Não encerrar a meta artística ou a aferição em GPU real.

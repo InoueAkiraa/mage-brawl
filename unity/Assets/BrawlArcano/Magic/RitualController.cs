@@ -17,12 +17,14 @@ namespace BrawlArcano.Magic {
         public float Gravity=>active!=null&&active.gravityMult>0&&running?active.gravityMult:1;
         public float Friction=>active!=null&&active.frictionMult>0&&running?active.frictionMult:1;
         public bool running{get;private set;}
+        public event System.Action<float> Accepted;
         public RitualController(ArenaRuntime a,ArcaneFx fx,SpellCombat spells,GameCatalog data,MapAtmosphere atmosphere,List<ArcaneActor> actors){
             arena=a;this.fx=fx;this.spells=spells;this.data=data;this.atmosphere=atmosphere;this.actors=actors;
         }
         public bool TryStart(ArcaneActor a,float now,float matchRemaining){
             if(active!=null||matchRemaining<6)return false;
             var def=data.Ritual(a.RitualId);if(def==null||!a.State.TryRitual())return false;
+            Accepted?.Invoke(now); // only after charge and eligibility were accepted
             caster=a;active=def;start=now+data.combat.ultWarning;end=start+def.duration;
             float rad=def.id=="meteorfall"?4:def.id=="astral_shift"?4.8f:4.4f;
             int count=def.id=="meteorfall"?8:def.id=="astral_shift"?6:7;
@@ -70,6 +72,6 @@ namespace BrawlArcano.Magic {
                 UnityEngine.Object.Destroy(m.ring);if(m.falling)UnityEngine.Object.Destroy(m.falling);marks.RemoveAt(i);
             }
         }
-        public void Clear(){foreach(var m in marks){if(m.ring)UnityEngine.Object.Destroy(m.ring);if(m.falling)UnityEngine.Object.Destroy(m.falling);}marks.Clear();active=null;caster=null;running=false;atmosphere.Restore();}
+        public void Clear(){bool had=active!=null||running||marks.Count>0;foreach(var m in marks){if(m.ring)UnityEngine.Object.Destroy(m.ring);if(m.falling)UnityEngine.Object.Destroy(m.falling);}marks.Clear();active=null;caster=null;running=false;if(had)atmosphere.Restore();}
     }
 }

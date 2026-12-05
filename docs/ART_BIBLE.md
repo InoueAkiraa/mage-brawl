@@ -64,3 +64,6 @@ O observatório é o centro astronômico da Cidadela: bronze dourado de liga pol
 
 ### Ruínas Celestes e origem da luz
 As Ruínas Celestes constituem uma metrópole calcária de jardins suspensos, claustros, aquedutos interrompidos e instrumentos de vento. A arquitetura em três distâncias não cria travessia falsa; as escarpas e heras próximas seguem o setor físico. As seis arenas têm fonte de luz principal identificada: abertura dourada, sol entre nuvens/copa, pluma de caldeira ou lua real; o preenchimento frio difuso nunca cria uma segunda direção de sombra. Ver [produção do Céu](unity/SKY_DISTRICTS.md) e [auditoria celeste](unity/CELESTIAL_LIGHTING.md).
+
+### Fenômenos vivos do Céu
+Maré volumétrica distante, leviatãs de vapor esculpidos e correntes ascendentes de seda no horizonte são três assinaturas diferentes, não uma sobreposição de magia. Todos partem das condições do Céu e mantêm a leitura dos caminhos físicos. O aviso é inscrito no HUD; o mapa e a iluminação retornam ao estado-base depois. Ver [produção dos eventos celestes](unity/LIVE_SKY_EVENTS.md).

@@ -11,6 +11,39 @@ namespace BrawlArcano.World {
         Material sky,ritualSky;GameObject weatherRoot,ambientRoot;ArtCatalog art;float arenaRadius;
         BrawlArcano.VFX.RitualWeatherVisual ritualWeather;
         string runningWeather="";
+        int liveLease,nextLease;string liveEvent="";
+        public string ActiveLiveEvent=>liveEvent;
+        static readonly int LiveCloud=Shader.PropertyToID("_ArcaneLiveCloud"),SkyGust=Shader.PropertyToID("_ArcaneSkyGust");
+        public bool OwnsLiveEvent(int lease)=>lease!=0&&lease==liveLease&&runningWeather=="";
+        public bool TryBeginLiveEvent(string id,out int lease){
+            lease=0;if(liveLease!=0||runningWeather!=""||string.IsNullOrEmpty(id))return false;
+            liveLease=lease=++nextLease;liveEvent=id;return true;
+        }
+        void ResetLiveLease(){
+            liveLease=0;liveEvent="";
+            Shader.SetGlobalVector(LiveCloud,Vector4.zero);Shader.SetGlobalVector(SkyGust,Vector4.zero);
+        }
+        public void ReleaseLiveEvent(int lease){
+            if(!OwnsLiveEvent(lease))return;
+            ResetLiveLease();RestoreBase();
+        }
+        // Presentation lease: an interrupted director can never restore over
+        // a newer ritual or arena. No HP, colliders or shared assets are edited.
+        public bool ApplyLiveEvent(int lease,Color tint,float tintAmount,float lightMultiplier,Vector4 cloud,Vector4 gust){
+            if(!OwnsLiveEvent(lease))return false;
+            tintAmount=Mathf.Clamp01(tintAmount);
+            RenderSettings.fogColor=Color.Lerp(fog,tint,tintAmount*.35f);
+            RenderSettings.fogDensity=density;
+            ApplySkylight(tint,tintAmount);
+            if(sun){sun.color=Color.Lerp(sunColor,tint,tintAmount*.16f);sun.intensity=sunIntensity*Mathf.Clamp(lightMultiplier,.58f,1.2f);}
+            // Keep the source direction and reflection consistent with the
+            // authored panorama; a passing cloud attenuates, never moves it.
+            var skyColor=Color.Lerp(skyTint,tint,tintAmount*.22f);
+            if(sky)sky.SetColor(sky.HasProperty("_Tint")?"_Tint":"_SkyTint",skyColor);
+            CompositeSky(true,skyColor);
+            Shader.SetGlobalVector(LiveCloud,cloud);Shader.SetGlobalVector(SkyGust,gust);
+            return true;
+        }
         public string ActiveWeather=>runningWeather;
         public int FrostedSlots=>ritualWeather?.FrostedMaterialSlots??0;
         Color fog,sunColor,skyTint;
@@ -21,7 +54,7 @@ namespace BrawlArcano.World {
             SkyTexture=Shader.PropertyToID("_ArcaneSkyPanorama"),SkyLook=Shader.PropertyToID("_ArcaneSkyLook"),SkyTint=Shader.PropertyToID("_ArcaneSkyTint"),
             CloudVolume=Shader.PropertyToID("_ArcaneCloudVolume"),CloudParams=Shader.PropertyToID("_ArcaneCloudParams"),CloudTint=Shader.PropertyToID("_ArcaneCloudTint");
         public void Apply(ArenaSpec arena,ArtCatalog art){
-            EndWeather();if(sky)Destroy(sky);this.art=art;arenaRadius=arena.radius;
+            ResetLiveLease();EndWeather();if(sky)Destroy(sky);this.art=art;arenaRadius=arena.radius;
             Look=BiomeLook.For(arena.id);fog=Look.Fog;sunColor=Look.Key;sunIntensity=Look.KeyEnergy;density=Look.FogDensity;skyTint=Look.SkyTint;
             var panorama=art.Panorama(arena.id);
             if(panorama){
@@ -117,6 +150,7 @@ namespace BrawlArcano.World {
             }
         }
         public void BeginWeather(string id,Color color,ArenaRuntime arena=null){
+            if(liveLease!=0){ResetLiveLease();RestoreBase();}
             EndWeather();runningWeather=id;weatherRoot=new GameObject("Ritual weather • "+id);
             weatherRoot.transform.SetParent(transform,false);
             if(ambientRoot)ambientRoot.SetActive(false);
@@ -139,12 +173,13 @@ namespace BrawlArcano.World {
             if(ritualSky){if(RenderSettings.skybox==ritualSky)RenderSettings.skybox=sky;Destroy(ritualSky);ritualSky=null;}
             if(ambientRoot)ambientRoot.SetActive(true);runningWeather="";
         }
-        public void Restore(){
-            EndWeather();if(sky)RenderSettings.skybox=sky;
+        public void Restore(){ResetLiveLease();EndWeather();RestoreBase();}
+        void RestoreBase(){
+            if(sky)RenderSettings.skybox=sky;
             RenderSettings.fogColor=fog;RenderSettings.fogDensity=density;ApplySkylight(Color.clear,0);
             if(sun){sun.color=sunColor;sun.intensity=sunIntensity;}
             if(sky)sky.SetColor(sky.HasProperty("_Tint")?"_Tint":"_SkyTint",skyTint);CompositeSky(true,skyTint);
         }
-        void OnDestroy(){EndWeather();Shader.SetGlobalVector(VeilParams,Vector4.zero);Shader.SetGlobalVector(SkyLook,Vector4.zero);Shader.SetGlobalVector(CloudParams,Vector4.zero);if(ambientRoot)Destroy(ambientRoot);if(sky)Destroy(sky);}
+        void OnDestroy(){ResetLiveLease();EndWeather();Shader.SetGlobalVector(VeilParams,Vector4.zero);Shader.SetGlobalVector(SkyLook,Vector4.zero);Shader.SetGlobalVector(CloudParams,Vector4.zero);if(ambientRoot)Destroy(ambientRoot);if(sky)Destroy(sky);}
     }
 }

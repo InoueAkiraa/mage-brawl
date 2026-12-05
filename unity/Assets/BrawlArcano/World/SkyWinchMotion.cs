@@ -10,6 +10,7 @@ namespace BrawlArcano.World {
         public LineRenderer cable;
         public Quaternion rest;
         public Vector3 spinAxis=Vector3.forward;
+        static readonly int Gust=Shader.PropertyToID("_ArcaneSkyGust");
         void LateUpdate()=>Refresh();
         public void Refresh(){
             if(!owner||!carrier||!wheel||!anchor||!cable)return;
@@ -22,9 +23,11 @@ namespace BrawlArcano.World {
             wheel.localRotation=rest*Quaternion.AngleAxis(offset*105f,spinAxis);
             var a=wheel.position-Vector3.up*.12f;var c=anchor.WorldCenter;
             var b=new Vector3(c.x,carrier.transform.position.y-1.28f,c.y);
+            var gust=Shader.GetGlobalVector(Gust);
+            var sway=new Vector3(gust.x,0,gust.y)*gust.z*.65f;
             for(int i=0;i<cable.positionCount;i++){
                 float t=i/(float)(cable.positionCount-1);
-                cable.SetPosition(i,Vector3.Lerp(a,b,t)-Vector3.up*(Mathf.Sin(t*Mathf.PI)*1.24f));
+                cable.SetPosition(i,Vector3.Lerp(a,b,t)+(sway-Vector3.up*1.24f)*Mathf.Sin(t*Mathf.PI));
             }
         }
     }

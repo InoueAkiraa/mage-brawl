@@ -71,6 +71,37 @@ static class Program
         Near(LookDynamics.Delta(flick.Yaw,flick.TargetYaw),0,"flick settles",.002f);
         flick.Reset(54,17);flick.Add(float.NaN,0);Near(flick.TargetYaw,54,"invalid input ignored");
         Near(flick.Pitch,17,"respawn/review reset immediate");
+        var schedule=new LiveEventSchedule("sky",401);
+        var same=new LiveEventSchedule("sky",401);
+        Near(schedule.NextTime,same.NextTime,"deterministic event first time");
+        Assert(schedule.NextTime>=30&&schedule.NextTime<=40,"event warning delay");
+        Assert(!schedule.Tick(10,170,false,true).IsActive,"no early world event");
+        Assert(!schedule.TryStart("sky_windturn",0,8,false),"no event in short match");
+        Assert(!new LiveEventSchedule("forest",1).TryStart("sky_tide",0,180,false),"arena event scoping");
+        var seen=new System.Collections.Generic.HashSet<string>();
+        for(int i=0;i<3;i++){
+            float t=schedule.NextTime;
+            var e=schedule.Tick(t,180,false,true);var f=same.Tick(t,180,false,true);
+            Assert(e.IsActive&&e.Phase==LiveEventPhase.Warning&&e.Spec.Id==f.Spec.Id&&e.Seed==f.Seed,"stable lottery and phase");
+            Assert(seen.Add(e.Spec.Id),"no repeats");
+            Near(e.Gravity,1,"warning does not change gravity");
+            float at=t+e.Spec.Warning+1;
+            var a=schedule.Tick(at,180,false,true);Assert(a.Phase==LiveEventPhase.Active&&a.Intensity>.9f,"active after telegraph");
+            Near(a.Gravity,e.Spec.Gravity,"authoritative gravity");
+            var r=schedule.Tick(t+e.Spec.Warning+e.Spec.Duration+e.Spec.Recovery*.5f,180,false,true);
+            Assert(r.Phase==LiveEventPhase.Recovery&&r.Intensity>.4f&&r.Intensity<.6f,"smooth recovery");
+            float end=t+e.Spec.Total+.01f;
+            Assert(!schedule.Tick(end,180,false,true).IsActive,"event expires");same.Tick(end,180,false,true);
+            Near(schedule.NextTime,same.NextTime,"same deterministic cooldown");
+        }
+        Assert(!schedule.Tick(900,180,false,true).IsActive&&schedule.EventsStarted==3,"one occurrence per event");
+        var interrupt=new LiveEventSchedule("sky",7);
+        Assert(interrupt.TryStart("sky_windturn",0,180,false),"manual authority trigger");
+        Assert(!interrupt.TryStart("sky_tide",1,179,false),"exclusive event");
+        Assert(!interrupt.Tick(5,175,true,true).IsActive,"ritual interrupts active event");
+        Assert(!interrupt.Tick(90,90,true,true).IsActive,"blocked schedule");
+        Assert(!interrupt.Tick(91,89,false,true).IsActive&&interrupt.NextTime>=99,"post-ritual buffer");
+        Near(interrupt.Current(91).Gravity,1,"no persistent modifier");
         Console.WriteLine("CORE TEST PASS: "+count+" assertions");
     }
 }

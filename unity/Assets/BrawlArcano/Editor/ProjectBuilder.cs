@@ -569,6 +569,8 @@ namespace BrawlArcano.EditorTools {
                 m.SetFloat("_Frost",key=="ConjuredIceFrost"?.54f:key=="ConjuredIceDeep"?.04f:.16f);m.SetFloat("_Integrity",1);
                 m.SetColor("_EmissionColor",Color.clear);EditorUtility.SetDirty(m);materials.Add(new MaterialEntry{key=key,material=m});
             }
+            var leviathan=MaterialAsset("LiveCloudLeviathan","BrawlArcano/CloudLeviathan");EditorUtility.SetDirty(leviathan);materials.Add(new MaterialEntry{key="LiveCloudLeviathan",material=leviathan});
+            var windSilk=MaterialAsset("LiveSkyWind","BrawlArcano/SkyWind");EditorUtility.SetDirty(windSilk);materials.Add(new MaterialEntry{key="LiveSkyWind",material=windSilk});
             var ritualSky=MaterialAsset("FxRitualSky","BrawlArcano/RitualSky");EditorUtility.SetDirty(ritualSky);materials.Add(new MaterialEntry{key="FxRitualSky",material=ritualSky});
             var solid=MaterialAsset("FxSolid","Universal Render Pipeline/Unlit");solid.SetColor("_BaseColor",Color.white);materials.Add(new MaterialEntry{key="FxSolid",material=solid});
             result.materials=materials.ToArray();EditorUtility.SetDirty(result);return result;

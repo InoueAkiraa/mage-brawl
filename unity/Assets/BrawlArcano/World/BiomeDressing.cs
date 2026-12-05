@@ -364,6 +364,7 @@ namespace BrawlArcano.World {
                 }
             }
             var m=new Mesh{name="Crossed tapered falling spring"};m.SetVertices(verts);m.SetUVs(0,uv);m.SetTriangles(ids,0);m.RecalculateNormals();m.RecalculateBounds();
+            var bounds=m.bounds;bounds.Expand(new Vector3(10,1.6f,10));m.bounds=bounds; // vertex gust, still cosmetic
             return save("sky_falling_spring",m);
         }
         public void Build(Transform backdrop){if(Forest)ForestBuild(backdrop);else SkyBuild(backdrop);}

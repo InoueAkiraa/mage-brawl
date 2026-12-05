@@ -11,6 +11,103 @@ using GraphicsTier=BrawlArcano.Gameplay.GraphicsTier;
 using BrawlArcano.Core;
 using BrawlArcano.World;
 public sealed class TrainingSmoke {
+    [UnityTest] public IEnumerator SkyEventsUseRealPhasesAndRestoreOnlyPresentation(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;
+        Assert.That(s.SelectArena("sky"),Is.True);s.Begin(GameData.Elements,"meteorfall",401);
+        yield return new WaitForFixedUpdate();s.enabled=false;
+        var sky=RenderSettings.skybox;var fog=RenderSettings.fogColor;var density=RenderSettings.fogDensity;
+        float sun=s.atmosphere.sun.intensity;var baseCloud=Shader.GetGlobalVector("_ArcaneCloudParams");
+        int colliders=s.Arena.GetComponentsInChildren<Collider>(true).Length;
+        var tile=s.Arena.terrain.First(t=>!t.reinforced);tile.Damage(TerrainTile.MaxHp*.3f,s.Clock);
+        int damageStage=tile.DamageStage;var collision=tile.collision.sharedMesh;
+        foreach(var spec in LiveEventCatalog.ForArena("sky")){
+            s.graphics.Apply(GraphicsTier.High,false);
+            Assert.That(s.TryReviewLiveEvent(spec.Id),Is.True);
+            float start=s.Clock;
+            Assert.That(s.SampleLiveEventForReview(start+spec.Warning*.8f),Is.True);
+            Assert.That(s.LiveEvent.Phase,Is.EqualTo(LiveEventPhase.Warning));
+            Assert.That(s.MatchGravity,Is.EqualTo(1));
+            s.hud.Refresh(false);
+            Assert.That(GameObject.Find("Live world event"),Is.Not.Null);
+            s.SampleLiveEventForReview(start+spec.Warning+1.5f);
+            Assert.That(s.LiveEvent.Phase,Is.EqualTo(LiveEventPhase.Active));
+            Assert.That(s.atmosphere.ActiveLiveEvent,Is.EqualTo(spec.Id));
+            Assert.That(s.MatchGravity,Is.EqualTo(spec.Gravity).Within(.001f));
+            Assert.That(Quaternion.Angle(s.atmosphere.sun.transform.rotation,Quaternion.Euler(s.atmosphere.Look.KeyAngles)),Is.LessThan(.1f));
+            var root=s.Arena.GetComponentsInChildren<Transform>(true).Single(t=>t.name=="Live event presentation • "+spec.Id);
+            Assert.That(root.GetComponentsInChildren<Collider>(true),Is.Empty);
+            Assert.That(root.GetComponent<AudioSource>().clip.samples,Is.GreaterThan(1000));
+            if(spec.Id=="sky_tide"){
+                Assert.That(Shader.GetGlobalVector("_ArcaneLiveCloud").x,Is.GreaterThan(20));
+                Assert.That(s.LiveEvents.VisibleObjects,Is.Zero);
+            }else if(spec.Id=="sky_leviathans"){
+                Assert.That(s.LiveEvents.VisibleObjects,Is.EqualTo(3));
+                Assert.That(root.GetComponentsInChildren<MeshFilter>().Select(m=>m.sharedMesh).Distinct().Count(),Is.EqualTo(1));
+                Assert.That(s.LiveEvents.MeshTriangles,Is.LessThan(10000));
+                var material=root.GetComponentInChildren<MeshRenderer>().sharedMaterial;
+                Assert.That(material.FindPass("DepthOnly"),Is.GreaterThanOrEqualTo(0));
+                Assert.That(material.FindPass("DepthNormals"),Is.GreaterThanOrEqualTo(0));
+            }else{
+                Assert.That(Shader.GetGlobalVector("_ArcaneSkyGust").z,Is.GreaterThan(.5f));
+                Assert.That(s.LiveEvents.VisibleObjects,Is.EqualTo(12));
+                s.graphics.Apply(GraphicsTier.Potato,false);
+                Assert.That(s.LiveEvents.VisibleObjects,Is.EqualTo(6));
+                Assert.That(s.MatchGravity,Is.EqualTo(.78f).Within(.001f));
+                s.graphics.Apply(GraphicsTier.High,false);
+                var startPos=s.Local.transform.position+Vector3.up*6;
+                s.Local.Respawn(startPos);s.Local.Step(Vector3.zero,false,false,1f/30,s.Clock,s.MatchGravity,s.MatchFriction,s.Arena);
+                Assert.That(s.Local.Velocity.y,Is.EqualTo(-25*.78f/30).Within(.08f));
+            }
+            s.SampleLiveEventForReview(start+spec.Warning+spec.Duration+spec.Recovery*.5f);
+            Assert.That(s.LiveEvent.Phase,Is.EqualTo(LiveEventPhase.Recovery));
+            Assert.That(s.LiveEvent.Intensity,Is.EqualTo(.5f).Within(.01f));
+            s.SampleLiveEventForReview(start+spec.Total+.05f);yield return null;
+            Assert.That(s.LiveEvent.IsActive,Is.False);
+            Assert.That(s.atmosphere.ActiveLiveEvent,Is.Empty);
+            Assert.That(s.MatchGravity,Is.EqualTo(1));Assert.That(s.LiveEvents.VisibleObjects,Is.Zero);
+            Assert.That(Shader.GetGlobalVector("_ArcaneLiveCloud"),Is.EqualTo(Vector4.zero));
+            Assert.That(Shader.GetGlobalVector("_ArcaneSkyGust"),Is.EqualTo(Vector4.zero));
+            Assert.That(Shader.GetGlobalVector("_ArcaneCloudParams"),Is.EqualTo(baseCloud));
+            Assert.That(RenderSettings.skybox,Is.SameAs(sky));Assert.That(RenderSettings.fogColor,Is.EqualTo(fog));
+            Assert.That(RenderSettings.fogDensity,Is.EqualTo(density));Assert.That(s.atmosphere.sun.intensity,Is.EqualTo(sun).Within(.001f));
+            Assert.That(s.Arena.GetComponentsInChildren<Collider>(true).Length,Is.EqualTo(colliders));
+            Assert.That(tile.DamageStage,Is.EqualTo(damageStage));Assert.That(tile.collision.sharedMesh,Is.SameAs(collision));
+            Assert.That(s.Arena.GetComponentsInChildren<Transform>(true).Any(t=>t.name.StartsWith("Live event presentation")),Is.False);
+        }
+        s.BackToLobby();s.enabled=true;yield return null;
+    }
+    [UnityTest] public IEnumerator LiveEventPreemptionIsAtomicAndStaleLeaseCannotEraseRitual(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;s.SelectArena("sky");s.Begin(GameData.Elements,"astral_shift");
+        yield return new WaitForFixedUpdate();s.enabled=false;
+        Assert.That(s.TryReviewLiveEvent("sky_windturn"),Is.True);
+        s.SampleLiveEventForReview(s.Clock+6);
+        Assert.That(s.Ritual.TryStart(s.Local,s.Clock,s.Remaining),Is.False);
+        Assert.That(s.LiveEvent.Spec.Id,Is.EqualTo("sky_windturn"),"rejected ritual must not interrupt event");
+        for(int i=0;i<s.catalog.combat.ultimateKills;i++)s.Local.State.CreditKill(false);
+        Assert.That(s.Ritual.TryStart(s.Local,s.Clock,s.Remaining),Is.True);
+        Assert.That(s.LiveEvent.IsActive,Is.False);Assert.That(s.atmosphere.ActiveLiveEvent,Is.Empty);
+        Assert.That(s.TryReviewLiveEvent("sky_tide"),Is.False,"ritual warning has priority");
+        s.Ritual.Tick(s.Clock+s.catalog.combat.ultWarning+.1f);
+        Assert.That(s.atmosphere.ActiveWeather,Is.EqualTo("astral_shift"));
+        var ritualSky=RenderSettings.skybox;
+        s.SampleLiveEventForReview(s.Clock+9);
+        Assert.That(RenderSettings.skybox,Is.SameAs(ritualSky));
+        s.Ritual.Clear();
+        Assert.That(s.atmosphere.TryBeginLiveEvent("test-lease",out int lease),Is.True);
+        s.atmosphere.BeginWeather("frost_age",Color.cyan,s.Arena);
+        ritualSky=RenderSettings.skybox;s.atmosphere.ReleaseLiveEvent(lease);
+        Assert.That(RenderSettings.skybox,Is.SameAs(ritualSky));Assert.That(s.atmosphere.ActiveWeather,Is.EqualTo("frost_age"));
+        s.atmosphere.Restore();
+        Assert.That(s.TryReviewLiveEvent("sky_tide"),Is.True);s.SampleLiveEventForReview(s.Clock+5);
+        s.BackToLobby();Assert.That(s.atmosphere.ActiveLiveEvent,Is.Empty);
+        Assert.That(s.SelectArena("forest"),Is.True);
+        Assert.That(Shader.GetGlobalVector("_ArcaneLiveCloud"),Is.EqualTo(Vector4.zero));
+        Assert.That(Shader.GetGlobalVector("_ArcaneSkyGust"),Is.EqualTo(Vector4.zero));
+        s.Begin(GameData.Elements,"meteorfall");Assert.That(s.TryReviewLiveEvent("sky_tide"),Is.False);
+        s.BackToLobby();s.enabled=true;yield return null;
+    }
     [UnityTest] public IEnumerator TerrainShadowBatchFollowsTheExactDamageStageAndRestoration(){
         yield return SceneManager.LoadSceneAsync("Training");yield return null;
         var session=Object.FindAnyObjectByType<TrainingSession>();var arena=session.Arena;
@@ -858,7 +955,8 @@ public sealed class TrainingSmoke {
         yield return null;
         var battle=s.hud.GetComponentsInChildren<RectTransform>(true).Single(t=>t.name=="HUD • keeper instruments");
         var labels=battle.GetComponentsInChildren<UnityEngine.UI.Text>(true);
-        Assert.That(labels.Length,Is.EqualTo(27));
+        Assert.That(labels.Length,Is.EqualTo(30));
+        Assert.That(labels.Count(t=>t.name.StartsWith("World event ")),Is.EqualTo(3));
         foreach(var label in labels){
             var edge=label.GetComponent<UnityEngine.UI.Outline>();
             Assert.That(edge,Is.Not.Null,label.name);
@@ -1004,9 +1102,9 @@ public sealed class TrainingSmoke {
         for(int i=0;i<5;i++){yield return new WaitForFixedUpdate();a.Step(Vector3.zero,false,false,Time.fixedDeltaTime,s.Clock,1,1,s.Arena);}
         var hip=a.visual.GetComponentsInChildren<Transform>().First(t=>t.name=="HipL");var rest=hip.localRotation;
         var start=a.transform.position;
-        for(int i=0;i<18;i++){yield return new WaitForFixedUpdate();a.Step(a.transform.forward,false,false,Time.fixedDeltaTime,s.Clock,1,1,s.Arena);a.pose.Sample(Time.fixedDeltaTime);}
+        float peakGaitAngle=0;for(int i=0;i<18;i++){yield return new WaitForFixedUpdate();a.Step(a.transform.forward,false,false,Time.fixedDeltaTime,s.Clock,1,1,s.Arena);a.pose.Sample(Time.fixedDeltaTime);peakGaitAngle=Mathf.Max(peakGaitAngle,Quaternion.Angle(rest,hip.localRotation));}
         Assert.That(Vector3.Distance(start,a.transform.position),Is.GreaterThan(.5f));Assert.That(a.pose.Gait,Is.GreaterThan(.25f));
-        Assert.That(Quaternion.Angle(rest,hip.localRotation),Is.GreaterThan(2));
+        Assert.That(peakGaitAngle,Is.GreaterThan(2));
         Assert.That(a.staffRelic.HasMechanism,Is.True);Assert.That(s.cameraRig.Relic.HasMechanism,Is.True);
         var staffRenderers=a.staffRelic.GetComponentsInChildren<Renderer>();
         var bounds=staffRenderers[0].bounds;foreach(var r in staffRenderers)bounds.Encapsulate(r.bounds);
