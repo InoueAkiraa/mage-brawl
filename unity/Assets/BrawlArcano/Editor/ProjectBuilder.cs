@@ -321,14 +321,33 @@ namespace BrawlArcano.EditorTools {
             var shaft=MaterialAsset("CanopyShaft","BrawlArcano/CanopyShaft");shaft.SetColor("_BaseColor",new Color(1f,.91f,.60f,.18f));materials.Add(new MaterialEntry{key="CanopyShaft",material=shaft});
             LibraryLit("ExtremeCliff","extreme_cliff","#ced0cc",.70f);LibraryLit("ExtremeFace","extreme_face","#d5d1ce",.73f);
             LibraryLit("ExtremeBoulder","extreme_boulder","#d8d4cf",.65f);LibraryLit("ExtremeCrust","extreme_crust","#b8aba0",.72f);
-            LibraryLit("GlacierSnow","glacier_snow","#e6f1ff",.58f);LibraryLit("GlacierCrust","glacier_crust","#e0ecf6",.68f);
-            LibraryLit("GlacierMasonry","glacier_frosted_paving","#c7d3df",.90f);LibraryLit("GlacierTrim","glacier_frosted_paving","#edf5ff",.83f);
+            LibraryLit("GlacierSnow","glacier_powder","#ffffff",.52f);LibraryLit("GlacierCrust","glacier_wind_crust","#f4f3fa",.72f);
+            LibraryLit("GlacierMasonry","glacier_alpine_rock","#e4e9f3",.91f);LibraryLit("GlacierTrim","glacier_frosted_paving","#f3f5f9",.86f);
             LibraryLit("GlacierRecess","glacier_strata","#9bbacb",.82f);LibraryLit("GlacierPaving","glacier_frosted_paving","#a6b8ca",.92f);
             LibraryLit("GlacierPavingLight","glacier_frosted_paving","#c4d3e1",.86f);
             LibraryLit("GlacierMountainBlue","glacier_frosted_paving","#a9bfd3",.85f);LibraryLit("GlacierMountainDark","glacier_frosted_paving","#788fa8",.82f);
-            Lit("GlacierGorge","#284a69","glacier_strata");Lit("GlacierInlay","#59caff","",.04f,.43f,.90f);
+            foreach(var pair in new[]{("GlacierGroundBlend",false),("GlacierGroundBlendLight",false),("GlacierRitualStone",true)}){
+                var ground=MaterialAsset(pair.Item1,"BrawlArcano/GlacierGroundBlend");
+                foreach(var layer in new[]{("Base","Stone","glacier_alpine_rock"),("Snow","Snow","glacier_powder"),("Ice","Ice","glacier_glazed_ice")}){
+                    ground.SetTexture("_"+layer.Item1+"Map",Load<Texture2D>(Generated+"Textures/"+layer.Item3+"_albedo.png"));
+                    ground.SetTexture(layer.Item1=="Base"?"_BumpMap":"_"+layer.Item1+"Normal",Load<Texture2D>(Generated+"Textures/"+layer.Item3+"_normal.png"));
+                    ground.SetTexture("_"+layer.Item2+"Surface",Load<Texture2D>(Generated+"Textures/"+layer.Item3+"_metallicsmooth.png"));
+                }
+                ground.SetColor("_BaseColor",pair.Item2?C("#a0acbc"):pair.Item1.EndsWith("Light")?C("#c3cedb"):C("#aab9c8"));
+                ground.SetFloat("_Seal",pair.Item2?1:0);EditorUtility.SetDirty(ground);materials.Add(new MaterialEntry{key=pair.Item1,material=ground});
+            }
+            var alpine=MaterialAsset("GlacierAlpineRock","BrawlArcano/GlacierAlpineRock");
+            alpine.SetTexture("_RockMap",Load<Texture2D>(Generated+"Textures/glacier_alpine_rock_albedo.png"));
+            alpine.SetTexture("_SnowMap",Load<Texture2D>(Generated+"Textures/glacier_powder_albedo.png"));
+            alpine.SetColor("_BaseColor",Color.white);EditorUtility.SetDirty(alpine);materials.Add(new MaterialEntry{key="GlacierAlpineRock",material=alpine});
+            Lit("GlacierGorge","#284a69","glacier_strata");
+            var gorgeMist=MaterialAsset("GlacierGorgeMist","BrawlArcano/GlacierGorgeMist");gorgeMist.SetColor("_BaseColor",new Color(.48f,.76f,.94f,.24f));
+            EditorUtility.SetDirty(gorgeMist);materials.Add(new MaterialEntry{key="GlacierGorgeMist",material=gorgeMist});Lit("GlacierInlay","#59caff","",.04f,.43f,.90f);
             foreach(var pair in new[]{("GlacierStratifiedIce",0,new Color(.57f,.86f,1)),("GlacierDeepIce",1,new Color(.47f,.73f,.96f)),("GlacierFrostEdge",2,new Color(.68f,.92f,1))}){
-                var strata=MaterialAsset(pair.Item1,"BrawlArcano/GlacierStrata");strata.SetTexture("_BaseMap",Load<Texture2D>(Generated+"Textures/glacier_strata_albedo.png"));strata.SetColor("_BaseColor",pair.Item3);
+                var strata=MaterialAsset(pair.Item1,"BrawlArcano/GlacierStrata");strata.SetTexture("_BaseMap",Load<Texture2D>(Generated+"Textures/glacier_clear_ice_albedo.png"));
+                strata.SetTexture("_FrostMap",Load<Texture2D>(Generated+"Textures/glacier_glazed_ice_albedo.png"));
+                strata.SetTexture("_IceNormal",Load<Texture2D>(Generated+"Textures/glacier_clear_ice_normal.png"));
+                strata.SetTexture("_IceSurface",Load<Texture2D>(Generated+"Textures/glacier_clear_ice_metallicsmooth.png"));strata.SetColor("_BaseColor",pair.Item3);
                 strata.SetFloat("_Mode",pair.Item2);strata.SetColor("_EmissionColor",Color.black);EditorUtility.SetDirty(strata);materials.Add(new MaterialEntry{key=pair.Item1,material=strata});
             }
             var ice=MaterialAsset("GlacialIce","BrawlArcano/GlacialIce");ice.SetTexture("_BaseMap",Load<Texture2D>(Generated+"Textures/glacier_strata_albedo.png"));ice.SetColor("_BaseColor",new Color(.72f,.95f,1f));EditorUtility.SetDirty(ice);materials.Add(new MaterialEntry{key="GlacialIce",material=ice});

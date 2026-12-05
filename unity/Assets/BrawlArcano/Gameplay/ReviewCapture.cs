@@ -203,10 +203,10 @@ namespace BrawlArcano.Gameplay {
             if(forestReview&&s.ArenaId!="forest"){Debug.LogError("Forest review requires --arena=forest");Application.Quit(6);yield break;}
             bool volcanoReview=mode=="volcano-approach"||mode=="volcano-edge"||mode=="volcano-break";
             if(volcanoReview&&s.ArenaId!="volcano"){Debug.LogError("Volcano review requires --arena=volcano");Application.Quit(6);yield break;}
-            bool glacierReview=mode=="glacier-edge"||mode=="glacier-bridge"||mode=="glacier-break";
+            bool glacierReview=mode.StartsWith("glacier-",StringComparison.Ordinal);
             if(glacierReview&&s.ArenaId!="glacier"){Debug.LogError("Glacier review requires --arena=glacier");Application.Quit(6);yield break;}
             if((composition||mode=="edge"||mode=="edge-glyph")&&s.ArenaId!="island"){Debug.LogError("Citadel composition review requires --arena=island");Application.Quit(6);yield break;}
-            bool arenaMode=mode=="overview"||mode=="destruction"||mode=="edge"||mode=="edge-glyph"||mode=="glacier-edge"||mode=="glacier-break"||mode=="volcano-edge"||mode=="volcano-break"||mode=="forest-break"||mode=="sky-edge"||mode=="sky-break"||mode=="sky-clouds"||mode=="sky-clouds-clear"||mode=="sky-horizon"||mode=="sky-winch"||mode=="sky-winch-break"||mode=="sky-approach"||mode=="traps-break";
+            bool arenaMode=mode=="overview"||mode=="destruction"||mode=="edge"||mode=="edge-glyph"||mode=="glacier-edge"||mode=="glacier-break"||mode=="glacier-dais"||mode=="glacier-alpine"||mode=="glacier-snow"||mode=="volcano-edge"||mode=="volcano-break"||mode=="forest-break"||mode=="sky-edge"||mode=="sky-break"||mode=="sky-clouds"||mode=="sky-clouds-clear"||mode=="sky-horizon"||mode=="sky-winch"||mode=="sky-winch-break"||mode=="sky-approach"||mode=="traps-break";
             if(mode=="combat"||mode=="reference"||composition||glacierReview||volcanoReview||forestReview||skyReview||sanctuaryReview||impactMode||mode=="destruction"||mode=="edge"||mode=="edge-glyph"){
                 s.ReviewControlled=true;s.Begin(s.catalog.presets[0].spells,s.catalog.presets[0].ultimate);
                 s.cameraRig.LookAt(new Vector3(0,1.9f,0));
@@ -347,6 +347,18 @@ namespace BrawlArcano.Gameplay {
                 if(mode=="glacier-edge"){
                     s.cameraRig.transform.position=new Vector3(10.4f,5.3f,18.2f);
                     s.cameraRig.transform.LookAt(new Vector3(1.3f,-1.0f,6.8f));
+                }
+                if(mode=="glacier-dais"){
+                    s.cameraRig.transform.position=new Vector3(7.0f,5.1f,4.7f);
+                    s.cameraRig.transform.LookAt(new Vector3(-.7f,.7f,-.5f));
+                }
+                if(mode=="glacier-alpine"){
+                    s.cameraRig.transform.position=new Vector3(7.5f,7.8f,4.0f);
+                    s.cameraRig.transform.LookAt(new Vector3(-46,15,-7));
+                }
+                if(mode=="glacier-snow"){
+                    s.cameraRig.transform.position=new Vector3(1.5f,5.1f,22);
+                    s.cameraRig.transform.LookAt(new Vector3(0,.1f,14.5f));
                 }
                 if(mode=="glacier-break"){
                     s.cameraRig.transform.position=new Vector3(23,17,19);

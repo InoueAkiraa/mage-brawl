@@ -43,7 +43,7 @@ namespace BrawlArcano.World {
                 return Mathf.Lerp(natural,.36f+.025f*Mathf.Sin(x*.45f+z*.31f),ax*az);
             }
             if(arena=="sky")return .10f*Mathf.Sin(x*.58f+z*.13f)+.09f*Mathf.Cos(z*.56f-x*.12f);
-            if(arena=="glacier")return .035f+.17f*Mathf.Sin(x*.27f+z*.22f)+.12f*Mathf.Cos(z*.36f-x*.12f)+.08f*Mathf.Sin(x*.52f)*Mathf.Cos(z*.46f);
+            if(arena=="glacier")return .035f+.17f*Mathf.Sin(x*.27f+z*.22f)+.12f*Mathf.Cos(z*.36f-x*.12f)+.08f*Mathf.Sin(x*.52f)*Mathf.Cos(z*.46f)+GlacierSnowLayout.Relief(new Vector2(x,z));
             if(arena=="volcano")return .12f+.27f*Mathf.Sin(x*.26f+z*.22f)+.21f*Mathf.Cos(z*.34f-x*.15f)+.12f*Mathf.Sin(x*.42f)*Mathf.Cos(z*.39f);
             if(arena=="traps"){
                 float h=.10f+.12f*Mathf.Sin(x*.25f+z*.19f)+.10f*Mathf.Cos(z*.28f-x*.17f)+.38f*Mathf.Exp(-r*r/115f);
@@ -164,14 +164,14 @@ namespace BrawlArcano.World {
         static Vector2 Center(List<Vector2> p){var c=Vector2.zero;foreach(var v in p)c+=v;return c/p.Count;}
         sealed class Builder{
             readonly Func<float,float,float> height;
-            readonly bool woodland;
-            public Builder(Func<float,float,float> height,int materials=7,bool woodland=false){this.height=height;this.woodland=woodland;indices=new List<int>[materials];for(int i=0;i<materials;i++)indices[i]=new List<int>();}
+            readonly bool woodland;readonly Func<Vector3,Color> cover;
+            public Builder(Func<float,float,float> height,int materials=7,bool woodland=false,Func<Vector3,Color> cover=null){this.height=height;this.woodland=woodland;this.cover=cover;indices=new List<int>[materials];for(int i=0;i<materials;i++)indices[i]=new List<int>();}
             public Vector3 V(Vector2 p,float offset)=>new Vector3(p.x,height(p.x,p.y)+offset,p.y);
             readonly List<Vector3> vertices=new List<Vector3>();
             readonly List<Vector2> uv=new List<Vector2>();
             readonly List<Color> colors=new List<Color>();
             readonly List<int>[] indices;
-            void Add(Vector3 p,bool wall){vertices.Add(p);uv.Add(wall?new Vector2((p.x+p.z)*.46f,p.y*.54f):new Vector2(p.x*.54f,p.z*.54f));if(woodland)colors.Add(ForestGroundLayout.SoilWeights(new Vector2(p.x,p.z)));}
+            void Add(Vector3 p,bool wall){vertices.Add(p);uv.Add(wall?new Vector2((p.x+p.z)*.46f,p.y*.54f):new Vector2(p.x*.54f,p.z*.54f));if(woodland)colors.Add(ForestGroundLayout.SoilWeights(new Vector2(p.x,p.z)));else if(cover!=null)colors.Add(cover(p));}
             public void Tri(Vector3 a,Vector3 b,Vector3 c,int mat,bool wall=false){
                 if(Vector3.Cross(b-a,c-a).sqrMagnitude<1e-8f)return;
                 int i=vertices.Count;Add(a,wall);Add(b,wall);Add(c,wall);indices[mat].Add(i);indices[mat].Add(i+1);indices[mat].Add(i+2);
@@ -200,7 +200,7 @@ namespace BrawlArcano.World {
                 else if(order.Count>3){var rem=new List<Vector2>();foreach(var q in order)rem.Add(points[q]);Top(rem,y,mat);}
             }
             public Mesh Finish(string name){
-                var m=new Mesh{name=name};m.SetVertices(vertices);m.SetUVs(0,uv);if(woodland)m.SetColors(colors);m.subMeshCount=indices.Length;
+                var m=new Mesh{name=name};m.SetVertices(vertices);m.SetUVs(0,uv);if(woodland||cover!=null)m.SetColors(colors);m.subMeshCount=indices.Length;
                 for(int i=0;i<indices.Length;i++)m.SetTriangles(indices[i],i);
                 m.RecalculateNormals();m.RecalculateTangents();m.RecalculateBounds();return m;
             }
@@ -348,7 +348,11 @@ namespace BrawlArcano.World {
                 tile.reinforced=tile.Distance(0,0)<(spec.id=="island"?CitadelTerrace.Radius+.3f:local?2.35f:5.0f);
                 foreach(var spawn in spec.spawns)if(tile.Distance(spawn.x,spawn.z)<2.4f)tile.reinforced=true;
                 if(forest||traps)foreach(var fixedCover in spec.structures)if(fixedCover.@fixed&&tile.Distance(fixedCover.x,fixedCover.z)<fixedCover.r+.3f)tile.reinforced=true;
-                var shape=new Builder(height);var stages=new[]{new Builder(height,materialCount,forest),new Builder(height,materialCount,forest),new Builder(height,materialCount,forest)};
+                Func<Vector3,Color> snowSampler=glacier?new Func<Vector3,Color>(p=>{
+                    var world=parent.TransformPoint(new Vector3(p.x,0,p.z));
+                    return GlacierSnowLayout.Weights(new Vector2(p.x,p.z),new Vector2(world.x,world.z),definition,bridge);
+                }):null;
+                var shape=new Builder(height);var stages=new[]{new Builder(height,materialCount,forest,snowSampler),new Builder(height,materialCount,forest,snowSampler),new Builder(height,materialCount,forest,snowSampler)};
                 for(int j=0;j<3;j++)for(int i=0;i<3;i++){
                     int u=ix*3+i,v=iz*3+j;
                     var p=ClipFloor(new List<Vector2>{Corner(u,v),Corner(u+1,v),Corner(u+1,v+1),Corner(u,v+1)},radius,definition);if(p.Count<3||(glacier||volcano||traps)&&Area(p)<.003f)continue;
@@ -405,6 +409,7 @@ namespace BrawlArcano.World {
                     }
                     float rimDistance=definition.shape=="box"?Mathf.Min(definition.w*.5f-Mathf.Abs(mid.x),definition.d*.5f-Mathf.Abs(mid.y)):radius-mid.magnitude;
                     float snowRim=glacier?1-Mathf.Clamp01(rimDistance/3.5f):0;
+                    float snowMask=glacier?snowSampler(new Vector3(mid.x,0,mid.y)).r:0;
                     if(sky){
                         // Weathering gathers along actual island edges, with pale
                         // and warm correlated courses on the ancient paving.
@@ -449,22 +454,22 @@ namespace BrawlArcano.World {
                             for(int q=0;q<inner.Count;q++){
                                 int n=(q+1)%inner.Count;
                                 float f=Hash(ix*11+salt,iz*13,q+296);
-                                if(f<.74f-snowRim*.55f)continue;
+                                if(f<.81f-snowRim*.38f-snowMask*.31f)continue;
                                 var a=inner[q];var c=inner[n];
                                 if(Vector2.Distance(a,c)<.18f)continue;
-                                float t=.10f+.20f*f+snowRim*.17f;
+                                float t=.16f+.26f*f+snowRim*.20f+snowMask*.10f;
                                 var u=Vector2.Lerp(a,mid,t);var v=Vector2.Lerp(c,mid,t*.74f);
                                 var ridge=Vector2.Lerp(Vector2.Lerp(a,c,.48f),mid,t*.47f);
-                                float h=top+.023f+.026f*f;
+                                float h=top+.026f+.042f*f;
                                 b.Tri(b.V(a,top+.017f),b.V(u,top+.012f),b.V(ridge,h),4);
                                 b.Tri(b.V(u,top+.012f),b.V(v,top+.008f),b.V(ridge,h),4);
                                 b.Tri(b.V(v,top+.008f),b.V(c,top+.012f),b.V(ridge,h),4);
                                 b.Tri(b.V(c,top+.012f),b.V(a,top+.017f),b.V(ridge,h),4);
                             }
-                            if(variation>.64f&&snowRim>.25f){
+                            if(variation>.40f&&snowMask>.65f){
                                 var patch=new List<Vector2>();
-                                for(int q=0;q<inner.Count;q++)patch.Add(Vector2.Lerp(mid,inner[q],.27f+.10f*Hash(ix*11+salt,iz*13,q+381)));
-                                b.PolygonTop(patch,top+.024f,4);
+                                for(int q=0;q<inner.Count;q++)patch.Add(Vector2.Lerp(mid,inner[q],.38f+.12f*Hash(ix*11+salt,iz*13,q+381)));
+                                b.PolygonTop(patch,top+.041f,4);
                             }
                         }
                         if(sky&&shelter>.35f&&growth>.32f){
@@ -494,7 +499,7 @@ namespace BrawlArcano.World {
                                 b.Tri(b.V(c,top+.009f),b.V(a,top+.009f),b.V(qv,top+.026f),4);
                             }
                         }
-                        DrawSeal(b,inner,mid,top,seals);
+                        if(!(glacier&&floorIndex==0))DrawSeal(b,inner,mid,top,seals);
                         if(!traps&&(citadel||forest||sky?(chance>.36f&&growth*.66f+shelter*.34f>.43f):chance>.46f)){
                             // Small patches of moss physically follow the bevel seam, not a flat decal sheet.
                             int k=(int)(variation*edge.Count)%edge.Count;int n=(k+1)%edge.Count;
@@ -569,8 +574,9 @@ namespace BrawlArcano.World {
                         // canonical floes are never filled by a collider.
                         float depth=bridge?2.6f:Mathf.Clamp(2.8f+radius*.63f,4.2f,9.8f);
                         float iceTaper=bridge?.70f:.56f;
-                        var a1=a*.989f;var b1=b*.989f;var a2=a*.94f;var b2=b*.94f;
-                        var a3=a*.80f;var b3=b*.80f;var a4=a*iceTaper;var b4=b*iceTaper;
+                        Vector2 Ring(Vector2 v,float f,float wave)=>v*(f+wave*Mathf.Sin(Mathf.Atan2(v.y,v.x)*13+.42f)*Mathf.Clamp01(v.magnitude/radius));
+                        var a1=Ring(a,.992f,.008f);var b1=Ring(b,.992f,.008f);var a2=Ring(a,.973f,.016f);var b2=Ring(b,.973f,.016f);
+                        var a3=Ring(a,.88f,.035f);var b3=Ring(b,.88f,.035f);var a4=Ring(a,iceTaper,.047f);var b4=Ring(b,iceTaper,.047f);
                         foreach(var m in stages){
                             m.Quad(m.V(a,bed),m.V(b,bed),m.V(b1,-.38f),m.V(a1,-.38f),4);
                             m.Quad(m.V(a1,-.38f),m.V(b1,-.38f),m.V(b2,-depth*.24f),m.V(a2,-depth*.24f),3);
@@ -661,7 +667,7 @@ namespace BrawlArcano.World {
                 tile.surface=display.AddComponent<MeshFilter>();tile.surface.sharedMesh=tile.stages[0];
                 var keys=forest?new[]{"ForestPaving","ForestPavingWarm","ForestGroundBlend","ForestEarth","ForestMoss","ForestBronze","ForestRune","ForestGrassTuft","ForestBlossom"}:
                     sky?new[]{"SkyPaving","SkyPavingWarm","SkyMasonry","SkyCliff","SkyMoss","SkyBronze","SkyRune","SkyCliffDeep","SkyCarvedStone"}:
-                    glacier?new[]{"GlacierPaving","GlacierPavingLight","GlacierRecess","GlacierStratifiedIce","GlacierSnow","Bronze","GlacierInlay","GlacierDeepIce","GlacierFrostEdge"}:
+                    glacier?new[]{"GlacierGroundBlend","GlacierGroundBlendLight","GlacierCrust","GlacierStratifiedIce","GlacierSnow","Bronze","GlacierInlay","GlacierDeepIce","GlacierFrostEdge"}:
                     volcano?new[]{"VolcanicPaving","VolcanicPavingWarm","VolcanicMortar","VolcanicRock","VolcanicAsh","VolcanicBronze","TempleRuneFire","MoltenLava","MoltenRim"}:
                     traps?new[]{"SanctuaryPaving","SanctuaryPavingWarm","SanctuaryRecess","SanctuaryMasonry","SanctuaryRecess","SanctuaryBronze","TempleRuneVoid","SanctuaryRock","SanctuaryTrim"}:
                     new[]{"CitadelPaving","CitadelPavingWarm","CitadelMortar","LibraryRockSurface","CitadelMoss","Bronze","CitadelInlayRune","CitadelPavingCool","CitadelPavingPale","CitadelPavingWeathered","CitadelGrass"};

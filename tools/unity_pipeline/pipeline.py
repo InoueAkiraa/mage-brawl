@@ -148,6 +148,28 @@ def prepare():
                 "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project",
                 "origin":"Original glacial masonry, closed ice escarpments, and erosion-shaped massifs; Blender roundtrip",
                 "concept_sha256":sha(ROOT/"docs/reference/six-arena-mood-sheet.png"),**{k:v for k,v in row.items() if k!="output"}})
+        alpine_material=ROOT/"tools/unity_pipeline/glacier_alpine_material.py"
+        dem_fields=REVIEW/"glacier-alpine-fields.json"
+        checkrun([sys.executable,alpine_material,stage/"Textures",dem_fields])
+        from glacier_alpine_material import SETS as ALPINE_SURFACES, inputs as alpine_inputs, dem_inputs as alpine_dem
+        for key in ALPINE_SURFACES:
+            for suffix in ("albedo","normal","metallicsmooth","occlusion"):
+                dst="Textures/"+key+"_"+suffix+".png"
+                records.append({"source":alpine_material.relative_to(ROOT).as_posix(),"source_sha256":sha(alpine_material),
+                    "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project with CC0 inputs",
+                    "origin":"Graded official Poly Haven snow/rock and ambientCG ice scans, packed AO and roughness",
+                    "original_project_dependencies":[{"source":f.relative_to(ROOT).as_posix(),"sha256":sha(f)} for f in alpine_inputs(key)]})
+        alpine_models=ROOT/"tools/unity_pipeline/glacier_alpine_models.py"
+        checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",alpine_models,"--",stage/"Models",REVIEW/"glacier-alpine-models.json",dem_fields],stdout=(REVIEW/"glacier-alpine-models.log").open("w"),stderr=subprocess.STDOUT)
+        for row in read(REVIEW/"glacier-alpine-models.json"):
+            dst="Models/"+row["output"];region=row.get("region")
+            deps=[ROOT/"tools/art_pipeline/models.py"]
+            if region:deps.extend([alpine_material,*alpine_dem(region)])
+            records.append({"source":alpine_models.relative_to(ROOT).as_posix(),"source_sha256":sha(alpine_models),
+                "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project with public-domain SRTM input" if region else "LicenseRef-Original-Project",
+                "origin":"Actual USGS SRTM elevation from Mapzen Terrain Tiles; normalized alpine DEM, sculpted snow vertex mask" if region else "Authorial closed glacier headwalls and hanging icicle curtains",
+                "original_project_dependencies":[{"source":f.relative_to(ROOT).as_posix(),"sha256":sha(f)} for f in deps],
+                **{k:v for k,v in row.items() if k!="output"}})
         glacier_material=ROOT/"tools/unity_pipeline/glacier_material.py"
         checkrun([sys.executable,glacier_material,stage/"Textures"])
         glacier_lib=ROOT/"tools/unity_pipeline/third_party/extreme-biomes/Textures"

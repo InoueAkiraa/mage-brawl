@@ -1,5 +1,5 @@
 """Original Glacier production kit, designed against the approved map concept.
-Procedural mountain massifs and closed ice escarpments, plus four-stage playable
+Closed ice escarpments and four-stage playable
 masonry. No concept image is baked on mesh; existing audited CC0 textures supply
 surface detail inside Unity. All mesh assets are real, round-trip validated FBX."""
 from pathlib import Path
@@ -21,51 +21,6 @@ def hsh(x,y,seed):
 def noise(x,y,seed):
     i=math.floor(x);j=math.floor(y);a=x-i;b=y-j;a=a*a*(3-2*a);b=b*b*(3-2*b)
     return (hsh(i,j,seed)*(1-a)+hsh(i+1,j,seed)*a)*(1-b)+(hsh(i,j+1,seed)*(1-a)+hsh(i+1,j+1,seed)*a)*b
-def massif(variant,detail=65):
-    rng=random.Random(22781+variant*193);m=Mesh("Eroded alpine massif")
-    # Multi-peak ridge topology. Distinct saddles and radiating ridges, not
-    # one stretched cone: an actual continuous topographic mesh.
-    peaks=[(-.66,-.06,.71,.54,.67),(-.19,.17,.96,.57,.75),(.34,-.10,.83,.52,.70),(.68,.14,.56,.47,.63)]
-    if variant==1:peaks=[(-.68,.10,.48,.52,.75),(-.30,-.06,.84,.56,.66),(.10,.15,1.13,.61,.70),(.60,-.06,.72,.51,.67)]
-    if variant==2:peaks=[(-.74,.10,.68,.52,.65),(-.32,.03,1.04,.58,.65),(.21,-.10,.77,.48,.68),(.55,.15,.93,.53,.73)]
-    seed=191+variant*83
-    def height(x,y):
-        base=0
-        for cx,cy,h,rx,ry in peaks:
-            px=(x-cx)/rx;py=(y-cy)/ry;d=sqrt(px*px+py*py);a=math.atan2(py,px)
-            shaped=d*(1+.14*sin(a*5+cx*3)+.08*cos(a*8+cy*3)+.035*sin(a*13))
-            peak=h*max(0,1-shaped*.83)**1.22
-            base=max(base,peak)
-        # Long rock gutters/headwall ribs and high frequency granular erosion.
-        ridge=(1-abs(2*noise(x*9+y*2,y*7-x*1.5,seed)-1))**2
-        fine=noise(x*21,y*22,seed+1)*.60+noise(x*43,y*42,seed+2)*.40
-        fault=.035*sin(x*24+y*13+noise(x*3,y*3,seed+4)*5)
-        envelope=max(0,min(1,(1-abs(x))/.13,(1-abs(y))/.16))
-        return max(0,(base*(.84+.16*ridge)+base*.08*(fine-.45)+base*fault)*envelope)
-    n=detail;v=[]
-    for j in range(n):
-        for i in range(n):
-            x=i/(n-1)*2-1;y=j/(n-1)*2-1;v.append((x,y,height(x,y)))
-    fs=[];mats=[]
-    for j in range(n-1):
-        for i in range(n-1):
-            a=j*n+i;b=a+1;c=a+n;d=c+1
-            faces=[(a,b,d),(a,d,c)] if (i+j)%2 else [(a,b,c),(b,d,c)]
-            for q in faces:
-                p=[v[k] for k in q]
-                x=sum(z[0] for z in p)/3;y=sum(z[1] for z in p)/3;h=sum(z[2] for z in p)/3
-                dz=max(z[2] for z in p)-min(z[2] for z in p)
-                slope=dz/(2/(n-1))
-                cutoff=.078+.115*noise(x*4,y*4,seed+7)+.06*min(slope,1.7)
-                # Snow nests in sheltered gullies; exposed rock spines break
-                # the white sheet naturally and keep a readable ridge.
-                snow=h>cutoff or h>.56
-                exposed=noise(x*13+y*4,y*7,seed+9)>.84 and slope>.76 and h<.70
-                mats.append("GlacierSnow" if snow and not exposed else "GlacierMountainBlue" if h>.16 else "GlacierMountainDark")
-                fs.append(q)
-    m.add(v,fs,"GlacierMountainBlue",True);m.m[:]=mats
-    return {"Alpine ridge":m}
-
 def ice_cliff(variant):
     rng=random.Random(626+variant*123);m=Mesh("Deep glacial ice stratum")
     n=17;shape=[rng.uniform(.86,1.15) for _ in range(n)]
@@ -143,6 +98,15 @@ def gateway():
             o=1.75+(.11 if k%6==0 else 0)
             pts=[(cos(p)*1.44,cz+sin(p)*1.44),(cos(p)*o,cz+sin(p)*o),(cos(q)*o,cz+sin(q)*o),(cos(q)*1.44,cz+sin(q)*1.44)]
             panel_prism(mid,a,r+.17,pts,.25,"GlacierTrim" if k%3==0 else "GlacierMasonry")
+        # A broken crystalline aureole fits the real sealed portal envelope.
+        # The segments belong to their correct vertical destruction group.
+        for k in range(24):
+            p=k*tau/24+.033;q=(k+1)*tau/24-.033
+            if k in (3,15,21):continue
+            z=cz+sin((p+q)*.5)*1.98;owner=low if z<2.74 else top if z>5.65 else mid
+            inn=1.83;outer=2.12+.06*sin(k*2.3)
+            pts=[(cos(p)*inn,cz+sin(p)*inn),(cos(p)*outer,cz+sin(p)*outer),(cos(q)*outer,cz+sin(q)*outer),(cos(q)*inn,cz+sin(q)*inn)]
+            panel_prism(owner,a,r+.205,pts,.13,"GlacierFrostEdge" if k%3 else "GlacierStratifiedIce")
         mid.circle(radial(r+.22,a,0,cz),1.21,.031,"Bronze",(cos(a),sin(a),0),36)
         mid.circle(radial(r+.24,a,0,cz),1.05,.040,"TempleRuneIce",(cos(a),sin(a),0),36)
         for k in range(8):
@@ -152,8 +116,8 @@ def gateway():
         mid.gem(radial(r+.28,a,0,cz-.26),.15,.51,"GlacierFrostEdge",pi/4,5)
         # Frozen side lancets and ice vein ridges.
         for s in (-1,1):
-            low.gem(radial(r+.10,a,s*1.48,1.12),.18,1.08,"GlacierStratifiedIce",pi/6,6)
-            mid.tube([radial(r+.21,a,s*1.85,2.45),radial(r+.19,a,s*1.96,3.57),radial(r+.17,a,s*1.86,4.45)],.031,"TempleRuneIce",5)
+            low.gem(radial(r+.10,a,s*1.64,1.04),.28,1.42,"GlacierStratifiedIce",pi/6,6)
+            mid.tube([radial(r+.21,a,s*1.85,2.45),radial(r+.19,a,s*1.96,3.57),radial(r+.17,a,s*1.86,4.45)],.053,"TempleRuneIce",5)
             top.gem(radial(r+.07,a,s*.92,5.99),.11,.36,"GlacierFrostEdge",n=5)
         for k in range(7):
             x=-1.92+k*.64;h=rng.uniform(.25,.76)
@@ -210,8 +174,6 @@ def export(out,report):
     out=Path(out);out.mkdir(parents=True,exist_ok=True);rows=[]
     jobs=[("hero_glacier_gateway",gateway,22000),("hero_glacier_wing",wing,11000),("hero_glacier_pier",pier,12500)]
     jobs += [(f"glacier_ice_cliff_{i+1}",lambda i=i:ice_cliff(i),4500) for i in range(2)]
-    jobs += [(f"glacier_massif_{i+1}",lambda i=i:massif(i,65),9000) for i in range(3)]
-    jobs += [(f"glacier_massif_low_{i+1}",lambda i=i:massif(i,41),3500) for i in range(3)]
     for name,fn,budget in jobs:
         bpy.ops.wm.read_factory_settings(use_empty=True);mats=make_materials()
         for key,source in [("GlacierMasonry","Sandstone"),("GlacierTrim","StoneLight"),("GlacierRecess","Slate"),("GlacierSnow","IceLight"),("GlacierStratifiedIce","Ice"),("GlacierFrostEdge","Crystal"),("GlacierDeepIce","Slate"),("GlacierMountainBlue","Slate"),("GlacierMountainDark","StoneDark"),("TempleRuneIce","Rune")]:

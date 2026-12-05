@@ -1,0 +1,17 @@
+{
+  "mode": "reference",
+  "arena": "glacier",
+  "renderer": "OpenGLCore",
+  "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "width": 1280,
+  "height": 720,
+  "frames": 20,
+  "medianMs": 215.71726989746094,
+  "p90Ms": 253.84530639648438,
+  "p99Ms": 262.6756286621094,
+  "screenshot": "glacier-alpine-baseline.webp",
+  "rootStage": -1,
+  "winchStage": -1,
+  "rootTile": "",
+  "cloudVolume": false
+}

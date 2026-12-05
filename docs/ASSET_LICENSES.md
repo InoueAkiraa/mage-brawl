@@ -41,3 +41,7 @@ O ZIP foi recebido diretamente e apenas `godot/arcano_menu/` foi incorporado com
 ## Imagens da documentação
 
 As imagens em `docs/media/` são capturas do próprio Brawl Arcano ou catálogos das pinturas originais da contribuição, comprimidos apenas para leitura no GitHub. A capa editorial reúne a captura do ritual Ruptura Astral e o logotipo fornecido pelo projeto. As capturas de menu, muralha, rituais e ragdoll vêm das cenas de revisão internas; a captura de combate foi obtida durante uma partida com quatro magos (um cliente e três bots). Não foram incorporadas capturas ou artes de outros jogos.
+
+## Geleira Partida — biblioteca alpina Unity
+
+As superfícies oficiais Poly Haven Snow 01, Snow 02 e Rock Face 03, e ambientCG Ice003 e Ice004, são CC0 1.0; os arquivos de origem, hashes, autores e URLs estão no [lock de superfícies](../tools/unity_pipeline/third_party/glacier-alpine/surface-lock.json). Os maciços de cenário derivam de doze tiles de elevação Terrarium, com dados SRTM globais em domínio público do USGS, distribuídos via Mapzen Terrain Tiles (regiões Khumbu, Kangchenjunga e Karakoram). A geometria é redimensionada para um cenário fictício; não há reprodução de mapas fotográficos. Confira [atribuições e fontes](../tools/unity_pipeline/third_party/glacier-alpine/NOTICE.md) e [lock de elevação](../tools/unity_pipeline/third_party/glacier-alpine/dem-lock.json). Os shaders, escarpas, pingentes, altar e adaptação artística são contribuições originais, não assets de outro jogo.

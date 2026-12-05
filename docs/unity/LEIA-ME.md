@@ -26,7 +26,7 @@
 - [Geleira, Vulcão e Santuário: arte e regras dos perigos](EXTREME_BIOMES.md)
 - [Magias: volumes elementais, parede de gelo, rituais e capturas nativas](SPELL_VFX.md)
 - [Cidadela monumental: novos guardiões, contrafortes, cajado, escarpa e materiais](CITADEL_MONUMENTS.md)
-- [Geleira Partida: segunda produção de geologia, neve, arquitetura e maciços](GLACIER_PRODUCTION.md)
+- [Geleira Partida: relevo alpino real, neve, gelo e altar físico](GLACIER_ALPINE.md) · [passagem anterior](GLACIER_PRODUCTION.md)
 - [Templo Vulcânico: segunda produção de cantaria, magma, colunatas e caldeira](VOLCANO_PRODUCTION.md)
 - [Floresta Arcana: carvalhos, ruínas e vegetação otimizada](FOREST_PRODUCTION.md)
 - [Floresta Arcana orgânica: caminho de pedras, raízes físicas e dossel](FOREST_ORGANIC.md)

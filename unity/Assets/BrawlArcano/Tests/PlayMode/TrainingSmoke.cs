@@ -408,6 +408,26 @@ public sealed class TrainingSmoke {
         tile.Restore();Assert.That(ice.gameObject.activeInHierarchy&&tile.collision.enabled,Is.True);
         s.BackToLobby();yield return null;
     }
+    [UnityTest] public IEnumerator GlacierDaisSnowAndCurtainsRespectPhysicalFloor(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;s.SelectArena("glacier");
+        s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);yield return new WaitForFixedUpdate();
+        // Courses and visible engraved surface use matching real collision.
+        var points=new[]{new Vector2(.8f,.4f),new Vector2(2.6f,.15f),new Vector2(3.3f,.12f)};
+        var levels=new[]{.51f,.34f,.17f};
+        for(int i=0;i<points.Length;i++){
+            var p=points[i];Assert.That(s.Arena.TryFloor(p.x,p.y,s.Clock,out var y),Is.True);
+            Assert.That(y-CitadelTerrain.SurfaceHeight(s.Arena.Spec,p.x,p.y),Is.EqualTo(levels[i]).Within(.10f),"Physical glacial course "+i);
+        }
+        var curtain=s.Arena.terrain.First(t=>!t.reinforced&&t.surface.GetComponentsInChildren<Transform>(true).Any(p=>p.name.StartsWith("Biome · glacier_icicle_curtain_")));
+        var ice=curtain.surface.GetComponentsInChildren<Transform>(true).First(p=>p.name.StartsWith("Biome · glacier_icicle_curtain_"));
+        Assert.That(ice.GetComponentsInChildren<Collider>(true).Length,Is.Zero);
+        curtain.Damage(200,s.Clock);Assert.That(ice.gameObject.activeInHierarchy,Is.False);Assert.That(curtain.collision.enabled,Is.False);
+        curtain.Restore();Assert.That(ice.gameObject.activeInHierarchy&&curtain.collision.enabled,Is.True);
+        foreach(var wall in s.Arena.GetComponentsInChildren<Transform>().Where(t=>t.name.StartsWith("Biome · glacier_serac_")))
+            Assert.That(s.Arena.TryFloor(wall.position.x,wall.position.z,s.Clock,out _),Is.False,"Scenic ice must not fill the gorge");
+        s.BackToLobby();yield return null;
+    }
     [UnityTest] public IEnumerator VolcanoTempleAndMagmaFollowPhysicalSectors(){
         yield return SceneManager.LoadSceneAsync("Training");yield return null;
         var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;s.SelectArena("volcano");

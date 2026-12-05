@@ -24,6 +24,7 @@ def main(model,output,texture_dir=None):
                     "ForestMasonry":"library_mosswall","ForestCarvedStone":"forest_weathered_paving","ForestRuinRecess":"library_mosswall",
                     "ForestMasonryMoss":"forest_moss_carpet","ForestBronze":"bronze","ForestLeafDeep":"forest_leaf_vein","ForestLeafGold":"forest_leaf_vein","ForestLeafSun":"forest_leaf_vein"})
     for key in ("SkyMasonry","SkyCarvedStone","SkyCliff","SkyCliffDeep"):mapping[key]="sky_limestone"
+    mapping.update({"GlacierSnow":"glacier_powder","GlacierStratifiedIce":"glacier_clear_ice","GlacierDeepIce":"glacier_clear_ice","GlacierFrostEdge":"glacier_glazed_ice"})
     mapping.update({"SkyMasonryMoss":"sky_masonry_moss","SkyIvySun":"forest_leaf_vein","SkyIvyShade":"forest_leaf_vein"})
     mapping.update({"SkyMoss":"moss","SkyRoot":"wood","SkyBronze":"bronze","SkyBanner":"robe"})
     for key in ("SanctuaryMasonry","SanctuaryTrim","SanctuaryRecess","SanctuaryRock"):mapping[key]="sanctuary_weathered"
@@ -54,6 +55,18 @@ def main(model,output,texture_dir=None):
                 bs.inputs["Base Color"].default_value=orange
                 bs.inputs["Emission Color"].default_value=orange
                 bs.inputs["Emission Strength"].default_value=1.20
+        if mat.name=="GlacierAlpineRock" and folder:
+            # Use the actual exported vertex coverage (not a hand-colored concept).
+            mat.use_nodes=True;nodes=mat.node_tree.nodes;links=mat.node_tree.links
+            bs=next((n for n in nodes if n.type=="BSDF_PRINCIPLED"),None)
+            rock=nodes.new("ShaderNodeTexImage");rock.image=bpy.data.images.load(str((folder/"glacier_alpine_rock_albedo.png").resolve()),check_existing=True)
+            snow=nodes.new("ShaderNodeTexImage");snow.image=bpy.data.images.load(str((folder/"glacier_powder_albedo.png").resolve()),check_existing=True)
+            attr=nodes.new("ShaderNodeVertexColor");attr.layer_name=next(iter(meshes[0].data.color_attributes)).name
+            sep=nodes.new("ShaderNodeSeparateColor");links.new(attr.outputs["Color"],sep.inputs["Color"])
+            mix=nodes.new("ShaderNodeMixRGB");links.new(sep.outputs["Red"],mix.inputs[0])
+            links.new(rock.outputs["Color"],mix.inputs[1]);links.new(snow.outputs["Color"],mix.inputs[2]);links.new(mix.outputs[0],bs.inputs["Base Color"])
+            bs.inputs["Roughness"].default_value=.89
+            continue
         key=mapping.get(mat.name)
         if not key or not folder:continue
         mat.use_nodes=True;nodes=mat.node_tree.nodes;links=mat.node_tree.links

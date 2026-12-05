@@ -177,6 +177,7 @@ namespace BrawlArcano.World {
                 if(f.move!=null&&f.move.period>0)movers.Add(floor.AddComponent<FloorMover>());if(movers.Count>0&&movers[movers.Count-1].gameObject==floor)movers[movers.Count-1].floor=f;
             }
             if(sky||glacier)arena.terrain=platformTiles.ToArray();
+            if(glacier)arena.terraces=GlacierDais.Create(spec,art,floorRoot.transform,saveTerrain);
             if(sky)arena.terraces=SkyTerrace.Create(art,floorRoot.transform,saveTerrain).Concat(SkyGateSteps.Create(spec,art,floorRoot.transform,saveTerrain)).ToArray();
             if(traps)arena.terraces=SanctuaryStairs.Create(art,arena.terrain,saveTerrain);
             if(forest)arena.terraces=ForestRootLayout.Create(spec,art,arena.terrain,saveTerrain);
@@ -188,7 +189,7 @@ namespace BrawlArcano.World {
                 }
                 if(forest||sky||glacier||volcano||traps){
                     placed=JsonUtility.FromJson<StructureSpec>(JsonUtility.ToJson(s));
-                    if(!sky){placed.y+=CitadelTerrain.SurfaceHeight(spec,s.x,s.z)-.04f;if(traps&&s.id=="traps_sanctuary")placed.y=SanctuaryStairs.Top-.035f;
+                    if(!sky){placed.y+=CitadelTerrain.SurfaceHeight(spec,s.x,s.z)-.04f;if(glacier&&s.id=="s8")placed.y+=GlacierDais.TopOffset;if(traps&&s.id=="traps_sanctuary")placed.y=SanctuaryStairs.Top-.035f;
                         if(forest&&(s.id=="forest_gate_l"||s.id=="forest_gate_r"))placed.y=ForestRootLayout.ApproachTop-.035f;}
                     else{
                         // The canonical sky layout has some cover on overhanging ledges.

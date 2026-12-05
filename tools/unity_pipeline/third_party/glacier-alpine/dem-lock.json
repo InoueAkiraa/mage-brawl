@@ -1,0 +1,164 @@
+{
+  "dataset": "Mapzen Terrain Tiles (Terrarium RGB global SRTM elevations)",
+  "source": "https://registry.opendata.aws/terrain-tiles/",
+  "attribution": "SRTM terrain data courtesy of the U.S. Geological Survey; Mapzen Terrain Tiles, accessed 2026-12-05",
+  "rights": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "regions": [
+    {
+      "region": "khumbu",
+      "latitude": 27.9881,
+      "longitude": 86.925,
+      "x0": 3036,
+      "y0": 1715,
+      "zoom": 12,
+      "fractional_x": 3037.0133333333333,
+      "fractional_y": 1716.0811942126734,
+      "files": [
+        {
+          "file": "12_3036_1715.png",
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3036/1715.png",
+          "bytes": 60446,
+          "sha256": "626f73e172bfac4b457c9d30717e8bd1e541099263da8497de925dcda60387b4",
+          "md5": "eee28c6b102de302b990d361f69f639e",
+          "x": 3036,
+          "y": 1715,
+          "z": 12
+        },
+        {
+          "file": "12_3037_1715.png",
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3037/1715.png",
+          "bytes": 58998,
+          "sha256": "42dbc13e73b448272b075701ad4007e783c647596ac0491365bd8318b7e392b1",
+          "md5": "620fb716ea24a0530d9418d12718771b",
+          "x": 3037,
+          "y": 1715,
+          "z": 12
+        },
+        {
+          "file": "12_3036_1716.png",
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3036/1716.png",
+          "bytes": 63867,
+          "sha256": "1d7606b9d55dd5ad94f0e0a6dbe51e3e349a662e3d034ad49e9f711dd6fa8c5d",
+          "md5": "dcb7dfc2a89ad3e1c92e1b7dc0b12496",
+          "x": 3036,
+          "y": 1716,
+          "z": 12
+        },
+        {
+          "file": "12_3037_1716.png",
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3037/1716.png",
+          "bytes": 64028,
+          "sha256": "fc91d79e680cebd18d896ef488facb03845039cf870bca44c915a55153627ff6",
+          "md5": "7bbfb0c0d4ef7e6f3dec8e40ed7ca18d",
+          "x": 3037,
+          "y": 1716,
+          "z": 12
+        }
+      ]
+    },
+    {
+      "region": "kangchenjunga",
+      "latitude": 27.7025,
+      "longitude": 88.1475,
+      "x0": 3050,
+      "y0": 1719,
+      "zoom": 12,
+      "fractional_x": 3050.9226666666664,
+      "fractional_y": 1719.7562164143108,
+      "files": [
+        {
+          "file": "12_3050_1719.png",
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3050/1719.png",
+          "bytes": 66022,
+          "sha256": "a8998a23d4ff942895d1fcbe294a6d2350faa5c35234053e6302580bfcf6c797",
+          "md5": "51210676c7a1d6b6d3deb381eaffb878",
+          "x": 3050,
+          "y": 1719,
+          "z": 12
+        },
+        {
+          "file": "12_3051_1719.png",
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3051/1719.png",
+          "bytes": 63978,
+          "sha256": "09a3a1149a9d08cf634bef35b5f43a2edd27539ef6b7b35c48ad183a34cfc7d4",
+          "md5": "b0d2af2e22c19c1cdf062f99ef177194",
+          "x": 3051,
+          "y": 1719,
+          "z": 12
+        },
+        {
+          "file": "12_3050_1720.png",
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3050/1720.png",
+          "bytes": 64201,
+          "sha256": "a6f75a6c626f904453921f506ba475ac47adc3278a16bd2a668c965f881cba8f",
+          "md5": "79716c052cd66504359ff83aeb126e7f",
+          "x": 3050,
+          "y": 1720,
+          "z": 12
+        },
+        {
+          "file": "12_3051_1720.png",
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3051/1720.png",
+          "bytes": 64335,
+          "sha256": "99694640f4cc2fbed7715135e1e8892f5b062013bf672c0e720c5dce2d4c500a",
+          "md5": "996fa9bd511712c73216c3fd0a44272f",
+          "x": 3051,
+          "y": 1720,
+          "z": 12
+        }
+      ]
+    },
+    {
+      "region": "karakoram",
+      "latitude": 35.8808,
+      "longitude": 76.5158,
+      "x0": 2918,
+      "y0": 1609,
+      "zoom": 12,
+      "fractional_x": 2918.5797688888892,
+      "fractional_y": 1610.1158578693994,
+      "files": [
+        {
+          "file": "12_2918_1609.png",
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2918/1609.png",
+          "bytes": 60963,
+          "sha256": "90226a9e92f206c5a2b281f03e6e9155c006ffcf3e381663efd49c64238e0ffc",
+          "md5": "2849e399062af52a30133eb19fdcac51",
+          "x": 2918,
+          "y": 1609,
+          "z": 12
+        },
+        {
+          "file": "12_2919_1609.png",
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2919/1609.png",
+          "bytes": 60942,
+          "sha256": "c37e31f0a26da07ad4876ef5c4caa62f3c972e84a794bd0e00583b5e36995c40",
+          "md5": "86e4f69030a8af80b0d417eea963cd92",
+          "x": 2919,
+          "y": 1609,
+          "z": 12
+        },
+        {
+          "file": "12_2918_1610.png",
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2918/1610.png",
+          "bytes": 61915,
+          "sha256": "df10c4740dbf0593e532850c1b9fec35e75dabcff131752173d991d318bf31e6",
+          "md5": "034d368e988bc53a513f9a2ef237066f",
+          "x": 2918,
+          "y": 1610,
+          "z": 12
+        },
+        {
+          "file": "12_2919_1610.png",
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2919/1610.png",
+          "bytes": 60959,
+          "sha256": "fbdd9df1a0192d5705a52fa7fdcb6272329517e8870ba3143e091000fcff6b76",
+          "md5": "0ccec4c3487baea72a1a69e0fc89f964",
+          "x": 2919,
+          "y": 1610,
+          "z": 12
+        }
+      ]
+    }
+  ]
+}

@@ -133,6 +133,16 @@ public sealed class CoreContracts {
         Assert.That(art.Model("hero_glacier_gateway"),Is.Not.Null);
         Assert.That(art.Model("glacier_massif_low_1"),Is.Not.Null);
         Assert.That(art.Material("GlacierStratifiedIce").shader.name,Is.EqualTo("BrawlArcano/GlacierStrata"));
+        Assert.That(glacier.terrain.All(t=>t.stages[0].colors.Length==t.stages[0].vertexCount),Is.True);
+        var weights=glacier.terrain.SelectMany(t=>t.stages[0].colors).Select(c=>c.r).ToArray();
+        Assert.That(weights.Max()-weights.Min(),Is.GreaterThan(.5f));
+        Assert.That(massifs.All(t=>t.GetComponentsInChildren<MeshFilter>(true).Any(m=>m.sharedMesh.HasVertexAttribute(VertexAttribute.Color))),Is.True);
+        var seracs=glacier.GetComponentsInChildren<Transform>(true).Where(t=>t.name.StartsWith("Biome · glacier_serac_")).ToArray();
+        Assert.That(seracs.Length,Is.EqualTo(12));
+        Assert.That(seracs.All(t=>t.GetComponentsInChildren<Collider>(true).Length==0&&new Vector2(t.position.x,t.position.z).magnitude>35),Is.True);
+        Assert.That(glacier.terraces.Length,Is.GreaterThan(0));
+        Assert.That(glacier.terraces.All(t=>t.GetComponentInParent<TerrainTile>(true)&&t is MeshCollider m&&m.sharedMesh==t.GetComponent<MeshFilter>().sharedMesh),Is.True);
+        Assert.That(art.Material("GlacierRitualStone").GetFloat("_Seal"),Is.GreaterThan(.5f));
 
         Assert.That(volcano.structures.Count(s=>s.spec.id.StartsWith("s")),Is.EqualTo(18));Assert.That(volcano.terrain.Any(t=>t.stages[0].subMeshCount==9&&t.stages[0].GetIndexCount(7)>0),Is.True);
         Assert.That(volcano.structures.Single(s=>s.spec.id=="volcano_sanctuary").HasStages,Is.True);

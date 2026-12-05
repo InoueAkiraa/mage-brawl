@@ -2898,7 +2898,7 @@
     },
     {
       "source": "tools/unity_pipeline/glacier_production.py",
-      "source_sha256": "7e5ae8ddbb7ad08407b3aff606adbce5c2a1d79f91e5d2dadb1c36b17ff1b74b",
+      "source_sha256": "b2cd5ae083df59b47a6d4bba6fc54914967ccf46e2a5191c8346cdcebf1cfbe6",
       "output": "Models/hero_glacier_gateway.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original glacial masonry, closed ice escarpments, and erosion-shaped massifs; Blender roundtrip",
@@ -2909,7 +2909,7 @@
         "DamageMiddle",
         "DamageTop"
       ],
-      "triangles": 11138,
+      "triangles": 11642,
       "uv": true,
       "normals_finite": true,
       "degenerate_triangles": 0,
@@ -2927,7 +2927,7 @@
     },
     {
       "source": "tools/unity_pipeline/glacier_production.py",
-      "source_sha256": "7e5ae8ddbb7ad08407b3aff606adbce5c2a1d79f91e5d2dadb1c36b17ff1b74b",
+      "source_sha256": "b2cd5ae083df59b47a6d4bba6fc54914967ccf46e2a5191c8346cdcebf1cfbe6",
       "output": "Models/hero_glacier_wing.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original glacial masonry, closed ice escarpments, and erosion-shaped massifs; Blender roundtrip",
@@ -2955,7 +2955,7 @@
     },
     {
       "source": "tools/unity_pipeline/glacier_production.py",
-      "source_sha256": "7e5ae8ddbb7ad08407b3aff606adbce5c2a1d79f91e5d2dadb1c36b17ff1b74b",
+      "source_sha256": "b2cd5ae083df59b47a6d4bba6fc54914967ccf46e2a5191c8346cdcebf1cfbe6",
       "output": "Models/hero_glacier_pier.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original glacial masonry, closed ice escarpments, and erosion-shaped massifs; Blender roundtrip",
@@ -2983,7 +2983,7 @@
     },
     {
       "source": "tools/unity_pipeline/glacier_production.py",
-      "source_sha256": "7e5ae8ddbb7ad08407b3aff606adbce5c2a1d79f91e5d2dadb1c36b17ff1b74b",
+      "source_sha256": "b2cd5ae083df59b47a6d4bba6fc54914967ccf46e2a5191c8346cdcebf1cfbe6",
       "output": "Models/glacier_ice_cliff_1.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original glacial masonry, closed ice escarpments, and erosion-shaped massifs; Blender roundtrip",
@@ -3005,7 +3005,7 @@
     },
     {
       "source": "tools/unity_pipeline/glacier_production.py",
-      "source_sha256": "7e5ae8ddbb7ad08407b3aff606adbce5c2a1d79f91e5d2dadb1c36b17ff1b74b",
+      "source_sha256": "b2cd5ae083df59b47a6d4bba6fc54914967ccf46e2a5191c8346cdcebf1cfbe6",
       "output": "Models/glacier_ice_cliff_2.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original glacial masonry, closed ice escarpments, and erosion-shaped massifs; Blender roundtrip",
@@ -3026,128 +3026,1006 @@
       "roundtrip": "pass"
     },
     {
-      "source": "tools/unity_pipeline/glacier_production.py",
-      "source_sha256": "7e5ae8ddbb7ad08407b3aff606adbce5c2a1d79f91e5d2dadb1c36b17ff1b74b",
+      "source": "tools/unity_pipeline/glacier_alpine_material.py",
+      "source_sha256": "85f6386e75bd8a1990a3132bf7be13be98f87e035c9fa17e03a18831c1938809",
+      "output": "Textures/glacier_powder_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded official Poly Haven snow/rock and ambientCG ice scans, packed AO and roughness",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/surface-lock.json",
+          "sha256": "a76302cd35f2c59307f8449c51eb3f551f6de57795bf11326dbe2db106443687"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_02/albedo.jpg",
+          "sha256": "523a4e69c90b96d787dd69b897f29a2b3761a017024405c60aa630d1e8e9009a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_02/normal.jpg",
+          "sha256": "9495ec680616b8340e2cbecbd151bff84c690cfad4209e90cc98d2d0ba81f810"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_02/occlusion.jpg",
+          "sha256": "1be6441229c6db11ca39068e46eb4275e33d9c99f8e15d7a5b53d95c47e10ff6"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_02/roughness.jpg",
+          "sha256": "b6dea8039ac2a5beaed6fd41834fb55540cc76b492edd1d48ba2da2f30f1cb75"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_alpine_material.py",
+      "source_sha256": "85f6386e75bd8a1990a3132bf7be13be98f87e035c9fa17e03a18831c1938809",
+      "output": "Textures/glacier_powder_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded official Poly Haven snow/rock and ambientCG ice scans, packed AO and roughness",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/surface-lock.json",
+          "sha256": "a76302cd35f2c59307f8449c51eb3f551f6de57795bf11326dbe2db106443687"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_02/albedo.jpg",
+          "sha256": "523a4e69c90b96d787dd69b897f29a2b3761a017024405c60aa630d1e8e9009a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_02/normal.jpg",
+          "sha256": "9495ec680616b8340e2cbecbd151bff84c690cfad4209e90cc98d2d0ba81f810"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_02/occlusion.jpg",
+          "sha256": "1be6441229c6db11ca39068e46eb4275e33d9c99f8e15d7a5b53d95c47e10ff6"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_02/roughness.jpg",
+          "sha256": "b6dea8039ac2a5beaed6fd41834fb55540cc76b492edd1d48ba2da2f30f1cb75"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_alpine_material.py",
+      "source_sha256": "85f6386e75bd8a1990a3132bf7be13be98f87e035c9fa17e03a18831c1938809",
+      "output": "Textures/glacier_powder_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded official Poly Haven snow/rock and ambientCG ice scans, packed AO and roughness",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/surface-lock.json",
+          "sha256": "a76302cd35f2c59307f8449c51eb3f551f6de57795bf11326dbe2db106443687"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_02/albedo.jpg",
+          "sha256": "523a4e69c90b96d787dd69b897f29a2b3761a017024405c60aa630d1e8e9009a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_02/normal.jpg",
+          "sha256": "9495ec680616b8340e2cbecbd151bff84c690cfad4209e90cc98d2d0ba81f810"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_02/occlusion.jpg",
+          "sha256": "1be6441229c6db11ca39068e46eb4275e33d9c99f8e15d7a5b53d95c47e10ff6"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_02/roughness.jpg",
+          "sha256": "b6dea8039ac2a5beaed6fd41834fb55540cc76b492edd1d48ba2da2f30f1cb75"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_alpine_material.py",
+      "source_sha256": "85f6386e75bd8a1990a3132bf7be13be98f87e035c9fa17e03a18831c1938809",
+      "output": "Textures/glacier_powder_occlusion.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded official Poly Haven snow/rock and ambientCG ice scans, packed AO and roughness",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/surface-lock.json",
+          "sha256": "a76302cd35f2c59307f8449c51eb3f551f6de57795bf11326dbe2db106443687"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_02/albedo.jpg",
+          "sha256": "523a4e69c90b96d787dd69b897f29a2b3761a017024405c60aa630d1e8e9009a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_02/normal.jpg",
+          "sha256": "9495ec680616b8340e2cbecbd151bff84c690cfad4209e90cc98d2d0ba81f810"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_02/occlusion.jpg",
+          "sha256": "1be6441229c6db11ca39068e46eb4275e33d9c99f8e15d7a5b53d95c47e10ff6"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_02/roughness.jpg",
+          "sha256": "b6dea8039ac2a5beaed6fd41834fb55540cc76b492edd1d48ba2da2f30f1cb75"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_alpine_material.py",
+      "source_sha256": "85f6386e75bd8a1990a3132bf7be13be98f87e035c9fa17e03a18831c1938809",
+      "output": "Textures/glacier_wind_crust_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded official Poly Haven snow/rock and ambientCG ice scans, packed AO and roughness",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/surface-lock.json",
+          "sha256": "a76302cd35f2c59307f8449c51eb3f551f6de57795bf11326dbe2db106443687"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_01/albedo.jpg",
+          "sha256": "bf71d93b7e47fe29bfb6ae11626439535b647da041b979ba5303ce8b0a862d53"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_01/normal.jpg",
+          "sha256": "ce806bc45cae729a211b16c94239018d58570b9a796a8cc890cf8cbce2c8f050"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_01/occlusion.jpg",
+          "sha256": "470584963898c99be98b487bdf186a0080fd1b7f63ddbc64085e06d74641006c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_01/roughness.jpg",
+          "sha256": "c008cd329bda1127d8c6ff2ed8772e563419fbfb836648b2f05e07ab893be1aa"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_alpine_material.py",
+      "source_sha256": "85f6386e75bd8a1990a3132bf7be13be98f87e035c9fa17e03a18831c1938809",
+      "output": "Textures/glacier_wind_crust_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded official Poly Haven snow/rock and ambientCG ice scans, packed AO and roughness",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/surface-lock.json",
+          "sha256": "a76302cd35f2c59307f8449c51eb3f551f6de57795bf11326dbe2db106443687"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_01/albedo.jpg",
+          "sha256": "bf71d93b7e47fe29bfb6ae11626439535b647da041b979ba5303ce8b0a862d53"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_01/normal.jpg",
+          "sha256": "ce806bc45cae729a211b16c94239018d58570b9a796a8cc890cf8cbce2c8f050"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_01/occlusion.jpg",
+          "sha256": "470584963898c99be98b487bdf186a0080fd1b7f63ddbc64085e06d74641006c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_01/roughness.jpg",
+          "sha256": "c008cd329bda1127d8c6ff2ed8772e563419fbfb836648b2f05e07ab893be1aa"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_alpine_material.py",
+      "source_sha256": "85f6386e75bd8a1990a3132bf7be13be98f87e035c9fa17e03a18831c1938809",
+      "output": "Textures/glacier_wind_crust_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded official Poly Haven snow/rock and ambientCG ice scans, packed AO and roughness",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/surface-lock.json",
+          "sha256": "a76302cd35f2c59307f8449c51eb3f551f6de57795bf11326dbe2db106443687"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_01/albedo.jpg",
+          "sha256": "bf71d93b7e47fe29bfb6ae11626439535b647da041b979ba5303ce8b0a862d53"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_01/normal.jpg",
+          "sha256": "ce806bc45cae729a211b16c94239018d58570b9a796a8cc890cf8cbce2c8f050"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_01/occlusion.jpg",
+          "sha256": "470584963898c99be98b487bdf186a0080fd1b7f63ddbc64085e06d74641006c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_01/roughness.jpg",
+          "sha256": "c008cd329bda1127d8c6ff2ed8772e563419fbfb836648b2f05e07ab893be1aa"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_alpine_material.py",
+      "source_sha256": "85f6386e75bd8a1990a3132bf7be13be98f87e035c9fa17e03a18831c1938809",
+      "output": "Textures/glacier_wind_crust_occlusion.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded official Poly Haven snow/rock and ambientCG ice scans, packed AO and roughness",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/surface-lock.json",
+          "sha256": "a76302cd35f2c59307f8449c51eb3f551f6de57795bf11326dbe2db106443687"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_01/albedo.jpg",
+          "sha256": "bf71d93b7e47fe29bfb6ae11626439535b647da041b979ba5303ce8b0a862d53"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_01/normal.jpg",
+          "sha256": "ce806bc45cae729a211b16c94239018d58570b9a796a8cc890cf8cbce2c8f050"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_01/occlusion.jpg",
+          "sha256": "470584963898c99be98b487bdf186a0080fd1b7f63ddbc64085e06d74641006c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/snow_01/roughness.jpg",
+          "sha256": "c008cd329bda1127d8c6ff2ed8772e563419fbfb836648b2f05e07ab893be1aa"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_alpine_material.py",
+      "source_sha256": "85f6386e75bd8a1990a3132bf7be13be98f87e035c9fa17e03a18831c1938809",
+      "output": "Textures/glacier_alpine_rock_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded official Poly Haven snow/rock and ambientCG ice scans, packed AO and roughness",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/surface-lock.json",
+          "sha256": "a76302cd35f2c59307f8449c51eb3f551f6de57795bf11326dbe2db106443687"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/rock_face_03/albedo.jpg",
+          "sha256": "ea48e0e47ad42c8bd312476178b1248ec66f0eb19156a26a1c222f2a40caaf2d"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/rock_face_03/normal.jpg",
+          "sha256": "c6423169583f31715cf0636954bad524e806848a5f2861fcea6794275f726ff0"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/rock_face_03/occlusion.jpg",
+          "sha256": "be3536db0cf69c950fff97a196310f486cef8b23d16e6eb48743a58fadef0917"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/rock_face_03/roughness.jpg",
+          "sha256": "9e3d9a2fd75244892e7acb6bab2eaed1279299510a7970672c0ee27ff1c19fea"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_alpine_material.py",
+      "source_sha256": "85f6386e75bd8a1990a3132bf7be13be98f87e035c9fa17e03a18831c1938809",
+      "output": "Textures/glacier_alpine_rock_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded official Poly Haven snow/rock and ambientCG ice scans, packed AO and roughness",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/surface-lock.json",
+          "sha256": "a76302cd35f2c59307f8449c51eb3f551f6de57795bf11326dbe2db106443687"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/rock_face_03/albedo.jpg",
+          "sha256": "ea48e0e47ad42c8bd312476178b1248ec66f0eb19156a26a1c222f2a40caaf2d"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/rock_face_03/normal.jpg",
+          "sha256": "c6423169583f31715cf0636954bad524e806848a5f2861fcea6794275f726ff0"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/rock_face_03/occlusion.jpg",
+          "sha256": "be3536db0cf69c950fff97a196310f486cef8b23d16e6eb48743a58fadef0917"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/rock_face_03/roughness.jpg",
+          "sha256": "9e3d9a2fd75244892e7acb6bab2eaed1279299510a7970672c0ee27ff1c19fea"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_alpine_material.py",
+      "source_sha256": "85f6386e75bd8a1990a3132bf7be13be98f87e035c9fa17e03a18831c1938809",
+      "output": "Textures/glacier_alpine_rock_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded official Poly Haven snow/rock and ambientCG ice scans, packed AO and roughness",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/surface-lock.json",
+          "sha256": "a76302cd35f2c59307f8449c51eb3f551f6de57795bf11326dbe2db106443687"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/rock_face_03/albedo.jpg",
+          "sha256": "ea48e0e47ad42c8bd312476178b1248ec66f0eb19156a26a1c222f2a40caaf2d"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/rock_face_03/normal.jpg",
+          "sha256": "c6423169583f31715cf0636954bad524e806848a5f2861fcea6794275f726ff0"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/rock_face_03/occlusion.jpg",
+          "sha256": "be3536db0cf69c950fff97a196310f486cef8b23d16e6eb48743a58fadef0917"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/rock_face_03/roughness.jpg",
+          "sha256": "9e3d9a2fd75244892e7acb6bab2eaed1279299510a7970672c0ee27ff1c19fea"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_alpine_material.py",
+      "source_sha256": "85f6386e75bd8a1990a3132bf7be13be98f87e035c9fa17e03a18831c1938809",
+      "output": "Textures/glacier_alpine_rock_occlusion.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded official Poly Haven snow/rock and ambientCG ice scans, packed AO and roughness",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/surface-lock.json",
+          "sha256": "a76302cd35f2c59307f8449c51eb3f551f6de57795bf11326dbe2db106443687"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/rock_face_03/albedo.jpg",
+          "sha256": "ea48e0e47ad42c8bd312476178b1248ec66f0eb19156a26a1c222f2a40caaf2d"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/rock_face_03/normal.jpg",
+          "sha256": "c6423169583f31715cf0636954bad524e806848a5f2861fcea6794275f726ff0"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/rock_face_03/occlusion.jpg",
+          "sha256": "be3536db0cf69c950fff97a196310f486cef8b23d16e6eb48743a58fadef0917"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/rock_face_03/roughness.jpg",
+          "sha256": "9e3d9a2fd75244892e7acb6bab2eaed1279299510a7970672c0ee27ff1c19fea"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_alpine_material.py",
+      "source_sha256": "85f6386e75bd8a1990a3132bf7be13be98f87e035c9fa17e03a18831c1938809",
+      "output": "Textures/glacier_clear_ice_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded official Poly Haven snow/rock and ambientCG ice scans, packed AO and roughness",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/surface-lock.json",
+          "sha256": "a76302cd35f2c59307f8449c51eb3f551f6de57795bf11326dbe2db106443687"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice003/albedo.jpg",
+          "sha256": "faee9ddb462d05bc96ebd3a4d412d229381e1d188abf777102e08aa4e696740a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice003/height.jpg",
+          "sha256": "4ba9ae13701290bc5a1ceb152623a155c8a1b64913b8a9783d865ef45980f57a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice003/normal.jpg",
+          "sha256": "1936328a2bda1a9d3138b448d088c523566bfe72bd423126833d7c5a48ecae89"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice003/roughness.jpg",
+          "sha256": "f182ae0a3a167832233d3243fc94b966d0d99f8a71ed625b483f2c9fbf7efb46"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_alpine_material.py",
+      "source_sha256": "85f6386e75bd8a1990a3132bf7be13be98f87e035c9fa17e03a18831c1938809",
+      "output": "Textures/glacier_clear_ice_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded official Poly Haven snow/rock and ambientCG ice scans, packed AO and roughness",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/surface-lock.json",
+          "sha256": "a76302cd35f2c59307f8449c51eb3f551f6de57795bf11326dbe2db106443687"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice003/albedo.jpg",
+          "sha256": "faee9ddb462d05bc96ebd3a4d412d229381e1d188abf777102e08aa4e696740a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice003/height.jpg",
+          "sha256": "4ba9ae13701290bc5a1ceb152623a155c8a1b64913b8a9783d865ef45980f57a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice003/normal.jpg",
+          "sha256": "1936328a2bda1a9d3138b448d088c523566bfe72bd423126833d7c5a48ecae89"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice003/roughness.jpg",
+          "sha256": "f182ae0a3a167832233d3243fc94b966d0d99f8a71ed625b483f2c9fbf7efb46"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_alpine_material.py",
+      "source_sha256": "85f6386e75bd8a1990a3132bf7be13be98f87e035c9fa17e03a18831c1938809",
+      "output": "Textures/glacier_clear_ice_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded official Poly Haven snow/rock and ambientCG ice scans, packed AO and roughness",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/surface-lock.json",
+          "sha256": "a76302cd35f2c59307f8449c51eb3f551f6de57795bf11326dbe2db106443687"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice003/albedo.jpg",
+          "sha256": "faee9ddb462d05bc96ebd3a4d412d229381e1d188abf777102e08aa4e696740a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice003/height.jpg",
+          "sha256": "4ba9ae13701290bc5a1ceb152623a155c8a1b64913b8a9783d865ef45980f57a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice003/normal.jpg",
+          "sha256": "1936328a2bda1a9d3138b448d088c523566bfe72bd423126833d7c5a48ecae89"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice003/roughness.jpg",
+          "sha256": "f182ae0a3a167832233d3243fc94b966d0d99f8a71ed625b483f2c9fbf7efb46"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_alpine_material.py",
+      "source_sha256": "85f6386e75bd8a1990a3132bf7be13be98f87e035c9fa17e03a18831c1938809",
+      "output": "Textures/glacier_clear_ice_occlusion.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded official Poly Haven snow/rock and ambientCG ice scans, packed AO and roughness",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/surface-lock.json",
+          "sha256": "a76302cd35f2c59307f8449c51eb3f551f6de57795bf11326dbe2db106443687"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice003/albedo.jpg",
+          "sha256": "faee9ddb462d05bc96ebd3a4d412d229381e1d188abf777102e08aa4e696740a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice003/height.jpg",
+          "sha256": "4ba9ae13701290bc5a1ceb152623a155c8a1b64913b8a9783d865ef45980f57a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice003/normal.jpg",
+          "sha256": "1936328a2bda1a9d3138b448d088c523566bfe72bd423126833d7c5a48ecae89"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice003/roughness.jpg",
+          "sha256": "f182ae0a3a167832233d3243fc94b966d0d99f8a71ed625b483f2c9fbf7efb46"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_alpine_material.py",
+      "source_sha256": "85f6386e75bd8a1990a3132bf7be13be98f87e035c9fa17e03a18831c1938809",
+      "output": "Textures/glacier_glazed_ice_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded official Poly Haven snow/rock and ambientCG ice scans, packed AO and roughness",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/surface-lock.json",
+          "sha256": "a76302cd35f2c59307f8449c51eb3f551f6de57795bf11326dbe2db106443687"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice004/albedo.jpg",
+          "sha256": "b252fa104968ba8becd90b3f48477d98ac125e908c7ba56db0860e55774b916d"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice004/height.jpg",
+          "sha256": "ed55871483e7e524ad4a15634e721e517703b1daa6c80cc8517765d7a9b11a00"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice004/normal.jpg",
+          "sha256": "c7445c3885956e122bf02a11bfb7af0f34e5cbe915aa6bded30c1a0131d20c43"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice004/roughness.jpg",
+          "sha256": "d6697da559ec80300bcb3867e765ea620722e955a3a001c997d8b94bcf56233f"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_alpine_material.py",
+      "source_sha256": "85f6386e75bd8a1990a3132bf7be13be98f87e035c9fa17e03a18831c1938809",
+      "output": "Textures/glacier_glazed_ice_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded official Poly Haven snow/rock and ambientCG ice scans, packed AO and roughness",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/surface-lock.json",
+          "sha256": "a76302cd35f2c59307f8449c51eb3f551f6de57795bf11326dbe2db106443687"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice004/albedo.jpg",
+          "sha256": "b252fa104968ba8becd90b3f48477d98ac125e908c7ba56db0860e55774b916d"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice004/height.jpg",
+          "sha256": "ed55871483e7e524ad4a15634e721e517703b1daa6c80cc8517765d7a9b11a00"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice004/normal.jpg",
+          "sha256": "c7445c3885956e122bf02a11bfb7af0f34e5cbe915aa6bded30c1a0131d20c43"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice004/roughness.jpg",
+          "sha256": "d6697da559ec80300bcb3867e765ea620722e955a3a001c997d8b94bcf56233f"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_alpine_material.py",
+      "source_sha256": "85f6386e75bd8a1990a3132bf7be13be98f87e035c9fa17e03a18831c1938809",
+      "output": "Textures/glacier_glazed_ice_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded official Poly Haven snow/rock and ambientCG ice scans, packed AO and roughness",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/surface-lock.json",
+          "sha256": "a76302cd35f2c59307f8449c51eb3f551f6de57795bf11326dbe2db106443687"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice004/albedo.jpg",
+          "sha256": "b252fa104968ba8becd90b3f48477d98ac125e908c7ba56db0860e55774b916d"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice004/height.jpg",
+          "sha256": "ed55871483e7e524ad4a15634e721e517703b1daa6c80cc8517765d7a9b11a00"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice004/normal.jpg",
+          "sha256": "c7445c3885956e122bf02a11bfb7af0f34e5cbe915aa6bded30c1a0131d20c43"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice004/roughness.jpg",
+          "sha256": "d6697da559ec80300bcb3867e765ea620722e955a3a001c997d8b94bcf56233f"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_alpine_material.py",
+      "source_sha256": "85f6386e75bd8a1990a3132bf7be13be98f87e035c9fa17e03a18831c1938809",
+      "output": "Textures/glacier_glazed_ice_occlusion.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded official Poly Haven snow/rock and ambientCG ice scans, packed AO and roughness",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/surface-lock.json",
+          "sha256": "a76302cd35f2c59307f8449c51eb3f551f6de57795bf11326dbe2db106443687"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice004/albedo.jpg",
+          "sha256": "b252fa104968ba8becd90b3f48477d98ac125e908c7ba56db0860e55774b916d"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice004/height.jpg",
+          "sha256": "ed55871483e7e524ad4a15634e721e517703b1daa6c80cc8517765d7a9b11a00"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice004/normal.jpg",
+          "sha256": "c7445c3885956e122bf02a11bfb7af0f34e5cbe915aa6bded30c1a0131d20c43"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/Ice004/roughness.jpg",
+          "sha256": "d6697da559ec80300bcb3867e765ea620722e955a3a001c997d8b94bcf56233f"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_alpine_models.py",
+      "source_sha256": "b0d077a4a3850dbcc29e1ff647ac4f0fb2b681ffac3184a66d32b74bd76e091b",
       "output": "Models/glacier_massif_1.fbx",
-      "license": "LicenseRef-Original-Project",
-      "origin": "Original glacial masonry, closed ice escarpments, and erosion-shaped massifs; Blender roundtrip",
-      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
-      "groups": [
-        "Alpine ridge"
+      "license": "LicenseRef-Original-Project with public-domain SRTM input",
+      "origin": "Actual USGS SRTM elevation from Mapzen Terrain Tiles; normalized alpine DEM, sculpted snow vertex mask",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        },
+        {
+          "source": "tools/unity_pipeline/glacier_alpine_material.py",
+          "sha256": "85f6386e75bd8a1990a3132bf7be13be98f87e035c9fa17e03a18831c1938809"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem-lock.json",
+          "sha256": "ad34b06e145c904f26b09cec49536522380e3b59e15e7e9b621a8ad60c358bd1"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem/khumbu/12_3036_1715.png",
+          "sha256": "626f73e172bfac4b457c9d30717e8bd1e541099263da8497de925dcda60387b4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem/khumbu/12_3036_1716.png",
+          "sha256": "1d7606b9d55dd5ad94f0e0a6dbe51e3e349a662e3d034ad49e9f711dd6fa8c5d"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem/khumbu/12_3037_1715.png",
+          "sha256": "42dbc13e73b448272b075701ad4007e783c647596ac0491365bd8318b7e392b1"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem/khumbu/12_3037_1716.png",
+          "sha256": "fc91d79e680cebd18d896ef488facb03845039cf870bca44c915a55153627ff6"
+        }
       ],
-      "triangles": 8192,
+      "triangles": 18432,
       "uv": true,
       "normals_finite": true,
       "degenerate_triangles": 0,
       "materials": [
-        "GlacierMountainBlue",
-        "GlacierMountainDark",
-        "GlacierSnow"
+        "GlacierAlpineRock"
       ],
-      "roundtrip": "pass"
+      "roundtrip": "pass",
+      "region": "khumbu",
+      "source_base_m": 5171.0,
+      "source_peak_m": 8753.0,
+      "snow_vertex_mean": 0.4451,
+      "snow_vertex_mask": true,
+      "grid": 97
     },
     {
-      "source": "tools/unity_pipeline/glacier_production.py",
-      "source_sha256": "7e5ae8ddbb7ad08407b3aff606adbce5c2a1d79f91e5d2dadb1c36b17ff1b74b",
-      "output": "Models/glacier_massif_2.fbx",
-      "license": "LicenseRef-Original-Project",
-      "origin": "Original glacial masonry, closed ice escarpments, and erosion-shaped massifs; Blender roundtrip",
-      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
-      "groups": [
-        "Alpine ridge"
-      ],
-      "triangles": 8192,
-      "uv": true,
-      "normals_finite": true,
-      "degenerate_triangles": 0,
-      "materials": [
-        "GlacierMountainBlue",
-        "GlacierMountainDark",
-        "GlacierSnow"
-      ],
-      "roundtrip": "pass"
-    },
-    {
-      "source": "tools/unity_pipeline/glacier_production.py",
-      "source_sha256": "7e5ae8ddbb7ad08407b3aff606adbce5c2a1d79f91e5d2dadb1c36b17ff1b74b",
-      "output": "Models/glacier_massif_3.fbx",
-      "license": "LicenseRef-Original-Project",
-      "origin": "Original glacial masonry, closed ice escarpments, and erosion-shaped massifs; Blender roundtrip",
-      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
-      "groups": [
-        "Alpine ridge"
-      ],
-      "triangles": 8192,
-      "uv": true,
-      "normals_finite": true,
-      "degenerate_triangles": 0,
-      "materials": [
-        "GlacierMountainBlue",
-        "GlacierMountainDark",
-        "GlacierSnow"
-      ],
-      "roundtrip": "pass"
-    },
-    {
-      "source": "tools/unity_pipeline/glacier_production.py",
-      "source_sha256": "7e5ae8ddbb7ad08407b3aff606adbce5c2a1d79f91e5d2dadb1c36b17ff1b74b",
+      "source": "tools/unity_pipeline/glacier_alpine_models.py",
+      "source_sha256": "b0d077a4a3850dbcc29e1ff647ac4f0fb2b681ffac3184a66d32b74bd76e091b",
       "output": "Models/glacier_massif_low_1.fbx",
-      "license": "LicenseRef-Original-Project",
-      "origin": "Original glacial masonry, closed ice escarpments, and erosion-shaped massifs; Blender roundtrip",
-      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
-      "groups": [
-        "Alpine ridge"
+      "license": "LicenseRef-Original-Project with public-domain SRTM input",
+      "origin": "Actual USGS SRTM elevation from Mapzen Terrain Tiles; normalized alpine DEM, sculpted snow vertex mask",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        },
+        {
+          "source": "tools/unity_pipeline/glacier_alpine_material.py",
+          "sha256": "85f6386e75bd8a1990a3132bf7be13be98f87e035c9fa17e03a18831c1938809"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem-lock.json",
+          "sha256": "ad34b06e145c904f26b09cec49536522380e3b59e15e7e9b621a8ad60c358bd1"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem/khumbu/12_3036_1715.png",
+          "sha256": "626f73e172bfac4b457c9d30717e8bd1e541099263da8497de925dcda60387b4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem/khumbu/12_3036_1716.png",
+          "sha256": "1d7606b9d55dd5ad94f0e0a6dbe51e3e349a662e3d034ad49e9f711dd6fa8c5d"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem/khumbu/12_3037_1715.png",
+          "sha256": "42dbc13e73b448272b075701ad4007e783c647596ac0491365bd8318b7e392b1"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem/khumbu/12_3037_1716.png",
+          "sha256": "fc91d79e680cebd18d896ef488facb03845039cf870bca44c915a55153627ff6"
+        }
       ],
-      "triangles": 3200,
+      "triangles": 4608,
       "uv": true,
       "normals_finite": true,
       "degenerate_triangles": 0,
       "materials": [
-        "GlacierMountainBlue",
-        "GlacierMountainDark",
-        "GlacierSnow"
+        "GlacierAlpineRock"
       ],
-      "roundtrip": "pass"
+      "roundtrip": "pass",
+      "region": "khumbu",
+      "source_base_m": 5171.0,
+      "source_peak_m": 8753.0,
+      "snow_vertex_mean": 0.4481,
+      "snow_vertex_mask": true,
+      "grid": 49
     },
     {
-      "source": "tools/unity_pipeline/glacier_production.py",
-      "source_sha256": "7e5ae8ddbb7ad08407b3aff606adbce5c2a1d79f91e5d2dadb1c36b17ff1b74b",
+      "source": "tools/unity_pipeline/glacier_alpine_models.py",
+      "source_sha256": "b0d077a4a3850dbcc29e1ff647ac4f0fb2b681ffac3184a66d32b74bd76e091b",
+      "output": "Models/glacier_massif_2.fbx",
+      "license": "LicenseRef-Original-Project with public-domain SRTM input",
+      "origin": "Actual USGS SRTM elevation from Mapzen Terrain Tiles; normalized alpine DEM, sculpted snow vertex mask",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        },
+        {
+          "source": "tools/unity_pipeline/glacier_alpine_material.py",
+          "sha256": "85f6386e75bd8a1990a3132bf7be13be98f87e035c9fa17e03a18831c1938809"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem-lock.json",
+          "sha256": "ad34b06e145c904f26b09cec49536522380e3b59e15e7e9b621a8ad60c358bd1"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem/kangchenjunga/12_3050_1719.png",
+          "sha256": "a8998a23d4ff942895d1fcbe294a6d2350faa5c35234053e6302580bfcf6c797"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem/kangchenjunga/12_3050_1720.png",
+          "sha256": "a6f75a6c626f904453921f506ba475ac47adc3278a16bd2a668c965f881cba8f"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem/kangchenjunga/12_3051_1719.png",
+          "sha256": "09a3a1149a9d08cf634bef35b5f43a2edd27539ef6b7b35c48ad183a34cfc7d4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem/kangchenjunga/12_3051_1720.png",
+          "sha256": "99694640f4cc2fbed7715135e1e8892f5b062013bf672c0e720c5dce2d4c500a"
+        }
+      ],
+      "triangles": 18432,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "GlacierAlpineRock"
+      ],
+      "roundtrip": "pass",
+      "region": "kangchenjunga",
+      "source_base_m": 4622.0,
+      "source_peak_m": 8372.0,
+      "snow_vertex_mean": 0.4396,
+      "snow_vertex_mask": true,
+      "grid": 97
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_alpine_models.py",
+      "source_sha256": "b0d077a4a3850dbcc29e1ff647ac4f0fb2b681ffac3184a66d32b74bd76e091b",
       "output": "Models/glacier_massif_low_2.fbx",
-      "license": "LicenseRef-Original-Project",
-      "origin": "Original glacial masonry, closed ice escarpments, and erosion-shaped massifs; Blender roundtrip",
-      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
-      "groups": [
-        "Alpine ridge"
+      "license": "LicenseRef-Original-Project with public-domain SRTM input",
+      "origin": "Actual USGS SRTM elevation from Mapzen Terrain Tiles; normalized alpine DEM, sculpted snow vertex mask",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        },
+        {
+          "source": "tools/unity_pipeline/glacier_alpine_material.py",
+          "sha256": "85f6386e75bd8a1990a3132bf7be13be98f87e035c9fa17e03a18831c1938809"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem-lock.json",
+          "sha256": "ad34b06e145c904f26b09cec49536522380e3b59e15e7e9b621a8ad60c358bd1"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem/kangchenjunga/12_3050_1719.png",
+          "sha256": "a8998a23d4ff942895d1fcbe294a6d2350faa5c35234053e6302580bfcf6c797"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem/kangchenjunga/12_3050_1720.png",
+          "sha256": "a6f75a6c626f904453921f506ba475ac47adc3278a16bd2a668c965f881cba8f"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem/kangchenjunga/12_3051_1719.png",
+          "sha256": "09a3a1149a9d08cf634bef35b5f43a2edd27539ef6b7b35c48ad183a34cfc7d4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem/kangchenjunga/12_3051_1720.png",
+          "sha256": "99694640f4cc2fbed7715135e1e8892f5b062013bf672c0e720c5dce2d4c500a"
+        }
       ],
-      "triangles": 3200,
+      "triangles": 4608,
       "uv": true,
       "normals_finite": true,
       "degenerate_triangles": 0,
       "materials": [
-        "GlacierMountainBlue",
-        "GlacierMountainDark",
-        "GlacierSnow"
+        "GlacierAlpineRock"
+      ],
+      "roundtrip": "pass",
+      "region": "kangchenjunga",
+      "source_base_m": 4622.0,
+      "source_peak_m": 8372.0,
+      "snow_vertex_mean": 0.4387,
+      "snow_vertex_mask": true,
+      "grid": 49
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_alpine_models.py",
+      "source_sha256": "b0d077a4a3850dbcc29e1ff647ac4f0fb2b681ffac3184a66d32b74bd76e091b",
+      "output": "Models/glacier_massif_3.fbx",
+      "license": "LicenseRef-Original-Project with public-domain SRTM input",
+      "origin": "Actual USGS SRTM elevation from Mapzen Terrain Tiles; normalized alpine DEM, sculpted snow vertex mask",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        },
+        {
+          "source": "tools/unity_pipeline/glacier_alpine_material.py",
+          "sha256": "85f6386e75bd8a1990a3132bf7be13be98f87e035c9fa17e03a18831c1938809"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem-lock.json",
+          "sha256": "ad34b06e145c904f26b09cec49536522380e3b59e15e7e9b621a8ad60c358bd1"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem/karakoram/12_2918_1609.png",
+          "sha256": "90226a9e92f206c5a2b281f03e6e9155c006ffcf3e381663efd49c64238e0ffc"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem/karakoram/12_2918_1610.png",
+          "sha256": "df10c4740dbf0593e532850c1b9fec35e75dabcff131752173d991d318bf31e6"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem/karakoram/12_2919_1609.png",
+          "sha256": "c37e31f0a26da07ad4876ef5c4caa62f3c972e84a794bd0e00583b5e36995c40"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem/karakoram/12_2919_1610.png",
+          "sha256": "fbdd9df1a0192d5705a52fa7fdcb6272329517e8870ba3143e091000fcff6b76"
+        }
+      ],
+      "triangles": 18432,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "GlacierAlpineRock"
+      ],
+      "roundtrip": "pass",
+      "region": "karakoram",
+      "source_base_m": 4962.0,
+      "source_peak_m": 8569.0,
+      "snow_vertex_mean": 0.422,
+      "snow_vertex_mask": true,
+      "grid": 97
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_alpine_models.py",
+      "source_sha256": "b0d077a4a3850dbcc29e1ff647ac4f0fb2b681ffac3184a66d32b74bd76e091b",
+      "output": "Models/glacier_massif_low_3.fbx",
+      "license": "LicenseRef-Original-Project with public-domain SRTM input",
+      "origin": "Actual USGS SRTM elevation from Mapzen Terrain Tiles; normalized alpine DEM, sculpted snow vertex mask",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        },
+        {
+          "source": "tools/unity_pipeline/glacier_alpine_material.py",
+          "sha256": "85f6386e75bd8a1990a3132bf7be13be98f87e035c9fa17e03a18831c1938809"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem-lock.json",
+          "sha256": "ad34b06e145c904f26b09cec49536522380e3b59e15e7e9b621a8ad60c358bd1"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem/karakoram/12_2918_1609.png",
+          "sha256": "90226a9e92f206c5a2b281f03e6e9155c006ffcf3e381663efd49c64238e0ffc"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem/karakoram/12_2918_1610.png",
+          "sha256": "df10c4740dbf0593e532850c1b9fec35e75dabcff131752173d991d318bf31e6"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem/karakoram/12_2919_1609.png",
+          "sha256": "c37e31f0a26da07ad4876ef5c4caa62f3c972e84a794bd0e00583b5e36995c40"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/glacier-alpine/dem/karakoram/12_2919_1610.png",
+          "sha256": "fbdd9df1a0192d5705a52fa7fdcb6272329517e8870ba3143e091000fcff6b76"
+        }
+      ],
+      "triangles": 4608,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "GlacierAlpineRock"
+      ],
+      "roundtrip": "pass",
+      "region": "karakoram",
+      "source_base_m": 4962.0,
+      "source_peak_m": 8569.0,
+      "snow_vertex_mean": 0.4189,
+      "snow_vertex_mask": true,
+      "grid": 49
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_alpine_models.py",
+      "source_sha256": "b0d077a4a3850dbcc29e1ff647ac4f0fb2b681ffac3184a66d32b74bd76e091b",
+      "output": "Models/glacier_serac_1.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Authorial closed glacier headwalls and hanging icicle curtains",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        }
+      ],
+      "triangles": 1662,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "GlacierDeepIce",
+        "GlacierFrostEdge",
+        "GlacierSnow",
+        "GlacierStratifiedIce"
       ],
       "roundtrip": "pass"
     },
     {
-      "source": "tools/unity_pipeline/glacier_production.py",
-      "source_sha256": "7e5ae8ddbb7ad08407b3aff606adbce5c2a1d79f91e5d2dadb1c36b17ff1b74b",
-      "output": "Models/glacier_massif_low_3.fbx",
+      "source": "tools/unity_pipeline/glacier_alpine_models.py",
+      "source_sha256": "b0d077a4a3850dbcc29e1ff647ac4f0fb2b681ffac3184a66d32b74bd76e091b",
+      "output": "Models/glacier_serac_2.fbx",
       "license": "LicenseRef-Original-Project",
-      "origin": "Original glacial masonry, closed ice escarpments, and erosion-shaped massifs; Blender roundtrip",
-      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
-      "groups": [
-        "Alpine ridge"
+      "origin": "Authorial closed glacier headwalls and hanging icicle curtains",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        }
       ],
-      "triangles": 3200,
+      "triangles": 1662,
       "uv": true,
       "normals_finite": true,
       "degenerate_triangles": 0,
       "materials": [
-        "GlacierMountainBlue",
-        "GlacierMountainDark",
-        "GlacierSnow"
+        "GlacierDeepIce",
+        "GlacierFrostEdge",
+        "GlacierSnow",
+        "GlacierStratifiedIce"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_alpine_models.py",
+      "source_sha256": "b0d077a4a3850dbcc29e1ff647ac4f0fb2b681ffac3184a66d32b74bd76e091b",
+      "output": "Models/glacier_serac_3.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Authorial closed glacier headwalls and hanging icicle curtains",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        }
+      ],
+      "triangles": 1662,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "GlacierDeepIce",
+        "GlacierFrostEdge",
+        "GlacierSnow",
+        "GlacierStratifiedIce"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_alpine_models.py",
+      "source_sha256": "b0d077a4a3850dbcc29e1ff647ac4f0fb2b681ffac3184a66d32b74bd76e091b",
+      "output": "Models/glacier_icicle_curtain_1.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Authorial closed glacier headwalls and hanging icicle curtains",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        }
+      ],
+      "triangles": 720,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "GlacierFrostEdge",
+        "GlacierSnow",
+        "GlacierStratifiedIce"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_alpine_models.py",
+      "source_sha256": "b0d077a4a3850dbcc29e1ff647ac4f0fb2b681ffac3184a66d32b74bd76e091b",
+      "output": "Models/glacier_icicle_curtain_2.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Authorial closed glacier headwalls and hanging icicle curtains",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        }
+      ],
+      "triangles": 720,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "GlacierFrostEdge",
+        "GlacierSnow",
+        "GlacierStratifiedIce"
       ],
       "roundtrip": "pass"
     },

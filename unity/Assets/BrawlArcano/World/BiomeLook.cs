@@ -35,9 +35,9 @@ namespace BrawlArcano.World {
                     C(.73f,.84f,.97f),C(1,.95f,.78f),new Vector4(.021f,.17f,-4f,.40f),.66f,28,Color.white,.66f,7,.07f,0);
             case "glacier":
                 // Cold blue rock and snow, neutral bright sun with crisp recesses.
-                return new BiomeLook(id,C(1,.97f,.89f),2.7f,A(34,-29),C(.53f,.73f,1),.45f,A(34,255),
-                    C(.57f,.70f,.86f),C(.40f,.55f,.73f),C(.32f,.43f,.60f),C(.56f,.70f,.86f),.0062f,
-                    C(.63f,.79f,.93f),C(.91f,.96f,1),new Vector4(.014f,.15f,-.1f,.32f),.72f,51,Color.white,.74f,8,.10f,1);
+                return new BiomeLook(id,C(1,.96f,.90f),2.65f,A(39,-29),C(.63f,.81f,1),.55f,A(36,255),
+                    C(.65f,.76f,.89f),C(.46f,.61f,.76f),C(.36f,.48f,.64f),C(.47f,.62f,.82f),.0046f,
+                    C(.63f,.79f,.93f),C(.91f,.96f,1),new Vector4(.012f,.15f,-.1f,.25f),.72f,51,Color.white,.74f,8,.10f,1);
             case "volcano":
                 // Ember bounce is local. Distant ash and dark basalt stay cool.
                 return new BiomeLook(id,C(1,.71f,.46f),2.35f,A(31,26),C(.71f,.72f,.96f),.73f,A(31,218),

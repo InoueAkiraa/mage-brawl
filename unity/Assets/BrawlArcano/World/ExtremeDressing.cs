@@ -79,6 +79,14 @@ namespace BrawlArcano.World {
                     float yaw=Quaternion.LookRotation(-normal).eulerAngles.y;
                     Place("glacier_ice_cliff_"+(1+j%2),tile.surface.transform,cliff,
                         new Vector3(width,depth-.14f,bridge?.90f:2.28f),yaw);
+                    // Hanging curtain follows the real rim and its sector.
+                    // No surface above the floor / no collision over a gap.
+                    if(!bridge||j%2==0){
+                        float h=bridge?Rand(.85f,1.50f):Rand(1.4f,2.85f);
+                        var ice=p+normal*.16f-Vector3.up*(h+.27f);
+                        Place("glacier_icicle_curtain_"+(1+j%2),tile.surface.transform,ice,
+                            new Vector3(bridge?1.55f:Rand(2.5f,3.9f),h,bridge?.42f:.74f),yaw);
+                    }
                 }
             }
             foreach(var st in arena.structures){
@@ -100,7 +108,7 @@ namespace BrawlArcano.World {
             // ice bands, compacted snow and separate hanging icicles.
             var left=Cover("s10");var right=Cover("s11");
             var center=(left.transform.position+right.transform.position)*.5f;center.y=(left.transform.position.y+right.transform.position.y)*.5f+4.8f;
-            string[] vaultMats={Masonry,Trim,"GlacierStratifiedIce","GlacierSnow","GlacierFrostEdge"};
+            string[] vaultMats={Masonry,Trim,"GlacierStratifiedIce","GlacierSnow","GlacierFrostEdge","TempleRuneIce"};
             MeshObject("Frozen fragmented vault • north",left.top,center,FrozenVault(save,0),vaultMats,-90);
             MeshObject("Frozen fragmented vault • south",right.top,center,FrozenVault(save,1),vaultMats,-90);
             var gate=Cover("glacier_sanctuary");
@@ -109,19 +117,31 @@ namespace BrawlArcano.World {
                 if(Owner(p.x,p.z).Distance(p.x,p.z)<.2f)Brazier(Owner(p.x,p.z).surface.transform,p,.72f,true);
             }
             // Bright blue ice walls below the floes, not new collision.
-            MeshObject("Deep frozen gorge",backdrop,new Vector3(0,spec.theme.belowY-1.2f,0),Disk(save,"glacier_gorge",110),new[]{"GlacierGorge"},0,false);
-            // Multi-peaked, eroded topographic massifs. Distinct near and far
-            // ranges create atmospheric depth in the approved pale alpine mood.
+            MeshObject("Deep frozen gorge",backdrop,new Vector3(0,spec.theme.belowY-5.2f,0),Disk(save,"glacier_gorge",145),new[]{"GlacierGorge"},0,false);
+            MeshObject("Fractured basin below the gorge",backdrop,new Vector3(0,spec.theme.belowY-3.1f,0),GlacialBasin(save),new[]{"GlacierDeepIce"},0,false);
+            // Real SRTM relief in two resolutions, with intentional overlap of
+            // the distant ridges. All scenery is beyond the arena floor.
             for(int i=0;i<10;i++){
-                float a=(i+.18f)*Mathf.PI*2/10+Rand(-.10f,.10f),r=i%2==0?Rand(61,77):Rand(85,104);
-                var p=new Vector3(Mathf.Cos(a)*r,-18+Rand(-3,3),Mathf.Sin(a)*r);
-                float width=i%2==0?Rand(44,58):Rand(54,68);
-                Place((i%2==0?"glacier_massif_":"glacier_massif_low_")+(1+i%3),backdrop,p,new Vector3(width,Rand(35,53),Rand(29,42)),90-a*Mathf.Rad2Deg+Rand(-10,10));
+                float a=(i+.18f)*Mathf.PI*2/10+Rand(-.075f,.075f),r=i%2==0?Rand(65,79):Rand(98,120);
+                var p=new Vector3(Mathf.Cos(a)*r,-22+Rand(-3,3),Mathf.Sin(a)*r);
+                float width=i%2==0?Rand(72,88):Rand(96,125);
+                Place((i%2==0?"glacier_massif_":"glacier_massif_low_")+(1+i%3),
+                    backdrop,p,new Vector3(width,i%2==0?Rand(53,66):Rand(59,82),i%2==0?Rand(37,53):Rand(53,73)),
+                    90-a*Mathf.Rad2Deg+Rand(-9,9));
             }
-            for(int i=0;i<8;i++){
-                float a=i*Mathf.PI*2/8+.17f;var p=new Vector3(Mathf.Cos(a)*Rand(38,44),-15,Mathf.Sin(a)*Rand(38,44));
-                Place("glacier_ice_cliff_"+(1+i%2),backdrop,p,new Vector3(Rand(9,13),Rand(12,18),Rand(5,8)),90-a*Mathf.Rad2Deg);
+            // Irregular blue glacial headwalls below and behind the outer
+            // floes, with tall serrated silhouettes and real snow mantles.
+            // Their minimum radius remains outside ALL canonical floor bounds.
+            for(int i=0;i<12;i++){
+                float a=i*Mathf.PI*2/12+.15f+Rand(-.055f,.055f),r=Rand(38.5f,44);
+                var p=new Vector3(Mathf.Cos(a)*r,-16.8f+Rand(-1.0f,.8f),Mathf.Sin(a)*r);
+                float h=i%3==0?Rand(23,28):Rand(18,24);
+                Place("glacier_serac_"+(1+i%3),backdrop,p,new Vector3(Rand(17,23),h,Rand(8.0f,11.5f)),90-a*Mathf.Rad2Deg+Rand(-8,8));
             }
+            // Soft moving vapor far below the real floor. It never provides
+            // a walkable surface and does not hide the immediate rim.
+            MeshObject("Low crevasse powder mist",backdrop,new Vector3(0,-10.8f,0),
+                Disk(save,"glacier_low_mist",48),new[]{"GlacierGorgeMist"},0,false);
         }
         void RimRuins(Transform backdrop,bool volcanic){
             Mesh arch=CitadelArch.Crown(save);
@@ -369,20 +389,60 @@ namespace BrawlArcano.World {
             }
             public Mesh Finish(string name){var m=new Mesh{name=name};m.SetVertices(v);m.SetUVs(0,uv);m.subMeshCount=ids.Length;for(int i=0;i<ids.Length;i++)m.SetTriangles(ids[i],i);m.RecalculateNormals();m.RecalculateTangents();m.RecalculateBounds();return m;}
         }
+        static Mesh GlacialBasin(Func<string,Mesh,Mesh> save){
+            // Non-walkable geological bed well below the fall threshold:
+            // flow ridges and hollows join the scenic cliffs, not the floes.
+            const int sides=96,rings=32;const float radius=120f;
+            var vertices=new List<Vector3>{Vector3.zero};var uv=new List<Vector2>{Vector2.zero};var indices=new List<int>();
+            for(int ring=1;ring<=rings;ring++)for(int k=0;k<sides;k++){
+                float a=k*Mathf.PI*2/sides,r=radius*ring/rings;
+                float x=r*Mathf.Cos(a),z=r*Mathf.Sin(a);
+                float edge=Mathf.SmoothStep(0,1,(r-29)/18f);
+                float h=1.5f*Mathf.PerlinNoise(x*.06f+11,z*.055f+37)+.7f*Mathf.PerlinNoise(x*.19f+27,z*.17f+5);
+                h+=edge*(3.4f+2.1f*Mathf.Pow(Mathf.Abs(Mathf.Sin(a*9+r*.088f)),3));
+                h*=Mathf.SmoothStep(0,1,r/5);
+                vertices.Add(new Vector3(x,h,z));uv.Add(new Vector2(x*.12f,z*.12f));
+            }
+            int Id(int r,int k)=>1+(r-1)*sides+k%sides;
+            for(int k=0;k<sides;k++){
+                indices.AddRange(new[]{0,Id(1,k+1),Id(1,k)});
+                for(int j=1;j<rings;j++){
+                    int a=Id(j,k),b=Id(j,k+1),c=Id(j+1,k+1),d=Id(j+1,k);
+                    indices.AddRange(new[]{a,b,c,a,c,d});
+                }
+            }
+            var mesh=new Mesh{name="Glacial basin under the real floes"};mesh.SetVertices(vertices);mesh.SetUVs(0,uv);mesh.SetTriangles(indices,0);
+            mesh.RecalculateNormals();mesh.RecalculateTangents();mesh.RecalculateBounds();return save("glacier_basin",mesh);
+        }
         static Mesh FrozenVault(Func<string,Mesh,Mesh> save,int side){
-            var m=new MeshBuilder(5);int count=9;float start=side==0?.0f:Mathf.PI*.62f,end=side==0?Mathf.PI*.38f:Mathf.PI;
+            var m=new MeshBuilder(6);int count=9;float start=side==0?.0f:Mathf.PI*.62f,end=side==0?Mathf.PI*.38f:Mathf.PI;
             Vector3 P(float r,float a,float z)=>new Vector3(Mathf.Cos(a)*r,Mathf.Sin(a)*r,z);
             for(int j=0;j<count;j++){float a=Mathf.Lerp(start,end,(j+.025f)/count),b=Mathf.Lerp(start,end,(j+.975f)/count);float outR=5.86f+.09f*Mathf.Sin(j*4.8f),inn=4.60f;float z=.6f;
                 var ia=P(inn,a,-z);var ib=P(inn,b,-z);var oa=P(outR,a,-z);var ob=P(outR,b,-z);
                 var ja=P(inn,a,z);var jb=P(inn,b,z);var pa=P(outR,a,z);var pb=P(outR,b,z);
                 m.Quad(ia,ib,ob,oa,j%3==0?1:0);m.Quad(ja,pa,pb,jb,j%3==0?1:0);m.Quad(oa,ob,pb,pa,0);m.Quad(ib,ia,ja,jb,2);
                 // The snow is a coherent raised cap on the exposed arch top.
-                float cap=outR+.055f+.035f*Mathf.Sin(j*2.4f);
+                float cap=outR+.13f+.085f*Mathf.Sin(j*2.4f);
                 m.Quad(P(cap,a,-z*.93f),P(cap,b,-z*.93f),P(cap,b,z*.93f),P(cap,a,z*.93f),3);
                 m.Quad(P(outR,a,-z*.93f),P(outR,b,-z*.93f),P(cap,b,-z*.93f),P(cap,a,-z*.93f),3);
                 m.Quad(P(outR,b,z*.93f),P(outR,a,z*.93f),P(cap,a,z*.93f),P(cap,b,z*.93f),3);m.Quad(ia,oa,pa,ja,0);m.Quad(ib,jb,pb,ob,0);
-                foreach(float sign in new[]{-1f,1f})m.Quad(P(4.72f,a,sign*.64f),P(5.02f,a,sign*.64f),P(5.02f,b,sign*.64f),P(4.72f,b,sign*.64f),4);
-                if(j%2==1){var p=P(4.70f,(a+b)*.5f,-.48f);var tip=p-Vector3.up*(.42f+j*.105f);for(int k=0;k<5;k++){float x=k*Mathf.PI*2/5,z2=(k+1)*Mathf.PI*2/5;m.Tri(p+new Vector3(Mathf.Cos(x)*.14f,0,Mathf.Sin(x)*.13f),tip,p+new Vector3(Mathf.Cos(z2)*.14f,0,Mathf.Sin(z2)*.13f),4);}}
+                foreach(float sign in new[]{-1f,1f}){
+                    float r=5.10f+.16f*Mathf.Sin(j*2.9f);
+                    if(sign>0)m.Quad(P(4.61f,a,sign*.655f),P(r,a,sign*.665f),P(r,b,sign*.665f),P(4.61f,b,sign*.655f),4);
+                    else m.Quad(P(4.61f,b,sign*.655f),P(r,b,sign*.665f),P(r,a,sign*.665f),P(4.61f,a,sign*.655f),4);
+                    m.Quad(P(r-.05f,a,sign*.685f),P(r+.09f,a,sign*.65f),P(r+.13f,b,sign*.66f),P(r-.05f,b,sign*.685f),2);
+                    var va=P(4.73f,a+.012f,sign*.692f);var vb=P(r-.06f,b-.016f,sign*.692f);
+                    var offset=(vb-va).normalized;offset=new Vector3(-offset.y,offset.x,0)*.019f;
+                    if(sign>0)m.Quad(va-offset,vb-offset,vb+offset,va+offset,5);
+                    else m.Quad(va+offset,vb+offset,vb-offset,va-offset,5);
+                }
+                if(j%2==1)for(int ic=0;ic<3;ic++){
+                    var p=P(4.69f,Mathf.Lerp(a,b,.25f+ic*.24f),-.48f+ic*.43f);
+                    var tip=p-Vector3.up*(.35f+j*.098f+ic*.15f);
+                    for(int k=0;k<6;k++){float x=k*Mathf.PI*2/6,z2=(k+1)*Mathf.PI*2/6;
+                        m.Tri(p+new Vector3(Mathf.Cos(x)*.13f,0,Mathf.Sin(x)*.125f),tip,p+new Vector3(Mathf.Cos(z2)*.13f,0,Mathf.Sin(z2)*.125f),4);
+                    }
+                }
             }
             return save("glacier_broken_vault_"+side,m.Finish("Ice fractured voussoirs"));
         }
