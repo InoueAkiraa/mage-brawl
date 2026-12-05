@@ -1,0 +1,70 @@
+{
+  "native": true,
+  "review_modes": [
+    {
+      "mode": "reference",
+      "arena": "traps",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 20,
+      "medianMs": 171.64308166503906,
+      "p90Ms": 200.5565643310547,
+      "p99Ms": 229.0930938720703,
+      "screenshot": "sanctuary-production-reference.webp"
+    },
+    {
+      "mode": "traps-approach",
+      "arena": "traps",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 20,
+      "medianMs": 207.95123291015625,
+      "p90Ms": 262.5478820800781,
+      "p99Ms": 306.8894348144531,
+      "screenshot": "sanctuary-production-traps-approach.webp"
+    },
+    {
+      "mode": "traps-obelisk",
+      "arena": "traps",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 20,
+      "medianMs": 142.77490234375,
+      "p90Ms": 169.3926239013672,
+      "p99Ms": 171.20101928710938,
+      "screenshot": "sanctuary-production-traps-obelisk.webp"
+    },
+    {
+      "mode": "overview",
+      "arena": "traps",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 20,
+      "medianMs": 160.89051818847656,
+      "p90Ms": 170.2171630859375,
+      "p99Ms": 177.5639190673828,
+      "screenshot": "sanctuary-production-overview.webp"
+    },
+    {
+      "mode": "traps-break",
+      "arena": "traps",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 20,
+      "medianMs": 201.4696044921875,
+      "p90Ms": 213.6680908203125,
+      "p99Ms": 236.35340881347656,
+      "screenshot": "sanctuary-production-traps-break.webp"
+    }
+  ]
+}

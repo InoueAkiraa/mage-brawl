@@ -47,9 +47,15 @@ namespace BrawlArcano.World {
                 Pier("volcano_arch_l",new Vector3(-13.0f,0,-17.8f),6.5f,1.15f);
                 Pier("volcano_arch_r",new Vector3(13.0f,0,-17.8f),6.5f,1.15f);
             }else if(spec.id=="traps"){
-                Portal("traps_sanctuary","sanctuary_portal",0,-25.2f,9.4f,2.2f,10.2f,0);
-                Pier("traps_wing_l",new Vector3(-6.6f,0,-24.1f),6.8f,1.24f);
-                Pier("traps_wing_r",new Vector3(6.6f,0,-24.1f),6.8f,1.24f);
+                Portal("traps_sanctuary","sanctuary_portal",0,-25.2f,10.5f,2.35f,12.8f,0);
+                Pier("traps_wing_l",new Vector3(-6.6f,0,-24.1f),7.65f,1.24f);
+                Pier("traps_wing_r",new Vector3(6.6f,0,-24.1f),7.65f,1.24f);
+                Pier("traps_outer_l",new Vector3(-13.0f,0,-22.0f),7.15f,1.13f);
+                Pier("traps_outer_r",new Vector3(13.0f,0,-22.0f),7.15f,1.13f);
+                for(int i=0;i<4;i++){
+                    float x=i%2==0?-4.8f:4.8f,z=i<2?-10.8f:10.8f;
+                    pieces.Add(new StructureSpec{id="traps_brazier_"+i,kind="sanctuary_brazier",shape="cyl",x=x,z=z,r=.72f,h=1.38f,hp=90});
+                }
             }
             spec.structures=pieces.ToArray();
         }

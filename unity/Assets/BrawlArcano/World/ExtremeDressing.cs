@@ -241,38 +241,117 @@ namespace BrawlArcano.World {
                 if(!Lava(q,.18f)&&!NearSpawn(q,1.1f))Place("lib_kay_rubble_half",gate.ruin,q,new Vector3(1.3f,.30f,.90f),Rand(0,360),Masonry);
             }
         }
+        void SanctuaryArch(StructureView a,StructureView b,Transform backdrop){
+            var p=a.transform.position;var q=b.transform.position;var d=q-p;d.y=0;
+            float span=d.magnitude,yaw=-Mathf.Atan2(d.z,d.x)*Mathf.Rad2Deg;
+            var center=(p+q)*.5f;center.y=Mathf.Min(p.y+a.spec.h,q.y+b.spec.h)-.07f;
+            var group=Group("Gothic cloister link • "+a.spec.id,backdrop,center,yaw);
+            var crown=Place("sanctuary_gothic_vault",group.transform,center,new Vector3(span+.94f,span*.56f,1.58f),yaw,shadows:true);
+            var link=group.AddComponent<LinkedArch>();link.first=a;link.second=b;link.crown=crown;
+        }
+        void SanctuaryMist(Transform owner,Vector3 pos,float length){
+            var g=Group("Low drifting sanctuary mist",owner,pos);
+            var p=g.AddComponent<ParticleSystem>();p.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
+            var main=p.main;main.loop=true;main.prewarm=true;main.playOnAwake=true;main.simulationSpace=ParticleSystemSimulationSpace.Local;main.maxParticles=28;
+            main.startLifetime=new ParticleSystem.MinMaxCurve(4.8f,7.5f);main.startSpeed=0;
+            main.startSize=new ParticleSystem.MinMaxCurve(2.0f,3.1f);
+            main.startColor=new ParticleSystem.MinMaxGradient(new Color(.46f,.38f,.62f,.28f),new Color(.63f,.50f,.71f,.20f));
+            var shape=p.shape;shape.shapeType=ParticleSystemShapeType.Box;shape.scale=new Vector3(length,.38f,1.8f);
+            var vel=p.velocityOverLifetime;vel.enabled=true;vel.space=ParticleSystemSimulationSpace.Local;vel.x=new ParticleSystem.MinMaxCurve(.22f,.56f);vel.y=new ParticleSystem.MinMaxCurve(.02f,.09f);vel.z=new ParticleSystem.MinMaxCurve(-.08f,.14f);
+            var em=p.emission;em.rateOverTime=4;var col=p.colorOverLifetime;col.enabled=true;
+            var gradient=new Gradient();gradient.SetKeys(new[]{new GradientColorKey(Color.white,0),new GradientColorKey(Color.white,1)},new[]{new GradientAlphaKey(0,0),new GradientAlphaKey(.82f,.22f),new GradientAlphaKey(.65f,.68f),new GradientAlphaKey(0,1)});
+            col.color=new ParticleSystem.MinMaxGradient(gradient);
+            var r=p.GetComponent<ParticleSystemRenderer>();r.sharedMaterial=art.Material("SanctuaryMist");r.shadowCastingMode=ShadowCastingMode.Off;
+        }
+        void SanctuaryWarnings(StructureView st,TrapSpec trap,Color color){
+            var pos=st.transform.position;
+            var view=st.gameObject.AddComponent<TrapObeliskView>();view.support=st;view.idleColor=color;view.isNova=trap.mode=="nova";
+            LineRenderer Line(string name,bool loop,int count,float width){
+                var l=Group(name,st.transform,pos).AddComponent<LineRenderer>();l.sharedMaterial=art.Material("FxUnlit");
+                l.useWorldSpace=true;l.loop=loop;l.positionCount=count;l.widthMultiplier=width;l.shadowCastingMode=ShadowCastingMode.Off;l.enabled=false;return l;
+            }
+            var seal=Line("Arming seal • true nova radius or charging base",true,64,.065f);
+            float radius=view.isNova?4.0f:1.85f;
+            for(int j=0;j<64;j++){float a=j*Mathf.PI*2/64;seal.SetPosition(j,Ground(pos.x+Mathf.Cos(a)*radius,pos.z+Mathf.Sin(a)*radius,.155f));}
+            view.seal=seal;view.chargeArc=Line("Advancing charge arc",false,2,.11f);
+            view.aim=Line("Obelisk aim warning",false,2,.04f);
+            view.targetReticle=Line("Target marker (not blast radius)",true,32,.065f);
+            var light=Group("Elemental obelisk glow",st.visual,pos+Vector3.up*1.94f).AddComponent<Light>();
+            light.type=LightType.Point;light.color=color;light.range=4.6f;light.intensity=.46f;light.shadows=LightShadows.None;view.glyphLight=light;
+            var particles=Group("Gathering elemental charge",st.transform,pos+Vector3.up*1.38f).AddComponent<ParticleSystem>();
+            particles.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
+            var main=particles.main;main.loop=true;main.playOnAwake=false;main.simulationSpace=ParticleSystemSimulationSpace.Local;main.maxParticles=32;
+            main.startLifetime=new ParticleSystem.MinMaxCurve(.28f,.62f);main.startSpeed=new ParticleSystem.MinMaxCurve(.12f,.45f);main.startSize=new ParticleSystem.MinMaxCurve(.065f,.145f);main.startColor=color;
+            var shape=particles.shape;shape.shapeType=ParticleSystemShapeType.Sphere;shape.radius=.70f;shape.radiusThickness=.20f;
+            var noise=particles.noise;noise.enabled=true;noise.strength=.31f;noise.frequency=.52f;
+            var em=particles.emission;em.rateOverTime=12;var fade=particles.colorOverLifetime;fade.enabled=true;var grad=new Gradient();
+            grad.SetKeys(new[]{new GradientColorKey(Color.white,0),new GradientColorKey(Color.white,1)},new[]{new GradientAlphaKey(0,0),new GradientAlphaKey(1,.23f),new GradientAlphaKey(.7f,.62f),new GradientAlphaKey(0,1)});fade.color=new ParticleSystem.MinMaxGradient(grad);
+            var pr=particles.GetComponent<ParticleSystemRenderer>();pr.sharedMaterial=art.Material("FxParticle");pr.shadowCastingMode=ShadowCastingMode.Off;
+            view.chargeParticles=particles;
+        }
         void Sanctuary(Transform backdrop){
-            GateAccents("traps_sanctuary","traps_wing_l","traps_wing_r",false);RimRuins(backdrop,false);
+            // Every playable structure follows its actual foundation sector.
+            foreach(var st in arena.structures){
+                var p=st.transform.position;var tile=Owner(p.x,p.z);st.transform.SetParent(tile.surface.transform,true);
+                if(st.spec.kind=="sanctuary_brazier"){
+                    // The functional cover itself owns the flame/lighting. The
+                    // heat is decorative, never a new damage source.
+                    var top=st.top?st.top:st.visual;var q=p+Vector3.up*(st.spec.h-.12f);
+                    Flame(top,q,1.00f);Light(top,q+Vector3.up*.34f,new Color(1,.39f,.09f),6.4f,3.1f);
+                }
+            }
+            SanctuaryArch(Cover("traps_outer_l"),Cover("traps_wing_l"),backdrop);
+            SanctuaryArch(Cover("traps_wing_r"),Cover("traps_outer_r"),backdrop);
+            var gate=Cover("traps_sanctuary");
+            for(int sign=-1;sign<=1;sign+=2){
+                var p=gate.transform.position+new Vector3(sign*3.70f,1.80f,1.31f);
+                Light(gate.middle,p,new Color(1,.46f,.14f),6.4f,3.25f);
+                Flame(gate.middle,p+Vector3.up*.25f,.90f);
+                var q=Ground(gate.spec.x+sign*5.82f,gate.spec.z+2.20f,-.06f);
+                Place("lib_kay_rubble_half",gate.ruin,q,new Vector3(1.50f,.32f,1.1f),Rand(0,360),Masonry);
+            }
+            for(int sign=-1;sign<=1;sign+=2){
+                var mist=Ground(sign*8.25f,-20.1f,.15f);
+                SanctuaryMist(Owner(mist.x,mist.z).surface.transform,mist,3.7f);
+            }
             var colors=new[]{new Color(1,.37f,.085f),new Color(.28f,.73f,1),new Color(.94f,.73f,.20f),new Color(.86f,.49f,.18f),
                 new Color(.35f,.85f,1),new Color(.68f,.27f,1),new Color(.55f,1,.75f),new Color(1,.90f,.50f)};
-            for(int i=0;i<spec.traps.Length;i++){
-                var trap=spec.traps[i];var st=Cover(trap.id);var pos=st.transform.position;var owner=Owner(pos.x,pos.z).surface.transform;
-                var pad=Group("Obelisk runic floor circuit",owner,Ground(pos.x,pos.z,.105f));var mesh=MeshObject("Inlaid brass circuit",pad.transform,pad.transform.position,TrapPad(save),new[]{"Bronze","TempleRuneVoid"});
-                mesh.transform.localScale=Vector3.one*1.16f;
-                var view=st.gameObject.AddComponent<TrapObeliskView>();view.support=st;view.idleColor=colors[i%colors.Length];
-                var seal=Group("Arming seal",st.transform,Ground(pos.x,pos.z,.14f)).AddComponent<LineRenderer>();seal.sharedMaterial=art.Material("FxUnlit");seal.useWorldSpace=true;seal.loop=true;
-                seal.positionCount=64;seal.widthMultiplier=.065f;seal.shadowCastingMode=ShadowCastingMode.Off;
-                float radius=trap.mode=="nova"?4.0f:1.85f;
-                for(int j=0;j<64;j++){float a=j*Mathf.PI*2/64;seal.SetPosition(j,Ground(pos.x+Mathf.Cos(a)*radius,pos.z+Mathf.Sin(a)*radius,.155f));}
-                seal.enabled=false;view.seal=seal;
-                var aim=Group("Obelisk aim warning",st.transform,pos).AddComponent<LineRenderer>();aim.sharedMaterial=art.Material("FxUnlit");aim.useWorldSpace=true;aim.positionCount=2;aim.widthMultiplier=.034f;aim.shadowCastingMode=ShadowCastingMode.Off;aim.enabled=false;view.aim=aim;
-                Light(st.visual,pos+Vector3.up*2.35f,view.idleColor,3.4f,.65f);
+            for(int i=0;i<spec.traps.Length;i++)SanctuaryWarnings(Cover(spec.traps[i].id),spec.traps[i],colors[i%colors.Length]);
+            // Layered ruin walls outside the actual collision boundary. Their
+            // footings descend into slate, and the nearest physical sector owns
+            // each decoration rather than providing an invisible walkable ledge.
+            for(int i=0;i<16;i++){
+                float a=(i+.20f)*Mathf.PI*2/16;var rad=new Vector3(Mathf.Cos(a),0,Mathf.Sin(a));var tangent=new Vector3(-rad.z,0,rad.x);
+                var basePt=Ground(rad.x*26.5f,rad.z*26.5f);var owner=Owner(basePt.x,basePt.z).surface.transform;
+                float depth=Rand(7.9f,10.3f);var p=basePt+rad*.8f-Vector3.up*depth;
+                Place("sanctuary_escarpment_"+(i%2+1),owner,p,new Vector3(Rand(7.2f,9.2f),depth-.10f,4.1f),270-a*Mathf.Rad2Deg);
+                var edge=Ground(rad.x*30.1f,rad.z*30.1f,-2.35f);
+                float yaw=90-a*Mathf.Rad2Deg;
+                if(i%3==0){
+                    float h=Rand(6.3f,8.0f);
+                    for(int sign=-1;sign<=1;sign+=2)Place("hero_sanctuary_pier",owner,edge+tangent*sign*3.05f,new Vector3(1.45f,h,1.44f),yaw);
+                    Place("sanctuary_gothic_vault",owner,edge+Vector3.up*h,new Vector3(7.0f,4.1f,1.6f),yaw);
+                }else Place("sanctuary_cloister_"+(i%2+1),owner,edge,new Vector3(Rand(8.5f,10.3f),Rand(9.8f,13.0f),3.0f),yaw);
+                if(i%2==0)SanctuaryMist(owner,basePt+Vector3.up*.26f,5.0f);
             }
-            // A textured moon sits behind the sanctuary skyline. It is scenery,
-            // with no collider, and the actual material retains subtle lunar relief.
-            var moon=GameObject.CreatePrimitive(PrimitiveType.Sphere);moon.name="Textured moon above sanctuary";
-            moon.transform.SetParent(backdrop,false);moon.transform.position=new Vector3(-34,36,-108);moon.transform.localScale=Vector3.one*12.8f;
+            // Procedural crater texture on a real moon sphere, no overexposed
+            // plain white disc. Distant backdrop is intentionally nonphysical.
+            var moon=GameObject.CreatePrimitive(PrimitiveType.Sphere);moon.name="Crater-textured moon above sanctuary";
+            moon.transform.SetParent(backdrop,false);moon.transform.position=new Vector3(-30,44,-95);moon.transform.localScale=Vector3.one*16.3f;
             var mc=moon.GetComponent<Collider>();mc.enabled=false;UnityEngine.Object.DestroyImmediate(mc);
             var mr=moon.GetComponent<Renderer>();mr.sharedMaterial=art.Material("SanctuaryMoon");mr.shadowCastingMode=ShadowCastingMode.Off;
-            // A distant fractured cloister, layered below an inaccessible ruin skyline.
             var mountain=Mountain(save,"sanctuary_mountain",false);
-            for(int i=0;i<12;i++){
-                float a=i*Mathf.PI*2/12+.27f;float r=Rand(48,62);var p=new Vector3(Mathf.Cos(a)*r,-11,Mathf.Sin(a)*r);
-                var hill=MeshObject("Dark mountain behind the cloister",backdrop,p,mountain,new[]{"SanctuaryRecess","SanctuaryMasonry","SanctuaryRecess"},Rand(0,360),false);
-                hill.transform.localScale=new Vector3(Rand(12,21),Rand(16,26),Rand(13,21));
-                var q=p+Vector3.up*5;
-                Place("lib_kay_wall_arched",backdrop,q,new Vector3(Rand(7,10),Rand(7,13),2.0f),90-a*Mathf.Rad2Deg,Masonry);
-                Place("lib_kay_pillar_decorated",backdrop,q+new Vector3(4,0,1),new Vector3(1.9f,10.5f,1.8f),Rand(0,360),Masonry);
+            // Broken towers silhouette the ancient city; rugged hills are
+            // pushed into a secondary depth layer behind the architecture.
+            for(int i=0;i<14;i++){
+                float a=i*Mathf.PI*2/14+.28f;float r=Rand(47,64);
+                var p=new Vector3(Mathf.Cos(a)*r,Rand(-8,-2),Mathf.Sin(a)*r);
+                Place("sanctuary_cloister_"+(i%2+1),backdrop,p,new Vector3(Rand(11,16),Rand(15,22),Rand(4.5f,6.5f)),90-a*Mathf.Rad2Deg);
+            }
+            for(int i=0;i<9;i++){
+                float a=i*Mathf.PI*2/9+.13f;float r=Rand(76,102);var p=new Vector3(Mathf.Cos(a)*r,-14,Mathf.Sin(a)*r);
+                var hill=MeshObject("Remote slate escarpment",backdrop,p,mountain,new[]{"SanctuaryRock","SanctuaryMasonry","SanctuaryRecess"},Rand(0,360),false);
+                hill.transform.localScale=new Vector3(Rand(30,44),Rand(21,31),Rand(26,39));
             }
         }
         public void Build(Transform backdrop){if(spec.id=="glacier")Glacier(backdrop);else if(spec.id=="volcano")Volcano(backdrop);else Sanctuary(backdrop);}

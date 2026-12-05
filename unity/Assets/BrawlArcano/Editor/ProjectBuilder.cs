@@ -120,7 +120,7 @@ namespace BrawlArcano.EditorTools {
             result.logo=Load<Sprite>(Generated+"Brand/logo.png");result.skyPanorama=Load<Texture2D>(Generated+"Textures/sky_citadel.png");
             result.skyDay=Load<Texture2D>(Generated+"Textures/sky_day.png");result.skyRuins=Load<Texture2D>(Generated+"Textures/sky_ruins_clouds.png");result.skyForest=Load<Texture2D>(Generated+"Textures/sky_forest_canopy.png");
             result.skyNight=Load<Texture2D>(Generated+"Textures/sky_night.png");result.skyStorm=Load<Texture2D>(Generated+"Textures/sky_storm.png");
-            result.skyVolcano=Load<Texture2D>(Generated+"Textures/sky_volcanic_caldera.png");result.skySanctuary=Load<Texture2D>(Generated+"Textures/sky_extreme_sanctuary.png");
+            result.skyVolcano=Load<Texture2D>(Generated+"Textures/sky_volcanic_caldera.png");result.skySanctuary=Load<Texture2D>(Generated+"Textures/sky_sanctuary_moonlight.png");
             var materials=new List<MaterialEntry>();
             void Lit(string key,string tint,string map="",float metal=0,float smooth=.32f,float emission=0){
                 var m=MaterialAsset(key,"Universal Render Pipeline/Lit");var color=C(tint);
@@ -221,7 +221,7 @@ namespace BrawlArcano.EditorTools {
             LibraryLit("VolcanicMortar","volcanic_weathered","#82808e",.75f);LibraryLit("VolcanicAsh","volcanic_weathered","#aea0a2",.87f);
             Lit("VolcanicBronze","#d69c63","bronze",.61f,.43f);
             Lit("VolcanicBanner","#a84231","robe",0,.22f);materials.Last().material.SetFloat("_Cull",0);materials.Last().material.doubleSidedGI=true;EditorUtility.SetDirty(materials.Last().material);
-            var moon=MaterialAsset("SanctuaryMoon","Universal Render Pipeline/Unlit");moon.SetTexture("_BaseMap",Load<Texture2D>(Generated+"Textures/extreme_crust_albedo.png"));moon.SetColor("_BaseColor",new Color(2.2f,2.15f,2.55f));EditorUtility.SetDirty(moon);materials.Add(new MaterialEntry{key="SanctuaryMoon",material=moon});
+            var moon=MaterialAsset("SanctuaryMoon","Universal Render Pipeline/Unlit");moon.SetTexture("_BaseMap",Load<Texture2D>(Generated+"Textures/sanctuary_moon.png"));moon.SetColor("_BaseColor",new Color(1.40f,1.32f,1.54f));EditorUtility.SetDirty(moon);materials.Add(new MaterialEntry{key="SanctuaryMoon",material=moon});
             var smoke=MaterialAsset("VolcanicSmoke","BrawlArcano/VolcanicSmoke");smoke.SetColor("_BaseColor",Color.white);EditorUtility.SetDirty(smoke);materials.Add(new MaterialEntry{key="VolcanicSmoke",material=smoke});
             foreach(var v in new[]{("MoltenLava",1.0f,0f,.025f),("MoltenRim",1.42f,1f,0f),("MoltenCaldera",.25f,0f,.22f)}){
                 var lava=MaterialAsset(v.Item1,"BrawlArcano/MoltenLava");
@@ -230,8 +230,17 @@ namespace BrawlArcano.EditorTools {
                 lava.SetTexture("_RockMap",Load<Texture2D>(Generated+"Textures/extreme_crust_albedo.png"));
                 lava.SetFloat("_Scale",v.Item2);lava.SetFloat("_Rim",v.Item3);lava.SetFloat("_Cooling",v.Item4);EditorUtility.SetDirty(lava);materials.Add(new MaterialEntry{key=v.Item1,material=lava});
             }
-            LibraryLit("SanctuaryPaving","sanctuary_paving","#d3c1d9",.90f);LibraryLit("SanctuaryPavingWarm","sanctuary_paving","#d2b7b7",.80f);
-            LibraryLit("SanctuaryMasonry","sanctuary_ashlar","#cfc2df",.80f);LibraryLit("SanctuaryTrim","sanctuary_ashlar","#ead9ed",.68f);LibraryLit("SanctuaryRecess","sanctuary_recess","#91829d",.82f);
+            LibraryLit("SanctuaryPaving","sanctuary_weathered","#d9d2e5",.88f);
+            LibraryLit("SanctuaryPavingWarm","sanctuary_weathered","#ebd5c9",.81f);
+            LibraryLit("SanctuaryMasonry","sanctuary_weathered","#c7c1d7",.86f);
+            LibraryLit("SanctuaryTrim","sanctuary_weathered","#ecd3b8",.78f);
+            LibraryLit("SanctuaryRecess","sanctuary_weathered","#858294",.85f);
+            LibraryLit("SanctuaryRock","sanctuary_weathered","#9291ad",.93f);
+            Lit("SanctuaryBronze","#d7aa6a","bronze",.62f,.43f);
+            Lit("SanctuaryBanner","#88354d","robe",0,.26f);materials.Last().material.SetFloat("_Cull",0);materials.Last().material.doubleSidedGI=true;EditorUtility.SetDirty(materials.Last().material);
+            Lit("SanctuaryPortalCrystal","#a84aff","",.09f,.68f,1.55f);
+            Lit("SanctuaryEmber","#ff982d","",.05f,.47f,1.4f);
+            var mist=MaterialAsset("SanctuaryMist","BrawlArcano/VolcanicSmoke");mist.SetColor("_BaseColor",Color.white);EditorUtility.SetDirty(mist);materials.Add(new MaterialEntry{key="SanctuaryMist",material=mist});
             Lit("TempleRuneIce","#67d9ff","",.07f,.58f,2.6f);Lit("TempleRuneFire","#ff8b37","",.06f,.63f,2.8f);Lit("TempleRuneVoid","#bf6bff","",.08f,.63f,2.6f);
             Lit("TrapRune","#d19cff","",.13f,.62f,.85f);Lit("TrapCore","#d19cff","",.11f,.73f,1.15f);
             Lit("Sandstone","#dcd4d4","sandstone");Lit("StoneLight","#faefe3","sandstone");Lit("StoneDark","#abadb8","sandstone");

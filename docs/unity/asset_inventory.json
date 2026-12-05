@@ -4578,6 +4578,488 @@
       ]
     },
     {
+      "source": "tools/unity_pipeline/sanctuary_production.py",
+      "source_sha256": "3d4b2ae4884ebc999dfd328f8573129bad1b805ba374ae7b3e4e95fbd0fccc23",
+      "output": "Models/hero_sanctuary_gateway.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original gothic sanctuary, eight elemental obelisks, carved physical brazier and cloister geometry; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 21464,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "SanctuaryBanner",
+        "SanctuaryBronze",
+        "SanctuaryMasonry",
+        "SanctuaryPortalCrystal",
+        "SanctuaryRecess",
+        "SanctuaryTrim",
+        "TempleRuneVoid"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/sanctuary_production.py",
+      "source_sha256": "3d4b2ae4884ebc999dfd328f8573129bad1b805ba374ae7b3e4e95fbd0fccc23",
+      "output": "Models/hero_sanctuary_pier.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original gothic sanctuary, eight elemental obelisks, carved physical brazier and cloister geometry; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 1508,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "SanctuaryBronze",
+        "SanctuaryMasonry",
+        "SanctuaryRecess",
+        "SanctuaryTrim",
+        "TempleRuneVoid"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/sanctuary_production.py",
+      "source_sha256": "3d4b2ae4884ebc999dfd328f8573129bad1b805ba374ae7b3e4e95fbd0fccc23",
+      "output": "Models/hero_sanctuary_brazier.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original gothic sanctuary, eight elemental obelisks, carved physical brazier and cloister geometry; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 472,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "SanctuaryBronze",
+        "SanctuaryEmber",
+        "SanctuaryMasonry",
+        "SanctuaryRecess",
+        "SanctuaryTrim"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/sanctuary_production.py",
+      "source_sha256": "3d4b2ae4884ebc999dfd328f8573129bad1b805ba374ae7b3e4e95fbd0fccc23",
+      "output": "Models/sanctuary_gothic_vault.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original gothic sanctuary, eight elemental obelisks, carved physical brazier and cloister geometry; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 2098,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "SanctuaryBanner",
+        "SanctuaryBronze",
+        "SanctuaryMasonry",
+        "SanctuaryTrim",
+        "TempleRuneVoid"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/sanctuary_production.py",
+      "source_sha256": "3d4b2ae4884ebc999dfd328f8573129bad1b805ba374ae7b3e4e95fbd0fccc23",
+      "output": "Models/hero_sanctuary_obelisk_0.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original gothic sanctuary, eight elemental obelisks, carved physical brazier and cloister geometry; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 1240,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "SanctuaryBronze",
+        "SanctuaryMasonry",
+        "SanctuaryRecess",
+        "SanctuaryTrim",
+        "TrapCore",
+        "TrapRune"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/sanctuary_production.py",
+      "source_sha256": "3d4b2ae4884ebc999dfd328f8573129bad1b805ba374ae7b3e4e95fbd0fccc23",
+      "output": "Models/hero_sanctuary_obelisk_1.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original gothic sanctuary, eight elemental obelisks, carved physical brazier and cloister geometry; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 1224,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "SanctuaryBronze",
+        "SanctuaryMasonry",
+        "SanctuaryRecess",
+        "SanctuaryTrim",
+        "TrapCore",
+        "TrapRune"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/sanctuary_production.py",
+      "source_sha256": "3d4b2ae4884ebc999dfd328f8573129bad1b805ba374ae7b3e4e95fbd0fccc23",
+      "output": "Models/hero_sanctuary_obelisk_2.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original gothic sanctuary, eight elemental obelisks, carved physical brazier and cloister geometry; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 1160,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "SanctuaryBronze",
+        "SanctuaryMasonry",
+        "SanctuaryRecess",
+        "SanctuaryTrim",
+        "TrapCore",
+        "TrapRune"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/sanctuary_production.py",
+      "source_sha256": "3d4b2ae4884ebc999dfd328f8573129bad1b805ba374ae7b3e4e95fbd0fccc23",
+      "output": "Models/hero_sanctuary_obelisk_3.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original gothic sanctuary, eight elemental obelisks, carved physical brazier and cloister geometry; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 1224,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "SanctuaryBronze",
+        "SanctuaryMasonry",
+        "SanctuaryRecess",
+        "SanctuaryTrim",
+        "TrapCore",
+        "TrapRune"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/sanctuary_production.py",
+      "source_sha256": "3d4b2ae4884ebc999dfd328f8573129bad1b805ba374ae7b3e4e95fbd0fccc23",
+      "output": "Models/hero_sanctuary_obelisk_4.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original gothic sanctuary, eight elemental obelisks, carved physical brazier and cloister geometry; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 1240,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "SanctuaryBronze",
+        "SanctuaryMasonry",
+        "SanctuaryRecess",
+        "SanctuaryTrim",
+        "TrapCore",
+        "TrapRune"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/sanctuary_production.py",
+      "source_sha256": "3d4b2ae4884ebc999dfd328f8573129bad1b805ba374ae7b3e4e95fbd0fccc23",
+      "output": "Models/hero_sanctuary_obelisk_5.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original gothic sanctuary, eight elemental obelisks, carved physical brazier and cloister geometry; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 1640,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "SanctuaryBronze",
+        "SanctuaryMasonry",
+        "SanctuaryRecess",
+        "SanctuaryTrim",
+        "TrapCore",
+        "TrapRune"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/sanctuary_production.py",
+      "source_sha256": "3d4b2ae4884ebc999dfd328f8573129bad1b805ba374ae7b3e4e95fbd0fccc23",
+      "output": "Models/hero_sanctuary_obelisk_6.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original gothic sanctuary, eight elemental obelisks, carved physical brazier and cloister geometry; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 1304,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "SanctuaryBronze",
+        "SanctuaryMasonry",
+        "SanctuaryRecess",
+        "SanctuaryTrim",
+        "TrapCore",
+        "TrapRune"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/sanctuary_production.py",
+      "source_sha256": "3d4b2ae4884ebc999dfd328f8573129bad1b805ba374ae7b3e4e95fbd0fccc23",
+      "output": "Models/hero_sanctuary_obelisk_7.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original gothic sanctuary, eight elemental obelisks, carved physical brazier and cloister geometry; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 2352,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "SanctuaryBronze",
+        "SanctuaryMasonry",
+        "SanctuaryRecess",
+        "SanctuaryTrim",
+        "TrapCore",
+        "TrapRune"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/sanctuary_production.py",
+      "source_sha256": "3d4b2ae4884ebc999dfd328f8573129bad1b805ba374ae7b3e4e95fbd0fccc23",
+      "output": "Models/sanctuary_cloister_1.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original gothic sanctuary, eight elemental obelisks, carved physical brazier and cloister geometry; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 2456,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "SanctuaryMasonry",
+        "SanctuaryRecess",
+        "SanctuaryTrim"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/sanctuary_production.py",
+      "source_sha256": "3d4b2ae4884ebc999dfd328f8573129bad1b805ba374ae7b3e4e95fbd0fccc23",
+      "output": "Models/sanctuary_cloister_2.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original gothic sanctuary, eight elemental obelisks, carved physical brazier and cloister geometry; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 2396,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "SanctuaryMasonry",
+        "SanctuaryRecess",
+        "SanctuaryTrim"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/sanctuary_production.py",
+      "source_sha256": "3d4b2ae4884ebc999dfd328f8573129bad1b805ba374ae7b3e4e95fbd0fccc23",
+      "output": "Models/sanctuary_escarpment_1.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original gothic sanctuary, eight elemental obelisks, carved physical brazier and cloister geometry; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 512,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "SanctuaryRecess",
+        "SanctuaryRock"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/sanctuary_production.py",
+      "source_sha256": "3d4b2ae4884ebc999dfd328f8573129bad1b805ba374ae7b3e4e95fbd0fccc23",
+      "output": "Models/sanctuary_escarpment_2.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original gothic sanctuary, eight elemental obelisks, carved physical brazier and cloister geometry; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 512,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "SanctuaryRecess",
+        "SanctuaryRock"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/sanctuary_material.py",
+      "source_sha256": "ceb0bea6d33fbf19e22ab3f7374ab32cfda12eeb98b3dd71c25e5d3c4fbf25b4",
+      "output": "Textures/sanctuary_weathered_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Original twilight slate PBR, crater lunar texture and moonlit cloud panorama",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sanctuary_paving_albedo.png",
+          "sha256": "f705b0860d239e83ca4259144b2e9262b5b38eca6143d94687fdcc8ad92ef6cd"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sanctuary_ashlar_albedo.png",
+          "sha256": "a3c675116a82be909e2787e82c03ee7dea5daa3f122f35d47940b011be16fff0"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_face_albedo.png",
+          "sha256": "73fdd7887df4a3d64cb710ecd3150ce54408582fb4a67855fc40d12a3231831b"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sanctuary_paving_normal.png",
+          "sha256": "342e6e0483857c6def7e21afeab905afc278db724e4ad8c93cd8bd8a9469d75b"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_face_normal.png",
+          "sha256": "9ed9c09bf4c1094c2055dcfc6fc041300980fe732d02dc660257d4bf1ece5f62"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sanctuary_paving_occlusion.png",
+          "sha256": "45d9dce681bca859cd7c2584bd0985da7524812d9824e71e6ed41192a69b2b12"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/sanctuary_material.py",
+      "source_sha256": "ceb0bea6d33fbf19e22ab3f7374ab32cfda12eeb98b3dd71c25e5d3c4fbf25b4",
+      "output": "Textures/sanctuary_weathered_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Original twilight slate PBR, crater lunar texture and moonlit cloud panorama",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sanctuary_paving_albedo.png",
+          "sha256": "f705b0860d239e83ca4259144b2e9262b5b38eca6143d94687fdcc8ad92ef6cd"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sanctuary_ashlar_albedo.png",
+          "sha256": "a3c675116a82be909e2787e82c03ee7dea5daa3f122f35d47940b011be16fff0"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_face_albedo.png",
+          "sha256": "73fdd7887df4a3d64cb710ecd3150ce54408582fb4a67855fc40d12a3231831b"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sanctuary_paving_normal.png",
+          "sha256": "342e6e0483857c6def7e21afeab905afc278db724e4ad8c93cd8bd8a9469d75b"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_face_normal.png",
+          "sha256": "9ed9c09bf4c1094c2055dcfc6fc041300980fe732d02dc660257d4bf1ece5f62"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sanctuary_paving_occlusion.png",
+          "sha256": "45d9dce681bca859cd7c2584bd0985da7524812d9824e71e6ed41192a69b2b12"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/sanctuary_material.py",
+      "source_sha256": "ceb0bea6d33fbf19e22ab3f7374ab32cfda12eeb98b3dd71c25e5d3c4fbf25b4",
+      "output": "Textures/sanctuary_weathered_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Original twilight slate PBR, crater lunar texture and moonlit cloud panorama",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sanctuary_paving_albedo.png",
+          "sha256": "f705b0860d239e83ca4259144b2e9262b5b38eca6143d94687fdcc8ad92ef6cd"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sanctuary_ashlar_albedo.png",
+          "sha256": "a3c675116a82be909e2787e82c03ee7dea5daa3f122f35d47940b011be16fff0"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_face_albedo.png",
+          "sha256": "73fdd7887df4a3d64cb710ecd3150ce54408582fb4a67855fc40d12a3231831b"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sanctuary_paving_normal.png",
+          "sha256": "342e6e0483857c6def7e21afeab905afc278db724e4ad8c93cd8bd8a9469d75b"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_face_normal.png",
+          "sha256": "9ed9c09bf4c1094c2055dcfc6fc041300980fe732d02dc660257d4bf1ece5f62"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sanctuary_paving_occlusion.png",
+          "sha256": "45d9dce681bca859cd7c2584bd0985da7524812d9824e71e6ed41192a69b2b12"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/sanctuary_material.py",
+      "source_sha256": "ceb0bea6d33fbf19e22ab3f7374ab32cfda12eeb98b3dd71c25e5d3c4fbf25b4",
+      "output": "Textures/sanctuary_weathered_occlusion.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Original twilight slate PBR, crater lunar texture and moonlit cloud panorama",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sanctuary_paving_albedo.png",
+          "sha256": "f705b0860d239e83ca4259144b2e9262b5b38eca6143d94687fdcc8ad92ef6cd"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sanctuary_ashlar_albedo.png",
+          "sha256": "a3c675116a82be909e2787e82c03ee7dea5daa3f122f35d47940b011be16fff0"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_face_albedo.png",
+          "sha256": "73fdd7887df4a3d64cb710ecd3150ce54408582fb4a67855fc40d12a3231831b"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sanctuary_paving_normal.png",
+          "sha256": "342e6e0483857c6def7e21afeab905afc278db724e4ad8c93cd8bd8a9469d75b"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_face_normal.png",
+          "sha256": "9ed9c09bf4c1094c2055dcfc6fc041300980fe732d02dc660257d4bf1ece5f62"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sanctuary_paving_occlusion.png",
+          "sha256": "45d9dce681bca859cd7c2584bd0985da7524812d9824e71e6ed41192a69b2b12"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/sanctuary_material.py",
+      "source_sha256": "ceb0bea6d33fbf19e22ab3f7374ab32cfda12eeb98b3dd71c25e5d3c4fbf25b4",
+      "output": "Textures/sanctuary_moon.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Original twilight slate PBR, crater lunar texture and moonlit cloud panorama",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_crust_albedo.png",
+          "sha256": "70b82fb2b1e430bf08817fb657d87035dd27082748e7b34f3bcc857d19d2a191"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/sanctuary_material.py",
+      "source_sha256": "ceb0bea6d33fbf19e22ab3f7374ab32cfda12eeb98b3dd71c25e5d3c4fbf25b4",
+      "output": "Textures/sky_sanctuary_moonlight.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Original twilight slate PBR, crater lunar texture and moonlit cloud panorama",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sky_extreme_sanctuary.png",
+          "sha256": "2243c03629d65b05039fc96dfd1b4f72c61b121cc33e1743740576c15c206c08"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/sky_citadel.png",
+          "sha256": "02b8977759b99102be8a9b7f766f77680be55e7c6148d96564c9dc93275f4eb4"
+        }
+      ]
+    },
+    {
       "source": "tools/unity_pipeline/spell_mesh_assets.py",
       "source_sha256": "aafe8b9752f2ad11aaacda39aa7d7a1eff0b9a4efdb3364930301276037587fb",
       "output": "Models/fx_ice_wall.fbx",

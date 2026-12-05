@@ -220,6 +220,24 @@ def prepare():
                 "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project with CC0 inputs" if inputs else "LicenseRef-Original-Project",
                 "origin":"Original limestone PBR, periodic cloud density field and sunlit sky panorama",
                 "original_project_dependencies":[{"source":f.relative_to(ROOT).as_posix(),"sha256":sha(f)} for f in inputs]})
+        sanctuary=ROOT/"tools/unity_pipeline/sanctuary_production.py"
+        checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",sanctuary,"--",stage/"Models",REVIEW/"sanctuary-production.json"],stdout=(REVIEW/"sanctuary-production.log").open("w"),stderr=subprocess.STDOUT)
+        for row in read(REVIEW/"sanctuary-production.json"):
+            dst="Models/"+row["output"]
+            records.append({"source":sanctuary.relative_to(ROOT).as_posix(),"source_sha256":sha(sanctuary),
+                "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project",
+                "origin":"Original gothic sanctuary, eight elemental obelisks, carved physical brazier and cloister geometry; Blender roundtrip",
+                "concept_sha256":sha(ROOT/"docs/reference/six-arena-mood-sheet.png"),**{k:v for k,v in row.items() if k!="output"}})
+        sanctuary_material=ROOT/"tools/unity_pipeline/sanctuary_material.py"
+        checkrun([sys.executable,sanctuary_material,stage/"Textures"])
+        sanctuary_sources=[glacier_lib/(key+".png") for key in ("sanctuary_paving_albedo","sanctuary_ashlar_albedo","extreme_face_albedo","sanctuary_paving_normal","extreme_face_normal","sanctuary_paving_occlusion")]
+        for key in ("sanctuary_weathered_albedo","sanctuary_weathered_normal","sanctuary_weathered_metallicsmooth","sanctuary_weathered_occlusion","sanctuary_moon","sky_sanctuary_moonlight"):
+            dst="Textures/"+key+".png"
+            inputs=sanctuary_sources if key.startswith("sanctuary_weathered") else [glacier_lib/"extreme_crust_albedo.png"] if key=="sanctuary_moon" else [glacier_lib/"sky_extreme_sanctuary.png",base/"textures/sky_citadel.png"]
+            records.append({"source":sanctuary_material.relative_to(ROOT).as_posix(),"source_sha256":sha(sanctuary_material),
+                "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project with CC0 inputs",
+                "origin":"Original twilight slate PBR, crater lunar texture and moonlit cloud panorama",
+                "original_project_dependencies":[{"source":f.relative_to(ROOT).as_posix(),"sha256":sha(f)} for f in inputs]})
         spell_meshes=ROOT/"tools/unity_pipeline/spell_mesh_assets.py"
         checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",spell_meshes,"--",stage/"Models",REVIEW/"spell-meshes.json"],stdout=(REVIEW/"spell-meshes.log").open("w"),stderr=subprocess.STDOUT)
         for row in read(REVIEW/"spell-meshes.json"):

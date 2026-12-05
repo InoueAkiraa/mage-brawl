@@ -68,7 +68,10 @@ namespace BrawlArcano.World {
                     biome=="volcano"&&spec.kind=="volcano_portal"?"hero_volcano_gateway":
                     biome=="volcano"&&spec.kind=="column"?"hero_volcano_ward":
                     biome=="volcano"&&spec.kind=="basalt"?"hero_volcano_column":
-                    biome=="traps"&&spec.kind=="obelisk"?"hero_obelisk":citadel&&spec.kind=="tower"?"hero_observatory":citadel&&spec.kind=="astral_buttress"?"hero_buttress":citadel&&spec.kind=="statue"?(Mathf.Abs(spec.x)>1?"hero_guardian_astrolabe":"hero_guardian_crystal"):art.Model("damage_"+spec.kind)?"damage_"+spec.kind:
+                    biome=="traps"&&spec.kind=="sanctuary_portal"?"hero_sanctuary_gateway":
+                    biome=="traps"&&spec.kind=="column"?"hero_sanctuary_pier":
+                    biome=="traps"&&spec.kind=="sanctuary_brazier"?"hero_sanctuary_brazier":
+                    biome=="traps"&&spec.kind=="obelisk"?"hero_sanctuary_obelisk_"+spec.id.Substring(1):citadel&&spec.kind=="tower"?"hero_observatory":citadel&&spec.kind=="astral_buttress"?"hero_buttress":citadel&&spec.kind=="statue"?(Mathf.Abs(spec.x)>1?"hero_guardian_astrolabe":"hero_guardian_crystal"):art.Model("damage_"+spec.kind)?"damage_"+spec.kind:
                     biome!=""&&biome!="island"&&spec.kind=="wall"?"damage_wing_wall":spec.kind;
                 if(forestTree){
                     // Root pivot is at the base of the actual trunk; retain the broader overhead crown.
@@ -172,6 +175,7 @@ namespace BrawlArcano.World {
             }
             if(sky||glacier)arena.terrain=platformTiles.ToArray();
             if(sky)arena.terraces=SkyTerrace.Create(art,floorRoot.transform,saveTerrain);
+            if(traps)arena.terraces=SanctuaryStairs.Create(art,arena.terrain,saveTerrain);
             foreach(var s in spec.structures){
                 var placed=s;
                 if(spec.id=="island"){
@@ -180,7 +184,7 @@ namespace BrawlArcano.World {
                 }
                 if(forest||sky||glacier||volcano||traps){
                     placed=JsonUtility.FromJson<StructureSpec>(JsonUtility.ToJson(s));
-                    if(!sky)placed.y+=CitadelTerrain.SurfaceHeight(spec,s.x,s.z)-.04f;
+                    if(!sky){placed.y+=CitadelTerrain.SurfaceHeight(spec,s.x,s.z)-.04f;if(traps&&s.id=="traps_sanctuary")placed.y=SanctuaryStairs.Top-.035f;}
                     else{
                         // The canonical sky layout has some cover on overhanging ledges.
                         // Fit its foundation height to the closest static platform, not a moving bridge.

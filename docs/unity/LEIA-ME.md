@@ -11,7 +11,8 @@
 - Templo Vulcânico: templo monumental, dois arcos com sustentação física, basalto estratificado, lava fluida com crosta e borda recortada, cratera e correntes eruptivas; nove perigos e quatro spawns canônicos intactos.
 - Floresta Arcana: dois carvalhos ancestrais com estágios, ruína aberta e relíquia, solo/folhas/musgo, luz filtrada e árvores CC0 reduzidas/agrupadas.
 - Ruínas no Céu: calcário estratificado e portais, degraus físicos do núcleo, cascatas e nuvens em camadas; as quatro plataformas móveis continuam reais.
-- Asset pipeline automatizado: 43 GLBs convertidos para FBX com Blender, 8 derivados de alvenaria e 2 módulos arquitetônicos inéditos em quatro estágios, 1 selo procedural, 485 entradas validadas (200 modelos; 88 adaptados de bibliotecas CC0), PBR, arte e áudio próprios.
+- Santuário das Armadilhas: fachada gótica, degraus ligados ao piso, braseiros físicos, oito obeliscos próprios e sinais de carga/raio/mira específicos.
+- Asset pipeline automatizado: 43 GLBs convertidos para FBX com Blender, 8 derivados de alvenaria e 2 módulos arquitetônicos inéditos em quatro estágios, 1 selo procedural, 507 entradas validadas (216 modelos; 88 adaptados de bibliotecas CC0), PBR, arte e áudio próprios.
 - Unity Editor, Hub, CLI e Pipeline/MCP oficiais instalados/configurados na nuvem, sem serviços pagos. Unity Personal ativada com autorização do usuário; Builder, testes nativos, player Linux e capturas gráficas executados de verdade.
 - Cidadela monumental: 53 coberturas (37 canônicas + 16 da expansão local Unity), guardiões com duas poses originais, quatro contrafortes, 20 blocos geológicos com raízes e runas, 10 ilhas distantes não jogáveis, cajado esculpido e material de cristal. 120 setores de terreno variável procedurais, quatro degraus reais e 228 colocações de biblioteca adaptada, colapso físico, muralhas/portais, danos graduais, VFX elementais, material CC0 adaptado e pranchas de direção artística. Observatório autoral em quatro grupos de dano, coroa cristalina emissiva, cantaria PBR e quatro compassos integrados ao terreno.
 
@@ -29,6 +30,7 @@
 - [Templo Vulcânico: segunda produção de cantaria, magma, colunatas e caldeira](VOLCANO_PRODUCTION.md)
 - [Floresta Arcana: carvalhos, ruínas e vegetação otimizada](FOREST_PRODUCTION.md)
 - [Ruínas no Céu: calcário, degraus, cascatas e nuvens](SKY_PRODUCTION.md)
+- [Santuário das Armadilhas: arquitetura e avisos dos oito elementos](SANCTUARY_PRODUCTION.md)
 - [Critérios de fidelidade para os seis mapas](FIDELITY_TARGETS.md)
 - [Relatório de testes, capturas Blender, Unity e limitações](VALIDATION.md)
 - [Inventário de assets e proveniência](asset_inventory.json)

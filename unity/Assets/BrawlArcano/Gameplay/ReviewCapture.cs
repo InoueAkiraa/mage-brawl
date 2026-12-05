@@ -10,28 +10,30 @@ namespace BrawlArcano.Gameplay {
     public sealed class ReviewCapture:MonoBehaviour {
         [Serializable] sealed class Report{public string mode,arena,renderer,device;public int width,height,frames;public float medianMs,p90Ms,p99Ms;public string screenshot;}
         [Serializable] sealed class ElementReview{public string renderer;public string[] confirmed;public string[] screenshots;}
-        [Serializable] sealed class TrapReview{public string arena,renderer,spell;public bool charged,neutralImpact;public string[] screenshots;}
-        IEnumerator CaptureTrap(TrainingSession s,string path){
+        [Serializable] sealed class TrapReview{public string arena,renderer,spell,trapId;public bool charged,neutralImpact;public string[] screenshots;}
+        IEnumerator CaptureTrap(TrainingSession s,string path,string trapId){
             s.ReviewControlled=true;s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);s.hud.gameObject.SetActive(false);
             s.cameraRig.ClearActor();yield return new WaitForFixedUpdate();
-            var trap=s.Arena.structures.First(t=>t.spec.id=="s4");var view=trap.GetComponent<BrawlArcano.World.TrapObeliskView>();
+            var def=s.Arena.Spec.traps.FirstOrDefault(t=>t.id==trapId);
+            if(def==null){Debug.LogError("Unknown trap review "+trapId);Application.Quit(4);yield break;}
+            var trap=s.Arena.structures.First(t=>t.spec.id==trapId);var view=trap.GetComponent<BrawlArcano.World.TrapObeliskView>();
             var p=trap.transform.position+Vector3.right*2.7f;
             if(!s.Arena.TryFloor(p.x,p.z,s.Clock,out var y)){Application.Quit(4);yield break;}
             s.Local.Respawn(new Vector3(p.x,y+.12f,p.z));Physics.SyncTransforms();
             s.cameraRig.transform.position=trap.transform.position+new Vector3(5.9f,3.2f,4.2f);
             s.cameraRig.transform.LookAt(trap.transform.position+Vector3.up*1.35f);
-            bool neutral=false;s.Magic.ImpactConfirmed+=(a,point,id)=>{if(!a&&id=="ice_nova")neutral=true;};
+            bool neutral=false;s.Magic.ImpactConfirmed+=(a,point,id)=>{if(!a&&id==def.spell)neutral=true;};
             float deadline=Time.realtimeSinceStartup+25;
             while((!view.Armed||view.Charge<.18f)&&Time.realtimeSinceStartup<deadline)yield return null;
             if(!view.Armed){Debug.LogError("Trap review never armed");Application.Quit(5);yield break;}
             yield return new WaitForEndOfFrame();ScreenCapture.CaptureScreenshot(path);
             for(int i=0;i<120&&!File.Exists(path);i++)yield return null;
             while(!neutral&&Time.realtimeSinceStartup<deadline)yield return null;
-            if(!neutral){Debug.LogError("Trap review never confirmed neutral ice nova");Application.Quit(6);yield break;}
+            if(!neutral){Debug.LogError("Trap review never confirmed neutral spell");Application.Quit(6);yield break;}
             string impact=Path.Combine(Path.GetDirectoryName(path),Path.GetFileNameWithoutExtension(path)+"-impact.png");
             yield return new WaitForEndOfFrame();ScreenCapture.CaptureScreenshot(impact);
             for(int i=0;i<120&&!File.Exists(impact);i++)yield return null;
-            var report=new TrapReview{arena=s.ArenaId,renderer=SystemInfo.graphicsDeviceName,spell="ice_nova",charged=true,neutralImpact=neutral,screenshots=new[]{path,impact}};
+            var report=new TrapReview{arena=s.ArenaId,renderer=SystemInfo.graphicsDeviceName,spell=def.spell,trapId=trapId,charged=true,neutralImpact=neutral,screenshots=new[]{path,impact}};
             File.WriteAllText(Path.ChangeExtension(path,"json"),JsonUtility.ToJson(report,true));Debug.Log("BRAWL TRAP REVIEW "+JsonUtility.ToJson(report));Application.Quit(File.Exists(path)&&File.Exists(impact)?0:3);
         }
         IEnumerator CaptureElements(TrainingSession s,string path){
@@ -178,13 +180,16 @@ namespace BrawlArcano.Gameplay {
             if(s.ArenaId!="island"&&(mode=="elements"||mode=="spellbook"||mode=="rituals"||mode=="destruction"||mode.StartsWith("impact-",StringComparison.Ordinal))){Debug.LogError("This review requires --arena=island");Application.Quit(6);yield break;}
             if(mode=="trap"){
                 if(s.ArenaId!="traps"){Debug.LogError("Trap review requires --arena=traps");Application.Quit(6);yield break;}
-                yield return CaptureTrap(s,path);yield break;
+                var trapArg=args.FirstOrDefault(a=>a.StartsWith("--trap-id=",StringComparison.Ordinal));
+                yield return CaptureTrap(s,path,trapArg==null?"s4":trapArg.Substring(10));yield break;
             }
             if(mode=="spellbook"){yield return CaptureSpellbook(s,path);yield break;}
             if(mode=="rituals"){yield return CaptureRituals(s,path);yield break;}
             if(mode=="elements"){yield return CaptureElements(s,path);yield break;}
             bool impactMode=mode.StartsWith("impact-",StringComparison.Ordinal);
             bool composition=mode=="composition"||mode=="ground-detail";
+            bool sanctuaryReview=mode=="traps-approach"||mode=="traps-obelisk"||mode=="traps-break";
+            if(sanctuaryReview&&s.ArenaId!="traps"){Debug.LogError("Sanctuary review requires --arena=traps");Application.Quit(6);yield break;}
             bool skyReview=mode=="sky-crossing"||mode=="sky-edge"||mode=="sky-break";
             if(skyReview&&s.ArenaId!="sky"){Debug.LogError("Sky review requires --arena=sky");Application.Quit(6);yield break;}
             bool forestReview=mode=="forest-court"||mode=="forest-oak"||mode=="forest-break";
@@ -194,8 +199,8 @@ namespace BrawlArcano.Gameplay {
             bool glacierReview=mode=="glacier-edge"||mode=="glacier-bridge"||mode=="glacier-break";
             if(glacierReview&&s.ArenaId!="glacier"){Debug.LogError("Glacier review requires --arena=glacier");Application.Quit(6);yield break;}
             if((composition||mode=="edge"||mode=="edge-glyph")&&s.ArenaId!="island"){Debug.LogError("Citadel composition review requires --arena=island");Application.Quit(6);yield break;}
-            bool arenaMode=mode=="overview"||mode=="destruction"||mode=="edge"||mode=="edge-glyph"||mode=="glacier-edge"||mode=="glacier-break"||mode=="volcano-edge"||mode=="volcano-break"||mode=="forest-break"||mode=="sky-edge"||mode=="sky-break";
-            if(mode=="combat"||mode=="reference"||composition||glacierReview||volcanoReview||forestReview||skyReview||impactMode||mode=="destruction"||mode=="edge"||mode=="edge-glyph"){
+            bool arenaMode=mode=="overview"||mode=="destruction"||mode=="edge"||mode=="edge-glyph"||mode=="glacier-edge"||mode=="glacier-break"||mode=="volcano-edge"||mode=="volcano-break"||mode=="forest-break"||mode=="sky-edge"||mode=="sky-break"||mode=="traps-break";
+            if(mode=="combat"||mode=="reference"||composition||glacierReview||volcanoReview||forestReview||skyReview||sanctuaryReview||impactMode||mode=="destruction"||mode=="edge"||mode=="edge-glyph"){
                 s.ReviewControlled=true;s.Begin(s.catalog.presets[0].spells,s.catalog.presets[0].ultimate);
                 s.cameraRig.LookAt(new Vector3(0,1.9f,0));
                 if(mode=="reference"){
@@ -206,8 +211,14 @@ namespace BrawlArcano.Gameplay {
                     s.Local.Respawn(feet);
                     s.cameraRig.LookAt(s.ArenaId=="forest"?new Vector3(0f,4.1f,-12):s.ArenaId=="sky"?new Vector3(-16,3.5f,0):
                         s.ArenaId=="glacier"?new Vector3(-6.2f,3.6f,0):s.ArenaId=="volcano"?new Vector3(0,5.2f,-19.5f):
-                        s.ArenaId=="traps"?new Vector3(0,4.1f,-23.0f):new Vector3(0,s.ArenaId=="island"?4.2f:2.5f,0));
+                        s.ArenaId=="traps"?new Vector3(0,5.0f,-23.0f):new Vector3(0,s.ArenaId=="island"?4.2f:2.5f,0));
                     s.hud.gameObject.SetActive(false);
+                }
+                if(mode=="traps-approach"||mode=="traps-obelisk"){
+                    var feet=mode=="traps-approach"?new Vector3(2.9f,0,-15.1f):new Vector3(-11.5f,0,-6.12f);
+                    if(!s.Arena.TryFloor(feet.x,feet.z,s.Clock,out var y)){Application.Quit(4);yield break;}
+                    feet.y=y+.15f;s.Local.Respawn(feet);
+                    s.cameraRig.LookAt(mode=="traps-approach"?new Vector3(0,5.1f,-24.9f):new Vector3(-14.78f,1.48f,-6.12f));s.hud.gameObject.SetActive(false);
                 }
                 if(mode=="sky-crossing"){
                     var feet=new Vector3(23.0f,0,2.1f);
@@ -247,6 +258,10 @@ namespace BrawlArcano.Gameplay {
                 if(mode=="edge"){
                     s.cameraRig.transform.position=new Vector3(43,5.1f,22);
                     s.cameraRig.transform.LookAt(new Vector3(25,-1.3f,10));
+                }
+                if(mode=="traps-break"){
+                    s.cameraRig.transform.position=new Vector3(21,16,-1);
+                    s.cameraRig.transform.LookAt(new Vector3(4,-.9f,-18));
                 }
                 if(mode=="sky-edge"){
                     s.cameraRig.transform.position=new Vector3(14.5f,4.8f,15.5f);
@@ -294,6 +309,14 @@ namespace BrawlArcano.Gameplay {
                 s.Magic.DamageTerrain(tile,180,fire,s.Local,s.Clock,new Vector3(center.x,0,center.y));
                 var target=s.Arena.structures[0];s.Magic.DamageStructure(target,target.Hp*.65f,fire,s.Local,s.Clock);
                 s.cameraRig.transform.position=new Vector3(26,17,25);s.cameraRig.transform.LookAt(new Vector3(8,-.7f,5));
+            }
+            if(mode=="traps-break"){
+                var fire=s.catalog.Spell("fire");var pier=s.Arena.structures.Single(st=>st.spec.id=="traps_outer_r");
+                var brazier=s.Arena.structures.Single(st=>st.spec.id=="traps_brazier_1");
+                s.Magic.DamageStructure(pier,pier.Hp*.65f,fire,s.Local,s.Clock);
+                s.Magic.DamageStructure(brazier,brazier.Hp*.66f,fire,s.Local,s.Clock);
+                var tile=s.Arena.terrain.Where(t=>!t.reinforced).OrderBy(t=>Vector2.Distance(t.WorldCenter,new Vector2(9.4f,-17.4f))).First();
+                var p=tile.WorldCenter;s.Magic.DamageTerrain(tile,200,fire,s.Local,s.Clock,new Vector3(p.x,0,p.y));
             }
             if(mode=="sky-break"){
                 var mover=s.Arena.platforms[0];mover.Sample(3.0f);Physics.SyncTransforms();

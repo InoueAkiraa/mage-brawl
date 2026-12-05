@@ -25,8 +25,21 @@ def main(model,output,texture_dir=None):
                     "ForestMasonryMoss":"forest_leaf_litter","ForestBronze":"bronze","ForestLeafDeep":"forest_leaf_vein","ForestLeafGold":"forest_leaf_vein","ForestLeafSun":"forest_leaf_vein"})
     for key in ("SkyMasonry","SkyCarvedStone","SkyCliff","SkyCliffDeep"):mapping[key]="sky_limestone"
     mapping.update({"SkyMoss":"moss","SkyRoot":"wood","SkyBronze":"bronze","SkyBanner":"robe"})
+    for key in ("SanctuaryMasonry","SanctuaryTrim","SanctuaryRecess","SanctuaryRock"):mapping[key]="sanctuary_weathered"
+    mapping.update({"SanctuaryBronze":"bronze","SanctuaryBanner":"robe"})
     for mat in bpy.data.materials:
         folder=Path(texture_dir) if texture_dir else None
+        if mat.name in ("TempleRuneVoid","SanctuaryPortalCrystal","TrapRune","TrapCore","SanctuaryEmber"):
+            # Blender preview receives the same element family as runtime;
+            # runtime warning still uses the actual property block/charge.
+            palette=[(1,.18,.018,1),(.09,.55,1,1),(1,.74,.12,1),(.85,.42,.09,1),(.08,.74,1,1),(.56,.13,1,1),(.18,1,.58,1),(1,.86,.35,1)]
+            color=(.53,.10,1,1)
+            if mat.name=="SanctuaryEmber":color=(1,.24,.02,1)
+            if mat.name in ("TrapRune","TrapCore") and Path(model).stem.startswith("hero_sanctuary_obelisk_"):
+                color=palette[int(Path(model).stem.rsplit("_",1)[1])]
+            mat.use_nodes=True;bs=next((n for n in mat.node_tree.nodes if n.type=="BSDF_PRINCIPLED"),None)
+            if bs:
+                bs.inputs["Base Color"].default_value=color;bs.inputs["Emission Color"].default_value=color;bs.inputs["Emission Strength"].default_value=1.15
         if mat.name in ("TempleRuneFire","MoltenLava"):
             # Match the runtime's warm emissive material rather than FBX's
             # fallback turquoise rune color. This is Blender preview only.
@@ -49,6 +62,7 @@ def main(model,output,texture_dir=None):
             if suffix=="albedo":
                 mix=nodes.new("ShaderNodeMixRGB");mix.blend_type="MULTIPLY";mix.inputs[0].default_value=1
                 tint={"TeamCloth":(.34,.23,.36,1),"TeamTrim":(.63,.49,.33,1),"StoneDark":(.67,.68,.72,1),
+                      "SanctuaryRecess":(.49,.46,.57,1),"SanctuaryBronze":(.90,.62,.33,1),"SanctuaryBanner":(.48,.15,.27,1),
                       "SkyCliffDeep":(.59,.60,.72,1),"SkyBronze":(.88,.69,.39,1),"SkyBanner":(.78,.23,.13,1),
                       "ForestBarkDark":(.55,.43,.26,1),"ForestBarkMoss":(.58,.76,.30,1),"ForestLeafDeep":(.65,.81,.50,1),"ForestLeafGold":(.90,.74,.29,1),
                       "VolcanicBronze":(.90,.57,.32,1),"VolcanicBanner":(.65,.18,.10,1),"VolcanicRock":(.68,.67,.76,1),"VolcanicRecess":(.44,.43,.49,1),"Slate":(.77,.78,.84,1),"Sandstone":(.86,.83,.83,1),"Patina":(.52,.80,.72,1),"CitadelAshlar":(.90,.85,.78,1),"CitadelTrim":(1,.96,.86,1),"CitadelRecess":(.67,.66,.74,1)}.get(mat.name,(1,1,1,1))

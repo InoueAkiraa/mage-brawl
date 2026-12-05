@@ -1,0 +1,98 @@
+[
+  {
+    "arena": "traps",
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "spell": "fire",
+    "trapId": "s0",
+    "charged": true,
+    "neutralImpact": true,
+    "screenshots": [
+      "sanctuary-obelisk-s0.webp",
+      "sanctuary-obelisk-s0-impact.webp"
+    ]
+  },
+  {
+    "arena": "traps",
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "spell": "water_wave",
+    "trapId": "s1",
+    "charged": true,
+    "neutralImpact": true,
+    "screenshots": [
+      "sanctuary-obelisk-s1.webp",
+      "sanctuary-obelisk-s1-impact.webp"
+    ]
+  },
+  {
+    "arena": "traps",
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "spell": "thunder_storm",
+    "trapId": "s2",
+    "charged": true,
+    "neutralImpact": true,
+    "screenshots": [
+      "sanctuary-obelisk-s2.webp",
+      "sanctuary-obelisk-s2-impact.webp"
+    ]
+  },
+  {
+    "arena": "traps",
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "spell": "rock_quake",
+    "trapId": "s3",
+    "charged": true,
+    "neutralImpact": true,
+    "screenshots": [
+      "sanctuary-obelisk-s3.webp",
+      "sanctuary-obelisk-s3-impact.webp"
+    ]
+  },
+  {
+    "arena": "traps",
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "spell": "ice_nova",
+    "trapId": "s4",
+    "charged": true,
+    "neutralImpact": true,
+    "screenshots": [
+      "sanctuary-obelisk-s4.webp",
+      "sanctuary-obelisk-s4-impact.webp"
+    ]
+  },
+  {
+    "arena": "traps",
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "spell": "gravity_mass",
+    "trapId": "s5",
+    "charged": true,
+    "neutralImpact": true,
+    "screenshots": [
+      "sanctuary-obelisk-s5.webp",
+      "sanctuary-obelisk-s5-impact.webp"
+    ]
+  },
+  {
+    "arena": "traps",
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "spell": "wind_gust",
+    "trapId": "s6",
+    "charged": true,
+    "neutralImpact": true,
+    "screenshots": [
+      "sanctuary-obelisk-s6.webp",
+      "sanctuary-obelisk-s6-impact.webp"
+    ]
+  },
+  {
+    "arena": "traps",
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "spell": "light_lance",
+    "trapId": "s7",
+    "charged": true,
+    "neutralImpact": true,
+    "screenshots": [
+      "sanctuary-obelisk-s7.webp",
+      "sanctuary-obelisk-s7-impact.webp"
+    ]
+  }
+]

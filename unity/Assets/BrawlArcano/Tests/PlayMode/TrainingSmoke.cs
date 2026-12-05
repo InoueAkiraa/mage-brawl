@@ -203,9 +203,9 @@ public sealed class TrainingSmoke {
         Assert.That(edge.magnitude,Is.EqualTo(s.catalog.Spell("ice_nova").spec.aoe).Within(.03f),"Telegraph radius matches actual neutral nova area");
         var p=ob.transform.position+Vector3.right*2.7f;Assert.That(s.Arena.TryFloor(p.x,p.z,s.Clock,out var y),Is.True);
         s.Local.Respawn(new Vector3(p.x,y+.08f,p.z));Physics.SyncTransforms();float hp=s.Local.State.Hp;
-        s.MapMechanics.Tick(100);Assert.That(view.Armed,Is.True);Assert.That(s.MapMechanics.ArmedCount,Is.GreaterThan(0));
-        s.MapMechanics.Tick(100.5f);Assert.That(view.Armed,Is.True);Assert.That(s.MapMechanics.Fired,Is.Zero);
-        s.MapMechanics.Tick(101);Assert.That(view.Armed,Is.False);Assert.That(s.MapMechanics.Fired,Is.GreaterThan(0));
+        s.MapMechanics.Tick(100);Assert.That(view.Armed,Is.True);Assert.That(view.chargeArc.enabled&&view.chargeParticles.isPlaying,Is.True);Assert.That(view.targetReticle.enabled,Is.False);Assert.That(s.MapMechanics.ArmedCount,Is.GreaterThan(0));
+        s.MapMechanics.Tick(100.5f);Assert.That(view.Armed,Is.True);Assert.That(view.chargeArc.positionCount,Is.GreaterThan(12));Assert.That(view.glyphLight.intensity,Is.GreaterThan(1f));Assert.That(s.MapMechanics.Fired,Is.Zero);
+        s.MapMechanics.Tick(101);Assert.That(view.Armed,Is.False);Assert.That(view.chargeArc.enabled||view.chargeParticles.isPlaying,Is.False);Assert.That(s.MapMechanics.Fired,Is.GreaterThan(0));
         Assert.That(s.Local.State.Hp,Is.LessThan(hp));Assert.That(s.Local.State.LastAttacker,Is.Empty);
         s.BackToLobby();yield return null;
     }
@@ -492,6 +492,37 @@ public sealed class TrainingSmoke {
         var streams=s.Arena.GetComponentsInChildren<Transform>().Where(t=>t.name.StartsWith("Falling spring")).ToArray();Assert.That(streams.Length,Is.EqualTo(5));
         foreach(var stream in streams)Assert.That(stream.GetComponentInParent<TerrainTile>(),Is.Not.Null);
         foreach(var cloud in s.Arena.GetComponentsInChildren<SkyCloudDrift>())Assert.That(cloud.GetComponentsInChildren<Collider>(),Is.Empty);
+        s.BackToLobby();yield return null;
+    }
+
+    [UnityTest] public IEnumerator SanctuaryRaisedApproachAndElementalWarningsFollowRealOwners(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;s.SelectArena("traps");
+        s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);yield return new WaitForFixedUpdate();
+        float[] z={-21.91f,-22.72f,-23.68f};float[] h={.26f,.43f,.60f};
+        for(int i=0;i<3;i++){Assert.That(s.Arena.TryFloor(.12f,z[i],s.Clock,out var y),Is.True);Assert.That(y,Is.EqualTo(h[i]).Within(.025f));}
+        var gate=s.Arena.structures.Single(t=>t.spec.id=="traps_sanctuary");
+        Assert.That(gate.transform.position.y,Is.EqualTo(SanctuaryStairs.Top-.035f).Within(.03f));
+        var fragment=s.Arena.terraces.First(x=>!x.GetComponentInParent<TerrainTile>().reinforced);
+        var tile=fragment.GetComponentInParent<TerrainTile>();var v=fragment.transform.TransformPoint(fragment.GetComponent<MeshFilter>().sharedMesh.vertices[0]);
+        Assert.That(s.Arena.TryFloor(v.x,v.z,s.Clock,out _),Is.True);
+        tile.Damage(200,s.Clock);Physics.SyncTransforms();Assert.That(fragment.gameObject.activeInHierarchy,Is.False);
+        Assert.That(s.Arena.TryFloor(v.x,v.z,s.Clock,out _),Is.False);tile.Restore();Physics.SyncTransforms();Assert.That(s.Arena.TryFloor(v.x,v.z,s.Clock,out _),Is.True);
+        var fire=s.catalog.Spell("fire");var brazier=s.Arena.structures.Single(t=>t.spec.id=="traps_brazier_0");
+        var flame=brazier.top.GetComponentInChildren<ParticleSystem>();Assert.That(flame,Is.Not.Null);
+        s.Magic.DamageStructure(brazier,brazier.Hp*.37f,fire,s.Local,s.Clock);Assert.That(flame.gameObject.activeInHierarchy,Is.False);Assert.That(brazier.collision.enabled,Is.True);
+        brazier.ApplyHp(brazier.spec.hp,s.Clock,Color.clear);Assert.That(flame.gameObject.activeInHierarchy,Is.True);
+        var link=s.Arena.GetComponentsInChildren<LinkedArch>().First();
+        s.Magic.DamageStructure(link.first,link.first.Hp*.40f,fire,s.Local,s.Clock);yield return null;Assert.That(link.crown.activeSelf,Is.False);
+        link.first.ApplyHp(link.first.spec.hp,s.Clock,Color.clear);yield return null;Assert.That(link.crown.activeSelf,Is.True);
+        foreach(var trap in s.Arena.GetComponentsInChildren<TrapObeliskView>()){
+            var target=new Vector3(trap.transform.position.x-1.4f,1.2f,trap.transform.position.z);
+            trap.SetWarning(trap.idleColor,true,.55f,target);
+            Assert.That(trap.chargeArc.enabled&&trap.chargeParticles.isPlaying&&trap.glyphLight.intensity>1,Is.True);
+            Assert.That(trap.chargeArc.positionCount,Is.GreaterThan(25));
+            Assert.That(trap.aim.enabled,Is.EqualTo(!trap.isNova));Assert.That(trap.targetReticle.enabled,Is.EqualTo(!trap.isNova));
+            trap.SetWarning(trap.idleColor,false,0,Vector3.zero);Assert.That(trap.chargeArc.enabled||trap.chargeParticles.isPlaying||trap.targetReticle.enabled,Is.False);
+        }
         s.BackToLobby();yield return null;
     }
 
