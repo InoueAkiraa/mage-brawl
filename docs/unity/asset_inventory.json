@@ -4194,6 +4194,390 @@
       ]
     },
     {
+      "source": "tools/unity_pipeline/sky_production.py",
+      "source_sha256": "f9cc1092a77e94201d38addd1b20ab8bf79edf05fa1b4529d3a1115c726d326f",
+      "output": "Models/hero_sky_pier.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original limestone suspension strata, carved arches, scenic ruined islands and metaball cloud volumes, Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 2414,
+      "pre_export_triangles": 2414,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "SkyBronze",
+        "SkyCarvedStone",
+        "SkyCliffDeep",
+        "SkyMasonry",
+        "SkyMoss",
+        "SkyRoot",
+        "SkyRune"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/sky_production.py",
+      "source_sha256": "f9cc1092a77e94201d38addd1b20ab8bf79edf05fa1b4529d3a1115c726d326f",
+      "output": "Models/hero_sky_relic.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original limestone suspension strata, carved arches, scenic ruined islands and metaball cloud volumes, Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 962,
+      "pre_export_triangles": 962,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "AstralCrystal",
+        "SkyBronze",
+        "SkyCarvedStone",
+        "SkyCliffDeep",
+        "SkyMasonry"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/sky_production.py",
+      "source_sha256": "f9cc1092a77e94201d38addd1b20ab8bf79edf05fa1b4529d3a1115c726d326f",
+      "output": "Models/sky_carved_vault.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original limestone suspension strata, carved arches, scenic ruined islands and metaball cloud volumes, Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 2758,
+      "pre_export_triangles": 2758,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "SkyBanner",
+        "SkyBronze",
+        "SkyCarvedStone",
+        "SkyMasonry",
+        "SkyMoss",
+        "SkyRoot",
+        "SkyRune"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/sky_production.py",
+      "source_sha256": "f9cc1092a77e94201d38addd1b20ab8bf79edf05fa1b4529d3a1115c726d326f",
+      "output": "Models/sky_limestone_cliff_1.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original limestone suspension strata, carved arches, scenic ruined islands and metaball cloud volumes, Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 1682,
+      "pre_export_triangles": 1682,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "SkyCarvedStone",
+        "SkyCliff",
+        "SkyCliffDeep",
+        "SkyMasonry",
+        "SkyMoss",
+        "SkyRoot"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/sky_production.py",
+      "source_sha256": "f9cc1092a77e94201d38addd1b20ab8bf79edf05fa1b4529d3a1115c726d326f",
+      "output": "Models/sky_limestone_cliff_2.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original limestone suspension strata, carved arches, scenic ruined islands and metaball cloud volumes, Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 1682,
+      "pre_export_triangles": 1682,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "SkyCarvedStone",
+        "SkyCliff",
+        "SkyCliffDeep",
+        "SkyMasonry",
+        "SkyMoss",
+        "SkyRoot"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/sky_production.py",
+      "source_sha256": "f9cc1092a77e94201d38addd1b20ab8bf79edf05fa1b4529d3a1115c726d326f",
+      "output": "Models/sky_scenic_island_1.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original limestone suspension strata, carved arches, scenic ruined islands and metaball cloud volumes, Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 2990,
+      "pre_export_triangles": 2990,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "SkyBanner",
+        "SkyBronze",
+        "SkyCarvedStone",
+        "SkyCliff",
+        "SkyCliffDeep",
+        "SkyMasonry",
+        "SkyMoss",
+        "SkyRoot",
+        "SkyRune"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/sky_production.py",
+      "source_sha256": "f9cc1092a77e94201d38addd1b20ab8bf79edf05fa1b4529d3a1115c726d326f",
+      "output": "Models/sky_scenic_island_2.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original limestone suspension strata, carved arches, scenic ruined islands and metaball cloud volumes, Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 2506,
+      "pre_export_triangles": 2506,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "SkyCarvedStone",
+        "SkyCliff",
+        "SkyCliffDeep",
+        "SkyMasonry",
+        "SkyMoss",
+        "SkyRoot",
+        "SkyRune"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/sky_production.py",
+      "source_sha256": "f9cc1092a77e94201d38addd1b20ab8bf79edf05fa1b4529d3a1115c726d326f",
+      "output": "Models/sky_cloud_bank_1.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original limestone suspension strata, carved arches, scenic ruined islands and metaball cloud volumes, Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 3000,
+      "pre_export_triangles": 3000,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "SkyCloudNear"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/sky_production.py",
+      "source_sha256": "f9cc1092a77e94201d38addd1b20ab8bf79edf05fa1b4529d3a1115c726d326f",
+      "output": "Models/sky_cloud_bank_2.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original limestone suspension strata, carved arches, scenic ruined islands and metaball cloud volumes, Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 3000,
+      "pre_export_triangles": 3000,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "SkyCloudNear"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/sky_production.py",
+      "source_sha256": "f9cc1092a77e94201d38addd1b20ab8bf79edf05fa1b4529d3a1115c726d326f",
+      "output": "Models/sky_cloud_bank_3.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original limestone suspension strata, carved arches, scenic ruined islands and metaball cloud volumes, Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 3000,
+      "pre_export_triangles": 3000,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "SkyCloudNear"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/sky_production.py",
+      "source_sha256": "f9cc1092a77e94201d38addd1b20ab8bf79edf05fa1b4529d3a1115c726d326f",
+      "output": "Models/sky_cloud_bank_4.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original limestone suspension strata, carved arches, scenic ruined islands and metaball cloud volumes, Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 3000,
+      "pre_export_triangles": 3000,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "SkyCloudNear"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/sky_material.py",
+      "source_sha256": "bf84aa7894562282b66f768593bc09ae5a8ddff6aeca8b5b77afe976f202c036",
+      "output": "Textures/sky_limestone_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Original limestone PBR, periodic cloud density field and sunlit sky panorama",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_masonry_albedo.png",
+          "sha256": "b86cdd40b0ae94e0f6e336f7fb44379defc1bc6922109956dc3a097ef0300805"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_albedo.png",
+          "sha256": "c6438919866a641b415f67eb6199b2df53ca85e9099f23ec147cb80ae1249ed4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_escarpment_albedo.png",
+          "sha256": "ae992a8d690f19164b280c056bee650d7d3fc98672b61c2bb391fc6e52ee9af5"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_normal.png",
+          "sha256": "0d393eeb49b3f9fae92fa8e2d98d59d0d164536f994fcc3de333fd6fbedfd4de"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_escarpment_normal.png",
+          "sha256": "4c5d89abe4b30374e43bb38b19dde4a5c1039265773807f0177369823bdcbda9"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_occlusion.png",
+          "sha256": "cde6138aad730624d487be1bcf1dd9f47b69eea9b16f3d77aea5fc14cd6d4932"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/sky_material.py",
+      "source_sha256": "bf84aa7894562282b66f768593bc09ae5a8ddff6aeca8b5b77afe976f202c036",
+      "output": "Textures/sky_limestone_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Original limestone PBR, periodic cloud density field and sunlit sky panorama",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_masonry_albedo.png",
+          "sha256": "b86cdd40b0ae94e0f6e336f7fb44379defc1bc6922109956dc3a097ef0300805"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_albedo.png",
+          "sha256": "c6438919866a641b415f67eb6199b2df53ca85e9099f23ec147cb80ae1249ed4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_escarpment_albedo.png",
+          "sha256": "ae992a8d690f19164b280c056bee650d7d3fc98672b61c2bb391fc6e52ee9af5"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_normal.png",
+          "sha256": "0d393eeb49b3f9fae92fa8e2d98d59d0d164536f994fcc3de333fd6fbedfd4de"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_escarpment_normal.png",
+          "sha256": "4c5d89abe4b30374e43bb38b19dde4a5c1039265773807f0177369823bdcbda9"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_occlusion.png",
+          "sha256": "cde6138aad730624d487be1bcf1dd9f47b69eea9b16f3d77aea5fc14cd6d4932"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/sky_material.py",
+      "source_sha256": "bf84aa7894562282b66f768593bc09ae5a8ddff6aeca8b5b77afe976f202c036",
+      "output": "Textures/sky_limestone_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Original limestone PBR, periodic cloud density field and sunlit sky panorama",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_masonry_albedo.png",
+          "sha256": "b86cdd40b0ae94e0f6e336f7fb44379defc1bc6922109956dc3a097ef0300805"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_albedo.png",
+          "sha256": "c6438919866a641b415f67eb6199b2df53ca85e9099f23ec147cb80ae1249ed4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_escarpment_albedo.png",
+          "sha256": "ae992a8d690f19164b280c056bee650d7d3fc98672b61c2bb391fc6e52ee9af5"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_normal.png",
+          "sha256": "0d393eeb49b3f9fae92fa8e2d98d59d0d164536f994fcc3de333fd6fbedfd4de"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_escarpment_normal.png",
+          "sha256": "4c5d89abe4b30374e43bb38b19dde4a5c1039265773807f0177369823bdcbda9"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_occlusion.png",
+          "sha256": "cde6138aad730624d487be1bcf1dd9f47b69eea9b16f3d77aea5fc14cd6d4932"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/sky_material.py",
+      "source_sha256": "bf84aa7894562282b66f768593bc09ae5a8ddff6aeca8b5b77afe976f202c036",
+      "output": "Textures/sky_limestone_occlusion.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Original limestone PBR, periodic cloud density field and sunlit sky panorama",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_masonry_albedo.png",
+          "sha256": "b86cdd40b0ae94e0f6e336f7fb44379defc1bc6922109956dc3a097ef0300805"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_albedo.png",
+          "sha256": "c6438919866a641b415f67eb6199b2df53ca85e9099f23ec147cb80ae1249ed4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_escarpment_albedo.png",
+          "sha256": "ae992a8d690f19164b280c056bee650d7d3fc98672b61c2bb391fc6e52ee9af5"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_normal.png",
+          "sha256": "0d393eeb49b3f9fae92fa8e2d98d59d0d164536f994fcc3de333fd6fbedfd4de"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_escarpment_normal.png",
+          "sha256": "4c5d89abe4b30374e43bb38b19dde4a5c1039265773807f0177369823bdcbda9"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_occlusion.png",
+          "sha256": "cde6138aad730624d487be1bcf1dd9f47b69eea9b16f3d77aea5fc14cd6d4932"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/sky_material.py",
+      "source_sha256": "bf84aa7894562282b66f768593bc09ae5a8ddff6aeca8b5b77afe976f202c036",
+      "output": "Textures/sky_cloud_flow_field.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original limestone PBR, periodic cloud density field and sunlit sky panorama",
+      "original_project_dependencies": []
+    },
+    {
+      "source": "tools/unity_pipeline/sky_material.py",
+      "source_sha256": "bf84aa7894562282b66f768593bc09ae5a8ddff6aeca8b5b77afe976f202c036",
+      "output": "Textures/sky_ruins_clouds.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Original limestone PBR, periodic cloud density field and sunlit sky panorama",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/biome-library/Textures/sky_day.png",
+          "sha256": "ccd580a3bb1b80b77e54db881dc72085ac85ad92bd7b13c95bd46650a5609be7"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/sky_citadel.png",
+          "sha256": "02b8977759b99102be8a9b7f766f77680be55e7c6148d96564c9dc93275f4eb4"
+        }
+      ]
+    },
+    {
       "source": "tools/unity_pipeline/spell_mesh_assets.py",
       "source_sha256": "aafe8b9752f2ad11aaacda39aa7d7a1eff0b9a4efdb3364930301276037587fb",
       "output": "Models/fx_ice_wall.fbx",

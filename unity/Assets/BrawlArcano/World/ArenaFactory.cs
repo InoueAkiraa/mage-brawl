@@ -60,6 +60,8 @@ namespace BrawlArcano.World {
                 bool ancientForestTree=forestTree&&spec.id.StartsWith("forest_ancient_tree");
                 string key=ancientForestTree?"hero_forest_oak":forestTree?"forest_tree_medium_"+((spec.id[spec.id.Length-1]%2)+1):
                     biome=="forest"&&spec.kind=="column"?"hero_forest_pier":
+                    biome=="sky"&&spec.kind=="column"?"hero_sky_pier":
+                    biome=="sky"&&spec.kind=="crystal"?"hero_sky_relic":
                     biome=="glacier"&&spec.kind=="glacier_portal"?"hero_glacier_gateway":
                     biome=="glacier"&&spec.kind=="glacier_buttress"?"hero_glacier_wing":
                     biome=="glacier"&&spec.kind=="icepillar"?"hero_glacier_pier":
@@ -169,6 +171,7 @@ namespace BrawlArcano.World {
                 if(f.move!=null&&f.move.period>0)movers.Add(floor.AddComponent<FloorMover>());if(movers.Count>0&&movers[movers.Count-1].gameObject==floor)movers[movers.Count-1].floor=f;
             }
             if(sky||glacier)arena.terrain=platformTiles.ToArray();
+            if(sky)arena.terraces=SkyTerrace.Create(art,floorRoot.transform,saveTerrain);
             foreach(var s in spec.structures){
                 var placed=s;
                 if(spec.id=="island"){
@@ -187,6 +190,7 @@ namespace BrawlArcano.World {
                             if(d<best){best=d;nearest=f;}
                         }
                         if(nearest!=null)placed.y+=CitadelTerrain.HeightFor("sky",s.x-nearest.x,s.z-nearest.z)-.035f;
+                        if(s.id=="s16")placed.y=SkyTerrace.Top-.035f;
                     }
                 }
                 var cover=CreateStructure(placed,art,structuresRoot.transform,citadel:spec.id=="island",biome:spec.id);

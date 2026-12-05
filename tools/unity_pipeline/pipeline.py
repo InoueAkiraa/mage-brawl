@@ -202,6 +202,24 @@ def prepare():
             "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project with CC0 inputs",
             "origin":"Blue-green woodland sky and golden haze derived from audited CC0 panoramas",
             "original_project_dependencies":[{"source":f.relative_to(ROOT).as_posix(),"sha256":sha(f)} for f in (forest_sky/"sky_day.png",forest_sky/"sky_forest.png")]})
+        sky_production=ROOT/"tools/unity_pipeline/sky_production.py"
+        checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",sky_production,"--",stage/"Models",REVIEW/"sky-production.json"],stdout=(REVIEW/"sky-production.log").open("w"),stderr=subprocess.STDOUT)
+        for row in read(REVIEW/"sky-production.json"):
+            dst="Models/"+row["output"]
+            records.append({"source":sky_production.relative_to(ROOT).as_posix(),"source_sha256":sha(sky_production),
+                "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project",
+                "origin":"Original limestone suspension strata, carved arches, scenic ruined islands and metaball cloud volumes, Blender roundtrip",
+                "concept_sha256":sha(ROOT/"docs/reference/six-arena-mood-sheet.png"),**{k:v for k,v in row.items() if k!="output"}})
+        sky_material=ROOT/"tools/unity_pipeline/sky_material.py"
+        checkrun([sys.executable,sky_material,stage/"Textures"])
+        rock_sources=[envtex/(key+".png") for key in ("library_masonry_albedo","library_rocksurface_albedo","library_escarpment_albedo","library_rocksurface_normal","library_escarpment_normal","library_rocksurface_occlusion")]
+        for key in ("sky_limestone_albedo","sky_limestone_normal","sky_limestone_metallicsmooth","sky_limestone_occlusion","sky_cloud_flow_field","sky_ruins_clouds"):
+            dst="Textures/"+key+".png"
+            inputs=rock_sources if key.startswith("sky_limestone") else [forest_sky/"sky_day.png",base/"textures/sky_citadel.png"] if key=="sky_ruins_clouds" else []
+            records.append({"source":sky_material.relative_to(ROOT).as_posix(),"source_sha256":sha(sky_material),
+                "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project with CC0 inputs" if inputs else "LicenseRef-Original-Project",
+                "origin":"Original limestone PBR, periodic cloud density field and sunlit sky panorama",
+                "original_project_dependencies":[{"source":f.relative_to(ROOT).as_posix(),"sha256":sha(f)} for f in inputs]})
         spell_meshes=ROOT/"tools/unity_pipeline/spell_mesh_assets.py"
         checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",spell_meshes,"--",stage/"Models",REVIEW/"spell-meshes.json"],stdout=(REVIEW/"spell-meshes.log").open("w"),stderr=subprocess.STDOUT)
         for row in read(REVIEW/"spell-meshes.json"):

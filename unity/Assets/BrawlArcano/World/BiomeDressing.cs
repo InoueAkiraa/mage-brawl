@@ -206,73 +206,123 @@ namespace BrawlArcano.World {
                 Place("lib_rock_face_02",backdrop,p,new Vector3(11.0f,7.0f,3.2f),90-a*Mathf.Rad2Deg,false,"ForestEarth");
             }
         }
+        void SkyLink(StructureView a,StructureView b,Transform backdrop){
+            var p=a.transform.position;var q=b.transform.position;var dir=q-p;dir.y=0;
+            float span=dir.magnitude,yaw=-Mathf.Atan2(dir.z,dir.x)*Mathf.Rad2Deg;
+            var center=(p+q)*.5f;center.y=Mathf.Min(p.y+a.spec.h,q.y+b.spec.h)-.065f;
+            var holder=Group("Carved suspended vault • "+a.spec.id,backdrop,center,yaw);
+            var crown=Place("sky_carved_vault",holder.transform,center,new Vector3(span+.95f,span*.56f,1.50f),yaw,true);
+            var link=holder.AddComponent<LinkedArch>();link.first=a;link.second=b;link.crown=crown;
+        }
         void SkyBuild(Transform backdrop){
-            var floors=arena.transform.Find("Walkable floor");
+            var floors=arena.transform.Find("Walkable floor");var cascadeMesh=SkyCascade(save);
             for(int i=0;i<spec.floors.Length;i++){
                 var f=spec.floors[i];var root=floors.Find("Floor "+i);
                 var sectors=root.GetComponentsInChildren<TerrainTile>();bool moving=f.move!=null&&f.move.period>0;
-                float radius=f.r;int count=moving?4:8;
+                float radius=f.r;int count=moving?5:10;
                 for(int j=0;j<count;j++){
-                    float a=j*Mathf.PI*2/count+.10f;var d=new Vector3(Mathf.Cos(a),0,Mathf.Sin(a));
-                    var rim=root.TransformPoint(d*(radius-.34f));
-                    var owner=Owner(rim.x,rim.z,sectors).surface.transform;
-                    // Foundation band hugs the cliff beneath the physically walkable stone.
-                    var basePt=root.TransformPoint(d*(radius-.11f)+Vector3.down*1.15f);
-                    Place("lib_kay_floor_foundation_front",owner,basePt,new Vector3(radius*1.08f,.82f,.92f),90-a*Mathf.Rad2Deg,false,"SkyMasonry");
-                    var cliff=root.TransformPoint(d*(radius-.55f)+Vector3.down*(moving?4.4f:7.5f));
-                    Place("lib_rock_face_02",owner,cliff,new Vector3(radius*(moving?1.06f:.83f),moving?4.0f:6.65f,1.5f),90-a*Mathf.Rad2Deg,false,"SkyCliff");
-                    if(!moving&&j%2==0){
-                        var p=root.TransformPoint(d*(radius-.23f)-Vector3.up*2.05f);
-                        Place(Pick("lib_root_cluster_02_",8),owner,p,new Vector3(1.22f,2.0f,.55f),90-a*Mathf.Rad2Deg);
+                    float angle=j*Mathf.PI*2/count+.12f;var dir=new Vector3(Mathf.Cos(angle),0,Mathf.Sin(angle));
+                    var rim=root.TransformPoint(dir*(radius-.46f));var tile=Owner(rim.x,rim.z,sectors);var owner=tile.surface.transform;
+                    float depth=moving?Rand(3.6f,4.55f):Rand(6.5f,9.3f);var height=CitadelTerrain.HeightFor("sky",dir.x*(radius-.38f),dir.z*(radius-.38f));
+                    // New closed, layered limestone geology with ivy leaves and
+                    // roots hangs BELOW the active walking mesh.
+                    var cliff=root.TransformPoint(dir*(radius-.16f)+Vector3.down*(depth-height+.14f));
+                    float width=radius*(moving?Rand(1.08f,1.33f):Rand(.61f,.86f));
+                    Place("sky_limestone_cliff_"+(1+j%2),owner,cliff,new Vector3(width,depth,1.95f),270-angle*Mathf.Rad2Deg);
+                    if(!moving&&j%3==0){
+                        var p=root.TransformPoint(dir*(radius-.73f)-Vector3.up*.77f);
+                        Place("lib_kay_floor_foundation_front",owner,p,new Vector3(radius*.68f,.56f,1.12f),90-angle*Mathf.Rad2Deg,false,"SkyMasonry");
                     }
-                    var ground=root.TransformPoint(d*(radius-1.02f)+Vector3.up*(CitadelTerrain.HeightFor("sky",d.x*(radius-1.02f),d.z*(radius-1.02f))+.021f));
-                    if(!NearSpawn(ground,2.1f)&&!NearCover(ground,.45f))Place(Pick("lib_grass_medium_02_",5),owner,ground,new Vector3(.5f,.42f,.55f),Rand(0,360));
+                    var ground=root.TransformPoint(dir*(radius-.97f)+Vector3.up*(CitadelTerrain.HeightFor("sky",dir.x*(radius-.97f),dir.z*(radius-.97f))+.015f));
+                    if(!NearSpawn(ground,2.1f)&&!NearCover(ground,.49f)){
+                        Place(Pick("lib_grass_medium_02_",5),owner,ground,new Vector3(.60f,.44f,.59f),Rand(0,360));
+                        if(j%2==0)Place(Pick("lib_rock_moss_set_02_",7),owner,ground+Vector3.down*.055f+dir*.15f,new Vector3(.72f,.23f,.61f),Rand(0,360));
+                    }
                 }
                 if(moving){
+                    // Bearing mechanisms follow the same moving sector.
                     for(int sign=-1;sign<=1;sign+=2){
                         var side=new Vector3(-f.z,0,f.x).normalized*sign;
-                        var p=root.position+side*(radius-.25f)-Vector3.up*2.15f;
+                        var p=root.position+side*(radius-.24f)-Vector3.up*2.05f;
                         var own=Owner(p.x,p.z,sectors).surface.transform;
                         var ring=Place("tower_orrery",own,p,new Vector3(2.1f,2.0f,2.1f),0);
                         ring.AddComponent<IdleOrbit>().degreesPerSecond=sign*9;
                     }
+                }else{
+                    // These streams drain from the sides, below the real floor;
+                    // scenic water does not fabricate gameplay hazards.
+                    float angle=Mathf.Atan2(f.z,f.x)+.70f;var dir=new Vector3(Mathf.Cos(angle),0,Mathf.Sin(angle));
+                    var p=root.TransformPoint(dir*(radius+.36f)+Vector3.down*.26f);
+                    var tile=Owner(p.x,p.z,sectors);var stream=Group("Falling spring • physical sector owner",tile.surface.transform,p,90-angle*Mathf.Rad2Deg);
+                    stream.transform.localScale=new Vector3(Rand(.70f,1.08f),Rand(12.5f,16.5f),1);
+                    stream.AddComponent<MeshFilter>().sharedMesh=cascadeMesh;var renderer=stream.AddComponent<MeshRenderer>();renderer.sharedMaterial=art.Material("SkyCascade");renderer.shadowCastingMode=ShadowCastingMode.Off;
                 }
             }
-            // Every static cover is attached to its nearest static foundation, including
-            // canonical columns perched outside the old disc radius. Their non-walkable
-            // ledge is drawn under the base, and collapsing the sector removes the cover.
             var staticSectors=arena.terrain.Where(t=>!t.GetComponentInParent<FloorMover>()).ToArray();
             foreach(var st in arena.structures){
                 var p=st.transform.position;var owner=Owner(p.x,p.z,staticSectors);
                 st.transform.SetParent(owner.surface.transform,true);
                 float w=st.spec.shape=="cyl"?st.spec.r*2:st.spec.w;
                 if(!owner.Contains(p.x,p.z)){
-                    Place("sky_rock",owner.surface.transform,p-Vector3.up*2.6f,new Vector3(w+1.4f,2.52f,w+1.4f),Rand(0,360),false,"SkyCliff");
-                    Place("lib_kay_floor_foundation_corner",owner.surface.transform,p-Vector3.up*.54f,new Vector3(w+.55f,.53f,w+.55f),0,false,"SkyMasonry");
+                    // Canonical overhanging columns keep their original physical
+                    // covers, on narrow geological bosses BELOW the walking lip.
+                    Place("sky_limestone_cliff_1",owner.surface.transform,p-Vector3.up*3.2f,new Vector3(w+1.0f,3.15f,w+1.05f),Rand(0,360));
+                    Place("lib_kay_floor_foundation_corner",owner.surface.transform,p-Vector3.up*.54f,new Vector3(w+.38f,.51f,w+.38f),0,false,"SkyMasonry");
                 }
             }
-            Link(backdrop,Cover("s13"),Cover("s14"),Color.cyan);
-            for(int i=0;i<4;i++)Link(backdrop,Cover("sky_gate_"+i+"_l"),Cover("sky_gate_"+i+"_r"),Color.cyan);
-            // Secondary islands at many heights, with physically coherent ruin silhouettes.
+            SkyLink(Cover("s13"),Cover("s14"),backdrop);
+            for(int i=0;i<4;i++)SkyLink(Cover("sky_gate_"+i+"_l"),Cover("sky_gate_"+i+"_r"),backdrop);
+            // Sculpted whole scenic islands, not naked rocks. Each contains
+            // geology, ancient ruin silhouette, stone stairs, ivy and terrace.
+            for(int i=0;i<14;i++){
+                float a=(i+.15f)*Mathf.PI*2/14+Rand(-.14f,.14f),rad=i%2==0?Rand(54,71):Rand(84,117);
+                float h=i%2==0?Rand(18,26):Rand(13,22);float y=i%4==0?Rand(8,19):Rand(-6,9);
+                var pos=new Vector3(Mathf.Cos(a)*rad,y-h*.62f,Mathf.Sin(a)*rad);
+                var width=i%2==0?Rand(19,27):Rand(15,22);
+                Place("sky_scenic_island_"+(1+i%2),backdrop,pos,new Vector3(width,h,width*.72f),90-a*Mathf.Rad2Deg+Rand(-12,12));
+            }
+            // Forty-two sculpted vapor banks in four depth layers. A low
+            // continuous bed of larger banks fills gaps below the closer
+            // billows. All are non-physical and outside traversable space.
             for(int i=0;i<10;i++){
-                float a=i*Mathf.PI*2/10+Rand(-.23f,.23f),rad=Rand(49,78);
-                var p=new Vector3(Mathf.Cos(a)*rad,i%3==0?Rand(13,22):Rand(-8,9),Mathf.Sin(a)*rad);
-                float size=Rand(11,17);
-                Place("sky_rock",backdrop,p-Vector3.up*(size*1.05f),new Vector3(size,size*1.05f,size*.82f),a*Mathf.Rad2Deg,false,"SkyCliff");
-                Place("lib_rock_face_02",backdrop,p+new Vector3(-Mathf.Cos(a)*size*.35f,-size*.72f,-Mathf.Sin(a)*size*.35f),new Vector3(size*.78f,size*.70f,1.6f),a*Mathf.Rad2Deg+90,false,"SkyCliff");
-                var lead=Group("Distant ancient vault",backdrop,p,a*Mathf.Rad2Deg+45);
-                float height=Rand(4.0f,6.8f),scale=Rand(.89f,1.36f);
-                for(int j=-1;j<=1;j+=2){
-                    var pt=lead.transform.TransformPoint(Vector3.right*(j*2.77f*scale));
-                    Place("lib_kay_pillar_decorated",lead.transform,pt,new Vector3(1.42f,height,1.35f),a*Mathf.Rad2Deg,false,"SkyMasonry");
-                }
-                if(i%3!=0){
-                    var vault=Group("Distant open arch",lead.transform,p+Vector3.up*height,lead.transform.eulerAngles.y);
-                    vault.transform.localScale=new Vector3(scale,scale,1);
-                    vault.AddComponent<MeshFilter>().sharedMesh=arch;var ren=vault.AddComponent<MeshRenderer>();
-                    ren.sharedMaterials=new[]{art.Material("SkyMasonry"),art.Material("CitadelTrim")};ren.shadowCastingMode=ShadowCastingMode.Off;
+                float a=(i+.26f)*Mathf.PI*2/10;float r=i%2==0?Rand(12,24):Rand(40,59);
+                var p=new Vector3(Mathf.Cos(a)*r,Rand(-37,-31),Mathf.Sin(a)*r);
+                SkyCloud(backdrop,p,new Vector3(Rand(47,68),Rand(10,15),Rand(36,51)),i+32,true);
+            }
+            for(int i=0;i<12;i++){
+                float a=(i+.16f)*Mathf.PI*2/12;float r=i%2==0?Rand(19,37):Rand(39,53);
+                float h=Rand(12,17);var p=new Vector3(Mathf.Cos(a)*r,-26f+Rand(-5,0),Mathf.Sin(a)*r);
+                SkyCloud(backdrop,p,new Vector3(Rand(29,41),h,Rand(21,29)),i,false);
+            }
+            for(int i=0;i<12;i++){
+                float a=(i+.56f)*Mathf.PI*2/12;float r=Rand(62,91);
+                var p=new Vector3(Mathf.Cos(a)*r,Rand(-27,-17),Mathf.Sin(a)*r);
+                SkyCloud(backdrop,p,new Vector3(Rand(36,52),Rand(15,23),Rand(24,36)),i+12,i%2==0);
+            }
+            for(int i=0;i<8;i++){
+                float a=i*Mathf.PI*2/8+.2f;float r=Rand(115,155);
+                var p=new Vector3(Mathf.Cos(a)*r,Rand(-31,-16),Mathf.Sin(a)*r);
+                SkyCloud(backdrop,p,new Vector3(Rand(54,83),Rand(21,32),Rand(35,56)),i+24,true);
+            }
+        }
+        void SkyCloud(Transform backdrop,Vector3 pos,Vector3 size,int index,bool far){
+            var cloud=Place("sky_cloud_bank_"+(index%4+1),backdrop,pos,size,Rand(0,360));
+            foreach(var r in cloud.GetComponentsInChildren<Renderer>()){r.sharedMaterial=art.Material(far?"SkyCloudFar":"SkyCloudNear");r.shadowCastingMode=ShadowCastingMode.Off;r.receiveShadows=false;}
+            var drift=cloud.AddComponent<SkyCloudDrift>();drift.phase=index*.71f;drift.amplitude=far?2.7f:1.45f;
+        }
+        static Mesh SkyCascade(Func<string,Mesh,Mesh> save){
+            var verts=new List<Vector3>();var uv=new List<Vector2>();var ids=new List<int>();
+            for(int face=0;face<2;face++){
+                var axis=face==0?Vector3.right:Vector3.forward;int start=verts.Count;
+                for(int j=0;j<=12;j++){
+                    float t=j/12f;float w=Mathf.Lerp(.44f,.67f,t)*(1-.36f*t*t);
+                    var p=Vector3.down*t+Vector3.forward*(.06f*Mathf.Sin(t*8)+.08f*t);
+                    verts.Add(p-axis*w);verts.Add(p+axis*w);uv.Add(new Vector2(0,t));uv.Add(new Vector2(1,t));
+                    if(j>0){int i=start+2*j;ids.AddRange(new[]{i-2,i-1,i,i-1,i+1,i});}
                 }
             }
+            var m=new Mesh{name="Crossed tapered falling spring"};m.SetVertices(verts);m.SetUVs(0,uv);m.SetTriangles(ids,0);m.RecalculateNormals();m.RecalculateBounds();
+            return save("sky_falling_spring",m);
         }
         public void Build(Transform backdrop){if(Forest)ForestBuild(backdrop);else SkyBuild(backdrop);}
         static readonly float[] LandRadii={41.6f,44.5f,51,62,76,100,155,220,300};

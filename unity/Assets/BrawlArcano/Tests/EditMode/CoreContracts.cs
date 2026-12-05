@@ -77,8 +77,22 @@ public sealed class CoreContracts {
         Assert.That(sky.terrain.All(t=>t.localCoordinates),Is.True);
         Assert.That(sky.platforms.All(p=>p.GetComponentsInChildren<TerrainTile>().Length>0),Is.True);
         Assert.That(sky.GetComponentsInChildren<LinkedArch>().Length,Is.EqualTo(5));
+        Assert.That(sky.structures.Length,Is.EqualTo(25));
+        Assert.That(sky.terraces.Length,Is.EqualTo(3));Assert.That(sky.terraces.All(c=>c is MeshCollider&&((MeshCollider)c).sharedMesh==c.GetComponent<MeshFilter>().sharedMesh),Is.True);
+        Assert.That(sky.terrain.All(t=>t.stages[0].subMeshCount==9),Is.True);
+        Assert.That(sky.terrain.Sum(t=>(long)t.stages[0].GetIndexCount(7)),Is.GreaterThan(200),"Continuous geological strata");
+        var vapor=sky.GetComponentsInChildren<SkyCloudDrift>(true);
+        Assert.That(vapor.Length,Is.EqualTo(42));Assert.That(vapor.All(v=>v.GetComponentsInChildren<Collider>(true).Length==0),Is.True);
+        Assert.That(sky.GetComponentsInChildren<Transform>(true).Count(t=>t.name.StartsWith("Biome · sky_scenic_island_")),Is.EqualTo(14));
+        Assert.That(sky.GetComponentsInChildren<Transform>(true).Count(t=>t.name.StartsWith("Falling spring")),Is.EqualTo(5));
         var art=AssetDatabase.LoadAssetAtPath<BrawlArcano.Art.ArtCatalog>(ProjectBuilder.Baked+"Data/ArtCatalog.asset");
-        Assert.That(art.skyDay&&art.skyForest&&art.skyNight&&art.skyStorm,Is.True);
+        Assert.That(art.skyDay&&art.skyForest&&art.skyNight&&art.skyStorm&&art.skyRuins,Is.True);
+        Assert.That(art.skyRuins,Is.Not.SameAs(art.skyDay));
+        Assert.That(art.Material("SkyCloudNear").shader.name,Is.EqualTo("BrawlArcano/SkyCloud"));
+        var limestone=AssetImporter.GetAtPath(ProjectBuilder.Generated+"Textures/sky_limestone_albedo.png") as TextureImporter;
+        Assert.That(limestone,Is.Not.Null);Assert.That(limestone.wrapModeU,Is.EqualTo(TextureWrapMode.Repeat));Assert.That(limestone.wrapModeV,Is.EqualTo(TextureWrapMode.Repeat));Assert.That(limestone.mipmapEnabled,Is.True);
+        var panorama=AssetImporter.GetAtPath(ProjectBuilder.Generated+"Textures/sky_ruins_clouds.png") as TextureImporter;
+        Assert.That(panorama.wrapModeV,Is.EqualTo(TextureWrapMode.Clamp));Assert.That(panorama.mipmapEnabled,Is.False);
     }
     [Test] public void ExtremeBiomePrefabContracts(){
         var c=Load();var glacier=c.Arena("glacier").prefab.GetComponent<ArenaRuntime>();var volcano=c.Arena("volcano").prefab.GetComponent<ArenaRuntime>();var traps=c.Arena("traps").prefab.GetComponent<ArenaRuntime>();

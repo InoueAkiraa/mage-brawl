@@ -461,4 +461,38 @@ public sealed class TrainingSmoke {
         s.BackToLobby();yield return null;
     }
 
+    [UnityTest] public IEnumerator SkyRelicStairsCloudsAndMovingStrataRemainPhysical(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;s.SelectArena("sky");
+        s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);yield return new WaitForFixedUpdate();
+        Assert.That(s.Arena.Spec.floors.Length,Is.EqualTo(9));Assert.That(s.Arena.platforms.Length,Is.EqualTo(4));
+        for(int i=0;i<3;i++){
+            float x=SkyTerrace.Radius-i*.45f-.19f;
+            Assert.That(s.Arena.TryFloor(x,.041f,s.Clock,out var y),Is.True);
+            Assert.That(y,Is.EqualTo(.25f+i*.17f).Within(.030f),"Real step tread "+i);
+        }
+        Assert.That(s.Arena.TryFloor(.11f,.09f,s.Clock,out var center),Is.True);Assert.That(center,Is.EqualTo(SkyTerrace.Top).Within(.02f));
+        var relic=s.Arena.structures.Single(t=>t.spec.id=="s16");Assert.That(relic.transform.position.y,Is.EqualTo(SkyTerrace.Top-.035f).Within(.04f));
+        foreach(var spawn in s.Arena.Spec.spawns)Assert.That(s.Arena.TryFloor(spawn.x,spawn.z,s.Clock,out _),Is.True);
+        s.Arena.Sample(0);Physics.SyncTransforms();Assert.That(s.Arena.TryFloor(10.1f,5.1f,0,out _),Is.False,"Actual gap remains open");
+        foreach(var mover in s.Arena.platforms){
+            var tile=mover.GetComponentsInChildren<TerrainTile>().First(t=>!t.reinforced&&t.surface.GetComponentsInChildren<Transform>(true).Any(p=>p.name.StartsWith("Biome · sky_limestone_cliff_")));
+            var rock=tile.surface.GetComponentsInChildren<Transform>(true).First(p=>p.name.StartsWith("Biome · sky_limestone_cliff_"));
+            var before=rock.position;mover.Sample(mover.floor.move.period*.25f);Physics.SyncTransforms();
+            // Depending on phase a quarter period can be near the same value;
+            // compare to a second sample as necessary.
+            if(Vector3.Distance(before,rock.position)<.3f)mover.Sample(mover.floor.move.period*.5f);
+            Assert.That(Vector3.Distance(before,rock.position),Is.GreaterThan(.3f));Assert.That(rock.GetComponentsInChildren<Collider>(true),Is.Empty);
+            tile.Damage(200,s.Clock);Assert.That(tile.collision.enabled,Is.False);Assert.That(rock.gameObject.activeInHierarchy,Is.False);
+            tile.Restore();Assert.That(tile.collision.enabled&&rock.gameObject.activeInHierarchy,Is.True);
+        }
+        var link=s.Arena.GetComponentsInChildren<LinkedArch>().Single(t=>t.first.spec.id=="sky_gate_0_l");
+        s.Magic.DamageStructure(link.first,link.first.Hp*.40f,s.catalog.Spell("fire"),s.Local,s.Clock);yield return null;
+        Assert.That(link.crown.activeSelf,Is.False);link.first.ApplyHp(link.first.spec.hp,s.Clock,Color.clear);yield return null;Assert.That(link.crown.activeSelf,Is.True);
+        var streams=s.Arena.GetComponentsInChildren<Transform>().Where(t=>t.name.StartsWith("Falling spring")).ToArray();Assert.That(streams.Length,Is.EqualTo(5));
+        foreach(var stream in streams)Assert.That(stream.GetComponentInParent<TerrainTile>(),Is.Not.Null);
+        foreach(var cloud in s.Arena.GetComponentsInChildren<SkyCloudDrift>())Assert.That(cloud.GetComponentsInChildren<Collider>(),Is.Empty);
+        s.BackToLobby();yield return null;
+    }
+
 }

@@ -23,6 +23,8 @@ def main(model,output,texture_dir=None):
     mapping.update({"ForestBark":"biome_trunk01","ForestBarkDark":"biome_trunk01","ForestBarkMoss":"biome_trunk01",
                     "ForestMasonry":"library_mosswall","ForestCarvedStone":"forest_weathered_paving","ForestRuinRecess":"library_mosswall",
                     "ForestMasonryMoss":"forest_leaf_litter","ForestBronze":"bronze","ForestLeafDeep":"forest_leaf_vein","ForestLeafGold":"forest_leaf_vein","ForestLeafSun":"forest_leaf_vein"})
+    for key in ("SkyMasonry","SkyCarvedStone","SkyCliff","SkyCliffDeep"):mapping[key]="sky_limestone"
+    mapping.update({"SkyMoss":"moss","SkyRoot":"wood","SkyBronze":"bronze","SkyBanner":"robe"})
     for mat in bpy.data.materials:
         folder=Path(texture_dir) if texture_dir else None
         if mat.name in ("TempleRuneFire","MoltenLava"):
@@ -47,6 +49,7 @@ def main(model,output,texture_dir=None):
             if suffix=="albedo":
                 mix=nodes.new("ShaderNodeMixRGB");mix.blend_type="MULTIPLY";mix.inputs[0].default_value=1
                 tint={"TeamCloth":(.34,.23,.36,1),"TeamTrim":(.63,.49,.33,1),"StoneDark":(.67,.68,.72,1),
+                      "SkyCliffDeep":(.59,.60,.72,1),"SkyBronze":(.88,.69,.39,1),"SkyBanner":(.78,.23,.13,1),
                       "ForestBarkDark":(.55,.43,.26,1),"ForestBarkMoss":(.58,.76,.30,1),"ForestLeafDeep":(.65,.81,.50,1),"ForestLeafGold":(.90,.74,.29,1),
                       "VolcanicBronze":(.90,.57,.32,1),"VolcanicBanner":(.65,.18,.10,1),"VolcanicRock":(.68,.67,.76,1),"VolcanicRecess":(.44,.43,.49,1),"Slate":(.77,.78,.84,1),"Sandstone":(.86,.83,.83,1),"Patina":(.52,.80,.72,1),"CitadelAshlar":(.90,.85,.78,1),"CitadelTrim":(1,.96,.86,1),"CitadelRecess":(.67,.66,.74,1)}.get(mat.name,(1,1,1,1))
                 mix.inputs[2].default_value=tint;links.new(n.outputs["Color"],mix.inputs[1]);links.new(mix.outputs[0],bs.inputs["Base Color"])

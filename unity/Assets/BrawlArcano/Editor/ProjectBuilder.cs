@@ -118,7 +118,7 @@ namespace BrawlArcano.EditorTools {
             result.spellSeal=Load<Sprite>(Generated+"HudArt/spell_seal.png");result.astralCrest=Load<Sprite>(Generated+"HudArt/astral_crest.png");
             result.grimoire=Load<Sprite>(Generated+"Grimoire/open_grimoire.png");result.goldPlate=Load<Sprite>(Generated+"Grimoire/gold_plate.png");
             result.logo=Load<Sprite>(Generated+"Brand/logo.png");result.skyPanorama=Load<Texture2D>(Generated+"Textures/sky_citadel.png");
-            result.skyDay=Load<Texture2D>(Generated+"Textures/sky_day.png");result.skyForest=Load<Texture2D>(Generated+"Textures/sky_forest_canopy.png");
+            result.skyDay=Load<Texture2D>(Generated+"Textures/sky_day.png");result.skyRuins=Load<Texture2D>(Generated+"Textures/sky_ruins_clouds.png");result.skyForest=Load<Texture2D>(Generated+"Textures/sky_forest_canopy.png");
             result.skyNight=Load<Texture2D>(Generated+"Textures/sky_night.png");result.skyStorm=Load<Texture2D>(Generated+"Textures/sky_storm.png");
             result.skyVolcano=Load<Texture2D>(Generated+"Textures/sky_volcanic_caldera.png");result.skySanctuary=Load<Texture2D>(Generated+"Textures/sky_extreme_sanctuary.png");
             var materials=new List<MaterialEntry>();
@@ -188,9 +188,18 @@ namespace BrawlArcano.EditorTools {
             }
             Lit("MushroomStem","#e3d1aa","wood");Lit("MushroomCap","#df9844","bronze",0,.39f,.18f);Lit("MushroomGills","#c18b50","wood");
             LibraryLit("ForestPaving","forest_weathered_paving","#e0d6bd",.90f);LibraryLit("ForestPavingWarm","forest_weathered_paving","#eac9a6",.82f);
-            Lit("SkyPaving","#cbd6e0","hero_ashlar");Lit("SkyPavingWarm","#e6e5da","hero_ashlar");
-            LibraryLit("SkyMasonry","library_masonry","#e3eafa",.72f);
-            LibraryLit("SkyCliff","library_escarpment","#ddd6db",.72f);
+            LibraryLit("SkyPaving","sky_limestone","#e0d6d1",.86f);LibraryLit("SkyPavingWarm","sky_limestone","#f3dfbd",.80f);
+            LibraryLit("SkyMasonry","sky_limestone","#e6d6c5",.85f);
+            LibraryLit("SkyCarvedStone","sky_limestone","#edd9ae",.84f);
+            LibraryLit("SkyCliff","sky_limestone","#bcaeb0",.96f);LibraryLit("SkyCliffDeep","sky_limestone","#9b9cae",.87f);
+            Lit("SkyMoss","#a6b77a","moss");Lit("SkyRoot","#b6a187","wood");Lit("SkyBronze","#d0ad6f","bronze",.63f,.42f);
+            Lit("SkyRune","#5bd5ec","",.07f,.57f,1.2f);
+            Lit("SkyBanner","#c24f3d","robe",0,.28f);materials.Last().material.SetFloat("_Cull",0);materials.Last().material.doubleSidedGI=true;EditorUtility.SetDirty(materials.Last().material);
+            foreach(var cloud in new[]{("SkyCloudNear",new Color(1.17f,1.12f,1.06f),new Color(.48f,.63f,.90f),.12f),("SkyCloudFar",new Color(.91f,.95f,1f),new Color(.65f,.77f,.96f),.55f)}){
+                var mat=MaterialAsset(cloud.Item1,"BrawlArcano/SkyCloud");mat.SetColor("_BaseColor",cloud.Item2);mat.SetColor("_ShadeColor",cloud.Item3);mat.SetFloat("_Depth",cloud.Item4);
+                mat.SetTexture("_FlowMap",Load<Texture2D>(Generated+"Textures/sky_cloud_flow_field.png"));EditorUtility.SetDirty(mat);materials.Add(new MaterialEntry{key=cloud.Item1,material=mat});
+            }
+            var cascade=MaterialAsset("SkyCascade","BrawlArcano/SkyCascade");cascade.SetColor("_BaseColor",new Color(.41f,.76f,1f,.64f));cascade.SetTexture("_FlowMap",Load<Texture2D>(Generated+"Textures/sky_cloud_flow_field.png"));EditorUtility.SetDirty(cascade);materials.Add(new MaterialEntry{key="SkyCascade",material=cascade});
             foreach(var e in materials.Where(x=>x.key.StartsWith("ForestPaving")||x.key.StartsWith("SkyPaving"))){e.material.SetFloat("_BumpScale",.9f);EditorUtility.SetDirty(e.material);}
             var shaft=MaterialAsset("CanopyShaft","BrawlArcano/CanopyShaft");shaft.SetColor("_BaseColor",new Color(1f,.91f,.60f,.18f));materials.Add(new MaterialEntry{key="CanopyShaft",material=shaft});
             LibraryLit("ExtremeCliff","extreme_cliff","#ced0cc",.70f);LibraryLit("ExtremeFace","extreme_face","#d5d1ce",.73f);

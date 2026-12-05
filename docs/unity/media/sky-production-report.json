@@ -1,0 +1,70 @@
+{
+  "native": true,
+  "review_modes": [
+    {
+      "mode": "reference",
+      "arena": "sky",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 20,
+      "medianMs": 176.40939331054688,
+      "p90Ms": 197.2106170654297,
+      "p99Ms": 415.09722900390625,
+      "screenshot": "sky-production-reference.webp"
+    },
+    {
+      "mode": "sky-crossing",
+      "arena": "sky",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 20,
+      "medianMs": 180.47030639648438,
+      "p90Ms": 200.7631072998047,
+      "p99Ms": 392.78076171875,
+      "screenshot": "sky-production-sky-crossing.webp"
+    },
+    {
+      "mode": "sky-edge",
+      "arena": "sky",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 20,
+      "medianMs": 189.54910278320312,
+      "p90Ms": 212.73130798339844,
+      "p99Ms": 224.9349822998047,
+      "screenshot": "sky-production-sky-edge.webp"
+    },
+    {
+      "mode": "overview",
+      "arena": "sky",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 20,
+      "medianMs": 136.11195373535156,
+      "p90Ms": 149.09832763671875,
+      "p99Ms": 161.71214294433594,
+      "screenshot": "sky-production-overview.webp"
+    },
+    {
+      "mode": "sky-break",
+      "arena": "sky",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 20,
+      "medianMs": 187.20068359375,
+      "p90Ms": 205.21705627441406,
+      "p99Ms": 223.4977569580078,
+      "screenshot": "sky-production-sky-break.webp"
+    }
+  ]
+}
