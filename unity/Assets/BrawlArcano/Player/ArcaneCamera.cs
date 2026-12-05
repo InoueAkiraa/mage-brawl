@@ -11,7 +11,7 @@ namespace BrawlArcano.Player {
         Camera weaponView;Transform staff;StaffRelic relic;StaffFocusFx focus;ArcaneActor actor;
         readonly LookDynamics look=new LookDynamics();
         readonly ViewmodelMotion motion=new ViewmodelMotion();
-        float phase,trauma,kick,gait,eyeY,lastGround,groundBlend,airLanding;
+        float phase,trauma,kick,gait,eyeY,lastGround,groundBlend,airLanding,inspectAge=2;
         Vector3 staffRest,lastFeet,eyeXZ;
         bool eyeInitialized;
         public StaffRelic Relic=>relic;
@@ -21,6 +21,14 @@ namespace BrawlArcano.Player {
         public ViewmodelFrame Pose=>motion.Current;
         public StaffGesture Gesture=>motion.Gesture;
         public Transform StaffMount=>staff;
+        public bool Inspecting=>inspectAge<1.45f;
+        // A theatrical inspection of the impossible utensil, not a copied
+        // weapon animation. No movement, aiming or cast command is blocked.
+        public bool TryInspectArtifact(){
+            if(!actor||!actor.State.Alive||actor.Dashing||!relic||string.IsNullOrEmpty(relic.FestivalArtifact))return false;
+            inspectAge=0;return true;
+        }
+        public void CancelInspect()=>inspectAge=2;
         public void Initialize(ArcaneActor a,ArtCatalog art){
             ClearActor();
             actor=a;view=GetComponent<Camera>();view.fieldOfView=78;view.nearClipPlane=.07f;view.farClipPlane=400;
@@ -44,7 +52,7 @@ namespace BrawlArcano.Player {
             ResetLook();
         }
         public void ClearActor(){
-            actor=null;relic=null;focus=null;
+            actor=null;relic=null;focus=null;CancelInspect();
             if(weaponView){
                 if(view){
                     var data=view.GetUniversalAdditionalCameraData();data.cameraStack.Remove(weaponView);data.renderPostProcessing=true;
@@ -56,7 +64,7 @@ namespace BrawlArcano.Player {
         public void ResetLook(){
             if(!actor)return;look.Reset(actor.transform.eulerAngles.y);lastGround=actor.transform.position.y;
             lastFeet=eyeXZ=actor.transform.position;eyeY=lastFeet.y;eyeInitialized=false;phase=trauma=kick=gait=groundBlend=airLanding=0;
-            motion.Reset();if(staff){staff.localPosition=staffRest;staff.localRotation=Quaternion.Euler(12,-10,-19);}
+            motion.Reset();CancelInspect();if(staff){staff.localPosition=staffRest;staff.localRotation=Quaternion.Euler(12,-10,-19);}
             if(relic)relic.ResetGrip();if(focus)focus.ResetFocus();
             if(view)view.fieldOfView=78;if(weaponView){weaponView.enabled=true;view.GetUniversalAdditionalCameraData().renderPostProcessing=false;}
         }
@@ -72,7 +80,7 @@ namespace BrawlArcano.Player {
         public void SelectStaff(Color color)=>relic?.Select(color);
         public void ConfirmCast(SpellAsset spell){
             if(!spell)return;
-            motion.Cast(spell.spec);kick=Mathf.Clamp(.58f+spell.spec.cost*.013f,.65f,1);
+            CancelInspect();motion.Cast(spell.spec);kick=Mathf.Clamp(.58f+spell.spec.cost*.013f,.65f,1);
             trauma=Mathf.Clamp01(trauma+.10f+Mathf.Min(.12f,spell.spec.cost*.003f));relic?.Cast(spell.Color);focus?.Confirm(spell);
         }
         public void Shake(float amount)=>trauma=Mathf.Clamp01(trauma+amount);
@@ -97,6 +105,11 @@ namespace BrawlArcano.Player {
             trauma=Mathf.Max(0,trauma-dt*1.65f);kick*=Mathf.Exp(-8.5f*dt);
             var relative=Quaternion.Inverse(Quaternion.Euler(0,yaw,0))*actor.Velocity;
             var frame=motion.Step(dt,relative,grounded,actor.Dashing);
+            if(!relic||string.IsNullOrEmpty(relic.FestivalArtifact)||!actor.State.Alive||actor.Dashing)CancelInspect();
+            inspectAge=Mathf.Min(2,inspectAge+dt);
+            float inspect=Inspecting?Mathf.Sin(Mathf.PI*Mathf.Clamp01(inspectAge/1.45f)):0;
+            inspect=inspect*inspect*(3-2*inspect); // bounded presentation ease
+
             airLanding=Mathf.Lerp(airLanding,frame.Land,1-Mathf.Exp(-19*dt));
             if(actor.State.Alive){
                 float bob=(Mathf.Sin(phase*2)*.018f*gait*groundBlend)-airLanding*.035f;
@@ -110,8 +123,8 @@ namespace BrawlArcano.Player {
                 if(weaponView&&!weaponView.enabled){weaponView.enabled=true;view.GetUniversalAdditionalCameraData().renderPostProcessing=false;}
                 if(staff){
                     staff.gameObject.SetActive(true);
-                    staff.localPosition=Vector3.Lerp(staff.localPosition,staffRest+frame.Offset,1-Mathf.Exp(-24*dt));
-                    staff.localRotation=Quaternion.Slerp(staff.localRotation,Quaternion.Euler(new Vector3(12,-10,-19)+frame.Euler),1-Mathf.Exp(-25*dt));
+                    staff.localPosition=Vector3.Lerp(staff.localPosition,staffRest+frame.Offset+new Vector3(-.095f,.045f,-.035f)*inspect,1-Mathf.Exp(-24*dt));
+                    staff.localRotation=Quaternion.Slerp(staff.localRotation,Quaternion.Euler(new Vector3(12,-10,-19)+frame.Euler+new Vector3(-12,31,-12)*inspect),1-Mathf.Exp(-25*dt));
                     relic?.PresentGrip(frame.Grip,frame.Pendant,dt);focus?.Present(dt);
                 }
             }else{

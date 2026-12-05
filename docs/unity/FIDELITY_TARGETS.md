@@ -164,3 +164,7 @@ A [revisão de escarpas e distritos](SKY_DISTRICTS.md) substitui as três silhue
 ### Eventos ao vivo — vertical das Ruínas Celestes
 
 [Produção e validação dos três eventos](LIVE_SKY_EVENTS.md): a máquina de fases, catálogo por arena, arbitragem com ults e a propriedade de atmosfera estão implementados. Maré volumétrica, criaturas do céu e vento com gravidade real são assinaturas distintas. O próximo gate é expandir os outros quinze eventos (Cidadela primeiro, incluindo comédia de artefatos) e refinar as ults no mesmo sistema de antecipação e restauração. Não encerrar a meta artística ou a aferição em GPU real.
+
+### Eventos ao vivo — vertical da Cidadela
+
+[Três eventos e quatro instrumentos impossíveis](LIVE_CITADEL_EVENTS.md) acrescentam um segundo mapa com agenda própria, luz e céu temporários, animação das ilhas verdadeiramente móveis e inspeção original com grip preservado. Total 6/18; próximos doze eventos das quatro arenas restantes, refinamento das ults, fidelidade do Santuário/Geleira e validação em GPU física continuam abertos.

@@ -10,9 +10,9 @@ using UnityEngine.Rendering;
 namespace BrawlArcano.VFX {
     public readonly struct LiveAtmosphereFrame {
         public readonly Color Tint;public readonly float TintAmount,Light;
-        public readonly Vector4 Clouds,Gust;
-        public LiveAtmosphereFrame(Color tint,float amount,float light,Vector4 clouds=default,Vector4 gust=default){
-            Tint=tint;TintAmount=amount;Light=light;Clouds=clouds;Gust=gust;
+        public readonly Vector4 Clouds,Gust,Sky;
+        public LiveAtmosphereFrame(Color tint,float amount,float light,Vector4 clouds=default,Vector4 gust=default,Vector4 sky=default){
+            Tint=tint;TintAmount=amount;Light=light;Clouds=clouds;Gust=gust;Sky=sky;
         }
     }
     public interface ILiveEventVisual:IDisposable {

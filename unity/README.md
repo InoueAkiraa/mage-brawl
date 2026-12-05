@@ -98,4 +98,4 @@ python tools/unity_pipeline/dev.py profile --arena island --arena forest --arena
 
 ### Ruínas Celestes e luz coerente
 
-[Escarpas, distritos, cascatas e travessia real](../docs/unity/SKY_DISTRICTS.md) · [Auditoria do céu e da direção de sombra](../docs/unity/CELESTIAL_LIGHTING.md) · [Diagnóstico das ults e direção de produção dos eventos ao vivo](../docs/unity/LIVE_EVENTS_DESIGN.md). Os [três eventos das Ruínas Celestes](../docs/unity/LIVE_SKY_EVENTS.md) estão integrados ao duelo Unity; os outros quinze ainda são projeto.
+[Escarpas, distritos, cascatas e travessia real](../docs/unity/SKY_DISTRICTS.md) · [Auditoria do céu e da direção de sombra](../docs/unity/CELESTIAL_LIGHTING.md) · [Diagnóstico das ults e direção de produção dos eventos ao vivo](../docs/unity/LIVE_EVENTS_DESIGN.md). Os [três eventos das Ruínas Celestes](../docs/unity/LIVE_SKY_EVENTS.md) estão integrados ao duelo Unity, assim como os [três da Cidadela](../docs/unity/LIVE_CITADEL_EVENTS.md): seis dos 18. Na Feira, I / D-pad acima inspeciona o artefato mágico temporário, sem interferir na conjuração. Os outros doze ainda são projeto.

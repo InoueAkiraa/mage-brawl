@@ -13,7 +13,8 @@ namespace BrawlArcano.World {
         string runningWeather="";
         int liveLease,nextLease;string liveEvent="";
         public string ActiveLiveEvent=>liveEvent;
-        static readonly int LiveCloud=Shader.PropertyToID("_ArcaneLiveCloud"),SkyGust=Shader.PropertyToID("_ArcaneSkyGust");
+        static readonly int LiveCloud=Shader.PropertyToID("_ArcaneLiveCloud"),SkyGust=Shader.PropertyToID("_ArcaneSkyGust"),
+            EventSky=Shader.PropertyToID("_ArcaneEventSky"),EventSourceDir=Shader.PropertyToID("_ArcaneEventSourceDir");
         public bool OwnsLiveEvent(int lease)=>lease!=0&&lease==liveLease&&runningWeather=="";
         public bool TryBeginLiveEvent(string id,out int lease){
             lease=0;if(liveLease!=0||runningWeather!=""||string.IsNullOrEmpty(id))return false;
@@ -21,7 +22,7 @@ namespace BrawlArcano.World {
         }
         void ResetLiveLease(){
             liveLease=0;liveEvent="";
-            Shader.SetGlobalVector(LiveCloud,Vector4.zero);Shader.SetGlobalVector(SkyGust,Vector4.zero);
+            Shader.SetGlobalVector(LiveCloud,Vector4.zero);Shader.SetGlobalVector(SkyGust,Vector4.zero);Shader.SetGlobalVector(EventSky,Vector4.zero);Shader.SetGlobalVector(EventSourceDir,Vector4.zero);
         }
         public void ReleaseLiveEvent(int lease){
             if(!OwnsLiveEvent(lease))return;
@@ -29,7 +30,7 @@ namespace BrawlArcano.World {
         }
         // Presentation lease: an interrupted director can never restore over
         // a newer ritual or arena. No HP, colliders or shared assets are edited.
-        public bool ApplyLiveEvent(int lease,Color tint,float tintAmount,float lightMultiplier,Vector4 cloud,Vector4 gust){
+        public bool ApplyLiveEvent(int lease,Color tint,float tintAmount,float lightMultiplier,Vector4 cloud,Vector4 gust,Vector4 eventSky=default){
             if(!OwnsLiveEvent(lease))return false;
             tintAmount=Mathf.Clamp01(tintAmount);
             RenderSettings.fogColor=Color.Lerp(fog,tint,tintAmount*.35f);
@@ -41,7 +42,8 @@ namespace BrawlArcano.World {
             var skyColor=Color.Lerp(skyTint,tint,tintAmount*.22f);
             if(sky)sky.SetColor(sky.HasProperty("_Tint")?"_Tint":"_SkyTint",skyColor);
             CompositeSky(true,skyColor);
-            Shader.SetGlobalVector(LiveCloud,cloud);Shader.SetGlobalVector(SkyGust,gust);
+            Shader.SetGlobalVector(LiveCloud,cloud);Shader.SetGlobalVector(SkyGust,gust);Shader.SetGlobalVector(EventSky,eventSky);
+            var source=sun?-sun.transform.forward:Vector3.up;Shader.SetGlobalVector(EventSourceDir,new Vector4(source.x,source.y,source.z,0));
             return true;
         }
         public string ActiveWeather=>runningWeather;

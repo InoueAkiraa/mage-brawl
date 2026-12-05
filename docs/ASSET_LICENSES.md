@@ -63,3 +63,5 @@ Oito derivados de material usam os scans tileable CC0 `rock_boulder_cracked` e `
 ### Eventos ao vivo (Unity)
 
 As malhas procedurais dos Leviatãs e fitas de vento, shaders de apresentação e clipes sintetizados em runtime são autoria do projeto (`unity/Assets/BrawlArcano/VFX/LiveEventMesh.cs`, `LiveEventAudio.cs`, `Art/Shaders/CloudLeviathan.shader` e `SkyWind.shader`). Reutilizam o campo volumétrico e materiais de autoria já inventariados; não houve importação de fonte/asset externo, gravação de animal, modelo proprietário ou API de geração paga. A biblioteca de 624 assets permanece com a mesma proveniência.
+
+Cidadela: anéis, estrelas, rastros orbitais e quatro relíquias procedurais (bule de porcelana, sino de bronze, lamparina e ampulheta) são recursos autorais em `CelestialEventMesh.cs`, `FestivalRelicMesh.cs`, `CelestialEvent.shader` e `LiveEventSky.hlsl`. Os materiais reutilizam as chaves do cajado próprio e três novas cores URP; áudio sintetizado em `LiveEventAudio.cs`. Nenhum download novo ou ativo de arma/jogo proprietário. A biblioteca licenciada continua com 624 entradas.

@@ -9,6 +9,7 @@ namespace BrawlArcano.World {
         sealed class Slot {public Renderer renderer;public int index;public bool astral;}
         readonly List<Slot> emissive=new List<Slot>();
         MaterialPropertyBlock block;
+        public float EventAlignment{get;set;}
         public static void Configure(Transform instrument,ArtCatalog art){
             instrument.gameObject.AddComponent<CrownAmbience>();
             // A single, non-shadow casting local light belongs to the mineral
@@ -45,14 +46,14 @@ namespace BrawlArcano.World {
             }
         }
         void Update(){
-            float glow=1.55f+.72f*(.5f+.5f*Mathf.Sin(Time.time*1.65f));
+            float glow=(1.55f+.72f*(.5f+.5f*Mathf.Sin(Time.time*1.65f)))*(1+EventAlignment*.65f);
             foreach(var slot in emissive){
                 if(!slot.renderer)continue;
                 slot.renderer.GetPropertyBlock(block,slot.index);
                 if(slot.astral){
                     block.SetColor("_BaseColor",new Color(.24f,.91f,.83f,1));
                     block.SetFloat("_InnerGlow",.96f);
-                    block.SetFloat("_ArcaneRadiance",.53f);
+                    block.SetFloat("_ArcaneRadiance",.53f+EventAlignment*.37f);
                 }
                 block.SetColor("_EmissionColor",new Color(.13f,.72f,.92f,1)*glow*(slot.astral?.13f:1f));slot.renderer.SetPropertyBlock(block,slot.index);
             }

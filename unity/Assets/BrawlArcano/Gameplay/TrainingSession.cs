@@ -135,7 +135,7 @@ namespace BrawlArcano.Gameplay {
             }
             local=actors[0];stepDistance=0;localWasGrounded=false;cameraRig.Initialize(local,art);
             magic=new SpellCombat(catalog,art,arena,effects,actors);ritual=new RitualController(arena,effects,magic,catalog,atmosphere,actors);mapMechanics=new MapMechanics(arena,catalog,magic,effects,actors);
-            liveEvents=new LiveEventDirector(arena,art,atmosphere,MatchSeed);
+            liveEvents=new LiveEventDirector(arena,art,atmosphere,MatchSeed,actors,cameraRig);
             ritual.Accepted+=liveEvents.Interrupt;
             magic.CastConfirmed+=(a,s)=>{if(a==local)cameraRig.ConfirmCast(s);};
             magic.ImpactConfirmed+=(a,p,id)=>{
@@ -171,7 +171,7 @@ namespace BrawlArcano.Gameplay {
             if(hud.Paused)return;
             if(Cursor.lockState!=CursorLockMode.Locked){if(input.CastPressed){Pointer(true);}castHeld=false;movement=Vector2.zero;return;}
             if(!local.State.Alive){movement=Vector2.zero;castHeld=false;return;}
-            cameraRig.Look(input.Look);
+            cameraRig.Look(input.Look);if(input.Inspect)cameraRig.TryInspectArtifact();
             SelectSpellSlot(input.Select(selected));movement=input.Move;
             jumpQueued|=input.Jump;dashQueued|=input.Dash;ritualQueued|=input.Ritual;castHeld=input.Cast;
         }

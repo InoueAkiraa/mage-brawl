@@ -11,6 +11,98 @@ using GraphicsTier=BrawlArcano.Gameplay.GraphicsTier;
 using BrawlArcano.Core;
 using BrawlArcano.World;
 public sealed class TrainingSmoke {
+    [UnityTest] public IEnumerator CitadelEventsMoveOnlySceneryAndPreserveDestroyedCrown(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;s.Begin(GameData.Elements,"meteorfall",401);
+        yield return new WaitForFixedUpdate();s.enabled=false;
+        var hero=s.Arena.structures.Single(t=>t.spec.kind=="tower");
+        var crown=hero.instrument.GetComponent<CrownAmbience>();var orbit=hero.instrument.GetComponent<IdleOrbit>();
+        var districts=s.Arena.GetComponentsInChildren<Transform>(true).Where(t=>t.name.StartsWith(BrawlArcano.VFX.CitadelLiveEventVisual.DistrictPrefix))
+            .ToDictionary(t=>t,t=>(position:t.localPosition,rotation:t.localRotation,scale:t.localScale));
+        Assert.That(districts.Count,Is.EqualTo(10));Assert.That(districts.Keys.All(t=>t.GetComponentsInChildren<Collider>(true).Length==0),Is.True);
+        var colliders=s.Arena.GetComponentsInChildren<Collider>(true);
+        var baseSky=RenderSettings.skybox;var baseFog=RenderSettings.fogColor;float baseSun=s.atmosphere.sun.intensity;
+        foreach(var id in new[]{"citadel_alignment","citadel_parade"}){
+            // Compare to the combat state at this event's entry: prior deliberate
+            // tower damage is not an event-induced geometry change.
+            var physical=colliders.ToDictionary(c=>c,c=>c.transform.position);
+            s.graphics.Apply(GraphicsTier.High,false);
+            var def=LiveEventCatalog.Find(id);Assert.That(s.TryReviewLiveEvent(id),Is.True);
+            s.SampleLiveEventForReview(s.Clock+def.Warning*.8f);Assert.That(s.LiveEvent.Phase,Is.EqualTo(LiveEventPhase.Warning));
+            Assert.That(s.MatchGravity,Is.EqualTo(1));
+            s.SampleLiveEventForReview(s.Clock+def.Warning+def.Duration*.56f);
+            Assert.That(s.MatchGravity,Is.EqualTo(def.Gravity).Within(.001f));
+            var root=s.Arena.GetComponentsInChildren<Transform>(true).Single(t=>t.name=="Live event presentation • "+id);
+            Assert.That(root.GetComponentsInChildren<Collider>(true),Is.Empty);Assert.That(root.GetComponent<AudioSource>().clip.samples,Is.GreaterThan(1000));
+            if(id=="citadel_alignment"){
+                Assert.That(s.LiveEvents.VisibleObjects,Is.EqualTo(7));
+                Assert.That(crown.EventAlignment,Is.GreaterThan(.99f));Assert.That(orbit.EventMultiplier,Is.GreaterThan(1));
+                Assert.That(Shader.GetGlobalVector("_ArcaneEventSky").y,Is.GreaterThan(.99f));
+                var source=Shader.GetGlobalVector("_ArcaneEventSourceDir");
+                Assert.That(Vector3.Dot(new Vector3(source.x,source.y,source.z),-s.atmosphere.sun.transform.forward),Is.GreaterThan(.999f));
+                hero.ApplyHp(hero.spec.hp*.60f,s.Clock,Color.clear);Assert.That(hero.instrument.gameObject.activeSelf,Is.False);
+                s.SampleLiveEventForReview(s.Clock+def.Warning+8);
+                Assert.That(hero.instrument.gameObject.activeSelf,Is.False,"astral visual cannot resurrect a damaged instrument");
+            }else{
+                Assert.That(s.LiveEvents.VisibleObjects,Is.EqualTo(10));
+                Assert.That(districts.Max(d=>Vector3.Distance(d.Key.localPosition,d.Value.position)),Is.GreaterThan(20));
+                Assert.That(physical.All(x=>x.Key.transform.position==x.Value),Is.True);
+            }
+            s.graphics.Apply(GraphicsTier.Potato,false);
+            Assert.That(s.LiveEvents.VisibleObjects,Is.EqualTo(id=="citadel_alignment"?4:5));
+            Assert.That(s.MatchGravity,Is.EqualTo(def.Gravity).Within(.001f));s.graphics.Apply(GraphicsTier.High,false);
+            s.SampleLiveEventForReview(s.Clock+def.Warning+def.Duration+def.Recovery*.5f);
+            Assert.That(s.LiveEvent.Phase,Is.EqualTo(LiveEventPhase.Recovery));
+            s.SampleLiveEventForReview(s.Clock+def.Total+.05f);yield return null;
+            Assert.That(s.LiveEvent.IsActive,Is.False);Assert.That(s.atmosphere.ActiveLiveEvent,Is.Empty);
+            Assert.That(s.MatchGravity,Is.EqualTo(1));Assert.That(Shader.GetGlobalVector("_ArcaneEventSky"),Is.EqualTo(Vector4.zero));
+            Assert.That(Shader.GetGlobalVector("_ArcaneEventSourceDir"),Is.EqualTo(Vector4.zero));Assert.That(crown.EventAlignment,Is.Zero);Assert.That(orbit.EventMultiplier,Is.EqualTo(1));
+            Assert.That(districts.All(d=>d.Key.localPosition==d.Value.position&&d.Key.localRotation==d.Value.rotation&&d.Key.localScale==d.Value.scale),Is.True);
+            Assert.That(RenderSettings.skybox,Is.SameAs(baseSky));Assert.That(RenderSettings.fogColor,Is.EqualTo(baseFog));
+            Assert.That(s.atmosphere.sun.intensity,Is.EqualTo(baseSun).Within(.001f));Assert.That(hero.DamageStage,Is.EqualTo(1));
+            Assert.That(hero.instrument.gameObject.activeSelf,Is.False);
+        }
+        s.BackToLobby();s.enabled=true;yield return null;
+    }
+    [UnityTest] public IEnumerator FestivalKeepsGripCrystalCastAndRestoresOnRitualAndRespawn(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;s.Begin(GameData.Elements,"meteorfall",401);
+        yield return new WaitForFixedUpdate();s.enabled=false;
+        var fp=s.cameraRig.Relic;var existing=fp.GetComponentsInChildren<Renderer>(true).ToDictionary(r=>r,r=>r.forceRenderingOff);
+        var jewel=fp.CrystalPivot;var palm=fp.GetComponentsInChildren<Transform>(true).Single(t=>t.name=="StaffGripPalm");
+        Assert.That(fp.HasGrip,Is.True);Assert.That(s.cameraRig.TryInspectArtifact(),Is.False);
+        var def=LiveEventCatalog.Find("citadel_festival");
+        Assert.That(s.TryReviewLiveEvent(def.Id),Is.True);s.SampleLiveEventForReview(s.Clock+def.Warning*.8f);
+        Assert.That(fp.FestivalArtifact,Is.Empty,"warning precedes actual transformation");
+        s.SampleLiveEventForReview(s.Clock+def.Warning+2);
+        Assert.That(s.LiveEvents.VisibleObjects,Is.EqualTo(5));Assert.That(s.Actors.Select(a=>a.staffRelic.FestivalArtifact).Distinct().Count(),Is.EqualTo(4));
+        Assert.That(fp.FestivalArtifact,Is.EqualTo(s.Local.staffRelic.FestivalArtifact));Assert.That(fp.CrystalPivot,Is.SameAs(jewel));Assert.That(palm.gameObject.activeInHierarchy,Is.True);
+        Assert.That(existing.Keys.Where(r=>r.name=="KeeperSceptre").All(r=>r.forceRenderingOff),Is.True);
+        Assert.That(existing.Keys.Where(r=>r.name=="StaffCore"||r.name=="StaffGripPalm"||r.name.StartsWith("StaffFinger")).All(r=>r.forceRenderingOff==existing[r]),Is.True);
+        var prop=fp.GetComponentsInChildren<MeshFilter>(true).Single(m=>m.name.StartsWith("Feira •"));
+        Assert.That(prop.GetComponentsInChildren<Collider>(true),Is.Empty);
+        Assert.That(BrawlArcano.VFX.FestivalRelicMesh.Triangles(prop.sharedMesh),Is.LessThan(14000));
+        Assert.That(prop.sharedMesh.bounds.size.magnitude,Is.InRange(.7f,1.25f));
+        string variant=fp.FestivalArtifact;s.Local.Respawn(s.Arena.Spawn(0));s.cameraRig.ResetLook();
+        Assert.That(fp.FestivalArtifact,Is.EqualTo(variant));Assert.That(s.Local.staffRelic.FestivalArtifact,Is.EqualTo(variant));
+        var pos=s.cameraRig.StaffMount.localPosition;
+        Assert.That(s.cameraRig.TryInspectArtifact(),Is.True);
+        for(int i=0;i<20;i++)s.cameraRig.Present(.035f);
+        Assert.That(Vector3.Distance(pos,s.cameraRig.StaffMount.localPosition),Is.GreaterThan(.045f));
+        var spell=s.catalog.Spell(s.Local.Loadout[0]);float mana=s.Local.State.Mana;
+        Assert.That(s.Magic.TryCast(s.Local,spell,s.Local.transform.position+s.cameraRig.FlatForward*9,s.Clock),Is.True);
+        Assert.That(s.Local.State.Mana,Is.EqualTo(mana-spell.spec.cost).Within(.01f));
+        Assert.That(s.cameraRig.Focus.LastSpell,Is.EqualTo(spell.spec.id));Assert.That(s.cameraRig.Inspecting,Is.False);
+        Assert.That(s.Ritual.TryStart(s.Local,s.Clock,s.Remaining),Is.False);Assert.That(fp.FestivalArtifact,Is.EqualTo(variant));
+        for(int i=0;i<s.catalog.combat.ultimateKills;i++)s.Local.State.CreditKill(false);
+        Assert.That(s.Ritual.TryStart(s.Local,s.Clock,s.Remaining),Is.True);yield return null;
+        Assert.That(fp.FestivalArtifact,Is.Empty);Assert.That(s.Actors.All(a=>a.staffRelic.FestivalArtifact==""),Is.True);
+        Assert.That(existing.All(x=>x.Key&&x.Key.forceRenderingOff==x.Value),Is.True);
+        Assert.That(fp.GetComponentsInChildren<Transform>(true).Any(t=>t.name.StartsWith("Feira •")),Is.False);
+        Assert.That(s.cameraRig.TryInspectArtifact(),Is.False);
+        Assert.That(s.atmosphere.ActiveLiveEvent,Is.Empty);Assert.That(s.LiveEvent.IsActive,Is.False);
+        s.BackToLobby();s.enabled=true;yield return null;
+    }
     [UnityTest] public IEnumerator SkyEventsUseRealPhasesAndRestoreOnlyPresentation(){
         yield return SceneManager.LoadSceneAsync("Training");yield return null;
         var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;

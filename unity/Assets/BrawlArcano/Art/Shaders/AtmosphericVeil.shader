@@ -11,6 +11,7 @@ Shader "Hidden/BrawlArcano/AtmosphericVeil" {
    #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
    #include "Packages/com.unity.render-pipelines.core/Runtime/Utilities/Blit.hlsl"
    #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
+   #include "LiveEventSky.hlsl"
    float4 _ArcaneVeilParams;
    half4 _ArcaneVeilColor,_ArcaneVeilScattering;
    float4 _ArcaneVeilLightDir;
@@ -35,7 +36,7 @@ Shader "Hidden/BrawlArcano/AtmosphericVeil" {
       #else
        c*=4.5947938;
       #endif
-      return half4(c*_ArcaneSkyTint.rgb*_ArcaneSkyLook.x,original.a);
+      return half4(ArcaneLiveEventSky(c*_ArcaneSkyTint.rgb*_ArcaneSkyLook.x,d),original.a);
    }
    float DensityAt(float y) {
       // Do not infinitely amplify fog below an island, and do not flatten

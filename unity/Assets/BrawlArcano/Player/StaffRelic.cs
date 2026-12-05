@@ -15,6 +15,9 @@ namespace BrawlArcano.Player {
         float angle,pulse,clock,grip;
         Vector2 pendantMotion;
         public float Pulse=>pulse;
+        public Transform CrystalPivot=>core;
+        public string FestivalArtifact{get;private set;}="";
+        public void SetFestivalArtifact(string name){FestivalArtifact=name??"";}
         public float GripWeight=>grip;
         public Color ElementColor=>current;
         public bool HasMechanism=>core&&orbitA&&orbitB&&pendant;

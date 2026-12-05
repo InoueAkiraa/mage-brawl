@@ -102,6 +102,19 @@ static class Program
         Assert(!interrupt.Tick(90,90,true,true).IsActive,"blocked schedule");
         Assert(!interrupt.Tick(91,89,false,true).IsActive&&interrupt.NextTime>=99,"post-ritual buffer");
         Near(interrupt.Current(91).Gravity,1,"no persistent modifier");
+        var citadelSchedule=new LiveEventSchedule("island",401);
+        var citadelSeen=new System.Collections.Generic.HashSet<string>();
+        Assert(LiveEventCatalog.ForArena("island").Length==3&&LiveEventCatalog.ForArena("sky").Length==3,"six implemented world events");
+        Assert(!citadelSchedule.TryStart("sky_tide",0,180,false),"Citadel cannot receive Sky event");
+        for(int i=0;i<3;i++){
+            float t=citadelSchedule.NextTime;var e=citadelSchedule.Tick(t,180-t,false,true);
+            Assert(e.IsActive&&e.Spec.Arena=="island"&&citadelSeen.Add(e.Spec.Id),"Citadel selection without repeats");
+            Near(e.Gravity,1,"Citadel warning safety");
+            var active=citadelSchedule.Tick(t+e.Spec.Warning+1,180-t,false,true);
+            Near(active.Gravity,e.Spec.Gravity,"Citadel event rule");
+            Assert(!citadelSchedule.Tick(t+e.Spec.Total+.02f,180-t,false,true).IsActive,"Citadel expiration");
+        }
+        Assert(citadelSeen.SetEquals(new[]{"citadel_alignment","citadel_parade","citadel_festival"}),"all Citadel event IDs");
         Console.WriteLine("CORE TEST PASS: "+count+" assertions");
     }
 }

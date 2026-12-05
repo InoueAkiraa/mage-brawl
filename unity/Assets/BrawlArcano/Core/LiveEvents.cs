@@ -24,7 +24,10 @@ namespace BrawlArcano.Core {
         static readonly LiveEventSpec[] implemented={
             new LiveEventSpec("sky_tide","sky","MARÉ DE NUVENS","O mar de nuvens está subindo","As bordas continuam navegáveis",3.5f,12f,3.5f),
             new LiveEventSpec("sky_leviathans","sky","CORTEJO DOS LEVIATÃS","Gigantes cruzam o horizonte","Criaturas de nuvem · sem perigo",3.8f,15f,4f),
-            new LiveEventSpec("sky_windturn","sky","VIRADA DOS VENTOS","A gravidade vai diminuir","Queda mais lenta · cuidado com os saltos",3.5f,12f,3f,.78f)
+            new LiveEventSpec("sky_windturn","sky","VIRADA DOS VENTOS","A gravidade vai diminuir","Queda mais lenta · cuidado com os saltos",3.5f,12f,3f,.78f),
+            new LiveEventSpec("citadel_alignment","island","ALINHAMENTO DO ARQUIVO CELESTE","O observatório começa a alinhar","Gravidade reduzida · salto mais longo",3.8f,13f,4f,.86f),
+            new LiveEventSpec("citadel_parade","island","DESFILE DOS DISTRITOS PERDIDOS","As ilhas distantes retomam sua órbita","Dança da cidade · arena intacta",3.5f,14f,4f),
+            new LiveEventSpec("citadel_festival","island","FEIRA DOS RELICÁRIOS IMPOSSÍVEIS","Os cajados vão sofrer uma estranha troca","I · Inspecionar   |   Magia intacta",3.2f,15f,3.4f)
         };
         public static LiveEventSpec Find(string id){
             foreach(var s in implemented)if(s.Id==id)return s;

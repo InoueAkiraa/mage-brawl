@@ -13,6 +13,7 @@ Shader "BrawlArcano/SeamlessPanorama" {
    #pragma fragment Frag
    #pragma target 3.0
    #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+   #include "LiveEventSky.hlsl"
    TEXTURE2D(_MainTex);SAMPLER(sampler_MainTex);
    CBUFFER_START(UnityPerMaterial)
     half4 _Tint;float _Exposure,_Rotation;
@@ -36,7 +37,7 @@ Shader "BrawlArcano/SeamlessPanorama" {
     #else
      rgb*=4.5947938;
     #endif
-    return half4(rgb*_Tint.rgb*_Exposure,1);
+    return half4(ArcaneLiveEventSky(rgb*_Tint.rgb*_Exposure,d),1);
    }
    ENDHLSL
   }

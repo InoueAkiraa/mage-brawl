@@ -12,7 +12,7 @@ def main():
  p.add_argument("--player",type=Path,default=ROOT/"unity/Builds/BrawlArcano.x86_64")
  p.add_argument("--out",type=Path,default=ROOT/"art-review/arena-review")
  p.add_argument("--arena",choices=ARENAS,action="append")
- p.add_argument("--mode",choices=("reference","overview","lobby","combat","stress","citadel-crown","citadel-district","composition","ground-detail","edge","edge-glyph","destruction","glacier-edge","glacier-bridge","glacier-break","glacier-dais","glacier-alpine","glacier-snow","volcano-approach","volcano-edge","volcano-break","volcano-lava","volcano-eruption","forest-court","forest-oak","forest-break","forest-path","forest-roots","forest-root-break","forest-approach","sky-event-tide","sky-event-leviathans","sky-event-windturn","sky-crossing","sky-edge","sky-break","sky-clouds","sky-clouds-clear","sky-horizon","sky-winch","sky-winch-break","sky-approach","sky-district","sky-drain","light-study","traps-approach","traps-obelisk","traps-break","traps-ground","traps-edge"),action="append")
+ p.add_argument("--mode",choices=("reference","overview","lobby","combat","stress","citadel-crown","citadel-district","composition","ground-detail","edge","edge-glyph","destruction","glacier-edge","glacier-bridge","glacier-break","glacier-dais","glacier-alpine","glacier-snow","volcano-approach","volcano-edge","volcano-break","volcano-lava","volcano-eruption","forest-court","forest-oak","forest-break","forest-path","forest-roots","forest-root-break","forest-approach","citadel-event-alignment","citadel-event-parade","citadel-event-festival","sky-event-tide","sky-event-leviathans","sky-event-windturn","sky-crossing","sky-edge","sky-break","sky-clouds","sky-clouds-clear","sky-horizon","sky-winch","sky-winch-break","sky-approach","sky-district","sky-drain","light-study","traps-approach","traps-obelisk","traps-break","traps-ground","traps-edge"),action="append")
  p.add_argument("--frames",type=int,default=60)
  p.add_argument("--width",type=int,default=1280)
  p.add_argument("--height",type=int,default=720)
@@ -27,7 +27,7 @@ def main():
  if not a.player.is_file():p.error("Build the native Unity player first, or set --player")
  out=a.out.resolve();out.mkdir(parents=True,exist_ok=True);reports=[]
  modes=a.mode or ["reference","overview"]
- restricted=any(mode in ("composition","ground-detail","edge","edge-glyph","destruction","citadel-crown","citadel-district") for mode in modes)
+ restricted=any(mode.startswith("citadel-event-") or mode in ("composition","ground-detail","edge","edge-glyph","destruction","citadel-crown","citadel-district") for mode in modes)
  glacier=any(mode.startswith("glacier-") for mode in modes)
  volcano=any(mode.startswith("volcano-") for mode in modes)
  forest=any(mode.startswith("forest-") for mode in modes)

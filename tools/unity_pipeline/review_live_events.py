@@ -13,7 +13,10 @@ from review_citadel_districts import ROOT, gallery, read
 EVENTS = {
     "sky": (("sky-event-tide","sky_tide","Maré de Nuvens"),
             ("sky-event-leviathans","sky_leviathans","Cortejo dos Leviatãs"),
-            ("sky-event-windturn","sky_windturn","Virada dos Ventos"))
+            ("sky-event-windturn","sky_windturn","Virada dos Ventos")),
+    "island": (("citadel-event-alignment","citadel_alignment","Arquivo Celeste"),
+               ("citadel-event-parade","citadel_parade","Desfile dos Distritos Perdidos"),
+               ("citadel-event-festival","citadel_festival","Feira dos Relicários Impossíveis"))
 }
 TIERS=("high","medium","potato")
 PHASES=("before","warning","active","wide","recovery","after")
@@ -56,7 +59,7 @@ def validate(args,mode,event,tier):
         raise ValueError("Incorrect visual envelope "+stem)
     for k in ("before","after"):
         p=phases[k]
-        if p["objects"] or p["uniqueTriangles"] or p["intensity"] or p["gravity"]!=1 or any(p["cloud"].values()) or any(p["gust"].values()):
+        if p["objects"] or p["uniqueTriangles"] or p["intensity"] or p["gravity"]!=1 or any(p["cloud"].values()) or any(p["gust"].values()) or any(p.get(k,0) for k in ("districtDisplacement","crownAlignment","festivalRelics")) or any(p.get("eventSky",{}).values()):
             raise ValueError("Event state leaked "+stem)
     for p in row["phases"]:
         file=base/p["screenshot"]
@@ -72,6 +75,24 @@ def validate(args,mode,event,tier):
         if active["objects"]!=3 or not 5000<active["uniqueTriangles"]<10000:raise ValueError("Leviathan mesh gate")
     elif event=="sky_tide":
         if active["cloud"]["x"]<35 or active["objects"]:raise ValueError("Optical tide missing")
+    elif event=="citadel_alignment":
+        if abs(active["gravity"]-.86)>.001 or active["crownAlignment"]<.99 or active["eventSky"]["x"]!=1 or active["eventSky"]["y"]<.99 or active["objects"]!={"high":7,"medium":5,"potato":4}[tier]:
+            raise ValueError("Celestial alignment authority/visibility gate "+stem)
+    elif event=="citadel_parade":
+        if active["gravity"]!=1 or active["districtDisplacement"]<15 or active["objects"]!={"high":10,"medium":8,"potato":5}[tier]:
+            raise ValueError("District parade visibility gate "+stem)
+    elif event=="citadel_festival":
+        if (active["festivalRelics"]!=5 or len(set(active["worldArtifacts"]))!=4 or
+            active["firstPersonArtifact"]!=active["worldArtifacts"][0] or not row["inspectionStarted"] or
+            row["inspectionDisplacement"]<.045 or len(row["artifactScreenshots"])!=3):
+            raise ValueError("Festival relic/inspection gate "+stem)
+        files=[row["inspectionScreenshot"]]+[a["screenshot"] for a in row["artifactScreenshots"]]
+        for file in files:
+            with Image.open(base/file) as im:
+                if im.size!=(args.width,args.height):raise ValueError("Bad artifact screenshot "+file)
+                im.verify()
+        row["inspectionScreenshot"]=(Path(tier)/row["inspectionScreenshot"]).as_posix()
+        for a in row["artifactScreenshots"]:a["screenshot"]=(Path(tier)/a["screenshot"]).as_posix()
     row["screenshot"]=(Path(tier)/(stem+".png")).as_posix()
     for p in row["phases"]:p["screenshot"]=(Path(tier)/p["screenshot"]).as_posix()
     return row,phases
@@ -92,6 +113,12 @@ def report(args):
         media.mkdir(parents=True,exist_ok=True)
         for phase in ("active","wide"):
             with Image.open(file("high",phase)) as im:im.convert("RGB").save(media/f"live-{event}-{phase}.webp","WEBP",quality=89,method=6)
+        if event=="citadel_festival":
+            row=profiles["high"][0]
+            gallery(media/"live-island-festival-artifacts.webp",[
+                [(high["active"]["firstPersonArtifact"]+" · Primeira pessoa",file("high","active")),
+                 ("Inspeção",args.work/row["inspectionScreenshot"])],
+                [(a["artifact"],args.work/a["screenshot"]) for a in row["artifactScreenshots"]]],w=555,h=312)
     # Do not quietly accept changes to unrelated arenas or physical meshes.
     old=read(args.baseline/"inspection.json");new=read(args.work/"inspection.json")
     by_id={x["id"]:x for x in old["byArena"]}
@@ -111,15 +138,16 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("action",choices=("capture","report"))
     p.add_argument("--arena",choices=tuple(EVENTS),default="sky")
-    p.add_argument("--work",type=Path,default=ROOT/"art-review/art-next/live-sky")
-    p.add_argument("--baseline",type=Path,default=ROOT/"art-review/art-next/sky-districts")
+    p.add_argument("--work",type=Path)
+    p.add_argument("--baseline",type=Path)
     p.add_argument("--out",type=Path,default=ROOT/"docs/unity")
     p.add_argument("--player",type=Path,default=ROOT/"unity/Builds/BrawlArcano.x86_64")
     p.add_argument("--width",type=int,default=1280);p.add_argument("--height",type=int,default=720)
     p.add_argument("--frames",type=int,default=30)
     p.add_argument("--quality",choices=TIERS,action="append");p.add_argument("--mode",action="append")
     p.add_argument("--glcore",action="store_true")
-    a=p.parse_args();a.work=a.work.resolve()
+    a=p.parse_args();a.work=(a.work or ROOT/("art-review/art-next/live-sky" if a.arena=="sky" else "art-review/art-next/live-citadel")).resolve()
+    a.baseline=a.baseline or ROOT/("art-review/art-next/sky-districts" if a.arena=="sky" else "art-review/art-next/live-sky")
     allowed={m for m,_,_ in EVENTS[a.arena]}
     if a.mode and not set(a.mode)<=allowed:p.error("Unknown event mode for arena: "+str(a.mode))
     if a.action=="capture":capture(a)

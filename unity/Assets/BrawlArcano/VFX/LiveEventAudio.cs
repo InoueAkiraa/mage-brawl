@@ -19,7 +19,17 @@ namespace BrawlArcano.VFX {
                     id=="sky_windturn"?Mathf.Lerp(320,145,u):Mathf.Lerp(93,147,u);
                 phase+=2*Mathf.PI*freq/rate;
                 float sound;
-                if(id=="sky_leviathans"){
+                if(id=="citadel_alignment"){
+                    float chord=Mathf.Sin(2*Mathf.PI*174.6f*t)+.56f*Mathf.Sin(2*Mathf.PI*261.6f*t)+.36f*Mathf.Sin(2*Mathf.PI*349.2f*t);
+                    sound=.23f*chord+.12f*air+.15f*Mathf.Sin(phase*2)*Mathf.Exp(-5*Mathf.Abs(u-.57f));
+                }else if(id=="citadel_parade"){
+                    sound=.38f*Mathf.Sin(phase*.72f)+.24f*Mathf.Sin(phase*1.08f)+.12f*Mathf.Sin(phase*1.44f)+.32f*low;
+                }else if(id=="citadel_festival"){
+                    float notes=0;for(int n=0;n<3;n++){
+                        float age=t-n*.34f;if(age>=0)notes+=Mathf.Sin(2*Mathf.PI*(n==0?523.25f:n==1?392:659.25f)*age)*Mathf.Exp(-8*age)*Mathf.Clamp01(age*100);
+                    }
+                    sound=.45f*notes+.10f*Mathf.Sin(phase*2)+.08f*air;
+                }else if(id=="sky_leviathans"){
                     float throat=Mathf.Sin(phase)+.38f*Mathf.Sin(phase*2+.62f*Mathf.Sin(t*9))+.19f*Mathf.Sin(phase*3);
                     sound=.43f*throat+.32f*low+.14f*air; // distant harmonic call
                 }else if(id=="sky_windturn"){

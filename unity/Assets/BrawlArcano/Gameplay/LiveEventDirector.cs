@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using BrawlArcano.Player;
 using BrawlArcano.Core;
 using BrawlArcano.Art;
 using BrawlArcano.VFX;
@@ -10,7 +12,7 @@ namespace BrawlArcano.Gameplay {
     /// simulation timestamp, not a transform or a particle each tick.</summary>
     public sealed class LiveEventDirector:IDisposable {
         readonly LiveEventSchedule schedule;
-        readonly ArenaRuntime arena;readonly ArtCatalog art;readonly MapAtmosphere atmosphere;
+        readonly ArenaRuntime arena;readonly ArtCatalog art;readonly MapAtmosphere atmosphere;readonly IReadOnlyList<ArcaneActor> actors;readonly ArcaneCamera camera;
         ILiveEventVisual visual;int lease;
         public LiveEventFrame Frame{get;private set;}
         public float Gravity=>Frame.Gravity;
@@ -18,8 +20,8 @@ namespace BrawlArcano.Gameplay {
         public int VisibleObjects=>visual?.VisibleObjects??0;
         public int MeshTriangles=>visual?.MeshTriangles??0;
         public int EventsStarted=>schedule.EventsStarted;
-        public LiveEventDirector(ArenaRuntime arena,ArtCatalog art,MapAtmosphere atmosphere,int seed){
-            this.arena=arena;this.art=art;this.atmosphere=atmosphere;
+        public LiveEventDirector(ArenaRuntime arena,ArtCatalog art,MapAtmosphere atmosphere,int seed,IReadOnlyList<ArcaneActor> actors,ArcaneCamera camera){
+            this.arena=arena;this.art=art;this.atmosphere=atmosphere;this.actors=actors;this.camera=camera;
             schedule=new LiveEventSchedule(arena.Spec.id,seed);
         }
         public void Tick(float now,float remaining,bool ritualPending,bool automatic){
@@ -39,13 +41,16 @@ namespace BrawlArcano.Gameplay {
                     // Future arenas append specialized factories here;
                     // registering a design alone cannot enter the schedule.
                     if(frame.Spec.Arena=="sky")visual=new SkyLiveEventVisual(frame,arena,art);
+                    else if(frame.Spec.Arena=="island")visual=new CitadelLiveEventVisual(frame,arena,art,actors,camera);
                     else throw new InvalidOperationException("Unimplemented event "+frame.Spec.Id);
                 }catch{ClearVisual();schedule.Interrupt(now);throw;}
             }
             if(!atmosphere.OwnsLiveEvent(lease)){Interrupt(now);return;}
             Frame=frame;
-            var look=visual.Apply(frame);
-            atmosphere.ApplyLiveEvent(lease,look.Tint,look.TintAmount,look.Light,look.Clouds,look.Gust);
+            try{
+                var look=visual.Apply(frame);
+                atmosphere.ApplyLiveEvent(lease,look.Tint,look.TintAmount,look.Light,look.Clouds,look.Gust,look.Sky);
+            }catch{Interrupt(now);throw;}
         }
         public void ApplyBudget()=>visual?.ApplyBudget();
         public void Interrupt(float now){schedule.Interrupt(now);ClearVisual();}

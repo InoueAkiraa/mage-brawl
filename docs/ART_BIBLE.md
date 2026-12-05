@@ -67,3 +67,5 @@ As Ruínas Celestes constituem uma metrópole calcária de jardins suspensos, cl
 
 ### Fenômenos vivos do Céu
 Maré volumétrica distante, leviatãs de vapor esculpidos e correntes ascendentes de seda no horizonte são três assinaturas diferentes, não uma sobreposição de magia. Todos partem das condições do Céu e mantêm a leitura dos caminhos físicos. O aviso é inscrito no HUD; o mapa e a iluminação retornam ao estado-base depois. Ver [produção dos eventos celestes](unity/LIVE_SKY_EVENTS.md).
+
+Na Cidadela, o Arquivo Celeste revela uma carta de estrelas que nasce do observatório e preserva a fonte do panorama; bronze fosco, ouro antigo e ciano balizam as órbitas. As dez ilhas periféricas desfilam sem sugerir que plataformas jogáveis se movam. A Feira dos Relicários Impossíveis contrasta o material antigo sério com utensílios absurdos (bule, sino, lamparina e ampulheta), mantendo cristal elemental, mão e silhueta do mago; a inspeção é uma pose original, não uma interface ou animação de outro jogo. [Capturas e regras](unity/LIVE_CITADEL_EVENTS.md).

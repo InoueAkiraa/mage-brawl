@@ -1,6 +1,6 @@
 # Eventos ao vivo — Ruínas Celestes
 
-**Primeira vertical jogável do sistema:** três fenômenos autorais das Ruínas Celestes, independentes de eliminações. Os outros quinze continuam no [backlog de produção](LIVE_EVENTS_DESIGN.md), não são exibidos como eventos implementados. Os três rituais atuais conservam seus valores de dano, cargas e contrajogo. Nenhum pacote, asset proprietário ou serviço pago foi adicionado.
+**Primeira vertical jogável do sistema:** três fenômenos autorais das Ruínas Celestes, independentes de eliminações. Este relatório preserva o primeiro checkpoint: os outros quinze eram backlog nesse momento. Consulte o [estado atual da produção](LIVE_EVENTS_DESIGN.md), incluindo a vertical posterior da Cidadela. Os três rituais atuais conservam seus valores de dano, cargas e contrajogo. Nenhum pacote, asset proprietário ou serviço pago foi adicionado.
 
 ## Os acontecimentos
 

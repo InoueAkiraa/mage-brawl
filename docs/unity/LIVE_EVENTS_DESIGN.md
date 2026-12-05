@@ -1,6 +1,6 @@
 # Eventos ao vivo e catástrofes — direção de produção
 
-**Estado:** diagnóstico e backlog de 18 eventos; [três das Ruínas Celestes implementados](LIVE_SKY_EVENTS.md), os outros quinze ainda em projeto. A revisão nativa, testes e ligação à autoridade são gates por evento. Não alterar tacitamente as regras do Godot ou servidor atual.
+**Estado:** diagnóstico e backlog de 18 eventos; [três das Ruínas Celestes](LIVE_SKY_EVENTS.md) e [três da Cidadela](LIVE_CITADEL_EVENTS.md) implementados (6/18), os outros doze ainda em projeto. A revisão nativa, testes e ligação à autoridade são gates por evento. Não alterar tacitamente as regras do Godot ou servidor atual.
 
 ## O que existe realmente
 
@@ -61,4 +61,8 @@ Este desenho amplia a identidade autoral e não altera o gate de fidelidade ou d
 
 ## Primeiro checkpoint implementado
 
-O catálogo habilita agora apenas os três eventos das Ruínas Celestes — [Maré, Leviatãs e Virada dos Ventos](LIVE_SKY_EVENTS.md). Diretor, arbitragem, HUD, áudio e pipeline nativo de seis fases foram introduzidos. Os outros quinze permanecem como especificações de produção; não os contabilizar como jogáveis.
+O catálogo habilitou os três eventos das Ruínas Celestes — [Maré, Leviatãs e Virada dos Ventos](LIVE_SKY_EVENTS.md). Diretor, arbitragem, HUD, áudio e pipeline nativo de seis fases foram introduzidos.
+
+## Segundo checkpoint: Cidadela
+
+[Arquivo Celeste, Desfile dos Distritos Perdidos e Feira dos Relicários Impossíveis](LIVE_CITADEL_EVENTS.md) ampliam o catálogo a seis acontecimentos em duas arenas. O arquivo transforma o panorama em carta noturna, o desfile move exclusivamente as dez ilhas decorativas e a feira troca as carcaças dos cajados, não a conjuração real. A inspeção original por I / D-pad acima é cancelável. Os doze eventos de Geleira, Vulcão, Floresta e Santuário continuam especificações, e as três ults seguem o backlog de refinamento acima.

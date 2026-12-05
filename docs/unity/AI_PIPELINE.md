@@ -111,3 +111,5 @@ O modo stress não usa `Time.captureFramerate`: coleta tempos reais durante oito
 ### Revisão de fenômenos ao vivo
 
 `python tools/unity_pipeline/review_live_events.py capture --glcore` executa as três variantes de gráficos e seis fases por evento implementado, com display virtual real quando necessário. `report` valida arquivos nativos, perfil, restauração e inspeção dos seis prefabs, e compõe galerias. Opções `--quality`, `--mode`, `--width`, `--height`, `--frames` permitem um piloto curto do player Iteration. [Escopo e comandos](LIVE_SKY_EVENTS.md).
+
+A mesma ferramenta aceita `--arena island` para os três eventos da Cidadela, escolhe automaticamente o relatório de inspeção anterior como baseline e valida o céu temporário, deslocamento das dez ilhas, quatro variantes e inspeção de artefatos (incluindo três imagens extras por preset). [Revisão da Cidadela](LIVE_CITADEL_EVENTS.md).
