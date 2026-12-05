@@ -6,6 +6,8 @@ using BrawlArcano.World;
 using BrawlArcano.EditorTools;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 public sealed class CoreContracts {
     GameCatalog Load()=>AssetDatabase.LoadAssetAtPath<GameCatalog>(ProjectBuilder.Baked+"Data/GameCatalog.asset");
     [Test] public void CatalogContainsOriginalContracts(){
@@ -162,5 +164,28 @@ public sealed class CoreContracts {
         Assert.That(a.GetComponentInChildren<SkinnedMeshRenderer>().bones.Length,Is.GreaterThanOrEqualTo(17));
         Assert.That(a.GetComponent<CharacterController>().height,Is.EqualTo(1.8f));
         Assert.That(UnityEngine.Rendering.GraphicsSettings.defaultRenderPipeline,Is.Not.Null);
+    }
+    [Test] public void BiomeLookHasOnePermanentFinishAndSixPrefilteredEnvironments(){
+        var renderer=AssetDatabase.LoadAssetAtPath<UniversalRendererData>(ProjectBuilder.Baked+"Settings/ArcaneRenderer.asset");
+        Assert.That(renderer.rendererFeatures.Count(x=>x is ScreenSpaceAmbientOcclusion&&x.isActive),Is.EqualTo(1));
+        var urp=AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(ProjectBuilder.Baked+"Settings/ArcaneURP.asset");
+        Assert.That(urp.supportsSoftShadows,Is.True);Assert.That(urp.shadowCascadeCount,Is.EqualTo(3));
+        var passes=renderer.rendererFeatures.OfType<FullScreenPassRendererFeature>().ToArray();
+        Assert.That(passes.Count(x=>x.name=="Permanent pigment finish"&&x.isActive),Is.EqualTo(1));
+        var haze=passes.Single(x=>x.name=="Biome aerial perspective");
+        Assert.That(haze.isActive,Is.True);Assert.That(haze.requirements,Is.EqualTo(ScriptableRenderPassInput.Depth));
+        Assert.That(haze.injectionPoint,Is.EqualTo(FullScreenPassRendererFeature.InjectionPoint.BeforeRenderingTransparents));
+        var art=AssetDatabase.LoadAssetAtPath<BrawlArcano.Art.ArtCatalog>(ProjectBuilder.Baked+"Data/ArtCatalog.asset");
+        Assert.That(art.reflections.Length,Is.EqualTo(6));
+        Assert.That(art.reflections.Select(r=>r.cube).Distinct().Count(),Is.EqualTo(6));
+        foreach(var arena in Load().arenas){
+            var look=BiomeLook.For(arena.spec.id);var cube=art.Reflection(arena.spec.id);
+            Assert.That(look.Id,Is.EqualTo(arena.spec.id));Assert.That(look.KeyEnergy,Is.GreaterThan(look.FillEnergy*2));
+            Assert.That(look.Mist.w,Is.LessThan(.5f));Assert.That(cube,Is.Not.Null);
+            Assert.That(cube.mipmapCount,Is.GreaterThan(1));Assert.That(cube.width,Is.LessThanOrEqualTo(128));
+            var importer=(TextureImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(cube));
+            var settings=new TextureImporterSettings();importer.ReadTextureSettings(settings);
+            Assert.That(settings.cubemapConvolution,Is.EqualTo(TextureImporterCubemapConvolution.Specular));
+        }
     }
 }

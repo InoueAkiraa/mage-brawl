@@ -1,0 +1,164 @@
+[
+  {
+    "arena": "island",
+    "label": "Cidadela Astral",
+    "renderer": "OpenGLCore",
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "baseline": {
+      "lumaP05": 60,
+      "lumaP50": 141,
+      "lumaP95": 215,
+      "lumaStdDev": 46.06,
+      "nearBlackPercent": 0.2,
+      "nearWhitePercent": 0.0,
+      "medianMs": 218.68373107910156,
+      "p90Ms": 234.3030242919922
+    },
+    "revised": {
+      "lumaP05": 37,
+      "lumaP50": 137,
+      "lumaP95": 224,
+      "lumaStdDev": 60.38,
+      "nearBlackPercent": 0.3,
+      "nearWhitePercent": 0.0,
+      "medianMs": 313.4587097167969,
+      "p90Ms": 453.75811767578125
+    },
+    "screenshot": "lighting-island.webp"
+  },
+  {
+    "arena": "glacier",
+    "label": "Geleira Partida",
+    "renderer": "OpenGLCore",
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "baseline": {
+      "lumaP05": 74,
+      "lumaP50": 160,
+      "lumaP95": 219,
+      "lumaStdDev": 47.54,
+      "nearBlackPercent": 0.01,
+      "nearWhitePercent": 0.0,
+      "medianMs": 156.76266479492188,
+      "p90Ms": 165.96372985839844
+    },
+    "revised": {
+      "lumaP05": 42,
+      "lumaP50": 156,
+      "lumaP95": 230,
+      "lumaStdDev": 62.12,
+      "nearBlackPercent": 0.43,
+      "nearWhitePercent": 0.0,
+      "medianMs": 221.0550537109375,
+      "p90Ms": 231.80471801757812
+    },
+    "screenshot": "lighting-glacier.webp"
+  },
+  {
+    "arena": "volcano",
+    "label": "Templo Vulcânico",
+    "renderer": "OpenGLCore",
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "baseline": {
+      "lumaP05": 24,
+      "lumaP50": 111,
+      "lumaP95": 176,
+      "lumaStdDev": 48.74,
+      "nearBlackPercent": 1.48,
+      "nearWhitePercent": 0.0,
+      "medianMs": 200.71934509277344,
+      "p90Ms": 214.28907775878906
+    },
+    "revised": {
+      "lumaP05": 13,
+      "lumaP50": 101,
+      "lumaP95": 182,
+      "lumaStdDev": 56.93,
+      "nearBlackPercent": 2.42,
+      "nearWhitePercent": 0.01,
+      "medianMs": 253.83535766601562,
+      "p90Ms": 268.8246154785156
+    },
+    "screenshot": "lighting-volcano.webp"
+  },
+  {
+    "arena": "sky",
+    "label": "Ruínas no Céu",
+    "renderer": "OpenGLCore",
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "baseline": {
+      "lumaP05": 53,
+      "lumaP50": 174,
+      "lumaP95": 216,
+      "lumaStdDev": 57.54,
+      "nearBlackPercent": 0.14,
+      "nearWhitePercent": 0.0,
+      "medianMs": 177.63800048828125,
+      "p90Ms": 181.44113159179688
+    },
+    "revised": {
+      "lumaP05": 24,
+      "lumaP50": 171,
+      "lumaP95": 227,
+      "lumaStdDev": 70.63,
+      "nearBlackPercent": 1.77,
+      "nearWhitePercent": 0.0,
+      "medianMs": 219.35626220703125,
+      "p90Ms": 245.9284210205078
+    },
+    "screenshot": "lighting-sky.webp"
+  },
+  {
+    "arena": "forest",
+    "label": "Floresta Arcana",
+    "renderer": "OpenGLCore",
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "baseline": {
+      "lumaP05": 8,
+      "lumaP50": 91,
+      "lumaP95": 200,
+      "lumaStdDev": 59.98,
+      "nearBlackPercent": 4.82,
+      "nearWhitePercent": 0.01,
+      "medianMs": 283.4618225097656,
+      "p90Ms": 306.9063415527344
+    },
+    "revised": {
+      "lumaP05": 9,
+      "lumaP50": 74,
+      "lumaP95": 211,
+      "lumaStdDev": 66.52,
+      "nearBlackPercent": 4.31,
+      "nearWhitePercent": 0.01,
+      "medianMs": 377.1482849121094,
+      "p90Ms": 469.3557434082031
+    },
+    "screenshot": "lighting-forest.webp"
+  },
+  {
+    "arena": "traps",
+    "label": "Santuário das Armadilhas",
+    "renderer": "OpenGLCore",
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "baseline": {
+      "lumaP05": 38,
+      "lumaP50": 79,
+      "lumaP95": 130,
+      "lumaStdDev": 28.24,
+      "nearBlackPercent": 0.25,
+      "nearWhitePercent": 0.0,
+      "medianMs": 171.64308166503906,
+      "p90Ms": 200.5565643310547
+    },
+    "revised": {
+      "lumaP05": 26,
+      "lumaP50": 62,
+      "lumaP95": 111,
+      "lumaStdDev": 28.13,
+      "nearBlackPercent": 1.09,
+      "nearWhitePercent": 0.0,
+      "medianMs": 213.14822387695312,
+      "p90Ms": 236.70379638671875
+    },
+    "screenshot": "lighting-traps.webp"
+  }
+]

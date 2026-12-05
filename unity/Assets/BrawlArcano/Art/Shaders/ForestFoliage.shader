@@ -13,7 +13,9 @@ Shader "BrawlArcano/ForestFoliage" {
    #pragma vertex Vert
    #pragma fragment Frag
    #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
+   #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
    #pragma multi_compile_fog
+   #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
    #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
    #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
    TEXTURE2D(_BaseMap);SAMPLER(sampler_BaseMap);
@@ -38,11 +40,15 @@ Shader "BrawlArcano/ForestFoliage" {
     Light sun=GetMainLight(TransformWorldToShadowCoord(i.posWS));
     half facing=abs(dot(n,sun.direction));
     half back=saturate(dot(-n,sun.direction));
-    half wrap=.61+.39*facing;
-    half shadow=.60+.40*sun.shadowAttenuation;
-    half variation=.84+.16*sin(dot(i.posWS,half3(.38,.32,.26)));
-    half3 transmitted=half3(.20,.24,.075)*(.25+back*.75);
-    half3 col=(leaf*(half3(.58,.73,.58)+sun.color*wrap*shadow*.63)+transmitted)*variation*(.78+ao*.22);
+    half wrap=.37+.63*facing;
+    half shadow=.34+.66*sun.shadowAttenuation;
+    half variation=.76+.24*sin(dot(i.posWS,half3(.38,.32,.26)));
+    // Keep the cast shadow but let warm light transmit through the leaf.
+    // SH follows the current arena's three-colour indirect light.
+    half3 indirect=max(half3(.24,.31,.17),SampleSH(n))*1.18;
+    half3 transmitted=leaf*half3(1.15,1.03,.42)*sun.color*back*.48*(.55+.45*shadow);
+    AmbientOcclusionFactor contact=GetScreenSpaceAmbientOcclusion(GetNormalizedScreenSpaceUV(i.positionCS));
+    half3 col=(leaf*(indirect*contact.indirectAmbientOcclusion+sun.color*wrap*shadow*.56*contact.directAmbientOcclusion)+transmitted)*variation*(.64+ao*.36);
     return half4(MixFog(col,i.fog),1);
    }
    ENDHLSL

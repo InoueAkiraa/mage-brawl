@@ -1,0 +1,59 @@
+using UnityEngine;
+namespace BrawlArcano.World {
+    /// <summary>Art-only light rig. All six profiles share the pigment finish,
+    /// but keep their own key, skylight, ground bounce and aerial perspective.
+    /// Coordinates, collisions, hazards and elemental colors are not authored here.</summary>
+    public readonly struct BiomeLook {
+        public readonly string Id;
+        public readonly Color Key,Fill,Sky,Equator,Ground,Fog,Veil,Scattering,SkyTint;
+        public readonly Vector3 KeyAngles,FillAngles;
+        public readonly float KeyEnergy,FillEnergy,FogDensity,PanoramaExposure,PanoramaRotation,Reflection,Contrast,Exposure,Saturation;
+        // optical density, height attenuation, base altitude and opacity limit
+        public readonly Vector4 Mist;
+        BiomeLook(string id,Color key,float k,Vector3 ka,Color fill,float f,Vector3 fa,
+                  Color sky,Color eq,Color ground,Color fog,float fogDensity,
+                  Color veil,Color scattering,Vector4 mist,float panoramaExposure,float panoramaRotation,
+                  Color skyTint,float reflection,float contrast,float exposure,float saturation){
+            Id=id;Key=key;KeyEnergy=k;KeyAngles=ka;Fill=fill;FillEnergy=f;FillAngles=fa;
+            Sky=sky;Equator=eq;Ground=ground;Fog=fog;FogDensity=fogDensity;Veil=veil;Scattering=scattering;Mist=mist;
+            PanoramaExposure=panoramaExposure;PanoramaRotation=panoramaRotation;SkyTint=skyTint;
+            Reflection=reflection;Contrast=contrast;Exposure=exposure;Saturation=saturation;
+        }
+        static Color C(float r,float g,float b)=>new Color(r,g,b,1);
+        static Vector3 A(float elevation,float azimuth)=>new Vector3(elevation,azimuth,0);
+        public static BiomeLook For(string id){
+            switch(id){
+            case "forest":
+                // Warm shafts across cool canopy shadow; soil stays olive/brown.
+                return new BiomeLook(id,C(1,.88f,.57f),3.1f,A(38,145),C(.57f,.79f,.89f),.47f,A(40,225),
+                    C(.53f,.63f,.48f),C(.40f,.46f,.36f),C(.31f,.30f,.20f),C(.37f,.49f,.42f),.0075f,
+                    C(.45f,.56f,.43f),C(.98f,.82f,.47f),new Vector4(.018f,.20f,.2f,.34f),.59f,132,Color.white,.44f,7,.20f,2);
+            case "sky":
+                // Sun-washed limestone above blue shadow and a humid cloud sea.
+                return new BiomeLook(id,C(1,.94f,.80f),2.65f,A(48,218),C(.69f,.82f,1),.48f,A(35,135),
+                    C(.65f,.75f,.85f),C(.52f,.60f,.74f),C(.41f,.49f,.63f),C(.66f,.77f,.93f),.0042f,
+                    C(.73f,.84f,.97f),C(1,.95f,.78f),new Vector4(.021f,.17f,-4f,.40f),.66f,28,Color.white,.66f,7,.07f,0);
+            case "glacier":
+                // Cold blue rock and snow, neutral bright sun with crisp recesses.
+                return new BiomeLook(id,C(1,.97f,.89f),2.7f,A(34,-29),C(.53f,.73f,1),.45f,A(34,255),
+                    C(.57f,.70f,.86f),C(.40f,.55f,.73f),C(.32f,.43f,.60f),C(.56f,.70f,.86f),.0062f,
+                    C(.63f,.79f,.93f),C(.91f,.96f,1),new Vector4(.014f,.15f,-.1f,.32f),.72f,51,Color.white,.74f,8,.10f,1);
+            case "volcano":
+                // Ember bounce is local. Distant ash and dark basalt stay cool.
+                return new BiomeLook(id,C(1,.71f,.46f),2.35f,A(31,26),C(.71f,.72f,.96f),.73f,A(31,218),
+                    C(.55f,.51f,.60f),C(.43f,.37f,.44f),C(.34f,.23f,.22f),C(.46f,.32f,.34f),.0085f,
+                    C(.45f,.29f,.28f),C(.96f,.54f,.28f),new Vector4(.019f,.19f,.1f,.39f),.78f,173,Color.white,.46f,8,.17f,1);
+            case "traps":
+                // Moonlight shapes the masonry. Warmth belongs to torches.
+                return new BiomeLook(id,C(.68f,.80f,1),1.65f,A(27,18),C(.72f,.79f,1),.59f,A(34,210),
+                    C(.54f,.55f,.68f),C(.43f,.43f,.56f),C(.33f,.29f,.39f),C(.36f,.33f,.47f),.0082f,
+                    C(.42f,.37f,.51f),C(.71f,.77f,1),new Vector4(.019f,.25f,.15f,.36f),.60f,105,Color.white,.38f,6,.24f,1);
+            default:
+                // Ancient observatory: sunset key, blue-violet ambient fill.
+                return new BiomeLook("island",C(1,.77f,.49f),2.65f,A(31,-29),C(.65f,.77f,1),.64f,A(30,219),
+                    C(.55f,.55f,.67f),C(.43f,.40f,.51f),C(.32f,.27f,.36f),C(.55f,.43f,.58f),.0056f,
+                    C(.58f,.45f,.58f),C(1,.76f,.52f),new Vector4(.013f,.18f,-.3f,.30f),.65f,18,C(.98f,.91f,1),.61f,7,.12f,2);
+            }
+        }
+    }
+}

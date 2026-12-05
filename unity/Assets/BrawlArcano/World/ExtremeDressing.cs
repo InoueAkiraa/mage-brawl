@@ -163,7 +163,7 @@ namespace BrawlArcano.World {
             // away exactly instead of visually concealing the dangerous edge.
             foreach(var h in spec.hazards){
                 var p=Ground(h.x,h.z);var owner=Owner(h.x,h.z).surface.transform;
-                Light(owner,p+Vector3.up*.65f,new Color(1,.35f,.085f),h.r*2.5f,2.35f);
+                Light(owner,p+Vector3.up*1.05f,new Color(1,.43f,.12f),h.r*3.0f,3.7f);
                 // Quiet ash-grey shoulders and cooled clinker; the lava rim itself
                 // belongs to the same mesh as the physical terrain sector.
                 for(int i=0;i<4;i++){
@@ -236,7 +236,7 @@ namespace BrawlArcano.World {
             }
             for(int sign=-1;sign<=1;sign+=2){
                 var p=gate.transform.position+new Vector3(sign*3.02f,2.05f,1.47f);
-                Light(gate.middle,p,volcanic?new Color(1,.33f,.08f):new Color(.72f,.32f,1),5.5f,2.1f);
+                Light(gate.middle,p,volcanic?new Color(1,.43f,.12f):new Color(.72f,.32f,1),6.8f,3.4f);
                 var q=Ground(gate.spec.x+sign*3.35f,gate.spec.z+1.8f,-.08f);
                 if(!Lava(q,.18f)&&!NearSpawn(q,1.1f))Place("lib_kay_rubble_half",gate.ruin,q,new Vector3(1.3f,.30f,.90f),Rand(0,360),Masonry);
             }
@@ -297,7 +297,7 @@ namespace BrawlArcano.World {
                     // The functional cover itself owns the flame/lighting. The
                     // heat is decorative, never a new damage source.
                     var top=st.top?st.top:st.visual;var q=p+Vector3.up*(st.spec.h-.12f);
-                    Flame(top,q,1.00f);Light(top,q+Vector3.up*.34f,new Color(1,.39f,.09f),6.4f,3.1f);
+                    Flame(top,q,1.00f);Light(top,q+Vector3.up*.34f,new Color(1,.49f,.15f),7.6f,4.0f);
                 }
             }
             SanctuaryArch(Cover("traps_outer_l"),Cover("traps_wing_l"),backdrop);
@@ -305,7 +305,7 @@ namespace BrawlArcano.World {
             var gate=Cover("traps_sanctuary");
             for(int sign=-1;sign<=1;sign+=2){
                 var p=gate.transform.position+new Vector3(sign*3.70f,1.80f,1.31f);
-                Light(gate.middle,p,new Color(1,.46f,.14f),6.4f,3.25f);
+                Light(gate.middle,p,new Color(1,.52f,.20f),7.2f,4.1f);
                 Flame(gate.middle,p+Vector3.up*.25f,.90f);
                 var q=Ground(gate.spec.x+sign*5.82f,gate.spec.z+2.20f,-.06f);
                 Place("lib_kay_rubble_half",gate.ruin,q,new Vector3(1.50f,.32f,1.1f),Rand(0,360),Masonry);

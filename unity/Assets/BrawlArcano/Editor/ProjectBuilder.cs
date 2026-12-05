@@ -50,13 +50,39 @@ namespace BrawlArcano.EditorTools {
             renderer.postProcessData=Load<PostProcessData>("Packages/com.unity.render-pipelines.universal/Runtime/Data/PostProcessData.asset");
             ResourceReloader.ReloadAllNullIn(renderer,"Packages/com.unity.render-pipelines.universal");
             var grain=MaterialAsset("PigmentFinish","Hidden/BrawlArcano/PigmentFinish");
-            var feature=renderer.rendererFeatures.OfType<FullScreenPassRendererFeature>().FirstOrDefault();
+            var feature=renderer.rendererFeatures.OfType<FullScreenPassRendererFeature>().FirstOrDefault(x=>x.name=="Permanent pigment finish");
             if(!feature){
                 feature=ScriptableObject.CreateInstance<FullScreenPassRendererFeature>();feature.name="Permanent pigment finish";
                 AssetDatabase.AddObjectToAsset(feature,renderer);renderer.rendererFeatures.Add(feature);
             }
             feature.passMaterial=grain;feature.injectionPoint=FullScreenPassRendererFeature.InjectionPoint.AfterRenderingPostProcessing;
             feature.fetchColorBuffer=true;feature.requirements=ScriptableRenderPassInput.None;feature.SetActive(true);
+            // Native URP SSAO, reconstructed from depth rather than requiring
+            // every original VFX/foliage shader to have a DepthNormals pass.
+            var ao=renderer.rendererFeatures.OfType<ScreenSpaceAmbientOcclusion>().FirstOrDefault();
+            if(!ao){ao=ScriptableObject.CreateInstance<ScreenSpaceAmbientOcclusion>();ao.name="World contact shadows";
+                AssetDatabase.AddObjectToAsset(ao,renderer);renderer.rendererFeatures.Insert(0,ao);}
+            var aoData=new SerializedObject(ao);var aoSettings=aoData.FindProperty("m_Settings");
+            if(aoSettings==null)throw new InvalidOperationException("Pinned URP SSAO settings missing");
+            aoSettings.FindPropertyRelative("Downsample").boolValue=true;
+            aoSettings.FindPropertyRelative("AfterOpaque").boolValue=false;
+            aoSettings.FindPropertyRelative("Source").enumValueIndex=0;
+            aoSettings.FindPropertyRelative("NormalSamples").enumValueIndex=1;
+            aoSettings.FindPropertyRelative("AOMethod").enumValueIndex=1;
+            aoSettings.FindPropertyRelative("Intensity").floatValue=1.35f;
+            aoSettings.FindPropertyRelative("DirectLightingStrength").floatValue=.28f;
+            aoSettings.FindPropertyRelative("Radius").floatValue=.38f;
+            aoSettings.FindPropertyRelative("Samples").enumValueIndex=2;
+            aoSettings.FindPropertyRelative("BlurQuality").enumValueIndex=0;
+            aoSettings.FindPropertyRelative("Falloff").floatValue=48;
+            aoSettings.FindPropertyRelative("SampleCount").intValue=-1;
+            aoData.ApplyModifiedPropertiesWithoutUndo();ao.SetActive(true);EditorUtility.SetDirty(ao);
+            var veil=renderer.rendererFeatures.OfType<FullScreenPassRendererFeature>().FirstOrDefault(x=>x.name=="Biome aerial perspective");
+            if(!veil){veil=ScriptableObject.CreateInstance<FullScreenPassRendererFeature>();veil.name="Biome aerial perspective";
+                AssetDatabase.AddObjectToAsset(veil,renderer);renderer.rendererFeatures.Insert(0,veil);}
+            veil.passMaterial=MaterialAsset("AtmosphericVeil","Hidden/BrawlArcano/AtmosphericVeil");
+            veil.injectionPoint=FullScreenPassRendererFeature.InjectionPoint.BeforeRenderingTransparents;
+            veil.fetchColorBuffer=true;veil.requirements=ScriptableRenderPassInput.Depth;veil.SetActive(true);EditorUtility.SetDirty(veil);
             // URP needs the sub-asset local ID table when reloading a renderer asset.
             var serialized=new SerializedObject(renderer);
             var map=serialized.FindProperty("m_RendererFeatureMap");
@@ -71,7 +97,13 @@ namespace BrawlArcano.EditorTools {
             renderer.SetDirty();EditorUtility.SetDirty(renderer);EditorUtility.SetDirty(feature);
             string path=Baked+"Settings/ArcaneURP.asset";var urp=AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(path);
             if(!urp){urp=UniversalRenderPipelineAsset.Create(renderer);urp.name="ArcaneURP";AssetDatabase.CreateAsset(urp,path);}
-            urp.msaaSampleCount=2;urp.shadowDistance=75;urp.shadowCascadeCount=2;urp.renderScale=1;urp.supportsHDR=true;
+            urp.msaaSampleCount=2;urp.shadowDistance=64;urp.shadowCascadeCount=3;urp.cascade3Split=new Vector2(.16f,.43f);
+            urp.mainLightShadowmapResolution=2048;urp.shadowDepthBias=.55f;urp.shadowNormalBias=.55f;urp.cascadeBorder=.16f;
+            urp.supportsCameraDepthTexture=true;urp.maxAdditionalLightsCount=8;urp.renderScale=1;urp.supportsHDR=true;
+            var urpData=new SerializedObject(urp);
+            urpData.FindProperty("m_SoftShadowsSupported").boolValue=true;
+            urpData.FindProperty("m_SoftShadowQuality").enumValueIndex=(int)SoftShadowQuality.Low;
+            urpData.ApplyModifiedPropertiesWithoutUndo();
             GraphicsSettings.defaultRenderPipeline=urp;QualitySettings.renderPipeline=urp;EditorUtility.SetDirty(urp);
             PlayerSettings.colorSpace=ColorSpace.Linear;
             PlayerSettings.productName="Brawl Arcano — Unity Foundation";PlayerSettings.companyName="Brawl Arcano";
@@ -109,6 +141,46 @@ namespace BrawlArcano.EditorTools {
             mesh.Clear();mesh.SetVertices(verts);mesh.SetUVs(0,uv);mesh.SetTriangles(tris,0);mesh.RecalculateNormals();mesh.RecalculateTangents();mesh.RecalculateBounds();
             EditorUtility.SetDirty(mesh);return mesh;
         }
+        // Cubes use the exact authored panorama and longitude of the map,
+        // prefiltered by Unity's specular importer. No runtime GI bake, extra
+        // downloads or frame-by-frame reflection renders for a destructible scene.
+        static ReflectionEntry[] BuildReflections(ArtCatalog art){
+            var result=new List<ReflectionEntry>();
+            foreach(var id in new[]{"island","forest","sky","glacier","volcano","traps"}){
+                var look=BiomeLook.For(id);
+                string source=AssetDatabase.GetAssetPath(art.Panorama(id));
+                string path=Baked+"Settings/Reflections/"+id+".png";
+                const int w=512,h=256;
+                var src=new Texture2D(2,2,TextureFormat.RGBA32,false);
+                var image=new Texture2D(w,h,TextureFormat.RGBA32,false);
+                try{
+                    if(!ImageConversion.LoadImage(src,File.ReadAllBytes(source)))throw new InvalidDataException("Unreadable sky: "+source);
+                    var pixels=new Color32[w*h];
+                    for(int y=0;y<h;y++)for(int x=0;x<w;x++){
+                        float u=Mathf.Repeat((x+.5f)/w+look.PanoramaRotation/360f,1);
+                        var c=src.GetPixelBilinear(u,(y+.5f)/h);
+                        pixels[y*w+x]=c*look.SkyTint;
+                    }
+                    image.SetPixels32(pixels);image.Apply(false);
+                    var bytes=ImageConversion.EncodeToPNG(image);
+                    if(!File.Exists(path)||!File.ReadAllBytes(path).SequenceEqual(bytes))File.WriteAllBytes(path,bytes);
+                }finally{Object.DestroyImmediate(src);Object.DestroyImmediate(image);}
+                AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceSynchronousImport);
+                var importer=(TextureImporter)AssetImporter.GetAtPath(path);
+                importer.textureType=TextureImporterType.Default;importer.textureShape=TextureImporterShape.TextureCube;
+                importer.generateCubemap=TextureImporterGenerateCubemap.AutoCubemap;
+                var textureSettings=new TextureImporterSettings();importer.ReadTextureSettings(textureSettings);
+                textureSettings.cubemapConvolution=TextureImporterCubemapConvolution.Specular;importer.SetTextureSettings(textureSettings);
+                importer.mipmapEnabled=true;
+                importer.maxTextureSize=128;importer.sRGBTexture=true;importer.textureCompression=TextureImporterCompression.Compressed;
+                importer.wrapMode=TextureWrapMode.Clamp;importer.filterMode=FilterMode.Trilinear;
+                importer.SaveAndReimport();
+                var cube=Load<Cubemap>(path);
+                if(cube.mipmapCount<2)throw new InvalidOperationException("Reflection cube missing roughness mip chain: "+path);
+                result.Add(new ReflectionEntry{arena=id,cube=cube});
+            }
+            return result.ToArray();
+        }
         static ArtCatalog BuildArt(){
             var result=Asset<ArtCatalog>(Baked+"Data/ArtCatalog.asset");result.diskMesh=Disk();
             result.models=Directory.GetFiles(Generated+"Models","*.fbx").OrderBy(x=>x).Select(p=>new ModelEntry{key=Path.GetFileNameWithoutExtension(p),model=Load<GameObject>(p.Replace('\\','/'))}).ToArray();
@@ -121,6 +193,7 @@ namespace BrawlArcano.EditorTools {
             result.skyDay=Load<Texture2D>(Generated+"Textures/sky_day.png");result.skyRuins=Load<Texture2D>(Generated+"Textures/sky_ruins_clouds.png");result.skyForest=Load<Texture2D>(Generated+"Textures/sky_forest_canopy.png");
             result.skyNight=Load<Texture2D>(Generated+"Textures/sky_night.png");result.skyStorm=Load<Texture2D>(Generated+"Textures/sky_storm.png");
             result.skyVolcano=Load<Texture2D>(Generated+"Textures/sky_volcanic_caldera.png");result.skySanctuary=Load<Texture2D>(Generated+"Textures/sky_sanctuary_moonlight.png");
+            result.reflections=BuildReflections(result);
             var materials=new List<MaterialEntry>();
             void Lit(string key,string tint,string map="",float metal=0,float smooth=.32f,float emission=0){
                 var m=MaterialAsset(key,"Universal Render Pipeline/Lit");var color=C(tint);
@@ -314,7 +387,7 @@ namespace BrawlArcano.EditorTools {
             if(EditorApplication.isPlayingOrWillChangePlaymode)throw new InvalidOperationException("Stop Play Mode first");
             if(!Application.isBatchMode&&!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())return;
             if(!Directory.Exists(Generated+"Models"))throw new DirectoryNotFoundException("Execute python3 tools/unity_pipeline/pipeline.py prepare a partir da raiz");
-            foreach(var dir in new[]{"Materials","Settings","Art","Art/Terrain","Data","Data/Spells","Data/Arenas","Prefabs","Scenes"})Folder(Baked+dir);
+            foreach(var dir in new[]{"Materials","Settings","Settings/Reflections","Art","Art/Terrain","Data","Data/Spells","Data/Arenas","Prefabs","Scenes"})Folder(Baked+dir);
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             ConfigureUrp();
             // Temporary working scene; do not modify an existing hand-authored scene.
@@ -336,7 +409,9 @@ namespace BrawlArcano.EditorTools {
             if(!profile.TryGet<Bloom>(out var bloom)){bloom=profile.Add<Bloom>(true);AssetDatabase.AddObjectToAsset(bloom,profile);}
             bloom.intensity.Override(.43f);bloom.threshold.Override(1.05f);bloom.scatter.Override(.55f);
             if(!profile.TryGet<Tonemapping>(out var tone)){tone=profile.Add<Tonemapping>(true);AssetDatabase.AddObjectToAsset(tone,profile);}tone.mode.Override(TonemappingMode.ACES);
-            volume.sharedProfile=profile;EditorUtility.SetDirty(profile);
+            if(!profile.TryGet<ColorAdjustments>(out var grade)){grade=profile.Add<ColorAdjustments>(true);AssetDatabase.AddObjectToAsset(grade,profile);}
+            grade.postExposure.Override(.12f);grade.contrast.Override(8);grade.saturation.Override(2);
+            volume.sharedProfile=profile;s.atmosphere.grading=volume;EditorUtility.SetDirty(profile);
             var sky=MaterialAsset("CitadelSky","BrawlArcano/SeamlessPanorama");sky.SetTexture("_MainTex",art.skyPanorama);RenderSettings.skybox=sky;
             s.gameObject.AddComponent<ReviewCapture>();
             // Lobby camera also sees the actual native arena in Play; no duplicate preview colliders.

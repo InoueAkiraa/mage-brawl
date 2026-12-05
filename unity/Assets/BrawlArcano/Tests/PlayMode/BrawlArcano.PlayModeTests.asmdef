@@ -1,1 +1,1 @@
-{"name":"BrawlArcano.PlayModeTests","references":["BrawlArcano.Core","BrawlArcano.Runtime"],"optionalUnityReferences":["TestAssemblies"],"autoReferenced":false}
+{"name":"BrawlArcano.PlayModeTests","references":["BrawlArcano.Core","BrawlArcano.Runtime","Unity.RenderPipelines.Universal.Runtime","Unity.RenderPipelines.Core.Runtime","UnityEngine.UI"],"optionalUnityReferences":["TestAssemblies"],"autoReferenced":false}

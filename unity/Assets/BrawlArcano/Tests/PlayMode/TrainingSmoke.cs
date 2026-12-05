@@ -2,6 +2,8 @@ using System.Collections;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using BrawlArcano.Gameplay;
@@ -526,4 +528,49 @@ public sealed class TrainingSmoke {
         s.BackToLobby();yield return null;
     }
 
+    [UnityTest] public IEnumerator LightingFollowsEveryArenaAndRestoresAfterRitual(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();
+        foreach(var id in new[]{"island","glacier","volcano","sky","forest","traps","island"}){
+            Assert.That(s.SelectArena(id),Is.True);yield return null;
+            var a=s.atmosphere;var look=BiomeLook.For(id);
+            Assert.That(a.Look.Id,Is.EqualTo(id));Assert.That(RenderSettings.ambientMode,Is.EqualTo(AmbientMode.Trilight));
+            Assert.That(RenderSettings.ambientSkyColor,Is.EqualTo(look.Sky));
+            Assert.That(RenderSettings.ambientEquatorColor,Is.EqualTo(look.Equator));
+            Assert.That(RenderSettings.ambientGroundColor,Is.EqualTo(look.Ground));
+            Assert.That(a.sun.intensity,Is.EqualTo(look.KeyEnergy).Within(.001f));Assert.That(a.fill.intensity,Is.EqualTo(look.FillEnergy).Within(.001f));
+            Assert.That(RenderSettings.customReflectionTexture,Is.SameAs(s.art.Reflection(id)));
+            Assert.That(Shader.GetGlobalVector("_ArcaneVeilParams"),Is.EqualTo(look.Mist));
+            Assert.That(Shader.GetGlobalVector("_ArcaneSkyLook").z,Is.EqualTo(1));
+            Assert.That(a.grading.profile.TryGet<ColorAdjustments>(out var grade),Is.True);
+            Assert.That(grade.contrast.value,Is.EqualTo(look.Contrast));
+            var original=RenderSettings.skybox;var cube=RenderSettings.customReflectionTexture;
+            a.BeginWeather("frost_age",Color.cyan,s.Arena);a.Tint(Color.cyan,.9f);
+            Assert.That(Shader.GetGlobalVector("_ArcaneSkyLook").z,Is.EqualTo(0));
+            Assert.That(RenderSettings.ambientSkyColor,Is.Not.EqualTo(look.Sky));
+            Assert.That(Shader.GetGlobalVector("_ArcaneVeilParams").x,Is.GreaterThan(look.Mist.x));
+            a.Restore();
+            Assert.That(RenderSettings.skybox,Is.SameAs(original));
+            Assert.That(RenderSettings.customReflectionTexture,Is.SameAs(cube));
+            Assert.That(RenderSettings.ambientSkyColor,Is.EqualTo(look.Sky));
+            Assert.That(Shader.GetGlobalVector("_ArcaneVeilParams"),Is.EqualTo(look.Mist));
+            Assert.That(Shader.GetGlobalVector("_ArcaneSkyLook").z,Is.EqualTo(1));
+        }
+    }
+    [UnityTest] public IEnumerator BattleGlyphsRetainInkEdgesOnAnyWorldBackground(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();
+        s.SelectArena("sky");s.ReviewControlled=true;s.Begin(s.catalog.presets[0].spells,s.catalog.presets[0].ultimate);
+        yield return null;
+        var battle=s.hud.GetComponentsInChildren<RectTransform>(true).Single(t=>t.name=="HUD");
+        var labels=battle.GetComponentsInChildren<UnityEngine.UI.Text>(true);
+        Assert.That(labels.Length,Is.EqualTo(15));
+        foreach(var label in labels){
+            var edge=label.GetComponent<UnityEngine.UI.Outline>();
+            Assert.That(edge,Is.Not.Null,label.name);
+            Assert.That(edge.effectColor.a,Is.GreaterThan(.85f));Assert.That(edge.effectDistance.x,Is.GreaterThan(1));
+        }
+        Assert.That(battle.Find("Aim").GetComponent<UnityEngine.UI.Outline>(),Is.Not.Null);
+        s.BackToLobby();yield return null;
+    }
 }

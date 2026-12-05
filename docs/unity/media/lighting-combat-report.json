@@ -1,0 +1,41 @@
+[
+  {
+    "mode": "combat",
+    "arena": "sky",
+    "renderer": "OpenGLCore",
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "width": 1280,
+    "height": 720,
+    "frames": 20,
+    "medianMs": 264.9278869628906,
+    "p90Ms": 302.9833068847656,
+    "p99Ms": 378.91156005859375,
+    "screenshot": "lighting-combat-sky.webp"
+  },
+  {
+    "mode": "combat",
+    "arena": "forest",
+    "renderer": "OpenGLCore",
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "width": 1280,
+    "height": 720,
+    "frames": 20,
+    "medianMs": 458.34161376953125,
+    "p90Ms": 687.2649536132812,
+    "p99Ms": 716.8153686523438,
+    "screenshot": "lighting-combat-forest.webp"
+  },
+  {
+    "mode": "combat",
+    "arena": "traps",
+    "renderer": "OpenGLCore",
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "width": 1280,
+    "height": 720,
+    "frames": 20,
+    "medianMs": 241.4724884033203,
+    "p90Ms": 269.26708984375,
+    "p99Ms": 584.2139892578125,
+    "screenshot": "lighting-combat-traps.webp"
+  }
+]

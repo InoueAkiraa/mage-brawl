@@ -31,6 +31,7 @@
 - [Floresta Arcana: carvalhos, ruínas e vegetação otimizada](FOREST_PRODUCTION.md)
 - [Ruínas no Céu: calcário, degraus, cascatas e nuvens](SKY_PRODUCTION.md)
 - [Santuário das Armadilhas: arquitetura e avisos dos oito elementos](SANCTUARY_PRODUCTION.md)
+- [Iluminação integrada: seis perfis, sombras, reflexos e atmosfera](INTEGRATED_LIGHTING.md)
 - [Critérios de fidelidade para os seis mapas](FIDELITY_TARGETS.md)
 - [Relatório de testes, capturas Blender, Unity e limitações](VALIDATION.md)
 - [Inventário de assets e proveniência](asset_inventory.json)

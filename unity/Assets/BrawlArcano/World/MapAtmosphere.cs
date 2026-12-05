@@ -2,51 +2,69 @@ using BrawlArcano.Art;
 using BrawlArcano.Core;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 namespace BrawlArcano.World {
     public sealed class MapAtmosphere : MonoBehaviour {
         public Light sun,fill;
+        public Volume grading;
+        public BiomeLook Look{get;private set;}
         Material sky,ritualSky;GameObject weatherRoot,ambientRoot;ArtCatalog art;float arenaRadius;
         BrawlArcano.VFX.RitualWeatherVisual ritualWeather;
         string runningWeather="";
         public string ActiveWeather=>runningWeather;
         public int FrostedSlots=>ritualWeather?.FrostedMaterialSlots??0;
-        Color fog,ambient,sunColor,skyTint;
+        Color fog,sunColor,skyTint;
         float sunIntensity,density;
+        ColorAdjustments grade;
+        static readonly int VeilParams=Shader.PropertyToID("_ArcaneVeilParams"),VeilColor=Shader.PropertyToID("_ArcaneVeilColor"),
+            VeilScattering=Shader.PropertyToID("_ArcaneVeilScattering"),VeilLightDir=Shader.PropertyToID("_ArcaneVeilLightDir"),
+            SkyTexture=Shader.PropertyToID("_ArcaneSkyPanorama"),SkyLook=Shader.PropertyToID("_ArcaneSkyLook"),SkyTint=Shader.PropertyToID("_ArcaneSkyTint");
         public void Apply(ArenaSpec arena,ArtCatalog art){
-            if(sky)Destroy(sky);this.art=art;arenaRadius=arena.radius;
-            var theme=arena.theme??new ThemeSpec();
-            bool island=arena.id=="island";
-            fog=ArenaFactory.Parse(theme.fog,new Color(.44f,.36f,.57f));ambient=ArenaFactory.Parse(theme.skyHorizon,new Color(.53f,.48f,.61f));
-            sunColor=ArenaFactory.Parse(theme.sun,new Color(1,.79f,.52f));sunIntensity=theme.sunEnergy>0?theme.sunEnergy:2.15f;
-            density=theme.fogDensity>0?theme.fogDensity:(island?.008f:.0055f);
-            bool forest=arena.id=="forest",day=arena.id=="sky",glacier=arena.id=="glacier",traps=arena.id=="traps",volcano=arena.id=="volcano";
-            Texture2D panorama=island?art.skyPanorama:forest?art.skyForest:day?art.skyRuins:glacier?art.skyDay:traps?art.skySanctuary:volcano?art.skyVolcano:null;
-            if(island){fog=new Color(.52f,.43f,.59f);ambient=new Color(.61f,.52f,.64f);sunIntensity=2.05f;density=.0067f;}
-            if(forest){fog=new Color(.30f,.46f,.45f);ambient=new Color(.58f,.64f,.52f);sunColor=new Color(1f,.91f,.67f);sunIntensity=2.72f;density=.0104f;}
-            if(day){fog=new Color(.61f,.73f,.91f);ambient=new Color(.67f,.74f,.84f);sunColor=new Color(1f,.93f,.80f);sunIntensity=2.62f;density=.0045f;}
-            if(glacier){fog=new Color(.56f,.71f,.86f);ambient=new Color(.61f,.74f,.87f);sunColor=new Color(1f,.98f,.93f);sunIntensity=2.20f;density=.0085f;}
-            if(volcano){fog=new Color(.43f,.31f,.38f);ambient=new Color(.66f,.58f,.61f);sunColor=new Color(1f,.83f,.66f);sunIntensity=2.65f;density=.0105f;}
-            if(traps){fog=new Color(.33f,.29f,.43f);ambient=new Color(.57f,.54f,.65f);sunColor=new Color(.77f,.84f,1f);sunIntensity=2.05f;density=.0105f;}
+            EndWeather();if(sky)Destroy(sky);this.art=art;arenaRadius=arena.radius;
+            Look=BiomeLook.For(arena.id);fog=Look.Fog;sunColor=Look.Key;sunIntensity=Look.KeyEnergy;density=Look.FogDensity;skyTint=Look.SkyTint;
+            var panorama=art.Panorama(arena.id);
             if(panorama){
                 sky=new Material(Shader.Find("BrawlArcano/SeamlessPanorama"));sky.SetTexture("_MainTex",panorama);
-                sky.SetFloat("_Exposure",island?.66f:forest?.61f:day?.64f:glacier?.74f:traps?.78f:.85f);
-                sky.SetFloat("_Rotation",island?18:forest?132:day?28:glacier?51:traps?105:173);
-                skyTint=island?new Color(.98f,.91f,1f):Color.white;sky.SetColor("_Tint",skyTint);
+                sky.SetFloat("_Exposure",Look.PanoramaExposure);sky.SetFloat("_Rotation",Look.PanoramaRotation);
+                sky.SetColor("_Tint",skyTint);
             }else{
-                sky=new Material(Shader.Find("Skybox/Procedural"));skyTint=ArenaFactory.Parse(theme.skyTop,new Color(.3f,.4f,.5f));
-                sky.SetColor("_SkyTint",skyTint);sky.SetColor("_GroundColor",ArenaFactory.Parse(theme.groundHorizon,fog));sky.SetFloat("_AtmosphereThickness",1.1f);
+                sky=new Material(Shader.Find("Skybox/Procedural"));sky.SetColor("_SkyTint",skyTint);
+                sky.SetColor("_GroundColor",fog);sky.SetFloat("_AtmosphereThickness",1.1f);
             }
-            RenderSettings.skybox=sky;RenderSettings.ambientMode=AmbientMode.Flat;RenderSettings.fog=true;RenderSettings.fogMode=FogMode.ExponentialSquared;
-            Restore();
-            if(sun)sun.transform.rotation=Quaternion.Euler(island?31:forest?38:day?48:glacier?35:volcano?31:27,volcano?26:forest?145:day?148:traps?18:-29,0);
+            RenderSettings.skybox=sky;
+            RenderSettings.ambientMode=AmbientMode.Trilight;RenderSettings.ambientIntensity=1;
+            RenderSettings.fog=true;RenderSettings.fogMode=FogMode.ExponentialSquared;
+            var reflection=art.Reflection(arena.id);
+            RenderSettings.defaultReflectionMode=reflection?DefaultReflectionMode.Custom:DefaultReflectionMode.Skybox;
+            RenderSettings.customReflectionTexture=reflection;
+            RenderSettings.reflectionIntensity=Look.Reflection;
+            if(sun){sun.transform.rotation=Quaternion.Euler(Look.KeyAngles);RenderSettings.sun=sun;}
             if(!fill){
                 var go=new GameObject("Atmospheric bounce");go.transform.SetParent(transform,false);
                 fill=go.AddComponent<Light>();fill.type=LightType.Directional;fill.shadows=LightShadows.None;
             }
-            fill.transform.rotation=island?Quaternion.Euler(30,219,0):glacier?Quaternion.Euler(34,255,0):volcano?Quaternion.Euler(31,218,0):forest?Quaternion.Euler(40,225,0):day?Quaternion.Euler(35,230,0):traps?Quaternion.Euler(34,210,0):Quaternion.Euler(56,forest||volcano||traps?-45:146,0);
-            fill.color=island?new Color(.98f,.83f,.72f):forest?new Color(.69f,.88f,.88f):volcano?new Color(.76f,.74f,.98f):traps?new Color(1f,.80f,.58f):Color.Lerp(fog,Color.white,.6f);
-            fill.intensity=island?1.28f:forest?1.21f:day?1.22f:volcano?1.43f:traps?1.28f:glacier?1.04f:.56f;
-            SetAmbient(arena.id);
+            fill.transform.rotation=Quaternion.Euler(Look.FillAngles);fill.color=Look.Fill;fill.intensity=Look.FillEnergy;
+            if(grading&&grading.profile.TryGet<ColorAdjustments>(out grade)){
+                grade.contrast.Override(Look.Contrast);grade.postExposure.Override(Look.Exposure);grade.saturation.Override(Look.Saturation);
+            }
+            Restore();SetAmbient(arena.id);
+        }
+        void CompositeSky(bool enabled,Color tint){
+            var panorama=art?art.Panorama(Look.Id):null;
+            if(panorama)Shader.SetGlobalTexture(SkyTexture,panorama);
+            Shader.SetGlobalVector(SkyLook,new Vector4(Look.PanoramaExposure,Look.PanoramaRotation/360f,enabled&&panorama?1:0,0));
+            Shader.SetGlobalColor(SkyTint,tint.linear);
+        }
+        void ApplySkylight(Color tint,float amount){
+            RenderSettings.ambientSkyColor=Color.Lerp(Look.Sky,tint,amount*.38f);
+            RenderSettings.ambientEquatorColor=Color.Lerp(Look.Equator,tint,amount*.28f);
+            RenderSettings.ambientGroundColor=Color.Lerp(Look.Ground,tint,amount*.20f);
+            var p=Look.Mist;p.x*=1+amount*(runningWeather=="frost_age"?.95f:.55f);
+            Shader.SetGlobalVector(VeilParams,p);
+            Shader.SetGlobalColor(VeilColor,Color.Lerp(Look.Veil,tint,amount*.45f).linear);
+            Shader.SetGlobalColor(VeilScattering,Color.Lerp(Look.Scattering,tint,amount*.40f).linear);
+            var direction=sun?-sun.transform.forward:Vector3.up;
+            Shader.SetGlobalVector(VeilLightDir,new Vector4(direction.x,direction.y,direction.z,0));
         }
         void SetAmbient(string id){
             if(ambientRoot){ambientRoot.SetActive(false);Destroy(ambientRoot);ambientRoot=null;}
@@ -73,10 +91,13 @@ namespace BrawlArcano.World {
         public void Tint(Color value,float amount){
             amount=Mathf.Clamp01(amount);
             RenderSettings.fogColor=Color.Lerp(fog,value,amount*.58f);
-            RenderSettings.ambientLight=Color.Lerp(ambient,value,amount*.38f);
+            ApplySkylight(value,amount);
             RenderSettings.fogDensity=density*(1+amount*(runningWeather=="frost_age"?1.65f:runningWeather=="astral_shift"?.95f:.60f));
             if(sun){sun.color=Color.Lerp(sunColor,value,amount*.7f);sun.intensity=sunIntensity*(1-amount*.31f);}
-            if(ritualSky)ritualSky.SetFloat("_Strength",amount);else if(sky){string prop=sky.HasProperty("_Tint")?"_Tint":"_SkyTint";sky.SetColor(prop,Color.Lerp(skyTint,value,amount*.57f));}
+            if(ritualSky)ritualSky.SetFloat("_Strength",amount);else if(sky){
+                string prop=sky.HasProperty("_Tint")?"_Tint":"_SkyTint";var tint=Color.Lerp(skyTint,value,amount*.57f);
+                sky.SetColor(prop,tint);CompositeSky(true,tint);
+            }
         }
         public void BeginWeather(string id,Color color,ArenaRuntime arena=null){
             EndWeather();runningWeather=id;weatherRoot=new GameObject("Ritual weather • "+id);
@@ -91,7 +112,7 @@ namespace BrawlArcano.World {
                 ritualSky.SetFloat("_Rotation",sky.HasProperty("_Rotation")?sky.GetFloat("_Rotation"):0);
                 ritualSky.SetFloat("_RitualStyle",id=="meteorfall"?1:id=="astral_shift"?2:3);
                 ritualSky.SetFloat("_Strength",1);
-                RenderSettings.skybox=ritualSky;
+                RenderSettings.skybox=ritualSky;CompositeSky(false,skyTint);
             }
             ritualWeather=new BrawlArcano.VFX.RitualWeatherVisual(art,weatherRoot.transform,arena,id,color);
         }
@@ -103,10 +124,10 @@ namespace BrawlArcano.World {
         }
         public void Restore(){
             EndWeather();if(sky)RenderSettings.skybox=sky;
-            RenderSettings.fogColor=fog;RenderSettings.fogDensity=density;RenderSettings.ambientLight=ambient;
+            RenderSettings.fogColor=fog;RenderSettings.fogDensity=density;ApplySkylight(Color.clear,0);
             if(sun){sun.color=sunColor;sun.intensity=sunIntensity;}
-            if(sky)sky.SetColor(sky.HasProperty("_Tint")?"_Tint":"_SkyTint",skyTint);
+            if(sky)sky.SetColor(sky.HasProperty("_Tint")?"_Tint":"_SkyTint",skyTint);CompositeSky(true,skyTint);
         }
-        void OnDestroy(){EndWeather();if(ambientRoot)Destroy(ambientRoot);if(sky)Destroy(sky);}
+        void OnDestroy(){EndWeather();Shader.SetGlobalVector(VeilParams,Vector4.zero);Shader.SetGlobalVector(SkyLook,Vector4.zero);if(ambientRoot)Destroy(ambientRoot);if(sky)Destroy(sky);}
     }
 }

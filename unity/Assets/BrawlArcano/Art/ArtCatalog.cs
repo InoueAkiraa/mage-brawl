@@ -4,6 +4,7 @@ namespace BrawlArcano.Art {
     [Serializable] public struct ModelEntry {public string key;public GameObject model;}
     [Serializable] public struct MaterialEntry {public string key;public Material material;}
     [Serializable] public struct AudioEntry {public string key;public AudioClip clip;}
+    [Serializable] public struct ReflectionEntry {public string arena;public Cubemap cube;}
     [CreateAssetMenu(menuName="Brawl Arcano/Arte")]
     public sealed class ArtCatalog : ScriptableObject {
         public ModelEntry[] models;
@@ -13,6 +14,9 @@ namespace BrawlArcano.Art {
         public Sprite lifeRelic,manaRelic,spellSeal,astralCrest,grimoire,goldPlate,logo;
         public Mesh diskMesh;
         public Texture2D skyPanorama,skyDay,skyForest,skyNight,skyStorm,skyVolcano,skySanctuary,skyRuins;
+        public ReflectionEntry[] reflections;
+        public Cubemap Reflection(string arena){if(reflections!=null)foreach(var r in reflections)if(r.arena==arena)return r.cube;return null;}
+        public Texture2D Panorama(string arena)=>arena=="island"?skyPanorama:arena=="forest"?skyForest:arena=="sky"?skyRuins:arena=="glacier"?skyDay:arena=="traps"?skySanctuary:arena=="volcano"?skyVolcano:null;
         public GameObject Model(string key){foreach(var a in models)if(a.key==key)return a.model;return null;}
         public Material Material(string key){foreach(var a in materials)if(a.key==key)return a.material;return null;}
         public AudioClip Audio(string key){foreach(var a in audio)if(a.key==key)return a.clip;return null;}

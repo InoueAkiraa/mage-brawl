@@ -1,0 +1,95 @@
+{
+  "resolution": [
+    1280,
+    720
+  ],
+  "native": true,
+  "fixed_review_clock_hz": 15,
+  "spellbook": {
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "confirmed": [
+      "fire",
+      "fire_meteor",
+      "fire_fan",
+      "water",
+      "water_wave",
+      "water_tide",
+      "thunder",
+      "thunder_storm",
+      "thunder_chain",
+      "rock",
+      "rock_quake",
+      "rock_shards",
+      "ice",
+      "ice_nova",
+      "ice_freeze",
+      "gravity",
+      "gravity_repulse",
+      "gravity_mass",
+      "wind",
+      "wind_gust",
+      "wind_leap",
+      "light",
+      "light_lance",
+      "light_barrier"
+    ],
+    "screenshots": [
+      "spellbook-fire.png",
+      "spellbook-fire_meteor.png",
+      "spellbook-fire_fan.png",
+      "spellbook-water.png",
+      "spellbook-water_wave.png",
+      "spellbook-water_tide.png",
+      "spellbook-thunder.png",
+      "spellbook-thunder_storm.png",
+      "spellbook-thunder_chain.png",
+      "spellbook-rock.png",
+      "spellbook-rock_quake.png",
+      "spellbook-rock_shards.png",
+      "spellbook-ice.png",
+      "spellbook-ice_nova.png",
+      "spellbook-ice_freeze.png",
+      "spellbook-gravity.png",
+      "spellbook-gravity_repulse.png",
+      "spellbook-gravity_mass.png",
+      "spellbook-wind.png",
+      "spellbook-wind_gust.png",
+      "spellbook-wind_leap.png",
+      "spellbook-light.png",
+      "spellbook-light_lance.png",
+      "spellbook-light_barrier.png"
+    ]
+  },
+  "rituals": {
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "confirmed": [
+      "meteorfall",
+      "astral_shift",
+      "frost_age"
+    ],
+    "screenshots": [
+      "rituals-meteorfall-warning.png",
+      "rituals-meteorfall-impact.png",
+      "rituals-meteorfall-weather.png",
+      "rituals-astral_shift-warning.png",
+      "rituals-astral_shift-impact.png",
+      "rituals-astral_shift-weather.png",
+      "rituals-frost_age-warning.png",
+      "rituals-frost_age-impact.png",
+      "rituals-frost_age-weather.png"
+    ],
+    "restored": true
+  },
+  "trap": {
+    "arena": "traps",
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "spell": "ice_nova",
+    "trapId": "s4",
+    "charged": true,
+    "neutralImpact": true,
+    "screenshots": [
+      "trap.png",
+      "trap-impact.png"
+    ]
+  }
+}

@@ -60,3 +60,6 @@ Run the generated desktop player with `--review=lobby --capture=/absolute/path/l
 - `../tools/unity_pipeline/`: headless asset preparation, roundtrip validation, procedural marker, Blender render, test runners.
 
 [Migration diagnosis and roadmap](../docs/unity/MIGRATION.md) · [Tools / licenses](../docs/unity/AI_PIPELINE.md) · [CC0 environment library / kitbash](../docs/unity/ENVIRONMENT_LIBRARY.md) · [Citadel concept and art direction](../docs/unity/CITADEL_ART_DIRECTION.md) · [Hero observatory and real elemental captures](../docs/unity/HERO_OBSERVATORY.md) · [New forest/sky production library](../docs/unity/BIOME_ART.md) · [Glacier, volcano and sanctuary art/authority](../docs/unity/EXTREME_BIOMES.md) · [Spell and ritual VFX](../docs/unity/SPELL_VFX.md) · [Citadel monumental architecture and comparison](../docs/unity/CITADEL_MONUMENTS.md) · [Glacier production and visual review](../docs/unity/GLACIER_PRODUCTION.md) · [Six-arena fidelity rubric](../docs/unity/FIDELITY_TARGETS.md) · [Validation evidence](../docs/unity/VALIDATION.md) · [Asset inventory](../docs/unity/asset_inventory.json)
+
+### Iluminação integrada
+[Perfis por arena, reflexos, SSAO, perspectiva aérea e comparação nativa](../docs/unity/INTEGRATED_LIGHTING.md). O acabamento pigmentado permanece permanente; a iluminação segue a arena e o clima ritual.

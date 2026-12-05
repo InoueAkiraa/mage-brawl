@@ -49,7 +49,16 @@ namespace BrawlArcano.UI {
         Text Label(Transform parent,string name,string text,int size,Color color,Vector2 dim,Vector2 pos,TextAnchor align=TextAnchor.MiddleCenter,bool title=false,Vector2? anchor=null){
             var r=Rect(parent,name,dim,pos,anchor??new Vector2(.5f,.5f));var t=r.gameObject.AddComponent<Text>();t.font=title?art.titleFont:art.bodyFont;
             t.text=text;t.fontSize=size;t.color=color;t.alignment=align;t.horizontalOverflow=HorizontalWrapMode.Wrap;t.verticalOverflow=VerticalWrapMode.Truncate;
-            t.raycastTarget=false;return t;
+            t.raycastTarget=false;
+            // Diegetic ornaments remain unobstructed; only the combat glyphs
+            // get a thin ink edge so pale skies, snow and lava cannot erase text.
+            if(parent==battle)InkEdge(t,1.65f);
+            return t;
+        }
+        void InkEdge(Graphic graphic,float size){
+            var edge=graphic.gameObject.AddComponent<Outline>();
+            edge.effectColor=new Color(.045f,.025f,.075f,.94f);
+            edge.effectDistance=new Vector2(size,-size);edge.useGraphicAlpha=true;
         }
         Image ButtonAt(Transform parent,string title,Vector2 dim,Vector2 pos,Action action,Sprite sprite=null){
             var i=ImageAt(parent,title,dim,pos,sprite?Color.white:ink,sprite);i.raycastTarget=true;
@@ -138,10 +147,10 @@ namespace BrawlArcano.UI {
                 slotFrame[i]=ImageAt(battle,"Arcane seal "+i,new Vector2(68,71),new Vector2(x,58),Color.white,art.spellSeal,low);
                 slotKeys[i]=Label(battle,"Key "+i,(i+1).ToString(),16,gold,new Vector2(60,23),new Vector2(x,20),title:true,anchor:low);
             }
-            spellText=Label(battle,"Selected spell","",25,gold,new Vector2(590,39),new Vector2(0,111),title:true,anchor:low);
-            crossHair=ImageAt(battle,"Aim",new Vector2(4,4),Vector2.zero,Color.white);
+            spellText=Label(battle,"Selected spell","",25,new Color(.98f,.85f,.57f),new Vector2(590,39),new Vector2(0,111),title:true,anchor:low);
+            crossHair=ImageAt(battle,"Aim",new Vector2(4,4),Vector2.zero,Color.white);InkEdge(crossHair,1.15f);
             ImageAt(battle,"Astral crest",new Vector2(250,125),new Vector2(0,-58),Color.white,art.astralCrest,new Vector2(.5f,1));
-            clockText=Label(battle,"Clock","03:00",28,gold,new Vector2(300,50),new Vector2(0,-39),title:true,anchor:new Vector2(.5f,1));
+            clockText=Label(battle,"Clock","03:00",28,new Color(.99f,.88f,.64f),new Vector2(300,50),new Vector2(0,-27),title:true,anchor:new Vector2(.5f,1));
             ritualText=Label(battle,"Ritual charge","",21,paper,new Vector2(580,48),new Vector2(0,-103),anchor:new Vector2(.5f,1));
             scoreText=Label(battle,"Scores","",19,paper,new Vector2(270,190),new Vector2(-650,-140),TextAnchor.UpperLeft,anchor:new Vector2(.5f,1));
             Label(battle,"Mode","TREINO OFFLINE  ·  G GRIMÓRIO",14,paper,new Vector2(350,20),new Vector2(605,-22),anchor:new Vector2(.5f,1));
