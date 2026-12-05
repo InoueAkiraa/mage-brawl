@@ -10,6 +10,48 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 public sealed class CoreContracts {
     GameCatalog Load()=>AssetDatabase.LoadAssetAtPath<GameCatalog>(ProjectBuilder.Baked+"Data/GameCatalog.asset");
+    [Test] public void VolcanicMatterHasActualReliefAndClearHazardMaterials(){
+        var c=Load();
+        var art=AssetDatabase.LoadAssetAtPath<BrawlArcano.Art.ArtCatalog>(ProjectBuilder.Baked+"Data/ArtCatalog.asset");
+        var volcano=c.Arena("volcano").prefab.GetComponent<ArenaRuntime>();
+        for(int i=1;i<=3;i++)Assert.That(art.Model("lib_volcanic_cliff_cut_"+i),Is.Not.Null);
+        var lava=art.Material("MoltenLava");
+        Assert.That(lava.GetFloat("_Cooling"),Is.InRange(.55f,.85f));
+        Assert.That(lava.GetTexture("_RockNormal"),Is.Not.Null);
+        Assert.That(lava.GetTexture("_RockSurface"),Is.Not.Null);
+        var importer=(TextureImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(lava.GetTexture("_FlowMap")));
+        Assert.That(importer.sRGBTexture,Is.False);
+        Assert.That(art.Material("MoltenCaldera").GetFloat("_Basin"),Is.EqualTo(1));
+        Assert.That(art.Material("MoltenFissure").GetFloat("_Rim"),Is.EqualTo(1));
+        var basin=volcano.GetComponentsInChildren<MeshFilter>(true).Single(m=>m.name.StartsWith("Caldera drainage"));
+        Assert.That(basin.sharedMesh.bounds.size.y,Is.GreaterThan(1.5f));
+        Assert.That(basin.GetComponent<Collider>(),Is.Null);
+        var cuts=volcano.GetComponentsInChildren<Transform>(true).Where(t=>t.name.StartsWith("Biome · lib_volcanic_cliff_cut_")).ToArray();
+        Assert.That(cuts.Length,Is.EqualTo(18));
+        foreach(var cut in cuts){
+            Assert.That(cut.GetComponentInParent<TerrainTile>(true),Is.Not.Null);
+            Assert.That(cut.GetComponentsInChildren<Collider>(true),Is.Empty);
+            var ren=cut.GetComponentsInChildren<MeshRenderer>(true).Single();
+            Assert.That(ren.sharedMaterial.name,Is.EqualTo("VolcanicCliffScan"));
+            var mf=ren.GetComponent<MeshFilter>();
+            var mean=Vector3.zero;var normals=mf.sharedMesh.normals;
+            foreach(var n in normals)mean+=mf.transform.TransformDirection(n);
+            var radial=new Vector3(cut.position.x,0,cut.position.z).normalized;
+            Assert.That(Vector3.Dot(radial,mean/normals.Length),Is.GreaterThan(0),"Scanned face must point out of its backing geology");
+            Assert.That(ren.bounds.max.y,Is.LessThan(.3f),"Relief stays below the walking lip");
+        }
+        foreach(var a in c.arenas)foreach(var mf in a.prefab.GetComponentsInChildren<MeshFilter>(true)){
+            if(!mf.name.StartsWith("Open bronze-capped volcanic vault")&&!mf.name.StartsWith("Ancient outer vault")&&!mf.name.StartsWith("Open voussoir vault"))continue;
+            Assert.That(mf.GetComponent<MeshRenderer>().sharedMaterials.Length,Is.EqualTo(mf.sharedMesh.subMeshCount),a.spec.id+" shared vault material slots");
+        }
+        var cascades=volcano.GetComponentsInChildren<Transform>(true).Where(t=>t.name.StartsWith("Incandescent cascade")).ToArray();
+        Assert.That(cascades.Length,Is.EqualTo(6));
+        foreach(var g in cascades){
+            Assert.That(g.GetComponentInParent<TerrainTile>(true),Is.Not.Null);
+            Assert.That(g.GetComponent<Collider>(),Is.Null);
+            Assert.That(g.GetComponent<MeshRenderer>().bounds.max.y,Is.LessThan(1f));
+        }
+    }
     [Test] public void CatalogContainsOriginalContracts(){
         var c=Load();Assert.That(c,Is.Not.Null,"Run Build Foundation first");
         GameData.Validate(c.Book);Assert.That(c.spells.Length,Is.EqualTo(24));Assert.That(c.arenas.Length,Is.EqualTo(6));
@@ -21,7 +63,7 @@ public sealed class CoreContracts {
         Assert.That(citadel.terraces.Length,Is.EqualTo(4));
         Assert.That(citadel.libraryPlacements,Is.GreaterThan(100));
         var art=AssetDatabase.LoadAssetAtPath<BrawlArcano.Art.ArtCatalog>(ProjectBuilder.Baked+"Data/ArtCatalog.asset");
-        Assert.That(art.models.Count(m=>m.key.StartsWith("lib_")),Is.EqualTo(88));
+        Assert.That(art.models.Count(m=>m.key.StartsWith("lib_")),Is.EqualTo(91));
         Assert.That(art.Model("hero_observatory"),Is.Not.Null);
         Assert.That(art.Model("hero_orrery"),Is.Not.Null);
         Assert.That(art.Model("hero_buttress"),Is.Not.Null);

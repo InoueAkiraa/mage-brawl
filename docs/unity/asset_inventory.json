@@ -4683,7 +4683,7 @@
     },
     {
       "source": "tools/unity_pipeline/volcano_production.py",
-      "source_sha256": "3b9ed5eeb3a2b79f0de5bc3b1b716611d53bec3c3928b6bea40d8de68277f2fe",
+      "source_sha256": "1894e3e326c6ac66ded397040e4979b134f7b490c23515a41d5eb8175eb1e5fd",
       "output": "Models/hero_volcano_gateway.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Reference-led basalt temple, eroded volcanic masses and closed fissured escarpments; Blender roundtrip",
@@ -4694,7 +4694,7 @@
         "DamageMiddle",
         "DamageTop"
       ],
-      "triangles": 11504,
+      "triangles": 13216,
       "uv": true,
       "normals_finite": true,
       "degenerate_triangles": 0,
@@ -4710,7 +4710,7 @@
     },
     {
       "source": "tools/unity_pipeline/volcano_production.py",
-      "source_sha256": "3b9ed5eeb3a2b79f0de5bc3b1b716611d53bec3c3928b6bea40d8de68277f2fe",
+      "source_sha256": "1894e3e326c6ac66ded397040e4979b134f7b490c23515a41d5eb8175eb1e5fd",
       "output": "Models/hero_volcano_column.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Reference-led basalt temple, eroded volcanic masses and closed fissured escarpments; Blender roundtrip",
@@ -4736,7 +4736,7 @@
     },
     {
       "source": "tools/unity_pipeline/volcano_production.py",
-      "source_sha256": "3b9ed5eeb3a2b79f0de5bc3b1b716611d53bec3c3928b6bea40d8de68277f2fe",
+      "source_sha256": "1894e3e326c6ac66ded397040e4979b134f7b490c23515a41d5eb8175eb1e5fd",
       "output": "Models/hero_volcano_ward.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Reference-led basalt temple, eroded volcanic masses and closed fissured escarpments; Blender roundtrip",
@@ -4764,7 +4764,7 @@
     },
     {
       "source": "tools/unity_pipeline/volcano_production.py",
-      "source_sha256": "3b9ed5eeb3a2b79f0de5bc3b1b716611d53bec3c3928b6bea40d8de68277f2fe",
+      "source_sha256": "1894e3e326c6ac66ded397040e4979b134f7b490c23515a41d5eb8175eb1e5fd",
       "output": "Models/volcano_basalt_cliff_1.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Reference-led basalt temple, eroded volcanic masses and closed fissured escarpments; Blender roundtrip",
@@ -4777,7 +4777,7 @@
       "normals_finite": true,
       "degenerate_triangles": 0,
       "materials": [
-        "MoltenLava",
+        "MoltenFissure",
         "VolcanicAsh",
         "VolcanicRecess",
         "VolcanicRock"
@@ -4786,7 +4786,7 @@
     },
     {
       "source": "tools/unity_pipeline/volcano_production.py",
-      "source_sha256": "3b9ed5eeb3a2b79f0de5bc3b1b716611d53bec3c3928b6bea40d8de68277f2fe",
+      "source_sha256": "1894e3e326c6ac66ded397040e4979b134f7b490c23515a41d5eb8175eb1e5fd",
       "output": "Models/volcano_basalt_cliff_2.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Reference-led basalt temple, eroded volcanic masses and closed fissured escarpments; Blender roundtrip",
@@ -4799,7 +4799,7 @@
       "normals_finite": true,
       "degenerate_triangles": 0,
       "materials": [
-        "MoltenLava",
+        "MoltenFissure",
         "VolcanicAsh",
         "VolcanicRecess",
         "VolcanicRock"
@@ -4808,7 +4808,7 @@
     },
     {
       "source": "tools/unity_pipeline/volcano_production.py",
-      "source_sha256": "3b9ed5eeb3a2b79f0de5bc3b1b716611d53bec3c3928b6bea40d8de68277f2fe",
+      "source_sha256": "1894e3e326c6ac66ded397040e4979b134f7b490c23515a41d5eb8175eb1e5fd",
       "output": "Models/volcano_massif_1.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Reference-led basalt temple, eroded volcanic masses and closed fissured escarpments; Blender roundtrip",
@@ -4829,7 +4829,7 @@
     },
     {
       "source": "tools/unity_pipeline/volcano_production.py",
-      "source_sha256": "3b9ed5eeb3a2b79f0de5bc3b1b716611d53bec3c3928b6bea40d8de68277f2fe",
+      "source_sha256": "1894e3e326c6ac66ded397040e4979b134f7b490c23515a41d5eb8175eb1e5fd",
       "output": "Models/volcano_massif_2.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Reference-led basalt temple, eroded volcanic masses and closed fissured escarpments; Blender roundtrip",
@@ -4850,7 +4850,7 @@
     },
     {
       "source": "tools/unity_pipeline/volcano_production.py",
-      "source_sha256": "3b9ed5eeb3a2b79f0de5bc3b1b716611d53bec3c3928b6bea40d8de68277f2fe",
+      "source_sha256": "1894e3e326c6ac66ded397040e4979b134f7b490c23515a41d5eb8175eb1e5fd",
       "output": "Models/volcano_active_caldera.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Reference-led basalt temple, eroded volcanic masses and closed fissured escarpments; Blender roundtrip",
@@ -4863,7 +4863,7 @@
       "normals_finite": true,
       "degenerate_triangles": 0,
       "materials": [
-        "MoltenLava",
+        "MoltenFissure",
         "VolcanicAsh",
         "VolcanicRecess",
         "VolcanicRock"
@@ -4872,7 +4872,7 @@
     },
     {
       "source": "tools/unity_pipeline/volcano_material.py",
-      "source_sha256": "6b008a266e8b29f12e5e0c04aab062f041f4c7d559d63a480415023a419e8774",
+      "source_sha256": "b8cf7d16243b7cc9c9f7067d854b024514e62fbed0f20aff0dd062f449155847",
       "output": "Textures/volcanic_weathered_albedo.png",
       "license": "LicenseRef-Original-Project with CC0 inputs",
       "origin": "Original graded basalt, periodic flow field and ash panorama using audited CC0 maps and the original project's authored clouds",
@@ -4909,7 +4909,7 @@
     },
     {
       "source": "tools/unity_pipeline/volcano_material.py",
-      "source_sha256": "6b008a266e8b29f12e5e0c04aab062f041f4c7d559d63a480415023a419e8774",
+      "source_sha256": "b8cf7d16243b7cc9c9f7067d854b024514e62fbed0f20aff0dd062f449155847",
       "output": "Textures/volcanic_weathered_normal.png",
       "license": "LicenseRef-Original-Project with CC0 inputs",
       "origin": "Original graded basalt, periodic flow field and ash panorama using audited CC0 maps and the original project's authored clouds",
@@ -4946,7 +4946,7 @@
     },
     {
       "source": "tools/unity_pipeline/volcano_material.py",
-      "source_sha256": "6b008a266e8b29f12e5e0c04aab062f041f4c7d559d63a480415023a419e8774",
+      "source_sha256": "b8cf7d16243b7cc9c9f7067d854b024514e62fbed0f20aff0dd062f449155847",
       "output": "Textures/volcanic_weathered_metallicsmooth.png",
       "license": "LicenseRef-Original-Project with CC0 inputs",
       "origin": "Original graded basalt, periodic flow field and ash panorama using audited CC0 maps and the original project's authored clouds",
@@ -4983,7 +4983,7 @@
     },
     {
       "source": "tools/unity_pipeline/volcano_material.py",
-      "source_sha256": "6b008a266e8b29f12e5e0c04aab062f041f4c7d559d63a480415023a419e8774",
+      "source_sha256": "b8cf7d16243b7cc9c9f7067d854b024514e62fbed0f20aff0dd062f449155847",
       "output": "Textures/volcanic_weathered_occlusion.png",
       "license": "LicenseRef-Original-Project with CC0 inputs",
       "origin": "Original graded basalt, periodic flow field and ash panorama using audited CC0 maps and the original project's authored clouds",
@@ -5020,7 +5020,7 @@
     },
     {
       "source": "tools/unity_pipeline/volcano_material.py",
-      "source_sha256": "6b008a266e8b29f12e5e0c04aab062f041f4c7d559d63a480415023a419e8774",
+      "source_sha256": "b8cf7d16243b7cc9c9f7067d854b024514e62fbed0f20aff0dd062f449155847",
       "output": "Textures/volcanic_flow_field.png",
       "license": "LicenseRef-Original-Project with CC0 inputs",
       "origin": "Original graded basalt, periodic flow field and ash panorama using audited CC0 maps and the original project's authored clouds",
@@ -5057,7 +5057,7 @@
     },
     {
       "source": "tools/unity_pipeline/volcano_material.py",
-      "source_sha256": "6b008a266e8b29f12e5e0c04aab062f041f4c7d559d63a480415023a419e8774",
+      "source_sha256": "b8cf7d16243b7cc9c9f7067d854b024514e62fbed0f20aff0dd062f449155847",
       "output": "Textures/sky_volcanic_caldera.png",
       "license": "LicenseRef-Original-Project with CC0 inputs",
       "origin": "Original graded basalt, periodic flow field and ash panorama using audited CC0 maps and the original project's authored clouds",
@@ -5093,6 +5093,255 @@
         {
           "source": "client/assets/art/citadel/textures/sky_citadel.png",
           "sha256": "02b8977759b99102be8a9b7f766f77680be55e7c6148d96564c9dc93275f4eb4"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/volcanic_cliff.py",
+      "source_sha256": "15e34e98aee88f314a808f9747c5b86229ea5096e909eba84dfe655faef68ea9",
+      "output": "Models/lib_volcanic_cliff_cut_1.fbx",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven Coastal Cliff 01, Blender cut and decimated atlas-preserving mesh",
+      "upstream_url": "https://polyhaven.com/a/coastal_cliff_01",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/coastal_cliff_01_1k.gltf",
+          "sha256": "2e6bb1f77965b314208b309ac89b94b8148c6a08ee6c9808cd71455e5475602d"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/textures/coastal_cliff_01_diff_1k.jpg",
+          "sha256": "6c9626fdb5550ba260b195638c8c89053faedc22005f4ca94d3be5df72ae525a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/coastal_cliff_01.bin",
+          "sha256": "6833dfaf75e0d039e64bc09ad642c4be3361739f20048af32ad50fd8e6471a65"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/textures/coastal_cliff_01_arm_1k.jpg",
+          "sha256": "7f287d0b44a3162b5e360fe45ccc8b6009c189d21bd33c1094060eef613c6fa6"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/textures/coastal_cliff_01_nor_gl_1k.jpg",
+          "sha256": "afbe8c2f9ff62dd616f776c074b996d2d275eef982a40aee1f28f4f3b3a3cf0e"
+        }
+      ],
+      "key": "lib_volcanic_cliff_cut_1",
+      "provider": "Poly Haven",
+      "material": "VolcanicCliffScan",
+      "source_triangles": 141229,
+      "triangles": 4300,
+      "dimensions_m": [
+        22.00006,
+        8.40987,
+        9.61762
+      ],
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0
+    },
+    {
+      "source": "tools/unity_pipeline/volcanic_cliff.py",
+      "source_sha256": "15e34e98aee88f314a808f9747c5b86229ea5096e909eba84dfe655faef68ea9",
+      "output": "Models/lib_volcanic_cliff_cut_2.fbx",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven Coastal Cliff 01, Blender cut and decimated atlas-preserving mesh",
+      "upstream_url": "https://polyhaven.com/a/coastal_cliff_01",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/coastal_cliff_01_1k.gltf",
+          "sha256": "2e6bb1f77965b314208b309ac89b94b8148c6a08ee6c9808cd71455e5475602d"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/textures/coastal_cliff_01_diff_1k.jpg",
+          "sha256": "6c9626fdb5550ba260b195638c8c89053faedc22005f4ca94d3be5df72ae525a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/coastal_cliff_01.bin",
+          "sha256": "6833dfaf75e0d039e64bc09ad642c4be3361739f20048af32ad50fd8e6471a65"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/textures/coastal_cliff_01_arm_1k.jpg",
+          "sha256": "7f287d0b44a3162b5e360fe45ccc8b6009c189d21bd33c1094060eef613c6fa6"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/textures/coastal_cliff_01_nor_gl_1k.jpg",
+          "sha256": "afbe8c2f9ff62dd616f776c074b996d2d275eef982a40aee1f28f4f3b3a3cf0e"
+        }
+      ],
+      "key": "lib_volcanic_cliff_cut_2",
+      "provider": "Poly Haven",
+      "material": "VolcanicCliffScan",
+      "source_triangles": 111713,
+      "triangles": 4299,
+      "dimensions_m": [
+        22.00008,
+        8.19423,
+        10.00967
+      ],
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0
+    },
+    {
+      "source": "tools/unity_pipeline/volcanic_cliff.py",
+      "source_sha256": "15e34e98aee88f314a808f9747c5b86229ea5096e909eba84dfe655faef68ea9",
+      "output": "Models/lib_volcanic_cliff_cut_3.fbx",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven Coastal Cliff 01, Blender cut and decimated atlas-preserving mesh",
+      "upstream_url": "https://polyhaven.com/a/coastal_cliff_01",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/coastal_cliff_01_1k.gltf",
+          "sha256": "2e6bb1f77965b314208b309ac89b94b8148c6a08ee6c9808cd71455e5475602d"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/textures/coastal_cliff_01_diff_1k.jpg",
+          "sha256": "6c9626fdb5550ba260b195638c8c89053faedc22005f4ca94d3be5df72ae525a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/coastal_cliff_01.bin",
+          "sha256": "6833dfaf75e0d039e64bc09ad642c4be3361739f20048af32ad50fd8e6471a65"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/textures/coastal_cliff_01_arm_1k.jpg",
+          "sha256": "7f287d0b44a3162b5e360fe45ccc8b6009c189d21bd33c1094060eef613c6fa6"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/textures/coastal_cliff_01_nor_gl_1k.jpg",
+          "sha256": "afbe8c2f9ff62dd616f776c074b996d2d275eef982a40aee1f28f4f3b3a3cf0e"
+        }
+      ],
+      "key": "lib_volcanic_cliff_cut_3",
+      "provider": "Poly Haven",
+      "material": "VolcanicCliffScan",
+      "source_triangles": 86710,
+      "triangles": 4300,
+      "dimensions_m": [
+        22.0,
+        8.4873,
+        9.90897
+      ],
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0
+    },
+    {
+      "source": "tools/unity_pipeline/volcano_material.py",
+      "source_sha256": "b8cf7d16243b7cc9c9f7067d854b024514e62fbed0f20aff0dd062f449155847",
+      "output": "Textures/volcanic_cliffscan_albedo.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven Cliff 01 preserved atlas graded to volcanic basalt",
+      "upstream_url": "https://polyhaven.com/a/coastal_cliff_01",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/coastal_cliff_01_1k.gltf",
+          "sha256": "2e6bb1f77965b314208b309ac89b94b8148c6a08ee6c9808cd71455e5475602d"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/textures/coastal_cliff_01_diff_1k.jpg",
+          "sha256": "6c9626fdb5550ba260b195638c8c89053faedc22005f4ca94d3be5df72ae525a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/coastal_cliff_01.bin",
+          "sha256": "6833dfaf75e0d039e64bc09ad642c4be3361739f20048af32ad50fd8e6471a65"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/textures/coastal_cliff_01_arm_1k.jpg",
+          "sha256": "7f287d0b44a3162b5e360fe45ccc8b6009c189d21bd33c1094060eef613c6fa6"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/textures/coastal_cliff_01_nor_gl_1k.jpg",
+          "sha256": "afbe8c2f9ff62dd616f776c074b996d2d275eef982a40aee1f28f4f3b3a3cf0e"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/volcano_material.py",
+      "source_sha256": "b8cf7d16243b7cc9c9f7067d854b024514e62fbed0f20aff0dd062f449155847",
+      "output": "Textures/volcanic_cliffscan_normal.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven Cliff 01 preserved atlas graded to volcanic basalt",
+      "upstream_url": "https://polyhaven.com/a/coastal_cliff_01",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/coastal_cliff_01_1k.gltf",
+          "sha256": "2e6bb1f77965b314208b309ac89b94b8148c6a08ee6c9808cd71455e5475602d"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/textures/coastal_cliff_01_diff_1k.jpg",
+          "sha256": "6c9626fdb5550ba260b195638c8c89053faedc22005f4ca94d3be5df72ae525a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/coastal_cliff_01.bin",
+          "sha256": "6833dfaf75e0d039e64bc09ad642c4be3361739f20048af32ad50fd8e6471a65"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/textures/coastal_cliff_01_arm_1k.jpg",
+          "sha256": "7f287d0b44a3162b5e360fe45ccc8b6009c189d21bd33c1094060eef613c6fa6"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/textures/coastal_cliff_01_nor_gl_1k.jpg",
+          "sha256": "afbe8c2f9ff62dd616f776c074b996d2d275eef982a40aee1f28f4f3b3a3cf0e"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/volcano_material.py",
+      "source_sha256": "b8cf7d16243b7cc9c9f7067d854b024514e62fbed0f20aff0dd062f449155847",
+      "output": "Textures/volcanic_cliffscan_metallicsmooth.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven Cliff 01 preserved atlas graded to volcanic basalt",
+      "upstream_url": "https://polyhaven.com/a/coastal_cliff_01",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/coastal_cliff_01_1k.gltf",
+          "sha256": "2e6bb1f77965b314208b309ac89b94b8148c6a08ee6c9808cd71455e5475602d"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/textures/coastal_cliff_01_diff_1k.jpg",
+          "sha256": "6c9626fdb5550ba260b195638c8c89053faedc22005f4ca94d3be5df72ae525a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/coastal_cliff_01.bin",
+          "sha256": "6833dfaf75e0d039e64bc09ad642c4be3361739f20048af32ad50fd8e6471a65"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/textures/coastal_cliff_01_arm_1k.jpg",
+          "sha256": "7f287d0b44a3162b5e360fe45ccc8b6009c189d21bd33c1094060eef613c6fa6"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/textures/coastal_cliff_01_nor_gl_1k.jpg",
+          "sha256": "afbe8c2f9ff62dd616f776c074b996d2d275eef982a40aee1f28f4f3b3a3cf0e"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/volcano_material.py",
+      "source_sha256": "b8cf7d16243b7cc9c9f7067d854b024514e62fbed0f20aff0dd062f449155847",
+      "output": "Textures/volcanic_cliffscan_occlusion.png",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven Cliff 01 preserved atlas graded to volcanic basalt",
+      "upstream_url": "https://polyhaven.com/a/coastal_cliff_01",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/coastal_cliff_01_1k.gltf",
+          "sha256": "2e6bb1f77965b314208b309ac89b94b8148c6a08ee6c9808cd71455e5475602d"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/textures/coastal_cliff_01_diff_1k.jpg",
+          "sha256": "6c9626fdb5550ba260b195638c8c89053faedc22005f4ca94d3be5df72ae525a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/coastal_cliff_01.bin",
+          "sha256": "6833dfaf75e0d039e64bc09ad642c4be3361739f20048af32ad50fd8e6471a65"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/textures/coastal_cliff_01_arm_1k.jpg",
+          "sha256": "7f287d0b44a3162b5e360fe45ccc8b6009c189d21bd33c1094060eef613c6fa6"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/textures/coastal_cliff_01_nor_gl_1k.jpg",
+          "sha256": "afbe8c2f9ff62dd616f776c074b996d2d275eef982a40aee1f28f4f3b3a3cf0e"
         }
       ]
     },

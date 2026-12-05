@@ -21,7 +21,7 @@ def main(model,output,texture_dir=None):
         mapping.update({"CitadelAshlar":"citadel_relief_ashlar","CitadelTrim":"citadel_relief_ashlar","CitadelRecess":"citadel_relief_ashlar"})
     for name in ("VolcanicRock","VolcanicMasonry","VolcanicTrim","VolcanicRecess","VolcanicAsh"):
         mapping[name]="volcanic_weathered"
-    mapping.update({"VolcanicBronze":"bronze","VolcanicBanner":"robe"})
+    mapping.update({"VolcanicBronze":"bronze","VolcanicBanner":"robe","VolcanicCliffScan":"volcanic_cliffscan"})
     mapping.update({"ForestBark":"forest_ancient_bark","ForestBarkDark":"forest_ancient_bark","ForestBarkMoss":"forest_ancient_bark",
                     "ForestMasonry":"library_mosswall","ForestCarvedStone":"forest_weathered_paving","ForestRuinRecess":"library_mosswall",
                     "ForestMasonryMoss":"forest_moss_carpet","ForestBronze":"bronze","ForestLeafDeep":"forest_leaf_vein","ForestLeafGold":"forest_leaf_vein","ForestLeafSun":"forest_leaf_vein"})

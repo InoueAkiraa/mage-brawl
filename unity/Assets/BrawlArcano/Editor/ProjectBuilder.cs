@@ -370,17 +370,21 @@ namespace BrawlArcano.EditorTools {
             LibraryLit("VolcanicPaving","volcanic_weathered","#d6cbd6",.91f);LibraryLit("VolcanicPavingWarm","volcanic_weathered","#e0c8b7",.82f);
             LibraryLit("VolcanicRock","volcanic_weathered","#a6a2b5",.93f);LibraryLit("VolcanicMasonry","volcanic_weathered","#c3bac7",.84f);
             LibraryLit("VolcanicTrim","volcanic_weathered","#e6d4c5",.76f);LibraryLit("VolcanicRecess","volcanic_weathered","#74727f",.88f);
+            LibraryLit("VolcanicCliffScan","volcanic_cliffscan","#ad9da7",.96f);
             LibraryLit("VolcanicMortar","volcanic_weathered","#82808e",.75f);LibraryLit("VolcanicAsh","volcanic_weathered","#aea0a2",.87f);
             Lit("VolcanicBronze","#d69c63","bronze",.61f,.43f);
             Lit("VolcanicBanner","#a84231","robe",0,.22f);materials.Last().material.SetFloat("_Cull",0);materials.Last().material.doubleSidedGI=true;EditorUtility.SetDirty(materials.Last().material);
             var moon=MaterialAsset("SanctuaryMoon","Universal Render Pipeline/Unlit");moon.SetTexture("_BaseMap",Load<Texture2D>(Generated+"Textures/sanctuary_moon.png"));moon.SetColor("_BaseColor",new Color(1.40f,1.32f,1.54f));EditorUtility.SetDirty(moon);materials.Add(new MaterialEntry{key="SanctuaryMoon",material=moon});
             var smoke=MaterialAsset("VolcanicSmoke","BrawlArcano/VolcanicSmoke");smoke.SetColor("_BaseColor",Color.white);EditorUtility.SetDirty(smoke);materials.Add(new MaterialEntry{key="VolcanicSmoke",material=smoke});
-            foreach(var v in new[]{("MoltenLava",1.0f,0f,.025f),("MoltenRim",1.42f,1f,0f),("MoltenCaldera",.25f,0f,.22f)}){
+            var hotAsh=MaterialAsset("VolcanicEmberCloud","BrawlArcano/VolcanicSmoke");hotAsh.SetColor("_BaseColor",new Color(2.3f,1.22f,.64f,1));EditorUtility.SetDirty(hotAsh);materials.Add(new MaterialEntry{key="VolcanicEmberCloud",material=hotAsh});
+            foreach(var v in new[]{("MoltenLava",1.0f,0f,.62f),("MoltenRim",1.42f,1f,0f),("MoltenCaldera",.40f,0f,.90f),("MoltenFissure",.84f,1f,0f)}){
                 var lava=MaterialAsset(v.Item1,"BrawlArcano/MoltenLava");
-                lava.SetColor("_BaseColor",new Color(1f,.91f,.73f));lava.SetColor("_Crust",new Color(.065f,.045f,.055f));
+                lava.SetColor("_BaseColor",new Color(1f,.91f,.73f));lava.SetColor("_Crust",new Color(.59f,.53f,.57f));
                 lava.SetTexture("_FlowMap",Load<Texture2D>(Generated+"Textures/volcanic_flow_field.png"));
-                lava.SetTexture("_RockMap",Load<Texture2D>(Generated+"Textures/extreme_crust_albedo.png"));
-                lava.SetFloat("_Scale",v.Item2);lava.SetFloat("_Rim",v.Item3);lava.SetFloat("_Cooling",v.Item4);EditorUtility.SetDirty(lava);materials.Add(new MaterialEntry{key=v.Item1,material=lava});
+                lava.SetTexture("_RockMap",Load<Texture2D>(Generated+"Textures/citadel_relief_ashlar_albedo.png"));
+                lava.SetTexture("_RockNormal",Load<Texture2D>(Generated+"Textures/citadel_relief_ashlar_normal.png"));
+                lava.SetTexture("_RockSurface",Load<Texture2D>(Generated+"Textures/citadel_relief_ashlar_metallicsmooth.png"));
+                lava.SetFloat("_Scale",v.Item2);lava.SetFloat("_Rim",v.Item3);lava.SetFloat("_Cooling",v.Item4);lava.SetFloat("_Basin",v.Item1=="MoltenCaldera"?1:0);EditorUtility.SetDirty(lava);materials.Add(new MaterialEntry{key=v.Item1,material=lava});
             }
             LibraryLit("SanctuaryPaving","sanctuary_weathered","#d9d2e5",.88f);
             LibraryLit("SanctuaryPavingWarm","sanctuary_weathered","#ebd5c9",.81f);
@@ -589,6 +593,16 @@ namespace BrawlArcano.EditorTools {
             var results=new Inspection{byArena=arenaStats.ToArray(),spells=data.spells.Length,arenas=data.arenas.Length,models=art.models.Length,structures=structures,rigBones=skin.bones.Length,terrainSectors=terrainSectors,reinforcedSectors=reinforcedSectors,stagedStructures=stagedStructures,libraryModels=art.models.Count(m=>m.key.StartsWith("lib_")),libraryPlacements=libraryPlacements,terraceColliders=terraceColliders,citadelRenderers=citadelRenderers,citadelTriangles=citadelTriangles,scene=ScenePath};
             var output=Path.Combine(Directory.GetParent(Application.dataPath).Parent.FullName,"art-review/unity-migration");Directory.CreateDirectory(output);
             File.WriteAllText(Path.Combine(output,"unity-inspection.json"),JsonUtility.ToJson(results,true));
+            // Verify the visible front direction of the actual placed scan
+            // after FBX axis conversion and the fitting hierarchy.
+            var volcano=data.Arena("volcano").prefab;
+            var cut=volcano.GetComponentsInChildren<Transform>(true).FirstOrDefault(t=>t.name.StartsWith("Biome · lib_volcanic_cliff_cut_"));
+            if(cut){
+                var mf=cut.GetComponentInChildren<MeshFilter>(true);var normals=mf.sharedMesh.normals;var sum=Vector3.zero;
+                foreach(var n in normals)sum+=mf.transform.TransformDirection(n);
+                var radial=new Vector3(cut.position.x,0,cut.position.z).normalized;
+                if(normals.Length>0){sum/=normals.Length;Debug.Log("BRAWL CLIFF FRONT "+sum.ToString("F3")+" radial dot "+Vector3.Dot(radial,sum));}
+            }
             Debug.Log("BRAWL INSPECT "+JsonUtility.ToJson(results));
         }
         public static void BuildPlayer(){

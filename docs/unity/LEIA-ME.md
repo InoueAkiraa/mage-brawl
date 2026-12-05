@@ -30,6 +30,7 @@
 - [Cidadela monumental: novos guardiões, contrafortes, cajado, escarpa e materiais](CITADEL_MONUMENTS.md)
 - [Geleira Partida: relevo alpino real, neve, gelo e altar físico](GLACIER_ALPINE.md) · [passagem anterior](GLACIER_PRODUCTION.md)
 - [Templo Vulcânico: segunda produção de cantaria, magma, colunatas e caldeira](VOLCANO_PRODUCTION.md)
+- [Templo Vulcânico: crosta de basalto, rios e escarpas CC0](VOLCANIC_CRUST.md)
 - [Floresta Arcana: carvalhos, ruínas e vegetação otimizada](FOREST_PRODUCTION.md)
 - [Floresta Arcana orgânica: caminho de pedras, raízes físicas e dossel](FOREST_ORGANIC.md)
 - [Ruínas no Céu: mar de nuvens volumétrico, arenito, hera e guinchos físicos](SKY_VOLUMETRIC.md)

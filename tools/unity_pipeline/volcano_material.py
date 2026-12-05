@@ -3,16 +3,48 @@ Original tileable derivatives of existing audited CC0 scans (no concept paint)."
 from pathlib import Path
 import sys
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 from hero_materials import fine_noise,cracks,luma
 ROOT=Path(__file__).resolve().parents[2]
 SOURCE=ROOT/"tools/unity_pipeline/third_party/extreme-biomes/Textures"
 AUTHORED_SKY=ROOT/"client/assets/art/citadel/textures/sky_citadel.png"
 N=1024
+CLIFF=ROOT/"tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/textures"
 DEPS=("volcanic_paving_albedo","volcanic_paving_normal","volcanic_paving_occlusion","extreme_face_albedo","extreme_face_normal","extreme_crust_albedo","sky_extreme_volcano")
 def load(key):
     return np.asarray(Image.open(SOURCE/(key+".png")).convert("RGB").resize((N,N),Image.Resampling.LANCZOS),dtype=np.float32)
 def save(x,path):Image.fromarray(np.uint8(np.clip(x,0,255))).save(path,optimize=True)
+def lava_field(size=512):
+    """Metric-free periodic cooled sheets. Uneven, elongated polygonal
+    islands are warped before the distance calculation; RGB stores seam
+    distance, directional temperature and persistent plate pigment.
+    This is numerical material data, not a baked emission image."""
+    rng=np.random.default_rng(628107)
+    n=size
+    x,y=np.meshgrid(np.arange(n,dtype=np.float32)/n,np.arange(n,dtype=np.float32)/n)
+    def noise(seed,scale):
+        return np.asarray(Image.fromarray(np.float32(fine_noise(seed,scale)),mode="F").resize((n,n),Image.Resampling.BILINEAR))
+    warp1=noise(8188,6)*.68+noise(8189,19)*.32
+    warp2=noise(9131,7)*.70+noise(9132,23)*.30
+    x=(x+(warp1-.5)*.115+.022*np.sin(2*np.pi*(y*3+x)))%1
+    y=(y+(warp2-.5)*.13+.024*np.sin(2*np.pi*(x*2-y)))%1
+    first=np.full((n,n),100.,dtype=np.float32)
+    second=first.copy();pigment=np.zeros_like(first)
+    for row in range(7):
+        for col in range(5):
+            sx=(col+.5+rng.uniform(-.48,.48))/5
+            sy=(row+.5+rng.uniform(-.48,.48))/7
+            dx=np.abs(x-sx);dy=np.abs(y-sy)
+            d=np.sqrt((np.minimum(dx,1-dx)*5)**2+(np.minimum(dy,1-dy)*7)**2)
+            replace=d<first;second=np.where(replace,first,np.minimum(second,d))
+            first=np.minimum(first,d);pigment=np.where(replace,rng.uniform(.25,.95),pigment)
+    border=np.clip((second-first)*1.55,0,1)
+    # Small asymmetry and corrugation on the melt, not animated plate IDs.
+    phase=np.arange(n,dtype=np.float32)*2*np.pi/n
+    ripple=np.sin(phase[None,:]*13+phase[:,None]*5+warp1*12+warp2*7)*.5+.5
+    temperature=np.clip(ripple*.42+warp2*.38+noise(6173,62)*.20,0,1)
+    return np.stack([border,temperature,pigment],axis=2)
+
 def main(out):
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
     rock=load("volcanic_paving_albedo");face=load("extreme_face_albedo");crust=load("extreme_crust_albedo")
@@ -34,16 +66,22 @@ def main(out):
     sm=np.uint8(np.clip((.17+.14*n-cracks_map*.09)*255,9,90));zero=np.zeros_like(sm)
     save(np.stack([zero,zero,zero,sm],axis=2),out/"volcanic_weathered_metallicsmooth.png")
     ao=np.clip(load("volcanic_paving_occlusion").mean(axis=2)*.73+64-cracks_map*36,40,255);save(np.stack([ao,ao,ao],axis=2),out/"volcanic_weathered_occlusion.png")
-    # Three periodic noise channels, directional turbulence and advected ridges.
-    # No baked lighting, no cell diagram; shader maps them to cooling/heat.
-    coarse=fine_noise(8188,6)*.68+fine_noise(8189,19)*.32
-    drift=fine_noise(9131,9)*.63+fine_noise(9132,23)*.37
-    grain=fine_noise(6172,57)*.58+fine_noise(6173,143)*.42
-    phase=np.arange(N)*np.pi*2/N
-    wave=np.sin(phase[:,None]*5+phase[None,:]*2+coarse*9+drift*4)
-    streak=np.clip((wave*.5+.5)*.63+coarse*.37,0,1)
-    flow=np.stack([streak,drift,grain],axis=2)
-    save(np.asarray(Image.fromarray(np.uint8(flow*255)).resize((512,512),Image.Resampling.LANCZOS)),out/"volcanic_flow_field.png")
+    field=lava_field()
+    save(field*255,out/"volcanic_flow_field.png")
+    print("Fraction of cooled field, pool / basin:",
+          round(float((field[...,0]>.20).mean()),3),
+          round(float((field[...,0]>.105).mean()),3))
+    # Atlas is retained intact across the three cliff crops; no reprojecting
+    # approximate UVs. Grade sandstone into charcoal and ash-purple basalt.
+    scan=np.asarray(Image.open(CLIFF/"coastal_cliff_01_diff_1k.jpg").convert("RGB"),dtype=np.float32)
+    lum=luma(scan);tone=np.clip((lum-lum.mean())*.93+99,22,184)
+    cliff=np.stack([tone*.99+5,tone*.95+2,tone*1.02+4],axis=2)
+    save(cliff,out/"volcanic_cliffscan_albedo.png")
+    Image.open(CLIFF/"coastal_cliff_01_nor_gl_1k.jpg").convert("RGB").save(out/"volcanic_cliffscan_normal.png")
+    ao,rough,_=Image.open(CLIFF/"coastal_cliff_01_arm_1k.jpg").convert("RGB").split()
+    blank=Image.new("L",ao.size)
+    Image.merge("RGBA",(blank,blank,blank,ImageOps.invert(rough).point(lambda x:round(x*.72)))).save(out/"volcanic_cliffscan_metallicsmooth.png")
+    Image.merge("RGB",(ao,ao,ao)).save(out/"volcanic_cliffscan_occlusion.png")
     # The existing CC0-derived cloudy panorama already has correct projection.
     # Preserve its photographic cloud density while adding cool upper ash and
     # a low warm haze. Longitude wraps: no painted scenery in a sky image.

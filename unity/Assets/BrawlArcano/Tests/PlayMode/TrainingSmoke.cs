@@ -543,6 +543,23 @@ public sealed class TrainingSmoke {
         tile.Damage(200,s.Clock);Physics.SyncTransforms();
         Assert.That(tile.collision.enabled,Is.False);Assert.That(tile.surface.gameObject.activeSelf,Is.False);
         tile.Restore();Assert.That(tile.collision.enabled&&tile.surface.gameObject.activeSelf,Is.True);
+        var vents=s.Arena.GetComponentsInChildren<ParticleSystem>().Where(p=>p.name.StartsWith("Magma vent")).ToArray();
+        Assert.That(vents.Length,Is.GreaterThanOrEqualTo(9));
+        foreach(var vent in vents){
+            var owner=vent.GetComponentInParent<TerrainTile>();
+            Assert.That(owner,Is.Not.Null);
+            Assert.That(owner.stages[0].GetIndexCount(7),Is.GreaterThan(0));
+            Assert.That(vent.main.maxParticles,Is.LessThanOrEqualTo(9));
+        }
+        var ownedVent=vents.First(v=>!v.GetComponentInParent<TerrainTile>().reinforced);
+        var ventTile=ownedVent.GetComponentInParent<TerrainTile>();
+        ventTile.Damage(200,s.Clock);Assert.That(ownedVent.gameObject.activeInHierarchy,Is.False);
+        ventTile.Restore();Assert.That(ownedVent.gameObject.activeInHierarchy,Is.True);
+        var cut=s.Arena.GetComponentsInChildren<Transform>().First(t=>t.name.StartsWith("Biome · lib_volcanic_cliff_cut_")&&!t.GetComponentInParent<TerrainTile>().reinforced);
+        var cutTile=cut.GetComponentInParent<TerrainTile>();
+        Assert.That(cut.GetComponentsInChildren<Collider>(true),Is.Empty);
+        cutTile.Damage(200,s.Clock);Assert.That(cut.gameObject.activeInHierarchy,Is.False);
+        cutTile.Restore();Assert.That(cut.gameObject.activeInHierarchy,Is.True);
         var cliffTile=s.Arena.terrain.First(t=>!t.reinforced&&t.surface.GetComponentsInChildren<Transform>().Any(p=>p.name.StartsWith("Biome · volcano_basalt_cliff_")));
         var cliff=cliffTile.surface.GetComponentsInChildren<Transform>().First(p=>p.name.StartsWith("Biome · volcano_basalt_cliff_"));
         Assert.That(cliff.GetComponentsInChildren<Collider>(true),Is.Empty);

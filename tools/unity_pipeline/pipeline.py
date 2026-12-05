@@ -43,6 +43,81 @@ def preflight():
         "unity_hub":shutil.which("unityhub") or (str(Path.home()/".local/bin/unityhub") if (Path.home()/".local/bin/unityhub").is_file() else None),
         "display":bool(os.environ.get("DISPLAY")),"disk_free_gib":round(shutil.disk_usage(ROOT).free/2**30,1)}
     print(json.dumps(d,indent=2));return d
+def prepare_volcano(stage,records):
+    """Shared deterministic recipe for the full and scoped asset pipeline."""
+    blender=blender_path()
+    if not blender:raise SystemExit("Blender is required.")
+    REVIEW.mkdir(parents=True,exist_ok=True)
+    (stage/"Models").mkdir(parents=True,exist_ok=True);(stage/"Textures").mkdir(parents=True,exist_ok=True)
+    base=ROOT/read(ROOT/"docs/asset_manifest.json")["asset_root"]
+    glacier_lib=ROOT/"tools/unity_pipeline/third_party/extreme-biomes/Textures"
+    scripts=[ROOT/"tools/unity_pipeline"/name for name in ("volcano_production.py","volcano_material.py","volcanic_cliff.py")]
+    initial={p:sha(p) for p in scripts}
+    volcano=ROOT/"tools/unity_pipeline/volcano_production.py"
+    checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",volcano,"--",stage/"Models",REVIEW/"volcano-production.json"],stdout=(REVIEW/"volcano-production.log").open("w"),stderr=subprocess.STDOUT)
+    for row in read(REVIEW/"volcano-production.json"):
+        dst="Models/"+row["output"]
+        records.append({"source":volcano.relative_to(ROOT).as_posix(),"source_sha256":sha(volcano),
+            "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project",
+            "origin":"Reference-led basalt temple, eroded volcanic masses and closed fissured escarpments; Blender roundtrip",
+            "concept_sha256":sha(ROOT/"docs/reference/six-arena-mood-sheet.png"),**{k:v for k,v in row.items() if k!="output"}})
+    volcano_material=ROOT/"tools/unity_pipeline/volcano_material.py"
+    checkrun([sys.executable,volcano_material,stage/"Textures"])
+    volcano_sources=[glacier_lib/(key+".png") for key in ("volcanic_paving_albedo","volcanic_paving_normal","volcanic_paving_occlusion","extreme_face_albedo","extreme_face_normal","extreme_crust_albedo","sky_extreme_volcano")]
+    for key in ("volcanic_weathered_albedo","volcanic_weathered_normal","volcanic_weathered_metallicsmooth","volcanic_weathered_occlusion","volcanic_flow_field","sky_volcanic_caldera"):
+        dst="Textures/"+key+".png"
+        records.append({"source":volcano_material.relative_to(ROOT).as_posix(),"source_sha256":sha(volcano_material),
+            "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project with CC0 inputs",
+            "origin":"Original graded basalt, periodic flow field and ash panorama using audited CC0 maps and the original project's authored clouds",
+            "original_project_dependencies":[{"source":f.relative_to(ROOT).as_posix(),"sha256":sha(f)} for f in volcano_sources+([base/"textures/sky_citadel.png"] if key=="sky_volcanic_caldera" else [])]})
+    cliff_dir=ROOT/"tools/unity_pipeline/third_party/volcanic-cliff"
+    cliff_lock=read(cliff_dir/"source-lock.json")[0]
+    cliff_sources=[]
+    for f in cliff_lock["files"]:
+        path=cliff_dir/cliff_lock["asset"]/f["file"]
+        if sha(path)!=f["sha256"]:raise ValueError("Volcanic cliff source hash mismatch: "+str(path))
+        cliff_sources.append({"source":path.relative_to(ROOT).as_posix(),"sha256":f["sha256"]})
+    cliff_script=ROOT/"tools/unity_pipeline/volcanic_cliff.py"
+    checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",cliff_script,"--",cliff_dir/cliff_lock["asset"],stage,REVIEW/"volcanic-cliff.json"],stdout=(REVIEW/"volcanic-cliff.log").open("w"),stderr=subprocess.STDOUT)
+    for row in read(REVIEW/"volcanic-cliff.json"):
+        dst=row["file"]
+        records.append({"source":cliff_script.relative_to(ROOT).as_posix(),"source_sha256":sha(cliff_script),
+            "output":dst,"output_sha256":sha(stage/dst),"license":"CC0-1.0",
+            "origin":"Poly Haven Coastal Cliff 01, Blender cut and decimated atlas-preserving mesh",
+            "upstream_url":cliff_lock["source"],"original_project_dependencies":cliff_sources,
+            **{k:v for k,v in row.items() if k not in ("source","file","sha256","license")}})
+    for suffix in ("albedo","normal","metallicsmooth","occlusion"):
+        dst="Textures/volcanic_cliffscan_"+suffix+".png"
+        records.append({"source":volcano_material.relative_to(ROOT).as_posix(),"source_sha256":sha(volcano_material),
+            "output":dst,"output_sha256":sha(stage/dst),"license":"CC0-1.0",
+            "origin":"Poly Haven Cliff 01 preserved atlas graded to volcanic basalt",
+            "upstream_url":cliff_lock["source"],"original_project_dependencies":cliff_sources})
+    if any(sha(p)!=value for p,value in initial.items()):
+        raise RuntimeError("Volcanic sources changed during generation; rerun prepare.")
+def refresh_volcano():
+    """Fast, isolated rebuild of an already prepared volcano asset group.
+    Never remove/add a catalog entry here; use full prepare for membership changes."""
+    catalog=GENERATED/"asset_catalog.json"
+    if not catalog.is_file():raise SystemExit("Run full prepare before refresh_volcano.")
+    data=read(catalog);rows=data["assets"];updated=[]
+    with tempfile.TemporaryDirectory(prefix="volcano-assets-") as tmp:
+        stage=Path(tmp);prepare_volcano(stage,updated)
+        lookup={r["output"]:r for r in updated}
+        scripts={r["source"] for r in updated}
+        prior={r["output"] for r in rows if r["source"] in scripts}
+        if len(lookup)!=len(updated) or prior!=set(lookup):
+            raise RuntimeError("Volcano catalog membership changed; use full prepare.")
+        for r in updated:
+            src=stage/r["output"]
+            if sha(src)!=r["output_sha256"]:raise RuntimeError("Invalid scoped output.")
+        for r in updated:
+            shutil.copy2(stage/r["output"],GENERATED/r["output"])
+        data["assets"]=[lookup.get(r["output"],r) for r in rows]
+        write(catalog,data)
+        write(ROOT/"docs/unity/asset_inventory.json",{"schema_version":1,"assets":[
+            {k:v for k,v in r.items() if k!="output_sha256"} for r in data["assets"]]})
+    verify()
+    print("VOLCANO REFRESH PASS",len(updated),"source-defined outputs")
 def prepare():
     from PIL import Image,ImageOps
     blender=blender_path()
@@ -200,23 +275,7 @@ def prepare():
                 "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project with CC0 inputs",
                 "origin":"Procedural frost and fissures on the existing audited Poly Haven CC0 glacial stone/snow",
                 "original_project_dependencies":[{"source":f.relative_to(ROOT).as_posix(),"sha256":sha(f)} for f in dependencies]})
-        volcano=ROOT/"tools/unity_pipeline/volcano_production.py"
-        checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",volcano,"--",stage/"Models",REVIEW/"volcano-production.json"],stdout=(REVIEW/"volcano-production.log").open("w"),stderr=subprocess.STDOUT)
-        for row in read(REVIEW/"volcano-production.json"):
-            dst="Models/"+row["output"]
-            records.append({"source":volcano.relative_to(ROOT).as_posix(),"source_sha256":sha(volcano),
-                "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project",
-                "origin":"Reference-led basalt temple, eroded volcanic masses and closed fissured escarpments; Blender roundtrip",
-                "concept_sha256":sha(ROOT/"docs/reference/six-arena-mood-sheet.png"),**{k:v for k,v in row.items() if k!="output"}})
-        volcano_material=ROOT/"tools/unity_pipeline/volcano_material.py"
-        checkrun([sys.executable,volcano_material,stage/"Textures"])
-        volcano_sources=[glacier_lib/(key+".png") for key in ("volcanic_paving_albedo","volcanic_paving_normal","volcanic_paving_occlusion","extreme_face_albedo","extreme_face_normal","extreme_crust_albedo","sky_extreme_volcano")]
-        for key in ("volcanic_weathered_albedo","volcanic_weathered_normal","volcanic_weathered_metallicsmooth","volcanic_weathered_occlusion","volcanic_flow_field","sky_volcanic_caldera"):
-            dst="Textures/"+key+".png"
-            records.append({"source":volcano_material.relative_to(ROOT).as_posix(),"source_sha256":sha(volcano_material),
-                "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project with CC0 inputs",
-                "origin":"Original graded basalt, periodic flow field and ash panorama using audited CC0 maps and the original project's authored clouds",
-                "original_project_dependencies":[{"source":f.relative_to(ROOT).as_posix(),"sha256":sha(f)} for f in volcano_sources+([base/"textures/sky_citadel.png"] if key=="sky_volcanic_caldera" else [])]})
+        prepare_volcano(stage,records)
         forest=ROOT/"tools/unity_pipeline/forest_production.py"
         woodland_library=ROOT/"tools/unity_pipeline/third_party/biome-library/Models"
         checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",forest,"--",stage/"Models",REVIEW/"forest-production.json",woodland_library],stdout=(REVIEW/"forest-production.log").open("w"),stderr=subprocess.STDOUT)
@@ -539,10 +598,10 @@ def reference_compile():
     from compile_references import main
     main()
 def main():
-    p=argparse.ArgumentParser();p.add_argument("command",choices=["preflight","prepare","verify","build","inspect","editmode","playmode","player","coretest","syntax","schema","networktest","reference_compile","bootstrap"])
+    p=argparse.ArgumentParser();p.add_argument("command",choices=["preflight","prepare","refresh_volcano","verify","build","inspect","editmode","playmode","player","coretest","syntax","schema","networktest","reference_compile","bootstrap"])
     p.add_argument("--update-schema",action="store_true");a=p.parse_args()
     if a.command=="bootstrap":prepare();verify();editor("build")
     elif a.command=="schema":schema(a.update_schema)
-    elif a.command in ("preflight","prepare","verify","coretest","syntax","networktest","reference_compile"):globals()[a.command]()
+    elif a.command in ("preflight","prepare","refresh_volcano","verify","coretest","syntax","networktest","reference_compile"):globals()[a.command]()
     else:editor(a.command)
 if __name__=="__main__":main()

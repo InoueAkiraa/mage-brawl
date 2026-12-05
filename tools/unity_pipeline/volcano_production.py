@@ -6,7 +6,7 @@ import json,math,random,sys,bpy
 from math import pi,tau,sin,cos,exp,sqrt,atan2
 sys.path.insert(0,str(Path(__file__).parent))
 from glacier_production import Mesh, make_materials, groups, noise, radial, panel_prism, facade_arch, arched_panel, ashlar_block, stats
-ROCK="VolcanicRock";STONE="VolcanicMasonry";TRIM="VolcanicTrim";DARK="VolcanicRecess";GOLD="VolcanicBronze";FIRE="TempleRuneFire";LAVA="MoltenLava";ASH="VolcanicAsh"
+ROCK="VolcanicRock";STONE="VolcanicMasonry";TRIM="VolcanicTrim";DARK="VolcanicRecess";GOLD="VolcanicBronze";FIRE="TempleRuneFire";LAVA="MoltenFissure";ASH="VolcanicAsh"
 
 def banner(m, x, y, z, length, width, face):
     """Real tapered, draped cloth, border and an original flame glyph."""
@@ -68,16 +68,23 @@ def gate():
             low.tube([radial(1.13,a,f*.22,1.23),radial(1.13,a,f*.22,2.88)],.032,GOLD,5)
         # Tall copper flame glyph etching in the central door.
         for m,z0,z1 in ((low,1.32,2.91),(mid,3.07,4.13)):
-            m.tube([radial(1.18,a,0,z0),radial(1.18,a,.14,z0+.23),radial(1.18,a,0,z1)],.033,FIRE,5)
+            m.tube([radial(1.18,a,0,z0),radial(1.18,a,.14,z0+.23),radial(1.18,a,0,z1)],.052,FIRE,5)
         # Central diamond-shaped ritual seal in a recessed bronze face.
-        cz=5.36
-        diamond=[(0,cz-.68),(.62,cz),(0,cz+.68),(-.62,cz)]
+        cz=5.12
+        diamond=[(0,cz-.85),(.76,cz),(0,cz+.85),(-.76,cz)]
         panel_prism(mid,a,1.16,diamond,.12,GOLD)
-        inner=[(0,cz-.48),(.43,cz),(0,cz+.48),(-.43,cz)]
+        inner=[(0,cz-.62),(.55,cz),(0,cz+.62),(-.55,cz)]
         panel_prism(mid,a,1.26,inner,.07,DARK)
-        for r,w,mat in ((1.30,.43,TRIM),(1.34,.32,FIRE)):
-            mid.tube([radial(r,a,x*(w/.43),cz+(z-cz)*(w/.43)) for x,z in inner],.035,mat,6,True)
-        mid.gem(radial(1.32,a,0,cz-.29),.13,.58,FIRE,a,n=5)
+        for r,w,mat in ((1.30,.55,TRIM),(1.37,.43,FIRE)):
+            mid.tube([radial(r,a,x*(w/.55),cz+(z-cz)*(w/.55)) for x,z in inner],.050,mat,6,True)
+        # Large broken bronze halo and original crucible motif: a distant
+        # readable landmark, not a tiny generic vertical glowing stripe.
+        for start in (.12,pi+.12):
+            pts=[radial(1.25,a,cos(start+j*(pi-.24)/28)*1.15,cz+sin(start+j*(pi-.24)/28)*.93) for j in range(29)]
+            mid.tube(pts,.070,GOLD,7)
+        for sign in (-1,1):
+            mid.tube([radial(1.38,a,sign*.94,cz-.35),radial(1.39,a,sign*.73,cz-.61),radial(1.38,a,sign*.40,cz-.77)],.042,FIRE,5)
+        mid.gem(radial(1.40,a,0,cz-.36),.19,.73,FIRE,a,n=5)
     # Stepped central gable with a tall basalt crown, irregular setbacks and fire-lit seams.
     for z,w,d,h,mat in [(6.60,6.25,1.91,.35,TRIM),(6.87,4.88,1.85,.25,GOLD),(7.11,4.51,1.67,.30,STONE),(7.52,3.67,1.52,.57,STONE),(8.02,2.70,1.44,.50,STONE),(8.48,1.83,1.22,.43,STONE)]:
         top.block((0,0,z),(w,d,h),mat,.085)

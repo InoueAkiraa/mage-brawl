@@ -40,9 +40,9 @@ namespace BrawlArcano.World {
                     C(.63f,.79f,.93f),C(.91f,.96f,1),new Vector4(.012f,.15f,-.1f,.25f),.72f,51,Color.white,.74f,8,.10f,1);
             case "volcano":
                 // Ember bounce is local. Distant ash and dark basalt stay cool.
-                return new BiomeLook(id,C(1,.71f,.46f),2.35f,A(31,26),C(.71f,.72f,.96f),.73f,A(31,218),
-                    C(.55f,.51f,.60f),C(.43f,.37f,.44f),C(.34f,.23f,.22f),C(.46f,.32f,.34f),.0085f,
-                    C(.45f,.29f,.28f),C(.96f,.54f,.28f),new Vector4(.019f,.19f,.1f,.39f),.78f,173,Color.white,.46f,8,.17f,1);
+                return new BiomeLook(id,C(1,.83f,.67f),2.45f,A(38,149),C(.68f,.75f,.99f),.78f,A(26,251),
+                    C(.55f,.54f,.64f),C(.42f,.39f,.47f),C(.33f,.25f,.25f),C(.42f,.34f,.41f),.0068f,
+                    C(.43f,.32f,.34f),C(.96f,.54f,.28f),new Vector4(.020f,.19f,.1f,.39f),.46f,173,C(.92f,.93f,1),.46f,8,.12f,1);
             case "traps":
                 // Moonlight shapes the masonry. Warmth belongs to torches.
                 return new BiomeLook(id,C(.68f,.80f,1),1.65f,A(27,18),C(.72f,.79f,1),.59f,A(34,210),

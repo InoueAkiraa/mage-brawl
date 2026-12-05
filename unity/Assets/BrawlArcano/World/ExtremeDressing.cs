@@ -163,7 +163,7 @@ namespace BrawlArcano.World {
                         Place("lib_kay_pillar_decorated",owner,p,new Vector3(1.35f,height,1.32f),90-a*Mathf.Rad2Deg,Masonry);
                         if(!volcanic&&i%4==1)Place("lib_kay_banner_thin_blue",owner,p+Vector3.up*height*.49f-d*.72f,new Vector3(.83f,2.45f,.17f),90-a*Mathf.Rad2Deg);
                     }
-                    var vault=MeshObject("Ancient outer vault",owner,center+Vector3.up*height,arch,new[]{Masonry,Trim},90-a*Mathf.Rad2Deg,false);
+                    var vault=MeshObject("Ancient outer vault",owner,center+Vector3.up*height,arch,new[]{Masonry,Trim,volcanic?"VolcanicBronze":"SanctuaryBronze",volcanic?"VolcanicMortar":"SanctuaryRecess"},90-a*Mathf.Rad2Deg,false);
                     vault.transform.localScale=new Vector3(span,span,1.14f);
                 }
                 if(i%3==1){var p=Ground(d.x*(radius-2.2f),d.z*(radius-2.2f));if(!NearSpawn(p,2.4f)&&!NearCover(p,.7f))Brazier(owner,p,.72f);}
@@ -174,7 +174,7 @@ namespace BrawlArcano.World {
             var center=(p+q)*.5f;center.y=Mathf.Min(p.y+a.spec.h,q.y+b.spec.h)-.12f;
             float angle=-Mathf.Atan2(direction.z,direction.x)*Mathf.Rad2Deg;
             var holder=Group("Temple colonnade • "+a.spec.id,backdrop,center,angle);
-            var crown=MeshObject("Open bronze-capped volcanic vault",holder.transform,center,CitadelArch.Crown(save),new[]{"VolcanicMasonry","VolcanicBronze"},angle);
+            var crown=MeshObject("Open bronze-capped volcanic vault",holder.transform,center,CitadelArch.Crown(save),new[]{"VolcanicMasonry","VolcanicTrim","VolcanicBronze","VolcanicMortar"},angle);
             crown.transform.localScale=new Vector3(span/5.54f,span/6.5f,1.35f);
             var link=holder.AddComponent<LinkedArch>();link.first=a;link.second=b;link.crown=crown;
         }
@@ -183,13 +183,27 @@ namespace BrawlArcano.World {
             // away exactly instead of visually concealing the dangerous edge.
             foreach(var h in spec.hazards){
                 var p=Ground(h.x,h.z);var owner=Owner(h.x,h.z).surface.transform;
-                Light(owner,p+Vector3.up*1.05f,new Color(1,.43f,.12f),h.r*3.0f,3.7f);
+                Light(owner,p+Vector3.up*.62f,new Color(1,.35f,.095f),h.r*2.65f,3.25f);
                 // Quiet ash-grey shoulders and cooled clinker; the lava rim itself
                 // belongs to the same mesh as the physical terrain sector.
-                for(int i=0;i<4;i++){
-                    float a=i*Mathf.PI*.5f+Rand(-.15f,.15f);var q=Ground(h.x+Mathf.Cos(a)*(h.r+.45f),h.z+Mathf.Sin(a)*(h.r+.45f),-.11f);
-                    if(!NearSpawn(q,1.5f)&&!NearCover(q,.24f))Place("lib_extreme_moon_rock_01",Owner(q.x,q.z).surface.transform,q,new Vector3(.72f,.22f,.64f),Rand(0,360),"VolcanicAsh");
+                for(int i=0;i<7;i++){
+                    float a=i*Mathf.PI*2/7+Rand(-.18f,.18f);var q=Ground(h.x+Mathf.Cos(a)*(h.r+Rand(.22f,.55f)),h.z+Mathf.Sin(a)*(h.r+Rand(.22f,.55f)),-.095f);
+                    if(!NearSpawn(q,1.5f)&&!NearCover(q,.24f)&&!Lava(q,.13f))Place("lib_extreme_moon_rock_01",Owner(q.x,q.z).surface.transform,q,new Vector3(Rand(.34f,.65f),Rand(.12f,.21f),Rand(.28f,.52f)),Rand(0,360),"VolcanicAsh");
                 }
+            }
+            // Small vents belong to the actual clipped molten part of each
+            // destructible sector. Do not emit a large disc from the pool centre
+            // into a neighboring sector that may already have collapsed.
+            foreach(var tile in arena.terrain){
+                var mesh=tile.stages[0];var tri=mesh.GetTriangles(7);
+                if(tri.Length<3)continue;
+                var v=mesh.vertices;float area=0;Vector3 best=Vector3.zero;
+                for(int i=0;i<tri.Length;i+=3){
+                    var a=v[tri[i]];var b=v[tri[i+1]];var c=v[tri[i+2]];
+                    float candidate=Vector3.Cross(b-a,c-a).magnitude*.5f;
+                    if(candidate>area){area=candidate;best=(a+b+c)/3;}
+                }
+                if(area>.13f)MagmaVent(tile.surface.transform,tile.surface.transform.TransformPoint(best)+Vector3.up*.065f,Mathf.Min(.17f,Mathf.Sqrt(area)*.09f));
             }
             // Real playable cover follows its physical land; both vaults require
             // two intact piers, no raycast/physics surface in the doorway itself.
@@ -215,7 +229,23 @@ namespace BrawlArcano.World {
                 Place("volcano_basalt_cliff_"+(i%2+1),tile.surface.transform,p+direction*1.15f+Vector3.down*depth,
                     new Vector3(Rand(6.2f,7.3f),depth-.14f,3.8f),270-a*Mathf.Rad2Deg);
             }
-            MeshObject("Molten caldera under the arena",backdrop,new Vector3(0,spec.theme.belowY,0),Disk(save,"volcano_basin",98),new[]{"MoltenCaldera"},0,false);
+            // Source cliff cuts are relief on the closed strata, not walkable
+            // open photogrammetry shells. Tops remain below the playable lip.
+            for(int i=0;i<18;i++){
+                float a=(i+.36f)*Mathf.PI*2/18;var direction=new Vector3(Mathf.Cos(a),0,Mathf.Sin(a));
+                var p=Ground(direction.x*22.4f,direction.z*22.4f);
+                var owner=Owner(p.x,p.z).surface.transform;float depth=Rand(6.7f,9.3f);
+                Place("lib_volcanic_cliff_cut_"+(i%3+1),owner,p+direction*2.85f-Vector3.up*depth,
+                    new Vector3(Rand(7.4f,9.6f),depth-.85f,3.6f),270-a*Mathf.Rad2Deg,null,true);
+            }
+            MeshObject("Caldera drainage • cooled basalt massif with living channels",backdrop,new Vector3(0,spec.theme.belowY,0),
+                MoltenBasin(save),new[]{"MoltenCaldera"},0,false);
+            // Broken lava domes join the bed to the large outlying mountains.
+            // These are scenery well outside the ring, never additional covers.
+            for(int i=0;i<16;i++){
+                float a=i*Mathf.PI*2/16+.22f;float r=Rand(38,54);var p=new Vector3(Mathf.Cos(a)*r,spec.theme.belowY+.35f,Mathf.Sin(a)*r);
+                Place("lib_extreme_rock_09",backdrop,p,new Vector3(Rand(8.5f,14f),Rand(3.4f,8.2f),Rand(7.1f,13f)),Rand(0,360),"VolcanicRock");
+            }
             // Eroded multi-ridge silhouettes with atmospheric separation;
             // scenic geometry has no collision or authority.
             for(int i=0;i<10;i++){
@@ -223,19 +253,109 @@ namespace BrawlArcano.World {
                 var p=new Vector3(Mathf.Cos(a)*r,-14f,Mathf.Sin(a)*r);
                 Place("volcano_massif_"+(i%2+1),backdrop,p,new Vector3(Rand(33,46),Rand(24,38),Rand(33,49)),Rand(0,360));
             }
+            // Secondary peaks behind the active caldera make a layered
+            // mountain ridge rather than isolated conical hills.
+            Place("volcano_massif_1",backdrop,new Vector3(-50,-12,-81),new Vector3(53,48,47),24);
+            Place("volcano_massif_2",backdrop,new Vector3(39,-14,-88),new Vector3(59,56,48),-33);
             var summit=new Vector3(-16,-16,-68);
-            Place("volcano_active_caldera",backdrop,summit,new Vector3(61,51,53),140);
-            var crater=summit+Vector3.up*48f;
+            Place("volcano_active_caldera",backdrop,summit,new Vector3(69,55,61),140);
+            var crater=summit+Vector3.up*51.6f;
             Flame(backdrop,crater+Vector3.up*.55f,6.4f);
             Light(backdrop,crater+Vector3.up*1.8f,new Color(1,.28f,.07f),17,3.1f);
             Plume(backdrop,crater+Vector3.up*1.35f);
+            EruptiveGlow(backdrop,crater+Vector3.up*1.8f);
+            // Wider lava falls below the actual combat floor. Each is attached
+            // to a real sector, never a surface extending the walkable edge.
+            var cascade=MoltenCascade(save);
+            for(int i=0;i<6;i++){
+                float a=(i+.51f)*Mathf.PI*2/6;var d=new Vector3(Mathf.Cos(a),0,Mathf.Sin(a));
+                var anchor=Ground(d.x*22.3f,d.z*22.3f);
+                var owner=Owner(anchor.x,anchor.z).surface.transform;
+                var stream=MeshObject("Incandescent cascade • sector-owned",owner,
+                    new Vector3(d.x*26.85f,anchor.y-1.05f,d.z*26.85f),cascade,new[]{"MoltenFissure"},90-a*Mathf.Rad2Deg,false);
+                stream.transform.localScale=new Vector3(Rand(.80f,1.38f),Rand(8.9f,10.2f),1);
+                Light(owner,new Vector3(d.x*28.0f,anchor.y-3.7f,d.z*28.0f),
+                    new Color(1,.31f,.075f),8.4f,3.15f);
+            }
+        }
+        static Mesh MoltenCascade(Func<string,Mesh,Mesh> save){
+            var m=new MeshBuilder(1);
+            const int rows=24,columns=6;
+            Vector3 P(int y,int x){
+                float t=y/(float)rows,u=x/(float)columns*2-1;
+                float center=.13f*Mathf.Sin(t*7.4f)+.08f*Mathf.Sin(t*14f);
+                float width=(.48f+.15f*Mathf.Sin(t*12.3f)+.04f*Mathf.Cos(t*29))*(1-.25f*t);
+                float z=.16f+.37f*t+.09f*Mathf.Cos(u*3.4f+t*17)+.05f*Mathf.Sin(t*32+u*6);
+                return new Vector3(center+u*width,-t,z);
+            }
+            for(int j=0;j<rows;j++)for(int k=0;k<columns;k++)
+                m.Quad(P(j,k),P(j+1,k),P(j+1,k+1),P(j,k+1),0);
+            return save("volcano_molten_cascade",m.Finish("Folded cooling lava sheet"));
+        }
+        void EruptiveGlow(Transform parent,Vector3 pos){
+            var g=Group("Hot eruptive ash below the plume",parent,pos);
+            var p=g.AddComponent<ParticleSystem>();p.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
+            var main=p.main;main.loop=true;main.prewarm=true;main.playOnAwake=true;main.maxParticles=44;
+            main.simulationSpace=ParticleSystemSimulationSpace.Local;
+            main.startLifetime=new ParticleSystem.MinMaxCurve(2.1f,4.2f);
+            main.startSpeed=new ParticleSystem.MinMaxCurve(1.8f,4.2f);
+            main.startSize=new ParticleSystem.MinMaxCurve(4.0f,8.1f);
+            main.startColor=new ParticleSystem.MinMaxGradient(new Color(.92f,.21f,.037f,.57f),new Color(1,.52f,.11f,.80f));
+            var shape=p.shape;shape.shapeType=ParticleSystemShapeType.Cone;shape.angle=36;shape.radius=3.7f;shape.rotation=new Vector3(-90,0,0);
+            var em=p.emission;em.rateOverTime=11;
+            var noise=p.noise;noise.enabled=true;noise.frequency=.38f;noise.strength=1.8f;
+            var col=p.colorOverLifetime;col.enabled=true;var gradient=new Gradient();
+            gradient.SetKeys(new[]{new GradientColorKey(new Color(1,.85f,.47f),0),new GradientColorKey(new Color(.54f,.16f,.09f),1)},
+                new[]{new GradientAlphaKey(.68f,0),new GradientAlphaKey(.52f,.36f),new GradientAlphaKey(0,1)});
+            col.color=new ParticleSystem.MinMaxGradient(gradient);
+            var ren=p.GetComponent<ParticleSystemRenderer>();ren.sharedMaterial=art.Material("VolcanicEmberCloud");ren.shadowCastingMode=ShadowCastingMode.Off;
+        }
+        void MagmaVent(Transform owner,Vector3 pos,float radius){
+            var g=Group("Magma vent • sector-owned cinders",owner,pos);
+            var p=g.AddComponent<ParticleSystem>();p.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
+            var main=p.main;main.loop=true;main.prewarm=true;main.playOnAwake=true;main.simulationSpace=ParticleSystemSimulationSpace.Local;main.maxParticles=9;
+            main.startLifetime=new ParticleSystem.MinMaxCurve(.42f,.91f);
+            main.startSpeed=new ParticleSystem.MinMaxCurve(.38f,1.12f);
+            main.startSize=new ParticleSystem.MinMaxCurve(.045f,.105f);
+            main.startColor=new ParticleSystem.MinMaxGradient(new Color(1,.25f,.035f,.9f),new Color(1,.72f,.21f,.95f));
+            main.gravityModifier=.22f;
+            var shape=p.shape;shape.shapeType=ParticleSystemShapeType.Cone;shape.angle=8;shape.radius=radius;
+            shape.rotation=new Vector3(-90,0,0);
+            var em=p.emission;em.rateOverTime=4;
+            var fade=p.colorOverLifetime;fade.enabled=true;var grad=new Gradient();
+            grad.SetKeys(new[]{new GradientColorKey(Color.white,0),new GradientColorKey(new Color(.5f,.12f,.01f),1)},
+                new[]{new GradientAlphaKey(.9f,0),new GradientAlphaKey(.8f,.38f),new GradientAlphaKey(0,1)});
+            fade.color=new ParticleSystem.MinMaxGradient(grad);
+            var renderer=p.GetComponent<ParticleSystemRenderer>();renderer.sharedMaterial=art.Material("FxParticle");renderer.shadowCastingMode=ShadowCastingMode.Off;
+        }
+        static float Drainage(float r,float a)=>1-Mathf.SmoothStep(0,1,(Mathf.Abs(Mathf.Sin(a*3+r*.056f+.58f*Mathf.Sin(a*2+r*.09f)))-.09f)/.26f);
+        static Mesh MoltenBasin(Func<string,Mesh,Mesh> save){
+            const int sides=160,rings=40;const float radius=98;
+            var vertices=new List<Vector3>{Vector3.zero};var uv=new List<Vector2>{Vector2.zero};var indices=new List<int>();
+            for(int j=1;j<=rings;j++)for(int k=0;k<sides;k++){
+                float a=k*Mathf.PI*2/sides,r=radius*j/rings;float x=Mathf.Cos(a)*r,z=Mathf.Sin(a)*r;
+                float valley=Drainage(r,a);
+                float rough=1.62f*Mathf.PerlinNoise(x*.10f+9,z*.10f+58)+.47f*Mathf.PerlinNoise(x*.26f+39,z*.26f+11);
+                float elevation=(1-valley)*(.72f+rough)*Mathf.SmoothStep(0,1,(r-21)/12f);
+                vertices.Add(new Vector3(x,elevation,z));uv.Add(new Vector2(x*.12f,z*.12f));
+            }
+            int Id(int ring,int k)=>1+(ring-1)*sides+k%sides;
+            for(int k=0;k<sides;k++){
+                indices.AddRange(new[]{0,Id(1,k+1),Id(1,k)});
+                for(int j=1;j<rings;j++){
+                    int a=Id(j,k),b=Id(j,k+1),c=Id(j+1,k+1),d=Id(j+1,k);indices.AddRange(new[]{a,b,c,a,c,d});
+                }
+            }
+            var mesh=new Mesh{name="Basalt drainage with incised thermal channels"};
+            mesh.SetVertices(vertices);mesh.SetUVs(0,uv);mesh.SetTriangles(indices,0);mesh.RecalculateNormals();mesh.RecalculateTangents();mesh.RecalculateBounds();
+            return save("volcano_basin",mesh);
         }
         void Plume(Transform parent,Vector3 pos){
             var g=Group("Eruption ash plume",parent,pos);var p=g.AddComponent<ParticleSystem>();p.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
             var main=p.main;main.loop=true;main.prewarm=true;main.playOnAwake=true;main.simulationSpace=ParticleSystemSimulationSpace.World;main.maxParticles=96;
-            main.startLifetime=new ParticleSystem.MinMaxCurve(5.0f,7.8f);main.startSpeed=new ParticleSystem.MinMaxCurve(1.8f,3.9f);
-            main.startSize=new ParticleSystem.MinMaxCurve(7.5f,12.0f);main.startColor=new ParticleSystem.MinMaxGradient(new Color(.15f,.13f,.20f,.93f),new Color(.37f,.24f,.25f,.87f));
-            var shape=p.shape;shape.shapeType=ParticleSystemShapeType.Cone;shape.angle=20;shape.radius=2.0f;shape.rotation=new Vector3(-90,0,0);
+            main.startLifetime=new ParticleSystem.MinMaxCurve(6.5f,10.5f);main.startSpeed=new ParticleSystem.MinMaxCurve(2.3f,4.8f);
+            main.startSize=new ParticleSystem.MinMaxCurve(10.0f,16.0f);main.startColor=new ParticleSystem.MinMaxGradient(new Color(.15f,.13f,.20f,.93f),new Color(.37f,.24f,.25f,.87f));
+            var shape=p.shape;shape.shapeType=ParticleSystemShapeType.Cone;shape.angle=28;shape.radius=3.6f;shape.rotation=new Vector3(-90,0,0);
             var em=p.emission;em.rateOverTime=14;
             var wind=p.velocityOverLifetime;wind.enabled=true;wind.space=ParticleSystemSimulationSpace.World;
             wind.x=new ParticleSystem.MinMaxCurve(-1.70f,-.45f);wind.y=new ParticleSystem.MinMaxCurve(.40f,1.65f);wind.z=new ParticleSystem.MinMaxCurve(-.15f,.40f);

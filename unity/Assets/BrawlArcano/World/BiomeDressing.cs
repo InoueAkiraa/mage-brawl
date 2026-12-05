@@ -53,7 +53,9 @@ namespace BrawlArcano.World {
             crown.transform.localScale=new Vector3(scale,scale,1.15f);
             crown.AddComponent<MeshFilter>().sharedMesh=arch;
             var r=crown.AddComponent<MeshRenderer>();
-            r.sharedMaterials=new[]{art.Material(Forest?"ForestMasonry":"SkyMasonry"),art.Material("CitadelTrim")};
+            r.sharedMaterials=new[]{art.Material(Forest?"ForestMasonry":"SkyMasonry"),
+                art.Material(Forest?"ForestCarvedStone":"SkyCarvedStone"),art.Material(Forest?"ForestBronze":"SkyBronze"),
+                art.Material(Forest?"ForestRuinRecess":"SkyCliffDeep")};
             var linked=holder.AddComponent<LinkedArch>();linked.first=a;linked.second=b;linked.crown=crown;
             var keystone=center+Vector3.up*(scale*2.42f);
             var k=Place("rim_crystal",crown.transform,keystone,new Vector3(.52f,.96f,.52f),yaw);
