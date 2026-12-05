@@ -3,19 +3,129 @@ using BrawlArcano.Art;
 using UnityEngine;
 
 namespace BrawlArcano.VFX {
-    /// <summary>Four deliberately absurd ORIGINAL arcane utensils. All
-    /// have the same 0.08m grip and same crystal location as the sceptre.</summary>
+    /// <summary>Two deterministic cohorts of ORIGINAL impossible utensils / modern props.
+    /// Both retain the same 0.08m grip and crystal location as the sceptre.</summary>
     public static class FestivalRelicMesh {
-        public static readonly string[] Names={"Bule do Oráculo","Sino do Riso","Lamparina do Caos","Ampulheta Desastrada"};
-        static readonly string[] Slots={"StaffLeather","StaffBronze","StaffGoldEdge","FestivalPorcelain","FestivalEnamel","FestivalInk"};
+        public static readonly string[] Names={
+            "Bule do Oráculo","Sino do Riso","Lamparina do Caos","Ampulheta Desastrada",
+            "Scanner Interdimensional","Câmera do Amanhã","Holofote da Realidade","Console do Outro Mundo"
+        };
+        // A seed selects one complete cohort so every mage still has a distinct
+        // artifact; the same authority seed produces the same optical/world prop.
+        public static int GroupBase(uint seed)=>(seed&4u)==0?4:0;
+        public static int BuildVariant(uint seed,int slot)=>GroupBase(seed)+(slot+(int)(seed%4))%4;
+        static readonly string[] Slots={"StaffLeather","StaffBronze","StaffGoldEdge","FestivalPorcelain","FestivalEnamel","FestivalInk",
+            "FestivalRubber","FestivalMachined","FestivalChrome","FestivalPolymer","FestivalOptic","FestivalDisplay","FestivalLabel","FestivalOrange"};
         const int Leather=0,Bronze=1,Gold=2,Porcelain=3,Enamel=4,Ink=5;
+        const int Rubber=6,Machined=7,Chrome=8,Polymer=9,Optic=10,Display=11,Label=12,Orange=13;
         public static Material[] Materials(ArtCatalog art){
             var result=new Material[Slots.Length];for(int i=0;i<Slots.Length;i++)result[i]=art.Material(Slots[i]);return result;
         }
         sealed class Forge {
             readonly List<Vector3> vertices=new List<Vector3>();
             readonly List<Vector2> uv=new List<Vector2>();
-            readonly List<int>[] triangles={new List<int>(),new List<int>(),new List<int>(),new List<int>(),new List<int>(),new List<int>()};
+            readonly List<int>[] triangles=new List<int>[Slots.Length];
+            readonly Dictionary<int,Vector3> exactNormals=new Dictionary<int,Vector3>();
+            public Forge(){for(int i=0;i<triangles.Length;i++)triangles[i]=new List<int>();}
+
+            // Rounded precision housings: sample a cuboid, project its
+            // corners onto the inset sphere, and use true analytic normals.
+            // Separate face UVs prevent a stretched micro-finish on bevels.
+            public void Box(int mat,Vector3 center,Vector3 size,float bevel,Quaternion rotation, int segments=2){
+                var half=size*.5f;bevel=Mathf.Clamp(bevel,.0001f,Mathf.Min(half.x,Mathf.Min(half.y,half.z))*.98f);
+                var inner=half-Vector3.one*bevel;
+                foreach(var face in new[]{Vector3.right,Vector3.left,Vector3.up,Vector3.down,Vector3.forward,Vector3.back}){
+                    var u=Mathf.Abs(face.y)>.5f?Vector3.right:Vector3.Cross(Vector3.up,face);
+                    var v=Vector3.Cross(face,u);
+                    float hu=Mathf.Abs(Vector3.Dot(half,u)),hv=Mathf.Abs(Vector3.Dot(half,v)),hn=Mathf.Abs(Vector3.Dot(half,face));
+                    float[] Coordinates(float h){
+                        var line=new List<float>();
+                        for(int j=0;j<=segments;j++)line.Add(-h+bevel*j/segments);
+                        for(int j=segments;j>=0;j--)line.Add(h-bevel*j/segments);
+                        return line.ToArray();
+                    }
+                    var us=Coordinates(hu);var vs=Coordinates(hv);int first=vertices.Count;
+                    foreach(var y in vs)foreach(var x in us){
+                        var q=face*hn+u*x+v*y;var closest=new Vector3(
+                            Mathf.Clamp(q.x,-inner.x,inner.x),Mathf.Clamp(q.y,-inner.y,inner.y),Mathf.Clamp(q.z,-inner.z,inner.z));
+                        var n=(q-closest).normalized;
+                        exactNormals[vertices.Count]=rotation*n;
+                        vertices.Add(center+rotation*(closest+n*bevel));uv.Add(new Vector2(x/hu*.5f+.5f,y/hv*.5f+.5f));
+                    }
+                    int w=us.Length;
+                    for(int y=0;y<vs.Length-1;y++)for(int x=0;x<w-1;x++){
+                        int a=first+y*w+x,b=a+1,c=a+w+1,d=a+w;
+                        triangles[mat].AddRange(new[]{a,b,c,a,c,d});
+                    }
+                }
+            }
+            public void Box(int mat,Vector3 center,Vector3 size,float bevel,int segments=2)
+                =>Box(mat,center,size,bevel,Quaternion.identity,segments);
+            public void AxisProfile(int mat,Vector3 center,Vector3 axis,int sides,params (float offset,float radius)[] entries){
+                var p=new Vector3[entries.Length];var r=new Vector2[entries.Length];axis.Normalize();
+                for(int i=0;i<p.Length;i++){p[i]=center+axis*entries[i].offset;r[i]=Vector2.one*entries[i].radius;}
+                Loft(p,r,mat,sides);
+            }
+            // Moulded grooves on focus, adjustment and rubber cuffs. One
+            // annulus rather than dozens of tiny disconnected cubes.
+            public void Knurl(int mat,Vector3 center,Vector3 axis,float radial,float length,int teeth=26,float tooth=.003f){
+                axis.Normalize();var u=Mathf.Abs(axis.y)>.94f?Vector3.right:Vector3.Cross(Vector3.up,axis).normalized;
+                var v=Vector3.Cross(axis,u);int sides=teeth*4,first=vertices.Count;
+                float[] offsets={-length*.50f,-length*.42f,length*.42f,length*.50f};
+                for(int j=0;j<offsets.Length;j++)for(int i=0;i<sides;i++){
+                    float a=i*Mathf.PI*2/sides;
+                    float toothScale=i%4==1||i%4==2?1:0;
+                    float radius=radial+(j==0||j==3?-tooth*.55f:tooth*toothScale);
+                    vertices.Add(center+axis*offsets[j]+radius*(Mathf.Cos(a)*u+Mathf.Sin(a)*v));
+                    uv.Add(new Vector2(i/(float)sides,j/(float)(offsets.Length-1)));
+                }
+                for(int j=0;j<offsets.Length-1;j++)for(int i=0;i<sides;i++){
+                    int a=first+j*sides+i,b=first+j*sides+(i+1)%sides,c=b+sides,d=a+sides;
+                    triangles[mat].AddRange(new[]{a,b,c,a,c,d});
+                }
+            }
+            public void Disc(int mat,Vector3 center,Vector3 normal,float radius,int sides=24){
+                normal.Normalize();var u=Mathf.Abs(normal.y)>.95f?Vector3.right:Vector3.Cross(Vector3.up,normal).normalized;
+                var v=Vector3.Cross(normal,u);int first=vertices.Count;exactNormals[first]=normal;vertices.Add(center);uv.Add(Vector2.one*.5f);
+                for(int i=0;i<sides;i++){
+                    float a=i*Mathf.PI*2/sides;var p=new Vector2(Mathf.Cos(a),Mathf.Sin(a));
+                    exactNormals[vertices.Count]=normal;
+                    vertices.Add(center+radius*(p.x*u+p.y*v));uv.Add(Vector2.one*.5f+p*.5f);
+                }
+                for(int i=0;i<sides;i++)triangles[mat].AddRange(new[]{first,first+1+i,first+1+(i+1)%sides});
+            }
+            // Discrete stamped text and monochrome screen glyphs. The font
+            // is original 3x5 bit geometry; no imported brands or UI assets.
+            public void Quad(int mat,Vector3 center,Vector3 right,Vector3 up,float width,float height){
+                var n=Vector3.Cross(right,up).normalized;int first=vertices.Count;
+                var a=right*width*.5f;var b=up*height*.5f;
+                foreach(var q in new[]{center-a-b,center+a-b,center+a+b,center-a+b}){
+                    exactNormals[vertices.Count]=n;vertices.Add(q);
+                    uv.Add(new Vector2((vertices.Count-first==2||vertices.Count-first==3)?1:0,(vertices.Count-first>2)?1:0));
+                }
+                triangles[mat].AddRange(new[]{first,first+1,first+2,first,first+2,first+3});
+            }
+            static readonly Dictionary<char,string> Glyphs=new Dictionary<char,string>{
+                {'A',"010101111101101"},{'C',"011100100100011"},{'D',"110101101101110"},
+                {'E',"111100110100111"},{'F',"111100110100100"},{'G',"011100101101011"},
+                {'I',"111010010010111"},{'L',"100100100100111"},{'M',"101111111101101"},
+                {'N',"101111111111101"},{'O',"010101101101010"},{'P',"110101110100100"},
+                {'R',"110101110101101"},{'S',"011100010001110"},{'T',"111010010010010"},
+                {'U',"101101101101111"},{'V',"101101101101010"},{'W',"101101111111101"},
+                {'X',"101101010101101"},{'Y',"101101010010010"},{'Z',"111001010100111"},
+                {'0',"111101101101111"},{'1',"010110010010111"},{'2',"110001010100111"},
+                {'3',"110001010001110"},{'4',"101101111001001"},{'5',"111100110001110"},
+                {'6',"011100110101010"},{'7',"111001010010010"},{'8',"010101010101010"},{'9',"010101011001110"},
+                {'-',"000000111000000"},{'?',"110001010000010"}
+            };
+            public void Type(int mat,string value,Vector3 center,Vector3 right,Vector3 up,float pixel){
+                float x0=-(value.Length*4-1)*pixel*.5f;
+                for(int i=0;i<value.Length;i++){
+                    if(!Glyphs.TryGetValue(value[i],out var glyph))continue;
+                    for(int row=0;row<5;row++)for(int col=0;col<3;col++)if(glyph[row*3+col]=='1')
+                        Quad(mat,center+right*(x0+(i*4+col+.5f)*pixel)+up*((2-row)*pixel),right,up,pixel*.83f,pixel*.84f);
+                }
+            }
             public void Loft(Vector3[] path,Vector2[] radii,int material,int sides=16,bool closed=false){
                 var ids=triangles[material];int first=vertices.Count,n=path.Length;
                 for(int i=0;i<n;i++){
@@ -71,7 +181,9 @@ namespace BrawlArcano.VFX {
             public Mesh Finish(string name){
                 var m=new Mesh{name=name};m.SetVertices(vertices);m.SetUVs(0,uv);m.subMeshCount=Slots.Length;
                 for(int i=0;i<Slots.Length;i++)m.SetTriangles(triangles[i],i);
-                m.RecalculateNormals();m.RecalculateBounds();return m;
+                m.RecalculateNormals();
+                if(exactNormals.Count>0){var normals=m.normals;foreach(var entry in exactNormals)normals[entry.Key]=entry.Value;m.normals=normals;}
+                m.RecalculateBounds();return m;
             }
         }
         static void Grip(Forge f){
@@ -86,6 +198,7 @@ namespace BrawlArcano.VFX {
             f.Pipe(Ink,.0028f,p);
         }
         public static Mesh Build(int variant){
+            if(variant>=4)return Modern(variant);
             var f=new Forge();Grip(f);
             switch(variant){
                 case 0:
@@ -158,6 +271,163 @@ namespace BrawlArcano.VFX {
                     f.Band(.445f,.026f,.005f);
                     break;
             }
+            return f.Finish(Names[variant]);
+        }
+        static void ModernGrip(Forge f){
+            // All modern instruments mount on the same existing fist. The
+            // four real digits and elemental crystal are not remeshed.
+            f.Profile(Rubber,(-.17f,.036f),(-.15f,.041f),(.145f,.041f),(.174f,.036f),(.209f,.034f));
+            f.Knurl(Rubber,new Vector3(0,-.004f,0),Vector3.up,.041f,.27f,16,.0024f);
+            f.Profile(Machined,(-.21f,.021f),(-.205f,.033f),(-.188f,.041f),(-.172f,.036f));
+            f.Profile(Machined,(.15f,.041f),(.17f,.048f),(.204f,.052f),(.235f,.051f),(.25f,.055f));
+            f.Band(-.173f,.039f,.0028f,Chrome);
+            f.Band(.221f,.052f,.0032f,Chrome);
+        }
+        static void Fastener(Forge f,Vector3 p,float rad=.010f){
+            // The fastener is an exterior stamped detail only.
+            f.AxisProfile(Machined,p,Vector3.back,16,(-.002f,rad*.9f),(0,rad),(.003f,rad*.78f));
+            f.Quad(Rubber,p+Vector3.back*.0032f,Vector3.left,Vector3.up,rad*1.10f,rad*.22f);
+        }
+        static void Screen(Forge f,Vector3 p,Vector2 size,string main,string secondary){
+            f.Box(Rubber,p+Vector3.forward*.003f,new Vector3(size.x+.023f,size.y+.022f,.026f),.008f,2);
+            f.Box(Display,p,new Vector3(size.x,size.y,.018f),.004f,2);
+            float z=p.z-.0092f;var right=Vector3.left;var up=Vector3.up;
+            // Border/tiny grid lines are embossed monochrome UI marks.
+            var mid=new Vector3(p.x,p.y,z);
+            foreach(float sign in new[]{-1f,1f}){
+                f.Quad(Label,mid+right*size.x*.425f*sign+up*size.y*.31f,right,up,.006f,.024f);
+                f.Quad(Label,mid+right*size.x*.425f*sign-up*size.y*.33f,right,up,.006f,.024f);
+            }
+            f.Type(Label,main,mid+up*size.y*.11f,right,up,Mathf.Min(.008f,size.x/(main.Length*4+2)));
+            f.Type(Label,secondary,mid-up*size.y*.24f,right,up,Mathf.Min(.0053f,size.x/(secondary.Length*4+2)));
+            f.Quad(Label,mid+up*size.y*.40f,right,up,size.x*.56f,.0025f);
+        }
+        static Mesh Modern(int variant){
+            var f=new Forge();ModernGrip(f);
+            switch(variant){
+                case 4:{
+                    // High-visibility fictional geophysical survey instrument.
+                    // No depiction of a weapon, mechanical operation or actual
+                    // electronics; the screen stubbornly reads magic nonsense.
+                    f.Box(Rubber,new Vector3(0,.45f,0),new Vector3(.310f,.401f,.173f),.027f,3);
+                    f.Box(Orange,new Vector3(0,.459f,.014f),new Vector3(.289f,.371f,.158f),.023f,3);
+                    f.Box(Machined,new Vector3(0,.638f,0),new Vector3(.251f,.046f,.139f),.009f,2);
+                    f.Box(Polymer,new Vector3(0,.266f,0),new Vector3(.255f,.041f,.132f),.012f,2);
+                    f.Box(Rubber,new Vector3(0,.455f,-.079f),new Vector3(.249f,.306f,.029f),.012f,2);
+                    Screen(f,new Vector3(0,.491f,-.09f),new Vector2(.205f,.144f),"ERR 404","RUNE?");
+                    foreach(float x in new[]{-.061f,0,.061f}){
+                        f.Box(Polymer,new Vector3(x,.366f,-.093f),new Vector3(.046f,.036f,.031f),.005f,1);
+                        f.Quad(Label,new Vector3(x,.366f,-.109f),Vector3.left,Vector3.up,.017f,.004f);
+                    }
+                    f.Box(Machined,new Vector3(0,.608f,-.078f),new Vector3(.184f,.023f,.018f),.0035f,1);
+                    f.Type(Polymer,"ARC 04",new Vector3(0,.608f,-.0875f),Vector3.left,Vector3.up,.004f);
+                    foreach(float sign in new[]{-1f,1f}){
+                        for(int i=0;i<6;i++)f.Box(Rubber,new Vector3(sign*.151f,.339f+i*.038f,.009f),new Vector3(.017f,.018f,.090f),.005f,1);
+                        Fastener(f,new Vector3(sign*.103f,.59f,-.085f),.008f);Fastener(f,new Vector3(sign*.103f,.316f,-.085f),.008f);
+                    }
+                    // A purely decorative sensor window on the opposite face.
+                    f.AxisProfile(Chrome,new Vector3(0,.493f,.075f),Vector3.forward,28,(0,.108f),(.009f,.108f),(.02f,.097f));
+                    f.AxisProfile(Optic,new Vector3(0,.493f,.075f),Vector3.forward,28,(.017f,.088f),(.025f,.086f),(.031f,.056f),(.033f,.001f));
+                    f.Box(Polymer,new Vector3(0,.60f,.086f),new Vector3(.17f,.027f,.014f),.004f,1);
+                    f.Type(Label,"SCAN",new Vector3(0,.60f,.0936f),Vector3.right,Vector3.up,.005f);
+                    break;
+                }
+                case 5:{
+                    // Professional-film-inspired camera from a fictional
+                    // alternate reality. Geometric lens rings are purely art.
+                    // Rear display and markings are visible at the actual
+                    // first-person rest pose; inspection shows side highlights.
+                    f.Box(Polymer,new Vector3(0,.451f,-.002f),new Vector3(.436f,.317f,.226f),.025f,3);
+                    f.Box(Machined,new Vector3(-.005f,.618f,.003f),new Vector3(.424f,.044f,.215f),.010f,2);
+                    f.Box(Machined,new Vector3(-.005f,.289f,.003f),new Vector3(.408f,.038f,.214f),.009f,2);
+                    f.Box(Rubber,new Vector3(.182f,.455f,-.01f),new Vector3(.094f,.278f,.235f),.027f,3);
+                    f.Box(Polymer,new Vector3(.17f,.645f,-.015f),new Vector3(.093f,.028f,.096f),.009f,2);
+                    f.AxisProfile(Orange,new Vector3(.17f,.659f,-.016f),Vector3.up,20,(0,.025f),(.008f,.020f));
+                    f.Box(Machined,new Vector3(-.105f,.644f,.016f),new Vector3(.119f,.026f,.073f),.0045f,1);
+                    f.Box(Polymer,new Vector3(-.105f,.659f,.016f),new Vector3(.091f,.015f,.064f),.003f,1);
+                    var lens=new Vector3(-.053f,.460f,0);
+                    f.AxisProfile(Machined,lens,Vector3.forward,40,(.099f,.135f),(.116f,.147f),(.15f,.147f),(.160f,.137f));
+                    f.AxisProfile(Polymer,lens,Vector3.forward,40,(.145f,.138f),(.188f,.138f),(.19f,.126f),(.236f,.126f));
+                    f.Knurl(Rubber,lens+Vector3.forward*.186f,Vector3.forward,.138f,.056f,36,.0043f);
+                    f.Knurl(Rubber,lens+Vector3.forward*.237f,Vector3.forward,.128f,.041f,30,.0032f);
+                    f.AxisProfile(Machined,lens,Vector3.forward,40,(.244f,.129f),(.257f,.139f),(.273f,.139f),(.278f,.127f));
+                    f.AxisProfile(Chrome,lens,Vector3.forward,40,(.272f,.128f),(.279f,.132f),(.284f,.129f));
+                    f.AxisProfile(Polymer,lens,Vector3.forward,40,(.276f,.121f),(.284f,.121f),(.287f,.111f));
+                    // Convex optical face, not a projected circle; bright
+                    // sky glints move on the surfaces in real camera motion.
+                    f.AxisProfile(Optic,lens,Vector3.forward,40,(.282f,.110f),(.289f,.103f),(.295f,.089f),
+                        (.300f,.068f),(.303f,.037f),(.3045f,.001f));
+                    Screen(f,new Vector3(-.042f,.475f,-.123f),new Vector2(.235f,.151f),"NO FILM","ARC24");
+                    f.AxisProfile(Machined,new Vector3(.145f,.524f,-.123f),Vector3.back,22,(-.003f,.026f),(.007f,.026f),(.011f,.019f));
+                    f.Disc(Orange,new Vector3(.145f,.524f,-.1342f),Vector3.back,.011f,16);
+                    f.AxisProfile(Polymer,new Vector3(.145f,.432f,-.119f),Vector3.back,24,(0,.029f),(.008f,.029f),(.013f,.025f));
+                    f.Knurl(Machined,new Vector3(.145f,.432f,-.131f),Vector3.back,.026f,.015f,12,.0018f);
+                    f.Disc(Polymer,new Vector3(.145f,.432f,-.140f),Vector3.back,.017f,18);
+                    f.Type(Label,"CAM",new Vector3(.145f,.395f,-.124f),Vector3.left,Vector3.up,.004f);
+                    f.Type(Label,"MANA 24",new Vector3(-.032f,.598f,-.111f),Vector3.left,Vector3.up,.0045f);
+                    for(int i=0;i<5;i++)f.Quad(Rubber,new Vector3(-.224f,.368f+i*.019f,.006f),new Vector3(0,0,1),Vector3.up,.115f,.006f);
+                    Fastener(f,new Vector3(-.185f,.571f,-.114f),.008f);Fastener(f,new Vector3(-.185f,.355f,-.114f),.008f);
+                    break;
+                }
+                case 6:{
+                    // Retro chrome studio spotlight, strapped onto a staff
+                    // handle by physics-defying comedy rather than machinery.
+                    // A wide dome catches the actual panorama's reflection.
+                    var axis=new Vector3(0,.474f,0);
+                    f.Box(Polymer,new Vector3(0,.269f,0),new Vector3(.165f,.062f,.167f),.016f,2);
+                    f.AxisProfile(Chrome,axis,Vector3.forward,48,(-.184f,.051f),(-.176f,.083f),(-.15f,.115f),
+                        (-.107f,.154f),(-.045f,.181f),(.043f,.188f),(.138f,.185f),(.155f,.177f));
+                    f.AxisProfile(Machined,axis,Vector3.forward,40,(-.18f,.059f),(-.191f,.059f),(-.205f,.044f),(-.207f,.032f));
+                    f.AxisProfile(Polymer,axis,Vector3.forward,40,(.132f,.182f),(.146f,.195f),(.173f,.195f),(.180f,.187f));
+                    f.AxisProfile(Chrome,axis,Vector3.forward,48,(.174f,.188f),(.183f,.190f),(.196f,.175f),(.201f,.163f));
+                    f.AxisProfile(Machined,axis,Vector3.forward,40,(.193f,.161f),(.202f,.155f),(.206f,.148f));
+                    f.AxisProfile(Optic,axis,Vector3.forward,48,(.203f,.144f),(.213f,.142f),(.221f,.119f),
+                        (.227f,.091f),(.231f,.046f),(.232f,.001f));
+                    f.Knurl(Machined,axis+Vector3.forward*.071f,Vector3.forward,.189f,.042f,30,.003f);
+                    foreach(int side in new[]{-1,1}){
+                        f.Box(Polymer,new Vector3(side*.188f,.47f,.05f),new Vector3(.037f,.133f,.09f),.013f,2);
+                        f.AxisProfile(Machined,new Vector3(side*.208f,.47f,.05f),Vector3.right*side,24,(0,.031f),(.01f,.034f),(.017f,.027f));
+                    }
+                    f.Disc(Rubber,axis+Vector3.back*.208f,Vector3.back,.031f,24);
+                    f.Type(Label,"LIGHT",axis+Vector3.back*.210f,Vector3.left,Vector3.up,.0037f);
+                    f.Box(Orange,new Vector3(0,.316f,-.102f),new Vector3(.055f,.025f,.026f),.006f,2);
+                    f.Quad(Label,new Vector3(0,.316f,-.1154f),Vector3.left,Vector3.up,.018f,.004f);
+                    break;
+                }
+                default:{
+                    // Retro pocket console with actual beveled shell, glass
+                    // surface, molded dummy buttons and static nonsense label.
+                    f.Box(Machined,new Vector3(0,.451f,0),new Vector3(.431f,.332f,.139f),.028f,3);
+                    f.Box(Polymer,new Vector3(0,.454f,-.055f),new Vector3(.417f,.319f,.071f),.024f,3);
+                    f.Box(Rubber,new Vector3(0,.471f,-.086f),new Vector3(.261f,.209f,.028f),.015f,2);
+                    Screen(f,new Vector3(0,.479f,-.105f),new Vector2(.223f,.159f),"NO SAVE","MANA 0");
+                    foreach(float side in new[]{-1f,1f}){
+                        f.AxisProfile(Machined,new Vector3(side*.172f,.499f,-.087f),Vector3.back,24,(0,.037f),(.008f,.036f));
+                        f.AxisProfile(Rubber,new Vector3(side*.172f,.499f,-.097f),Vector3.back,24,(0,.023f),(.012f,.026f),(.017f,.023f));
+                        f.Disc(Polymer,new Vector3(side*.172f,.499f,-.115f),Vector3.back,.014f,20);
+                    }
+                    f.Box(Rubber,new Vector3(-.168f,.394f,-.091f),new Vector3(.058f,.024f,.024f),.005f,1);
+                    f.Box(Rubber,new Vector3(-.168f,.394f,-.092f),new Vector3(.024f,.058f,.026f),.005f,1);
+                    foreach(int j in new[]{0,1,2,3}){
+                        float angle=j*Mathf.PI*.5f;
+                        var p=new Vector3(.170f+Mathf.Cos(angle)*.026f,.395f+Mathf.Sin(angle)*.026f,-.091f);
+                        f.AxisProfile(j==0?Orange:j==1?Chrome:Polymer,p,Vector3.back,16,(0,.0125f),(.009f,.0125f),(.012f,.0095f));
+                    }
+                    f.Box(Polymer,new Vector3(0,.602f,.015f),new Vector3(.303f,.038f,.084f),.009f,2);
+                    f.Type(Label,"OTHER WORLD",new Vector3(0,.345f,-.091f),Vector3.left,Vector3.up,.005f);
+                    for(int j=0;j<6;j++){
+                        f.Box(Rubber,new Vector3(-.157f+j*.027f,.453f,.071f),new Vector3(.011f,.103f,.006f),.0019f,1);
+                    }
+                    f.Box(Orange,new Vector3(0,.456f,.075f),new Vector3(.130f,.058f,.011f),.006f,2);
+                    f.Type(Polymer,"ARC OS",new Vector3(0,.456f,.081f),Vector3.right,Vector3.up,.0048f);
+                    Fastener(f,new Vector3(-.18f,.573f,-.09f),.007f);Fastener(f,new Vector3(.18f,.573f,-.09f),.007f);
+                    break;
+                }
+            }
+            // A small factory socket reaches the untouched magical crystal.
+            // The deliberate crystal/factory-object contradiction is the joke.
+            f.Profile(Machined,(.625f,.042f),(.647f,.052f),(.681f,.046f),(.699f,.039f));
+            f.AxisProfile(Chrome,new Vector3(0,.690f,0),Vector3.up,28,(-.006f,.046f),(0,.051f),(.008f,.046f));
             return f.Finish(Names[variant]);
         }
         public static int Triangles(Mesh m){int count=0;for(int i=0;i<m.subMeshCount;i++)count+=(int)m.GetIndexCount(i)/3;return count;}

@@ -168,3 +168,7 @@ A [revisão de escarpas e distritos](SKY_DISTRICTS.md) substitui as três silhue
 ### Eventos ao vivo — vertical da Cidadela
 
 [Três eventos e quatro instrumentos impossíveis](LIVE_CITADEL_EVENTS.md) acrescentam um segundo mapa com agenda própria, luz e céu temporários, animação das ilhas verdadeiramente móveis e inspeção original com grip preservado. Total 6/18; próximos doze eventos das quatro arenas restantes, refinamento das ults, fidelidade do Santuário/Geleira e validação em GPU física continuam abertos.
+
+### Eventos ao vivo — seis arenas, ults e artefatos
+
+Os [doze fenômenos restantes](WORLD_PHENOMENA.md) completam o catálogo de 18. A [segunda família da Feira](FESTIVAL_V2.md) experimenta contraste de linguagem visual com objetos fictícios industriais, materiais PBR e inspeção original, preservando a pigmentação permanente e a conjuração. As [três ults ampliadas](ULTIMATES_V2.md) têm aproximação, transformação de céu, impacto real e retorno sem apagar destruição de gameplay. [Índice das capturas e métricas nativas](PHENOMENA_VALIDATION.md). Permanecem a revisão de contexto vertical do Santuário e de relevo alpino da Geleira, o teste em GPU física e a integração online Unity, além da possibilidade de refinamento artístico futuro. Não declarar identidade pixel-a-pixel com as pranchas.

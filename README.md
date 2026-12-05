@@ -30,7 +30,16 @@ Modo de treino offline jogável, quatro familiares e seis arenas. A integração
 <table><tr><td width="50%"><img src="docs/unity/media/keeper-keeper-idle.webp" alt="Cidadela, cajado e HUD reais da Unity"></td><td width="50%"><img src="docs/unity/media/six-arena-current-comparison.webp" alt="Seis arenas reais da Unity"></td></tr></table>
 
 [**Executar a versão Unity →**](unity/README.md) · [Validação e pendências](docs/unity/VALIDATION.md) · [Perfis Batata, Médio e Alto / medições](docs/unity/PERFORMANCE.md) · [Cidadela: coroa e cidade suspensa](docs/unity/CITADEL_DISTRICTS.md)
-> **Revisão de produção:** [Ruínas Celestes](docs/unity/SKY_DISTRICTS.md) · [Auditoria de iluminação das seis arenas](docs/unity/CELESTIAL_LIGHTING.md) · [Eventos das Ruínas Celestes](docs/unity/LIVE_SKY_EVENTS.md) · [Eventos da Cidadela e feira de artefatos](docs/unity/LIVE_CITADEL_EVENTS.md) (6/18) · [Diagnóstico das ults e backlog de 18 eventos](docs/unity/LIVE_EVENTS_DESIGN.md).
+> **Revisão de produção:** [Ruínas Celestes](docs/unity/SKY_DISTRICTS.md) · [Auditoria de iluminação das seis arenas](docs/unity/CELESTIAL_LIGHTING.md) · [Eventos das Ruínas Celestes](docs/unity/LIVE_SKY_EVENTS.md) · [Eventos da Cidadela](docs/unity/LIVE_CITADEL_EVENTS.md) · [Fenômenos das quatro outras arenas](docs/unity/WORLD_PHENOMENA.md) — **18/18** · [Ults ampliadas](docs/unity/ULTIMATES_V2.md) · [Feira de relíquias v2](docs/unity/FESTIVAL_V2.md) · [Validação nativa e performance](docs/unity/PHENOMENA_VALIDATION.md).
+
+<table>
+<tr>
+<td width="50%"><img src="docs/unity/media/live-volcano-comparison.webp" alt="Eventos do Vulcão em capturas reais: erupção, cinzas e nascentes invertidas"><br><b>18 acontecimentos vivos</b> — três fenômenos únicos por arena, com avisos, transformações e restauração.</td>
+<td width="50%"><img src="docs/unity/media/ritual-island-comparison.webp" alt="Três ults no executável Unity"><br><b>Três catástrofes arcanas</b> — antecipação, impacto real, mudança de céu e retorno.</td>
+</tr>
+</table>
+
+> Na Feira dos Relicários, até o cajado visita outra realidade: [veja as oito relíquias e os gestos de inspeção](docs/unity/FESTIVAL_V2.md). As capturas mostram o player Unity local; os modos online Godot permanecem no cliente original.
 
 ## A batalha
 

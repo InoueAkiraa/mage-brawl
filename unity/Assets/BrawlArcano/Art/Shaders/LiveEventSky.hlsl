@@ -4,8 +4,10 @@
 // opaque-depth sky reconstruction; no panorama rotation or new light source.
 float4 _ArcaneEventSky; // style, envelope, seconds, reserved
 float4 _ArcaneEventSourceDir;
+#include "GlacierEventSky.hlsl"
 half3 ArcaneLiveEventSky(half3 baseSky,float3 d){
     UNITY_BRANCH if(_ArcaneEventSky.x<.5||_ArcaneEventSky.y<.001)return baseSky;
+    if (_ArcaneEventSky.x>30.5&&_ArcaneEventSky.x<31.5) return ArcaneGlacierSky(baseSky,d,_ArcaneEventSky,_ArcaneEventSourceDir.xyz);
     float w=saturate(_ArcaneEventSky.y);
     // Archive: the daylight is inscribed into a blue nocturnal chart.
     // Keep the actual source visible, and preserve the warm horizon.

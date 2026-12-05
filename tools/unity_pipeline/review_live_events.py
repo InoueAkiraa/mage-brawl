@@ -16,7 +16,19 @@ EVENTS = {
             ("sky-event-windturn","sky_windturn","Virada dos Ventos")),
     "island": (("citadel-event-alignment","citadel_alignment","Arquivo Celeste"),
                ("citadel-event-parade","citadel_parade","Desfile dos Distritos Perdidos"),
-               ("citadel-event-festival","citadel_festival","Feira dos Relicários Impossíveis"))
+               ("citadel-event-festival","citadel_festival","Feira dos Relicários Impossíveis")),
+    "glacier": (("glacier-event-aurora","glacier_aurora","Aurora nas Fendas"),
+                ("glacier-event-fracture","glacier_fracture","A Rachadura Antiga"),
+                ("glacier-event-giant","glacier_giant","Sopro do Gigante Adormecido")),
+    "volcano": (("volcano-event-caldera","volcano_caldera","Respiração do Caldeirão"),
+                ("volcano-event-ash","volcano_ash","Cinzas de Obsidiana"),
+                ("volcano-event-inversion","volcano_inversion","Nascente Invertida")),
+    "forest": (("forest-event-bloom","forest_bloom","Floração Miraculosa"),
+               ("forest-event-walking","forest_walking","Caminhada da Mata"),
+               ("forest-event-carnival","forest_carnival","Carnaval dos Familiares")),
+    "traps": (("traps-event-ghostbells","sanctuary_ghostbells","Marcha dos Sinos Fantasmas"),
+              ("traps-event-resonance","sanctuary_resonance","Ressonância dos Oito Altares"),
+              ("traps-event-mirror-moon","sanctuary_mirror_moon","Lua Espelhada"))
 }
 TIERS=("high","medium","potato")
 PHASES=("before","warning","active","wide","recovery","after")
@@ -59,7 +71,7 @@ def validate(args,mode,event,tier):
         raise ValueError("Incorrect visual envelope "+stem)
     for k in ("before","after"):
         p=phases[k]
-        if p["objects"] or p["uniqueTriangles"] or p["intensity"] or p["gravity"]!=1 or any(p["cloud"].values()) or any(p["gust"].values()) or any(p.get(k,0) for k in ("districtDisplacement","crownAlignment","festivalRelics")) or any(p.get("eventSky",{}).values()):
+        if p["objects"] or p["uniqueTriangles"] or p["intensity"] or p["gravity"]!=1 or any(p["cloud"].values()) or any(p["gust"].values()) or any(p.get(k,0) for k in ("districtDisplacement","crownAlignment","festivalRelics","carnivalHats","carnivalCharms")) or any(p.get("eventSky",{}).values()) or p.get("volcanicPulse",0):
             raise ValueError("Event state leaked "+stem)
     for p in row["phases"]:
         file=base/p["screenshot"]
@@ -93,14 +105,51 @@ def validate(args,mode,event,tier):
                 im.verify()
         row["inspectionScreenshot"]=(Path(tier)/row["inspectionScreenshot"]).as_posix()
         for a in row["artifactScreenshots"]:a["screenshot"]=(Path(tier)/a["screenshot"]).as_posix()
+    elif event.startswith("volcano_"):
+        expected={"volcano_caldera":(21,14,9),"volcano_ash":(9,7,5),"volcano_inversion":(20,14,9)}[event][TIERS.index(tier)]
+        if active["objects"]!=expected or active["uniqueTriangles"]<500:
+            raise ValueError("Volcanic geometry/budget gate "+stem)
+        if event in ("volcano_ash","volcano_inversion") and active.get("volcanicPulse",0)<=0:
+            raise ValueError("Missing thermal emission "+stem)
+        if event=="volcano_inversion" and abs(active["gravity"]-.84)>.001:raise ValueError("Gravity mismatch")
+    elif event.startswith("sanctuary_"):
+        expected={"sanctuary_ghostbells":(12,9,6),"sanctuary_resonance":(16,12,8),"sanctuary_mirror_moon":(8,6,5)}[event][TIERS.index(tier)]
+        if active["objects"]!=expected or active["uniqueTriangles"]<500:raise ValueError("Sanctuary geometry/budget gate "+stem)
+    elif event.startswith("glacier_"):
+        expected={"glacier_aurora":(6,5,3),"glacier_giant":(11,9,6)}
+        if event in expected and active["objects"]!=expected[event][TIERS.index(tier)]:raise ValueError("Glacier budget "+stem)
+        if event=="glacier_fracture" and not 1<=active["objects"]<=30:raise ValueError("Fissure budget "+stem)
+        if event=="glacier_aurora" and active["eventSky"]["x"]!=31:raise ValueError("Aurora atmosphere missing")
+        if event=="glacier_giant" and abs(active["friction"]-.8)>.001:raise ValueError("Glacier friction")
+        if active["uniqueTriangles"]<1:raise ValueError("Glacier geometry missing")
+    elif event.startswith("forest_"):
+        expected={"forest_bloom":(21,16,10),"forest_walking":(12,9,6),"forest_carnival":(9,9,9)}[event][TIERS.index(tier)]
+        if active["objects"]!=expected or active["uniqueTriangles"]<1:raise ValueError("Forest geometry/budget "+stem)
+        if event=="forest_carnival":
+            if active["carnivalHats"]!=4 or active["carnivalCharms"]!=5 or len(row["artifactScreenshots"])!=3:raise ValueError("Carnival hat/charm gate")
+            for art in row["artifactScreenshots"]:
+                with Image.open(base/art["screenshot"]) as im:
+                    if im.size!=(args.width,args.height):raise ValueError("Bad carnival screenshot")
+                    im.verify()
+                art["screenshot"]=(Path(tier)/art["screenshot"]).as_posix()
+    else:
+        if active["objects"]<1 or active["uniqueTriangles"]<1:raise ValueError("Missing event geometry "+stem)
     row["screenshot"]=(Path(tier)/(stem+".png")).as_posix()
     for p in row["phases"]:p["screenshot"]=(Path(tier)/p["screenshot"]).as_posix()
     return row,phases
+
+def verify_native_fingerprint(work,arena,mode,tier):
+    marker=work.parent/"native-fingerprint.txt"
+    if not marker.is_file():return # older recorded checkpoint
+    proof=work/tier/(arena+"-"+mode+".build.sha256")
+    if not proof.is_file() or proof.read_text().strip()!=marker.read_text().strip():
+        raise ValueError("Capture belongs to another native build: "+arena+" "+mode+" "+tier)
 
 def report(args):
     out=args.out;media=out/"media"
     rows=[];comparisons=[];phase_gallery=[];profile_gallery=[]
     for mode,event,label in EVENTS[args.arena]:
+        for tier in TIERS:verify_native_fingerprint(args.work,args.arena,mode,tier)
         profiles={tier:validate(args,mode,event,tier) for tier in TIERS}
         for row,_ in profiles.values():rows.append(row)
         high=profiles["high"][1]
@@ -113,6 +162,9 @@ def report(args):
         media.mkdir(parents=True,exist_ok=True)
         for phase in ("active","wide"):
             with Image.open(file("high",phase)) as im:im.convert("RGB").save(media/f"live-{event}-{phase}.webp","WEBP",quality=89,method=6)
+        if event=="forest_carnival":
+            row=profiles["high"][0]
+            gallery(media/"live-forest-carnival-artifacts.webp",[[("Primeira pessoa",file("high","active")),*( (a["artifact"],args.work/a["screenshot"]) for a in row["artifactScreenshots"]) ]],w=445,h=250)
         if event=="citadel_festival":
             row=profiles["high"][0]
             gallery(media/"live-island-festival-artifacts.webp",[
@@ -146,8 +198,8 @@ def main():
     p.add_argument("--frames",type=int,default=30)
     p.add_argument("--quality",choices=TIERS,action="append");p.add_argument("--mode",action="append")
     p.add_argument("--glcore",action="store_true")
-    a=p.parse_args();a.work=(a.work or ROOT/("art-review/art-next/live-sky" if a.arena=="sky" else "art-review/art-next/live-citadel")).resolve()
-    a.baseline=a.baseline or ROOT/("art-review/art-next/sky-districts" if a.arena=="sky" else "art-review/art-next/live-sky")
+    a=p.parse_args();a.work=(a.work or ROOT/("art-review/art-next/live-sky" if a.arena=="sky" else "art-review/art-next/live-citadel-v2" if a.arena=="island" else f"art-review/art-next/live-{a.arena}")).resolve()
+    a.baseline=a.baseline or ROOT/("art-review/art-next/sky-districts" if a.arena=="sky" else "art-review/art-next/live-citadel")
     allowed={m for m,_,_ in EVENTS[a.arena]}
     if a.mode and not set(a.mode)<=allowed:p.error("Unknown event mode for arena: "+str(a.mode))
     if a.action=="capture":capture(a)

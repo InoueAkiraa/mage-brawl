@@ -27,7 +27,19 @@ namespace BrawlArcano.Core {
             new LiveEventSpec("sky_windturn","sky","VIRADA DOS VENTOS","A gravidade vai diminuir","Queda mais lenta · cuidado com os saltos",3.5f,12f,3f,.78f),
             new LiveEventSpec("citadel_alignment","island","ALINHAMENTO DO ARQUIVO CELESTE","O observatório começa a alinhar","Gravidade reduzida · salto mais longo",3.8f,13f,4f,.86f),
             new LiveEventSpec("citadel_parade","island","DESFILE DOS DISTRITOS PERDIDOS","As ilhas distantes retomam sua órbita","Dança da cidade · arena intacta",3.5f,14f,4f),
-            new LiveEventSpec("citadel_festival","island","FEIRA DOS RELICÁRIOS IMPOSSÍVEIS","Os cajados vão sofrer uma estranha troca","I · Inspecionar   |   Magia intacta",3.2f,15f,3.4f)
+            new LiveEventSpec("citadel_festival","island","FEIRA DOS RELICÁRIOS IMPOSSÍVEIS","Os cajados vão sofrer uma estranha troca","I · Inspecionar   |   Magia intacta",3.2f,15f,3.4f),
+            new LiveEventSpec("glacier_aurora","glacier","AURORA NAS FENDAS","A noite polar vai abrir as cortinas","Aurora glacial · sem perigo",3.8f,14f,4f,1f,1f),
+            new LiveEventSpec("glacier_fracture","glacier","A RACHADURA ANTIGA","O gelo responde com uma antiga fissura","Fendas luminosas · piso intacto",3.6f,13f,4f,1f,1f),
+            new LiveEventSpec("glacier_giant","glacier","SOPRO DO GIGANTE ADORMECIDO","Algo desperta atrás da geleira","Atrito reduzido · deslizar com cuidado",4f,14f,4f,1f,0.8f),
+            new LiveEventSpec("volcano_caldera","volcano","RESPIRAÇÃO DO CALDEIRÃO","A cratera começa a pulsar","Erupção distante · zona jogável intacta",3.8f,14f,4f,1f,1f),
+            new LiveEventSpec("volcano_ash","volcano","CINZAS DE OBSIDIANA","Cinzas engolem a luz da cratera","Cinzas e luz vulcânica · perigos visíveis",3.7f,13f,4f,1f,1f),
+            new LiveEventSpec("volcano_inversion","volcano","NASCENTE INVERTIDA","Cinzas começam a subir contra o céu","Gravidade reduzida · atenção aos saltos",3.7f,14f,4f,0.84f,1f),
+            new LiveEventSpec("forest_bloom","forest","FLORAÇÃO MIRACULOSA","As raízes despertam em ondas","Floração mágica · terreno intacto",3.5f,14f,4f,1f,1f),
+            new LiveEventSpec("forest_walking","forest","CAMINHADA DA MATA","Os antigos troncos se levantam","Ancestrais cruzam o horizonte",4f,14f,4f,1f,1f),
+            new LiveEventSpec("forest_carnival","forest","CARNAVAL DOS FAMILIARES","Alguma coisa brota nos nossos chapéus","Trajes botânicos · magia intacta",3.3f,15f,3.6f,1f,1f),
+            new LiveEventSpec("sanctuary_ghostbells","traps","MARCHA DOS SINOS FANTASMAS","Uma marcha ressoa pelo templo","Sinos espectrais · armadilhas intactas",3.8f,14f,4f,1f,1f),
+            new LiveEventSpec("sanctuary_resonance","traps","RESSONÂNCIA DOS OITO ALTARES","O santuário começa a cantar em oito cores","Luzes elementais · regras intactas",3.8f,13f,4f,1f,1f),
+            new LiveEventSpec("sanctuary_mirror_moon","traps","LUA ESPELHADA","Do outro lado do céu surge um reflexo","Miragem lunar · nenhuma inversão de controle",4f,14f,4f,1f,1f)
         };
         public static LiveEventSpec Find(string id){
             foreach(var s in implemented)if(s.Id==id)return s;

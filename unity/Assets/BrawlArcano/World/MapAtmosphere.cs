@@ -14,7 +14,8 @@ namespace BrawlArcano.World {
         int liveLease,nextLease;string liveEvent="";
         public string ActiveLiveEvent=>liveEvent;
         static readonly int LiveCloud=Shader.PropertyToID("_ArcaneLiveCloud"),SkyGust=Shader.PropertyToID("_ArcaneSkyGust"),
-            EventSky=Shader.PropertyToID("_ArcaneEventSky"),EventSourceDir=Shader.PropertyToID("_ArcaneEventSourceDir");
+            EventSky=Shader.PropertyToID("_ArcaneEventSky"),EventSourceDir=Shader.PropertyToID("_ArcaneEventSourceDir"),
+            RitualSky=Shader.PropertyToID("_ArcaneRitualSky"),RitualSourceDir=Shader.PropertyToID("_ArcaneRitualSourceDir");
         public bool OwnsLiveEvent(int lease)=>lease!=0&&lease==liveLease&&runningWeather=="";
         public bool TryBeginLiveEvent(string id,out int lease){
             lease=0;if(liveLease!=0||runningWeather!=""||string.IsNullOrEmpty(id))return false;
@@ -48,6 +49,8 @@ namespace BrawlArcano.World {
         }
         public string ActiveWeather=>runningWeather;
         public int FrostedSlots=>ritualWeather?.FrostedMaterialSlots??0;
+        public int WeatherObjects=>ritualWeather?.VisibleObjects??0;
+        public int WeatherTriangles=>ritualWeather?.MeshTriangles??0;
         Color fog,sunColor,skyTint;
         float sunIntensity,density;
         ColorAdjustments grade;
@@ -134,22 +137,43 @@ namespace BrawlArcano.World {
         }
         int ambientCap;float ambientRate;
         public void ApplyVisualBudget(){
+            ritualWeather?.ApplyBudget();
             if(!ambientRoot)return;
             var p=ambientRoot.GetComponent<ParticleSystem>();if(!p)return;
             float density=BrawlArcano.Gameplay.GraphicsQuality.CosmeticDensity;
             var main=p.main;main.maxParticles=Mathf.Max(1,Mathf.RoundToInt(ambientCap*density));
             var em=p.emission;em.rateOverTime=ambientRate*density;
         }
-        public void Tint(Color value,float amount){
-            amount=Mathf.Clamp01(amount);
-            RenderSettings.fogColor=Color.Lerp(fog,value,amount*.58f);
+        // The presentation clock starts on accepted invocation, before any
+        // gameplay modifier or impact is enabled. It is sampled by simulation.
+        public float WeatherStrength{get;private set;}
+        public void Tint(Color value,float amount)=>SampleWeather(value,amount,0,true);
+        public void SampleWeather(Color value,float amount,float elapsed,bool active){
+            amount=Mathf.Clamp01(amount);WeatherStrength=amount;
+            RenderSettings.fogColor=Color.Lerp(fog,value,amount*.48f);
             ApplySkylight(value,amount);
-            RenderSettings.fogDensity=density*(1+amount*(runningWeather=="frost_age"?1.65f:runningWeather=="astral_shift"?.95f:.60f));
-            if(sun){sun.color=Color.Lerp(sunColor,value,amount*.7f);sun.intensity=sunIntensity*(1-amount*.31f);}
-            if(ritualSky)ritualSky.SetFloat("_Strength",amount);else if(sky){
-                string prop=sky.HasProperty("_Tint")?"_Tint":"_SkyTint";var tint=Color.Lerp(skyTint,value,amount*.57f);
+            RenderSettings.fogDensity=density*(1+amount*(runningWeather=="frost_age"?1.10f:runningWeather=="astral_shift"?.75f:.54f));
+            if(sun){
+                // Never rotate the calibrated source; celestial weather
+                // filters it. Distinct chromatic and energy responses.
+                float filter=runningWeather=="meteorfall"?.34f:runningWeather=="astral_shift"?.50f:.29f;
+                sun.color=Color.Lerp(sunColor,value,amount*.56f);
+                sun.intensity=sunIntensity*(1-amount*filter);
+            }
+            if(ritualSky){
+                ritualSky.SetFloat("_Strength",amount);
+                // Same source/tint/exposure in skybox and opaque-depth
+                // reconstruction. No seam or discontinuous panorama swap.
+                var style=runningWeather=="meteorfall"?1:runningWeather=="astral_shift"?2:3;
+                Shader.SetGlobalVector(RitualSky,new Vector4(style,amount,elapsed,active?1:0));
+                var d=sun?-sun.transform.forward:Vector3.up;
+                Shader.SetGlobalVector(RitualSourceDir,new Vector4(d.x,d.y,d.z,0));
+            }else if(sky){
+                string prop=sky.HasProperty("_Tint")?"_Tint":"_SkyTint";
+                var tint=Color.Lerp(skyTint,value,amount*.57f);
                 sky.SetColor(prop,tint);CompositeSky(true,tint);
             }
+            ritualWeather?.Apply(amount,elapsed,active);
         }
         public void BeginWeather(string id,Color color,ArenaRuntime arena=null){
             if(liveLease!=0){ResetLiveLease();RestoreBase();}
@@ -164,12 +188,14 @@ namespace BrawlArcano.World {
                 ritualSky.SetFloat("_Exposure",sky.HasProperty("_Exposure")?sky.GetFloat("_Exposure"):.75f);
                 ritualSky.SetFloat("_Rotation",sky.HasProperty("_Rotation")?sky.GetFloat("_Rotation"):0);
                 ritualSky.SetFloat("_RitualStyle",id=="meteorfall"?1:id=="astral_shift"?2:3);
-                ritualSky.SetFloat("_Strength",1);
-                RenderSettings.skybox=ritualSky;CompositeSky(false,skyTint);
+                ritualSky.SetFloat("_Strength",0);ritualSky.SetColor("_Tint",skyTint);
+                RenderSettings.skybox=ritualSky;CompositeSky(true,skyTint);
             }
             ritualWeather=new BrawlArcano.VFX.RitualWeatherVisual(art,weatherRoot.transform,arena,id,color);
+            SampleWeather(color,0,0,false);
         }
         void EndWeather(){
+            WeatherStrength=0;Shader.SetGlobalVector(RitualSky,Vector4.zero);Shader.SetGlobalVector(RitualSourceDir,Vector4.zero);
             ritualWeather?.Dispose();ritualWeather=null;
             if(weatherRoot){weatherRoot.SetActive(false);Destroy(weatherRoot);weatherRoot=null;}
             if(ritualSky){if(RenderSettings.skybox==ritualSky)RenderSettings.skybox=sky;Destroy(ritualSky);ritualSky=null;}

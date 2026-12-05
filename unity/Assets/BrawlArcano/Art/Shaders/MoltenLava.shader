@@ -31,6 +31,8 @@ Shader "BrawlArcano/MoltenLava"{
    TEXTURE2D(_FlowMap);SAMPLER(sampler_FlowMap);
    TEXTURE2D(_RockMap);SAMPLER(sampler_RockMap);
    TEXTURE2D(_RockNormal);TEXTURE2D(_RockSurface);
+   // Leased by the Volcano live-event presenter only. Zero outside an event.
+   float _ArcaneVolcanicPulse;
    CBUFFER_START(UnityPerMaterial)
     half4 _BaseColor,_Crust;float _Scale,_Rim,_Cooling,_Basin;
    CBUFFER_END
@@ -79,7 +81,7 @@ Shader "BrawlArcano/MoltenLava"{
     SurfaceData s=(SurfaceData)0;s.albedo=lerp(liquid,stone,crust);s.alpha=1;
     s.metallic=0;s.smoothness=lerp(.41,clamp(props.a,.12,.38),crust);
     s.occlusion=lerp(1,.78+.22*saturate(edge),crust);
-    s.emission=(emission*(1-crust)+half3(.15,.019,.002)*bank*crust)*_BaseColor.rgb*lerp(1,.18+.82*channel,_Basin);
+    s.emission=(emission*(1-crust)+half3(.15,.019,.002)*bank*crust)*_BaseColor.rgb*lerp(1,.18+.82*channel,_Basin)*(1+.82*saturate(_ArcaneVolcanicPulse));
     half3 n=normalize(i.normal)*IS_FRONT_VFACE(face,1,-1);
     half3 t=normalize(cross(n,abs(n.z)<.88?half3(0,0,1):half3(1,0,0)));
     half3 b=cross(n,t);

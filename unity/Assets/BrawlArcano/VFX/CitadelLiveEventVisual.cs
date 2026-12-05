@@ -87,7 +87,7 @@ namespace BrawlArcano.VFX {
             }else if(id=="citadel_festival"){
                 if(camera==null||actors==null)throw new InvalidOperationException("Festival requires match actors and optical layer");
                 relicMaterials=FestivalRelicMesh.Materials(art);
-                for(int i=0;i<4;i++)Keep(FestivalRelicMesh.Build(i));
+                for(int i=0;i<4;i++)Keep(FestivalRelicMesh.Build(FestivalRelicMesh.GroupBase(seed)+i));
             }
             cue=LiveEventAudio.Create(id,seed);
             source=root.AddComponent<AudioSource>();source.clip=cue;source.playOnAwake=false;source.spatialBlend=0;source.volume=.35f;source.Play();
@@ -118,9 +118,9 @@ namespace BrawlArcano.VFX {
             // appear in a four-mage match. Local artifact is identical in
             // world shadow and first-person optical layer.
             foreach(var a in actors)if(a&&a.staffRelic){
-                int variant=(a.Slot+(int)(seed%4))%4;
-                swaps.Add(new RelicSwap(a.staffRelic,meshes[variant],relicMaterials,variant));
-                if(a.Local&&camera.Relic)swaps.Add(new RelicSwap(camera.Relic,meshes[variant],relicMaterials,variant));
+                int variant=FestivalRelicMesh.BuildVariant(seed,a.Slot);
+                swaps.Add(new RelicSwap(a.staffRelic,meshes[variant%4],relicMaterials,variant));
+                if(a.Local&&camera.Relic)swaps.Add(new RelicSwap(camera.Relic,meshes[variant%4],relicMaterials,variant));
             }
         }
         public LiveAtmosphereFrame Apply(LiveEventFrame f){

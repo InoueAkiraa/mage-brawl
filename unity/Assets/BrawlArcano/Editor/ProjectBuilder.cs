@@ -575,6 +575,23 @@ namespace BrawlArcano.EditorTools {
             var celestial=MaterialAsset("LiveCelestialTrace","BrawlArcano/CelestialEvent");EditorUtility.SetDirty(celestial);materials.Add(new MaterialEntry{key="LiveCelestialTrace",material=celestial});
             var leviathan=MaterialAsset("LiveCloudLeviathan","BrawlArcano/CloudLeviathan");EditorUtility.SetDirty(leviathan);materials.Add(new MaterialEntry{key="LiveCloudLeviathan",material=leviathan});
             var windSilk=MaterialAsset("LiveSkyWind","BrawlArcano/SkyWind");EditorUtility.SetDirty(windSilk);materials.Add(new MaterialEntry{key="LiveSkyWind",material=windSilk});
+            foreach(var pair in new[]{
+                ("LiveGlacierRadiance","BrawlArcano/GlacierEventRadiance"),("LiveGlacierTitan","BrawlArcano/GlacierEventTitan"),
+                ("LiveVolcanoPhenomenon","BrawlArcano/LiveVolcanoPhenomenon"),("ForestEventPaint","BrawlArcano/ForestEventPaint"),
+                ("LiveSanctuarySpectral","BrawlArcano/LiveSanctuarySpectral"),("FxRitualWorld","BrawlArcano/RitualWorld")}){
+                var m=MaterialAsset(pair.Item1,pair.Item2);EditorUtility.SetDirty(m);materials.Add(new MaterialEntry{key=pair.Item1,material=m});
+            }
+            foreach(var row in new[]{
+                ("FestivalRubber","#262b2e",0f,.28f,0f),("FestivalMachined","#afb9c2",.85f,.58f,1f),
+                ("FestivalChrome","#e8f2fa",.94f,.90f,2f),("FestivalPolymer","#25323e",.04f,.48f,0f),
+                ("FestivalOptic","#173d54",.34f,.96f,3f),("FestivalDisplay","#0b252c",.08f,.79f,4f),
+                ("FestivalLabel","#d9efe9",.12f,.62f,4f),("FestivalOrange","#e77b2e",.05f,.61f,0f)}){
+                var m=MaterialAsset(row.Item1,"BrawlArcano/FestivalPrecision");
+                m.SetColor("_BaseColor",ArenaFactory.Parse(row.Item2,Color.white));
+                m.SetFloat("_Metallic",row.Item3);m.SetFloat("_Smoothness",row.Item4);m.SetFloat("_Finish",row.Item5);
+                m.SetColor("_EmissionColor",row.Item1=="FestivalLabel"?new Color(.035f,.085f,.067f,1):Color.clear);
+                EditorUtility.SetDirty(m);materials.Add(new MaterialEntry{key=row.Item1,material=m});
+            }
             var ritualSky=MaterialAsset("FxRitualSky","BrawlArcano/RitualSky");EditorUtility.SetDirty(ritualSky);materials.Add(new MaterialEntry{key="FxRitualSky",material=ritualSky});
             var solid=MaterialAsset("FxSolid","Universal Render Pipeline/Unlit");solid.SetColor("_BaseColor",Color.white);materials.Add(new MaterialEntry{key="FxSolid",material=solid});
             result.materials=materials.ToArray();EditorUtility.SetDirty(result);return result;

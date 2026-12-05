@@ -411,7 +411,8 @@ namespace BrawlArcano.Gameplay {
             if(mode=="first-person"||mode=="first-person-hud"){yield return FirstPersonReviewCapture.Run(s,path,mode=="first-person-hud");yield break;}
 
             if(mode=="spellbook"||mode=="spellbook-refined"||mode=="spell-flights"){yield return CaptureSpellbook(s,path,mode!="spellbook",mode=="spell-flights");yield break;}
-            if(mode.StartsWith("sky-event-",StringComparison.Ordinal)||mode.StartsWith("citadel-event-",StringComparison.Ordinal)){yield return LiveEventReviewCapture.Run(s,mode,path,args);yield break;}
+            if(mode.Contains("-event-",StringComparison.Ordinal)){yield return LiveEventReviewCapture.Run(s,mode,path,args);yield break;}
+            if(mode.StartsWith("ritual-review-",StringComparison.Ordinal)){yield return RitualReviewCapture.Run(s,mode,path,args);yield break;}
             if(mode=="rituals"){yield return CaptureRituals(s,path);yield break;}
             if(mode=="elements"){yield return CaptureElements(s,path);yield break;}
             bool impactMode=mode.StartsWith("impact-",StringComparison.Ordinal);int rootStage=-1,winchStage=-1;string rootTile="";

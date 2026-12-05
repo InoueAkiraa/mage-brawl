@@ -1,0 +1,963 @@
+{
+  "nativeFingerprint": "d38a8b7d3ed59242274c99ea4990ea6bd4013a1c44b439af1221e1d6eadf4ca1",
+  "buildBytes": 356038316,
+  "tests": {
+    "editmode": {
+      "total": 19,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0
+    },
+    "playmode": {
+      "total": 44,
+      "passed": 44,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "coreAssertions": 510,
+  "newCases": 49,
+  "additionalWorldRitualCases": 15,
+  "additionalPreviousEventCases": 15,
+  "sameBuildNativeCases": 79,
+  "uniqueEventProfilePairs": 54,
+  "historicalCases": 0,
+  "events": [
+    {
+      "arena": "sky",
+      "label": "Ruínas Celestes · Maré de Nuvens",
+      "source": "previous-events-current-report.json",
+      "reviews": [
+        {
+          "quality": "high",
+          "mode": "sky-event-tide",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 208.2772216796875,
+          "activeMs": 206.12496948242188,
+          "beforeDrawCalls": 2409.0,
+          "activeDrawCalls": 2409.0,
+          "beforeUsedBytes": 331335993.0,
+          "activeUsedBytes": 331748391.0
+        },
+        {
+          "quality": "medium",
+          "mode": "sky-event-tide",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 168.3191680908203,
+          "activeMs": 173.93020629882812,
+          "beforeDrawCalls": 2298.0,
+          "activeDrawCalls": 2298.0,
+          "beforeUsedBytes": 331400982.0,
+          "activeUsedBytes": 332332572.0
+        },
+        {
+          "quality": "potato",
+          "mode": "sky-event-tide",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 92.49256134033203,
+          "activeMs": 96.89974975585938,
+          "beforeDrawCalls": 1087.0,
+          "activeDrawCalls": 1087.0,
+          "beforeUsedBytes": 330791769.0,
+          "activeUsedBytes": 331740070.0
+        }
+      ]
+    },
+    {
+      "arena": "sky",
+      "label": "Ruínas Celestes · Cortejo dos Leviatãs",
+      "source": "previous-events-current-report.json",
+      "reviews": [
+        {
+          "quality": "high",
+          "mode": "sky-event-leviathans",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 212.54454040527344,
+          "activeMs": 200.54962158203125,
+          "beforeDrawCalls": 2409.0,
+          "activeDrawCalls": 2411.0,
+          "beforeUsedBytes": 331308968.0,
+          "activeUsedBytes": 332438088.0
+        },
+        {
+          "quality": "medium",
+          "mode": "sky-event-leviathans",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 174.84532165527344,
+          "activeMs": 162.07861328125,
+          "beforeDrawCalls": 2298.0,
+          "activeDrawCalls": 2300.0,
+          "beforeUsedBytes": 330915153.0,
+          "activeUsedBytes": 332200748.0
+        },
+        {
+          "quality": "potato",
+          "mode": "sky-event-leviathans",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 93.88382720947266,
+          "activeMs": 95.5848159790039,
+          "beforeDrawCalls": 1087.0,
+          "activeDrawCalls": 1088.0,
+          "beforeUsedBytes": 331240784.0,
+          "activeUsedBytes": 332427743.0
+        }
+      ]
+    },
+    {
+      "arena": "sky",
+      "label": "Ruínas Celestes · Virada dos Ventos",
+      "source": "previous-events-current-report.json",
+      "reviews": [
+        {
+          "quality": "high",
+          "mode": "sky-event-windturn",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 198.3439178466797,
+          "activeMs": 194.41372680664062,
+          "beforeDrawCalls": 2409.0,
+          "activeDrawCalls": 2415.0,
+          "beforeUsedBytes": 331035590.0,
+          "activeUsedBytes": 331815778.0
+        },
+        {
+          "quality": "medium",
+          "mode": "sky-event-windturn",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 176.84732055664062,
+          "activeMs": 176.18161010742188,
+          "beforeDrawCalls": 2298.0,
+          "activeDrawCalls": 2301.0,
+          "beforeUsedBytes": 331203597.0,
+          "activeUsedBytes": 332208290.0
+        },
+        {
+          "quality": "potato",
+          "mode": "sky-event-windturn",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 93.96131896972656,
+          "activeMs": 97.84904479980469,
+          "beforeDrawCalls": 1087.0,
+          "activeDrawCalls": 1090.0,
+          "beforeUsedBytes": 330285978.0,
+          "activeUsedBytes": 331571997.0
+        }
+      ]
+    },
+    {
+      "arena": "island",
+      "label": "Cidadela · Arquivo Celeste",
+      "source": "previous-events-current-report.json",
+      "reviews": [
+        {
+          "quality": "high",
+          "mode": "citadel-event-alignment",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 335.9306945800781,
+          "activeMs": 335.4926452636719,
+          "beforeDrawCalls": 6166.0,
+          "activeDrawCalls": 6170.0,
+          "beforeUsedBytes": 340093128.0,
+          "activeUsedBytes": 342556330.0
+        },
+        {
+          "quality": "medium",
+          "mode": "citadel-event-alignment",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 274.9608459472656,
+          "activeMs": 280.3848571777344,
+          "beforeDrawCalls": 5828.0,
+          "activeDrawCalls": 5831.0,
+          "beforeUsedBytes": 340258216.0,
+          "activeUsedBytes": 342203198.0
+        },
+        {
+          "quality": "potato",
+          "mode": "citadel-event-alignment",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 160.8394317626953,
+          "activeMs": 165.16310119628906,
+          "beforeDrawCalls": 2943.0,
+          "activeDrawCalls": 2946.0,
+          "beforeUsedBytes": 338650220.0,
+          "activeUsedBytes": 340635978.0
+        }
+      ]
+    },
+    {
+      "arena": "island",
+      "label": "Cidadela · Desfile dos Distritos Perdidos",
+      "source": "previous-events-current-report.json",
+      "reviews": [
+        {
+          "quality": "high",
+          "mode": "citadel-event-parade",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 325.63427734375,
+          "activeMs": 332.6626281738281,
+          "beforeDrawCalls": 6166.0,
+          "activeDrawCalls": 6165.0,
+          "beforeUsedBytes": 339821479.0,
+          "activeUsedBytes": 341396905.0
+        },
+        {
+          "quality": "medium",
+          "mode": "citadel-event-parade",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 271.347412109375,
+          "activeMs": 296.0830078125,
+          "beforeDrawCalls": 5828.0,
+          "activeDrawCalls": 5827.0,
+          "beforeUsedBytes": 340155262.0,
+          "activeUsedBytes": 341538086.0
+        },
+        {
+          "quality": "potato",
+          "mode": "citadel-event-parade",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 164.64035034179688,
+          "activeMs": 174.4569091796875,
+          "beforeDrawCalls": 2944.0,
+          "activeDrawCalls": 2943.0,
+          "beforeUsedBytes": 339118417.0,
+          "activeUsedBytes": 340115023.0
+        }
+      ]
+    },
+    {
+      "arena": "island",
+      "label": "Cidadela · Feira dos Relicários Impossíveis",
+      "source": "festival-v2-report.json",
+      "reviews": [
+        {
+          "quality": "high",
+          "mode": "citadel-event-festival",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 342.5687255859375,
+          "activeMs": 334.8695068359375,
+          "beforeDrawCalls": 6166.0,
+          "activeDrawCalls": 6157.0,
+          "beforeUsedBytes": 340450400.0,
+          "activeUsedBytes": 342804047.0
+        },
+        {
+          "quality": "medium",
+          "mode": "citadel-event-festival",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 264.36968994140625,
+          "activeMs": 260.7133483886719,
+          "beforeDrawCalls": 5828.0,
+          "activeDrawCalls": 5816.0,
+          "beforeUsedBytes": 340883888.0,
+          "activeUsedBytes": 342417463.0
+        },
+        {
+          "quality": "potato",
+          "mode": "citadel-event-festival",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 172.3772430419922,
+          "activeMs": 163.0415802001953,
+          "beforeDrawCalls": 2943.0,
+          "activeDrawCalls": 2941.0,
+          "beforeUsedBytes": 338704677.0,
+          "activeUsedBytes": 342860843.0
+        }
+      ]
+    },
+    {
+      "arena": "glacier",
+      "label": "Geleira · Aurora nas Fendas",
+      "source": "live-glacier-report.json",
+      "reviews": [
+        {
+          "quality": "high",
+          "mode": "glacier-event-aurora",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 222.08255004882812,
+          "activeMs": 229.89842224121094,
+          "beforeDrawCalls": 3363.0,
+          "activeDrawCalls": 3366.0,
+          "beforeUsedBytes": 330827236.0,
+          "activeUsedBytes": 331869600.0
+        },
+        {
+          "quality": "medium",
+          "mode": "glacier-event-aurora",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 175.9323272705078,
+          "activeMs": 181.21197509765625,
+          "beforeDrawCalls": 3307.0,
+          "activeDrawCalls": 3309.0,
+          "beforeUsedBytes": 330816659.0,
+          "activeUsedBytes": 331748746.0
+        },
+        {
+          "quality": "potato",
+          "mode": "glacier-event-aurora",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 101.94760131835938,
+          "activeMs": 101.92960357666016,
+          "beforeDrawCalls": 1665.0,
+          "activeDrawCalls": 1666.0,
+          "beforeUsedBytes": 329731440.0,
+          "activeUsedBytes": 330688743.0
+        }
+      ]
+    },
+    {
+      "arena": "glacier",
+      "label": "Geleira · A Rachadura Antiga",
+      "source": "live-glacier-report.json",
+      "reviews": [
+        {
+          "quality": "high",
+          "mode": "glacier-event-fracture",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 221.43345642089844,
+          "activeMs": 200.5734100341797,
+          "beforeDrawCalls": 3363.0,
+          "activeDrawCalls": 3384.0,
+          "beforeUsedBytes": 330333555.0,
+          "activeUsedBytes": 331578193.0
+        },
+        {
+          "quality": "medium",
+          "mode": "glacier-event-fracture",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 183.62387084960938,
+          "activeMs": 171.18545532226562,
+          "beforeDrawCalls": 3307.0,
+          "activeDrawCalls": 3323.0,
+          "beforeUsedBytes": 331314779.0,
+          "activeUsedBytes": 332531817.0
+        },
+        {
+          "quality": "potato",
+          "mode": "glacier-event-fracture",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 98.34104919433594,
+          "activeMs": 99.69440460205078,
+          "beforeDrawCalls": 1665.0,
+          "activeDrawCalls": 1678.0,
+          "beforeUsedBytes": 330160224.0,
+          "activeUsedBytes": 331175686.0
+        }
+      ]
+    },
+    {
+      "arena": "glacier",
+      "label": "Geleira · Sopro do Gigante Adormecido",
+      "source": "live-glacier-report.json",
+      "reviews": [
+        {
+          "quality": "high",
+          "mode": "glacier-event-giant",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 194.24423217773438,
+          "activeMs": 211.93472290039062,
+          "beforeDrawCalls": 3047.0,
+          "activeDrawCalls": 3059.0,
+          "beforeUsedBytes": 330415480.0,
+          "activeUsedBytes": 331788973.0
+        },
+        {
+          "quality": "medium",
+          "mode": "glacier-event-giant",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 171.99191284179688,
+          "activeMs": 184.19088745117188,
+          "beforeDrawCalls": 2905.0,
+          "activeDrawCalls": 2915.0,
+          "beforeUsedBytes": 331352400.0,
+          "activeUsedBytes": 333450854.0
+        },
+        {
+          "quality": "potato",
+          "mode": "glacier-event-giant",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 96.24382781982422,
+          "activeMs": 105.43167877197266,
+          "beforeDrawCalls": 1530.0,
+          "activeDrawCalls": 1536.0,
+          "beforeUsedBytes": 330259254.0,
+          "activeUsedBytes": 331852125.0
+        }
+      ]
+    },
+    {
+      "arena": "volcano",
+      "label": "Vulcão · Respiração do Caldeirão",
+      "source": "live-volcano-report.json",
+      "reviews": [
+        {
+          "quality": "high",
+          "mode": "volcano-event-caldera",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 207.11256408691406,
+          "activeMs": 206.86061096191406,
+          "beforeDrawCalls": 2024.0,
+          "activeDrawCalls": 2045.0,
+          "beforeUsedBytes": 327847494.0,
+          "activeUsedBytes": 328598133.0
+        },
+        {
+          "quality": "medium",
+          "mode": "volcano-event-caldera",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 221.04359436035156,
+          "activeMs": 177.7284698486328,
+          "beforeDrawCalls": 1898.0,
+          "activeDrawCalls": 1912.0,
+          "beforeUsedBytes": 328468470.0,
+          "activeUsedBytes": 329428739.0
+        },
+        {
+          "quality": "potato",
+          "mode": "volcano-event-caldera",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 101.06674194335938,
+          "activeMs": 97.55416107177734,
+          "beforeDrawCalls": 1145.0,
+          "activeDrawCalls": 1153.0,
+          "beforeUsedBytes": 327437430.0,
+          "activeUsedBytes": 328644356.0
+        }
+      ]
+    },
+    {
+      "arena": "volcano",
+      "label": "Vulcão · Cinzas de Obsidiana",
+      "source": "live-volcano-report.json",
+      "reviews": [
+        {
+          "quality": "high",
+          "mode": "volcano-event-ash",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 198.3727569580078,
+          "activeMs": 203.42176818847656,
+          "beforeDrawCalls": 2024.0,
+          "activeDrawCalls": 2033.0,
+          "beforeUsedBytes": 328186383.0,
+          "activeUsedBytes": 329283149.0
+        },
+        {
+          "quality": "medium",
+          "mode": "volcano-event-ash",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 166.49769592285156,
+          "activeMs": 167.5828399658203,
+          "beforeDrawCalls": 1898.0,
+          "activeDrawCalls": 1906.0,
+          "beforeUsedBytes": 328583806.0,
+          "activeUsedBytes": 329694012.0
+        },
+        {
+          "quality": "potato",
+          "mode": "volcano-event-ash",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 116.68612670898438,
+          "activeMs": 114.512451171875,
+          "beforeDrawCalls": 1144.0,
+          "activeDrawCalls": 1149.0,
+          "beforeUsedBytes": 327851270.0,
+          "activeUsedBytes": 328988892.0
+        }
+      ]
+    },
+    {
+      "arena": "volcano",
+      "label": "Vulcão · Nascente Invertida",
+      "source": "live-volcano-report.json",
+      "reviews": [
+        {
+          "quality": "high",
+          "mode": "volcano-event-inversion",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 215.61903381347656,
+          "activeMs": 223.28689575195312,
+          "beforeDrawCalls": 2132.0,
+          "activeDrawCalls": 2140.0,
+          "beforeUsedBytes": 328141723.0,
+          "activeUsedBytes": 329395633.0
+        },
+        {
+          "quality": "medium",
+          "mode": "volcano-event-inversion",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 214.89227294921875,
+          "activeMs": 192.4437713623047,
+          "beforeDrawCalls": 1997.0,
+          "activeDrawCalls": 2001.0,
+          "beforeUsedBytes": 328690626.0,
+          "activeUsedBytes": 329398192.0
+        },
+        {
+          "quality": "potato",
+          "mode": "volcano-event-inversion",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 101.96868133544922,
+          "activeMs": 110.17476654052734,
+          "beforeDrawCalls": 1207.0,
+          "activeDrawCalls": 1210.0,
+          "beforeUsedBytes": 327506575.0,
+          "activeUsedBytes": 328258192.0
+        }
+      ]
+    },
+    {
+      "arena": "forest",
+      "label": "Floresta · Floração Miraculosa",
+      "source": "live-forest-report.json",
+      "reviews": [
+        {
+          "quality": "high",
+          "mode": "forest-event-bloom",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 339.55279541015625,
+          "activeMs": 337.9208679199219,
+          "beforeDrawCalls": 3186.0,
+          "activeDrawCalls": 3202.0,
+          "beforeUsedBytes": 326694736.0,
+          "activeUsedBytes": 328456950.0
+        },
+        {
+          "quality": "medium",
+          "mode": "forest-event-bloom",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 285.58245849609375,
+          "activeMs": 265.18804931640625,
+          "beforeDrawCalls": 3097.0,
+          "activeDrawCalls": 3108.0,
+          "beforeUsedBytes": 326393735.0,
+          "activeUsedBytes": 327474478.0
+        },
+        {
+          "quality": "potato",
+          "mode": "forest-event-bloom",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 149.0147247314453,
+          "activeMs": 141.1095428466797,
+          "beforeDrawCalls": 1509.0,
+          "activeDrawCalls": 1512.0,
+          "beforeUsedBytes": 325162262.0,
+          "activeUsedBytes": 327094139.0
+        }
+      ]
+    },
+    {
+      "arena": "forest",
+      "label": "Floresta · Caminhada da Mata",
+      "source": "live-forest-report.json",
+      "reviews": [
+        {
+          "quality": "high",
+          "mode": "forest-event-walking",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 372.271484375,
+          "activeMs": 382.02099609375,
+          "beforeDrawCalls": 3817.0,
+          "activeDrawCalls": 3831.0,
+          "beforeUsedBytes": 327054058.0,
+          "activeUsedBytes": 328138911.0
+        },
+        {
+          "quality": "medium",
+          "mode": "forest-event-walking",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 306.7838439941406,
+          "activeMs": 297.5228271484375,
+          "beforeDrawCalls": 3811.0,
+          "activeDrawCalls": 3823.0,
+          "beforeUsedBytes": 326740189.0,
+          "activeUsedBytes": 328793516.0
+        },
+        {
+          "quality": "potato",
+          "mode": "forest-event-walking",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 164.54534912109375,
+          "activeMs": 179.14553833007812,
+          "beforeDrawCalls": 2050.0,
+          "activeDrawCalls": 2053.0,
+          "beforeUsedBytes": 325040468.0,
+          "activeUsedBytes": 326136563.0
+        }
+      ]
+    },
+    {
+      "arena": "forest",
+      "label": "Floresta · Carnaval dos Familiares",
+      "source": "live-forest-report.json",
+      "reviews": [
+        {
+          "quality": "high",
+          "mode": "forest-event-carnival",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 382.14544677734375,
+          "activeMs": 386.1611328125,
+          "beforeDrawCalls": 5631.0,
+          "activeDrawCalls": 5655.0,
+          "beforeUsedBytes": 327289186.0,
+          "activeUsedBytes": 329534697.0
+        },
+        {
+          "quality": "medium",
+          "mode": "forest-event-carnival",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 322.4164733886719,
+          "activeMs": 301.2773742675781,
+          "beforeDrawCalls": 4740.0,
+          "activeDrawCalls": 4758.0,
+          "beforeUsedBytes": 327372422.0,
+          "activeUsedBytes": 329325596.0
+        },
+        {
+          "quality": "potato",
+          "mode": "forest-event-carnival",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 168.9924774169922,
+          "activeMs": 154.50392150878906,
+          "beforeDrawCalls": 2200.0,
+          "activeDrawCalls": 2210.0,
+          "beforeUsedBytes": 324969193.0,
+          "activeUsedBytes": 326801110.0
+        }
+      ]
+    },
+    {
+      "arena": "traps",
+      "label": "Santuário · Marcha dos Sinos Fantasmas",
+      "source": "live-traps-report.json",
+      "reviews": [
+        {
+          "quality": "high",
+          "mode": "traps-event-ghostbells",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 197.64990234375,
+          "activeMs": 207.41468811035156,
+          "beforeDrawCalls": 1728.0,
+          "activeDrawCalls": 1734.0,
+          "beforeUsedBytes": 308493375.0,
+          "activeUsedBytes": 310010341.0
+        },
+        {
+          "quality": "medium",
+          "mode": "traps-event-ghostbells",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 180.87440490722656,
+          "activeMs": 174.64785766601562,
+          "beforeDrawCalls": 1650.0,
+          "activeDrawCalls": 1656.0,
+          "beforeUsedBytes": 309311295.0,
+          "activeUsedBytes": 310876071.0
+        },
+        {
+          "quality": "potato",
+          "mode": "traps-event-ghostbells",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 102.9451904296875,
+          "activeMs": 101.46221160888672,
+          "beforeDrawCalls": 998.0,
+          "activeDrawCalls": 1004.0,
+          "beforeUsedBytes": 308093184.0,
+          "activeUsedBytes": 310231514.0
+        }
+      ]
+    },
+    {
+      "arena": "traps",
+      "label": "Santuário · Ressonância dos Oito Altares",
+      "source": "live-traps-report.json",
+      "reviews": [
+        {
+          "quality": "high",
+          "mode": "traps-event-resonance",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 198.6658935546875,
+          "activeMs": 201.36599731445312,
+          "beforeDrawCalls": 1728.0,
+          "activeDrawCalls": 1733.0,
+          "beforeUsedBytes": 307983436.0,
+          "activeUsedBytes": 309308322.0
+        },
+        {
+          "quality": "medium",
+          "mode": "traps-event-resonance",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 181.41909790039062,
+          "activeMs": 181.146240234375,
+          "beforeDrawCalls": 1650.0,
+          "activeDrawCalls": 1653.0,
+          "beforeUsedBytes": 309426920.0,
+          "activeUsedBytes": 310338358.0
+        },
+        {
+          "quality": "potato",
+          "mode": "traps-event-resonance",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 95.66940307617188,
+          "activeMs": 100.93341827392578,
+          "beforeDrawCalls": 998.0,
+          "activeDrawCalls": 1001.0,
+          "beforeUsedBytes": 308544668.0,
+          "activeUsedBytes": 309559034.0
+        }
+      ]
+    },
+    {
+      "arena": "traps",
+      "label": "Santuário · Lua Espelhada",
+      "source": "live-traps-report.json",
+      "reviews": [
+        {
+          "quality": "high",
+          "mode": "traps-event-mirror-moon",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 196.2022247314453,
+          "activeMs": 199.52691650390625,
+          "beforeDrawCalls": 1733.0,
+          "activeDrawCalls": 1741.0,
+          "beforeUsedBytes": 307912435.0,
+          "activeUsedBytes": 309366464.0
+        },
+        {
+          "quality": "medium",
+          "mode": "traps-event-mirror-moon",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 170.0762939453125,
+          "activeMs": 167.39453125,
+          "beforeDrawCalls": 1648.0,
+          "activeDrawCalls": 1654.0,
+          "beforeUsedBytes": 308609416.0,
+          "activeUsedBytes": 310057694.0
+        },
+        {
+          "quality": "potato",
+          "mode": "traps-event-mirror-moon",
+          "frames": 8,
+          "resolution": [
+            960,
+            540
+          ],
+          "beforeMs": 106.81919860839844,
+          "activeMs": 111.28551483154297,
+          "beforeDrawCalls": 997.0,
+          "activeDrawCalls": 1002.0,
+          "beforeUsedBytes": 308350612.0,
+          "activeUsedBytes": 309754279.0
+        }
+      ]
+    }
+  ]
+}

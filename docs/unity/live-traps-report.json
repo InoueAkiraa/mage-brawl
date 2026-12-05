@@ -1,0 +1,5010 @@
+{
+  "schema": 1,
+  "native": true,
+  "arena": "traps",
+  "buildBefore": {
+    "bytes": 355901127,
+    "compression": "lz4hc",
+    "development": false,
+    "seconds": 53.994073
+  },
+  "buildAfter": {
+    "bytes": 356038316,
+    "compression": "lz4hc",
+    "development": false,
+    "seconds": 56.661466999999995
+  },
+  "sameArenaGeometry": true,
+  "geometry": [
+    {
+      "id": "island",
+      "renderers": 761,
+      "meshFilters": 760,
+      "structures": 53,
+      "terrainSectors": 120,
+      "stagedStructures": 43,
+      "libraryPlacements": 258,
+      "visualSlabs": 1255,
+      "triangles": 747171,
+      "meshVertices": 1304605,
+      "stageVertices": 971692,
+      "nonEmptySubmeshes": 2057,
+      "shadowProxyVertices": 339082,
+      "shadowProxyTriangles": 116871,
+      "shadowBatches": 120,
+      "shadowSlotsAvoided": 379,
+      "terrainFingerprint": "789b4bff4b3783f8"
+    },
+    {
+      "id": "glacier",
+      "renderers": 346,
+      "meshFilters": 344,
+      "structures": 15,
+      "terrainSectors": 76,
+      "stagedStructures": 12,
+      "libraryPlacements": 33,
+      "visualSlabs": 377,
+      "triangles": 417773,
+      "meshVertices": 591717,
+      "stageVertices": 281444,
+      "nonEmptySubmeshes": 1327,
+      "shadowProxyVertices": 0,
+      "shadowProxyTriangles": 0,
+      "shadowBatches": 0,
+      "shadowSlotsAvoided": 0,
+      "terrainFingerprint": "add5c2037d0e691b"
+    },
+    {
+      "id": "volcano",
+      "renderers": 375,
+      "meshFilters": 333,
+      "structures": 23,
+      "terrainSectors": 60,
+      "stagedStructures": 21,
+      "libraryPlacements": 118,
+      "visualSlabs": 1028,
+      "triangles": 470766,
+      "meshVertices": 604794,
+      "stageVertices": 434422,
+      "nonEmptySubmeshes": 1036,
+      "shadowProxyVertices": 119739,
+      "shadowProxyTriangles": 41637,
+      "shadowBatches": 60,
+      "shadowSlotsAvoided": 240,
+      "terrainFingerprint": "0e476c22cda76886"
+    },
+    {
+      "id": "sky",
+      "renderers": 550,
+      "meshFilters": 546,
+      "structures": 29,
+      "terrainSectors": 76,
+      "stagedStructures": 29,
+      "libraryPlacements": 140,
+      "visualSlabs": 262,
+      "triangles": 507535,
+      "meshVertices": 873140,
+      "stageVertices": 245886,
+      "nonEmptySubmeshes": 2074,
+      "shadowProxyVertices": 89519,
+      "shadowProxyTriangles": 30457,
+      "shadowBatches": 76,
+      "shadowSlotsAvoided": 478,
+      "terrainFingerprint": "f2407a1346412d81"
+    },
+    {
+      "id": "forest",
+      "renderers": 1092,
+      "meshFilters": 1092,
+      "structures": 98,
+      "terrainSectors": 170,
+      "stagedStructures": 89,
+      "libraryPlacements": 387,
+      "visualSlabs": 2217,
+      "triangles": 1298166,
+      "meshVertices": 1646818,
+      "stageVertices": 406339,
+      "nonEmptySubmeshes": 1921,
+      "shadowProxyVertices": 40168,
+      "shadowProxyTriangles": 13756,
+      "shadowBatches": 36,
+      "shadowSlotsAvoided": 129,
+      "terrainFingerprint": "5153f69e54d708ca"
+    },
+    {
+      "id": "traps",
+      "renderers": 422,
+      "meshFilters": 362,
+      "structures": 27,
+      "terrainSectors": 87,
+      "stagedStructures": 17,
+      "libraryPlacements": 57,
+      "visualSlabs": 1928,
+      "triangles": 353478,
+      "meshVertices": 675211,
+      "stageVertices": 918654,
+      "nonEmptySubmeshes": 1190,
+      "shadowProxyVertices": 307893,
+      "shadowProxyTriangles": 106781,
+      "shadowBatches": 87,
+      "shadowSlotsAvoided": 370,
+      "terrainFingerprint": "4db22a4fd96a297a"
+    }
+  ],
+  "tests": {
+    "editmode": {
+      "total": 19,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0
+    },
+    "playmode": {
+      "total": 44,
+      "passed": 44,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "reviews": [
+    {
+      "mode": "traps-event-ghostbells",
+      "arena": "traps",
+      "eventId": "sanctuary_ghostbells",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "screenshot": "high/traps-traps-event-ghostbells.png",
+      "quality": "high",
+      "width": 960,
+      "height": 540,
+      "frames": 8,
+      "matchSeed": 401,
+      "collidersBefore": 126,
+      "collidersAfter": 126,
+      "medianMs": 207.41468811035156,
+      "p90Ms": 237.5655975341797,
+      "p99Ms": 237.5655975341797,
+      "baselineMs": 197.64990234375,
+      "restored": true,
+      "phases": [
+        {
+          "phase": "before",
+          "screenshot": "high/traps-traps-event-ghostbells-before.png",
+          "elapsed": 0.0,
+          "intensity": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 0,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "warning",
+          "screenshot": "high/traps-traps-event-ghostbells-warning.png",
+          "elapsed": 3.2680001258850098,
+          "intensity": 0.23667199909687042,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 12,
+          "uniqueTriangles": 8208,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "active",
+          "screenshot": "high/traps-traps-event-ghostbells.png",
+          "elapsed": 10.75333309173584,
+          "intensity": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 12,
+          "uniqueTriangles": 8208,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "wide",
+          "screenshot": "high/traps-traps-event-ghostbells-wide.png",
+          "elapsed": 10.75333309173584,
+          "intensity": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 12,
+          "uniqueTriangles": 8208,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "recovery",
+          "screenshot": "high/traps-traps-event-ghostbells-recovery.png",
+          "elapsed": 20.0,
+          "intensity": 0.42524999380111694,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 12,
+          "uniqueTriangles": 8208,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "after",
+          "screenshot": "high/traps-traps-event-ghostbells-after.png",
+          "elapsed": 0.0,
+          "intensity": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 0,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "beforePerformance": {
+        "quality": "high",
+        "renderScale": 1.0,
+        "msaa": 2,
+        "shadowResolution": 2048,
+        "shadowCascades": 3,
+        "additionalLights": 8,
+        "mipLimit": 0,
+        "eligibleDetails": 27,
+        "culledDetails": 0,
+        "ambientEmitters": 20,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 64.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 54,
+        "movingSectors": 0,
+        "shadowBatches": 87,
+        "shadowSlotsAvoided": 370,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 87,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2742.1834952358276,
+        "arenaSetupMs": 25.5152,
+        "matchSetupMs": 38.2224,
+        "visualBudgetSetupMs": 0.0030999999999998806,
+        "totalAllocatedBytes": 301589589,
+        "totalReservedBytes": 455503872,
+        "monoUsedBytes": 6897664,
+        "monoHeapBytes": 8007680,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 196905099.0,
+            "p90": 218466517.0,
+            "peak": 218466517.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1728.0,
+            "p90": 1728.0,
+            "peak": 1728.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 115.0,
+            "p90": 115.0,
+            "peak": 115.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1728.0,
+            "p90": 1728.0,
+            "peak": 1728.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 593868.0,
+            "p90": 593888.0,
+            "peak": 593888.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1064753.0,
+            "p90": 1064793.0,
+            "peak": 1064793.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 420.0,
+            "p90": 420.0,
+            "peak": 420.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 308493375.0,
+            "p90": 308508935.0,
+            "peak": 308508935.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 463511552.0,
+            "p90": 463511552.0,
+            "peak": 463511552.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 40486244.0,
+            "p90": 40486244.0,
+            "peak": 40486244.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 197.651468,
+            "p90": 212.268662,
+            "peak": 212.268662
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "performance": {
+        "quality": "high",
+        "renderScale": 1.0,
+        "msaa": 2,
+        "shadowResolution": 2048,
+        "shadowCascades": 3,
+        "additionalLights": 8,
+        "mipLimit": 0,
+        "eligibleDetails": 27,
+        "culledDetails": 0,
+        "ambientEmitters": 20,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 64.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 54,
+        "movingSectors": 0,
+        "shadowBatches": 87,
+        "shadowSlotsAvoided": 370,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 87,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2742.1834952358276,
+        "arenaSetupMs": 25.5152,
+        "matchSetupMs": 38.2224,
+        "visualBudgetSetupMs": 0.0030999999999998806,
+        "totalAllocatedBytes": 302588037,
+        "totalReservedBytes": 472281088,
+        "monoUsedBytes": 7430144,
+        "monoHeapBytes": 10977280,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 201441364.0,
+            "p90": 237562060.0,
+            "peak": 237562060.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1734.0,
+            "p90": 1734.0,
+            "peak": 1734.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 121.0,
+            "p90": 121.0,
+            "peak": 121.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1734.0,
+            "p90": 1734.0,
+            "peak": 1734.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 616260.0,
+            "p90": 616276.0,
+            "peak": 616276.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1078755.0,
+            "p90": 1078787.0,
+            "peak": 1078787.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 420.0,
+            "p90": 420.0,
+            "peak": 420.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 310010341.0,
+            "p90": 310298005.0,
+            "peak": 310298005.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 483258368.0,
+            "p90": 483258368.0,
+            "peak": 483258368.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 34265444.0,
+            "p90": 34265444.0,
+            "peak": 34265444.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 215.896356,
+            "p90": 239.513397,
+            "peak": 239.513397
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "inspectionStarted": false,
+      "inspectionDisplacement": 0.0,
+      "inspectionScreenshot": "",
+      "artifactScreenshots": []
+    },
+    {
+      "mode": "traps-event-ghostbells",
+      "arena": "traps",
+      "eventId": "sanctuary_ghostbells",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "screenshot": "medium/traps-traps-event-ghostbells.png",
+      "quality": "medium",
+      "width": 960,
+      "height": 540,
+      "frames": 8,
+      "matchSeed": 401,
+      "collidersBefore": 126,
+      "collidersAfter": 126,
+      "medianMs": 174.64785766601562,
+      "p90Ms": 219.6366729736328,
+      "p99Ms": 219.6366729736328,
+      "baselineMs": 180.87440490722656,
+      "restored": true,
+      "phases": [
+        {
+          "phase": "before",
+          "screenshot": "medium/traps-traps-event-ghostbells-before.png",
+          "elapsed": 0.0,
+          "intensity": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 0,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "warning",
+          "screenshot": "medium/traps-traps-event-ghostbells-warning.png",
+          "elapsed": 3.2680001258850098,
+          "intensity": 0.23667199909687042,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 9,
+          "uniqueTriangles": 8208,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "active",
+          "screenshot": "medium/traps-traps-event-ghostbells.png",
+          "elapsed": 10.75333309173584,
+          "intensity": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 9,
+          "uniqueTriangles": 8208,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "wide",
+          "screenshot": "medium/traps-traps-event-ghostbells-wide.png",
+          "elapsed": 10.75333309173584,
+          "intensity": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 9,
+          "uniqueTriangles": 8208,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "recovery",
+          "screenshot": "medium/traps-traps-event-ghostbells-recovery.png",
+          "elapsed": 20.0,
+          "intensity": 0.42524999380111694,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 9,
+          "uniqueTriangles": 8208,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "after",
+          "screenshot": "medium/traps-traps-event-ghostbells-after.png",
+          "elapsed": 0.0,
+          "intensity": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 0,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "beforePerformance": {
+        "quality": "medium",
+        "renderScale": 0.8299999833106995,
+        "msaa": 2,
+        "shadowResolution": 1024,
+        "shadowCascades": 2,
+        "additionalLights": 4,
+        "mipLimit": 1,
+        "eligibleDetails": 27,
+        "culledDetails": 0,
+        "ambientEmitters": 20,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 44.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 54,
+        "movingSectors": 0,
+        "shadowBatches": 87,
+        "shadowSlotsAvoided": 370,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 87,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2904.8958646145124,
+        "arenaSetupMs": 22.9542,
+        "matchSetupMs": 35.0689,
+        "visualBudgetSetupMs": 0.027699999999999392,
+        "totalAllocatedBytes": 302401247,
+        "totalReservedBytes": 471232512,
+        "monoUsedBytes": 6918144,
+        "monoHeapBytes": 8036352,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 180936356.0,
+            "p90": 198474773.0,
+            "peak": 198474773.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1650.0,
+            "p90": 1650.0,
+            "peak": 1650.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 111.0,
+            "p90": 111.0,
+            "peak": 111.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1649.0,
+            "p90": 1650.0,
+            "peak": 1650.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 565222.0,
+            "p90": 565240.0,
+            "peak": 565240.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1015918.0,
+            "p90": 1015954.0,
+            "peak": 1015954.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 342.0,
+            "p90": 342.0,
+            "peak": 342.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 309311295.0,
+            "p90": 309492022.0,
+            "peak": 309492022.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 479268864.0,
+            "p90": 479268864.0,
+            "peak": 479268864.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 23169732.0,
+            "p90": 23169732.0,
+            "peak": 23169732.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 184.211996,
+            "p90": 229.040149,
+            "peak": 229.040149
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "performance": {
+        "quality": "medium",
+        "renderScale": 0.8299999833106995,
+        "msaa": 2,
+        "shadowResolution": 1024,
+        "shadowCascades": 2,
+        "additionalLights": 4,
+        "mipLimit": 1,
+        "eligibleDetails": 27,
+        "culledDetails": 0,
+        "ambientEmitters": 20,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 44.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 54,
+        "movingSectors": 0,
+        "shadowBatches": 87,
+        "shadowSlotsAvoided": 370,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 87,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2904.8958646145124,
+        "arenaSetupMs": 22.9542,
+        "matchSetupMs": 35.0689,
+        "visualBudgetSetupMs": 0.027699999999999392,
+        "totalAllocatedBytes": 303388422,
+        "totalReservedBytes": 488009728,
+        "monoUsedBytes": 7499776,
+        "monoHeapBytes": 11018240,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 174641211.0,
+            "p90": 219631355.0,
+            "peak": 219631355.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1656.0,
+            "p90": 1656.0,
+            "peak": 1656.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 117.0,
+            "p90": 117.0,
+            "peak": 117.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1655.0,
+            "p90": 1656.0,
+            "peak": 1656.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 587582.0,
+            "p90": 587592.0,
+            "peak": 587592.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1029856.0,
+            "p90": 1029876.0,
+            "peak": 1029876.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 342.0,
+            "p90": 342.0,
+            "peak": 342.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 310876071.0,
+            "p90": 310906756.0,
+            "peak": 310906756.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 499027968.0,
+            "p90": 499027968.0,
+            "peak": 499027968.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 18890436.0,
+            "p90": 18890436.0,
+            "peak": 18890436.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 168.280798,
+            "p90": 219.637884,
+            "peak": 219.637884
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "inspectionStarted": false,
+      "inspectionDisplacement": 0.0,
+      "inspectionScreenshot": "",
+      "artifactScreenshots": []
+    },
+    {
+      "mode": "traps-event-ghostbells",
+      "arena": "traps",
+      "eventId": "sanctuary_ghostbells",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "screenshot": "potato/traps-traps-event-ghostbells.png",
+      "quality": "potato",
+      "width": 960,
+      "height": 540,
+      "frames": 8,
+      "matchSeed": 401,
+      "collidersBefore": 126,
+      "collidersAfter": 126,
+      "medianMs": 101.46221160888672,
+      "p90Ms": 116.97692108154297,
+      "p99Ms": 116.97692108154297,
+      "baselineMs": 102.9451904296875,
+      "restored": true,
+      "phases": [
+        {
+          "phase": "before",
+          "screenshot": "potato/traps-traps-event-ghostbells-before.png",
+          "elapsed": 0.0,
+          "intensity": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 0,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "warning",
+          "screenshot": "potato/traps-traps-event-ghostbells-warning.png",
+          "elapsed": 3.2680001258850098,
+          "intensity": 0.23667199909687042,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 6,
+          "uniqueTriangles": 8208,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "active",
+          "screenshot": "potato/traps-traps-event-ghostbells.png",
+          "elapsed": 10.75333309173584,
+          "intensity": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 6,
+          "uniqueTriangles": 8208,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "wide",
+          "screenshot": "potato/traps-traps-event-ghostbells-wide.png",
+          "elapsed": 10.75333309173584,
+          "intensity": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 6,
+          "uniqueTriangles": 8208,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "recovery",
+          "screenshot": "potato/traps-traps-event-ghostbells-recovery.png",
+          "elapsed": 20.0,
+          "intensity": 0.42524999380111694,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 6,
+          "uniqueTriangles": 8208,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "after",
+          "screenshot": "potato/traps-traps-event-ghostbells-after.png",
+          "elapsed": 0.0,
+          "intensity": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 0,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "beforePerformance": {
+        "quality": "potato",
+        "renderScale": 0.6499999761581421,
+        "msaa": 1,
+        "shadowResolution": 512,
+        "shadowCascades": 1,
+        "additionalLights": 2,
+        "mipLimit": 2,
+        "eligibleDetails": 27,
+        "culledDetails": 1,
+        "ambientEmitters": 20,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 24.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 54,
+        "movingSectors": 0,
+        "shadowBatches": 87,
+        "shadowSlotsAvoided": 370,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 87,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2773.0954782403624,
+        "arenaSetupMs": 18.3931,
+        "matchSetupMs": 59.6843,
+        "visualBudgetSetupMs": 0.015799999999998704,
+        "totalAllocatedBytes": 301449830,
+        "totalReservedBytes": 454455296,
+        "monoUsedBytes": 6623232,
+        "monoHeapBytes": 8007680,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 102030384.0,
+            "p90": 109615021.0,
+            "peak": 109615021.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 998.0,
+            "p90": 998.0,
+            "peak": 998.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 83.0,
+            "p90": 83.0,
+            "peak": 83.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 998.0,
+            "p90": 998.0,
+            "peak": 998.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 342271.0,
+            "p90": 342285.0,
+            "peak": 342285.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 599394.0,
+            "p90": 599422.0,
+            "peak": 599422.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 301.0,
+            "p90": 301.0,
+            "peak": 301.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 308093184.0,
+            "p90": 308100597.0,
+            "peak": 308100597.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 462462976.0,
+            "p90": 462462976.0,
+            "peak": 462462976.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 10827596.0,
+            "p90": 10827596.0,
+            "peak": 10827596.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 103.592807,
+            "p90": 115.120638,
+            "peak": 115.120638
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "performance": {
+        "quality": "potato",
+        "renderScale": 0.6499999761581421,
+        "msaa": 1,
+        "shadowResolution": 512,
+        "shadowCascades": 1,
+        "additionalLights": 2,
+        "mipLimit": 2,
+        "eligibleDetails": 27,
+        "culledDetails": 1,
+        "ambientEmitters": 20,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 24.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 54,
+        "movingSectors": 0,
+        "shadowBatches": 87,
+        "shadowSlotsAvoided": 370,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 87,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2773.0954782403624,
+        "arenaSetupMs": 18.3931,
+        "matchSetupMs": 59.6843,
+        "visualBudgetSetupMs": 0.015799999999998704,
+        "totalAllocatedBytes": 302461419,
+        "totalReservedBytes": 471232512,
+        "monoUsedBytes": 7790592,
+        "monoHeapBytes": 8007680,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 101455700.0,
+            "p90": 116970077.0,
+            "peak": 116970077.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1004.0,
+            "p90": 1004.0,
+            "peak": 1004.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 89.0,
+            "p90": 89.0,
+            "peak": 89.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1003.0,
+            "p90": 1004.0,
+            "peak": 1004.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 364585.0,
+            "p90": 364601.0,
+            "peak": 364601.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 613240.0,
+            "p90": 613272.0,
+            "peak": 613272.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 301.0,
+            "p90": 301.0,
+            "peak": 301.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 310231514.0,
+            "p90": 310249134.0,
+            "peak": 310249134.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 479240192.0,
+            "p90": 479240192.0,
+            "peak": 479240192.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 7338796.0,
+            "p90": 7338796.0,
+            "peak": 7338796.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 104.329272,
+            "p90": 116.976357,
+            "peak": 116.976357
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "inspectionStarted": false,
+      "inspectionDisplacement": 0.0,
+      "inspectionScreenshot": "",
+      "artifactScreenshots": []
+    },
+    {
+      "mode": "traps-event-resonance",
+      "arena": "traps",
+      "eventId": "sanctuary_resonance",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "screenshot": "high/traps-traps-event-resonance.png",
+      "quality": "high",
+      "width": 960,
+      "height": 540,
+      "frames": 8,
+      "matchSeed": 401,
+      "collidersBefore": 126,
+      "collidersAfter": 126,
+      "medianMs": 201.36599731445312,
+      "p90Ms": 253.23712158203125,
+      "p99Ms": 253.23712158203125,
+      "baselineMs": 198.6658935546875,
+      "restored": true,
+      "phases": [
+        {
+          "phase": "before",
+          "screenshot": "high/traps-traps-event-resonance-before.png",
+          "elapsed": 0.0,
+          "intensity": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 0,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "warning",
+          "screenshot": "high/traps-traps-event-resonance-warning.png",
+          "elapsed": 3.2680001258850098,
+          "intensity": 0.23667199909687042,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 16,
+          "uniqueTriangles": 1456,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "active",
+          "screenshot": "high/traps-traps-event-resonance.png",
+          "elapsed": 10.273332595825195,
+          "intensity": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 16,
+          "uniqueTriangles": 1456,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "wide",
+          "screenshot": "high/traps-traps-event-resonance-wide.png",
+          "elapsed": 10.273332595825195,
+          "intensity": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 16,
+          "uniqueTriangles": 1456,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "recovery",
+          "screenshot": "high/traps-traps-event-resonance-recovery.png",
+          "elapsed": 19.0,
+          "intensity": 0.42524999380111694,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 16,
+          "uniqueTriangles": 1456,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "after",
+          "screenshot": "high/traps-traps-event-resonance-after.png",
+          "elapsed": 0.0,
+          "intensity": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 0,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "beforePerformance": {
+        "quality": "high",
+        "renderScale": 1.0,
+        "msaa": 2,
+        "shadowResolution": 2048,
+        "shadowCascades": 3,
+        "additionalLights": 8,
+        "mipLimit": 0,
+        "eligibleDetails": 27,
+        "culledDetails": 0,
+        "ambientEmitters": 20,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 64.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 54,
+        "movingSectors": 0,
+        "shadowBatches": 87,
+        "shadowSlotsAvoided": 370,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 87,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2754.3832390272105,
+        "arenaSetupMs": 21.067500000000003,
+        "matchSetupMs": 34.8803,
+        "visualBudgetSetupMs": 0.0022999999999981924,
+        "totalAllocatedBytes": 301496292,
+        "totalReservedBytes": 451309568,
+        "monoUsedBytes": 6488064,
+        "monoHeapBytes": 8036352,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 194501254.0,
+            "p90": 208999271.0,
+            "peak": 208999271.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1728.0,
+            "p90": 1728.0,
+            "peak": 1728.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 115.0,
+            "p90": 115.0,
+            "peak": 115.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1728.0,
+            "p90": 1728.0,
+            "peak": 1728.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 593852.0,
+            "p90": 593906.0,
+            "peak": 593906.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1064721.0,
+            "p90": 1064829.0,
+            "peak": 1064829.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 420.0,
+            "p90": 420.0,
+            "peak": 420.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 307983436.0,
+            "p90": 308016511.0,
+            "peak": 308016511.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 459345920.0,
+            "p90": 459345920.0,
+            "peak": 459345920.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 40486244.0,
+            "p90": 40486244.0,
+            "peak": 40486244.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 198.84292,
+            "p90": 209.809536,
+            "peak": 209.809536
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "performance": {
+        "quality": "high",
+        "renderScale": 1.0,
+        "msaa": 2,
+        "shadowResolution": 2048,
+        "shadowCascades": 3,
+        "additionalLights": 8,
+        "mipLimit": 0,
+        "eligibleDetails": 27,
+        "culledDetails": 0,
+        "ambientEmitters": 20,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 64.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 54,
+        "movingSectors": 0,
+        "shadowBatches": 87,
+        "shadowSlotsAvoided": 370,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 87,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2754.3832390272105,
+        "arenaSetupMs": 21.067500000000003,
+        "matchSetupMs": 34.8803,
+        "visualBudgetSetupMs": 0.0022999999999981924,
+        "totalAllocatedBytes": 302344730,
+        "totalReservedBytes": 468086784,
+        "monoUsedBytes": 6975488,
+        "monoHeapBytes": 8036352,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 201360418.0,
+            "p90": 253233391.0,
+            "peak": 253233391.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1733.0,
+            "p90": 1733.0,
+            "peak": 1733.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 120.0,
+            "p90": 120.0,
+            "peak": 120.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1733.0,
+            "p90": 1733.0,
+            "peak": 1733.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 598574.0,
+            "p90": 598612.0,
+            "peak": 598612.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1069707.0,
+            "p90": 1069783.0,
+            "peak": 1069783.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 420.0,
+            "p90": 420.0,
+            "peak": 420.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 309308322.0,
+            "p90": 309317237.0,
+            "peak": 309317237.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 476123136.0,
+            "p90": 476123136.0,
+            "peak": 476123136.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 34265444.0,
+            "p90": 34265444.0,
+            "peak": 34265444.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 197.488056,
+            "p90": 233.151121,
+            "peak": 233.151121
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "inspectionStarted": false,
+      "inspectionDisplacement": 0.0,
+      "inspectionScreenshot": "",
+      "artifactScreenshots": []
+    },
+    {
+      "mode": "traps-event-resonance",
+      "arena": "traps",
+      "eventId": "sanctuary_resonance",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "screenshot": "medium/traps-traps-event-resonance.png",
+      "quality": "medium",
+      "width": 960,
+      "height": 540,
+      "frames": 8,
+      "matchSeed": 401,
+      "collidersBefore": 126,
+      "collidersAfter": 126,
+      "medianMs": 181.146240234375,
+      "p90Ms": 234.14059448242188,
+      "p99Ms": 234.14059448242188,
+      "baselineMs": 181.41909790039062,
+      "restored": true,
+      "phases": [
+        {
+          "phase": "before",
+          "screenshot": "medium/traps-traps-event-resonance-before.png",
+          "elapsed": 0.0,
+          "intensity": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 0,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "warning",
+          "screenshot": "medium/traps-traps-event-resonance-warning.png",
+          "elapsed": 3.2680001258850098,
+          "intensity": 0.23667199909687042,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 12,
+          "uniqueTriangles": 1456,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "active",
+          "screenshot": "medium/traps-traps-event-resonance.png",
+          "elapsed": 10.273332595825195,
+          "intensity": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 12,
+          "uniqueTriangles": 1456,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "wide",
+          "screenshot": "medium/traps-traps-event-resonance-wide.png",
+          "elapsed": 10.273332595825195,
+          "intensity": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 12,
+          "uniqueTriangles": 1456,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "recovery",
+          "screenshot": "medium/traps-traps-event-resonance-recovery.png",
+          "elapsed": 19.0,
+          "intensity": 0.42524999380111694,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 12,
+          "uniqueTriangles": 1456,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "after",
+          "screenshot": "medium/traps-traps-event-resonance-after.png",
+          "elapsed": 0.0,
+          "intensity": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 0,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "beforePerformance": {
+        "quality": "medium",
+        "renderScale": 0.8299999833106995,
+        "msaa": 2,
+        "shadowResolution": 1024,
+        "shadowCascades": 2,
+        "additionalLights": 4,
+        "mipLimit": 1,
+        "eligibleDetails": 27,
+        "culledDetails": 0,
+        "ambientEmitters": 20,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 44.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 54,
+        "movingSectors": 0,
+        "shadowBatches": 87,
+        "shadowSlotsAvoided": 370,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 87,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2801.890749058957,
+        "arenaSetupMs": 17.4109,
+        "matchSetupMs": 42.929100000000005,
+        "visualBudgetSetupMs": 0.029299999999999216,
+        "totalAllocatedBytes": 302528441,
+        "totalReservedBytes": 450260992,
+        "monoUsedBytes": 6893568,
+        "monoHeapBytes": 7999488,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 181416019.0,
+            "p90": 195427191.0,
+            "peak": 195427191.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1650.0,
+            "p90": 1650.0,
+            "peak": 1650.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 111.0,
+            "p90": 111.0,
+            "peak": 111.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1649.0,
+            "p90": 1650.0,
+            "peak": 1650.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 565220.0,
+            "p90": 565238.0,
+            "peak": 565238.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1015914.0,
+            "p90": 1015950.0,
+            "peak": 1015950.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 342.0,
+            "p90": 342.0,
+            "peak": 342.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 309426920.0,
+            "p90": 309439064.0,
+            "peak": 309439064.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 458260480.0,
+            "p90": 458260480.0,
+            "peak": 458260480.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 23169732.0,
+            "p90": 23169732.0,
+            "peak": 23169732.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 171.569829,
+            "p90": 260.322682,
+            "peak": 260.322682
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "performance": {
+        "quality": "medium",
+        "renderScale": 0.8299999833106995,
+        "msaa": 2,
+        "shadowResolution": 1024,
+        "shadowCascades": 2,
+        "additionalLights": 4,
+        "mipLimit": 1,
+        "eligibleDetails": 27,
+        "culledDetails": 0,
+        "ambientEmitters": 20,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 44.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 54,
+        "movingSectors": 0,
+        "shadowBatches": 87,
+        "shadowSlotsAvoided": 370,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 87,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2801.890749058957,
+        "arenaSetupMs": 17.4109,
+        "matchSetupMs": 42.929100000000005,
+        "visualBudgetSetupMs": 0.029299999999999216,
+        "totalAllocatedBytes": 303322501,
+        "totalReservedBytes": 467038208,
+        "monoUsedBytes": 7041024,
+        "monoHeapBytes": 7999488,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 181143164.0,
+            "p90": 234135405.0,
+            "peak": 234135405.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1653.0,
+            "p90": 1653.0,
+            "peak": 1653.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 114.0,
+            "p90": 114.0,
+            "peak": 114.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1652.0,
+            "p90": 1653.0,
+            "peak": 1653.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 568834.0,
+            "p90": 568850.0,
+            "peak": 568850.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1019980.0,
+            "p90": 1020012.0,
+            "peak": 1020012.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 342.0,
+            "p90": 342.0,
+            "peak": 342.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 310338358.0,
+            "p90": 310359525.0,
+            "peak": 310359525.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 475037696.0,
+            "p90": 475037696.0,
+            "peak": 475037696.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 18890436.0,
+            "p90": 18890436.0,
+            "peak": 18890436.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 178.345474,
+            "p90": 234.13838,
+            "peak": 234.13838
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "inspectionStarted": false,
+      "inspectionDisplacement": 0.0,
+      "inspectionScreenshot": "",
+      "artifactScreenshots": []
+    },
+    {
+      "mode": "traps-event-resonance",
+      "arena": "traps",
+      "eventId": "sanctuary_resonance",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "screenshot": "potato/traps-traps-event-resonance.png",
+      "quality": "potato",
+      "width": 960,
+      "height": 540,
+      "frames": 8,
+      "matchSeed": 401,
+      "collidersBefore": 126,
+      "collidersAfter": 126,
+      "medianMs": 100.93341827392578,
+      "p90Ms": 131.06735229492188,
+      "p99Ms": 131.06735229492188,
+      "baselineMs": 95.66940307617188,
+      "restored": true,
+      "phases": [
+        {
+          "phase": "before",
+          "screenshot": "potato/traps-traps-event-resonance-before.png",
+          "elapsed": 0.0,
+          "intensity": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 0,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "warning",
+          "screenshot": "potato/traps-traps-event-resonance-warning.png",
+          "elapsed": 3.2680001258850098,
+          "intensity": 0.23667199909687042,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 8,
+          "uniqueTriangles": 1456,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "active",
+          "screenshot": "potato/traps-traps-event-resonance.png",
+          "elapsed": 10.273333549499512,
+          "intensity": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 8,
+          "uniqueTriangles": 1456,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "wide",
+          "screenshot": "potato/traps-traps-event-resonance-wide.png",
+          "elapsed": 10.273333549499512,
+          "intensity": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 8,
+          "uniqueTriangles": 1456,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "recovery",
+          "screenshot": "potato/traps-traps-event-resonance-recovery.png",
+          "elapsed": 19.0,
+          "intensity": 0.42524999380111694,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 8,
+          "uniqueTriangles": 1456,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "after",
+          "screenshot": "potato/traps-traps-event-resonance-after.png",
+          "elapsed": 0.0,
+          "intensity": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 0,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "beforePerformance": {
+        "quality": "potato",
+        "renderScale": 0.6499999761581421,
+        "msaa": 1,
+        "shadowResolution": 512,
+        "shadowCascades": 1,
+        "additionalLights": 2,
+        "mipLimit": 2,
+        "eligibleDetails": 27,
+        "culledDetails": 1,
+        "ambientEmitters": 20,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 24.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 54,
+        "movingSectors": 0,
+        "shadowBatches": 87,
+        "shadowSlotsAvoided": 370,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 87,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2793.024460650794,
+        "arenaSetupMs": 18.132,
+        "matchSetupMs": 55.2224,
+        "visualBudgetSetupMs": 0.01529999999999987,
+        "totalAllocatedBytes": 301690964,
+        "totalReservedBytes": 453406720,
+        "monoUsedBytes": 6897664,
+        "monoHeapBytes": 8036352,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 94932771.0,
+            "p90": 108783535.0,
+            "peak": 108783535.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 998.0,
+            "p90": 998.0,
+            "peak": 998.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 83.0,
+            "p90": 83.0,
+            "peak": 83.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 997.0,
+            "p90": 998.0,
+            "peak": 998.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 342285.0,
+            "p90": 342301.0,
+            "peak": 342301.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 599422.0,
+            "p90": 599454.0,
+            "peak": 599454.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 301.0,
+            "p90": 301.0,
+            "peak": 301.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 308544668.0,
+            "p90": 308586021.0,
+            "peak": 308586021.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 461443072.0,
+            "p90": 461443072.0,
+            "peak": 461443072.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 10827596.0,
+            "p90": 10827596.0,
+            "peak": 10827596.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 95.669637,
+            "p90": 103.754468,
+            "peak": 103.754468
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "performance": {
+        "quality": "potato",
+        "renderScale": 0.6499999761581421,
+        "msaa": 1,
+        "shadowResolution": 512,
+        "shadowCascades": 1,
+        "additionalLights": 2,
+        "mipLimit": 2,
+        "eligibleDetails": 27,
+        "culledDetails": 1,
+        "ambientEmitters": 20,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 24.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 54,
+        "movingSectors": 0,
+        "shadowBatches": 87,
+        "shadowSlotsAvoided": 370,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 87,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2793.024460650794,
+        "arenaSetupMs": 18.132,
+        "matchSetupMs": 55.2224,
+        "visualBudgetSetupMs": 0.01529999999999987,
+        "totalAllocatedBytes": 302455939,
+        "totalReservedBytes": 470183936,
+        "monoUsedBytes": 7110656,
+        "monoHeapBytes": 8036352,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 98139308.0,
+            "p90": 131059671.0,
+            "peak": 131059671.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1001.0,
+            "p90": 1001.0,
+            "peak": 1001.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 86.0,
+            "p90": 86.0,
+            "peak": 86.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1001.0,
+            "p90": 1001.0,
+            "peak": 1001.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 345857.0,
+            "p90": 345871.0,
+            "peak": 345871.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 603404.0,
+            "p90": 603432.0,
+            "peak": 603432.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 301.0,
+            "p90": 301.0,
+            "peak": 301.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 309559034.0,
+            "p90": 309567766.0,
+            "peak": 309567766.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 478220288.0,
+            "p90": 478220288.0,
+            "peak": 478220288.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 7338796.0,
+            "p90": 7338796.0,
+            "peak": 7338796.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 102.743024,
+            "p90": 113.848106,
+            "peak": 113.848106
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "inspectionStarted": false,
+      "inspectionDisplacement": 0.0,
+      "inspectionScreenshot": "",
+      "artifactScreenshots": []
+    },
+    {
+      "mode": "traps-event-mirror-moon",
+      "arena": "traps",
+      "eventId": "sanctuary_mirror_moon",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "screenshot": "high/traps-traps-event-mirror-moon.png",
+      "quality": "high",
+      "width": 960,
+      "height": 540,
+      "frames": 8,
+      "matchSeed": 401,
+      "collidersBefore": 126,
+      "collidersAfter": 126,
+      "medianMs": 199.52691650390625,
+      "p90Ms": 248.0401611328125,
+      "p99Ms": 248.0401611328125,
+      "baselineMs": 196.2022247314453,
+      "restored": true,
+      "phases": [
+        {
+          "phase": "before",
+          "screenshot": "high/traps-traps-event-mirror-moon-before.png",
+          "elapsed": 0.0,
+          "intensity": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 0,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "warning",
+          "screenshot": "high/traps-traps-event-mirror-moon-warning.png",
+          "elapsed": 3.43999981880188,
+          "intensity": 0.23667199909687042,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 8,
+          "uniqueTriangles": 6624,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "active",
+          "screenshot": "high/traps-traps-event-mirror-moon.png",
+          "elapsed": 10.953333854675293,
+          "intensity": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 8,
+          "uniqueTriangles": 6624,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "wide",
+          "screenshot": "high/traps-traps-event-mirror-moon-wide.png",
+          "elapsed": 10.953333854675293,
+          "intensity": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 8,
+          "uniqueTriangles": 6624,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "recovery",
+          "screenshot": "high/traps-traps-event-mirror-moon-recovery.png",
+          "elapsed": 20.200000762939453,
+          "intensity": 0.42524969577789307,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 8,
+          "uniqueTriangles": 6624,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "after",
+          "screenshot": "high/traps-traps-event-mirror-moon-after.png",
+          "elapsed": 0.0,
+          "intensity": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 0,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "beforePerformance": {
+        "quality": "high",
+        "renderScale": 1.0,
+        "msaa": 2,
+        "shadowResolution": 2048,
+        "shadowCascades": 3,
+        "additionalLights": 8,
+        "mipLimit": 0,
+        "eligibleDetails": 27,
+        "culledDetails": 0,
+        "ambientEmitters": 20,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 64.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 54,
+        "movingSectors": 0,
+        "shadowBatches": 87,
+        "shadowSlotsAvoided": 370,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 87,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2739.5350764807254,
+        "arenaSetupMs": 20.113300000000002,
+        "matchSetupMs": 39.1241,
+        "visualBudgetSetupMs": 0.002300000000001745,
+        "totalAllocatedBytes": 301234993,
+        "totalReservedBytes": 453406720,
+        "monoUsedBytes": 6668288,
+        "monoHeapBytes": 8036352,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 196050398.0,
+            "p90": 207089301.0,
+            "peak": 207089301.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1733.0,
+            "p90": 1733.0,
+            "peak": 1733.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 115.0,
+            "p90": 115.0,
+            "peak": 115.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1733.0,
+            "p90": 1733.0,
+            "peak": 1733.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 594278.0,
+            "p90": 594292.0,
+            "peak": 594292.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1065601.0,
+            "p90": 1065629.0,
+            "peak": 1065629.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 427.0,
+            "p90": 427.0,
+            "peak": 427.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 307912435.0,
+            "p90": 307924795.0,
+            "peak": 307924795.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 461443072.0,
+            "p90": 461443072.0,
+            "peak": 461443072.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 40486244.0,
+            "p90": 40486244.0,
+            "peak": 40486244.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 204.719357,
+            "p90": 224.476964,
+            "peak": 224.476964
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "performance": {
+        "quality": "high",
+        "renderScale": 1.0,
+        "msaa": 2,
+        "shadowResolution": 2048,
+        "shadowCascades": 3,
+        "additionalLights": 8,
+        "mipLimit": 0,
+        "eligibleDetails": 27,
+        "culledDetails": 0,
+        "ambientEmitters": 20,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 64.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 54,
+        "movingSectors": 0,
+        "shadowBatches": 87,
+        "shadowSlotsAvoided": 370,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 87,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2739.5350764807254,
+        "arenaSetupMs": 20.113300000000002,
+        "matchSetupMs": 39.1241,
+        "visualBudgetSetupMs": 0.002300000000001745,
+        "totalAllocatedBytes": 302176569,
+        "totalReservedBytes": 470183936,
+        "monoUsedBytes": 7204864,
+        "monoHeapBytes": 8036352,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 195353012.0,
+            "p90": 248033500.0,
+            "peak": 248033500.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1741.0,
+            "p90": 1741.0,
+            "peak": 1741.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 123.0,
+            "p90": 123.0,
+            "peak": 123.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1741.0,
+            "p90": 1741.0,
+            "peak": 1741.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 612380.0,
+            "p90": 612398.0,
+            "peak": 612398.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1077740.0,
+            "p90": 1077776.0,
+            "peak": 1077776.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 427.0,
+            "p90": 427.0,
+            "peak": 427.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 309366464.0,
+            "p90": 309382097.0,
+            "peak": 309382097.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 478220288.0,
+            "p90": 478220288.0,
+            "peak": 478220288.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 34265444.0,
+            "p90": 34265444.0,
+            "peak": 34265444.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 199.527498,
+            "p90": 248.036413,
+            "peak": 248.036413
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "inspectionStarted": false,
+      "inspectionDisplacement": 0.0,
+      "inspectionScreenshot": "",
+      "artifactScreenshots": []
+    },
+    {
+      "mode": "traps-event-mirror-moon",
+      "arena": "traps",
+      "eventId": "sanctuary_mirror_moon",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "screenshot": "medium/traps-traps-event-mirror-moon.png",
+      "quality": "medium",
+      "width": 960,
+      "height": 540,
+      "frames": 8,
+      "matchSeed": 401,
+      "collidersBefore": 126,
+      "collidersAfter": 126,
+      "medianMs": 167.39453125,
+      "p90Ms": 248.6466827392578,
+      "p99Ms": 248.6466827392578,
+      "baselineMs": 170.0762939453125,
+      "restored": true,
+      "phases": [
+        {
+          "phase": "before",
+          "screenshot": "medium/traps-traps-event-mirror-moon-before.png",
+          "elapsed": 0.0,
+          "intensity": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 0,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "warning",
+          "screenshot": "medium/traps-traps-event-mirror-moon-warning.png",
+          "elapsed": 3.440000057220459,
+          "intensity": 0.23667199909687042,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 6,
+          "uniqueTriangles": 6624,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "active",
+          "screenshot": "medium/traps-traps-event-mirror-moon.png",
+          "elapsed": 10.953332901000977,
+          "intensity": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 6,
+          "uniqueTriangles": 6624,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "wide",
+          "screenshot": "medium/traps-traps-event-mirror-moon-wide.png",
+          "elapsed": 10.953332901000977,
+          "intensity": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 6,
+          "uniqueTriangles": 6624,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "recovery",
+          "screenshot": "medium/traps-traps-event-mirror-moon-recovery.png",
+          "elapsed": 20.200000762939453,
+          "intensity": 0.42524969577789307,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 6,
+          "uniqueTriangles": 6624,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "after",
+          "screenshot": "medium/traps-traps-event-mirror-moon-after.png",
+          "elapsed": 0.0,
+          "intensity": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 0,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "beforePerformance": {
+        "quality": "medium",
+        "renderScale": 0.8299999833106995,
+        "msaa": 2,
+        "shadowResolution": 1024,
+        "shadowCascades": 2,
+        "additionalLights": 4,
+        "mipLimit": 1,
+        "eligibleDetails": 27,
+        "culledDetails": 0,
+        "ambientEmitters": 20,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 44.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 54,
+        "movingSectors": 0,
+        "shadowBatches": 87,
+        "shadowSlotsAvoided": 370,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 87,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2822.295431596372,
+        "arenaSetupMs": 21.3096,
+        "matchSetupMs": 39.4834,
+        "visualBudgetSetupMs": 0.020699999999997942,
+        "totalAllocatedBytes": 302117719,
+        "totalReservedBytes": 470183936,
+        "monoUsedBytes": 6488064,
+        "monoHeapBytes": 8036352,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 168532283.0,
+            "p90": 210313170.0,
+            "peak": 210313170.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1648.0,
+            "p90": 1648.0,
+            "peak": 1648.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 111.0,
+            "p90": 111.0,
+            "peak": 111.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1647.0,
+            "p90": 1648.0,
+            "peak": 1648.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 565030.0,
+            "p90": 565036.0,
+            "peak": 565036.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1015650.0,
+            "p90": 1015662.0,
+            "peak": 1015662.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 342.0,
+            "p90": 342.0,
+            "peak": 342.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 308609416.0,
+            "p90": 308641288.0,
+            "peak": 308641288.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 478220288.0,
+            "p90": 478220288.0,
+            "peak": 478220288.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 23169732.0,
+            "p90": 23169732.0,
+            "peak": 23169732.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 170.082247,
+            "p90": 182.959028,
+            "peak": 182.959028
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "performance": {
+        "quality": "medium",
+        "renderScale": 0.8299999833106995,
+        "msaa": 2,
+        "shadowResolution": 1024,
+        "shadowCascades": 2,
+        "additionalLights": 4,
+        "mipLimit": 1,
+        "eligibleDetails": 27,
+        "culledDetails": 0,
+        "ambientEmitters": 20,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 44.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 54,
+        "movingSectors": 0,
+        "shadowBatches": 87,
+        "shadowSlotsAvoided": 370,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 87,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2822.295431596372,
+        "arenaSetupMs": 21.3096,
+        "matchSetupMs": 39.4834,
+        "visualBudgetSetupMs": 0.020699999999997942,
+        "totalAllocatedBytes": 303081518,
+        "totalReservedBytes": 486961152,
+        "monoUsedBytes": 6979584,
+        "monoHeapBytes": 8036352,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 167389123.0,
+            "p90": 248641813.0,
+            "peak": 248641813.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1654.0,
+            "p90": 1654.0,
+            "peak": 1654.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 117.0,
+            "p90": 117.0,
+            "peak": 117.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1653.0,
+            "p90": 1654.0,
+            "peak": 1654.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 578676.0,
+            "p90": 578690.0,
+            "peak": 578690.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1025265.0,
+            "p90": 1025293.0,
+            "peak": 1025293.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 342.0,
+            "p90": 342.0,
+            "peak": 342.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 310057694.0,
+            "p90": 310396524.0,
+            "peak": 310396524.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 494997504.0,
+            "p90": 494997504.0,
+            "peak": 494997504.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 18890436.0,
+            "p90": 18890436.0,
+            "peak": 18890436.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 167.39379,
+            "p90": 217.061018,
+            "peak": 217.061018
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "inspectionStarted": false,
+      "inspectionDisplacement": 0.0,
+      "inspectionScreenshot": "",
+      "artifactScreenshots": []
+    },
+    {
+      "mode": "traps-event-mirror-moon",
+      "arena": "traps",
+      "eventId": "sanctuary_mirror_moon",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "screenshot": "potato/traps-traps-event-mirror-moon.png",
+      "quality": "potato",
+      "width": 960,
+      "height": 540,
+      "frames": 8,
+      "matchSeed": 401,
+      "collidersBefore": 126,
+      "collidersAfter": 126,
+      "medianMs": 111.28551483154297,
+      "p90Ms": 152.98141479492188,
+      "p99Ms": 152.98141479492188,
+      "baselineMs": 106.81919860839844,
+      "restored": true,
+      "phases": [
+        {
+          "phase": "before",
+          "screenshot": "potato/traps-traps-event-mirror-moon-before.png",
+          "elapsed": 0.0,
+          "intensity": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 0,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "warning",
+          "screenshot": "potato/traps-traps-event-mirror-moon-warning.png",
+          "elapsed": 3.440000057220459,
+          "intensity": 0.23667199909687042,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 5,
+          "uniqueTriangles": 6624,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "active",
+          "screenshot": "potato/traps-traps-event-mirror-moon.png",
+          "elapsed": 10.953333854675293,
+          "intensity": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 5,
+          "uniqueTriangles": 6624,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "wide",
+          "screenshot": "potato/traps-traps-event-mirror-moon-wide.png",
+          "elapsed": 10.953333854675293,
+          "intensity": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 5,
+          "uniqueTriangles": 6624,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "recovery",
+          "screenshot": "potato/traps-traps-event-mirror-moon-recovery.png",
+          "elapsed": 20.19999885559082,
+          "intensity": 0.42525041103363037,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 5,
+          "uniqueTriangles": 6624,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "after",
+          "screenshot": "potato/traps-traps-event-mirror-moon-after.png",
+          "elapsed": 0.0,
+          "intensity": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 0,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "beforePerformance": {
+        "quality": "potato",
+        "renderScale": 0.6499999761581421,
+        "msaa": 1,
+        "shadowResolution": 512,
+        "shadowCascades": 1,
+        "additionalLights": 2,
+        "mipLimit": 2,
+        "eligibleDetails": 27,
+        "culledDetails": 1,
+        "ambientEmitters": 20,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 24.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 54,
+        "movingSectors": 0,
+        "shadowBatches": 87,
+        "shadowSlotsAvoided": 370,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 87,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2938.3963403922903,
+        "arenaSetupMs": 25.3507,
+        "matchSetupMs": 70.6098,
+        "visualBudgetSetupMs": 0.019899999999999807,
+        "totalAllocatedBytes": 301773784,
+        "totalReservedBytes": 449212416,
+        "monoUsedBytes": 6459392,
+        "monoHeapBytes": 7999488,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 106813215.0,
+            "p90": 130966798.0,
+            "peak": 130966798.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 997.0,
+            "p90": 997.0,
+            "peak": 997.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 83.0,
+            "p90": 83.0,
+            "peak": 83.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 996.0,
+            "p90": 996.0,
+            "peak": 996.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 342161.0,
+            "p90": 342185.0,
+            "peak": 342185.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 599232.0,
+            "p90": 599280.0,
+            "peak": 599280.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 301.0,
+            "p90": 301.0,
+            "peak": 301.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 308350612.0,
+            "p90": 308365964.0,
+            "peak": 308365964.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 457211904.0,
+            "p90": 457211904.0,
+            "peak": 457211904.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 10827596.0,
+            "p90": 10827596.0,
+            "peak": 10827596.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 112.141718,
+            "p90": 131.777364,
+            "peak": 131.777364
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "performance": {
+        "quality": "potato",
+        "renderScale": 0.6499999761581421,
+        "msaa": 1,
+        "shadowResolution": 512,
+        "shadowCascades": 1,
+        "additionalLights": 2,
+        "mipLimit": 2,
+        "eligibleDetails": 27,
+        "culledDetails": 1,
+        "ambientEmitters": 20,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 24.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 54,
+        "movingSectors": 0,
+        "shadowBatches": 87,
+        "shadowSlotsAvoided": 370,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 87,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2938.3963403922903,
+        "arenaSetupMs": 25.3507,
+        "matchSetupMs": 70.6098,
+        "visualBudgetSetupMs": 0.019899999999999807,
+        "totalAllocatedBytes": 302799662,
+        "totalReservedBytes": 465989632,
+        "monoUsedBytes": 6963200,
+        "monoHeapBytes": 7999488,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 109135704.0,
+            "p90": 152978377.0,
+            "peak": 152978377.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1002.0,
+            "p90": 1002.0,
+            "peak": 1002.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 88.0,
+            "p90": 88.0,
+            "peak": 88.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1002.0,
+            "p90": 1002.0,
+            "peak": 1002.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 353703.0,
+            "p90": 353737.0,
+            "peak": 353737.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 607571.0,
+            "p90": 607639.0,
+            "peak": 607639.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 301.0,
+            "p90": 301.0,
+            "peak": 301.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 309754279.0,
+            "p90": 309760984.0,
+            "peak": 309760984.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 473989120.0,
+            "p90": 473989120.0,
+            "peak": 473989120.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 7338796.0,
+            "p90": 7338796.0,
+            "peak": 7338796.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 109.141092,
+            "p90": 125.839525,
+            "peak": 125.839525
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "inspectionStarted": false,
+      "inspectionDisplacement": 0.0,
+      "inspectionScreenshot": "",
+      "artifactScreenshots": []
+    }
+  ]
+}

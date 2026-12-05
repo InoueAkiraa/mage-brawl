@@ -1,0 +1,4758 @@
+{
+  "schema": 1,
+  "native": true,
+  "arena": "island",
+  "sameArenaGeometry": true,
+  "geometry": [
+    {
+      "id": "island",
+      "renderers": 761,
+      "meshFilters": 760,
+      "structures": 53,
+      "terrainSectors": 120,
+      "stagedStructures": 43,
+      "libraryPlacements": 258,
+      "visualSlabs": 1255,
+      "triangles": 747171,
+      "meshVertices": 1304605,
+      "stageVertices": 971692,
+      "nonEmptySubmeshes": 2057,
+      "shadowProxyVertices": 339082,
+      "shadowProxyTriangles": 116871,
+      "shadowBatches": 120,
+      "shadowSlotsAvoided": 379,
+      "terrainFingerprint": "789b4bff4b3783f8"
+    },
+    {
+      "id": "glacier",
+      "renderers": 346,
+      "meshFilters": 344,
+      "structures": 15,
+      "terrainSectors": 76,
+      "stagedStructures": 12,
+      "libraryPlacements": 33,
+      "visualSlabs": 377,
+      "triangles": 417773,
+      "meshVertices": 591717,
+      "stageVertices": 281444,
+      "nonEmptySubmeshes": 1327,
+      "shadowProxyVertices": 0,
+      "shadowProxyTriangles": 0,
+      "shadowBatches": 0,
+      "shadowSlotsAvoided": 0,
+      "terrainFingerprint": "add5c2037d0e691b"
+    },
+    {
+      "id": "volcano",
+      "renderers": 375,
+      "meshFilters": 333,
+      "structures": 23,
+      "terrainSectors": 60,
+      "stagedStructures": 21,
+      "libraryPlacements": 118,
+      "visualSlabs": 1028,
+      "triangles": 470766,
+      "meshVertices": 604794,
+      "stageVertices": 434422,
+      "nonEmptySubmeshes": 1036,
+      "shadowProxyVertices": 119739,
+      "shadowProxyTriangles": 41637,
+      "shadowBatches": 60,
+      "shadowSlotsAvoided": 240,
+      "terrainFingerprint": "0e476c22cda76886"
+    },
+    {
+      "id": "sky",
+      "renderers": 550,
+      "meshFilters": 546,
+      "structures": 29,
+      "terrainSectors": 76,
+      "stagedStructures": 29,
+      "libraryPlacements": 140,
+      "visualSlabs": 262,
+      "triangles": 507535,
+      "meshVertices": 873140,
+      "stageVertices": 245886,
+      "nonEmptySubmeshes": 2074,
+      "shadowProxyVertices": 89519,
+      "shadowProxyTriangles": 30457,
+      "shadowBatches": 76,
+      "shadowSlotsAvoided": 478,
+      "terrainFingerprint": "f2407a1346412d81"
+    },
+    {
+      "id": "forest",
+      "renderers": 1092,
+      "meshFilters": 1092,
+      "structures": 98,
+      "terrainSectors": 170,
+      "stagedStructures": 89,
+      "libraryPlacements": 387,
+      "visualSlabs": 2217,
+      "triangles": 1298166,
+      "meshVertices": 1646818,
+      "stageVertices": 406339,
+      "nonEmptySubmeshes": 1921,
+      "shadowProxyVertices": 40168,
+      "shadowProxyTriangles": 13756,
+      "shadowBatches": 36,
+      "shadowSlotsAvoided": 129,
+      "terrainFingerprint": "5153f69e54d708ca"
+    },
+    {
+      "id": "traps",
+      "renderers": 422,
+      "meshFilters": 362,
+      "structures": 27,
+      "terrainSectors": 87,
+      "stagedStructures": 17,
+      "libraryPlacements": 57,
+      "visualSlabs": 1928,
+      "triangles": 353478,
+      "meshVertices": 675211,
+      "stageVertices": 918654,
+      "nonEmptySubmeshes": 1190,
+      "shadowProxyVertices": 307893,
+      "shadowProxyTriangles": 106781,
+      "shadowBatches": 87,
+      "shadowSlotsAvoided": 370,
+      "terrainFingerprint": "4db22a4fd96a297a"
+    }
+  ],
+  "buildBefore": {
+    "bytes": 355901127,
+    "compression": "lz4hc",
+    "development": false,
+    "seconds": 53.994073
+  },
+  "buildAfter": {
+    "bytes": 356038316,
+    "compression": "lz4hc",
+    "development": false,
+    "seconds": 56.661466999999995
+  },
+  "tests": {
+    "editmode": {
+      "total": 19,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0
+    },
+    "playmode": {
+      "total": 44,
+      "passed": 44,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "reviews": [
+    {
+      "mode": "ritual-review-meteorfall",
+      "arena": "island",
+      "ritualId": "meteorfall",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "screenshot": "high/island-ritual-review-meteorfall.png",
+      "quality": "high",
+      "width": 960,
+      "height": 540,
+      "frames": 8,
+      "collidersBefore": 177,
+      "collidersAfter": 177,
+      "initialMarks": 8,
+      "confirmedImpacts": 8,
+      "restored": true,
+      "damagePreserved": true,
+      "sourcePreserved": true,
+      "damageHp": 572.8310546875,
+      "terrainHp": 88.74609375,
+      "actorHp": 79.86599731445312,
+      "medianMs": 355.1032409667969,
+      "p90Ms": 404.87811279296875,
+      "p99Ms": 404.87811279296875,
+      "baselineMs": 314.3470764160156,
+      "phases": [
+        {
+          "phase": "before",
+          "screenshot": "high/island-ritual-review-meteorfall-before.png",
+          "weather": "",
+          "strength": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 0,
+          "confirmed": 0,
+          "weatherObjects": 0,
+          "weatherTriangles": 0,
+          "frostSlots": 0,
+          "sky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "warning",
+          "screenshot": "high/island-ritual-review-meteorfall-warning.png",
+          "weather": "meteorfall",
+          "strength": 0.49061375856399536,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 2,
+          "marks": 8,
+          "confirmed": 0,
+          "weatherObjects": 12,
+          "weatherTriangles": 712,
+          "frostSlots": 0,
+          "sky": {
+            "x": 1.0,
+            "y": 0.49061375856399536,
+            "z": 1.403999924659729,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "approach",
+          "screenshot": "high/island-ritual-review-meteorfall-approach.png",
+          "weather": "meteorfall",
+          "strength": 0.49061375856399536,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 2,
+          "marks": 8,
+          "confirmed": 0,
+          "weatherObjects": 12,
+          "weatherTriangles": 712,
+          "frostSlots": 0,
+          "sky": {
+            "x": 1.0,
+            "y": 0.49061375856399536,
+            "z": 1.403999924659729,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "impact",
+          "screenshot": "high/island-ritual-review-meteorfall-impact.png",
+          "weather": "meteorfall",
+          "strength": 0.5628981590270996,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": true,
+          "incoming": 1,
+          "marks": 7,
+          "confirmed": 1,
+          "weatherObjects": 12,
+          "weatherTriangles": 712,
+          "frostSlots": 0,
+          "sky": {
+            "x": 1.0,
+            "y": 0.5628981590270996,
+            "z": 1.8199998140335083,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "active",
+          "screenshot": "high/island-ritual-review-meteorfall.png",
+          "weather": "meteorfall",
+          "strength": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": true,
+          "incoming": 2,
+          "marks": 5,
+          "confirmed": 3,
+          "weatherObjects": 12,
+          "weatherTriangles": 712,
+          "frostSlots": 0,
+          "sky": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 3.483332633972168,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "wide",
+          "screenshot": "high/island-ritual-review-meteorfall-wide.png",
+          "weather": "meteorfall",
+          "strength": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": true,
+          "incoming": 2,
+          "marks": 5,
+          "confirmed": 3,
+          "weatherObjects": 12,
+          "weatherTriangles": 712,
+          "frostSlots": 0,
+          "sky": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 3.483332633972168,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "recovery",
+          "screenshot": "high/island-ritual-review-meteorfall-recovery.png",
+          "weather": "meteorfall",
+          "strength": 0.43200603127479553,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": true,
+          "incoming": 0,
+          "marks": 0,
+          "confirmed": 8,
+          "weatherObjects": 12,
+          "weatherTriangles": 712,
+          "frostSlots": 0,
+          "sky": {
+            "x": 1.0,
+            "y": 0.43200603127479553,
+            "z": 11.050000190734863,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "after",
+          "screenshot": "high/island-ritual-review-meteorfall-after.png",
+          "weather": "",
+          "strength": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 0,
+          "confirmed": 8,
+          "weatherObjects": 0,
+          "weatherTriangles": 0,
+          "frostSlots": 0,
+          "sky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          }
+        }
+      ],
+      "beforePerformance": {
+        "quality": "high",
+        "renderScale": 1.0,
+        "msaa": 2,
+        "shadowResolution": 2048,
+        "shadowCascades": 3,
+        "additionalLights": 8,
+        "mipLimit": 0,
+        "eligibleDetails": 55,
+        "culledDetails": 0,
+        "ambientEmitters": 1,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 64.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 77,
+        "movingSectors": 0,
+        "shadowBatches": 120,
+        "shadowSlotsAvoided": 379,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 120,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2850.8579343764172,
+        "arenaSetupMs": 27.732200000000002,
+        "matchSetupMs": 42.989000000000004,
+        "visualBudgetSetupMs": 0.2453000000000003,
+        "totalAllocatedBytes": 333908143,
+        "totalReservedBytes": 458649600,
+        "monoUsedBytes": 6549504,
+        "monoHeapBytes": 8069120,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 308827136.0,
+            "p90": 340083174.0,
+            "peak": 340083174.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 6153.0,
+            "p90": 6153.0,
+            "peak": 6153.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 192.0,
+            "p90": 192.0,
+            "peak": 192.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 6153.0,
+            "p90": 6153.0,
+            "peak": 6153.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 2150216.0,
+            "p90": 2150232.0,
+            "peak": 2150232.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 3991656.0,
+            "p90": 3991688.0,
+            "peak": 3991688.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1828.0,
+            "p90": 1828.0,
+            "peak": 1828.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 340449279.0,
+            "p90": 341452147.0,
+            "peak": 341452147.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 466718720.0,
+            "p90": 466718720.0,
+            "peak": 466718720.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 40486244.0,
+            "p90": 40486244.0,
+            "peak": 40486244.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 318.289435,
+            "p90": 342.545349,
+            "peak": 342.545349
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "performance": {
+        "quality": "high",
+        "renderScale": 1.0,
+        "msaa": 2,
+        "shadowResolution": 2048,
+        "shadowCascades": 3,
+        "additionalLights": 8,
+        "mipLimit": 0,
+        "eligibleDetails": 55,
+        "culledDetails": 0,
+        "ambientEmitters": 1,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 64.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 77,
+        "movingSectors": 0,
+        "shadowBatches": 120,
+        "shadowSlotsAvoided": 379,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 120,
+        "floorQueries": 6,
+        "floorCandidateChecks": 24,
+        "rangeQueries": 4,
+        "rangeCandidates": 56,
+        "lobbyReadyMs": 2850.8579343764172,
+        "arenaSetupMs": 27.732200000000002,
+        "matchSetupMs": 42.989000000000004,
+        "visualBudgetSetupMs": 0.2453000000000003,
+        "totalAllocatedBytes": 335002905,
+        "totalReservedBytes": 475426816,
+        "monoUsedBytes": 6537216,
+        "monoHeapBytes": 8069120,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 348742448.0,
+            "p90": 364997938.0,
+            "peak": 364997938.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 6295.0,
+            "p90": 6847.0,
+            "peak": 6847.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 225.0,
+            "p90": 232.0,
+            "peak": 232.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 6294.0,
+            "p90": 6845.0,
+            "peak": 6845.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 2190156.0,
+            "p90": 2389224.0,
+            "peak": 2389224.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 4042615.0,
+            "p90": 4338080.0,
+            "peak": 4338080.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1828.0,
+            "p90": 2171.0,
+            "peak": 2171.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 341360840.0,
+            "p90": 342330113.0,
+            "peak": 342330113.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 483495936.0,
+            "p90": 483495936.0,
+            "peak": 483495936.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 34265444.0,
+            "p90": 34265444.0,
+            "peak": 34265444.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 355.102725,
+            "p90": 831.742529,
+            "peak": 831.742529
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      }
+    },
+    {
+      "mode": "ritual-review-meteorfall",
+      "arena": "island",
+      "ritualId": "meteorfall",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "screenshot": "medium/island-ritual-review-meteorfall.png",
+      "quality": "medium",
+      "width": 960,
+      "height": 540,
+      "frames": 8,
+      "collidersBefore": 177,
+      "collidersAfter": 177,
+      "initialMarks": 8,
+      "confirmedImpacts": 8,
+      "restored": true,
+      "damagePreserved": true,
+      "sourcePreserved": true,
+      "damageHp": 572.8310546875,
+      "terrainHp": 88.74609375,
+      "actorHp": 79.86599731445312,
+      "medianMs": 269.03875732421875,
+      "p90Ms": 341.894775390625,
+      "p99Ms": 341.894775390625,
+      "baselineMs": 298.7295837402344,
+      "phases": [
+        {
+          "phase": "before",
+          "screenshot": "medium/island-ritual-review-meteorfall-before.png",
+          "weather": "",
+          "strength": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 0,
+          "confirmed": 0,
+          "weatherObjects": 0,
+          "weatherTriangles": 0,
+          "frostSlots": 0,
+          "sky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "warning",
+          "screenshot": "medium/island-ritual-review-meteorfall-warning.png",
+          "weather": "meteorfall",
+          "strength": 0.4906136691570282,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 2,
+          "marks": 8,
+          "confirmed": 0,
+          "weatherObjects": 9,
+          "weatherTriangles": 712,
+          "frostSlots": 0,
+          "sky": {
+            "x": 1.0,
+            "y": 0.4906136691570282,
+            "z": 1.4039998054504395,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "approach",
+          "screenshot": "medium/island-ritual-review-meteorfall-approach.png",
+          "weather": "meteorfall",
+          "strength": 0.4906136691570282,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 2,
+          "marks": 8,
+          "confirmed": 0,
+          "weatherObjects": 9,
+          "weatherTriangles": 712,
+          "frostSlots": 0,
+          "sky": {
+            "x": 1.0,
+            "y": 0.4906136691570282,
+            "z": 1.4039998054504395,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "impact",
+          "screenshot": "medium/island-ritual-review-meteorfall-impact.png",
+          "weather": "meteorfall",
+          "strength": 0.5628981590270996,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": true,
+          "incoming": 1,
+          "marks": 7,
+          "confirmed": 1,
+          "weatherObjects": 9,
+          "weatherTriangles": 712,
+          "frostSlots": 0,
+          "sky": {
+            "x": 1.0,
+            "y": 0.5628981590270996,
+            "z": 1.8199999332427979,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "active",
+          "screenshot": "medium/island-ritual-review-meteorfall.png",
+          "weather": "meteorfall",
+          "strength": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": true,
+          "incoming": 2,
+          "marks": 5,
+          "confirmed": 3,
+          "weatherObjects": 9,
+          "weatherTriangles": 712,
+          "frostSlots": 0,
+          "sky": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 3.483332872390747,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "wide",
+          "screenshot": "medium/island-ritual-review-meteorfall-wide.png",
+          "weather": "meteorfall",
+          "strength": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": true,
+          "incoming": 2,
+          "marks": 5,
+          "confirmed": 3,
+          "weatherObjects": 9,
+          "weatherTriangles": 712,
+          "frostSlots": 0,
+          "sky": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 3.483332872390747,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "recovery",
+          "screenshot": "medium/island-ritual-review-meteorfall-recovery.png",
+          "weather": "meteorfall",
+          "strength": 0.43200603127479553,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": true,
+          "incoming": 0,
+          "marks": 0,
+          "confirmed": 8,
+          "weatherObjects": 9,
+          "weatherTriangles": 712,
+          "frostSlots": 0,
+          "sky": {
+            "x": 1.0,
+            "y": 0.43200603127479553,
+            "z": 11.050000190734863,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "after",
+          "screenshot": "medium/island-ritual-review-meteorfall-after.png",
+          "weather": "",
+          "strength": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 0,
+          "confirmed": 8,
+          "weatherObjects": 0,
+          "weatherTriangles": 0,
+          "frostSlots": 0,
+          "sky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          }
+        }
+      ],
+      "beforePerformance": {
+        "quality": "medium",
+        "renderScale": 0.8299999833106995,
+        "msaa": 2,
+        "shadowResolution": 1024,
+        "shadowCascades": 2,
+        "additionalLights": 4,
+        "mipLimit": 1,
+        "eligibleDetails": 55,
+        "culledDetails": 7,
+        "ambientEmitters": 1,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 44.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 77,
+        "movingSectors": 0,
+        "shadowBatches": 120,
+        "shadowSlotsAvoided": 379,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 120,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2827.9790858526076,
+        "arenaSetupMs": 33.607600000000005,
+        "matchSetupMs": 39.7113,
+        "visualBudgetSetupMs": 1.4121999999999986,
+        "totalAllocatedBytes": 334040708,
+        "totalReservedBytes": 456552448,
+        "monoUsedBytes": 6385664,
+        "monoHeapBytes": 8036352,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 292467421.0,
+            "p90": 560580681.0,
+            "peak": 560580681.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 5831.0,
+            "p90": 5831.0,
+            "peak": 5831.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 184.0,
+            "p90": 184.0,
+            "peak": 184.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 5831.0,
+            "p90": 5831.0,
+            "peak": 5831.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1982921.0,
+            "p90": 1982933.0,
+            "peak": 1982933.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 3632216.0,
+            "p90": 3632240.0,
+            "peak": 3632240.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1519.0,
+            "p90": 1519.0,
+            "peak": 1519.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 340429890.0,
+            "p90": 340956110.0,
+            "peak": 340956110.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 464588800.0,
+            "p90": 464588800.0,
+            "peak": 464588800.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 23169732.0,
+            "p90": 23169732.0,
+            "peak": 23169732.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 292.471017,
+            "p90": 560.584938,
+            "peak": 560.584938
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "performance": {
+        "quality": "medium",
+        "renderScale": 0.8299999833106995,
+        "msaa": 2,
+        "shadowResolution": 1024,
+        "shadowCascades": 2,
+        "additionalLights": 4,
+        "mipLimit": 1,
+        "eligibleDetails": 55,
+        "culledDetails": 7,
+        "ambientEmitters": 1,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 44.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 77,
+        "movingSectors": 0,
+        "shadowBatches": 120,
+        "shadowSlotsAvoided": 379,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 120,
+        "floorQueries": 6,
+        "floorCandidateChecks": 24,
+        "rangeQueries": 4,
+        "rangeCandidates": 56,
+        "lobbyReadyMs": 2827.9790858526076,
+        "arenaSetupMs": 33.607600000000005,
+        "matchSetupMs": 39.7113,
+        "visualBudgetSetupMs": 1.4121999999999986,
+        "totalAllocatedBytes": 335002998,
+        "totalReservedBytes": 473329664,
+        "monoUsedBytes": 6541312,
+        "monoHeapBytes": 8097792,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 268650123.0,
+            "p90": 309456431.0,
+            "peak": 309456431.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 5962.0,
+            "p90": 6524.0,
+            "peak": 6524.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 213.0,
+            "p90": 217.0,
+            "peak": 217.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 5959.0,
+            "p90": 6521.0,
+            "peak": 6521.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 2015460.0,
+            "p90": 2229646.0,
+            "peak": 2229646.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 3678245.0,
+            "p90": 3995926.0,
+            "peak": 3995926.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1519.0,
+            "p90": 1873.0,
+            "peak": 1873.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 341492732.0,
+            "p90": 342298793.0,
+            "peak": 342298793.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 481427456.0,
+            "p90": 481427456.0,
+            "peak": 481427456.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 18890436.0,
+            "p90": 18890436.0,
+            "peak": 18890436.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 297.822618,
+            "p90": 671.144503,
+            "peak": 671.144503
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      }
+    },
+    {
+      "mode": "ritual-review-meteorfall",
+      "arena": "island",
+      "ritualId": "meteorfall",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "screenshot": "potato/island-ritual-review-meteorfall.png",
+      "quality": "potato",
+      "width": 960,
+      "height": 540,
+      "frames": 8,
+      "collidersBefore": 177,
+      "collidersAfter": 177,
+      "initialMarks": 8,
+      "confirmedImpacts": 8,
+      "restored": true,
+      "damagePreserved": true,
+      "sourcePreserved": true,
+      "damageHp": 572.8310546875,
+      "terrainHp": 88.74609375,
+      "actorHp": 79.86599731445312,
+      "medianMs": 208.93138122558594,
+      "p90Ms": 247.9850616455078,
+      "p99Ms": 247.9850616455078,
+      "baselineMs": 158.91827392578125,
+      "phases": [
+        {
+          "phase": "before",
+          "screenshot": "potato/island-ritual-review-meteorfall-before.png",
+          "weather": "",
+          "strength": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 0,
+          "confirmed": 0,
+          "weatherObjects": 0,
+          "weatherTriangles": 0,
+          "frostSlots": 0,
+          "sky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "warning",
+          "screenshot": "potato/island-ritual-review-meteorfall-warning.png",
+          "weather": "meteorfall",
+          "strength": 0.490613728761673,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 2,
+          "marks": 8,
+          "confirmed": 0,
+          "weatherObjects": 5,
+          "weatherTriangles": 712,
+          "frostSlots": 0,
+          "sky": {
+            "x": 1.0,
+            "y": 0.490613728761673,
+            "z": 1.4039998054504395,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "approach",
+          "screenshot": "potato/island-ritual-review-meteorfall-approach.png",
+          "weather": "meteorfall",
+          "strength": 0.490613728761673,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 2,
+          "marks": 8,
+          "confirmed": 0,
+          "weatherObjects": 5,
+          "weatherTriangles": 712,
+          "frostSlots": 0,
+          "sky": {
+            "x": 1.0,
+            "y": 0.490613728761673,
+            "z": 1.4039998054504395,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "impact",
+          "screenshot": "potato/island-ritual-review-meteorfall-impact.png",
+          "weather": "meteorfall",
+          "strength": 0.5628981590270996,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": true,
+          "incoming": 1,
+          "marks": 7,
+          "confirmed": 1,
+          "weatherObjects": 5,
+          "weatherTriangles": 712,
+          "frostSlots": 0,
+          "sky": {
+            "x": 1.0,
+            "y": 0.5628981590270996,
+            "z": 1.8199999332427979,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "active",
+          "screenshot": "potato/island-ritual-review-meteorfall.png",
+          "weather": "meteorfall",
+          "strength": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": true,
+          "incoming": 2,
+          "marks": 5,
+          "confirmed": 3,
+          "weatherObjects": 5,
+          "weatherTriangles": 712,
+          "frostSlots": 0,
+          "sky": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 3.483333110809326,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "wide",
+          "screenshot": "potato/island-ritual-review-meteorfall-wide.png",
+          "weather": "meteorfall",
+          "strength": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": true,
+          "incoming": 2,
+          "marks": 5,
+          "confirmed": 3,
+          "weatherObjects": 5,
+          "weatherTriangles": 712,
+          "frostSlots": 0,
+          "sky": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 3.483333110809326,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "recovery",
+          "screenshot": "potato/island-ritual-review-meteorfall-recovery.png",
+          "weather": "meteorfall",
+          "strength": 0.43200603127479553,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": true,
+          "incoming": 0,
+          "marks": 0,
+          "confirmed": 8,
+          "weatherObjects": 5,
+          "weatherTriangles": 712,
+          "frostSlots": 0,
+          "sky": {
+            "x": 1.0,
+            "y": 0.43200603127479553,
+            "z": 11.049999237060547,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "after",
+          "screenshot": "potato/island-ritual-review-meteorfall-after.png",
+          "weather": "",
+          "strength": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 0,
+          "confirmed": 8,
+          "weatherObjects": 0,
+          "weatherTriangles": 0,
+          "frostSlots": 0,
+          "sky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          }
+        }
+      ],
+      "beforePerformance": {
+        "quality": "potato",
+        "renderScale": 0.6499999761581421,
+        "msaa": 1,
+        "shadowResolution": 512,
+        "shadowCascades": 1,
+        "additionalLights": 2,
+        "mipLimit": 2,
+        "eligibleDetails": 55,
+        "culledDetails": 25,
+        "ambientEmitters": 1,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 24.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 77,
+        "movingSectors": 0,
+        "shadowBatches": 120,
+        "shadowSlotsAvoided": 379,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 120,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2803.1616813514743,
+        "arenaSetupMs": 30.7372,
+        "matchSetupMs": 48.1311,
+        "visualBudgetSetupMs": 1.4827000000000012,
+        "totalAllocatedBytes": 332033769,
+        "totalReservedBytes": 470183936,
+        "monoUsedBytes": 6365184,
+        "monoHeapBytes": 8036352,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 158912550.0,
+            "p90": 168455193.0,
+            "peak": 168455193.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 2942.0,
+            "p90": 2942.0,
+            "peak": 2942.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 118.0,
+            "p90": 118.0,
+            "peak": 118.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 2942.0,
+            "p90": 2942.0,
+            "peak": 2942.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 999698.0,
+            "p90": 999704.0,
+            "peak": 999704.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1830738.0,
+            "p90": 1830750.0,
+            "peak": 1830750.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 756.0,
+            "p90": 756.0,
+            "peak": 756.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 338400025.0,
+            "p90": 338401137.0,
+            "peak": 338401137.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 478220288.0,
+            "p90": 478220288.0,
+            "peak": 478220288.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 10827596.0,
+            "p90": 10827596.0,
+            "peak": 10827596.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 162.417531,
+            "p90": 263.154181,
+            "peak": 263.154181
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "performance": {
+        "quality": "potato",
+        "renderScale": 0.6499999761581421,
+        "msaa": 1,
+        "shadowResolution": 512,
+        "shadowCascades": 1,
+        "additionalLights": 2,
+        "mipLimit": 2,
+        "eligibleDetails": 55,
+        "culledDetails": 26,
+        "ambientEmitters": 1,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 24.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 77,
+        "movingSectors": 0,
+        "shadowBatches": 120,
+        "shadowSlotsAvoided": 379,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 120,
+        "floorQueries": 6,
+        "floorCandidateChecks": 24,
+        "rangeQueries": 4,
+        "rangeCandidates": 56,
+        "lobbyReadyMs": 2803.1616813514743,
+        "arenaSetupMs": 30.7372,
+        "matchSetupMs": 48.1311,
+        "visualBudgetSetupMs": 1.4827000000000012,
+        "totalAllocatedBytes": 333321657,
+        "totalReservedBytes": 470183936,
+        "monoUsedBytes": 7081984,
+        "monoHeapBytes": 8036352,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 173525678.0,
+            "p90": 234344526.0,
+            "peak": 234344526.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 3067.0,
+            "p90": 3189.0,
+            "peak": 3189.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 143.0,
+            "p90": 149.0,
+            "peak": 149.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 3066.0,
+            "p90": 3185.0,
+            "peak": 3185.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1036755.0,
+            "p90": 1087474.0,
+            "peak": 1087474.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1877688.0,
+            "p90": 1947352.0,
+            "peak": 1947352.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 756.0,
+            "p90": 823.0,
+            "peak": 823.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 340336823.0,
+            "p90": 340975817.0,
+            "peak": 340975817.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 478220288.0,
+            "p90": 478220288.0,
+            "peak": 478220288.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 7338796.0,
+            "p90": 7338796.0,
+            "peak": 7338796.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 215.312388,
+            "p90": 404.186511,
+            "peak": 404.186511
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      }
+    },
+    {
+      "mode": "ritual-review-astral_shift",
+      "arena": "island",
+      "ritualId": "astral_shift",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "screenshot": "high/island-ritual-review-astral_shift.png",
+      "quality": "high",
+      "width": 960,
+      "height": 540,
+      "frames": 8,
+      "collidersBefore": 177,
+      "collidersAfter": 177,
+      "initialMarks": 6,
+      "confirmedImpacts": 6,
+      "restored": true,
+      "damagePreserved": true,
+      "sourcePreserved": true,
+      "damageHp": 168.0,
+      "terrainHp": 63.646484375,
+      "actorHp": 38.545013427734375,
+      "medianMs": 368.1606750488281,
+      "p90Ms": 416.7640075683594,
+      "p99Ms": 416.7640075683594,
+      "baselineMs": 327.7416076660156,
+      "phases": [
+        {
+          "phase": "before",
+          "screenshot": "high/island-ritual-review-astral_shift-before.png",
+          "weather": "",
+          "strength": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 0,
+          "confirmed": 0,
+          "weatherObjects": 0,
+          "weatherTriangles": 0,
+          "frostSlots": 0,
+          "sky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "warning",
+          "screenshot": "high/island-ritual-review-astral_shift-warning.png",
+          "weather": "astral_shift",
+          "strength": 0.49061375856399536,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 6,
+          "confirmed": 0,
+          "weatherObjects": 34,
+          "weatherTriangles": 644,
+          "frostSlots": 0,
+          "sky": {
+            "x": 2.0,
+            "y": 0.49061375856399536,
+            "z": 1.403999924659729,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "approach",
+          "screenshot": "high/island-ritual-review-astral_shift-approach.png",
+          "weather": "astral_shift",
+          "strength": 0.49061375856399536,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 6,
+          "confirmed": 0,
+          "weatherObjects": 34,
+          "weatherTriangles": 644,
+          "frostSlots": 0,
+          "sky": {
+            "x": 2.0,
+            "y": 0.49061375856399536,
+            "z": 1.403999924659729,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "impact",
+          "screenshot": "high/island-ritual-review-astral_shift-impact.png",
+          "weather": "astral_shift",
+          "strength": 0.5628981590270996,
+          "gravity": 0.46000000834465027,
+          "friction": 1.0,
+          "running": true,
+          "incoming": 0,
+          "marks": 5,
+          "confirmed": 1,
+          "weatherObjects": 34,
+          "weatherTriangles": 644,
+          "frostSlots": 0,
+          "sky": {
+            "x": 2.0,
+            "y": 0.5628981590270996,
+            "z": 1.8199998140335083,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "active",
+          "screenshot": "high/island-ritual-review-astral_shift.png",
+          "weather": "astral_shift",
+          "strength": 1.0,
+          "gravity": 0.46000000834465027,
+          "friction": 1.0,
+          "running": true,
+          "incoming": 0,
+          "marks": 4,
+          "confirmed": 2,
+          "weatherObjects": 34,
+          "weatherTriangles": 644,
+          "frostSlots": 0,
+          "sky": {
+            "x": 2.0,
+            "y": 1.0,
+            "z": 3.483332633972168,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "wide",
+          "screenshot": "high/island-ritual-review-astral_shift-wide.png",
+          "weather": "astral_shift",
+          "strength": 1.0,
+          "gravity": 0.46000000834465027,
+          "friction": 1.0,
+          "running": true,
+          "incoming": 0,
+          "marks": 4,
+          "confirmed": 2,
+          "weatherObjects": 34,
+          "weatherTriangles": 644,
+          "frostSlots": 0,
+          "sky": {
+            "x": 2.0,
+            "y": 1.0,
+            "z": 3.483332633972168,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "recovery",
+          "screenshot": "high/island-ritual-review-astral_shift-recovery.png",
+          "weather": "astral_shift",
+          "strength": 0.43200603127479553,
+          "gravity": 0.46000000834465027,
+          "friction": 1.0,
+          "running": true,
+          "incoming": 0,
+          "marks": 0,
+          "confirmed": 6,
+          "weatherObjects": 34,
+          "weatherTriangles": 644,
+          "frostSlots": 0,
+          "sky": {
+            "x": 2.0,
+            "y": 0.43200603127479553,
+            "z": 12.050000190734863,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "after",
+          "screenshot": "high/island-ritual-review-astral_shift-after.png",
+          "weather": "",
+          "strength": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 0,
+          "confirmed": 6,
+          "weatherObjects": 0,
+          "weatherTriangles": 0,
+          "frostSlots": 0,
+          "sky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          }
+        }
+      ],
+      "beforePerformance": {
+        "quality": "high",
+        "renderScale": 1.0,
+        "msaa": 2,
+        "shadowResolution": 2048,
+        "shadowCascades": 3,
+        "additionalLights": 8,
+        "mipLimit": 0,
+        "eligibleDetails": 55,
+        "culledDetails": 0,
+        "ambientEmitters": 1,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 64.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 77,
+        "movingSectors": 0,
+        "shadowBatches": 120,
+        "shadowSlotsAvoided": 379,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 120,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2759.76386823356,
+        "arenaSetupMs": 27.7175,
+        "matchSetupMs": 38.8263,
+        "visualBudgetSetupMs": 0.23910000000000053,
+        "totalAllocatedBytes": 333311712,
+        "totalReservedBytes": 473329664,
+        "monoUsedBytes": 6561792,
+        "monoHeapBytes": 8044544,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 322771334.0,
+            "p90": 356306685.0,
+            "peak": 356306685.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 6153.0,
+            "p90": 6153.0,
+            "peak": 6153.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 192.0,
+            "p90": 192.0,
+            "peak": 192.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 6153.0,
+            "p90": 6153.0,
+            "peak": 6153.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 2150248.0,
+            "p90": 2150260.0,
+            "peak": 2150260.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 3991750.0,
+            "p90": 3991774.0,
+            "peak": 3991774.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1828.0,
+            "p90": 1828.0,
+            "peak": 1828.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 339856472.0,
+            "p90": 340360543.0,
+            "peak": 340360543.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 481374208.0,
+            "p90": 481374208.0,
+            "peak": 481374208.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 40486244.0,
+            "p90": 40486244.0,
+            "peak": 40486244.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 332.983017,
+            "p90": 385.653039,
+            "peak": 385.653039
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "performance": {
+        "quality": "high",
+        "renderScale": 1.0,
+        "msaa": 2,
+        "shadowResolution": 2048,
+        "shadowCascades": 3,
+        "additionalLights": 8,
+        "mipLimit": 0,
+        "eligibleDetails": 55,
+        "culledDetails": 0,
+        "ambientEmitters": 1,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 64.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 77,
+        "movingSectors": 0,
+        "shadowBatches": 120,
+        "shadowSlotsAvoided": 379,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 120,
+        "floorQueries": 3,
+        "floorCandidateChecks": 6,
+        "rangeQueries": 2,
+        "rangeCandidates": 36,
+        "lobbyReadyMs": 2759.76386823356,
+        "arenaSetupMs": 27.7175,
+        "matchSetupMs": 38.8263,
+        "visualBudgetSetupMs": 0.23910000000000053,
+        "totalAllocatedBytes": 334156330,
+        "totalReservedBytes": 473329664,
+        "monoUsedBytes": 6516736,
+        "monoHeapBytes": 8044544,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 350730574.0,
+            "p90": 381037877.0,
+            "peak": 381037877.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 6265.0,
+            "p90": 6832.0,
+            "peak": 6832.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 227.0,
+            "p90": 243.0,
+            "peak": 243.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 6265.0,
+            "p90": 6830.0,
+            "peak": 6830.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 2167812.0,
+            "p90": 2373626.0,
+            "peak": 2373626.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 4028703.0,
+            "p90": 4328484.0,
+            "peak": 4328484.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1828.0,
+            "p90": 2171.0,
+            "peak": 2171.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 340665442.0,
+            "p90": 340767958.0,
+            "peak": 340767958.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 481374208.0,
+            "p90": 481374208.0,
+            "peak": 481374208.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 34265444.0,
+            "p90": 34265444.0,
+            "peak": 34265444.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 370.122628,
+            "p90": 798.683494,
+            "peak": 798.683494
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      }
+    },
+    {
+      "mode": "ritual-review-astral_shift",
+      "arena": "island",
+      "ritualId": "astral_shift",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "screenshot": "medium/island-ritual-review-astral_shift.png",
+      "quality": "medium",
+      "width": 960,
+      "height": 540,
+      "frames": 8,
+      "collidersBefore": 177,
+      "collidersAfter": 177,
+      "initialMarks": 6,
+      "confirmedImpacts": 6,
+      "restored": true,
+      "damagePreserved": true,
+      "sourcePreserved": true,
+      "damageHp": 168.0,
+      "terrainHp": 63.646484375,
+      "actorHp": 38.545013427734375,
+      "medianMs": 304.55633544921875,
+      "p90Ms": 336.0595397949219,
+      "p99Ms": 336.0595397949219,
+      "baselineMs": 260.14874267578125,
+      "phases": [
+        {
+          "phase": "before",
+          "screenshot": "medium/island-ritual-review-astral_shift-before.png",
+          "weather": "",
+          "strength": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 0,
+          "confirmed": 0,
+          "weatherObjects": 0,
+          "weatherTriangles": 0,
+          "frostSlots": 0,
+          "sky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "warning",
+          "screenshot": "medium/island-ritual-review-astral_shift-warning.png",
+          "weather": "astral_shift",
+          "strength": 0.4906136691570282,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 6,
+          "confirmed": 0,
+          "weatherObjects": 25,
+          "weatherTriangles": 644,
+          "frostSlots": 0,
+          "sky": {
+            "x": 2.0,
+            "y": 0.4906136691570282,
+            "z": 1.4039998054504395,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "approach",
+          "screenshot": "medium/island-ritual-review-astral_shift-approach.png",
+          "weather": "astral_shift",
+          "strength": 0.4906136691570282,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 6,
+          "confirmed": 0,
+          "weatherObjects": 25,
+          "weatherTriangles": 644,
+          "frostSlots": 0,
+          "sky": {
+            "x": 2.0,
+            "y": 0.4906136691570282,
+            "z": 1.4039998054504395,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "impact",
+          "screenshot": "medium/island-ritual-review-astral_shift-impact.png",
+          "weather": "astral_shift",
+          "strength": 0.5628981590270996,
+          "gravity": 0.46000000834465027,
+          "friction": 1.0,
+          "running": true,
+          "incoming": 0,
+          "marks": 5,
+          "confirmed": 1,
+          "weatherObjects": 25,
+          "weatherTriangles": 644,
+          "frostSlots": 0,
+          "sky": {
+            "x": 2.0,
+            "y": 0.5628981590270996,
+            "z": 1.8199999332427979,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "active",
+          "screenshot": "medium/island-ritual-review-astral_shift.png",
+          "weather": "astral_shift",
+          "strength": 1.0,
+          "gravity": 0.46000000834465027,
+          "friction": 1.0,
+          "running": true,
+          "incoming": 0,
+          "marks": 4,
+          "confirmed": 2,
+          "weatherObjects": 25,
+          "weatherTriangles": 644,
+          "frostSlots": 0,
+          "sky": {
+            "x": 2.0,
+            "y": 1.0,
+            "z": 3.483332872390747,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "wide",
+          "screenshot": "medium/island-ritual-review-astral_shift-wide.png",
+          "weather": "astral_shift",
+          "strength": 1.0,
+          "gravity": 0.46000000834465027,
+          "friction": 1.0,
+          "running": true,
+          "incoming": 0,
+          "marks": 4,
+          "confirmed": 2,
+          "weatherObjects": 25,
+          "weatherTriangles": 644,
+          "frostSlots": 0,
+          "sky": {
+            "x": 2.0,
+            "y": 1.0,
+            "z": 3.483332872390747,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "recovery",
+          "screenshot": "medium/island-ritual-review-astral_shift-recovery.png",
+          "weather": "astral_shift",
+          "strength": 0.43200603127479553,
+          "gravity": 0.46000000834465027,
+          "friction": 1.0,
+          "running": true,
+          "incoming": 0,
+          "marks": 0,
+          "confirmed": 6,
+          "weatherObjects": 25,
+          "weatherTriangles": 644,
+          "frostSlots": 0,
+          "sky": {
+            "x": 2.0,
+            "y": 0.43200603127479553,
+            "z": 12.050000190734863,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "after",
+          "screenshot": "medium/island-ritual-review-astral_shift-after.png",
+          "weather": "",
+          "strength": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 0,
+          "confirmed": 6,
+          "weatherObjects": 0,
+          "weatherTriangles": 0,
+          "frostSlots": 0,
+          "sky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          }
+        }
+      ],
+      "beforePerformance": {
+        "quality": "medium",
+        "renderScale": 0.8299999833106995,
+        "msaa": 2,
+        "shadowResolution": 1024,
+        "shadowCascades": 2,
+        "additionalLights": 4,
+        "mipLimit": 1,
+        "eligibleDetails": 55,
+        "culledDetails": 7,
+        "ambientEmitters": 1,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 44.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 77,
+        "movingSectors": 0,
+        "shadowBatches": 120,
+        "shadowSlotsAvoided": 379,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 120,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2814.665582442177,
+        "arenaSetupMs": 26.549200000000003,
+        "matchSetupMs": 38.6784,
+        "visualBudgetSetupMs": 1.213799999999999,
+        "totalAllocatedBytes": 333794860,
+        "totalReservedBytes": 453406720,
+        "monoUsedBytes": 6561792,
+        "monoHeapBytes": 8044544,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 258786583.0,
+            "p90": 297074071.0,
+            "peak": 297074071.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 5831.0,
+            "p90": 5831.0,
+            "peak": 5831.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 184.0,
+            "p90": 184.0,
+            "peak": 184.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 5831.0,
+            "p90": 5831.0,
+            "peak": 5831.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1982949.0,
+            "p90": 1982961.0,
+            "peak": 1982961.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 3632302.0,
+            "p90": 3632326.0,
+            "peak": 3632326.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1519.0,
+            "p90": 1519.0,
+            "peak": 1519.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 340348795.0,
+            "p90": 341283245.0,
+            "peak": 341283245.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 461451264.0,
+            "p90": 461451264.0,
+            "peak": 461451264.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 23169732.0,
+            "p90": 23169732.0,
+            "peak": 23169732.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 271.070352,
+            "p90": 278.375769,
+            "peak": 278.375769
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "performance": {
+        "quality": "medium",
+        "renderScale": 0.8299999833106995,
+        "msaa": 2,
+        "shadowResolution": 1024,
+        "shadowCascades": 2,
+        "additionalLights": 4,
+        "mipLimit": 1,
+        "eligibleDetails": 55,
+        "culledDetails": 7,
+        "ambientEmitters": 1,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 44.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 77,
+        "movingSectors": 0,
+        "shadowBatches": 120,
+        "shadowSlotsAvoided": 379,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 120,
+        "floorQueries": 3,
+        "floorCandidateChecks": 6,
+        "rangeQueries": 2,
+        "rangeCandidates": 36,
+        "lobbyReadyMs": 2814.665582442177,
+        "arenaSetupMs": 26.549200000000003,
+        "matchSetupMs": 38.6784,
+        "visualBudgetSetupMs": 1.213799999999999,
+        "totalAllocatedBytes": 334605053,
+        "totalReservedBytes": 453406720,
+        "monoUsedBytes": 6529024,
+        "monoHeapBytes": 8044544,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 298816226.0,
+            "p90": 336054053.0,
+            "peak": 336054053.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 5936.0,
+            "p90": 6503.0,
+            "peak": 6503.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 212.0,
+            "p90": 224.0,
+            "peak": 224.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 5936.0,
+            "p90": 6501.0,
+            "peak": 6501.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 2000045.0,
+            "p90": 2213926.0,
+            "peak": 2213926.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 3668393.0,
+            "p90": 3985974.0,
+            "peak": 3985974.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1519.0,
+            "p90": 1873.0,
+            "peak": 1873.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 341225366.0,
+            "p90": 341954542.0,
+            "peak": 341954542.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 461451264.0,
+            "p90": 461451264.0,
+            "peak": 461451264.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 18890436.0,
+            "p90": 18890436.0,
+            "peak": 18890436.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 301.851494,
+            "p90": 614.131112,
+            "peak": 614.131112
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      }
+    },
+    {
+      "mode": "ritual-review-astral_shift",
+      "arena": "island",
+      "ritualId": "astral_shift",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "screenshot": "potato/island-ritual-review-astral_shift.png",
+      "quality": "potato",
+      "width": 960,
+      "height": 540,
+      "frames": 8,
+      "collidersBefore": 177,
+      "collidersAfter": 177,
+      "initialMarks": 6,
+      "confirmedImpacts": 6,
+      "restored": true,
+      "damagePreserved": true,
+      "sourcePreserved": true,
+      "damageHp": 168.0,
+      "terrainHp": 63.646484375,
+      "actorHp": 38.545013427734375,
+      "medianMs": 170.03713989257812,
+      "p90Ms": 203.8951416015625,
+      "p99Ms": 203.8951416015625,
+      "baselineMs": 159.9113311767578,
+      "phases": [
+        {
+          "phase": "before",
+          "screenshot": "potato/island-ritual-review-astral_shift-before.png",
+          "weather": "",
+          "strength": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 0,
+          "confirmed": 0,
+          "weatherObjects": 0,
+          "weatherTriangles": 0,
+          "frostSlots": 0,
+          "sky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "warning",
+          "screenshot": "potato/island-ritual-review-astral_shift-warning.png",
+          "weather": "astral_shift",
+          "strength": 0.490613728761673,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 6,
+          "confirmed": 0,
+          "weatherObjects": 15,
+          "weatherTriangles": 644,
+          "frostSlots": 0,
+          "sky": {
+            "x": 2.0,
+            "y": 0.490613728761673,
+            "z": 1.4040000438690186,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "approach",
+          "screenshot": "potato/island-ritual-review-astral_shift-approach.png",
+          "weather": "astral_shift",
+          "strength": 0.490613728761673,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 6,
+          "confirmed": 0,
+          "weatherObjects": 15,
+          "weatherTriangles": 644,
+          "frostSlots": 0,
+          "sky": {
+            "x": 2.0,
+            "y": 0.490613728761673,
+            "z": 1.4040000438690186,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "impact",
+          "screenshot": "potato/island-ritual-review-astral_shift-impact.png",
+          "weather": "astral_shift",
+          "strength": 0.5628981590270996,
+          "gravity": 0.46000000834465027,
+          "friction": 1.0,
+          "running": true,
+          "incoming": 0,
+          "marks": 5,
+          "confirmed": 1,
+          "weatherObjects": 15,
+          "weatherTriangles": 644,
+          "frostSlots": 0,
+          "sky": {
+            "x": 2.0,
+            "y": 0.5628981590270996,
+            "z": 1.8200000524520874,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "active",
+          "screenshot": "potato/island-ritual-review-astral_shift.png",
+          "weather": "astral_shift",
+          "strength": 1.0,
+          "gravity": 0.46000000834465027,
+          "friction": 1.0,
+          "running": true,
+          "incoming": 0,
+          "marks": 4,
+          "confirmed": 2,
+          "weatherObjects": 15,
+          "weatherTriangles": 644,
+          "frostSlots": 0,
+          "sky": {
+            "x": 2.0,
+            "y": 1.0,
+            "z": 3.4833335876464844,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "wide",
+          "screenshot": "potato/island-ritual-review-astral_shift-wide.png",
+          "weather": "astral_shift",
+          "strength": 1.0,
+          "gravity": 0.46000000834465027,
+          "friction": 1.0,
+          "running": true,
+          "incoming": 0,
+          "marks": 4,
+          "confirmed": 2,
+          "weatherObjects": 15,
+          "weatherTriangles": 644,
+          "frostSlots": 0,
+          "sky": {
+            "x": 2.0,
+            "y": 1.0,
+            "z": 3.4833335876464844,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "recovery",
+          "screenshot": "potato/island-ritual-review-astral_shift-recovery.png",
+          "weather": "astral_shift",
+          "strength": 0.43200603127479553,
+          "gravity": 0.46000000834465027,
+          "friction": 1.0,
+          "running": true,
+          "incoming": 0,
+          "marks": 0,
+          "confirmed": 6,
+          "weatherObjects": 15,
+          "weatherTriangles": 644,
+          "frostSlots": 0,
+          "sky": {
+            "x": 2.0,
+            "y": 0.43200603127479553,
+            "z": 12.050000190734863,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "after",
+          "screenshot": "potato/island-ritual-review-astral_shift-after.png",
+          "weather": "",
+          "strength": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 0,
+          "confirmed": 6,
+          "weatherObjects": 0,
+          "weatherTriangles": 0,
+          "frostSlots": 0,
+          "sky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          }
+        }
+      ],
+      "beforePerformance": {
+        "quality": "potato",
+        "renderScale": 0.6499999761581421,
+        "msaa": 1,
+        "shadowResolution": 512,
+        "shadowCascades": 1,
+        "additionalLights": 2,
+        "mipLimit": 2,
+        "eligibleDetails": 55,
+        "culledDetails": 25,
+        "ambientEmitters": 1,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 24.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 77,
+        "movingSectors": 0,
+        "shadowBatches": 120,
+        "shadowSlotsAvoided": 379,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 120,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2802.906473133787,
+        "arenaSetupMs": 28.8307,
+        "matchSetupMs": 104.51140000000001,
+        "visualBudgetSetupMs": 1.2784000000000013,
+        "totalAllocatedBytes": 332295217,
+        "totalReservedBytes": 454455296,
+        "monoUsedBytes": 6369280,
+        "monoHeapBytes": 8036352,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 159585390.0,
+            "p90": 245121435.0,
+            "peak": 245121435.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 2942.0,
+            "p90": 2942.0,
+            "peak": 2942.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 118.0,
+            "p90": 118.0,
+            "peak": 118.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 2942.0,
+            "p90": 2942.0,
+            "peak": 2942.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 999728.0,
+            "p90": 999734.0,
+            "peak": 999734.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1830828.0,
+            "p90": 1830840.0,
+            "peak": 1830840.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 756.0,
+            "p90": 756.0,
+            "peak": 756.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 338665657.0,
+            "p90": 338666816.0,
+            "peak": 338666816.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 462491648.0,
+            "p90": 462491648.0,
+            "peak": 462491648.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 10827596.0,
+            "p90": 10827596.0,
+            "peak": 10827596.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 165.555186,
+            "p90": 245.12545,
+            "peak": 245.12545
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "performance": {
+        "quality": "potato",
+        "renderScale": 0.6499999761581421,
+        "msaa": 1,
+        "shadowResolution": 512,
+        "shadowCascades": 1,
+        "additionalLights": 2,
+        "mipLimit": 2,
+        "eligibleDetails": 55,
+        "culledDetails": 26,
+        "ambientEmitters": 1,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 24.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 77,
+        "movingSectors": 0,
+        "shadowBatches": 120,
+        "shadowSlotsAvoided": 379,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 120,
+        "floorQueries": 3,
+        "floorCandidateChecks": 6,
+        "rangeQueries": 2,
+        "rangeCandidates": 36,
+        "lobbyReadyMs": 2802.906473133787,
+        "arenaSetupMs": 28.8307,
+        "matchSetupMs": 104.51140000000001,
+        "visualBudgetSetupMs": 1.2784000000000013,
+        "totalAllocatedBytes": 333131943,
+        "totalReservedBytes": 454455296,
+        "monoUsedBytes": 7008256,
+        "monoHeapBytes": 8036352,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 168812770.0,
+            "p90": 203889224.0,
+            "peak": 203889224.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 3040.0,
+            "p90": 3171.0,
+            "peak": 3171.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 139.0,
+            "p90": 142.0,
+            "peak": 142.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 3040.0,
+            "p90": 3169.0,
+            "peak": 3169.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1016001.0,
+            "p90": 1072100.0,
+            "peak": 1072100.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1865351.0,
+            "p90": 1938278.0,
+            "peak": 1938278.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 756.0,
+            "p90": 823.0,
+            "peak": 823.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 340114033.0,
+            "p90": 340127192.0,
+            "peak": 340127192.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 462491648.0,
+            "p90": 462491648.0,
+            "peak": 462491648.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 7338796.0,
+            "p90": 7338796.0,
+            "peak": 7338796.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 171.070126,
+            "p90": 419.166883,
+            "peak": 419.166883
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      }
+    },
+    {
+      "mode": "ritual-review-frost_age",
+      "arena": "island",
+      "ritualId": "frost_age",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "screenshot": "high/island-ritual-review-frost_age.png",
+      "quality": "high",
+      "width": 960,
+      "height": 540,
+      "frames": 8,
+      "collidersBefore": 177,
+      "collidersAfter": 177,
+      "initialMarks": 7,
+      "confirmedImpacts": 7,
+      "restored": true,
+      "damagePreserved": true,
+      "sourcePreserved": true,
+      "damageHp": 112.0,
+      "terrainHp": 0.0,
+      "actorHp": 44.427276611328125,
+      "medianMs": 371.4554138183594,
+      "p90Ms": 431.19439697265625,
+      "p99Ms": 431.19439697265625,
+      "baselineMs": 325.2356872558594,
+      "phases": [
+        {
+          "phase": "before",
+          "screenshot": "high/island-ritual-review-frost_age-before.png",
+          "weather": "",
+          "strength": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 0,
+          "confirmed": 0,
+          "weatherObjects": 0,
+          "weatherTriangles": 0,
+          "frostSlots": 0,
+          "sky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "warning",
+          "screenshot": "high/island-ritual-review-frost_age-warning.png",
+          "weather": "frost_age",
+          "strength": 0.49061375856399536,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 7,
+          "confirmed": 0,
+          "weatherObjects": 144,
+          "weatherTriangles": 2344,
+          "frostSlots": 1080,
+          "sky": {
+            "x": 3.0,
+            "y": 0.49061375856399536,
+            "z": 1.403999924659729,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "approach",
+          "screenshot": "high/island-ritual-review-frost_age-approach.png",
+          "weather": "frost_age",
+          "strength": 0.49061375856399536,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 7,
+          "confirmed": 0,
+          "weatherObjects": 144,
+          "weatherTriangles": 2344,
+          "frostSlots": 1080,
+          "sky": {
+            "x": 3.0,
+            "y": 0.49061375856399536,
+            "z": 1.403999924659729,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "impact",
+          "screenshot": "high/island-ritual-review-frost_age-impact.png",
+          "weather": "frost_age",
+          "strength": 0.5628981590270996,
+          "gravity": 1.0,
+          "friction": 0.36000001430511475,
+          "running": true,
+          "incoming": 0,
+          "marks": 6,
+          "confirmed": 1,
+          "weatherObjects": 144,
+          "weatherTriangles": 2344,
+          "frostSlots": 1080,
+          "sky": {
+            "x": 3.0,
+            "y": 0.5628981590270996,
+            "z": 1.8199998140335083,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "active",
+          "screenshot": "high/island-ritual-review-frost_age.png",
+          "weather": "frost_age",
+          "strength": 1.0,
+          "gravity": 1.0,
+          "friction": 0.36000001430511475,
+          "running": true,
+          "incoming": 0,
+          "marks": 5,
+          "confirmed": 2,
+          "weatherObjects": 144,
+          "weatherTriangles": 2344,
+          "frostSlots": 1080,
+          "sky": {
+            "x": 3.0,
+            "y": 1.0,
+            "z": 3.483332633972168,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "wide",
+          "screenshot": "high/island-ritual-review-frost_age-wide.png",
+          "weather": "frost_age",
+          "strength": 1.0,
+          "gravity": 1.0,
+          "friction": 0.36000001430511475,
+          "running": true,
+          "incoming": 0,
+          "marks": 5,
+          "confirmed": 2,
+          "weatherObjects": 144,
+          "weatherTriangles": 2344,
+          "frostSlots": 1080,
+          "sky": {
+            "x": 3.0,
+            "y": 1.0,
+            "z": 3.483332633972168,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "recovery",
+          "screenshot": "high/island-ritual-review-frost_age-recovery.png",
+          "weather": "frost_age",
+          "strength": 0.43200603127479553,
+          "gravity": 1.0,
+          "friction": 0.36000001430511475,
+          "running": true,
+          "incoming": 0,
+          "marks": 0,
+          "confirmed": 7,
+          "weatherObjects": 144,
+          "weatherTriangles": 2344,
+          "frostSlots": 1080,
+          "sky": {
+            "x": 3.0,
+            "y": 0.43200603127479553,
+            "z": 12.050000190734863,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "after",
+          "screenshot": "high/island-ritual-review-frost_age-after.png",
+          "weather": "",
+          "strength": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 0,
+          "confirmed": 7,
+          "weatherObjects": 0,
+          "weatherTriangles": 0,
+          "frostSlots": 0,
+          "sky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          }
+        }
+      ],
+      "beforePerformance": {
+        "quality": "high",
+        "renderScale": 1.0,
+        "msaa": 2,
+        "shadowResolution": 2048,
+        "shadowCascades": 3,
+        "additionalLights": 8,
+        "mipLimit": 0,
+        "eligibleDetails": 55,
+        "culledDetails": 0,
+        "ambientEmitters": 1,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 64.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 77,
+        "movingSectors": 0,
+        "shadowBatches": 120,
+        "shadowSlotsAvoided": 379,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 120,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2782.433608124717,
+        "arenaSetupMs": 33.287,
+        "matchSetupMs": 39.0018,
+        "visualBudgetSetupMs": 0.277000000000001,
+        "totalAllocatedBytes": 333285360,
+        "totalReservedBytes": 456552448,
+        "monoUsedBytes": 6565888,
+        "monoHeapBytes": 8011776,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 324177955.0,
+            "p90": 392178787.0,
+            "peak": 392178787.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 6153.0,
+            "p90": 6153.0,
+            "peak": 6153.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 192.0,
+            "p90": 192.0,
+            "peak": 192.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 6153.0,
+            "p90": 6153.0,
+            "peak": 6153.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 2150246.0,
+            "p90": 2150258.0,
+            "peak": 2150258.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 3991746.0,
+            "p90": 3991770.0,
+            "peak": 3991770.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1828.0,
+            "p90": 1828.0,
+            "peak": 1828.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 339842992.0,
+            "p90": 340784661.0,
+            "peak": 340784661.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 464564224.0,
+            "p90": 464564224.0,
+            "peak": 464564224.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 40486244.0,
+            "p90": 40486244.0,
+            "peak": 40486244.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 324.182502,
+            "p90": 335.774247,
+            "peak": 335.774247
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "performance": {
+        "quality": "high",
+        "renderScale": 1.0,
+        "msaa": 2,
+        "shadowResolution": 2048,
+        "shadowCascades": 3,
+        "additionalLights": 8,
+        "mipLimit": 0,
+        "eligibleDetails": 55,
+        "culledDetails": 0,
+        "ambientEmitters": 1,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 64.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 77,
+        "movingSectors": 0,
+        "shadowBatches": 120,
+        "shadowSlotsAvoided": 379,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 120,
+        "floorQueries": 20,
+        "floorCandidateChecks": 85,
+        "rangeQueries": 1,
+        "rangeCandidates": 12,
+        "lobbyReadyMs": 2782.433608124717,
+        "arenaSetupMs": 33.287,
+        "matchSetupMs": 39.0018,
+        "visualBudgetSetupMs": 0.277000000000001,
+        "totalAllocatedBytes": 335556284,
+        "totalReservedBytes": 473329664,
+        "monoUsedBytes": 6721536,
+        "monoHeapBytes": 8011776,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 365787112.0,
+            "p90": 418486348.0,
+            "peak": 418486348.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 7515.0,
+            "p90": 8144.0,
+            "peak": 8144.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 444.0,
+            "p90": 470.0,
+            "peak": 470.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 7514.0,
+            "p90": 8142.0,
+            "peak": 8142.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 2311657.0,
+            "p90": 2521026.0,
+            "peak": 2521026.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 4447826.0,
+            "p90": 4758690.0,
+            "peak": 4758690.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1828.0,
+            "p90": 2171.0,
+            "peak": 2171.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 342787863.0,
+            "p90": 343162603.0,
+            "peak": 343162603.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 481341440.0,
+            "p90": 481341440.0,
+            "peak": 481341440.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 34265444.0,
+            "p90": 34265444.0,
+            "peak": 34265444.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 389.069936,
+            "p90": 830.026427,
+            "peak": 830.026427
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      }
+    },
+    {
+      "mode": "ritual-review-frost_age",
+      "arena": "island",
+      "ritualId": "frost_age",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "screenshot": "medium/island-ritual-review-frost_age.png",
+      "quality": "medium",
+      "width": 960,
+      "height": 540,
+      "frames": 8,
+      "collidersBefore": 177,
+      "collidersAfter": 177,
+      "initialMarks": 7,
+      "confirmedImpacts": 7,
+      "restored": true,
+      "damagePreserved": true,
+      "sourcePreserved": true,
+      "damageHp": 112.0,
+      "terrainHp": 0.0,
+      "actorHp": 44.427276611328125,
+      "medianMs": 323.39691162109375,
+      "p90Ms": 399.5227355957031,
+      "p99Ms": 399.5227355957031,
+      "baselineMs": 275.1409606933594,
+      "phases": [
+        {
+          "phase": "before",
+          "screenshot": "medium/island-ritual-review-frost_age-before.png",
+          "weather": "",
+          "strength": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 0,
+          "confirmed": 0,
+          "weatherObjects": 0,
+          "weatherTriangles": 0,
+          "frostSlots": 0,
+          "sky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "warning",
+          "screenshot": "medium/island-ritual-review-frost_age-warning.png",
+          "weather": "frost_age",
+          "strength": 0.49061375856399536,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 7,
+          "confirmed": 0,
+          "weatherObjects": 137,
+          "weatherTriangles": 2344,
+          "frostSlots": 1080,
+          "sky": {
+            "x": 3.0,
+            "y": 0.49061375856399536,
+            "z": 1.403999924659729,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "approach",
+          "screenshot": "medium/island-ritual-review-frost_age-approach.png",
+          "weather": "frost_age",
+          "strength": 0.49061375856399536,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 7,
+          "confirmed": 0,
+          "weatherObjects": 137,
+          "weatherTriangles": 2344,
+          "frostSlots": 1080,
+          "sky": {
+            "x": 3.0,
+            "y": 0.49061375856399536,
+            "z": 1.403999924659729,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "impact",
+          "screenshot": "medium/island-ritual-review-frost_age-impact.png",
+          "weather": "frost_age",
+          "strength": 0.5628981590270996,
+          "gravity": 1.0,
+          "friction": 0.36000001430511475,
+          "running": true,
+          "incoming": 0,
+          "marks": 6,
+          "confirmed": 1,
+          "weatherObjects": 137,
+          "weatherTriangles": 2344,
+          "frostSlots": 1080,
+          "sky": {
+            "x": 3.0,
+            "y": 0.5628981590270996,
+            "z": 1.8199998140335083,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "active",
+          "screenshot": "medium/island-ritual-review-frost_age.png",
+          "weather": "frost_age",
+          "strength": 1.0,
+          "gravity": 1.0,
+          "friction": 0.36000001430511475,
+          "running": true,
+          "incoming": 0,
+          "marks": 5,
+          "confirmed": 2,
+          "weatherObjects": 137,
+          "weatherTriangles": 2344,
+          "frostSlots": 1080,
+          "sky": {
+            "x": 3.0,
+            "y": 1.0,
+            "z": 3.483333110809326,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "wide",
+          "screenshot": "medium/island-ritual-review-frost_age-wide.png",
+          "weather": "frost_age",
+          "strength": 1.0,
+          "gravity": 1.0,
+          "friction": 0.36000001430511475,
+          "running": true,
+          "incoming": 0,
+          "marks": 5,
+          "confirmed": 2,
+          "weatherObjects": 137,
+          "weatherTriangles": 2344,
+          "frostSlots": 1080,
+          "sky": {
+            "x": 3.0,
+            "y": 1.0,
+            "z": 3.483333110809326,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "recovery",
+          "screenshot": "medium/island-ritual-review-frost_age-recovery.png",
+          "weather": "frost_age",
+          "strength": 0.43200603127479553,
+          "gravity": 1.0,
+          "friction": 0.36000001430511475,
+          "running": true,
+          "incoming": 0,
+          "marks": 0,
+          "confirmed": 7,
+          "weatherObjects": 137,
+          "weatherTriangles": 2344,
+          "frostSlots": 1080,
+          "sky": {
+            "x": 3.0,
+            "y": 0.43200603127479553,
+            "z": 12.049999237060547,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "after",
+          "screenshot": "medium/island-ritual-review-frost_age-after.png",
+          "weather": "",
+          "strength": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 0,
+          "confirmed": 7,
+          "weatherObjects": 0,
+          "weatherTriangles": 0,
+          "frostSlots": 0,
+          "sky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          }
+        }
+      ],
+      "beforePerformance": {
+        "quality": "medium",
+        "renderScale": 0.8299999833106995,
+        "msaa": 2,
+        "shadowResolution": 1024,
+        "shadowCascades": 2,
+        "additionalLights": 4,
+        "mipLimit": 1,
+        "eligibleDetails": 55,
+        "culledDetails": 7,
+        "ambientEmitters": 1,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 44.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 77,
+        "movingSectors": 0,
+        "shadowBatches": 120,
+        "shadowSlotsAvoided": 379,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 120,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2846.7372509614515,
+        "arenaSetupMs": 26.4208,
+        "matchSetupMs": 41.751400000000004,
+        "visualBudgetSetupMs": 1.213799999999999,
+        "totalAllocatedBytes": 333693612,
+        "totalReservedBytes": 450260992,
+        "monoUsedBytes": 6373376,
+        "monoHeapBytes": 8036352,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 272677983.0,
+            "p90": 300606548.0,
+            "peak": 300606548.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 5831.0,
+            "p90": 5831.0,
+            "peak": 5831.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 184.0,
+            "p90": 184.0,
+            "peak": 184.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 5831.0,
+            "p90": 5831.0,
+            "peak": 5831.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1982949.0,
+            "p90": 1982961.0,
+            "peak": 1982961.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 3632302.0,
+            "p90": 3632326.0,
+            "peak": 3632326.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1519.0,
+            "p90": 1519.0,
+            "peak": 1519.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 340065188.0,
+            "p90": 340066284.0,
+            "peak": 340066284.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 458297344.0,
+            "p90": 458297344.0,
+            "peak": 458297344.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 23169732.0,
+            "p90": 23169732.0,
+            "peak": 23169732.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 276.509544,
+            "p90": 340.41703,
+            "peak": 340.41703
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "performance": {
+        "quality": "medium",
+        "renderScale": 0.8299999833106995,
+        "msaa": 2,
+        "shadowResolution": 1024,
+        "shadowCascades": 2,
+        "additionalLights": 4,
+        "mipLimit": 1,
+        "eligibleDetails": 55,
+        "culledDetails": 7,
+        "ambientEmitters": 1,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 44.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 77,
+        "movingSectors": 0,
+        "shadowBatches": 120,
+        "shadowSlotsAvoided": 379,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 120,
+        "floorQueries": 20,
+        "floorCandidateChecks": 85,
+        "rangeQueries": 1,
+        "rangeCandidates": 12,
+        "lobbyReadyMs": 2846.7372509614515,
+        "arenaSetupMs": 26.4208,
+        "matchSetupMs": 41.751400000000004,
+        "visualBudgetSetupMs": 1.213799999999999,
+        "totalAllocatedBytes": 335841657,
+        "totalReservedBytes": 467038208,
+        "monoUsedBytes": 6713344,
+        "monoHeapBytes": 8036352,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 322885769.0,
+            "p90": 327499494.0,
+            "peak": 327499494.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 7175.0,
+            "p90": 7818.0,
+            "peak": 7818.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 431.0,
+            "p90": 452.0,
+            "peak": 452.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 7174.0,
+            "p90": 7816.0,
+            "peak": 7816.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 2137608.0,
+            "p90": 2359888.0,
+            "peak": 2359888.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 4079822.0,
+            "p90": 4415565.0,
+            "peak": 4415565.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1519.0,
+            "p90": 1873.0,
+            "peak": 1873.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 343435445.0,
+            "p90": 343928509.0,
+            "peak": 343928509.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 475074560.0,
+            "p90": 475074560.0,
+            "peak": 475074560.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 18890436.0,
+            "p90": 18890436.0,
+            "peak": 18890436.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 323.724656,
+            "p90": 719.912104,
+            "peak": 719.912104
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      }
+    },
+    {
+      "mode": "ritual-review-frost_age",
+      "arena": "island",
+      "ritualId": "frost_age",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "screenshot": "potato/island-ritual-review-frost_age.png",
+      "quality": "potato",
+      "width": 960,
+      "height": 540,
+      "frames": 8,
+      "collidersBefore": 177,
+      "collidersAfter": 177,
+      "initialMarks": 7,
+      "confirmedImpacts": 7,
+      "restored": true,
+      "damagePreserved": true,
+      "sourcePreserved": true,
+      "damageHp": 112.0,
+      "terrainHp": 0.0,
+      "actorHp": 44.427276611328125,
+      "medianMs": 192.6277618408203,
+      "p90Ms": 222.6719512939453,
+      "p99Ms": 222.6719512939453,
+      "baselineMs": 167.10751342773438,
+      "phases": [
+        {
+          "phase": "before",
+          "screenshot": "potato/island-ritual-review-frost_age-before.png",
+          "weather": "",
+          "strength": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 0,
+          "confirmed": 0,
+          "weatherObjects": 0,
+          "weatherTriangles": 0,
+          "frostSlots": 0,
+          "sky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "warning",
+          "screenshot": "potato/island-ritual-review-frost_age-warning.png",
+          "weather": "frost_age",
+          "strength": 0.490613728761673,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 7,
+          "confirmed": 0,
+          "weatherObjects": 131,
+          "weatherTriangles": 2344,
+          "frostSlots": 1080,
+          "sky": {
+            "x": 3.0,
+            "y": 0.490613728761673,
+            "z": 1.4039998054504395,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "approach",
+          "screenshot": "potato/island-ritual-review-frost_age-approach.png",
+          "weather": "frost_age",
+          "strength": 0.490613728761673,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 7,
+          "confirmed": 0,
+          "weatherObjects": 131,
+          "weatherTriangles": 2344,
+          "frostSlots": 1080,
+          "sky": {
+            "x": 3.0,
+            "y": 0.490613728761673,
+            "z": 1.4039998054504395,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "impact",
+          "screenshot": "potato/island-ritual-review-frost_age-impact.png",
+          "weather": "frost_age",
+          "strength": 0.5628981590270996,
+          "gravity": 1.0,
+          "friction": 0.36000001430511475,
+          "running": true,
+          "incoming": 0,
+          "marks": 6,
+          "confirmed": 1,
+          "weatherObjects": 131,
+          "weatherTriangles": 2344,
+          "frostSlots": 1080,
+          "sky": {
+            "x": 3.0,
+            "y": 0.5628981590270996,
+            "z": 1.8199999332427979,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "active",
+          "screenshot": "potato/island-ritual-review-frost_age.png",
+          "weather": "frost_age",
+          "strength": 1.0,
+          "gravity": 1.0,
+          "friction": 0.36000001430511475,
+          "running": true,
+          "incoming": 0,
+          "marks": 5,
+          "confirmed": 2,
+          "weatherObjects": 131,
+          "weatherTriangles": 2344,
+          "frostSlots": 1080,
+          "sky": {
+            "x": 3.0,
+            "y": 1.0,
+            "z": 3.483333110809326,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "wide",
+          "screenshot": "potato/island-ritual-review-frost_age-wide.png",
+          "weather": "frost_age",
+          "strength": 1.0,
+          "gravity": 1.0,
+          "friction": 0.36000001430511475,
+          "running": true,
+          "incoming": 0,
+          "marks": 5,
+          "confirmed": 2,
+          "weatherObjects": 131,
+          "weatherTriangles": 2344,
+          "frostSlots": 1080,
+          "sky": {
+            "x": 3.0,
+            "y": 1.0,
+            "z": 3.483333110809326,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "recovery",
+          "screenshot": "potato/island-ritual-review-frost_age-recovery.png",
+          "weather": "frost_age",
+          "strength": 0.43200603127479553,
+          "gravity": 1.0,
+          "friction": 0.36000001430511475,
+          "running": true,
+          "incoming": 0,
+          "marks": 0,
+          "confirmed": 7,
+          "weatherObjects": 131,
+          "weatherTriangles": 2344,
+          "frostSlots": 1080,
+          "sky": {
+            "x": 3.0,
+            "y": 0.43200603127479553,
+            "z": 12.049999237060547,
+            "w": 1.0
+          },
+          "source": {
+            "x": 0.46640029549598694,
+            "y": 0.2729519307613373,
+            "z": -0.8414083123207092,
+            "w": 0.0
+          }
+        },
+        {
+          "phase": "after",
+          "screenshot": "potato/island-ritual-review-frost_age-after.png",
+          "weather": "",
+          "strength": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "running": false,
+          "incoming": 0,
+          "marks": 0,
+          "confirmed": 7,
+          "weatherObjects": 0,
+          "weatherTriangles": 0,
+          "frostSlots": 0,
+          "sky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "source": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          }
+        }
+      ],
+      "beforePerformance": {
+        "quality": "potato",
+        "renderScale": 0.6499999761581421,
+        "msaa": 1,
+        "shadowResolution": 512,
+        "shadowCascades": 1,
+        "additionalLights": 2,
+        "mipLimit": 2,
+        "eligibleDetails": 55,
+        "culledDetails": 25,
+        "ambientEmitters": 1,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 24.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 77,
+        "movingSectors": 0,
+        "shadowBatches": 120,
+        "shadowSlotsAvoided": 379,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 120,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2799.6299888163267,
+        "arenaSetupMs": 30.620700000000003,
+        "matchSetupMs": 51.876000000000005,
+        "visualBudgetSetupMs": 1.8115000000000023,
+        "totalAllocatedBytes": 332471753,
+        "totalReservedBytes": 453406720,
+        "monoUsedBytes": 6692864,
+        "monoHeapBytes": 8097792,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 164895736.0,
+            "p90": 276455328.0,
+            "peak": 276455328.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 2942.0,
+            "p90": 2942.0,
+            "peak": 2942.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 118.0,
+            "p90": 118.0,
+            "peak": 118.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 2942.0,
+            "p90": 2942.0,
+            "peak": 2942.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 999728.0,
+            "p90": 999734.0,
+            "peak": 999734.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1830828.0,
+            "p90": 1830840.0,
+            "peak": 1830840.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 756.0,
+            "p90": 756.0,
+            "peak": 756.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 339157521.0,
+            "p90": 340111060.0,
+            "peak": 340111060.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 461504512.0,
+            "p90": 461504512.0,
+            "peak": 461504512.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 10827596.0,
+            "p90": 10827596.0,
+            "peak": 10827596.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 164.899621,
+            "p90": 264.908841,
+            "peak": 264.908841
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "performance": {
+        "quality": "potato",
+        "renderScale": 0.6499999761581421,
+        "msaa": 1,
+        "shadowResolution": 512,
+        "shadowCascades": 1,
+        "additionalLights": 2,
+        "mipLimit": 2,
+        "eligibleDetails": 55,
+        "culledDetails": 26,
+        "ambientEmitters": 1,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 24.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 77,
+        "movingSectors": 0,
+        "shadowBatches": 120,
+        "shadowSlotsAvoided": 379,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 120,
+        "floorQueries": 20,
+        "floorCandidateChecks": 85,
+        "rangeQueries": 1,
+        "rangeCandidates": 12,
+        "lobbyReadyMs": 2799.6299888163267,
+        "arenaSetupMs": 30.620700000000003,
+        "matchSetupMs": 51.876000000000005,
+        "visualBudgetSetupMs": 1.8115000000000023,
+        "totalAllocatedBytes": 334581129,
+        "totalReservedBytes": 470183936,
+        "monoUsedBytes": 6569984,
+        "monoHeapBytes": 8097792,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 186796248.0,
+            "p90": 212082161.0,
+            "peak": 212082161.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 4258.0,
+            "p90": 4453.0,
+            "peak": 4453.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 360.0,
+            "p90": 374.0,
+            "peak": 374.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 4256.0,
+            "p90": 4451.0,
+            "peak": 4451.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1156314.0,
+            "p90": 1215994.0,
+            "peak": 1215994.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 2279081.0,
+            "p90": 2363171.0,
+            "peak": 2363171.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 756.0,
+            "p90": 823.0,
+            "peak": 823.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 341898809.0,
+            "p90": 342136555.0,
+            "peak": 342136555.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 478281728.0,
+            "p90": 478281728.0,
+            "peak": 478281728.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 7338796.0,
+            "p90": 7338796.0,
+            "peak": 7338796.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 199.11542,
+            "p90": 547.812137,
+            "peak": 547.812137
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      }
+    }
+  ]
+}

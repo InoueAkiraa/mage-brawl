@@ -115,6 +115,28 @@ static class Program
             Assert(!citadelSchedule.Tick(t+e.Spec.Total+.02f,180-t,false,true).IsActive,"Citadel expiration");
         }
         Assert(citadelSeen.SetEquals(new[]{"citadel_alignment","citadel_parade","citadel_festival"}),"all Citadel event IDs");
+        // All six arenas have their own complete deterministic lottery.
+        var allLive=new System.Collections.Generic.HashSet<string>();
+        foreach(var arena in new[]{"island","sky","forest","glacier","volcano","traps"}){
+            var defs=LiveEventCatalog.ForArena(arena);
+            Assert(defs.Length==3,"exactly three live events: "+arena);
+            var a=new LiveEventSchedule(arena,401);var b=new LiveEventSchedule(arena,401);
+            var ids=new System.Collections.Generic.HashSet<string>();
+            for(int k=0;k<3;k++){
+                float t=a.NextTime;var f=a.Tick(t,180,false,true);var g=b.Tick(t,180,false,true);
+                Assert(f.IsActive&&f.Spec.Arena==arena&&f.Spec.Id==g.Spec.Id&&f.Seed==g.Seed,"stable arena lottery "+arena);
+                Assert(ids.Add(f.Spec.Id)&&allLive.Add(f.Spec.Id),"globally unique event id");
+                Near(f.Friction,1,"warning friction unchanged");Near(f.Gravity,1,"warning gravity unchanged");
+                var c=a.Tick(t+f.Spec.Warning+1.5f,180,false,true);
+                Near(c.Gravity,f.Spec.Gravity,"active gravity");Near(c.Friction,f.Spec.Friction,"active friction");
+                var rec=a.Tick(t+f.Spec.Warning+f.Spec.Duration+f.Spec.Recovery*.5f,180,false,true);
+                Assert(rec.Phase==LiveEventPhase.Recovery,"recovery");
+                Near(rec.Gravity,(1+f.Spec.Gravity)*.5f,"gravity smooth recovery");Near(rec.Friction,(1+f.Spec.Friction)*.5f,"friction smooth recovery");
+                Assert(!a.Tick(t+f.Spec.Total+.1f,180,false,true).IsActive,"natural expiration");b.Tick(t+f.Spec.Total+.1f,180,false,true);
+                Near(a.NextTime,b.NextTime,"deterministic cooldown");
+            }
+        }
+        Assert(allLive.Count==18,"all 18 live events are unique");
         Console.WriteLine("CORE TEST PASS: "+count+" assertions");
     }
 }

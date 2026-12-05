@@ -1,18 +1,18 @@
 # Eventos ao vivo e catástrofes — direção de produção
 
-**Estado:** diagnóstico e backlog de 18 eventos; [três das Ruínas Celestes](LIVE_SKY_EVENTS.md) e [três da Cidadela](LIVE_CITADEL_EVENTS.md) implementados (6/18), os outros doze ainda em projeto. A revisão nativa, testes e ligação à autoridade são gates por evento. Não alterar tacitamente as regras do Godot ou servidor atual.
+**Estado: 18/18 eventos implementados** no duelo local Unity — [Ruínas Celestes](LIVE_SKY_EVENTS.md), [Cidadela](LIVE_CITADEL_EVENTS.md) e [quatro outras arenas](WORLD_PHENOMENA.md). A segunda família de [relíquias impossíveis](FESTIVAL_V2.md) e a [produção das três ults](ULTIMATES_V2.md) ampliam as assinaturas. A arquitetura por ID, seed e tempo prepara a futura autoridade host, sem afirmar nova integração online nem modificar o protocolo Godot/servidor. O diagnóstico inicial abaixo foi preservado como histórico da direção de produção.
 
-## O que existe realmente
+## Diagnóstico original das ults e resposta de produção
 
 O grimório já oferece três catástrofes, desbloqueadas após três eliminações, uma por partida por mago. `RitualController.TryStart` gera círculos a partir de adversários, spawns e estruturas, valida piso, evita sobreposição e aplica 1,8 s de aviso. `Tick` ativa a atmosfera e, em tempos escalonados, chama `SpellCombat.RitualImpact`. O estado de combate é separado das partículas. O controlador é local à partida Unity; não há sincronização de eventos novos no servidor Godot.
 
-| Ult atual | Duração | Interação efetiva | Problema de apresentação |
+| Ult | Duração | Interação efetiva (preservada) | Problema antes do refinamento |
 |---|---:|---|---|
 | Chuva do Fim | 10 s | 8 marcas no máximo, raio 4; impacto 27 de dano com queda radial, queimadura, impulso, dano de estrutura 58 e terreno | O meteoro desenhado durante a fase ativa chega tarde para o primeiro alvo; céu e escala da trajetória ainda não transmitem a aproximação de um corpo distante. |
 | Ruptura Astral | 11 s | 6 marcas no máximo, raio 4,8; gravidade global 0,46, impulsos ascendentes, dano 13 e estrutura 28/terreno | Levitação de fragmentos é visual; faltam horizonte que se dobra, progressão espacial, silhuetas e transição que justifiquem a gravidade alterada. |
 | Era do Silêncio | 11 s | 7 marcas no máximo, raio 4,4; atrito global 0,36, dano 15, lentidão, geada local, estrutura 14 | A nevasca/aplicação de material existem; evolução da frente de congelamento, grandes formações cristalinas e degelo ainda não têm personalidade de catástrofe. |
 
-Valores de dano antes de mitigação/cobertura e queda por distância; número de marcas é limite, não garantia (pisos reais e separação). Em `RitualWeatherVisual` os blocos de material da geada são salvos e restaurados. `MapAtmosphere.BeginWeather` atualmente é uma única camada: `EndWeather` remove o céu temporário, partículas e blocos. `RitualController.Clear` restaura a atmosfera. Um evento independente que chamar essas funções sem coordenação pode apagar a ult ou ficar preso durante troca de arena. Portanto, primeiro resolver a arbitragem.
+Valores de dano antes de mitigação/cobertura e queda por distância; número de marcas é limite, não garantia (pisos reais e separação). O diagnóstico apontava o risco de um evento apagar o clima de uma ult. A solução implementada usa propriedade explícita da atmosfera, preempção após aceitação real da ult e limpeza por lease; a geada agora possui sua própria camada de mesh/MPBs, sem sobrescrever o material de combate. O clima e a aproximação do meteoro começam durante o aviso real, antes do dano. Consulte [Ults v2](ULTIMATES_V2.md).
 
 ### Direção das ults
 
@@ -23,9 +23,9 @@ O objetivo é uma sequência em escala de arena, com assinatura visual própria,
 - **Era do Silêncio:** halo boreal e frente fria avança com direção, cantaria congela em ondas reconhecíveis, cristais emergem visualmente e neve ganha profundidade e contraluz. Mantém atrito e zonas reais; fogo remove a geada onde a regra se aplica. Degelo por rachaduras e dissipação.
 - Uma futura catástrofe cômica pode trocar temporariamente o visual de todos os instrumentos por artefatos impossíveis, com animação de inspeção própria. A magia continua a ser conjurada e confirmada pelo mesmo sistema. Evitar imitação de armas reais, assets de jogos, interface, animações copiadas; o humor vem de uma ferramenta absurda com acabamento inesperadamente realista (bule cromado, relicário de bolso, brinquedo mágico, adaga cenográfica cerimonial), não de simular funcionamento de armamento.
 
-## 18 eventos únicos — projeto por arena
+## 18 eventos únicos — catálogo por arena
 
-Eventos de mundo independem de eliminações. Devem parecer fenômenos locais, não mais três ults repetidas em todos os mapas. Cada evento tem três fases (anúncio, clímax, saída). Cenas distantes só têm apresentação; efeitos físicos usam a autoridade, aviso e terreno real. A tabela é backlog criativo, cada linha requer protótipo, teste e aprovação visual.
+Eventos de mundo independem de eliminações. Devem parecer fenômenos locais, não mais três ults repetidas em todos os mapas. Cada evento tem três fases (anúncio, clímax, saída). Cenas distantes só têm apresentação; efeitos físicos usam a autoridade, aviso e terreno real. A tabela documenta a direção de produção e as assinaturas realizadas; detalhes de orçamento e testes estão nos relatórios por arena.
 
 | Arena | Evento | Assinatura e interação proposta |
 |---|---|---|
@@ -36,7 +36,7 @@ Eventos de mundo independem de eliminações. Devem parecer fenômenos locais, n
 | Ruínas Celestes | Cortejo dos Leviatãs de Nuvem | Formações gigantes com silhuetas orgânicas atravessam o horizonte, ocultam e revelam o sol; deslocamento lento, sombra ampla controlada, nunca collider ou criatura inimiga falsa. |
 | Ruínas Celestes | Virada dos Ventos | Guinchos, bandeiras e cascatas respondem a um vendaval de cima para baixo; descida desacelerada temporariamente após aviso global, sem teletransportar plataformas nem mudar spawns. |
 | Geleira | Aurora nas Fendas | Cortinas boreais volumétricas, reflexos frios no gelo e pulso de cristais; apresentação de luz direcional coerente, sem obscurecer chão. |
-| Geleira | A Rachadura Antiga | Fraturas luminosas desenham setores específicos, estalo, lascas gradativas; somente dano neutro anunciado e validado nos setores não reforçados, se a regra de autoridade futura permitir. |
+| Geleira | A Rachadura Antiga | Fraturas luminosas desenham fisicamente a superfície dos setores elegíveis e surgem lascas cenográficas; seguem a plataforma, desaparecem com o setor destruído, sem dano neutro novo. |
 | Geleira | Sopro do Gigante Adormecido | Silhueta mineral do titã emerge no maciço distante; cristais/névoa descem em uma onda; aviso de breve redução de atrito, zonas de segurança claras. |
 | Vulcão | Respiração do Caldeirão | Cratera inicia clarão, plume gigante e chuva de material incandescente distante; somente círculos reais anunciados podem atingir jogadores. |
 | Vulcão | Cinzas de Obsidiana | Nuvem escura encobre fonte, brilho das fendas e canal de lava pulsa, sombra e cinzas atravessam cenário; contraste dos perigos não é removido. |
@@ -46,7 +46,7 @@ Eventos de mundo independem de eliminações. Devem parecer fenômenos locais, n
 | Floresta | Carnaval dos Familiares | Chapéus/amuletos tornam-se adereços vegetais e fungos gigantes por alguns segundos, com foley próprio e expressões; animais e familiares conservam sua leitura. |
 | Santuário | Marcha dos Sinos Fantasmas | Grandes sinos espectrais e sombras atravessam arcadas; ondas de luz percorrem obeliscos, aviso distinto das armadilhas reais. |
 | Santuário | Ressonância dos Oito Altares | Sequência cromática dos oito elementos entre altares e céu, ecos nos pilares e cenário; se um altar real reagir, apenas por seu estado e regras normais, sem ativação silenciosa. |
-| Santuário | Lua Espelhada | Duas fases lunares e arquitetura celeste impossível se revelam, sombras mudam na direção de uma fonte declarada; sem rotação forçada da câmera ou inversão de controles. |
+| Santuário | Lua Espelhada | Miragem lunar e arquitetura celeste invertida; a lua original e a direção de sombra são preservadas, sem rotação forçada da câmera ou inversão de controles. |
 
 ## Fundação técnica e ordem de execução
 
@@ -65,4 +65,9 @@ O catálogo habilitou os três eventos das Ruínas Celestes — [Maré, Leviatã
 
 ## Segundo checkpoint: Cidadela
 
-[Arquivo Celeste, Desfile dos Distritos Perdidos e Feira dos Relicários Impossíveis](LIVE_CITADEL_EVENTS.md) ampliam o catálogo a seis acontecimentos em duas arenas. O arquivo transforma o panorama em carta noturna, o desfile move exclusivamente as dez ilhas decorativas e a feira troca as carcaças dos cajados, não a conjuração real. A inspeção original por I / D-pad acima é cancelável. Os doze eventos de Geleira, Vulcão, Floresta e Santuário continuam especificações, e as três ults seguem o backlog de refinamento acima.
+[Arquivo Celeste, Desfile dos Distritos Perdidos e Feira dos Relicários Impossíveis](LIVE_CITADEL_EVENTS.md) ampliam o catálogo a seis acontecimentos em duas arenas. O arquivo transforma o panorama em carta noturna, o desfile move exclusivamente as dez ilhas decorativas e a feira troca as carcaças dos cajados, não a conjuração real. A inspeção original por I / D-pad acima é cancelável. Este foi o checkpoint intermediário (6/18).
+
+
+## Terceiro checkpoint: catálogo completo e ults ampliadas
+
+Os doze novos fenômenos das quatro arenas estão no catálogo e no diretor, totalizando **18**. A Feira ganhou duas famílias de quatro carcaças distintas, clássica e moderna, com inspeção própria e empunhadura preservada. As três ults têm antecipação, clímax e recuperação atmosféricos, mantendo as regras de dano e modificadores originais. [Fenômenos](WORLD_PHENOMENA.md) · [Relicários v2](FESTIVAL_V2.md) · [Ults](ULTIMATES_V2.md) · [Índice de evidência nativa](PHENOMENA_VALIDATION.md).

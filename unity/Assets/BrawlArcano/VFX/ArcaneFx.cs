@@ -38,6 +38,20 @@ namespace BrawlArcano.VFX {
             var status=actor.gameObject.AddComponent<ActorStatusVfx>();status.Configure(actor,visuals,ParticleMaterial);
         }
         public GameObject Projectile(SpellAsset spell)=>visuals.CreateProjectile(spell,ParticleMaterial(spell.spec.element));
+        /// <summary>Distinct ritual-scale comet. It is still a presentation
+        /// of an already scheduled mark, never a physics projectile.</summary>
+        public GameObject RitualMeteor(SpellAsset spell){
+            var g=Projectile(spell);g.name="Ritual comet • approaching mark";g.transform.localScale=Vector3.one*2.6f;
+            var fire=ElementalArt.Style("fire");
+            // A real metres-long swept volume behind the mineral core; the
+            // view-angle-independent plume connects high sky to the mark.
+            visuals.Surface(g.transform,"Incandescent atmospheric spine",visuals.Meshes.Flow,Vector3.back*2.6f,
+                new Vector3(.78f,.86f,3.65f),Quaternion.identity,fire,new Color(1,.51f,.13f),3,.85f);
+            if(BrawlArcano.Gameplay.GraphicsQuality.Active!=BrawlArcano.Gameplay.GraphicsTier.Potato)
+                visuals.Surface(g.transform,"Diffuse sheath of falling fire",visuals.Meshes.Flow,Vector3.back*3.25f,
+                    new Vector3(1.53f,1.31f,4.5f),Quaternion.Euler(0,0,22),fire,spell.Color,3,.39f);
+            return g;
+        }
         public void Cast(SpellAsset spell,Vector3 origin,Vector3 direction,bool local){
             // First-person conjuration now originates at the actual crystal.
             // Keep the remote/trap glyph, avoid a duplicate screen-sized halo.

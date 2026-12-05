@@ -1,0 +1,2231 @@
+{
+  "native": true,
+  "reviews": [
+    {
+      "mode": "citadel-event-festival",
+      "arena": "island",
+      "eventId": "citadel_festival",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "screenshot": "high/island-citadel-event-festival.png",
+      "quality": "high",
+      "width": 960,
+      "height": 540,
+      "frames": 8,
+      "matchSeed": 401,
+      "collidersBefore": 177,
+      "collidersAfter": 177,
+      "medianMs": 334.8695068359375,
+      "p90Ms": 556.9987182617188,
+      "p99Ms": 556.9987182617188,
+      "baselineMs": 342.5687255859375,
+      "restored": true,
+      "phases": [
+        {
+          "phase": "before",
+          "screenshot": "high/island-citadel-event-festival-before.png",
+          "elapsed": 0.0,
+          "intensity": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 0,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "warning",
+          "screenshot": "high/island-citadel-event-festival-warning.png",
+          "elapsed": 2.751999855041504,
+          "intensity": 0.23667199909687042,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 35790,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "active",
+          "screenshot": "high/island-citadel-event-festival.png",
+          "elapsed": 10.633334159851074,
+          "intensity": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 5,
+          "uniqueTriangles": 35790,
+          "festivalRelics": 5,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "Câmera do Amanhã",
+          "worldArtifacts": [
+            "Câmera do Amanhã",
+            "Holofote da Realidade",
+            "Console do Outro Mundo",
+            "Scanner Interdimensional"
+          ]
+        },
+        {
+          "phase": "wide",
+          "screenshot": "high/island-citadel-event-festival-wide.png",
+          "elapsed": 10.633334159851074,
+          "intensity": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 4,
+          "uniqueTriangles": 35790,
+          "festivalRelics": 5,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "Câmera do Amanhã",
+          "worldArtifacts": [
+            "Câmera do Amanhã",
+            "Holofote da Realidade",
+            "Console do Outro Mundo",
+            "Scanner Interdimensional"
+          ]
+        },
+        {
+          "phase": "recovery",
+          "screenshot": "high/island-citadel-event-festival-recovery.png",
+          "elapsed": 20.06999969482422,
+          "intensity": 0.42525017261505127,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 5,
+          "uniqueTriangles": 35790,
+          "festivalRelics": 5,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "Câmera do Amanhã",
+          "worldArtifacts": [
+            "Câmera do Amanhã",
+            "Holofote da Realidade",
+            "Console do Outro Mundo",
+            "Scanner Interdimensional"
+          ]
+        },
+        {
+          "phase": "after",
+          "screenshot": "high/island-citadel-event-festival-after.png",
+          "elapsed": 0.0,
+          "intensity": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 0,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "beforePerformance": {
+        "quality": "high",
+        "renderScale": 1.0,
+        "msaa": 2,
+        "shadowResolution": 2048,
+        "shadowCascades": 3,
+        "additionalLights": 8,
+        "mipLimit": 0,
+        "eligibleDetails": 55,
+        "culledDetails": 0,
+        "ambientEmitters": 1,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 64.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 77,
+        "movingSectors": 0,
+        "shadowBatches": 120,
+        "shadowSlotsAvoided": 379,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 120,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 3003.3936251609975,
+        "arenaSetupMs": 26.212500000000002,
+        "matchSetupMs": 31.998,
+        "visualBudgetSetupMs": 0.2353999999999985,
+        "totalAllocatedBytes": 333643144,
+        "totalReservedBytes": 457601024,
+        "monoUsedBytes": 6815744,
+        "monoHeapBytes": 7999488,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 341624806.0,
+            "p90": 559620363.0,
+            "peak": 559620363.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 6166.0,
+            "p90": 6166.0,
+            "peak": 6166.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 194.0,
+            "p90": 194.0,
+            "peak": 194.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 6166.0,
+            "p90": 6166.0,
+            "peak": 6166.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 2158437.0,
+            "p90": 2158457.0,
+            "peak": 2158457.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 4000499.0,
+            "p90": 4000539.0,
+            "peak": 4000539.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1839.0,
+            "p90": 1839.0,
+            "peak": 1839.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 340450400.0,
+            "p90": 341398248.0,
+            "peak": 341398248.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 465600512.0,
+            "p90": 465600512.0,
+            "peak": 465600512.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 40486244.0,
+            "p90": 40486244.0,
+            "peak": 40486244.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 347.393203,
+            "p90": 392.129429,
+            "peak": 392.129429
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "performance": {
+        "quality": "high",
+        "renderScale": 1.0,
+        "msaa": 2,
+        "shadowResolution": 2048,
+        "shadowCascades": 3,
+        "additionalLights": 8,
+        "mipLimit": 0,
+        "eligibleDetails": 55,
+        "culledDetails": 0,
+        "ambientEmitters": 1,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 64.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 77,
+        "movingSectors": 0,
+        "shadowBatches": 120,
+        "shadowSlotsAvoided": 379,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 120,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 3003.3936251609975,
+        "arenaSetupMs": 26.212500000000002,
+        "matchSetupMs": 31.998,
+        "visualBudgetSetupMs": 0.2353999999999985,
+        "totalAllocatedBytes": 335399191,
+        "totalReservedBytes": 457601024,
+        "monoUsedBytes": 6877184,
+        "monoHeapBytes": 10768384,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 328230992.0,
+            "p90": 556994369.0,
+            "peak": 556994369.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 6157.0,
+            "p90": 6157.0,
+            "peak": 6157.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 184.0,
+            "p90": 184.0,
+            "peak": 184.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 6157.0,
+            "p90": 6157.0,
+            "peak": 6157.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 2123367.0,
+            "p90": 2123371.0,
+            "peak": 2123371.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 4051913.0,
+            "p90": 4051921.0,
+            "peak": 4051921.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1840.0,
+            "p90": 1840.0,
+            "peak": 1840.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 342804047.0,
+            "p90": 343193881.0,
+            "peak": 343193881.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 468369408.0,
+            "p90": 468369408.0,
+            "peak": 468369408.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 34265444.0,
+            "p90": 34265444.0,
+            "peak": 34265444.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 332.690498,
+            "p90": 532.780186,
+            "peak": 532.780186
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "inspectionStarted": true,
+      "inspectionDisplacement": 0.24791570007801056,
+      "inspectionScreenshot": "high/island-citadel-event-festival-inspect.png",
+      "artifactScreenshots": [
+        {
+          "artifact": "Holofote da Realidade",
+          "screenshot": "high/island-citadel-event-festival-wide.png"
+        },
+        {
+          "artifact": "Console do Outro Mundo",
+          "screenshot": "high/island-citadel-event-festival-artifact-2.png"
+        },
+        {
+          "artifact": "Scanner Interdimensional",
+          "screenshot": "high/island-citadel-event-festival-artifact-3.png"
+        }
+      ]
+    },
+    {
+      "mode": "citadel-event-festival",
+      "arena": "island",
+      "eventId": "citadel_festival",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "screenshot": "medium/island-citadel-event-festival.png",
+      "quality": "medium",
+      "width": 960,
+      "height": 540,
+      "frames": 8,
+      "matchSeed": 401,
+      "collidersBefore": 177,
+      "collidersAfter": 177,
+      "medianMs": 260.7133483886719,
+      "p90Ms": 279.3622131347656,
+      "p99Ms": 279.3622131347656,
+      "baselineMs": 264.36968994140625,
+      "restored": true,
+      "phases": [
+        {
+          "phase": "before",
+          "screenshot": "medium/island-citadel-event-festival-before.png",
+          "elapsed": 0.0,
+          "intensity": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 0,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "warning",
+          "screenshot": "medium/island-citadel-event-festival-warning.png",
+          "elapsed": 2.752000093460083,
+          "intensity": 0.23667199909687042,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 35790,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "active",
+          "screenshot": "medium/island-citadel-event-festival.png",
+          "elapsed": 10.633334159851074,
+          "intensity": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 5,
+          "uniqueTriangles": 35790,
+          "festivalRelics": 5,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "Câmera do Amanhã",
+          "worldArtifacts": [
+            "Câmera do Amanhã",
+            "Holofote da Realidade",
+            "Console do Outro Mundo",
+            "Scanner Interdimensional"
+          ]
+        },
+        {
+          "phase": "wide",
+          "screenshot": "medium/island-citadel-event-festival-wide.png",
+          "elapsed": 10.633334159851074,
+          "intensity": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 4,
+          "uniqueTriangles": 35790,
+          "festivalRelics": 5,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "Câmera do Amanhã",
+          "worldArtifacts": [
+            "Câmera do Amanhã",
+            "Holofote da Realidade",
+            "Console do Outro Mundo",
+            "Scanner Interdimensional"
+          ]
+        },
+        {
+          "phase": "recovery",
+          "screenshot": "medium/island-citadel-event-festival-recovery.png",
+          "elapsed": 20.06999969482422,
+          "intensity": 0.42525017261505127,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 5,
+          "uniqueTriangles": 35790,
+          "festivalRelics": 5,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "Câmera do Amanhã",
+          "worldArtifacts": [
+            "Câmera do Amanhã",
+            "Holofote da Realidade",
+            "Console do Outro Mundo",
+            "Scanner Interdimensional"
+          ]
+        },
+        {
+          "phase": "after",
+          "screenshot": "medium/island-citadel-event-festival-after.png",
+          "elapsed": 0.0,
+          "intensity": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 0,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "beforePerformance": {
+        "quality": "medium",
+        "renderScale": 0.8299999833106995,
+        "msaa": 2,
+        "shadowResolution": 1024,
+        "shadowCascades": 2,
+        "additionalLights": 4,
+        "mipLimit": 1,
+        "eligibleDetails": 55,
+        "culledDetails": 7,
+        "ambientEmitters": 1,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 44.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 77,
+        "movingSectors": 0,
+        "shadowBatches": 120,
+        "shadowSlotsAvoided": 379,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 120,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2802.1294506235827,
+        "arenaSetupMs": 27.6736,
+        "matchSetupMs": 46.1619,
+        "visualBudgetSetupMs": 1.2615000000000016,
+        "totalAllocatedBytes": 334045440,
+        "totalReservedBytes": 453406720,
+        "monoUsedBytes": 6852608,
+        "monoHeapBytes": 8105984,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 252186114.0,
+            "p90": 320644901.0,
+            "peak": 320644901.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 5828.0,
+            "p90": 5828.0,
+            "peak": 5828.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 184.0,
+            "p90": 184.0,
+            "peak": 184.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 5828.0,
+            "p90": 5828.0,
+            "peak": 5828.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1982964.0,
+            "p90": 1982974.0,
+            "peak": 1982974.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 3630830.0,
+            "p90": 3630850.0,
+            "peak": 3630850.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1514.0,
+            "p90": 1514.0,
+            "peak": 1514.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 340883888.0,
+            "p90": 341633917.0,
+            "peak": 341633917.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 461512704.0,
+            "p90": 461512704.0,
+            "peak": 461512704.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 23169732.0,
+            "p90": 23169732.0,
+            "peak": 23169732.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 264.369269,
+            "p90": 320.648046,
+            "peak": 320.648046
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "performance": {
+        "quality": "medium",
+        "renderScale": 0.8299999833106995,
+        "msaa": 2,
+        "shadowResolution": 1024,
+        "shadowCascades": 2,
+        "additionalLights": 4,
+        "mipLimit": 1,
+        "eligibleDetails": 55,
+        "culledDetails": 7,
+        "ambientEmitters": 1,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 44.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 77,
+        "movingSectors": 0,
+        "shadowBatches": 120,
+        "shadowSlotsAvoided": 379,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 120,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2802.1294506235827,
+        "arenaSetupMs": 27.6736,
+        "matchSetupMs": 46.1619,
+        "visualBudgetSetupMs": 1.2615000000000016,
+        "totalAllocatedBytes": 335830800,
+        "totalReservedBytes": 453406720,
+        "monoUsedBytes": 6590464,
+        "monoHeapBytes": 10907648,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 260427517.0,
+            "p90": 271054989.0,
+            "peak": 271054989.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 5816.0,
+            "p90": 5816.0,
+            "peak": 5816.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 175.0,
+            "p90": 175.0,
+            "peak": 175.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 5816.0,
+            "p90": 5816.0,
+            "peak": 5816.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1944080.0,
+            "p90": 1944086.0,
+            "peak": 1944086.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 3665184.0,
+            "p90": 3665196.0,
+            "peak": 3665196.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1512.0,
+            "p90": 1512.0,
+            "peak": 1512.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 342417463.0,
+            "p90": 345113185.0,
+            "peak": 345113185.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 464314368.0,
+            "p90": 464314368.0,
+            "peak": 464314368.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 18890436.0,
+            "p90": 18890436.0,
+            "peak": 18890436.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 264.355368,
+            "p90": 279.362611,
+            "peak": 279.362611
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "inspectionStarted": true,
+      "inspectionDisplacement": 0.24798662960529327,
+      "inspectionScreenshot": "medium/island-citadel-event-festival-inspect.png",
+      "artifactScreenshots": [
+        {
+          "artifact": "Holofote da Realidade",
+          "screenshot": "medium/island-citadel-event-festival-wide.png"
+        },
+        {
+          "artifact": "Console do Outro Mundo",
+          "screenshot": "medium/island-citadel-event-festival-artifact-2.png"
+        },
+        {
+          "artifact": "Scanner Interdimensional",
+          "screenshot": "medium/island-citadel-event-festival-artifact-3.png"
+        }
+      ]
+    },
+    {
+      "mode": "citadel-event-festival",
+      "arena": "island",
+      "eventId": "citadel_festival",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "screenshot": "potato/island-citadel-event-festival.png",
+      "quality": "potato",
+      "width": 960,
+      "height": 540,
+      "frames": 8,
+      "matchSeed": 401,
+      "collidersBefore": 177,
+      "collidersAfter": 177,
+      "medianMs": 163.0415802001953,
+      "p90Ms": 248.4966583251953,
+      "p99Ms": 248.4966583251953,
+      "baselineMs": 172.3772430419922,
+      "restored": true,
+      "phases": [
+        {
+          "phase": "before",
+          "screenshot": "potato/island-citadel-event-festival-before.png",
+          "elapsed": 0.0,
+          "intensity": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 0,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "warning",
+          "screenshot": "potato/island-citadel-event-festival-warning.png",
+          "elapsed": 2.752000093460083,
+          "intensity": 0.23667199909687042,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 35790,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "active",
+          "screenshot": "potato/island-citadel-event-festival.png",
+          "elapsed": 10.633333206176758,
+          "intensity": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 5,
+          "uniqueTriangles": 35790,
+          "festivalRelics": 5,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "Câmera do Amanhã",
+          "worldArtifacts": [
+            "Câmera do Amanhã",
+            "Holofote da Realidade",
+            "Console do Outro Mundo",
+            "Scanner Interdimensional"
+          ]
+        },
+        {
+          "phase": "wide",
+          "screenshot": "potato/island-citadel-event-festival-wide.png",
+          "elapsed": 10.633333206176758,
+          "intensity": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 4,
+          "uniqueTriangles": 35790,
+          "festivalRelics": 5,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "Câmera do Amanhã",
+          "worldArtifacts": [
+            "Câmera do Amanhã",
+            "Holofote da Realidade",
+            "Console do Outro Mundo",
+            "Scanner Interdimensional"
+          ]
+        },
+        {
+          "phase": "recovery",
+          "screenshot": "potato/island-citadel-event-festival-recovery.png",
+          "elapsed": 20.07000160217285,
+          "intensity": 0.4252493381500244,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 5,
+          "uniqueTriangles": 35790,
+          "festivalRelics": 5,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "Câmera do Amanhã",
+          "worldArtifacts": [
+            "Câmera do Amanhã",
+            "Holofote da Realidade",
+            "Console do Outro Mundo",
+            "Scanner Interdimensional"
+          ]
+        },
+        {
+          "phase": "after",
+          "screenshot": "potato/island-citadel-event-festival-after.png",
+          "elapsed": 0.0,
+          "intensity": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 0,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "beforePerformance": {
+        "quality": "potato",
+        "renderScale": 0.6499999761581421,
+        "msaa": 1,
+        "shadowResolution": 512,
+        "shadowCascades": 1,
+        "additionalLights": 2,
+        "mipLimit": 2,
+        "eligibleDetails": 55,
+        "culledDetails": 24,
+        "ambientEmitters": 1,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 24.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 77,
+        "movingSectors": 0,
+        "shadowBatches": 120,
+        "shadowSlotsAvoided": 379,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 120,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2872.065004453515,
+        "arenaSetupMs": 89.1823,
+        "matchSetupMs": 68.07300000000001,
+        "visualBudgetSetupMs": 2.8038999999999987,
+        "totalAllocatedBytes": 332220037,
+        "totalReservedBytes": 451309568,
+        "monoUsedBytes": 6479872,
+        "monoHeapBytes": 8036352,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 172370895.0,
+            "p90": 292729996.0,
+            "peak": 292729996.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 2943.0,
+            "p90": 2943.0,
+            "peak": 2943.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 118.0,
+            "p90": 118.0,
+            "peak": 118.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 2943.0,
+            "p90": 2943.0,
+            "peak": 2943.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1001037.0,
+            "p90": 1001045.0,
+            "peak": 1001045.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1831342.0,
+            "p90": 1831358.0,
+            "peak": 1831358.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 757.0,
+            "p90": 757.0,
+            "peak": 757.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 338704677.0,
+            "p90": 338707076.0,
+            "peak": 338707076.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 459345920.0,
+            "p90": 459345920.0,
+            "peak": 459345920.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 10827596.0,
+            "p90": 10827596.0,
+            "peak": 10827596.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 165.97199,
+            "p90": 292.734753,
+            "peak": 292.734753
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "performance": {
+        "quality": "potato",
+        "renderScale": 0.6499999761581421,
+        "msaa": 1,
+        "shadowResolution": 512,
+        "shadowCascades": 1,
+        "additionalLights": 2,
+        "mipLimit": 2,
+        "eligibleDetails": 55,
+        "culledDetails": 24,
+        "ambientEmitters": 1,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 24.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 77,
+        "movingSectors": 0,
+        "shadowBatches": 120,
+        "shadowSlotsAvoided": 379,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 120,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2872.065004453515,
+        "arenaSetupMs": 89.1823,
+        "matchSetupMs": 68.07300000000001,
+        "visualBudgetSetupMs": 2.8038999999999987,
+        "totalAllocatedBytes": 334054346,
+        "totalReservedBytes": 451309568,
+        "monoUsedBytes": 8822784,
+        "monoHeapBytes": 10817536,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 162778217.0,
+            "p90": 248490839.0,
+            "peak": 248490839.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 2941.0,
+            "p90": 2941.0,
+            "peak": 2941.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 113.0,
+            "p90": 113.0,
+            "peak": 113.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 2941.0,
+            "p90": 2941.0,
+            "peak": 2941.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 987541.0,
+            "p90": 987543.0,
+            "peak": 987543.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1863350.0,
+            "p90": 1863354.0,
+            "peak": 1863354.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 761.0,
+            "p90": 761.0,
+            "peak": 761.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 342860843.0,
+            "p90": 343776639.0,
+            "peak": 343776639.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 462127104.0,
+            "p90": 462127104.0,
+            "peak": 462127104.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 7338796.0,
+            "p90": 7338796.0,
+            "peak": 7338796.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 165.854892,
+            "p90": 474.967387,
+            "peak": 474.967387
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "inspectionStarted": true,
+      "inspectionDisplacement": 0.24918045103549957,
+      "inspectionScreenshot": "potato/island-citadel-event-festival-inspect.png",
+      "artifactScreenshots": [
+        {
+          "artifact": "Holofote da Realidade",
+          "screenshot": "potato/island-citadel-event-festival-wide.png"
+        },
+        {
+          "artifact": "Console do Outro Mundo",
+          "screenshot": "potato/island-citadel-event-festival-artifact-2.png"
+        },
+        {
+          "artifact": "Scanner Interdimensional",
+          "screenshot": "potato/island-citadel-event-festival-artifact-3.png"
+        }
+      ]
+    },
+    {
+      "mode": "citadel-event-festival-classic",
+      "arena": "island",
+      "eventId": "citadel_festival",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "screenshot": "high/island-citadel-event-festival-classic.png",
+      "quality": "high",
+      "width": 960,
+      "height": 540,
+      "frames": 8,
+      "matchSeed": 400,
+      "collidersBefore": 177,
+      "collidersAfter": 177,
+      "medianMs": 339.177001953125,
+      "p90Ms": 365.43878173828125,
+      "p99Ms": 365.43878173828125,
+      "baselineMs": 341.954833984375,
+      "restored": true,
+      "phases": [
+        {
+          "phase": "before",
+          "screenshot": "high/island-citadel-event-festival-classic-before.png",
+          "elapsed": 0.0,
+          "intensity": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 0,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "warning",
+          "screenshot": "high/island-citadel-event-festival-classic-warning.png",
+          "elapsed": 2.751999855041504,
+          "intensity": 0.23667199909687042,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 39136,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "phase": "active",
+          "screenshot": "high/island-citadel-event-festival-classic.png",
+          "elapsed": 10.633334159851074,
+          "intensity": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 5,
+          "uniqueTriangles": 39136,
+          "festivalRelics": 5,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "Lamparina do Caos",
+          "worldArtifacts": [
+            "Lamparina do Caos",
+            "Ampulheta Desastrada",
+            "Bule do Oráculo",
+            "Sino do Riso"
+          ]
+        },
+        {
+          "phase": "wide",
+          "screenshot": "high/island-citadel-event-festival-classic-wide.png",
+          "elapsed": 10.633334159851074,
+          "intensity": 1.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 4,
+          "uniqueTriangles": 39136,
+          "festivalRelics": 5,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "Lamparina do Caos",
+          "worldArtifacts": [
+            "Lamparina do Caos",
+            "Ampulheta Desastrada",
+            "Bule do Oráculo",
+            "Sino do Riso"
+          ]
+        },
+        {
+          "phase": "recovery",
+          "screenshot": "high/island-citadel-event-festival-classic-recovery.png",
+          "elapsed": 20.06999969482422,
+          "intensity": 0.42525017261505127,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 5,
+          "uniqueTriangles": 39136,
+          "festivalRelics": 5,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "Lamparina do Caos",
+          "worldArtifacts": [
+            "Lamparina do Caos",
+            "Ampulheta Desastrada",
+            "Bule do Oráculo",
+            "Sino do Riso"
+          ]
+        },
+        {
+          "phase": "after",
+          "screenshot": "high/island-citadel-event-festival-classic-after.png",
+          "elapsed": 0.0,
+          "intensity": 0.0,
+          "gravity": 1.0,
+          "friction": 1.0,
+          "objects": 0,
+          "uniqueTriangles": 0,
+          "festivalRelics": 0,
+          "carnivalHats": 0,
+          "carnivalCharms": 0,
+          "cloud": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "gust": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "eventSky": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+          },
+          "districtDisplacement": 0.0,
+          "crownAlignment": 0.0,
+          "volcanicPulse": 0.0,
+          "firstPersonArtifact": "",
+          "worldArtifacts": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "beforePerformance": {
+        "quality": "high",
+        "renderScale": 1.0,
+        "msaa": 2,
+        "shadowResolution": 2048,
+        "shadowCascades": 3,
+        "additionalLights": 8,
+        "mipLimit": 0,
+        "eligibleDetails": 55,
+        "culledDetails": 0,
+        "ambientEmitters": 1,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 64.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 77,
+        "movingSectors": 0,
+        "shadowBatches": 120,
+        "shadowSlotsAvoided": 379,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 120,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2747.0341497256236,
+        "arenaSetupMs": 29.533,
+        "matchSetupMs": 42.4581,
+        "visualBudgetSetupMs": 0.24150000000000205,
+        "totalAllocatedBytes": 333297448,
+        "totalReservedBytes": 472281088,
+        "monoUsedBytes": 6688768,
+        "monoHeapBytes": 8036352,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 339386798.0,
+            "p90": 367151755.0,
+            "peak": 367151755.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 6166.0,
+            "p90": 6166.0,
+            "peak": 6166.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 194.0,
+            "p90": 194.0,
+            "peak": 194.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 6166.0,
+            "p90": 6166.0,
+            "peak": 6166.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 2158437.0,
+            "p90": 2158455.0,
+            "peak": 2158455.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 4000499.0,
+            "p90": 4000535.0,
+            "peak": 4000535.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1839.0,
+            "p90": 1839.0,
+            "peak": 1839.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 339983344.0,
+            "p90": 340790317.0,
+            "peak": 340790317.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 480317440.0,
+            "p90": 480317440.0,
+            "peak": 480317440.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 40486244.0,
+            "p90": 40486244.0,
+            "peak": 40486244.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 346.784718,
+            "p90": 390.444979,
+            "peak": 390.444979
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "performance": {
+        "quality": "high",
+        "renderScale": 1.0,
+        "msaa": 2,
+        "shadowResolution": 2048,
+        "shadowCascades": 3,
+        "additionalLights": 8,
+        "mipLimit": 0,
+        "eligibleDetails": 55,
+        "culledDetails": 0,
+        "ambientEmitters": 1,
+        "lodCandidates": 0,
+        "activeLods": 0,
+        "shadowDistance": 64.0,
+        "spatialQueries": true,
+        "shadowBatchesEnabled": true,
+        "releaseVisualCpu": true,
+        "spatialCells": 77,
+        "movingSectors": 0,
+        "shadowBatches": 120,
+        "shadowSlotsAvoided": 379,
+        "readableActiveVisualMeshes": 0,
+        "releasedVisualStageMeshes": 120,
+        "floorQueries": 0,
+        "floorCandidateChecks": 0,
+        "rangeQueries": 0,
+        "rangeCandidates": 0,
+        "lobbyReadyMs": 2747.0341497256236,
+        "arenaSetupMs": 29.533,
+        "matchSetupMs": 42.4581,
+        "visualBudgetSetupMs": 0.24150000000000205,
+        "totalAllocatedBytes": 335050095,
+        "totalReservedBytes": 472281088,
+        "monoUsedBytes": 6631424,
+        "monoHeapBytes": 10817536,
+        "counters": [
+          {
+            "name": "Main Thread",
+            "unit": "TimeNanoseconds",
+            "samples": 8,
+            "median": 339170441.0,
+            "p90": 365434358.0,
+            "peak": 365434358.0
+          },
+          {
+            "name": "Draw Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 6157.0,
+            "p90": 6157.0,
+            "peak": 6157.0
+          },
+          {
+            "name": "SetPass Calls Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 184.0,
+            "p90": 184.0,
+            "peak": 184.0
+          },
+          {
+            "name": "Batches Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 6157.0,
+            "p90": 6157.0,
+            "peak": 6157.0
+          },
+          {
+            "name": "Triangles Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 2134913.0,
+            "p90": 2134919.0,
+            "peak": 2134919.0
+          },
+          {
+            "name": "Vertices Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 3924133.0,
+            "p90": 3924145.0,
+            "peak": 3924145.0
+          },
+          {
+            "name": "Shadow Casters Count",
+            "unit": "Count",
+            "samples": 8,
+            "median": 1840.0,
+            "p90": 1840.0,
+            "peak": 1840.0
+          },
+          {
+            "name": "Total Used Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 342042212.0,
+            "p90": 343339081.0,
+            "peak": 343339081.0
+          },
+          {
+            "name": "Total Reserved Memory",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 483098624.0,
+            "p90": 483098624.0,
+            "peak": 483098624.0
+          },
+          {
+            "name": "Render Textures Bytes",
+            "unit": "Bytes",
+            "samples": 8,
+            "median": 34265444.0,
+            "p90": 34265444.0,
+            "peak": 34265444.0
+          },
+          {
+            "name": "FrameTiming CPU",
+            "unit": "Milliseconds",
+            "samples": 8,
+            "median": 332.253302,
+            "p90": 365.440496,
+            "peak": 365.440496
+          }
+        ],
+        "unavailable": [
+          "Render Thread",
+          "GC Allocated In Frame",
+          "Gfx Used Memory",
+          "Texture Memory",
+          "Mesh Memory",
+          "FrameTiming GPU"
+        ]
+      },
+      "inspectionStarted": true,
+      "inspectionDisplacement": 0.11025287210941315,
+      "inspectionScreenshot": "high/island-citadel-event-festival-classic-inspect.png",
+      "artifactScreenshots": [
+        {
+          "artifact": "Ampulheta Desastrada",
+          "screenshot": "high/island-citadel-event-festival-classic-wide.png"
+        },
+        {
+          "artifact": "Bule do Oráculo",
+          "screenshot": "high/island-citadel-event-festival-classic-artifact-2.png"
+        },
+        {
+          "artifact": "Sino do Riso",
+          "screenshot": "high/island-citadel-event-festival-classic-artifact-3.png"
+        }
+      ]
+    }
+  ],
+  "tests": {
+    "editmode": {
+      "total": 19,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0
+    },
+    "playmode": {
+      "total": 44,
+      "passed": 44,
+      "failed": 0,
+      "skipped": 0
+    }
+  }
+}

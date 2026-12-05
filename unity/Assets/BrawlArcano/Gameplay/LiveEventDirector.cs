@@ -42,6 +42,10 @@ namespace BrawlArcano.Gameplay {
                     // registering a design alone cannot enter the schedule.
                     if(frame.Spec.Arena=="sky")visual=new SkyLiveEventVisual(frame,arena,art);
                     else if(frame.Spec.Arena=="island")visual=new CitadelLiveEventVisual(frame,arena,art,actors,camera);
+                    else if(frame.Spec.Arena=="glacier")visual=new GlacierLiveEventVisual(frame,arena,art);
+                    else if(frame.Spec.Arena=="volcano")visual=new VolcanoLiveEventVisual(frame,arena,art);
+                    else if(frame.Spec.Arena=="forest")visual=new ForestLiveEventVisual(frame,arena,art,actors,camera);
+                    else if(frame.Spec.Arena=="traps")visual=new SanctuaryLiveEventVisual(frame,arena,art);
                     else throw new InvalidOperationException("Unimplemented event "+frame.Spec.Id);
                 }catch{ClearVisual();schedule.Interrupt(now);throw;}
             }
