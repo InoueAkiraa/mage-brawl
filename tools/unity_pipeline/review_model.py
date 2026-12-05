@@ -25,7 +25,9 @@ def main(model,output,texture_dir=None):
     mapping.update({"ForestBark":"forest_ancient_bark","ForestBarkDark":"forest_ancient_bark","ForestBarkMoss":"forest_ancient_bark",
                     "ForestMasonry":"library_mosswall","ForestCarvedStone":"forest_weathered_paving","ForestRuinRecess":"library_mosswall",
                     "ForestMasonryMoss":"forest_moss_carpet","ForestBronze":"bronze","ForestLeafDeep":"forest_leaf_vein","ForestLeafGold":"forest_leaf_vein","ForestLeafSun":"forest_leaf_vein"})
-    for key in ("SkyMasonry","SkyCarvedStone","SkyCliff","SkyCliffDeep"):mapping[key]="sky_limestone"
+    mapping["SkyMasonry"]="sky_limestone"
+    for key in ("SkyCarvedStone","SkyCliff","SkyCliffDeep"):mapping[key]="sky_sandstone_weathered"
+    mapping["SkyStratum"]="library_rocksurface"
     mapping.update({"GlacierSnow":"glacier_powder","GlacierStratifiedIce":"glacier_clear_ice","GlacierDeepIce":"glacier_clear_ice","GlacierFrostEdge":"glacier_glazed_ice"})
     mapping.update({"SkyMasonryMoss":"sky_masonry_moss","SkyIvySun":"forest_leaf_vein","SkyIvyShade":"forest_leaf_vein"})
     mapping.update({"SkyMoss":"moss","SkyRoot":"wood","SkyBronze":"bronze","SkyBanner":"robe"})

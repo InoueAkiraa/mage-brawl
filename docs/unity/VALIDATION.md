@@ -282,3 +282,9 @@ A [Geleira, o Vulcão e o Santuário](EXTREME_BIOMES.md) recebem terreno desnív
 ### Cidadela — produção de coroa e distritos
 
 **PASS:** refresh de 11 FBX com exportação/reimportação Blender, UV/normais finitas/zero degeneração, 624 assets verificados, 254 asserções Core, 88 scripts analisados, 17 EditMode + 36 PlayMode (**53 testes Unity nativos**). Seis fingerprints físicos iguais; só a geometria visível da Cidadela mudou (731.243 → 747.171 triângulos, renderers visuais 761 → 761). A coroa/luzes e galerias acompanham os estágios de dano; não há collider de cenário distante. Build release 355.614.568 bytes LZ4HC. [Evidência e comparativos](CITADEL_DISTRICTS.md).
+
+### Ruínas Celestes, escala e luz celeste
+
+A produção de 11 FBX teve roundtrip Blender e inventário de 624 assets; os cinco modelos de geologia alterados foram triangulados explicitamente e conferidos pela contagem real de triângulos no Unity (1618/1618/6258/5970/6134 triângulos). 19/19 EditMode + 36/36 PlayMode (**55 testes**) aprovados, 254 asserções Core e 88 scripts analisados. As seis assinaturas físicas continuam idênticas; o Céu ganha 17.089 triângulos instanciados e 20 colocações licenciadas de samambaias, sem collider adicional. Os testes verificam origem da luz em todos os biomas, ausência de segunda sombra no preenchimento, reentrada/restauração de clima, distância real dos distritos, conexão das cascatas e travessia/dano dos setores. Build release Linux LZ4HC de 355.758.226 bytes. [Produção e evidência](SKY_DISTRICTS.md) · [Auditoria das fontes celestes](CELESTIAL_LIGHTING.md).
+
+O [diagnóstico de eventos e ults](LIVE_EVENTS_DESIGN.md) é um novo gate de desenvolvimento, não prova de que os 18 eventos estejam implementados.

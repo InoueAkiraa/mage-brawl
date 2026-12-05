@@ -141,19 +141,40 @@ def prepare_citadel_hero(stage,records):
     if any(sha(path)!=value for path,value in before.items()):
         raise RuntimeError("Citadel sources changed during generation; rerun prepare.")
 
-def refresh_citadel_hero():
-    """Refresh only the existing hero/monument assets; never change catalog membership."""
+def prepare_sky_geometry(stage,records):
+    blender=blender_path()
+    if not blender:raise SystemExit("Blender is required.")
+    REVIEW.mkdir(parents=True,exist_ok=True);(stage/"Models").mkdir(parents=True,exist_ok=True)
+    src=ROOT/"tools/unity_pipeline/sky_production.py"
+    deps=[ROOT/"tools/art_pipeline/models.py",ROOT/"tools/unity_pipeline/convert_models.py"]
+    before={path:sha(path) for path in (src,*deps)}
+    report=REVIEW/"sky-production.json"
+    checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",src,
+              "--",stage/"Models",report],stdout=(REVIEW/"sky-production.log").open("w"),stderr=subprocess.STDOUT)
+    for row in read(report):
+        dst="Models/"+row["output"]
+        records.append({"source":src.relative_to(ROOT).as_posix(),"source_sha256":before[src],
+            "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project",
+            "origin":"Original suspension strata, carved arches, mechanisms, ivy and scenic ruined districts, Blender roundtrip",
+            "concept_sha256":sha(ROOT/"docs/reference/six-arena-mood-sheet.png"),
+            "original_project_dependencies":[{"source":path.relative_to(ROOT).as_posix(),"sha256":before[path]} for path in deps],
+            **{k:v for k,v in row.items() if k!="output"}})
+    if any(sha(path)!=value for path,value in before.items()):
+        raise RuntimeError("Sky geometry sources changed during generation; rerun prepare.")
+
+def refresh_existing_geometry(recipe,label,command):
+    """Scoped generation must retain the catalog identity and provenance."""
     catalog=GENERATED/"asset_catalog.json"
-    if not catalog.is_file():raise SystemExit("Run full prepare before refresh_citadel_hero.")
+    if not catalog.is_file():raise SystemExit("Run full prepare before "+command+".")
     data=read(catalog);rows=data["assets"];updated=[]
-    with tempfile.TemporaryDirectory(prefix="citadel-hero-assets-") as tmp:
-        stage=Path(tmp);prepare_citadel_hero(stage,updated)
+    with tempfile.TemporaryDirectory(prefix=command+"-") as tmp:
+        stage=Path(tmp);recipe(stage,updated)
         lookup={r["output"]:r for r in updated};scripts={r["source"] for r in updated}
         prior={r["output"] for r in rows if r["source"] in scripts}
-        if len(lookup)!=len(updated) or prior!=set(lookup):
-            raise RuntimeError("Citadel catalog membership changed; use full prepare.")
+        if len(lookup)!=len(updated) or not updated or prior!=set(lookup):
+            raise RuntimeError(label+" catalog membership changed; use full prepare.")
         for r in updated:
-            if sha(stage/r["output"])!=r["output_sha256"]:raise RuntimeError("Invalid scoped Citadel output.")
+            if sha(stage/r["output"])!=r["output_sha256"]:raise RuntimeError("Invalid scoped "+label+" output.")
         for r in updated:
             shutil.copy2(stage/r["output"],GENERATED/r["output"])
         data["assets"]=[lookup.get(r["output"],r) for r in rows]
@@ -161,7 +182,13 @@ def refresh_citadel_hero():
         write(ROOT/"docs/unity/asset_inventory.json",{"schema_version":1,"assets":[
             {k:v for k,v in r.items() if k!="output_sha256"} for r in data["assets"]]})
     verify()
-    print("CITADEL HERO REFRESH PASS",len(updated),"source-defined outputs")
+    print(label.upper()+" REFRESH PASS",len(updated),"source-defined outputs")
+
+def refresh_citadel_hero():
+    refresh_existing_geometry(prepare_citadel_hero,"Citadel hero","refresh_citadel_hero")
+
+def refresh_sky_geometry():
+    refresh_existing_geometry(prepare_sky_geometry,"Sky geometry","refresh_sky_geometry")
 
 def prepare():
     from PIL import Image,ImageOps
@@ -368,14 +395,7 @@ def prepare():
                     "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project with CC0 inputs",
                     "origin":"Verified CC0 woven wool, leather and mineral PBR surfaces, original pigment and veins",
                     "original_project_dependencies":[{"source":f.relative_to(ROOT).as_posix(),"sha256":sha(f)} for f in familiar_inputs(key)]})
-        sky_production=ROOT/"tools/unity_pipeline/sky_production.py"
-        checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",sky_production,"--",stage/"Models",REVIEW/"sky-production.json"],stdout=(REVIEW/"sky-production.log").open("w"),stderr=subprocess.STDOUT)
-        for row in read(REVIEW/"sky-production.json"):
-            dst="Models/"+row["output"]
-            records.append({"source":sky_production.relative_to(ROOT).as_posix(),"source_sha256":sha(sky_production),
-                "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project",
-                "origin":"Original suspension strata, carved arches, mechanisms, ivy and scenic ruined islands, Blender roundtrip",
-                "concept_sha256":sha(ROOT/"docs/reference/six-arena-mood-sheet.png"),**{k:v for k,v in row.items() if k!="output"}})
+        prepare_sky_geometry(stage,records)
         sky_material=ROOT/"tools/unity_pipeline/sky_material.py"
         checkrun([sys.executable,sky_material,stage/"Textures"])
         rock_sources=[envtex/(key+".png") for key in ("library_masonry_albedo","library_rocksurface_albedo","library_escarpment_albedo","library_rocksurface_normal","library_escarpment_normal","library_rocksurface_occlusion")]
@@ -632,10 +652,10 @@ def reference_compile():
     from compile_references import main
     main()
 def main():
-    p=argparse.ArgumentParser();p.add_argument("command",choices=["preflight","prepare","refresh_volcano","refresh_citadel_hero","verify","build","inspect","editmode","playmode","player","coretest","syntax","schema","networktest","reference_compile","bootstrap"])
+    p=argparse.ArgumentParser();p.add_argument("command",choices=["preflight","prepare","refresh_volcano","refresh_citadel_hero","refresh_sky_geometry","verify","build","inspect","editmode","playmode","player","coretest","syntax","schema","networktest","reference_compile","bootstrap"])
     p.add_argument("--update-schema",action="store_true");a=p.parse_args()
     if a.command=="bootstrap":prepare();verify();editor("build")
     elif a.command=="schema":schema(a.update_schema)
-    elif a.command in ("preflight","prepare","refresh_volcano","refresh_citadel_hero","verify","coretest","syntax","networktest","reference_compile"):globals()[a.command]()
+    elif a.command in ("preflight","prepare","refresh_volcano","refresh_citadel_hero","refresh_sky_geometry","verify","coretest","syntax","networktest","reference_compile"):globals()[a.command]()
     else:editor(a.command)
 if __name__=="__main__":main()

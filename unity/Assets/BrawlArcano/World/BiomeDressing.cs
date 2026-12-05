@@ -261,6 +261,12 @@ namespace BrawlArcano.World {
                     if(!NearSpawn(ground,2.1f)&&!NearCover(ground,.49f)){
                         Place(Pick("lib_grass_medium_02_",5),owner,ground,new Vector3(.60f,.44f,.59f),Rand(0,360));
                         if(j%2==0)Place(Pick("lib_rock_moss_set_02_",7),owner,ground+Vector3.down*.055f+dir*.15f,new Vector3(.72f,.23f,.61f),Rand(0,360));
+                        if(!moving&&j%2==0){
+                            var tangent=new Vector3(-dir.z,0,dir.x);
+                            var foot=ground+tangent*.47f+dir*.16f;
+                            if(!NearCover(foot,.55f)&&!NearSpawn(foot,2.15f))
+                                Place("lib_fern_02_"+(1+(i+j)%4).ToString("00"),owner,foot,new Vector3(.63f,.29f,.60f),90-angle*Mathf.Rad2Deg);
+                        }
                     }
                 }
                 if(moving){
@@ -309,23 +315,36 @@ namespace BrawlArcano.World {
             }
             SkyLink(Cover("s13"),Cover("s14"),backdrop);
             for(int i=0;i<4;i++)SkyLink(Cover("sky_gate_"+i+"_l"),Cover("sky_gate_"+i+"_r"),backdrop);
-            // Sculpted whole scenic islands, not naked rocks. Each contains
-            // geology, ancient ruin silhouette, stone stairs, ivy and terrace.
-            for(int i=0;i<18;i++){
-                float a=(i+.15f)*Mathf.PI*2/18+Rand(-.105f,.105f);
-                float rad=i>=14?Rand(125,166):i%2==0?Rand(53,70):Rand(81,112);
-                float h=i%2==0?Rand(21,29):Rand(16,25);
-                float y=i>=14?Rand(23,39):i%3==0?Rand(11,22):Rand(-1,12);
-                var direction=new Vector3(Mathf.Cos(a),0,Mathf.Sin(a));
-                var pos=direction*rad+Vector3.up*(y-h*.62f);
-                var width=i%2==0?Rand(21,30):Rand(17,25);
-                var island=Place("sky_scenic_island_"+(1+i%3),backdrop,pos,new Vector3(width,h,width*.72f),90-a*Mathf.Rad2Deg+Rand(-12,12));
-                if(i%3==0){
-                    var origin=pos+Vector3.up*(h*.62f-.40f)-direction*width*.27f;
-                    var stream=Group("Scenic waterfall",island.transform,origin,90-a*Mathf.Rad2Deg);
-                    stream.transform.localScale=new Vector3(Rand(.95f,1.65f),Rand(16,26),1);
-                    stream.AddComponent<MeshFilter>().sharedMesh=cascadeMesh;
-                    var r=stream.AddComponent<MeshRenderer>();r.sharedMaterial=art.Material("SkyCascade");r.shadowCastingMode=ShadowCastingMode.Off;
+            // Six districts, each composed in three depths and at a distinct
+            // elevation. The near parts and aqueducts stay well beyond the
+            // real crossing network; they never imply a route from a carrier.
+            var azimuths=new[]{-12f,49f,108f,169f,232f,292f};
+            var shoreLevels=new[]{7f,12f,3f,12f,6f,11f};
+            for(int i=0;i<azimuths.Length;i++){
+                for(int layer=0;layer<3;layer++){
+                    float a=(azimuths[i]+(layer==1?(i%2==0?15:-15):layer==2?(i%2==0?-14:14):0)+Rand(-3,3))*Mathf.Deg2Rad;
+                    int variant=(i+layer)%3;
+                    float radius=layer==0?Rand(65,73):layer==1?Rand(93,110):Rand(133,164);
+                    float width=layer==0?Rand(27,34):layer==1?Rand(34,44):Rand(39,53);
+                    float depth=width*(variant==1?.53f:variant==2?.76f:.64f);
+                    float h=layer==0?Rand(28,34):layer==1?Rand(30,39):Rand(36,48);
+                    float shoreY=shoreLevels[i]+(layer==0?0:layer==1?Rand(14,19):Rand(29,36));
+                    var direction=new Vector3(Mathf.Cos(a),0,Mathf.Sin(a));
+                    var pos=direction*radius;
+                    var island=Place("sky_scenic_island_"+(1+variant),backdrop,pos,new Vector3(width,h,depth),90-a*Mathf.Rad2Deg+Rand(-7,7));
+                    var mouth=island.GetComponentsInChildren<Renderer>(true).Single(r=>r.name=="SkySpillwayMouth");
+                    // Derive the landing altitude and fall origin from a real
+                    // exported stone drain. Never approximate from whole-island height.
+                    island.transform.position+=Vector3.up*(shoreY-mouth.bounds.center.y);
+                    if((layer==0&&i%2==0)||(layer==1&&i%2==1)){
+                        var outDir=mouth.bounds.center-island.transform.position;outDir.y=0;outDir.Normalize();
+                        if(outDir.sqrMagnitude<.01f)outDir=-direction;
+                        var opening=mouth.bounds.center+outDir*.38f+Vector3.up*.14f;
+                        var stream=Group("Scenic waterfall • carved drain",island.transform,opening,90-Mathf.Atan2(outDir.z,outDir.x)*Mathf.Rad2Deg);
+                        stream.transform.localScale=new Vector3(Mathf.Clamp(width*.062f,1.45f,2.75f),layer==0?Rand(20,28):Rand(27,37),1);
+                        stream.AddComponent<MeshFilter>().sharedMesh=cascadeMesh;
+                        var r=stream.AddComponent<MeshRenderer>();r.sharedMaterial=art.Material("SkyCascade");r.shadowCastingMode=ShadowCastingMode.Off;
+                    }
                 }
             }
             // One depth-clipped real density field replaces all 42 solid

@@ -4,8 +4,11 @@ from pathlib import Path
 import sys,math,random,json,bpy
 from math import pi,tau,sin,cos
 sys.path.insert(0,str(Path(__file__).parent))
-from glacier_production import Mesh,make_materials,groups,radial,ashlar_block,stats
-from adapt_environment_library import simplify,clean,uv_world
+sys.path.insert(0,str(Path(__file__).parent.parent/"art_pipeline"))
+from models import Mesh,make_materials,radial
+from convert_models import stats
+
+def groups():return {name:Mesh(name) for name in ("RuinBase","DamageLower","DamageMiddle","DamageTop")}
 STONE="SkyMasonry";TRIM="SkyCarvedStone";DARK="SkyCliffDeep";ROCK="SkyCliff";GOLD="SkyBronze";MOSS="SkyMoss";ROOT="SkyRoot";RUNE="SkyRune"
 
 def vine(m,pts,seed,thickness=.045):
@@ -80,39 +83,47 @@ def banner(m,c,w,h,seed):
     m.tube([(x,y-.12,z-h*.37),(x,y-.12,z-h*.59)],.022,RUNE,5)
 
 def cliff(variant):
-    rng=random.Random(912+variant*273);m=Mesh("Limestone strata and hanging roots")
-    n=21;profiles=[rng.uniform(.84,1.17) for i in range(n)]
-    layers=[(-8.7,.93 if variant==0 else .43,.55),(-7.1,1.61 if variant==0 else 1.07,.76),(-5.5,1.93 if variant==0 else 1.63,.94),(-3.7,2.16,1.16),(-2.04,2.43,1.25),(-1.04,2.62,1.31),(-.42,2.67,1.28),(0,2.60,1.22)]
+    """Faulted edge stone, horizontal bedding and hanging vegetation.
+    Top stays at zero so the sector's actual walking lip is untouched."""
+    rng=random.Random(912+variant*273);m=Mesh("Faulted limestone beds and hanging roots")
+    n=18;angles=[tau*i/n for i in range(n)];outline=[rng.uniform(.85,1.16) for _ in angles]
+    layers=[(-8.7,.61 if variant else .96,.48,-.37),
+            (-7.26,1.22, .70,-.28),(-5.82,1.65,.90,.22),
+            (-4.55,2.05,1.02,.15),(-3.08,2.18,1.06,-.12),
+            (-2.19,2.48,1.26,.12),(-1.77,2.39,1.17,.08),
+            (-.75,2.66,1.33,.04),(-.34,2.59,1.26,.03),(0,2.55,1.24,0)]
     rings=[]
-    for j,(z,rx,ry) in enumerate(layers):
-        rings.append([(cos(k*tau/n)*rx*profiles[k]*(1+.04*sin(j+k)),sin(k*tau/n)*ry*profiles[k],z+rng.uniform(-.15,.14)*(j!=len(layers)-1)) for k in range(n)])
-    st=len(m.f);m.rows(rings,ROCK)
-    for j in range(st,len(m.f)-2):
-        layer=(j-st)//n
-        if layer==0 or layer==2 and j%3==0:m.m[j]=DARK
-        elif layer==5 and j%4!=0:m.m[j]=STONE
-        elif (j-st)%n%9==3:m.m[j]=TRIM
-    m.m[-1]=STONE
-    # Plate-like geological protrusions; each closes in an irregular cap.
-    for k in range(6):
-        x=(k-2.5)*.75+rng.uniform(-.12,.10);y=-.97+rng.uniform(-.12,.08);h=rng.uniform(3.1,6)
-        data=[(-h,.11),(-h*.68,.30),(-h*.36,.42),(-.52,.50),(-.21,.34)]
-        m.profile((x,y,0),data,ROCK if k%3 else DARK,6,pi/6+k*.35,ridge=.13,ell=(1,.83))
-    # Diagonal splintered strata break the long straight plank silhouette.
-    for k in range(5):
-        x=(k-2)*.91+rng.uniform(-.13,.13);z=rng.uniform(-3.2,-1.3);h=rng.uniform(1.3,2.8)
-        m.profile((x,-1.12,0),[(z-h,.13),(z-h*.44,.38),(z,.55),(z+.24,.25)],TRIM if k%2 else ROCK,7,pi/7+k*.19,ridge=.18)
-    # Fine weathered seams and moss ledges below actual walking lip.
-    for j in range(3):
-        z=-.62-j*1.35
-        m.tube([(x,-1.27+.10*cos(x*2.3),z+.10*sin(x*2+j)) for x in (-2.08,-1.5,-.78,0,.72,1.48,2.06)],.025,DARK,5)
+    for j,(z,rx,ry,cx) in enumerate(layers):
+        rings.append([(cx+cos(a)*rx*outline[k]*(1+.04*sin(j+k+variant)),
+                       sin(a)*ry*outline[k],z+.13*sin(a*3+j)*(j!=len(layers)-1)) for k,a in enumerate(angles)])
+    start=len(m.f);m.rows(rings,ROCK)
+    for j in range((len(rings)-1)*n):
+        band,k=divmod(j,n)
+        m.m[start+j]=DARK if band in (0,2) or (band==5 and k%3==0) else "SkyStratum" if band in (4,6,7) else ROCK
+    m.m[-1]="SkyStratum"
+    # A few fault-displaced slabs, not a row of equally spaced columns.
+    for k,(x,y) in enumerate(((-1.92,-.84),(-.77,-1.00),(.5,-.92),(1.76,-.88),(1.05,.92))):
+        h=rng.uniform(3.5,7.1);wx=rng.uniform(.42,.74);dy=rng.uniform(.27,.49);xc=x+rng.uniform(-.25,.22)
+        rr=[]
+        for j,(z,r,shift) in enumerate([(-h,.17,.31),(-h*.73,.66,.24),(-h*.38,.92,.10),(-1.16,1,.0),(-.25,.73,-.17)]):
+            rr.append([(xc+shift+cos(tau*i/7+.37*k)*wx*r*(1+.13*sin(i*2+j)),
+                        y+sin(tau*i/7+.37*k)*dy*r,z+.10*sin(i*2.3+j)) for i in range(7)])
+        m.rows(rr,ROCK if k%2 else "SkyStratum")
+    # Three irregular lateral layers are embedded in the strata. Their
+    # broken edges read at the same scale as the stones above the fall.
+    for k,(x,y,z,w,h) in enumerate(((-.90,-1.22,-1.18,1.24,.44),(.82,-1.13,-2.28,1.42,.49),(-.46,-1.02,-3.78,1.67,.54))):
+        rr=[]
+        for j,(zz,r) in enumerate([(z-h,.66),(z-h*.35,.96),(z+h*.20,.90),(z+h*.46,.67)]):
+            rr.append([(x+w*cos(tau*i/8)*r,y+.42*sin(tau*i/8)*r,zz+.10*sin(i*2+j+variant)) for i in range(8)])
+        m.rows(rr,"SkyStratum" if k!=1 else DARK)
+    # Root and moss cover follow the outer weathered face, never the walking
+    # surface. Long asymmetrically hanging stems remain attached to the rock.
     for k in range(4):
-        x=(k-1.5)*1.15;y=-1.26;h=rng.uniform(1.7,4.3)
-        pts=[(x+.11*sin(j*.91+k),y+.04*j,-.18-j*h/8) for j in range(9)]
-        vine(m,pts,variant*71+k,.044)
-    for k in range(4):
-        x=(k-1.5)*1.03+rng.uniform(-.18,.18);r=rng.uniform(.22,.42);z=rng.uniform(-.18,-.045)
-        m.profile((x,-1.15,z),[(-.42,r*.43),(-.22,r),(-.08,r*.90),(.004,r*.63)],MOSS,9,pi/9,ridge=.16,ell=(1,.48),smooth=True)
+        x=(k-1.5)*1.28;y=-1.43+.04*cos(k);h=rng.uniform(1.98,4.42)
+        pts=[(x+.16*sin(j*.69+k),y+.024*j,-.15-j*h/8) for j in range(9)]
+        vine(m,pts,variant*71+k,.045)
+        r=rng.uniform(.24,.43)
+        m.profile((x,y,-.05),[(-.32,r*.43),(-.17,r),(-.035,r*.94),(.032,r*.63)],"SkyMasonryMoss",7,pi/7,ell=(1,.45),ridge=.15)
     return {m.name:m}
 
 def pier():
@@ -180,69 +191,192 @@ def relic():
         top.tube([radial(.47,a,0,1.05),radial(.49,a,0,1.29),radial(.37,a,0,1.46)],.034,GOLD,6)
     return g
 
-def scenic(variant):
-    rng=random.Random(881+variant);m=Mesh("Entire layered floating island")
-    n=24;shape=[rng.uniform(.86,1.18) for _ in range(n)]
+def scenic_strata(m,variant,rng):
+    """Layered reef with distinct asymmetric plan & fracture direction for each district."""
+    n=28
+    widths=(6.5,7.3,5.65);depths=(3.65,3.10,4.25)
+    width,depth=widths[variant],depths[variant]
+    angles=[tau*i/n for i in range(n)]
+    outline=[1+.12*sin(a*3+variant*.7)+.08*cos(a*5+variant)+rng.uniform(-.07,.07) for a in angles]
+    # Broad shoulders, jutting strata, a faulted lower edge. Each ridge
+    # has width and offset, not simply a series of concentric cones.
     rings=[]
-    for j,(z,rx,ry) in enumerate([(-11,.44,.34),(-8.8,1.65,1.37),(-6.3,3.0,2.2),(-4.1,4.4,3.2),(-2,5.65,3.77),(-.45,6.0,4.0),(0,5.8,3.8)]):
-        rings.append([(cos(k*tau/n)*rx*shape[k],sin(k*tau/n)*ry*shape[k],z+.18*sin(k*2.1+j)*(j!=6)) for k in range(n)])
-    m.rows(rings,ROCK)
+    layers=[(-9.1,.26,.32,(-1.1,1.45,-.8)[variant],.28),(-7.85,.43,.48,-.85,.13),
+            (-6.65,.59,.62,-.40,.28),(-4.85,.68,.79,.12,.10),
+            (-3.42,.86,.82,.24,.21),(-2.65,.84,.88,-.17,.13),
+            (-1.95,.97,.91,.12,.26),(-1.34,.93,.96,.05,.11),
+            (-.62,1.04,1.02,0,.13),(-.16,1,1,0,.06),(0,.98,.99,0,.0)]
+    for j,(z,sx,sy,cx,amp) in enumerate(layers):
+        rings.append([(cx+width*sx*cos(a)*outline[i]*(1+.035*sin(a*6+j*.6)),
+                       depth*sy*sin(a)*outline[i],
+                       z+amp*(sin(a*3+j*.48)+.37*cos(a*7+j*.7))) for i,a in enumerate(angles)])
+    start=len(m.f);m.rows(rings,ROCK)
     for j in range((len(rings)-1)*n):
-        if j//n==0 or j%7==0:m.m[j]=DARK
+        band,k=divmod(j,n)
+        m.m[start+j]=DARK if band in (0,2) or (band in (4,6) and k%3!=1) else "SkyStratum" if band in (5,7,8) else ROCK
     m.m[-1]=MOSS
-    # Irregular breakwater pillars and horizontal strata.
+    # Faulted limestone blades with different taper/depth create an
+    # underslung, almost terraced silhouette. The stratum is actual volume.
+    for k in range(10):
+        a=tau*(k+.16)/10;rr=rng.uniform(.72,.94)
+        x=width*cos(a)*rr;y=depth*sin(a)*rr
+        h=rng.uniform(4.6,8.8);w=rng.uniform(.63,.98)
+        # The hanging shards slope into the reef rather than stand as pillars.
+        pts=[]
+        for j,(z,r,off) in enumerate([(-h,.13,.52),(-h*.82,.48,.28),(-h*.53,.72,.12),(-h*.36,.88,.0),(-1.25,.82,-.07),(-.46,.66,-.15)]):
+            pts.append([(x+off*cos(a)+cos(tau*i/7+a)*w*r*(1+.16*sin(i*2+j)),
+                         y+off*sin(a)+sin(tau*i/7+a)*w*r*.72,z+.11*sin(i*2.3+j)) for i in range(7)])
+        m.rows(pts,ROCK if k%3 else "SkyStratum")
+    # Grass grows from actual rock crevices. No green billboards pasted over stone.
     for k in range(8):
-        a=k*tau/8;rr=5.1+rng.uniform(-.17,.19);h=rng.uniform(3.9,7.4)
-        m.profile((cos(a)*rr,sin(a)*rr*.70,0),[(-h,.19),(-h*.64,.42),(-h*.31,.63),(-.35,.75),(-.12,.54)],ROCK,6,a,ridge=.12)
-    for k in range(7):
-        a=k*tau/7;pt=(cos(a)*5.5,sin(a)*3.5,0)
-        vine(m,[(pt[0]+.10*sin(j),pt[1]+.04*cos(j),-.10-j*.39) for j in range(6)],441+k,.064)
-    # A second set of lower terraces and broken side walls gives each island
-    # an authored ruin silhouette rather than an empty circular slab.
-    for k in range(6):
-        a=k*tau/6+.13;x=cos(a)*5.1;y=sin(a)*3.15
-        m.block((x,y,.18),(.76,.64,.39),"SkyMasonryMoss" if k%2==0 else STONE,.05,a)
-        pts=[(x+.20*sin(j*.65+k),y+.10*cos(j*.54),-.10-j*.31) for j in range(10)]
-        vine(m,pts,700+variant*30+k,.054)
-    for side in (-1,1):
-        x=side*4.1;y=.89 if variant!=1 else -.65
-        m.block((x,y,.35),(1.15,1.08,.53),STONE,.07)
-        h=1.9 if variant==2 else 1.15
-        m.profile((x,y,0),[(.56,.48),(.75,.42),(.75+h,.35),(.88+h,.52)],TRIM,8,pi/8)
-        m.block((x,y,.95+h),(.81,.72,.28),"SkyMasonryMoss",.045)
-    # Actual raised terraces and stairway in the distant ruin silhouette.
-    m.block((0,.40,.25),(8.5,4.3,.50),STONE,.10)
-    for j in range(5):
-        m.block((0,-3.32+j*.52,.09+j*.14),(3.15,.62,.18),TRIM,.038)
-    m.block((0,.58,.80),(6.2,3.1,.62),TRIM,.08)
-    for side in (-1,1):
-        x=side*2.40
-        for z,r,h,mat in [(1.18,.72,.31,DARK),(1.45,.61,.24,TRIM),(2.69,.47,2.25,STONE),(3.92,.68,.26,TRIM)]:
-            m.profile((x,.64,0),[(z-h*.5,r*.97),(z+h*.5,r)],mat,8,pi/8)
-    if variant!=1:
-        for j in range(11):
-            a=(j+.05)*pi/11;b=(j+.95)*pi/11
-            def q(r,t,y):return (cos(t)*r,y+.64,4.04+sin(t)*r)
-            m.rows([[q(2.01,a,-.38),q(2.01,b,-.38),q(2.64,b,-.38),q(2.64,a,-.38)],
-                    [q(2.01,a,.38),q(2.01,b,.38),q(2.64,b,.38),q(2.64,a,.38)]],STONE if j%4 else TRIM)
-        banner(m,(-.99,.14,5.25),.65,1.28,391)
-        m.gem((0,.64,4.52),.23,.81,RUNE,n=5)
-        m.circle((0,.64,4.96),.72,.045,GOLD,normal=(0,1,0),n=24)
-        if variant==2:
-            for j in range(7):
-                a=(j+.07)*pi/12;b=(j+.93)*pi/12
-                def q2(r,t,y):return (cos(t)*r+1.9,y-1.28,2.85+sin(t)*r)
-                m.rows([[q2(1.45,a,-.30),q2(1.45,b,-.30),q2(1.94,b,-.30),q2(1.94,a,-.30)],
-                        [q2(1.45,a,.30),q2(1.45,b,.30),q2(1.94,b,.30),q2(1.94,a,.30)]],TRIM)
+        a=k*tau/8+.21;x=width*.88*cos(a);y=depth*.85*sin(a)
+        rr=rng.uniform(.38,.68)
+        m.profile((x,y,-.02),[(-.36,rr*.67),(-.19,rr),(-.04,rr*.94),(.075,rr*.41)],"SkyMasonryMoss",7,a,ell=(1,.67),ridge=.15)
+        if k%2==0 or (variant==2 and k!=3):
+            h=rng.uniform(2.1,3.8)
+            pts=[(x+.17*sin(j*.61+k)+.05*cos(a)*j,
+                  y+.08*sin(j*.9)+.05*sin(a)*j,-.10-j*h/9) for j in range(10)]
+            vine(m,pts,8800+variant*20+k,.049)
+
+def scenic_course(m,x,y,z,w,d,h,mat=STONE):
+    m.block((x,y,z+h*.5),(w,d,h),mat,.044)
+
+def scenic_pier(m,x,y,z,h,r=.45):
+    m.profile((x,y,z),[(0,r*1.3),(.15,r*1.27),(.24,r),(.32,r)],TRIM,8,pi/8)
+    m.profile((x,y,z),[(.28,r*.93),(.44,r),(h-.30,r*.80),(h-.20,r*.95)],STONE,8,pi/8)
+    m.profile((x,y,z),[(h-.24,r*1.03),(h-.11,r*1.37),(h,r*1.31)],TRIM,8,pi/8)
+
+def scenic_arch(m,x,y,z,inner,thickness=.49,depth=.70,portion=1.0):
+    count=13;outer=inner+thickness
+    for j in range(count):
+        a=(j+.018)*pi/count;b=(j+.982)*pi/count
+        if b>pi*portion:break
+        def q(r,t,v):return (x+r*cos(t),y+v,z+r*sin(t))
+        # Beveled voussoir, real open arch with sculpted silhouette.
+        rings=[[q(inner,a,-depth*.42),q(inner,b,-depth*.42),q(outer,b,-depth*.42),q(outer,a,-depth*.42)],
+               [q(inner-.042,a,-depth*.50),q(inner-.042,b,-depth*.50),q(outer+.042,b,-depth*.50),q(outer+.042,a,-depth*.50)],
+               [q(inner-.042,a,depth*.50),q(inner-.042,b,depth*.50),q(outer+.042,b,depth*.50),q(outer+.042,a,depth*.50)],
+               [q(inner,a,depth*.42),q(inner,b,depth*.42),q(outer,b,depth*.42),q(outer,a,depth*.42)]]
+        m.rows(rings,TRIM if j%4==0 or j==6 else STONE)
+
+def scenic_steps(m,x,y,z,w,rise,run,count):
+    # Nested structural steps with shorter upstage tops; top faces really climb.
+    for j in range(count):
+        d=run*(count-j);h=rise*(j+1)
+        m.block((x,y+j*run+d*.5,z+h*.5),(w-.055*j,d,h),TRIM if j%2 else STONE,.048)
+
+def scenic_parapet(m,x,y,z,w,angle=0,broken=False):
+    # Fractured slab coping and staggered pier rhythm.
+    m.block((x,y,z+.24),(w,.44,.48),STONE,.046,angle)
+    for j in range(max(2,round(w/.86))):
+        s=-w*.5+(j+.5)*w/max(2,round(w/.86))
+        if broken and j%3==1:continue
+        h=.61 if j%3==0 else .40
+        m.block((x+s*cos(angle),y+s*sin(angle),z+.47+h*.5),(.48,.54,h),TRIM,.04,angle)
+
+def scenic_ivy(m,points,seed):
+    """Broader waxy ivy on exposed masonry, folded leaves with real stems."""
+    rng=random.Random(seed)
+    m.tube(points,.047,ROOT,5)
+    for j,(x,y,z) in enumerate(points):
+        for k in range(2):
+            side=1 if (j+k)%2 else -1
+            size=rng.uniform(.15,.26);cx=x+side*size*.8;cz=z-.06+rng.uniform(-.07,.07)
+            tip=(cx+side*size*.83,y-.075,cz-size*.66)
+            center=(cx,y-.13,cz)
+            a=(cx+side*size*.39,y-.047,cz+size*.72)
+            b=(cx-side*size*.36,y-.05,cz-size*.37)
+            m.add([(x,y,z),a,tip,b,center],[(0,1,4),(1,2,4),(2,3,4),(3,0,4)],
+                  "SkyIvySun" if (j+k)%3==0 else "SkyIvyShade",True)
+def scenic(variant):
+    """Three districts of a weathered sky metropolis; stacked landings, civic
+    arcades, aqueducts and a bronze wind instrument. None is gameplay floor."""
+    rng=random.Random(881+variant);m=Mesh("Sky district geology and architecture")
+    scenic_strata(m,variant,rng)
+    # The terraces begin on the actual moss-covered top of the rock.
+    if variant==0:
+        # Upper pilgrim court: a pair of full arches, rear spire, broad
+        # stair descending to a lower portico. Distinct silhouetted roofline.
+        scenic_course(m,0,.15,0,10.5,4.1,.42)
+        scenic_course(m,-.6,.58,.42,8.3,3.0,.38,TRIM)
+        scenic_steps(m,-.60,-3.35,.03,3.35,.19,.43,4)
+        for x in (-4.1,-.6,2.9):
+            scenic_pier(m,x,.72,.80,2.80,.48)
+        for x in (-2.35,1.15):
+            scenic_arch(m,x,.72,3.60,1.31,.43,.66)
+        for x in (-4.1,2.9):
+            scenic_course(m,x,.72,3.59,1.1,1.0,.24,TRIM)
+            m.block((x,.72,3.97),(.72,.65,.48),STONE,.06)
+        scenic_course(m,3.48,1.62,.38,2.43,2.12,1.02,"SkyMasonryMoss")
+        scenic_pier(m,3.5,1.62,1.40,3.9,.65)
+        m.profile((3.5,1.62,0),[(5.30,.84),(5.53,.85),(5.87,.61),(6.31,.09)],"SkyBronze",8,pi/8)
+        scenic_parapet(m,-4.75,-1.2,.4,2.8,pi/2,True)
+        scenic_parapet(m,4.45,-.95,.4,2.2,pi/2,False)
+        banner(m,(-2.35,.27,3.62),.68,1.45,391)
+    elif variant==1:
+        # Interrupted aqueduct: horizontal rhythm, two intact openings and
+        # a cantilevered bridge arm broken before the next island.
+        scenic_course(m,-.2,.15,0,12.0,3.75,.50)
+        for x in (-5.1,-1.65,1.8,5.25):
+            scenic_pier(m,x,.82,.50,2.5,.46)
+        for x in (-3.375,.075):
+            scenic_arch(m,x,.82,3.0,1.30,.42,.74)
+        scenic_arch(m,3.525,.82,3.0,1.30,.42,.74,portion=.55)
+        scenic_course(m,-1.58,.82,4.71,7.8,1.48,.40,TRIM)
+        scenic_parapet(m,-1.68,1.40,5.11,7.5,0,True)
+        scenic_course(m,5.08,-1.17,.5,3.20,1.69,.32,TRIM)
+        scenic_course(m,6.18,-1.17,.06,1.29,1.12,.43,STONE)
+        m.block((6.83,-1.16,.48),(.82,1.17,.42),TRIM,.085,angle=.18)
+        scenic_parapet(m,4.7,-1.93,.82,2.5,0,True)
+        scenic_steps(m,-4.0,-2.92,.03,2.45,.14,.36,4)
     else:
-        for x in (-2.4,2.4):
-            m.block((x,.64,4.31),(1.15,1.25,.53),TRIM,.055)
-        for j in range(4):
-            x=-2.4+j*1.38;z=1.38;jitter=rng.uniform(.25,1.1)
-            m.block((x,1.65,z+jitter*.5),(1.25,.72,jitter),STONE,.085)
-        m.block((-.97,.62,1.47),(1.17,1.14,.36),TRIM,.055)
-        m.gem((-.97,.62,1.67),.21,.69,RUNE,n=5)
-    return {m.name:m}
+        # Terraced wind temple. The broken round arch and large bronze
+        # instrument explain the moving islands without a fake path to them.
+        scenic_course(m,0,.03,0,8.8,5.24,.43)
+        scenic_course(m,0,1.10,.43,6.1,3.50,.66,TRIM)
+        scenic_steps(m,0,-3.81,.02,3.3,.218,.48,5)
+        for x in (-2.34,2.34):
+            scenic_pier(m,x,1.02,1.09,2.85,.50)
+        scenic_arch(m,0,1.02,3.94,1.84,.50,.83,portion=.77)
+        scenic_course(m,-3.20,-1.12,.43,2.05,1.62,1.02)
+        scenic_course(m,3.24,-.98,.43,2.22,1.85,.41,TRIM)
+        # An original large wheel rather than a repeated crystal gate.
+        m.circle((0,.44,3.16),1.23,.11,GOLD,normal=(0,1,0),n=28)
+        m.circle((0,.42,3.16),.94,.054,GOLD,normal=(0,1,0),n=24)
+        m.circle((0,.37,3.16),.26,.12,TRIM,normal=(0,1,0),n=14)
+        for k in range(8):
+            a=k*tau/8
+            m.tube([(.28*cos(a),.40,3.16+.28*sin(a)),(1.17*cos(a),.40,3.16+1.17*sin(a))],.061,GOLD,6)
+        m.tube([(0,.44,1.17),(0,.44,2.10)],.14,GOLD,8)
+        scenic_parapet(m,-3.92,.2,.43,2.70,pi/2,True)
+        scenic_parapet(m,3.92,.8,.43,2.10,pi/2,True)
+    # Overgrown capitals and broken cornices connect the vegetation to
+    # the architecture; stems originate from stone joints and trail down.
+    vines=(
+        ((-4.1,.30,3.68),(1.09,.25,5.02)),
+        ((-4.9,.08,5.22),(-1.66,.35,3.06)),
+        ((-2.34,.49,3.99),(1.19,.53,5.2))
+    )[variant]
+    for k,(x,y,z) in enumerate(vines):
+        points=[(x+.15*sin(j*.77+k),y-.055-.018*j,z-j*(.22 if k else .27)) for j in range(8)]
+        scenic_ivy(m,points,4180+variant*20+k)
+        m.profile((x,y,z-.06),[(-.19,.22),(-.07,.41),(.07,.38),(.14,.21)],MOSS,7,pi/7,ell=(1,.60),ridge=.17)
+    # Small carved drain projecting from the lower stone course.
+    # Separate named mesh lets Unity attach the waterfall to the REAL lip.
+    # Its face is outside the front of the actual rock, not a guessed altitude.
+    y=-(3.7,3.25,4.2)[variant]
+    spill=Mesh("SkySpillwayMouth")
+    spill.block((-.1,y,-.03),(1.24,1.08,.29),TRIM,.07)
+    for x in (-.73,.53):
+        spill.block((x,y,.17),(.22,.92,.35),STONE,.038)
+    # Stone apron leads into the ruined drain.
+    scenic_course(m,-.1,y+.80,-.12,1.72,1.60,.25,"SkyMasonryMoss")
+    # Low vegetation along cracks and parapets, with folded leaves on
+    # genuinely draped stems. Do not hide architecture with a uniform green tint.
+    for k in range(5):
+        x=(-3.5,-2.3,1.45,3.5,4.4)[k];yy=-1.45 if k%2 else 2.4
+        m.profile((x,yy,.43),[(-.05,.39),(.07,.45),(.17,.24)],MOSS,7,k*.5,ell=(1,.65),ridge=.17)
+    return {m.name:m,spill.name:spill}
 
 def export(out,report):
     out=Path(out);out.mkdir(parents=True,exist_ok=True);rows=[]
@@ -262,7 +396,7 @@ def export(out,report):
     jobs += [(f"sky_hanging_ivy_{i+1}",lambda i=i:ivy_cluster(i),2500,False) for i in range(2)]
     for name,fn,budget,staged in jobs:
         fresh();mats=make_materials()
-        for key,src in [(STONE,"Sandstone"),(TRIM,"StoneLight"),(DARK,"Slate"),(ROCK,"Sandstone"),(GOLD,"Bronze"),(MOSS,"Moss"),(ROOT,"Wood"),(RUNE,"Rune"),("SkyBanner","Cloth"),("AstralCrystal","Crystal"),("SkyMasonryMoss","Moss"),("SkyIvySun","Leaf"),("SkyIvyShade","LeafDark")]:
+        for key,src in [(STONE,"Sandstone"),(TRIM,"StoneLight"),(DARK,"Slate"),(ROCK,"Sandstone"),("SkyStratum","StoneDark"),(GOLD,"Bronze"),(MOSS,"Moss"),(ROOT,"Wood"),(RUNE,"Rune"),("SkyBanner","Cloth"),("AstralCrystal","Crystal"),("SkyMasonryMoss","Moss"),("SkyIvySun","Leaf"),("SkyIvyShade","LeafDark")]:
             mats[key]=mats[src].copy();mats[key].name=key
         result=fn()
         if name=="hero_sky_winch":
@@ -271,6 +405,16 @@ def export(out,report):
             ob=wheel.obj(mats);ob.parent=bpy.data.objects["DamageTop"];ob.location.z=1.38
         else:
             for m in result.values():m.obj(mats)
+        if name.startswith(("sky_limestone_cliff_","sky_scenic_island_")):
+            # Highly faulted stone rings contain non-planar quads and top
+            # polygons. Export explicit Blender triangles; the engine must
+            # never choose a different diagonal or discard a twisted face.
+            for ob in list(bpy.context.scene.objects):
+                if ob.type!="MESH":continue
+                bpy.context.view_layer.objects.active=ob
+                modifier=ob.modifiers.new("Fixed export triangulation","TRIANGULATE")
+                modifier.quad_method="BEAUTY";modifier.ngon_method="BEAUTY"
+                bpy.ops.object.modifier_apply(modifier=modifier.name)
         finish(name,budget,staged)
     Path(report).write_text(json.dumps(rows,indent=2)+"\n")
 if __name__=="__main__":export(*sys.argv[sys.argv.index("--")+1:])

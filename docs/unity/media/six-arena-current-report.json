@@ -7,9 +7,9 @@
     "width": 1280,
     "height": 720,
     "frames": 30,
-    "medianMs": 420.7825622558594,
-    "p90Ms": 595.5699462890625,
-    "p99Ms": 621.81640625,
+    "medianMs": 418.36126708984375,
+    "p90Ms": 448.8792419433594,
+    "p99Ms": 476.97686767578125,
     "screenshot": "island-reference.png",
     "rootStage": -1,
     "winchStage": -1,
@@ -42,86 +42,86 @@
       "floorCandidateChecks": 3900,
       "rangeQueries": 0,
       "rangeCandidates": 0,
-      "lobbyReadyMs": 2948.8883976326533,
-      "arenaSetupMs": 35.281600000000005,
-      "matchSetupMs": 42.056200000000004,
-      "visualBudgetSetupMs": 0.40030000000000143,
-      "totalAllocatedBytes": 331133460,
-      "totalReservedBytes": 456552448,
-      "monoUsedBytes": 6139904,
-      "monoHeapBytes": 7999488,
+      "lobbyReadyMs": 2754.3576501292514,
+      "arenaSetupMs": 30.036,
+      "matchSetupMs": 34.5008,
+      "visualBudgetSetupMs": 0.2788000000000004,
+      "totalAllocatedBytes": 331564544,
+      "totalReservedBytes": 450260992,
+      "monoUsedBytes": 6135808,
+      "monoHeapBytes": 8097792,
       "counters": [
         {
           "name": "Main Thread",
           "unit": "TimeNanoseconds",
           "samples": 30,
-          "median": 419983254.0,
-          "p90": 569035462.0,
-          "peak": 621812313.0
+          "median": 416987620.0,
+          "p90": 448873749.0,
+          "peak": 476971601.0
         },
         {
           "name": "Draw Calls Count",
           "unit": "Count",
           "samples": 30,
-          "median": 5936.0,
-          "p90": 5936.0,
-          "peak": 11872.0
+          "median": 6148.0,
+          "p90": 6148.0,
+          "peak": 6148.0
         },
         {
           "name": "SetPass Calls Count",
           "unit": "Count",
           "samples": 30,
-          "median": 184.0,
-          "p90": 184.0,
-          "peak": 368.0
+          "median": 188.0,
+          "p90": 188.0,
+          "peak": 188.0
         },
         {
           "name": "Batches Count",
           "unit": "Count",
           "samples": 30,
-          "median": 5936.0,
-          "p90": 5936.0,
-          "peak": 11872.0
+          "median": 6148.0,
+          "p90": 6148.0,
+          "peak": 6148.0
         },
         {
           "name": "Triangles Count",
           "unit": "Count",
           "samples": 30,
-          "median": 2084835.0,
-          "p90": 2084841.0,
-          "peak": 4169670.0
+          "median": 2154423.0,
+          "p90": 2154431.0,
+          "peak": 2154435.0
         },
         {
           "name": "Vertices Count",
           "unit": "Count",
           "samples": 30,
-          "median": 3863563.0,
-          "p90": 3863575.0,
-          "peak": 7727126.0
+          "median": 3991117.0,
+          "p90": 3991133.0,
+          "peak": 3991141.0
         },
         {
           "name": "Shadow Casters Count",
           "unit": "Count",
           "samples": 30,
-          "median": 1627.0,
-          "p90": 1627.0,
-          "peak": 3254.0
+          "median": 1839.0,
+          "p90": 1839.0,
+          "peak": 1839.0
         },
         {
           "name": "Total Used Memory",
           "unit": "Bytes",
           "samples": 30,
-          "median": 337236100.0,
-          "p90": 337343947.0,
-          "peak": 338182751.0
+          "median": 337673735.0,
+          "p90": 338449878.0,
+          "peak": 338979926.0
         },
         {
           "name": "Total Reserved Memory",
           "unit": "Bytes",
           "samples": 30,
-          "median": 464551936.0,
-          "p90": 464551936.0,
-          "peak": 464551936.0
+          "median": 458358784.0,
+          "p90": 458358784.0,
+          "peak": 458358784.0
         },
         {
           "name": "Render Textures Bytes",
@@ -135,9 +135,9 @@
           "name": "FrameTiming CPU",
           "unit": "Milliseconds",
           "samples": 30,
-          "median": 419.989272,
-          "p90": 595.571482,
-          "peak": 621.814977
+          "median": 418.363255,
+          "p90": 448.877425,
+          "peak": 476.975317
         }
       ],
       "unavailable": [
@@ -153,7 +153,17 @@
     "stressImpacts": 0,
     "stressTicks": 0,
     "stressDamagedSectors": 0,
-    "simulationSeconds": 0.0
+    "simulationSeconds": 0.0,
+    "lightOrigin": "panorama",
+    "keySource": {
+      "x": 0.46640029549598694,
+      "y": 0.2729519307613373,
+      "z": -0.8414083123207092
+    },
+    "panoramaRotation": 153.55999755859375,
+    "keyElevation": 15.839999198913574,
+    "keyAzimuth": 151.0,
+    "keyAlignment": 0.0
   },
   {
     "mode": "reference",
@@ -163,9 +173,9 @@
     "width": 1280,
     "height": 720,
     "frames": 30,
-    "medianMs": 286.86566162109375,
-    "p90Ms": 301.1467590332031,
-    "p99Ms": 333.0079040527344,
+    "medianMs": 300.1441345214844,
+    "p90Ms": 321.84381103515625,
+    "p99Ms": 337.03424072265625,
     "screenshot": "glacier-reference.png",
     "rootStage": -1,
     "winchStage": -1,
@@ -194,34 +204,34 @@
       "shadowSlotsAvoided": 0,
       "readableActiveVisualMeshes": 0,
       "releasedVisualStageMeshes": 76,
-      "floorQueries": 1032,
-      "floorCandidateChecks": 3354,
+      "floorQueries": 1096,
+      "floorCandidateChecks": 3562,
       "rangeQueries": 0,
       "rangeCandidates": 0,
-      "lobbyReadyMs": 2730.8809880090703,
-      "arenaSetupMs": 19.2761,
-      "matchSetupMs": 32.8082,
-      "visualBudgetSetupMs": 0.0034999999999989484,
-      "totalAllocatedBytes": 321186505,
-      "totalReservedBytes": 457601024,
-      "monoUsedBytes": 6213632,
+      "lobbyReadyMs": 2750.113320707483,
+      "arenaSetupMs": 12.5812,
+      "matchSetupMs": 37.483000000000004,
+      "visualBudgetSetupMs": 0.002100000000000435,
+      "totalAllocatedBytes": 322097109,
+      "totalReservedBytes": 450260992,
+      "monoUsedBytes": 6250496,
       "monoHeapBytes": 7999488,
       "counters": [
         {
           "name": "Main Thread",
           "unit": "TimeNanoseconds",
           "samples": 30,
-          "median": 285233911.0,
-          "p90": 301110116.0,
-          "peak": 333002236.0
+          "median": 300138612.0,
+          "p90": 321811341.0,
+          "peak": 337054842.0
         },
         {
           "name": "Draw Calls Count",
           "unit": "Count",
           "samples": 30,
-          "median": 3342.0,
-          "p90": 3342.0,
-          "peak": 3342.0
+          "median": 3345.0,
+          "p90": 3345.0,
+          "peak": 6690.0
         },
         {
           "name": "SetPass Calls Count",
@@ -229,55 +239,55 @@
           "samples": 30,
           "median": 115.0,
           "p90": 115.0,
-          "peak": 115.0
+          "peak": 230.0
         },
         {
           "name": "Batches Count",
           "unit": "Count",
           "samples": 30,
-          "median": 3342.0,
-          "p90": 3342.0,
-          "peak": 3342.0
+          "median": 3345.0,
+          "p90": 3345.0,
+          "peak": 6690.0
         },
         {
           "name": "Triangles Count",
           "unit": "Count",
           "samples": 30,
-          "median": 819627.0,
-          "p90": 819643.0,
-          "peak": 819653.0
+          "median": 820159.0,
+          "p90": 820187.0,
+          "peak": 1640330.0
         },
         {
           "name": "Vertices Count",
           "unit": "Count",
           "samples": 30,
-          "median": 1283731.0,
-          "p90": 1283763.0,
-          "peak": 1283783.0
+          "median": 1284669.0,
+          "p90": 1284725.0,
+          "peak": 2569362.0
         },
         {
           "name": "Shadow Casters Count",
           "unit": "Count",
           "samples": 30,
-          "median": 1404.0,
-          "p90": 1404.0,
-          "peak": 1404.0
+          "median": 1407.0,
+          "p90": 1407.0,
+          "peak": 2814.0
         },
         {
           "name": "Total Used Memory",
           "unit": "Bytes",
           "samples": 30,
-          "median": 327525703.0,
-          "p90": 327552734.0,
-          "peak": 327606743.0
+          "median": 328385227.0,
+          "p90": 328419219.0,
+          "peak": 328928449.0
         },
         {
           "name": "Total Reserved Memory",
           "unit": "Bytes",
           "samples": 30,
-          "median": 465600512.0,
-          "p90": 465600512.0,
-          "peak": 465600512.0
+          "median": 458260480.0,
+          "p90": 458260480.0,
+          "peak": 458260480.0
         },
         {
           "name": "Render Textures Bytes",
@@ -291,9 +301,9 @@
           "name": "FrameTiming CPU",
           "unit": "Milliseconds",
           "samples": 30,
-          "median": 287.108719,
-          "p90": 301.11204,
-          "peak": 333.007834
+          "median": 305.106489,
+          "p90": 325.564877,
+          "peak": 337.058577
         }
       ],
       "unavailable": [
@@ -309,7 +319,17 @@
     "stressImpacts": 0,
     "stressTicks": 0,
     "stressDamagedSectors": 0,
-    "simulationSeconds": 0.0
+    "simulationSeconds": 0.0,
+    "lightOrigin": "panorama",
+    "keySource": {
+      "x": 0.37836021184921265,
+      "y": 0.6252425909042358,
+      "z": -0.6825798749923706
+    },
+    "panoramaRotation": 334.2799987792969,
+    "keyElevation": 38.69999694824219,
+    "keyAzimuth": 151.0,
+    "keyAlignment": 0.0
   },
   {
     "mode": "reference",
@@ -319,9 +339,9 @@
     "width": 1280,
     "height": 720,
     "frames": 30,
-    "medianMs": 324.4812927246094,
-    "p90Ms": 342.35430908203125,
-    "p99Ms": 437.4403381347656,
+    "medianMs": 346.9488220214844,
+    "p90Ms": 395.8898010253906,
+    "p99Ms": 402.3182678222656,
     "screenshot": "volcano-reference.png",
     "rootStage": -1,
     "winchStage": -1,
@@ -350,90 +370,90 @@
       "shadowSlotsAvoided": 240,
       "readableActiveVisualMeshes": 0,
       "releasedVisualStageMeshes": 60,
-      "floorQueries": 1164,
-      "floorCandidateChecks": 2910,
+      "floorQueries": 1176,
+      "floorCandidateChecks": 2940,
       "rangeQueries": 0,
       "rangeCandidates": 0,
-      "lobbyReadyMs": 2750.420624580499,
-      "arenaSetupMs": 16.7142,
-      "matchSetupMs": 43.7618,
-      "visualBudgetSetupMs": 0.002700000000000813,
-      "totalAllocatedBytes": 319102985,
-      "totalReservedBytes": 468086784,
-      "monoUsedBytes": 6238208,
-      "monoHeapBytes": 8036352,
+      "lobbyReadyMs": 2917.819714548753,
+      "arenaSetupMs": 27.825400000000002,
+      "matchSetupMs": 44.651,
+      "visualBudgetSetupMs": 0.004100000000001103,
+      "totalAllocatedBytes": 318875732,
+      "totalReservedBytes": 451309568,
+      "monoUsedBytes": 6410240,
+      "monoHeapBytes": 7999488,
       "counters": [
         {
           "name": "Main Thread",
           "unit": "TimeNanoseconds",
           "samples": 30,
-          "median": 324475538.0,
-          "p90": 342347881.0,
-          "peak": 437434526.0
+          "median": 346943710.0,
+          "p90": 395885478.0,
+          "peak": 402313410.0
         },
         {
           "name": "Draw Calls Count",
           "unit": "Count",
           "samples": 30,
-          "median": 2639.0,
-          "p90": 2639.0,
-          "peak": 2639.0
+          "median": 2114.0,
+          "p90": 2114.0,
+          "peak": 2114.0
         },
         {
           "name": "SetPass Calls Count",
           "unit": "Count",
           "samples": 30,
-          "median": 134.0,
-          "p90": 135.0,
-          "peak": 135.0
+          "median": 118.0,
+          "p90": 118.0,
+          "peak": 119.0
         },
         {
           "name": "Batches Count",
           "unit": "Count",
           "samples": 30,
-          "median": 2636.0,
-          "p90": 2636.0,
-          "peak": 2637.0
+          "median": 2111.0,
+          "p90": 2112.0,
+          "peak": 2112.0
         },
         {
           "name": "Triangles Count",
           "unit": "Count",
           "samples": 30,
-          "median": 1172565.0,
-          "p90": 1172587.0,
-          "peak": 1172609.0
+          "median": 879744.0,
+          "p90": 879760.0,
+          "peak": 879772.0
         },
         {
           "name": "Vertices Count",
           "unit": "Count",
           "samples": 30,
-          "median": 1799251.0,
-          "p90": 1799295.0,
-          "peak": 1799339.0
+          "median": 1345327.0,
+          "p90": 1345359.0,
+          "peak": 1345383.0
         },
         {
           "name": "Shadow Casters Count",
           "unit": "Count",
           "samples": 30,
-          "median": 1056.0,
-          "p90": 1056.0,
-          "peak": 1056.0
+          "median": 531.0,
+          "p90": 531.0,
+          "peak": 531.0
         },
         {
           "name": "Total Used Memory",
           "unit": "Bytes",
           "samples": 30,
-          "median": 325320558.0,
-          "p90": 325347319.0,
-          "peak": 325593277.0
+          "median": 325332091.0,
+          "p90": 325394682.0,
+          "peak": 325791947.0
         },
         {
           "name": "Total Reserved Memory",
           "unit": "Bytes",
           "samples": 30,
-          "median": 476123136.0,
-          "p90": 476123136.0,
-          "peak": 476123136.0
+          "median": 459309056.0,
+          "p90": 459309056.0,
+          "peak": 459309056.0
         },
         {
           "name": "Render Textures Bytes",
@@ -447,9 +467,9 @@
           "name": "FrameTiming CPU",
           "unit": "Milliseconds",
           "samples": 30,
-          "median": 323.746267,
-          "p90": 341.84299,
-          "peak": 350.946005
+          "median": 346.278796,
+          "p90": 395.889344,
+          "peak": 402.318077
         }
       ],
       "unavailable": [
@@ -465,7 +485,17 @@
     "stressImpacts": 0,
     "stressTicks": 0,
     "stressDamagedSectors": 0,
-    "simulationSeconds": 0.0
+    "simulationSeconds": 0.0,
+    "lightOrigin": "volcanic-plume",
+    "keySource": {
+      "x": -0.2040683478116989,
+      "y": 0.4540521502494812,
+      "z": -0.8672904968261719
+    },
+    "panoramaRotation": 171.07948303222656,
+    "keyElevation": 27.003963470458984,
+    "keyAzimuth": 193.2405242919922,
+    "keyAlignment": 0.0
   },
   {
     "mode": "reference",
@@ -475,9 +505,9 @@
     "width": 1280,
     "height": 720,
     "frames": 30,
-    "medianMs": 274.8141784667969,
-    "p90Ms": 283.7394714355469,
-    "p99Ms": 339.14166259765625,
+    "medianMs": 295.1424865722656,
+    "p90Ms": 307.0502014160156,
+    "p99Ms": 313.7369689941406,
     "screenshot": "sky-reference.png",
     "rootStage": -1,
     "winchStage": -1,
@@ -491,7 +521,7 @@
       "shadowCascades": 3,
       "additionalLights": 8,
       "mipLimit": 0,
-      "eligibleDetails": 92,
+      "eligibleDetails": 112,
       "culledDetails": 0,
       "ambientEmitters": 0,
       "lodCandidates": 0,
@@ -506,90 +536,90 @@
       "shadowSlotsAvoided": 478,
       "readableActiveVisualMeshes": 0,
       "releasedVisualStageMeshes": 76,
-      "floorQueries": 992,
-      "floorCandidateChecks": 8680,
+      "floorQueries": 1060,
+      "floorCandidateChecks": 9275,
       "rangeQueries": 0,
       "rangeCandidates": 0,
-      "lobbyReadyMs": 2733.6428818095237,
-      "arenaSetupMs": 10.1028,
-      "matchSetupMs": 34.206900000000005,
-      "visualBudgetSetupMs": 0.002100000000000435,
-      "totalAllocatedBytes": 322130202,
-      "totalReservedBytes": 457601024,
-      "monoUsedBytes": 6275072,
+      "lobbyReadyMs": 2735.861864687075,
+      "arenaSetupMs": 11.504000000000001,
+      "matchSetupMs": 43.6163,
+      "visualBudgetSetupMs": 0.0021999999999984254,
+      "totalAllocatedBytes": 322405121,
+      "totalReservedBytes": 453406720,
+      "monoUsedBytes": 6303744,
       "monoHeapBytes": 8036352,
       "counters": [
         {
           "name": "Main Thread",
           "unit": "TimeNanoseconds",
           "samples": 30,
-          "median": 274810022.0,
-          "p90": 283715593.0,
-          "peak": 339138925.0
+          "median": 294858711.0,
+          "p90": 307048155.0,
+          "peak": 313733925.0
         },
         {
           "name": "Draw Calls Count",
           "unit": "Count",
           "samples": 30,
-          "median": 2269.0,
-          "p90": 2284.0,
-          "peak": 2287.0
+          "median": 2364.0,
+          "p90": 2391.0,
+          "peak": 4711.0
         },
         {
           "name": "SetPass Calls Count",
           "unit": "Count",
           "samples": 30,
-          "median": 123.0,
-          "p90": 123.0,
-          "peak": 123.0
+          "median": 128.0,
+          "p90": 128.0,
+          "peak": 256.0
         },
         {
           "name": "Batches Count",
           "unit": "Count",
           "samples": 30,
-          "median": 2269.0,
-          "p90": 2284.0,
-          "peak": 2287.0
+          "median": 2364.0,
+          "p90": 2391.0,
+          "peak": 4711.0
         },
         {
           "name": "Triangles Count",
           "unit": "Count",
           "samples": 30,
-          "median": 653443.0,
-          "p90": 657672.0,
-          "peak": 658684.0
+          "median": 681108.0,
+          "p90": 687401.0,
+          "peak": 1356714.0
         },
         {
           "name": "Vertices Count",
           "unit": "Count",
           "samples": 30,
-          "median": 1069513.0,
-          "p90": 1076353.0,
-          "peak": 1077006.0
+          "median": 1193450.0,
+          "p90": 1202445.0,
+          "peak": 2374758.0
         },
         {
           "name": "Shadow Casters Count",
           "unit": "Count",
           "samples": 30,
-          "median": 613.0,
-          "p90": 617.0,
-          "peak": 620.0
+          "median": 626.0,
+          "p90": 630.0,
+          "peak": 1256.0
         },
         {
           "name": "Total Used Memory",
           "unit": "Bytes",
           "samples": 30,
-          "median": 328396842.0,
-          "p90": 328428590.0,
-          "peak": 328889467.0
+          "median": 328752625.0,
+          "p90": 328833685.0,
+          "peak": 329276442.0
         },
         {
           "name": "Total Reserved Memory",
           "unit": "Bytes",
           "samples": 30,
-          "median": 465637376.0,
-          "p90": 465637376.0,
-          "peak": 465637376.0
+          "median": 461443072.0,
+          "p90": 461443072.0,
+          "peak": 461443072.0
         },
         {
           "name": "Render Textures Bytes",
@@ -603,9 +633,9 @@
           "name": "FrameTiming CPU",
           "unit": "Milliseconds",
           "samples": 30,
-          "median": 274.813848,
-          "p90": 286.474766,
-          "peak": 339.14287
+          "median": 294.762849,
+          "p90": 308.043416,
+          "peak": 323.288532
         }
       ],
       "unavailable": [
@@ -621,7 +651,17 @@
     "stressImpacts": 0,
     "stressTicks": 0,
     "stressDamagedSectors": 0,
-    "simulationSeconds": 0.0
+    "simulationSeconds": 0.0,
+    "lightOrigin": "panorama",
+    "keySource": {
+      "x": 0.4353382885456085,
+      "y": 0.7071068286895752,
+      "z": 0.5572078227996826
+    },
+    "panoramaRotation": 88.72000122070312,
+    "keyElevation": 45.000003814697266,
+    "keyAzimuth": 37.9999885559082,
+    "keyAlignment": 0.0
   },
   {
     "mode": "reference",
@@ -631,9 +671,9 @@
     "width": 1280,
     "height": 720,
     "frames": 30,
-    "medianMs": 476.35052490234375,
-    "p90Ms": 499.27978515625,
-    "p99Ms": 512.1558227539062,
+    "medianMs": 492.32208251953125,
+    "p90Ms": 516.4156494140625,
+    "p99Ms": 572.43701171875,
     "screenshot": "forest-reference.png",
     "rootStage": -1,
     "winchStage": -1,
@@ -666,22 +706,22 @@
       "floorCandidateChecks": 3000,
       "rangeQueries": 0,
       "rangeCandidates": 0,
-      "lobbyReadyMs": 2742.600154632653,
-      "arenaSetupMs": 25.1541,
-      "matchSetupMs": 47.3679,
-      "visualBudgetSetupMs": 0.0022999999999981924,
-      "totalAllocatedBytes": 317403424,
-      "totalReservedBytes": 451309568,
-      "monoUsedBytes": 6553600,
-      "monoHeapBytes": 8036352,
+      "lobbyReadyMs": 2733.5692211201813,
+      "arenaSetupMs": 29.0794,
+      "matchSetupMs": 45.9461,
+      "visualBudgetSetupMs": 0.0034999999999989484,
+      "totalAllocatedBytes": 317732495,
+      "totalReservedBytes": 468086784,
+      "monoUsedBytes": 6520832,
+      "monoHeapBytes": 8007680,
       "counters": [
         {
           "name": "Main Thread",
           "unit": "TimeNanoseconds",
           "samples": 30,
-          "median": 475165746.0,
-          "p90": 499277116.0,
-          "peak": 512152726.0
+          "median": 492316573.0,
+          "p90": 516410516.0,
+          "peak": 572431701.0
         },
         {
           "name": "Draw Calls Count",
@@ -689,7 +729,7 @@
           "samples": 30,
           "median": 5613.0,
           "p90": 5619.0,
-          "peak": 11238.0
+          "peak": 11226.0
         },
         {
           "name": "SetPass Calls Count",
@@ -705,23 +745,23 @@
           "samples": 30,
           "median": 5613.0,
           "p90": 5619.0,
-          "peak": 11238.0
+          "peak": 11226.0
         },
         {
           "name": "Triangles Count",
           "unit": "Count",
           "samples": 30,
           "median": 2775003.0,
-          "p90": 2776989.0,
-          "peak": 5553944.0
+          "p90": 2776981.0,
+          "peak": 5549968.0
         },
         {
           "name": "Vertices Count",
           "unit": "Count",
           "samples": 30,
           "median": 3683293.0,
-          "p90": 3685237.0,
-          "peak": 7370406.0
+          "p90": 3685221.0,
+          "peak": 7366510.0
         },
         {
           "name": "Shadow Casters Count",
@@ -729,23 +769,23 @@
           "samples": 30,
           "median": 2547.0,
           "p90": 2553.0,
-          "peak": 5106.0
+          "peak": 5094.0
         },
         {
           "name": "Total Used Memory",
           "unit": "Bytes",
           "samples": 30,
-          "median": 323943077.0,
-          "p90": 324752816.0,
-          "peak": 324789394.0
+          "median": 324276117.0,
+          "p90": 324518100.0,
+          "peak": 325156022.0
         },
         {
           "name": "Total Reserved Memory",
           "unit": "Bytes",
           "samples": 30,
-          "median": 459345920.0,
-          "p90": 459345920.0,
-          "peak": 459345920.0
+          "median": 476094464.0,
+          "p90": 476094464.0,
+          "peak": 476094464.0
         },
         {
           "name": "Render Textures Bytes",
@@ -759,9 +799,9 @@
           "name": "FrameTiming CPU",
           "unit": "Milliseconds",
           "samples": 30,
-          "median": 476.353458,
-          "p90": 499.280432,
-          "peak": 549.068208
+          "median": 489.702065,
+          "p90": 516.415424,
+          "peak": 572.437541
         }
       ],
       "unavailable": [
@@ -777,7 +817,17 @@
     "stressImpacts": 0,
     "stressTicks": 0,
     "stressDamagedSectors": 0,
-    "simulationSeconds": 0.0
+    "simulationSeconds": 0.0,
+    "lightOrigin": "panorama",
+    "keySource": {
+      "x": -0.45210763812065125,
+      "y": 0.615386426448822,
+      "z": 0.6456765532493591
+    },
+    "panoramaRotation": 157.39999389648438,
+    "keyElevation": 37.980003356933594,
+    "keyAzimuth": 325.0,
+    "keyAlignment": 0.0
   },
   {
     "mode": "reference",
@@ -787,9 +837,9 @@
     "width": 1280,
     "height": 720,
     "frames": 30,
-    "medianMs": 321.1908874511719,
-    "p90Ms": 356.96881103515625,
-    "p99Ms": 389.35345458984375,
+    "medianMs": 310.8012390136719,
+    "p90Ms": 332.96942138671875,
+    "p99Ms": 359.0462951660156,
     "screenshot": "traps-reference.png",
     "rootStage": -1,
     "winchStage": -1,
@@ -818,90 +868,90 @@
       "shadowSlotsAvoided": 370,
       "readableActiveVisualMeshes": 0,
       "releasedVisualStageMeshes": 87,
-      "floorQueries": 1429,
-      "floorCandidateChecks": 6519,
+      "floorQueries": 1400,
+      "floorCandidateChecks": 6380,
       "rangeQueries": 15,
       "rangeCandidates": 174,
-      "lobbyReadyMs": 2873.7647355056693,
-      "arenaSetupMs": 18.3448,
-      "matchSetupMs": 36.308,
-      "visualBudgetSetupMs": 0.00269999999999726,
-      "totalAllocatedBytes": 299952140,
-      "totalReservedBytes": 455503872,
-      "monoUsedBytes": 6287360,
+      "lobbyReadyMs": 2759.860273290249,
+      "arenaSetupMs": 17.4744,
+      "matchSetupMs": 54.2451,
+      "visualBudgetSetupMs": 0.0034999999999989484,
+      "totalAllocatedBytes": 300691156,
+      "totalReservedBytes": 456552448,
+      "monoUsedBytes": 6266880,
       "monoHeapBytes": 8097792,
       "counters": [
         {
           "name": "Main Thread",
           "unit": "TimeNanoseconds",
           "samples": 30,
-          "median": 321186948.0,
-          "p90": 356966817.0,
-          "peak": 389351113.0
+          "median": 310795327.0,
+          "p90": 332963708.0,
+          "peak": 359039193.0
         },
         {
           "name": "Draw Calls Count",
           "unit": "Count",
           "samples": 30,
-          "median": 2118.0,
-          "p90": 2160.0,
-          "peak": 4368.0
+          "median": 1691.0,
+          "p90": 1736.0,
+          "peak": 1762.0
         },
         {
           "name": "SetPass Calls Count",
           "unit": "Count",
           "samples": 30,
-          "median": 128.0,
-          "p90": 179.0,
-          "peak": 281.0
+          "median": 118.0,
+          "p90": 137.0,
+          "peak": 170.0
         },
         {
           "name": "Batches Count",
           "unit": "Count",
           "samples": 30,
-          "median": 2116.0,
-          "p90": 2160.0,
-          "peak": 4366.0
+          "median": 1689.0,
+          "p90": 1736.0,
+          "peak": 1762.0
         },
         {
           "name": "Triangles Count",
           "unit": "Count",
           "samples": 30,
-          "median": 787279.0,
-          "p90": 811381.0,
-          "peak": 1631526.0
+          "median": 583409.0,
+          "p90": 600915.0,
+          "peak": 605282.0
         },
         {
           "name": "Vertices Count",
           "unit": "Count",
           "samples": 30,
-          "median": 1404494.0,
-          "p90": 1454068.0,
-          "peak": 2929042.0
+          "median": 1047006.0,
+          "p90": 1080714.0,
+          "peak": 1092158.0
         },
         {
           "name": "Shadow Casters Count",
           "unit": "Count",
           "samples": 30,
-          "median": 825.0,
-          "p90": 845.0,
-          "peak": 1690.0
+          "median": 399.0,
+          "p90": 421.0,
+          "peak": 421.0
         },
         {
           "name": "Total Used Memory",
           "unit": "Bytes",
           "samples": 30,
-          "median": 306153377.0,
-          "p90": 306336244.0,
-          "peak": 306592694.0
+          "median": 306938222.0,
+          "p90": 307292514.0,
+          "peak": 307388395.0
         },
         {
           "name": "Total Reserved Memory",
           "unit": "Bytes",
           "samples": 30,
-          "median": 463540224.0,
-          "p90": 463601664.0,
-          "peak": 463601664.0
+          "median": 464588800.0,
+          "p90": 464650240.0,
+          "peak": 464650240.0
         },
         {
           "name": "Render Textures Bytes",
@@ -915,9 +965,9 @@
           "name": "FrameTiming CPU",
           "unit": "Milliseconds",
           "samples": 30,
-          "median": 313.146142,
-          "p90": 360.520141,
-          "peak": 389.353897
+          "median": 307.949326,
+          "p90": 328.102009,
+          "peak": 359.042197
         }
       ],
       "unavailable": [
@@ -933,6 +983,16 @@
     "stressImpacts": 0,
     "stressTicks": 0,
     "stressDamagedSectors": 0,
-    "simulationSeconds": 0.0
+    "simulationSeconds": 0.0,
+    "lightOrigin": "moon",
+    "keySource": {
+      "x": -0.2754613161087036,
+      "y": 0.4040099084377289,
+      "z": -0.8722941279411316
+    },
+    "panoramaRotation": 105.0,
+    "keyElevation": 23.829097747802734,
+    "keyAzimuth": 197.5255584716797,
+    "keyAlignment": 0.0
   }
 ]

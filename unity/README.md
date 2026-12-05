@@ -95,3 +95,7 @@ python tools/unity_pipeline/dev.py profile --arena island --arena forest --arena
 ### Cidadela — coroa e cidade exterior
 
 [Produção dos modelos, preservação física e comparações nativas com a concept](../docs/unity/CITADEL_DISTRICTS.md) · [Revisão de perto da coroa](../docs/unity/media/citadel-districts-citadel-crown.webp). Os dez distritos distantes têm três massas/arquiteturas distintas; as galerias exteriores pertencem aos seus setores destrutíveis. O acabamento artístico e o orçamento dos três perfis continuam ativos.
+
+### Ruínas Celestes e luz coerente
+
+[Escarpas, distritos, cascatas e travessia real](../docs/unity/SKY_DISTRICTS.md) · [Auditoria do céu e da direção de sombra](../docs/unity/CELESTIAL_LIGHTING.md) · [Diagnóstico das ults e direção de produção dos eventos ao vivo](../docs/unity/LIVE_EVENTS_DESIGN.md). Os 18 eventos estão em projeto: não são ainda funcionalidades jogáveis.

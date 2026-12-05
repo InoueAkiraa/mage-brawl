@@ -270,13 +270,31 @@ namespace BrawlArcano.EditorTools {
                 EditorUtility.SetDirty(tex);return tex;
             }finally{Object.DestroyImmediate(source);}
         }
-        [Serializable] sealed class GeneratedItem {public string output;}
+        [Serializable] sealed class GeneratedItem {public string output;public int triangles;}
         [Serializable] sealed class GeneratedInventory {public GeneratedItem[] assets;}
         static ArtCatalog BuildArt(){
             var result=Asset<ArtCatalog>(Baked+"Data/ArtCatalog.asset");result.diskMesh=Disk();
             var generated=JsonUtility.FromJson<GeneratedInventory>(File.ReadAllText(Generated+"asset_catalog.json"));
             var paths=generated.assets.Select(x=>x.output).OrderBy(x=>x,StringComparer.Ordinal).ToArray();
             result.models=paths.Where(x=>x.StartsWith("Models/")&&x.EndsWith(".fbx")).Select(p=>new ModelEntry{key=Path.GetFileNameWithoutExtension(p),model=Load<GameObject>(Generated+p)}).ToArray();
+            // Explicit triangulation in Blender is only half of the contract.
+            // Confirm the engine imported every face, rather than silently
+            // discarding a twisted polygon at FBX import.
+            foreach(var row in generated.assets.Where(x=>x.output.StartsWith("Models/sky_limestone_cliff_")||x.output.StartsWith("Models/sky_scenic_island_"))){
+                var model=result.models.Single(m=>m.key==Path.GetFileNameWithoutExtension(row.output)).model;
+                long triangles=0;
+                foreach(var filter in model.GetComponentsInChildren<MeshFilter>(true)){
+                    var mesh=filter.sharedMesh;
+                    if(!mesh)throw new InvalidDataException("Missing imported mesh: "+row.output);
+                    for(int sub=0;sub<mesh.subMeshCount;sub++){
+                        if(mesh.GetTopology(sub)!=MeshTopology.Triangles)throw new InvalidDataException("Non-triangular imported model: "+row.output);
+                        triangles+=mesh.GetIndexCount(sub)/3;
+                    }
+                }
+                if(row.triangles<=0||triangles!=row.triangles)throw new InvalidDataException($"FBX triangle mismatch: {row.output}: Blender {row.triangles}, Unity {triangles}");
+                Debug.Log($"SKY_GEOMETRY_IMPORT_PASS {row.output} {triangles}");
+            }
+
             result.audio=paths.Where(x=>x.StartsWith("Audio/")&&x.EndsWith(".wav")).Select(p=>new AudioEntry{key=Path.GetFileNameWithoutExtension(p),clip=Load<AudioClip>(Generated+p)}).ToArray();
             result.titleFont=Load<Font>(Generated+"Fonts/Marcellus-Regular.ttf");result.bodyFont=Load<Font>(Generated+"Fonts/AlegreyaSans-Medium.ttf");
             result.lifeRelic=Load<Sprite>(Generated+"HudArt/life_relic.png");result.manaRelic=Load<Sprite>(Generated+"HudArt/mana_relic.png");
@@ -373,6 +391,7 @@ namespace BrawlArcano.EditorTools {
             LibraryLit("SkyCarvedStone","sky_sandstone_weathered","#ecdbc6",.88f);
             LibraryLit("SkyCliff","sky_sandstone_weathered","#c9b8b1",1.04f);LibraryLit("SkyCliffDeep","sky_sandstone_weathered","#a6a9bb",.98f);
             LibraryLit("SkyMasonryMoss","sky_masonry_moss","#c8c99e",.88f);
+            LibraryLit("SkyStratum","library_rocksurface","#c4ae91",.94f);
             Lit("SkyMoss","#a6b77a","moss");Lit("SkyRoot","#b6a187","wood");Lit("SkyBronze","#d0ad6f","bronze",.63f,.42f);
             foreach(var leaf in new[]{("SkyIvySun","#c8d37e"),("SkyIvyShade","#90ac67")}){
                 var m=MaterialAsset(leaf.Item1,"BrawlArcano/ForestFoliage");m.SetColor("_BaseColor",C(leaf.Item2));

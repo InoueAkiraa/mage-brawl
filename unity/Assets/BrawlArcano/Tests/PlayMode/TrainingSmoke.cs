@@ -758,6 +758,12 @@ public sealed class TrainingSmoke {
         var relic=s.Arena.structures.Single(t=>t.spec.id=="s16");Assert.That(relic.transform.position.y,Is.EqualTo(SkyTerrace.Top-.035f).Within(.04f));
         foreach(var spawn in s.Arena.Spec.spawns)Assert.That(s.Arena.TryFloor(spawn.x,spawn.z,s.Clock,out _),Is.True);
         s.Arena.Sample(0);Physics.SyncTransforms();Assert.That(s.Arena.TryFloor(10.1f,5.1f,0,out _),Is.False,"Actual gap remains open");
+        // Neither landings nor an aqueduct terrace outside the play radius
+        // can become a place to stand, even after a moving-platform sample.
+        foreach(var district in s.Arena.GetComponentsInChildren<Transform>(true).Where(t=>t.name.StartsWith("Biome · sky_scenic_island_"))){
+            var p=district.position;
+            Assert.That(s.Arena.TryFloor(p.x,p.z,0,out _),Is.False);
+        }
         foreach(var mover in s.Arena.platforms){
             var tile=mover.GetComponentsInChildren<TerrainTile>().First(t=>!t.reinforced&&t.surface.GetComponentsInChildren<Transform>(true).Any(p=>p.name.StartsWith("Biome · sky_limestone_cliff_")));
             var rock=tile.surface.GetComponentsInChildren<Transform>(true).First(p=>p.name.StartsWith("Biome · sky_limestone_cliff_"));
@@ -822,6 +828,9 @@ public sealed class TrainingSmoke {
             Assert.That(RenderSettings.ambientEquatorColor,Is.EqualTo(look.Equator));
             Assert.That(RenderSettings.ambientGroundColor,Is.EqualTo(look.Ground));
             Assert.That(a.sun.intensity,Is.EqualTo(look.KeyEnergy).Within(.001f));Assert.That(a.fill.intensity,Is.EqualTo(look.FillEnergy).Within(.001f));
+            Assert.That(Vector3.Angle(-a.sun.transform.forward,look.KeySource),Is.LessThan(.1f));
+            Assert.That(a.fill.shadows,Is.EqualTo(LightShadows.None),"Bounce light must not introduce a second direction of shadows.");
+            Assert.That(RenderSettings.skybox.GetFloat("_Rotation"),Is.EqualTo(look.PanoramaRotation).Within(.01f));
             Assert.That(RenderSettings.customReflectionTexture,Is.SameAs(s.art.Reflection(id)));
             Assert.That(Shader.GetGlobalVector("_ArcaneVeilParams"),Is.EqualTo(look.Mist));
             Assert.That(Shader.GetGlobalVector("_ArcaneSkyLook").z,Is.EqualTo(1));

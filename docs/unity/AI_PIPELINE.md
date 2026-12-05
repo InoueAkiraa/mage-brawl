@@ -103,3 +103,7 @@ O modo stress não usa `Time.captureFramerate`: coleta tempos reais durante oito
 ### Edição rápida do observatório e ilhas da Cidadela
 
 `pipeline.py refresh_citadel_hero` usa o mesmo gerador do preparo completo, mas reconstrói somente as onze entradas já existentes de `hero_observatory.py` / `citadel_monuments.py`. O catálogo continua com a mesma quantidade de assets; verifica todos os SHA-256 e dependências antes de considerar o grupo preparado. Em seguida, `dev.py build --reuse-prepared --fast-build` gera o player incremental LZ4. Os modos reais `citadel-crown` e `citadel-district` isolam os novos modelos no contexto do cenário; `review_citadel_districts.py` constrói as pranchas e relatório a partir de capturas verificadas.
+
+### Incremental: Ruínas Celestes
+
+`python tools/unity_pipeline/pipeline.py refresh_sky_geometry` regenera e verifica apenas os onze FBX da família Céu, com a mesma receita do preparo integral, preservando a identidade do catálogo. Modos nativos `sky-district`, `sky-drain` e `light-study` permitem revisar geometria distante, conexão da água e origem da luz. Consulte [Sky districts](SKY_DISTRICTS.md) e [luz celeste](CELESTIAL_LIGHTING.md).

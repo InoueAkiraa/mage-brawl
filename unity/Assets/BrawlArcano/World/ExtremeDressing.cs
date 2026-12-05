@@ -257,9 +257,9 @@ namespace BrawlArcano.World {
             // mountain ridge rather than isolated conical hills.
             Place("volcano_massif_1",backdrop,new Vector3(-50,-12,-81),new Vector3(53,48,47),24);
             Place("volcano_massif_2",backdrop,new Vector3(39,-14,-88),new Vector3(59,56,48),-33);
-            var summit=new Vector3(-16,-16,-68);
+            var summit=BiomeLook.VolcanoCrater-Vector3.up*51.6f;
             Place("volcano_active_caldera",backdrop,summit,new Vector3(69,55,61),140);
-            var crater=summit+Vector3.up*51.6f;
+            var crater=BiomeLook.VolcanoCrater;
             Flame(backdrop,crater+Vector3.up*.55f,6.4f);
             Light(backdrop,crater+Vector3.up*1.8f,new Color(1,.28f,.07f),17,3.1f);
             Plume(backdrop,crater+Vector3.up*1.35f);
@@ -516,7 +516,7 @@ namespace BrawlArcano.World {
             // Procedural crater texture on a real moon sphere, no overexposed
             // plain white disc. Distant backdrop is intentionally nonphysical.
             var moon=GameObject.CreatePrimitive(PrimitiveType.Sphere);moon.name="Crater-textured moon above sanctuary";
-            moon.transform.SetParent(backdrop,false);moon.transform.position=new Vector3(-30,44,-95);moon.transform.localScale=Vector3.one*16.3f;
+            moon.transform.SetParent(backdrop,false);moon.transform.position=BiomeLook.SanctuaryMoonPosition;moon.transform.localScale=Vector3.one*16.3f;
             var mc=moon.GetComponent<Collider>();mc.enabled=false;UnityEngine.Object.DestroyImmediate(mc);
             var mr=moon.GetComponent<Renderer>();mr.sharedMaterial=art.Material("SanctuaryMoon");mr.shadowCastingMode=ShadowCastingMode.Off;
             var mountain=Mountain(save,"sanctuary_mountain",false);

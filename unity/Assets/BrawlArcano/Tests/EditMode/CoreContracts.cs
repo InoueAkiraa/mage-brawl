@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using NUnit.Framework;
 using System.Linq;
 using BrawlArcano.Core;
@@ -253,6 +254,50 @@ public sealed class CoreContracts {
         Assert.That(citadel.terrain.Count(t=>t.reinforced),Is.GreaterThanOrEqualTo(16));
         foreach(var spawn in c.Arena("island").spec.spawns)Assert.That(citadel.terrain.Any(t=>t.reinforced&&t.Contains(spawn.x,spawn.z)),Is.True);
         foreach(var a in c.arenas){GameData.Validate(a.spec);foreach(var st in a.prefab.GetComponent<ArenaRuntime>().structures){Assert.That(st.collision,Is.Not.Null);Assert.That(st.visual,Is.Not.Null);}}
+    }
+    [Test] public void CelestialKeysMatchAuthoredSkyAndVisibleLandmarks(){
+        var c=Load();
+        foreach(var id in new[]{"island","forest","sky","glacier"}){
+            var look=BiomeLook.For(id);
+            Assert.That(look.LightOrigin,Is.EqualTo("panorama"));
+            Assert.That(Vector3.Angle(look.KeySource,BiomeLook.PanoramaDirection(look.PanoramaEmitter,look.PanoramaRotation)),Is.LessThan(.1f),id);
+        }
+        var volcano=BiomeLook.For("volcano");
+        Assert.That(Vector3.Angle(volcano.KeySource,BiomeLook.VolcanoCrater.normalized),Is.LessThan(.1f));
+        var moon=c.Arena("traps").prefab.GetComponentsInChildren<Transform>(true).Single(t=>t.name=="Crater-textured moon above sanctuary");
+        Assert.That(Vector3.Distance(moon.position,BiomeLook.SanctuaryMoonPosition),Is.LessThan(.01f));
+        Assert.That(Vector3.Angle(BiomeLook.For("traps").KeySource,moon.position.normalized),Is.LessThan(.1f));
+    }
+    [Test] public void SkyDistrictsAreLayeredAndWaterBelongsToCarvedDrains(){
+        var c=Load();var asset=c.Arena("sky");var sky=asset.prefab.GetComponent<ArenaRuntime>();
+        var districts=sky.GetComponentsInChildren<Transform>(true).Where(t=>t.name.StartsWith("Biome · sky_scenic_island_")).ToArray();
+        Assert.That(districts.Length,Is.EqualTo(18));
+        Assert.That(districts.GroupBy(t=>t.name).Select(g=>g.Count()),Is.All.EqualTo(6));
+        var altitudes=new List<float>();int waterfalls=0;
+        foreach(var district in districts){
+            var renderers=district.GetComponentsInChildren<Renderer>(true);
+            var mouth=renderers.Single(r=>r.name=="SkySpillwayMouth");
+            altitudes.Add(mouth.bounds.center.y);
+            Assert.That(renderers.Any(r=>r.sharedMaterials.Any(m=>m&&m.name=="SkyStratum")),Is.True);
+            Assert.That(district.GetComponentsInChildren<Collider>(true),Is.Empty);
+            Assert.That(renderers.All(r=>r.shadowCastingMode==UnityEngine.Rendering.ShadowCastingMode.Off),Is.True);
+            foreach(var r in renderers){
+                var b=r.bounds;
+                var nearest=new Vector2(Mathf.Max(0,Mathf.Abs(b.center.x)-b.extents.x),Mathf.Max(0,Mathf.Abs(b.center.z)-b.extents.z));
+                Assert.That(nearest.magnitude,Is.GreaterThan(asset.spec.radius+4),r.name+" intrudes on the play area");
+            }
+            foreach(var stream in district.GetComponentsInChildren<Transform>(true).Where(t=>t.name.StartsWith("Scenic waterfall"))){
+                waterfalls++;
+                Assert.That(Vector3.Distance(stream.position,mouth.bounds.center),Is.LessThan(.6f));
+                Assert.That(stream.GetComponent<MeshRenderer>().sharedMaterial.name,Is.EqualTo("SkyCascade"));
+            }
+        }
+        Assert.That(waterfalls,Is.EqualTo(6));
+        Assert.That(altitudes.Count(y=>y<14),Is.EqualTo(6));
+        Assert.That(altitudes.Count(y=>y>30),Is.GreaterThanOrEqualTo(6));
+        foreach(var arena in c.arenas.Where(a=>a.spec.id!="sky")){
+            Assert.That(arena.prefab.GetComponentsInChildren<Transform>(true).Any(t=>t.name=="SkySpillwayMouth"),Is.False);
+        }
     }
     [Test] public void BiomePrefabContracts(){
         var c=Load();var forest=c.Arena("forest").prefab.GetComponent<ArenaRuntime>();var sky=c.Arena("sky").prefab.GetComponent<ArenaRuntime>();

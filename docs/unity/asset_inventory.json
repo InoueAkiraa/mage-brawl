@@ -7194,11 +7194,21 @@
     },
     {
       "source": "tools/unity_pipeline/sky_production.py",
-      "source_sha256": "69ddd44df44958672b2866916d9a5e87b14559c8dea709a568139474c9e0938f",
+      "source_sha256": "32197b8f8c914b6c61c91d20eb57735a21560c9eb4fa5fdf57a0224ea3776b76",
       "output": "Models/hero_sky_pier.fbx",
       "license": "LicenseRef-Original-Project",
-      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined islands, Blender roundtrip",
+      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined districts, Blender roundtrip",
       "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        },
+        {
+          "source": "tools/unity_pipeline/convert_models.py",
+          "sha256": "d783f2e0eb27803591e0c0cd0302cdd860e5d8164918695f40a17318970f32b3"
+        }
+      ],
       "triangles": 2414,
       "pre_export_triangles": 2414,
       "uv": true,
@@ -7217,11 +7227,21 @@
     },
     {
       "source": "tools/unity_pipeline/sky_production.py",
-      "source_sha256": "69ddd44df44958672b2866916d9a5e87b14559c8dea709a568139474c9e0938f",
+      "source_sha256": "32197b8f8c914b6c61c91d20eb57735a21560c9eb4fa5fdf57a0224ea3776b76",
       "output": "Models/hero_sky_relic.fbx",
       "license": "LicenseRef-Original-Project",
-      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined islands, Blender roundtrip",
+      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined districts, Blender roundtrip",
       "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        },
+        {
+          "source": "tools/unity_pipeline/convert_models.py",
+          "sha256": "d783f2e0eb27803591e0c0cd0302cdd860e5d8164918695f40a17318970f32b3"
+        }
+      ],
       "triangles": 962,
       "pre_export_triangles": 962,
       "uv": true,
@@ -7238,11 +7258,21 @@
     },
     {
       "source": "tools/unity_pipeline/sky_production.py",
-      "source_sha256": "69ddd44df44958672b2866916d9a5e87b14559c8dea709a568139474c9e0938f",
+      "source_sha256": "32197b8f8c914b6c61c91d20eb57735a21560c9eb4fa5fdf57a0224ea3776b76",
       "output": "Models/hero_sky_winch.fbx",
       "license": "LicenseRef-Original-Project",
-      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined islands, Blender roundtrip",
+      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined districts, Blender roundtrip",
       "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        },
+        {
+          "source": "tools/unity_pipeline/convert_models.py",
+          "sha256": "d783f2e0eb27803591e0c0cd0302cdd860e5d8164918695f40a17318970f32b3"
+        }
+      ],
       "triangles": 4474,
       "pre_export_triangles": 4474,
       "uv": true,
@@ -7260,11 +7290,21 @@
     },
     {
       "source": "tools/unity_pipeline/sky_production.py",
-      "source_sha256": "69ddd44df44958672b2866916d9a5e87b14559c8dea709a568139474c9e0938f",
+      "source_sha256": "32197b8f8c914b6c61c91d20eb57735a21560c9eb4fa5fdf57a0224ea3776b76",
       "output": "Models/sky_carved_vault.fbx",
       "license": "LicenseRef-Original-Project",
-      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined islands, Blender roundtrip",
+      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined districts, Blender roundtrip",
       "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        },
+        {
+          "source": "tools/unity_pipeline/convert_models.py",
+          "sha256": "d783f2e0eb27803591e0c0cd0302cdd860e5d8164918695f40a17318970f32b3"
+        }
+      ],
       "triangles": 2758,
       "pre_export_triangles": 2758,
       "uv": true,
@@ -7283,57 +7323,87 @@
     },
     {
       "source": "tools/unity_pipeline/sky_production.py",
-      "source_sha256": "69ddd44df44958672b2866916d9a5e87b14559c8dea709a568139474c9e0938f",
+      "source_sha256": "32197b8f8c914b6c61c91d20eb57735a21560c9eb4fa5fdf57a0224ea3776b76",
       "output": "Models/sky_limestone_cliff_1.fbx",
       "license": "LicenseRef-Original-Project",
-      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined islands, Blender roundtrip",
+      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined districts, Blender roundtrip",
       "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
-      "triangles": 1942,
-      "pre_export_triangles": 1942,
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        },
+        {
+          "source": "tools/unity_pipeline/convert_models.py",
+          "sha256": "d783f2e0eb27803591e0c0cd0302cdd860e5d8164918695f40a17318970f32b3"
+        }
+      ],
+      "triangles": 1618,
+      "pre_export_triangles": 1618,
       "uv": true,
       "normals_finite": true,
       "degenerate_triangles": 0,
       "materials": [
-        "SkyCarvedStone",
         "SkyCliff",
         "SkyCliffDeep",
-        "SkyMasonry",
+        "SkyMasonryMoss",
         "SkyMoss",
-        "SkyRoot"
+        "SkyRoot",
+        "SkyStratum"
       ],
       "roundtrip": "pass"
     },
     {
       "source": "tools/unity_pipeline/sky_production.py",
-      "source_sha256": "69ddd44df44958672b2866916d9a5e87b14559c8dea709a568139474c9e0938f",
+      "source_sha256": "32197b8f8c914b6c61c91d20eb57735a21560c9eb4fa5fdf57a0224ea3776b76",
       "output": "Models/sky_limestone_cliff_2.fbx",
       "license": "LicenseRef-Original-Project",
-      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined islands, Blender roundtrip",
+      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined districts, Blender roundtrip",
       "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
-      "triangles": 1942,
-      "pre_export_triangles": 1942,
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        },
+        {
+          "source": "tools/unity_pipeline/convert_models.py",
+          "sha256": "d783f2e0eb27803591e0c0cd0302cdd860e5d8164918695f40a17318970f32b3"
+        }
+      ],
+      "triangles": 1618,
+      "pre_export_triangles": 1618,
       "uv": true,
       "normals_finite": true,
       "degenerate_triangles": 0,
       "materials": [
-        "SkyCarvedStone",
         "SkyCliff",
         "SkyCliffDeep",
-        "SkyMasonry",
+        "SkyMasonryMoss",
         "SkyMoss",
-        "SkyRoot"
+        "SkyRoot",
+        "SkyStratum"
       ],
       "roundtrip": "pass"
     },
     {
       "source": "tools/unity_pipeline/sky_production.py",
-      "source_sha256": "69ddd44df44958672b2866916d9a5e87b14559c8dea709a568139474c9e0938f",
+      "source_sha256": "32197b8f8c914b6c61c91d20eb57735a21560c9eb4fa5fdf57a0224ea3776b76",
       "output": "Models/sky_scenic_island_1.fbx",
       "license": "LicenseRef-Original-Project",
-      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined islands, Blender roundtrip",
+      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined districts, Blender roundtrip",
       "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
-      "triangles": 4622,
-      "pre_export_triangles": 4622,
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        },
+        {
+          "source": "tools/unity_pipeline/convert_models.py",
+          "sha256": "d783f2e0eb27803591e0c0cd0302cdd860e5d8164918695f40a17318970f32b3"
+        }
+      ],
+      "triangles": 6258,
+      "pre_export_triangles": 6258,
       "uv": true,
       "normals_finite": true,
       "degenerate_triangles": 0,
@@ -7343,23 +7413,36 @@
         "SkyCarvedStone",
         "SkyCliff",
         "SkyCliffDeep",
+        "SkyIvyShade",
+        "SkyIvySun",
         "SkyMasonry",
         "SkyMasonryMoss",
         "SkyMoss",
         "SkyRoot",
-        "SkyRune"
+        "SkyRune",
+        "SkyStratum"
       ],
       "roundtrip": "pass"
     },
     {
       "source": "tools/unity_pipeline/sky_production.py",
-      "source_sha256": "69ddd44df44958672b2866916d9a5e87b14559c8dea709a568139474c9e0938f",
+      "source_sha256": "32197b8f8c914b6c61c91d20eb57735a21560c9eb4fa5fdf57a0224ea3776b76",
       "output": "Models/sky_scenic_island_2.fbx",
       "license": "LicenseRef-Original-Project",
-      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined islands, Blender roundtrip",
+      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined districts, Blender roundtrip",
       "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
-      "triangles": 4138,
-      "pre_export_triangles": 4138,
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        },
+        {
+          "source": "tools/unity_pipeline/convert_models.py",
+          "sha256": "d783f2e0eb27803591e0c0cd0302cdd860e5d8164918695f40a17318970f32b3"
+        }
+      ],
+      "triangles": 5970,
+      "pre_export_triangles": 5970,
       "uv": true,
       "normals_finite": true,
       "degenerate_triangles": 0,
@@ -7367,47 +7450,70 @@
         "SkyCarvedStone",
         "SkyCliff",
         "SkyCliffDeep",
+        "SkyIvyShade",
+        "SkyIvySun",
         "SkyMasonry",
         "SkyMasonryMoss",
         "SkyMoss",
         "SkyRoot",
-        "SkyRune"
+        "SkyStratum"
       ],
       "roundtrip": "pass"
     },
     {
       "source": "tools/unity_pipeline/sky_production.py",
-      "source_sha256": "69ddd44df44958672b2866916d9a5e87b14559c8dea709a568139474c9e0938f",
+      "source_sha256": "32197b8f8c914b6c61c91d20eb57735a21560c9eb4fa5fdf57a0224ea3776b76",
       "output": "Models/sky_scenic_island_3.fbx",
       "license": "LicenseRef-Original-Project",
-      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined islands, Blender roundtrip",
+      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined districts, Blender roundtrip",
       "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
-      "triangles": 4706,
-      "pre_export_triangles": 4706,
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        },
+        {
+          "source": "tools/unity_pipeline/convert_models.py",
+          "sha256": "d783f2e0eb27803591e0c0cd0302cdd860e5d8164918695f40a17318970f32b3"
+        }
+      ],
+      "triangles": 6134,
+      "pre_export_triangles": 6134,
       "uv": true,
       "normals_finite": true,
       "degenerate_triangles": 0,
       "materials": [
-        "SkyBanner",
         "SkyBronze",
         "SkyCarvedStone",
         "SkyCliff",
         "SkyCliffDeep",
+        "SkyIvyShade",
+        "SkyIvySun",
         "SkyMasonry",
         "SkyMasonryMoss",
         "SkyMoss",
         "SkyRoot",
-        "SkyRune"
+        "SkyStratum"
       ],
       "roundtrip": "pass"
     },
     {
       "source": "tools/unity_pipeline/sky_production.py",
-      "source_sha256": "69ddd44df44958672b2866916d9a5e87b14559c8dea709a568139474c9e0938f",
+      "source_sha256": "32197b8f8c914b6c61c91d20eb57735a21560c9eb4fa5fdf57a0224ea3776b76",
       "output": "Models/sky_hanging_ivy_1.fbx",
       "license": "LicenseRef-Original-Project",
-      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined islands, Blender roundtrip",
+      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined districts, Blender roundtrip",
       "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        },
+        {
+          "source": "tools/unity_pipeline/convert_models.py",
+          "sha256": "d783f2e0eb27803591e0c0cd0302cdd860e5d8164918695f40a17318970f32b3"
+        }
+      ],
       "triangles": 1358,
       "pre_export_triangles": 1358,
       "uv": true,
@@ -7422,11 +7528,21 @@
     },
     {
       "source": "tools/unity_pipeline/sky_production.py",
-      "source_sha256": "69ddd44df44958672b2866916d9a5e87b14559c8dea709a568139474c9e0938f",
+      "source_sha256": "32197b8f8c914b6c61c91d20eb57735a21560c9eb4fa5fdf57a0224ea3776b76",
       "output": "Models/sky_hanging_ivy_2.fbx",
       "license": "LicenseRef-Original-Project",
-      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined islands, Blender roundtrip",
+      "origin": "Original suspension strata, carved arches, mechanisms, ivy and scenic ruined districts, Blender roundtrip",
       "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        },
+        {
+          "source": "tools/unity_pipeline/convert_models.py",
+          "sha256": "d783f2e0eb27803591e0c0cd0302cdd860e5d8164918695f40a17318970f32b3"
+        }
+      ],
       "triangles": 1358,
       "pre_export_triangles": 1358,
       "uv": true,
