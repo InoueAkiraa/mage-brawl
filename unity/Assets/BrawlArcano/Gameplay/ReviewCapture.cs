@@ -151,8 +151,11 @@ namespace BrawlArcano.Gameplay {
             // animation phase rather than skipping effects on slow machines.
             Time.captureFramerate=15;s.ReviewControlled=true;
             var names=new List<string>();var impacts=new List<string>();var phases=new List<SpellPhase>();
+            string selection=Environment.GetCommandLineArgs().FirstOrDefault(x=>x.StartsWith("--review-spells=",StringComparison.Ordinal));
+            var selected=selection==null?null:new HashSet<string>(selection.Substring("--review-spells=".Length).Split(','));
             foreach(var spell in s.catalog.spells){
                 string id=spell.spec.id;
+                if(selected!=null&&!selected.Contains(id))continue;
                 if(flightOnly&&spell.spec.type!="projectile"&&spell.spec.type!="lob")continue;
                 s.BackToLobby();yield return null;
                 s.Begin(new[]{id},s.catalog.presets[0].ultimate);s.hud.gameObject.SetActive(false);
@@ -257,6 +260,22 @@ namespace BrawlArcano.Gameplay {
             var report=new RitualReview{renderer=SystemInfo.graphicsDeviceName,arena=s.ArenaId,confirmed=confirmed.ToArray(),screenshots=names.ToArray(),restored=restored};
             File.WriteAllText(Path.ChangeExtension(path,"json"),JsonUtility.ToJson(report,true));Application.Quit(restored&&names.All(File.Exists)?0:3);
         }
+        [Serializable] sealed class MineralReview{public string arena,renderer,material,shader,screenshot,owner;}
+        IEnumerator CaptureMineral(TrainingSession s,string path){
+            s.ReviewControlled=true;s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);s.hud.gameObject.SetActive(false);
+            s.cameraRig.ClearActor();yield return new WaitForFixedUpdate();
+            var st=s.Arena.structures.Where(x=>x.spec.kind=="crystal"&&x.IsAlive)
+                .OrderBy(x=>Vector3.Distance(x.transform.position,s.Local.transform.position)).FirstOrDefault();
+            if(!st){Debug.LogError("No mineral owner on "+s.ArenaId);Application.Quit(4);yield break;}
+            var material=st.visual.GetComponentsInChildren<Renderer>().SelectMany(r=>r.sharedMaterials)
+                .FirstOrDefault(m=>m&&(m.shader.name=="BrawlArcano/AstralGem"||m.name.Contains("Crystal")||m.name.Contains("GlacierFrostEdge")));
+            if(!material){Debug.LogError("No crystalline material on "+st.name);Application.Quit(4);yield break;}
+            var center=st.transform.position+Vector3.up*st.spec.h*.57f;
+            FrameImpact(s,center,s.Local.transform.position,Mathf.Max(1,st.spec.r),false);
+            yield return null;yield return null;yield return SaveFrame(path);
+            var report=new MineralReview{arena=s.ArenaId,renderer=SystemInfo.graphicsDeviceName,material=material.name,shader=material.shader.name,screenshot=Path.GetFileName(path),owner=st.spec.id};
+            File.WriteAllText(Path.ChangeExtension(path,"json"),JsonUtility.ToJson(report,true));Application.Quit(File.Exists(path)?0:3);
+        }
         IEnumerator Start(){
             var args=Environment.GetCommandLineArgs();
             var capture=args.FirstOrDefault(a=>a.StartsWith("--capture=",StringComparison.Ordinal));
@@ -276,6 +295,7 @@ namespace BrawlArcano.Gameplay {
                 var trapArg=args.FirstOrDefault(a=>a.StartsWith("--trap-id=",StringComparison.Ordinal));
                 yield return CaptureTrap(s,path,trapArg==null?"s4":trapArg.Substring(10));yield break;
             }
+            if(mode=="mineral-study"){yield return CaptureMineral(s,path);yield break;}
             if(mode=="familiar"){yield return FamiliarReviewCapture.Run(s,path);yield break;}
             if(mode=="first-person"||mode=="first-person-hud"){yield return FirstPersonReviewCapture.Run(s,path,mode=="first-person-hud");yield break;}
 

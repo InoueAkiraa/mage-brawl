@@ -12,7 +12,7 @@
 - Floresta Arcana: dois carvalhos ancestrais com estágios, ruína aberta e relíquia, solo/folhas/musgo, luz filtrada e árvores CC0 reduzidas/agrupadas.
 - Ruínas no Céu: calcário estratificado e portais, degraus físicos do núcleo, cascatas e nuvens em camadas; as quatro plataformas móveis continuam reais.
 - Santuário das Armadilhas: fachada gótica, degraus ligados ao piso, braseiros físicos, oito obeliscos próprios e sinais de carga/raio/mira específicos.
-- Asset pipeline automatizado: 43 GLBs convertidos para FBX com Blender, 8 derivados de alvenaria e 2 módulos arquitetônicos inéditos em quatro estágios, 1 selo procedural, 592 entradas validadas (224 modelos e 302 texturas; bibliotecas CC0 documentadas), PBR, arte e áudio próprios.
+- Asset pipeline automatizado: 43 GLBs convertidos para FBX com Blender, 8 derivados de alvenaria e 2 módulos arquitetônicos inéditos em quatro estágios, 1 selo procedural, 609 entradas validadas (225 modelos e 318 texturas; bibliotecas CC0 documentadas), PBR, arte e áudio próprios.
 - Unity Editor, Hub, CLI e Pipeline/MCP oficiais instalados/configurados na nuvem, sem serviços pagos. Unity Personal ativada com autorização do usuário; Builder, testes nativos, player Linux e capturas gráficas executados de verdade.
 - Cidadela monumental: 53 coberturas (37 canônicas + 16 da expansão local Unity), guardiões com duas poses originais, quatro contrafortes, 20 blocos geológicos com raízes e runas, 10 ilhas distantes não jogáveis, cajado esculpido e material de cristal. 120 setores de terreno variável procedurais, quatro degraus reais e 228 colocações de biblioteca adaptada, colapso físico, muralhas/portais, danos graduais, VFX elementais, material CC0 adaptado e pranchas de direção artística. Observatório autoral em quatro grupos de dano, coroa cristalina emissiva, cantaria PBR e quatro compassos integrados ao terreno.
 
@@ -26,6 +26,7 @@
 - [Geleira, Vulcão e Santuário: arte e regras dos perigos](EXTREME_BIOMES.md)
 - [Magias: volumes elementais, parede de gelo, rituais e capturas nativas](SPELL_VFX.md)
 - [Produção de trajetória, impacto e resíduos ligados à geometria real](ELEMENTAL_SURFACES.md)
+- [Cidadela: relevo mineral, juntas com musgo e gemas de mundo](CITADEL_RELIEF.md)
 - [Cidadela monumental: novos guardiões, contrafortes, cajado, escarpa e materiais](CITADEL_MONUMENTS.md)
 - [Geleira Partida: relevo alpino real, neve, gelo e altar físico](GLACIER_ALPINE.md) · [passagem anterior](GLACIER_PRODUCTION.md)
 - [Templo Vulcânico: segunda produção de cantaria, magma, colunatas e caldeira](VOLCANO_PRODUCTION.md)

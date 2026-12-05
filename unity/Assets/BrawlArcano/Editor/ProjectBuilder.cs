@@ -309,7 +309,7 @@ namespace BrawlArcano.EditorTools {
             LibraryLit("ForestBarkMoss","forest_ancient_bark","#b2c386",.86f);
             Lit("ForestBronze","#d0b279","bronze",.58f,.44f);
             Lit("ForestRune","#38c9d8","",.03f,.55f,1.2f);
-            Lit("ForestRelicCrystal","#26bce8","",.06f,.68f,1.55f);
+
             foreach(var leaf in new[]{("ForestLeafDeep","#829e63"),("ForestLeafGold","#dbc46e"),("ForestLeafSun","#c3db8e")}){
                 var m=MaterialAsset(leaf.Item1,"BrawlArcano/ForestFoliage");m.SetColor("_BaseColor",C(leaf.Item2));
                 m.SetTexture("_BaseMap",Load<Texture2D>(Generated+"Textures/forest_leaf_vein_albedo.png"));
@@ -390,19 +390,25 @@ namespace BrawlArcano.EditorTools {
             LibraryLit("SanctuaryRock","sanctuary_weathered","#9291ad",.93f);
             Lit("SanctuaryBronze","#d7aa6a","bronze",.62f,.43f);
             Lit("SanctuaryBanner","#88354d","robe",0,.26f);materials.Last().material.SetFloat("_Cull",0);materials.Last().material.doubleSidedGI=true;EditorUtility.SetDirty(materials.Last().material);
-            Lit("SanctuaryPortalCrystal","#a84aff","",.09f,.68f,1.55f);
+
             Lit("SanctuaryEmber","#ff982d","",.05f,.47f,1.4f);
             var mist=MaterialAsset("SanctuaryMist","BrawlArcano/VolcanicSmoke");mist.SetColor("_BaseColor",Color.white);EditorUtility.SetDirty(mist);materials.Add(new MaterialEntry{key="SanctuaryMist",material=mist});
             Lit("TempleRuneIce","#67d9ff","",.07f,.58f,2.6f);Lit("TempleRuneFire","#ff8b37","",.06f,.63f,2.8f);Lit("TempleRuneVoid","#bf6bff","",.08f,.63f,2.6f);
             Lit("TrapRune","#d19cff","",.13f,.62f,.85f);Lit("TrapCore","#d19cff","",.11f,.73f,1.15f);
             Lit("Sandstone","#dcd4d4","sandstone");Lit("StoneLight","#faefe3","sandstone");Lit("StoneDark","#abadb8","sandstone");
-            Lit("CitadelPaving","#e7d4e3","hero_paving");Lit("CitadelPavingWarm","#f4ddc9","hero_paving");
-            Lit("CitadelPavingCool","#cdd4e0","hero_paving");Lit("CitadelPavingPale","#fff0df","hero_paving");
-            Lit("CitadelPavingWeathered","#bcb4b1","hero_paving");
-            Lit("CitadelMortar","#c5ad90","hero_ashlar");Lit("CitadelGrass","#d4da88","moss");
+            foreach(var pair in new[]{("CitadelPaving","#e7d9e2"),("CitadelPavingWarm","#f3deca"),("CitadelPavingCool","#cdd5e0"),("CitadelPavingPale","#fff0df"),("CitadelPavingWeathered","#c7b9b3")}){
+                var m=MaterialAsset(pair.Item1,"BrawlArcano/CitadelPaving");m.SetColor("_BaseColor",C(pair.Item2));m.SetFloat("_BumpScale",1.18f);
+                foreach(var map in new[]{("BaseMap","citadel_relief_paving_albedo"),("BumpMap","citadel_relief_paving_normal"),("StoneSurface","citadel_relief_paving_metallicsmooth"),("MossMap","citadel_relief_moss_albedo"),("MossNormal","citadel_relief_moss_normal"),("MossSurface","citadel_relief_moss_metallicsmooth")})
+                    m.SetTexture("_"+map.Item1,Load<Texture2D>(Generated+"Textures/"+map.Item2+".png"));
+                m.SetColor("_EmissionColor",Color.black);EditorUtility.SetDirty(m);materials.Add(new MaterialEntry{key=pair.Item1,material=m});
+            }
+            LibraryLit("CitadelMortar","citadel_joint_earth","#d8c9b2",1.08f);
+            Lit("CitadelGrass","#c0c67e","moss");
+            var citadelGrass=materials.Last().material;citadelGrass.SetFloat("_Cull",0);citadelGrass.doubleSidedGI=true;citadelGrass.SetShaderPassEnabled("ShadowCaster",false);EditorUtility.SetDirty(citadelGrass);
             Lit("CitadelInlayRune","#54d8c9","",.05f,.42f,1.18f);
-            Lit("CitadelAshlar","#e8dabf","hero_ashlar");Lit("CitadelTrim","#fff0d6","hero_ashlar");Lit("CitadelRecess","#ada9b5","hero_ashlar");
-            foreach(var entry in materials.Where(x=>x.key.StartsWith("CitadelPaving")||x.key=="CitadelAshlar"||x.key=="CitadelTrim"||x.key=="CitadelRecess"||x.key=="CitadelMortar")){entry.material.SetFloat("_BumpScale",.95f);EditorUtility.SetDirty(entry.material);}Lit("Mortar","#92816e","sandstone");Lit("CitadelRock","#9290a0","slate");Lit("CitadelMoss","#bec387","moss");
+            LibraryLit("CitadelAshlar","citadel_relief_ashlar","#eadbcc",1.02f);LibraryLit("CitadelTrim","citadel_relief_ashlar","#ffecd1",1.08f);LibraryLit("CitadelRecess","citadel_relief_ashlar","#aeaabd",1.04f);
+            Lit("Mortar","#92816e","sandstone");Lit("CitadelRock","#9290a0","slate");LibraryLit("CitadelMoss","citadel_relief_moss","#d0d1a1",.92f);
+            LibraryLit("CitadelCliff","citadel_relief_ashlar","#b9adbf",1.20f);
             Lit("Slate","#c4c7d6","slate");Lit("Flagstone","#e5d8d0","flagstone");Lit("Bronze","#ffffff","bronze",.65f);
             Lit("Patina","#85ccb8","bronze",.5f);Lit("ObservatoryPanel","#9a9888","bronze",.28f,.36f);Lit("Iron","#46505c","",.65f,.35f);Lit("Wood","#ffffff","wood");
             Lit("Cloth","#ffffff","cloth");Lit("TeamCloth","#a097a2","robe");Lit("TeamTrim","#d3c09e","robe");
@@ -431,14 +437,17 @@ namespace BrawlArcano.EditorTools {
             Lit("DarkTeal","#4d8f8c","bronze",.36f);Lit("Bark","#ab9e8c","wood");Lit("Leaf","#8cffaa","moss");Lit("LeafDark","#61ba7d","moss");
             Lit("Basalt","#877d78","slate");Lit("Ice","#98c4db","",.16f,.75f);Lit("IceLight","#d5eaf0","",.16f,.75f);
             Lit("LavaRune","#f58b42","",0,.5f,.75f);Lit("Moss","#ffffdb","moss");Lit("Skin","#b98c74");
-            var astralGem=MaterialAsset("AstralCrystal","BrawlArcano/AstralGem");astralGem.SetColor("_BaseColor",new Color(.24f,.83f,.77f));astralGem.SetColor("_EmissionColor",Color.black);EditorUtility.SetDirty(astralGem);materials.Add(new MaterialEntry{key="AstralCrystal",material=astralGem});
+            foreach(var gem in new[]{("AstralCrystal","#55c9c2",.68f),("Crystal","#55c9c2",.36f),("ForestRelicCrystal","#26bce8",.70f),("SanctuaryPortalCrystal","#a84aff",.66f)}){
+                var m=MaterialAsset(gem.Item1,"BrawlArcano/AstralGem");m.SetColor("_BaseColor",C(gem.Item2));m.SetColor("_EmissionColor",Color.black);
+                m.SetFloat("_InnerGlow",gem.Item3);EditorUtility.SetDirty(m);materials.Add(new MaterialEntry{key=gem.Item1,material=m});
+            }
             var staffGem=MaterialAsset("StaffCrystal","BrawlArcano/StaffGem");
             staffGem.SetColor("_BaseColor",new Color(.36f,.8f,.73f));staffGem.SetColor("_EmissionColor",Color.black);
             EditorUtility.SetDirty(staffGem);materials.Add(new MaterialEntry{key="StaffCrystal",material=staffGem});
             var focus=MaterialAsset("StaffFocus","BrawlArcano/StaffFocusFx");focus.SetFloat("_Age",1);EditorUtility.SetDirty(focus);
             materials.Add(new MaterialEntry{key="StaffFocus",material=focus});
 
-            Lit("Crystal","#55c9c2","",.13f,.72f,.65f);Lit("Rune","#55c9c2","",0,.55f,.45f);Lit("Amber","#ffbd6c","",0,.55f,.45f);
+            Lit("Rune","#55c9c2","",0,.55f,.45f);Lit("Amber","#ffbd6c","",0,.55f,.45f);
             // Persistent positive emission property also allows local hit pulses via property blocks.
             foreach(var key in new[]{"FxUnlit","FxParticle"}){
                 var m=MaterialAsset(key,key=="FxParticle"?"BrawlArcano/ArcaneParticle":"BrawlArcano/ArcaneVfx");m.SetColor("_BaseColor",Color.white);m.enableInstancing=true;materials.Add(new MaterialEntry{key=key,material=m});

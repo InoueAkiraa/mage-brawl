@@ -1,0 +1,60 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "confirmed": [
+    "water",
+    "water_wave",
+    "thunder_storm"
+  ],
+  "screenshots": [
+    "spells-water-flight.png",
+    "spells-water.png",
+    "spells-water-aftermath.png",
+    "spells-water_wave-flight.png",
+    "spells-water_wave.png",
+    "spells-water_wave-aftermath.png",
+    "spells-thunder_storm-flight.png",
+    "spells-thunder_storm.png",
+    "spells-thunder_storm-aftermath.png"
+  ],
+  "phases": [
+    {
+      "id": "water",
+      "flight": "spells-water-flight.png",
+      "impact": "spells-water.png",
+      "aftermath": "spells-water-aftermath.png",
+      "marks": 6,
+      "vertices": 11107,
+      "draws": 37,
+      "structureStage": 0,
+      "flightVisibility": 1.0,
+      "accepted": true,
+      "confirmed": true
+    },
+    {
+      "id": "water_wave",
+      "flight": "spells-water_wave-flight.png",
+      "impact": "spells-water_wave.png",
+      "aftermath": "spells-water_wave-aftermath.png",
+      "marks": 8,
+      "vertices": 19166,
+      "draws": 64,
+      "structureStage": 0,
+      "flightVisibility": 1.0,
+      "accepted": true,
+      "confirmed": true
+    },
+    {
+      "id": "thunder_storm",
+      "flight": "spells-thunder_storm-flight.png",
+      "impact": "spells-thunder_storm.png",
+      "aftermath": "spells-thunder_storm-aftermath.png",
+      "marks": 14,
+      "vertices": 20513,
+      "draws": 47,
+      "structureStage": 1,
+      "flightVisibility": 1.0,
+      "accepted": true,
+      "confirmed": true
+    }
+  ]
+}

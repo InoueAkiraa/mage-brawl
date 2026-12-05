@@ -17,6 +17,8 @@ def main(model,output,texture_dir=None):
     mapping={"Sandstone":"sandstone","StoneLight":"sandstone","StoneDark":"sandstone","Slate":"slate",
              "Bronze":"bronze","Patina":"bronze","Wood":"wood","Leather":"wood","TeamCloth":"robe","TeamTrim":"robe",
              "CitadelAshlar":"hero_ashlar","CitadelTrim":"hero_ashlar","CitadelRecess":"hero_ashlar","ObservatoryPanel":"bronze","LibraryRockSurface":"library_rocksurface","GlacierMasonry":"glacier_strata","GlacierTrim":"glacier_strata","GlacierRecess":"glacier_strata","GlacierSnow":"glacier_snow","GlacierMountainBlue":"glacier_strata","GlacierMountainDark":"glacier_strata","Cloth":"cloth","Basalt":"slate","Bark":"wood","Moss":"moss","Leaf":"moss","LeafDark":"moss"}
+    if texture_dir and (Path(texture_dir)/"citadel_relief_ashlar_albedo.png").is_file():
+        mapping.update({"CitadelAshlar":"citadel_relief_ashlar","CitadelTrim":"citadel_relief_ashlar","CitadelRecess":"citadel_relief_ashlar"})
     for name in ("VolcanicRock","VolcanicMasonry","VolcanicTrim","VolcanicRecess","VolcanicAsh"):
         mapping[name]="volcanic_weathered"
     mapping.update({"VolcanicBronze":"bronze","VolcanicBanner":"robe"})

@@ -67,6 +67,54 @@ def buttress():
         top.profile((x,y,0),[(6.32,.19),(6.48,.23),(6.61,.15),(6.78,.04)],"CitadelTrim",6)
     return gs
 
+def column():
+    """Staged, sculpted astrolabe pier. 1.8 m diameter x 4 m high before fitting."""
+    rng=random.Random(7318);gs=stages();base,low,mid,top=(gs[n] for n in STAGES)
+    # Real stepped masonry plinth with chamfered radial stones and mouldings.
+    for m,rows,mat in [
+        (base,[(0,.84),(.11,.88),(.22,.88),(.26,.81)],"CitadelRecess"),
+        (base,[(.24,.82),(.30,.86),(.43,.86),(.49,.76)],"CitadelTrim"),
+        (base,[(.48,.75),(.61,.80),(.68,.74)],"CitadelAshlar"),
+        (low,[(.66,.61),(.73,.68),(.83,.69),(1.45,.67)],"CitadelRecess"),
+        (mid,[(1.43,.67),(2.02,.66),(2.77,.68)],"CitadelRecess"),
+        (top,[(2.75,.67),(3.15,.69),(3.31,.72)],"CitadelRecess")]:
+        m.profile((0,0,0),rows,mat,12,pi/12,ridge=.016)
+    # Staggered voussoir-like courses, sculpted rather than a solid tube.
+    courses=[(.74,1.08), (1.09,1.44), (1.45,1.87), (1.88,2.30),(2.31,2.77),(2.78,3.15)]
+    for j,(z0,z1) in enumerate(courses):
+        g=low if j<2 else mid if j<5 else top
+        n=8
+        for k in range(n):
+            a=(k+.50*(j%2))*tau/n
+            # Slightly uneven outer edges and old recessed mortar.
+            r=.698+rng.uniform(-.014,.024)
+            g.wedge(a+.012,a+tau/n-.012,.58,r,z0,z1,rng.choice(ASH),.028)
+    # Double engraved spiral in separate stages so fragments detach cleanly.
+    for g,z0,z1 in [(low,.82,1.42),(mid,1.45,2.75),(top,2.78,3.14)]:
+        for side in range(2):
+            points=[]
+            for j in range(17):
+                z=z0+(z1-z0)*j/16;a=z*2.10+side*pi
+                points.append((.714*cos(a),.714*sin(a),z))
+            g.tube(points,.027 if side==0 else .017,"Bronze" if side==0 else "Patina",5)
+    # Stepped neck above the shaft, broad octagonal capital, inset plaque.
+    top.profile((0,0,0),[(3.12,.70),(3.19,.75),(3.26,.79),(3.32,.79)],"CitadelTrim",12,pi/12)
+    top.profile((0,0,0),[(3.31,.72),(3.40,.82),(3.44,.85),(3.67,.85),(3.72,.81)],"CitadelAshlar",8,pi/8)
+    top.profile((0,0,0),[(3.71,.81),(3.78,.88),(3.91,.88),(3.98,.83)],"CitadelTrim",8,pi/8)
+    for k in range(4):
+        a=k*pi/2
+        # Recessed dark plaque / small raised brass diamond on the capital.
+        top.block(radial(.765,a,0,3.53),(.36,.13,.30),"CitadelRecess",.033,angle=a+pi/2)
+        pts=[radial(.845,a,x,z) for x,z in [(0,3.66),(.105,3.53),(0,3.40),(-.105,3.53),(0,3.66)]]
+        top.tube(pts,.017,"Bronze",6)
+        top.gem(radial(.793,a,0,3.47),.049,.12,"AstralCrystal",n=4)
+        top.block(radial(.72,a,.22,3.33),(.19,.23,.19),"CitadelTrim",.035,angle=a+pi/2)
+        top.block(radial(.72,a,-.22,3.33),(.19,.23,.19),"CitadelTrim",.035,angle=a+pi/2)
+    for z,r in [(.69,.765),(3.27,.80),(3.74,.835)]:
+        g=base if z<1 else top
+        g.profile((0,0,0),[(z,r),(z+.035,r+.005)],"Bronze",12,pi/12)
+    return gs
+
 def robe(m,rings,material,seed=0,n=44):
     # Continuous carved fabric with changing asymmetric folds; not rings of
     # stacked primitive cones. Folds run from hip to hem, bending with weight.
@@ -275,7 +323,7 @@ def cliff_strata(glyph=False):
 
 def export(out,report):
     out=Path(out);out.mkdir(parents=True,exist_ok=True);data=[]
-    jobs=[("hero_buttress",buttress,18000),("hero_guardian_astrolabe",lambda:guardian(0),14000),("hero_guardian_crystal",lambda:guardian(1),14000),("citadel_cliff_strata",lambda:cliff_strata(False),6000),("citadel_cliff_glyph",lambda:cliff_strata(True),6500)]
+    jobs=[("hero_column",column,5200),("hero_buttress",buttress,18000),("hero_guardian_astrolabe",lambda:guardian(0),14000),("hero_guardian_crystal",lambda:guardian(1),14000),("citadel_cliff_strata",lambda:cliff_strata(False),6000),("citadel_cliff_glyph",lambda:cliff_strata(True),6500)]
     jobs += [(f"citadel_far_monument_{i+1}",lambda i=i:island(i),14000) for i in range(3)]
     for name,fn,budget in jobs:
         bpy.ops.wm.read_factory_settings(use_empty=True);mats=make_materials()

@@ -236,13 +236,13 @@ namespace BrawlArcano.VFX {
                         float a=k*Mathf.PI*2/count+.47f;var direction=new Vector3(Mathf.Cos(a),0,Mathf.Sin(a));
                         float extent=r*(wave?.54f:.35f);
                         var splash=Surface(g.transform,"Thin outward splash crest",Meshes.Wave,(wave?ground:ground*.40f)+direction*extent+Vector3.up*.04f,
-                            new Vector3(r*(wave?.71f:.38f),r*(wave?.69f:.48f),r*.38f),Quaternion.LookRotation(direction),style,color,1,.83f);
+                            new Vector3(r*(wave?.71f:.38f),r*(wave?.85f:.53f),r*.38f),Quaternion.LookRotation(direction),style,color,1,.83f);
                         Throw(splash,life,direction*r*.73f+Vector3.up*r*.35f,r*.91f,new Vector3(-24,0,0));
                     }
                     if(wave){
                         // Secondary water ribbon: transparent sheets and wake, not a solid crystal-shaped blob.
                         var breaker=Surface(g.transform,"Forward hydraulic breaker",Meshes.Wave,ground+Vector3.up*.10f,
-                            new Vector3(r*1.12f,r*.74f,r*.43f),Quaternion.LookRotation(flat),style,color,1,.78f);
+                            new Vector3(r*1.12f,r*.86f,r*.43f),Quaternion.LookRotation(flat),style,color,1,.78f);
                         Throw(breaker,life,flat*r*.45f+Vector3.up*r*.18f,r*.72f,new Vector3(-8,0,0));
                     }
                     break;
@@ -365,11 +365,31 @@ namespace BrawlArcano.VFX {
             }else if(spell.spec.element=="water"){
                 var crest=Surface(g.transform,"Sustained tide rim",Meshes.WaveRing,Vector3.up*.035f,new Vector3(radius,radius*.46f,radius),Quaternion.identity,style,color,1,.54f);Spin(crest,new Vector3(0,32,0));
             }else if(spell.spec.element=="thunder"){
-                Surface(g.transform,"Storm cloud crown",Meshes.Dome,Vector3.up*(radius*.74f),new Vector3(radius*.94f,radius*.23f,radius*.94f),Quaternion.identity,style,color,0,.30f);
+                // An organic charged cloud above the actual storm zone, not
+                // a transparent electric umbrella. The existing authority
+                // still controls the zone lifetime and where bolts occur.
+                ChargedCloud(g.transform,radius);
             }else if(spell.spec.element=="light"&&spell.spec.id=="light_barrier"){
                 Surface(g.transform,"Sustained ward",Meshes.Dome,Vector3.up*.025f,new Vector3(radius,radius*.70f,radius),Quaternion.identity,style,color,1,.70f);
             }
             return g;
+        }
+        void ChargedCloud(Transform root,float radius){
+            var g=Child(root,"Charged storm cloud",Vector3.up*(radius*.90f),Vector3.one,Quaternion.identity);
+            var p=g.AddComponent<ParticleSystem>();p.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
+            var m=p.main;m.loop=true;m.duration=2.0f;m.prewarm=true;m.playOnAwake=false;m.simulationSpace=ParticleSystemSimulationSpace.Local;m.maxParticles=42;
+            m.startLifetime=new ParticleSystem.MinMaxCurve(.82f,1.65f);
+            m.startSpeed=new ParticleSystem.MinMaxCurve(.04f,.28f);
+            m.startSize=new ParticleSystem.MinMaxCurve(radius*.36f,radius*.73f);
+            m.startColor=new ParticleSystem.MinMaxGradient(new Color(.115f,.13f,.18f,.78f),new Color(.29f,.27f,.34f,.73f));
+            m.startRotation=new ParticleSystem.MinMaxCurve(-Mathf.PI,Mathf.PI);
+            var shape=p.shape;shape.shapeType=ParticleSystemShapeType.Box;shape.scale=new Vector3(radius*1.45f,radius*.13f,radius*1.45f);
+            var emit=p.emission;emit.rateOverTime=34;
+            var size=p.sizeOverLifetime;size.enabled=true;size.size=new ParticleSystem.MinMaxCurve(1,new AnimationCurve(new Keyframe(0,.62f),new Keyframe(.37f,1.04f),new Keyframe(1,1.32f)));
+            var color=p.colorOverLifetime;color.enabled=true;var grad=new Gradient();grad.SetKeys(new[]{new GradientColorKey(Color.white,0),new GradientColorKey(Color.white,1)},
+                new[]{new GradientAlphaKey(0,0),new GradientAlphaKey(.86f,.20f),new GradientAlphaKey(.72f,.60f),new GradientAlphaKey(0,1)});color.color=grad;
+            var renderer=p.GetComponent<ParticleSystemRenderer>();renderer.sharedMaterial=art.Material("VolcanicSmoke");renderer.shadowCastingMode=ShadowCastingMode.Off;
+            p.Play();
         }
         public void Dispose()=>Meshes.Dispose();
     }

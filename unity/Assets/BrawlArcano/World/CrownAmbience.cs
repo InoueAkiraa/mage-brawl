@@ -29,7 +29,7 @@ namespace BrawlArcano.World {
             block??=new MaterialPropertyBlock();emissive.Clear();
             foreach(var r in GetComponentsInChildren<Renderer>(true)){
                 var mats=r.sharedMaterials;
-                for(int i=0;i<mats.Length;i++)if(mats[i]&&(mats[i].name=="Crystal"||mats[i].name=="Rune"||mats[i].name=="AstralCrystal"))emissive.Add(new Slot{renderer=r,index=i,astral=mats[i].name=="AstralCrystal"});
+                for(int i=0;i<mats.Length;i++)if(mats[i]&&(mats[i].name=="Crystal"||mats[i].name=="Rune"||mats[i].name=="AstralCrystal"))emissive.Add(new Slot{renderer=r,index=i,astral=mats[i].shader.name=="BrawlArcano/AstralGem"});
             }
         }
         void Update(){

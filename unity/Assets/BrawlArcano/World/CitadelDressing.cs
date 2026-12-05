@@ -20,7 +20,20 @@ namespace BrawlArcano.World {
             if(local){mount.transform.localPosition=world;mount.transform.localRotation=Quaternion.Euler(0,yaw,0);}
             else {mount.transform.position=world;mount.transform.rotation=Quaternion.Euler(0,yaw,0);}
             var g=ArenaFactory.Fit(art,key,mount.transform,size);
-            foreach(var r in g.GetComponentsInChildren<Renderer>())if(!shadow)r.shadowCastingMode=ShadowCastingMode.Off;
+            foreach(var r in g.GetComponentsInChildren<Renderer>()){
+                if(!shadow)r.shadowCastingMode=ShadowCastingMode.Off;
+                if(key.StartsWith("citadel_cliff")||key.StartsWith("citadel_far_monument")){
+                    var mats=r.sharedMaterials;
+                    for(int i=0;i<mats.Length;i++)if(mats[i]&&mats[i].name=="LibraryRockSurface")mats[i]=art.Material("CitadelCliff");
+                    r.sharedMaterials=mats;
+                }
+                if(key.StartsWith("lib_kay_pillar")||key=="lib_kay_wall_broken"||key.StartsWith("lib_kay_floor_foundation")){
+                    var mats=r.sharedMaterials;
+                    for(int i=0;i<mats.Length;i++)if(mats[i]&&(mats[i].name=="LibraryMasonry"||mats[i].name=="LibraryMossWall"))
+                        mats[i]=art.Material(key.StartsWith("lib_kay_floor_foundation")?"CitadelCliff":"CitadelAshlar");
+                    r.sharedMaterials=mats;
+                }
+            }
             if(library)arena.libraryPlacements++;
             return mount;
         }
@@ -43,10 +56,10 @@ namespace BrawlArcano.World {
             // are small ground dressing, never another solid-looking player obstacle.
             var baseRoot=cover.ruin?cover.ruin:root;
             if(s.kind!="tower"){
-                var p=Place(Pick("lib_rock_moss_set_01_",6),root,new Vector3(w*.41f,-.06f,-d*.38f),new Vector3(.75f,.30f,.59f),Random(0,360),true);
+                var p=Place(Pick("lib_rock_moss_set_01_",6),root,new Vector3(w*.41f,-.06f,-d*.38f),new Vector3(.83f,.32f,.64f),Random(0,360),true,true);
                 p.transform.SetParent(baseRoot,true);
                 if(rng.NextDouble()<.72){
-                    var q=Place(Pick("lib_root_cluster_02_",8),root,new Vector3(-w*.37f,-.09f,d*.40f),new Vector3(1.28f,.31f,.78f),Random(0,360),true);
+                    var q=Place(Pick("lib_root_cluster_02_",8),root,new Vector3(-w*.37f,-.09f,d*.40f),new Vector3(1.38f,.30f,.82f),Random(0,360),true,true);
                     q.transform.SetParent(baseRoot,true);
                 }
                 if(rng.NextDouble()<.62){
@@ -59,7 +72,7 @@ namespace BrawlArcano.World {
                     var weed=Place("moss_cluster",root,new Vector3(sign*w*.41f,-.035f,d*.40f),new Vector3(.65f,.28f,.52f),Random(0,360),true);
                     weed.transform.SetParent(baseRoot,true);
                     if(s.kind!="astral_buttress"){
-                        var chips=Place("rubble_cluster",root,new Vector3(sign*w*.48f,-.015f,-d*.42f),new Vector3(.72f,.18f,.65f),Random(0,360),true);
+                        var chips=Place("rubble_cluster",root,new Vector3(sign*w*.48f,-.015f,-d*.42f),new Vector3(.76f,.20f,.68f),Random(0,360),true,true);
                         chips.transform.SetParent(baseRoot,true);
                     }
                 }
@@ -90,6 +103,40 @@ namespace BrawlArcano.World {
                 c.transform.SetParent(cover.lower?cover.lower:root,true);
             }
         }
+        public void FieldEcology(){
+            // Moss accumulates in pockets at bases; the principal lanes and
+            // ritual sigils stay clear. Reuse actual CC0 grass/fern/rock meshes
+            // instead of a flat green texture or generic grass carpet.
+            var random=new System.Random(69631);
+            float Rand(float a,float b)=>a+(b-a)*(float)random.NextDouble();
+            int placed=0;
+            foreach(var st in arena.structures){
+                var s=st.spec;
+                if(s.kind=="tower"||s.kind=="crystal"||s.kind=="astral_buttress")continue;
+                float r=s.shape=="cyl"?s.r:Mathf.Max(s.w,s.d)*.5f;
+                for(int tries=0;tries<4&&placed<30;tries++){
+                    float a=Rand(0,Mathf.PI*2);
+                    var dir=new Vector3(Mathf.Sin(a),0,Mathf.Cos(a));
+                    var p=st.transform.position+dir*(r+Rand(.25f,.65f));
+                    float distance=ArenaMath.SurfaceDistance(s,p.x,p.z);
+                    if(distance<.16f||distance>1.25f||new Vector2(p.x,p.z).magnitude<6.5f||
+                       arena.structures.Any(other=>other!=st&&ArenaMath.SurfaceDistance(other.spec,p.x,p.z)<.20f))continue;
+                    var owner=arena.terrain.FirstOrDefault(t=>t.Contains(p.x,p.z));
+                    if(!owner)continue;
+                    p.y=Floor(p.x,p.z)-.040f;
+                    int v=random.Next(1,18);
+                    var key="lib_grass_medium_01_"+v.ToString("00");
+                    Place(key,owner.surface.transform,p,new Vector3(Rand(.31f,.49f),Rand(.23f,.38f),Rand(.31f,.48f)),a*Mathf.Rad2Deg);
+                    if(placed%3==0){
+                        var q=p+Vector3.Cross(Vector3.up,dir)*.28f;q.y=Floor(q.x,q.z)-.04f;
+                        if(owner.Contains(q.x,q.z))
+                            Place("lib_rock_moss_set_01_"+random.Next(1,7).ToString("00"),owner.surface.transform,q,new Vector3(.42f,.14f,.33f),Rand(0,360),shadow:true);
+                    }
+                    placed++;break;
+                }
+                if(placed>=30)break;
+            }
+        }
         void Vault(Transform owner,Vector3 position,float degrees,float height,float span=6.8f){
             var g=new GameObject("Arcade · carved imported piers and original vault");g.transform.SetParent(owner,false);
             g.transform.position=position;g.transform.rotation=Quaternion.Euler(0,degrees,0);
@@ -100,7 +147,7 @@ namespace BrawlArcano.World {
             var ring=new GameObject("Open masonry arch");ring.transform.SetParent(g.transform,false);ring.transform.localPosition=Vector3.up*pierHeight;
             ring.transform.localScale=new Vector3(widthScale,widthScale,1);
             ring.AddComponent<MeshFilter>().sharedMesh=crown;
-            var r=ring.AddComponent<MeshRenderer>();r.sharedMaterials=new[]{art.Material("LibraryMasonry"),art.Material("StoneLight")};r.shadowCastingMode=ShadowCastingMode.Off;
+            var r=ring.AddComponent<MeshRenderer>();r.sharedMaterials=new[]{art.Material("CitadelAshlar"),art.Material("CitadelTrim"),art.Material("Bronze"),art.Material("CitadelRecess")};r.shadowCastingMode=ShadowCastingMode.Off;
         }
         public void Exterior(Transform backdrop){
             // Outboard arches stand clearly beyond the playable disc. Their bases
@@ -114,9 +161,9 @@ namespace BrawlArcano.World {
                 // Closed geological volumes with sediment courses, attached
                 // roots and occasional luminous cliff inscriptions. Replace
                 // the previous open scan shells and disconnected cones.
-                var body=p-radial*.70f;body.y=p.y-Random(8.4f,10.0f);
+                var body=p-radial*1.10f;body.y=p.y-Random(8.6f,10.2f);
                 Place(i%4==1?"citadel_cliff_glyph":"citadel_cliff_strata",owner,body,
-                    new Vector3(Random(9.25f,10.65f),p.y-body.y-1.03f,6.1f),deg+180+Random(-4,4));
+                    new Vector3(Random(10.2f,11.65f),p.y-body.y-1.22f,6.8f),deg+180+Random(-4,4));
                 var ledge=p-radial*.60f;ledge.y=p.y-2.0f;
                 Place("lib_kay_floor_foundation_front_and_sides",owner,ledge,new Vector3(8.7f,1.15f,3.4f),deg);
                 var arch=p;arch.y=p.y-.85f;
@@ -128,6 +175,13 @@ namespace BrawlArcano.World {
                     var tangential=new Vector3(Mathf.Cos(a),0,-Mathf.Sin(a));
                     hanging+=tangential*2.8f;
                     Place("lib_kay_banner_thin_blue",owner,hanging,new Vector3(.90f,2.75f,.18f),deg+180);
+                }
+                if(i%2==0){
+                    var tangential=new Vector3(Mathf.Cos(a),0,-Mathf.Sin(a));
+                    var rock=p-radial*1.62f+tangential*2.95f;rock.y=p.y-1.54f;
+                    Place(Pick("lib_rock_moss_set_02_",7),owner,rock,new Vector3(1.25f,.52f,.90f),deg+Random(-25,25));
+                    var vine=rock+radial*.35f;vine.y-=1.35f;
+                    Place(Pick("lib_root_cluster_02_",8),owner,vine,new Vector3(1.18f,1.52f,.92f),deg+180);
                 }
                 if(i%4==0){
                     var fern=p-radial*1.7f;fern.y=Floor(fern.x,fern.z)-.05f;

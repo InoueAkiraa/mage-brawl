@@ -23,7 +23,7 @@ Shader "BrawlArcano/WaterDroplet"{
     half3 body=lerp(half3(.055,.23,.33),half3(.39,.77,.91),edge*.68+bottom*.47);
     half3 col=body+glint*half3(1.3,1.5,1.5);
     float nearFade=smoothstep(.40,1.25,distance(i.world,GetCameraPositionWS()));
-    return half4(col,shape*(.29+.33*edge+.33*glint)*i.color.a*nearFade);
+    return half4(col,shape*(.42+.30*edge+.28*glint)*i.color.a*nearFade);
    }
    ENDHLSL
   }

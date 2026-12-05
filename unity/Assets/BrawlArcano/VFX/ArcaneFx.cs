@@ -93,7 +93,7 @@ namespace BrawlArcano.VFX {
             if(sound)Play("hit_"+e,p,.73f);
             float r=Mathf.Clamp(Mathf.Max(radius,Mathf.Max(.76f,spell.spec.radius)),.76f,9f);
             float scale=Mathf.Clamp(Mathf.Max(spell.spec.radius,r*.37f),.42f,2.65f);
-            int count=e=="fire"?70:e=="thunder"?48:e=="gravity"?66:e=="ice"?64:50;
+            int count=e=="fire"?70:e=="thunder"?48:e=="gravity"?66:e=="ice"?64:spell.spec.id=="water_wave"?76:e=="water"?58:50;
             if(spell.spec.multi!=null)count=Mathf.Max(19,count/2);
             EmitBurst(ParticleMaterial(e),p,color,e,scale,count,false);
             if(e=="fire"||e=="rock"||e=="ice"||e=="water"||e=="wind"){
@@ -133,7 +133,7 @@ namespace BrawlArcano.VFX {
             var m=ps.main;m.startLifetime=cloud?new ParticleSystem.MinMaxCurve(.48f,1.25f):new ParticleSystem.MinMaxCurve(.33f,1.06f);
             m.gravityModifier=cloud?.08f:element=="rock"||element=="ice"?1.15f:element=="water"?.5f:0;
             m.startSize=cloud?new ParticleSystem.MinMaxCurve(.42f*scale,1.1f*scale):
-                new ParticleSystem.MinMaxCurve(.075f*scale,(element=="fire"?.46f:element=="water"?.31f:element=="ice"?.43f:.55f)*scale);
+                new ParticleSystem.MinMaxCurve(.075f*scale,(element=="fire"?.46f:element=="water"?.38f:element=="ice"?.43f:.55f)*scale);
             m.startColor=color;m.startRotation=new ParticleSystem.MinMaxCurve(-Mathf.PI,Mathf.PI);
             var draw=ps.GetComponent<ParticleSystemRenderer>();draw.sharedMaterial=material;
             draw.renderMode=!cloud&&element=="water"?ParticleSystemRenderMode.Stretch:ParticleSystemRenderMode.Billboard;

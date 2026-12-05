@@ -2477,7 +2477,34 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "7b34c597b1d3d8671d801d6a63955a3b676d889f3388434916fd5056229bb7b5",
+      "source_sha256": "43eb860da49700ed004890881366e9b8d0cfece3eb174f3bee7efe476273bd35",
+      "output": "Models/hero_column.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original staged Citadel monuments and distant island geometry; Blender",
+      "concept_sha256": "4e31c4f0ea11e812dd56469f556b7eed13a7221470335909ef1143bb71ed2a9b",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "triangles": 4652,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "AstralCrystal",
+        "Bronze",
+        "CitadelAshlar",
+        "CitadelRecess",
+        "CitadelTrim",
+        "Patina"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/citadel_monuments.py",
+      "source_sha256": "43eb860da49700ed004890881366e9b8d0cfece3eb174f3bee7efe476273bd35",
       "output": "Models/hero_buttress.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
@@ -2508,7 +2535,7 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "7b34c597b1d3d8671d801d6a63955a3b676d889f3388434916fd5056229bb7b5",
+      "source_sha256": "43eb860da49700ed004890881366e9b8d0cfece3eb174f3bee7efe476273bd35",
       "output": "Models/hero_guardian_astrolabe.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
@@ -2536,7 +2563,7 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "7b34c597b1d3d8671d801d6a63955a3b676d889f3388434916fd5056229bb7b5",
+      "source_sha256": "43eb860da49700ed004890881366e9b8d0cfece3eb174f3bee7efe476273bd35",
       "output": "Models/hero_guardian_crystal.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
@@ -2564,7 +2591,7 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "7b34c597b1d3d8671d801d6a63955a3b676d889f3388434916fd5056229bb7b5",
+      "source_sha256": "43eb860da49700ed004890881366e9b8d0cfece3eb174f3bee7efe476273bd35",
       "output": "Models/citadel_cliff_strata.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
@@ -2586,7 +2613,7 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "7b34c597b1d3d8671d801d6a63955a3b676d889f3388434916fd5056229bb7b5",
+      "source_sha256": "43eb860da49700ed004890881366e9b8d0cfece3eb174f3bee7efe476273bd35",
       "output": "Models/citadel_cliff_glyph.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
@@ -2609,7 +2636,7 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "7b34c597b1d3d8671d801d6a63955a3b676d889f3388434916fd5056229bb7b5",
+      "source_sha256": "43eb860da49700ed004890881366e9b8d0cfece3eb174f3bee7efe476273bd35",
       "output": "Models/citadel_far_monument_1.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
@@ -2635,7 +2662,7 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "7b34c597b1d3d8671d801d6a63955a3b676d889f3388434916fd5056229bb7b5",
+      "source_sha256": "43eb860da49700ed004890881366e9b8d0cfece3eb174f3bee7efe476273bd35",
       "output": "Models/citadel_far_monument_2.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
@@ -2660,7 +2687,7 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "7b34c597b1d3d8671d801d6a63955a3b676d889f3388434916fd5056229bb7b5",
+      "source_sha256": "43eb860da49700ed004890881366e9b8d0cfece3eb174f3bee7efe476273bd35",
       "output": "Models/citadel_far_monument_3.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
@@ -8059,6 +8086,598 @@
         {
           "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_normal.png",
           "sha256": "0d393eeb49b3f9fae92fa8e2d98d59d0d164536f994fcc3de333fd6fbedfd4de"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/citadel_surface_material.py",
+      "source_sha256": "0e3cbe2462e73a58c4db5bd6cca103a0d995713c457f2a45e38c1c7b1bfb6be8",
+      "output": "Textures/citadel_relief_paving_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 Citadel scans: real mineral relief, compacted earth and moss",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/source-lock.json",
+          "sha256": "4228cb5e36ddffd0a80380ae3f0c893f201f36c0d51ba4055f9ba7ae627f6574"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/sandstone_cracks/albedo.jpg",
+          "sha256": "cf381bbcf60aac570ce895719025a2b7adae7c03369b3d545b4f52f94e57e0e9"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/sandstone_cracks/normal.jpg",
+          "sha256": "cb983540cae33979e79862fe27b4ec23a5d41c627230d3730e9d5ff6671859f9"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/sandstone_cracks/occlusion.jpg",
+          "sha256": "b2b0577e85c1ae95d088cc06e5d013730a98b75dc9735b72b76268299b387b87"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/sandstone_cracks/roughness.jpg",
+          "sha256": "4995b3ce148ceef48ea3bc0b83a8799fd0bf38e00c75677ff2de857a7d4cbdbb"
+        },
+        {
+          "source": "tools/unity_pipeline/hero_materials.py",
+          "sha256": "227ee343b59b7a9d622afd9f890fca102408da1427e4beec035dd04889de764e"
+        },
+        {
+          "source": "tools/unity_pipeline/forest_surface_material.py",
+          "sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/citadel_surface_material.py",
+      "source_sha256": "0e3cbe2462e73a58c4db5bd6cca103a0d995713c457f2a45e38c1c7b1bfb6be8",
+      "output": "Textures/citadel_relief_paving_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 Citadel scans: real mineral relief, compacted earth and moss",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/source-lock.json",
+          "sha256": "4228cb5e36ddffd0a80380ae3f0c893f201f36c0d51ba4055f9ba7ae627f6574"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/sandstone_cracks/albedo.jpg",
+          "sha256": "cf381bbcf60aac570ce895719025a2b7adae7c03369b3d545b4f52f94e57e0e9"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/sandstone_cracks/normal.jpg",
+          "sha256": "cb983540cae33979e79862fe27b4ec23a5d41c627230d3730e9d5ff6671859f9"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/sandstone_cracks/occlusion.jpg",
+          "sha256": "b2b0577e85c1ae95d088cc06e5d013730a98b75dc9735b72b76268299b387b87"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/sandstone_cracks/roughness.jpg",
+          "sha256": "4995b3ce148ceef48ea3bc0b83a8799fd0bf38e00c75677ff2de857a7d4cbdbb"
+        },
+        {
+          "source": "tools/unity_pipeline/hero_materials.py",
+          "sha256": "227ee343b59b7a9d622afd9f890fca102408da1427e4beec035dd04889de764e"
+        },
+        {
+          "source": "tools/unity_pipeline/forest_surface_material.py",
+          "sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/citadel_surface_material.py",
+      "source_sha256": "0e3cbe2462e73a58c4db5bd6cca103a0d995713c457f2a45e38c1c7b1bfb6be8",
+      "output": "Textures/citadel_relief_paving_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 Citadel scans: real mineral relief, compacted earth and moss",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/source-lock.json",
+          "sha256": "4228cb5e36ddffd0a80380ae3f0c893f201f36c0d51ba4055f9ba7ae627f6574"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/sandstone_cracks/albedo.jpg",
+          "sha256": "cf381bbcf60aac570ce895719025a2b7adae7c03369b3d545b4f52f94e57e0e9"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/sandstone_cracks/normal.jpg",
+          "sha256": "cb983540cae33979e79862fe27b4ec23a5d41c627230d3730e9d5ff6671859f9"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/sandstone_cracks/occlusion.jpg",
+          "sha256": "b2b0577e85c1ae95d088cc06e5d013730a98b75dc9735b72b76268299b387b87"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/sandstone_cracks/roughness.jpg",
+          "sha256": "4995b3ce148ceef48ea3bc0b83a8799fd0bf38e00c75677ff2de857a7d4cbdbb"
+        },
+        {
+          "source": "tools/unity_pipeline/hero_materials.py",
+          "sha256": "227ee343b59b7a9d622afd9f890fca102408da1427e4beec035dd04889de764e"
+        },
+        {
+          "source": "tools/unity_pipeline/forest_surface_material.py",
+          "sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/citadel_surface_material.py",
+      "source_sha256": "0e3cbe2462e73a58c4db5bd6cca103a0d995713c457f2a45e38c1c7b1bfb6be8",
+      "output": "Textures/citadel_relief_paving_occlusion.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 Citadel scans: real mineral relief, compacted earth and moss",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/source-lock.json",
+          "sha256": "4228cb5e36ddffd0a80380ae3f0c893f201f36c0d51ba4055f9ba7ae627f6574"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/sandstone_cracks/albedo.jpg",
+          "sha256": "cf381bbcf60aac570ce895719025a2b7adae7c03369b3d545b4f52f94e57e0e9"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/sandstone_cracks/normal.jpg",
+          "sha256": "cb983540cae33979e79862fe27b4ec23a5d41c627230d3730e9d5ff6671859f9"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/sandstone_cracks/occlusion.jpg",
+          "sha256": "b2b0577e85c1ae95d088cc06e5d013730a98b75dc9735b72b76268299b387b87"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/sandstone_cracks/roughness.jpg",
+          "sha256": "4995b3ce148ceef48ea3bc0b83a8799fd0bf38e00c75677ff2de857a7d4cbdbb"
+        },
+        {
+          "source": "tools/unity_pipeline/hero_materials.py",
+          "sha256": "227ee343b59b7a9d622afd9f890fca102408da1427e4beec035dd04889de764e"
+        },
+        {
+          "source": "tools/unity_pipeline/forest_surface_material.py",
+          "sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/citadel_surface_material.py",
+      "source_sha256": "0e3cbe2462e73a58c4db5bd6cca103a0d995713c457f2a45e38c1c7b1bfb6be8",
+      "output": "Textures/citadel_relief_ashlar_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 Citadel scans: real mineral relief, compacted earth and moss",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/source-lock.json",
+          "sha256": "4228cb5e36ddffd0a80380ae3f0c893f201f36c0d51ba4055f9ba7ae627f6574"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_boulder_cracked/albedo.jpg",
+          "sha256": "e88c9e50109c7f610bc380a00b9bdac5954c392bb02134dedeea3358da57276a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_boulder_cracked/normal.jpg",
+          "sha256": "022000a37cb91457de2e0c738baebbc1b0b8eb864ba99321d07c248d5c0741bc"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_boulder_cracked/occlusion.jpg",
+          "sha256": "9d6bfe436575820b4b7d9b730f38845a7bcb5356c870e4845b82b3b43d2f3e7a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_boulder_cracked/roughness.jpg",
+          "sha256": "47e6c4b43c9cc5331d0392e3f74777f9a6712edda141dd148586b404c6c30e73"
+        },
+        {
+          "source": "tools/unity_pipeline/hero_materials.py",
+          "sha256": "227ee343b59b7a9d622afd9f890fca102408da1427e4beec035dd04889de764e"
+        },
+        {
+          "source": "tools/unity_pipeline/forest_surface_material.py",
+          "sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/citadel_surface_material.py",
+      "source_sha256": "0e3cbe2462e73a58c4db5bd6cca103a0d995713c457f2a45e38c1c7b1bfb6be8",
+      "output": "Textures/citadel_relief_ashlar_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 Citadel scans: real mineral relief, compacted earth and moss",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/source-lock.json",
+          "sha256": "4228cb5e36ddffd0a80380ae3f0c893f201f36c0d51ba4055f9ba7ae627f6574"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_boulder_cracked/albedo.jpg",
+          "sha256": "e88c9e50109c7f610bc380a00b9bdac5954c392bb02134dedeea3358da57276a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_boulder_cracked/normal.jpg",
+          "sha256": "022000a37cb91457de2e0c738baebbc1b0b8eb864ba99321d07c248d5c0741bc"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_boulder_cracked/occlusion.jpg",
+          "sha256": "9d6bfe436575820b4b7d9b730f38845a7bcb5356c870e4845b82b3b43d2f3e7a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_boulder_cracked/roughness.jpg",
+          "sha256": "47e6c4b43c9cc5331d0392e3f74777f9a6712edda141dd148586b404c6c30e73"
+        },
+        {
+          "source": "tools/unity_pipeline/hero_materials.py",
+          "sha256": "227ee343b59b7a9d622afd9f890fca102408da1427e4beec035dd04889de764e"
+        },
+        {
+          "source": "tools/unity_pipeline/forest_surface_material.py",
+          "sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/citadel_surface_material.py",
+      "source_sha256": "0e3cbe2462e73a58c4db5bd6cca103a0d995713c457f2a45e38c1c7b1bfb6be8",
+      "output": "Textures/citadel_relief_ashlar_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 Citadel scans: real mineral relief, compacted earth and moss",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/source-lock.json",
+          "sha256": "4228cb5e36ddffd0a80380ae3f0c893f201f36c0d51ba4055f9ba7ae627f6574"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_boulder_cracked/albedo.jpg",
+          "sha256": "e88c9e50109c7f610bc380a00b9bdac5954c392bb02134dedeea3358da57276a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_boulder_cracked/normal.jpg",
+          "sha256": "022000a37cb91457de2e0c738baebbc1b0b8eb864ba99321d07c248d5c0741bc"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_boulder_cracked/occlusion.jpg",
+          "sha256": "9d6bfe436575820b4b7d9b730f38845a7bcb5356c870e4845b82b3b43d2f3e7a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_boulder_cracked/roughness.jpg",
+          "sha256": "47e6c4b43c9cc5331d0392e3f74777f9a6712edda141dd148586b404c6c30e73"
+        },
+        {
+          "source": "tools/unity_pipeline/hero_materials.py",
+          "sha256": "227ee343b59b7a9d622afd9f890fca102408da1427e4beec035dd04889de764e"
+        },
+        {
+          "source": "tools/unity_pipeline/forest_surface_material.py",
+          "sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/citadel_surface_material.py",
+      "source_sha256": "0e3cbe2462e73a58c4db5bd6cca103a0d995713c457f2a45e38c1c7b1bfb6be8",
+      "output": "Textures/citadel_relief_ashlar_occlusion.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 Citadel scans: real mineral relief, compacted earth and moss",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/source-lock.json",
+          "sha256": "4228cb5e36ddffd0a80380ae3f0c893f201f36c0d51ba4055f9ba7ae627f6574"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_boulder_cracked/albedo.jpg",
+          "sha256": "e88c9e50109c7f610bc380a00b9bdac5954c392bb02134dedeea3358da57276a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_boulder_cracked/normal.jpg",
+          "sha256": "022000a37cb91457de2e0c738baebbc1b0b8eb864ba99321d07c248d5c0741bc"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_boulder_cracked/occlusion.jpg",
+          "sha256": "9d6bfe436575820b4b7d9b730f38845a7bcb5356c870e4845b82b3b43d2f3e7a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_boulder_cracked/roughness.jpg",
+          "sha256": "47e6c4b43c9cc5331d0392e3f74777f9a6712edda141dd148586b404c6c30e73"
+        },
+        {
+          "source": "tools/unity_pipeline/hero_materials.py",
+          "sha256": "227ee343b59b7a9d622afd9f890fca102408da1427e4beec035dd04889de764e"
+        },
+        {
+          "source": "tools/unity_pipeline/forest_surface_material.py",
+          "sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/citadel_surface_material.py",
+      "source_sha256": "0e3cbe2462e73a58c4db5bd6cca103a0d995713c457f2a45e38c1c7b1bfb6be8",
+      "output": "Textures/citadel_joint_earth_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 Citadel scans: real mineral relief, compacted earth and moss",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/source-lock.json",
+          "sha256": "4228cb5e36ddffd0a80380ae3f0c893f201f36c0d51ba4055f9ba7ae627f6574"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rocky_trail_02/albedo.jpg",
+          "sha256": "0e4ecfdde26be06d79356e883e69267fe757f24be0f94af932e53a4b583bded1"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rocky_trail_02/normal.jpg",
+          "sha256": "8c3dfad18e97ad8369c9c6832cae34671bb5d44f86f65f3b068a33b475eca1e1"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rocky_trail_02/occlusion.jpg",
+          "sha256": "113ae36fbbbcd4e8392f9cc55ce16c0b8b7d72beac6bce449db4136431efe497"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rocky_trail_02/roughness.jpg",
+          "sha256": "ccd51c8b3669a75ed6f2034f067d3c6cd86079cfca6b7fec0c961ff5b020941a"
+        },
+        {
+          "source": "tools/unity_pipeline/hero_materials.py",
+          "sha256": "227ee343b59b7a9d622afd9f890fca102408da1427e4beec035dd04889de764e"
+        },
+        {
+          "source": "tools/unity_pipeline/forest_surface_material.py",
+          "sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/citadel_surface_material.py",
+      "source_sha256": "0e3cbe2462e73a58c4db5bd6cca103a0d995713c457f2a45e38c1c7b1bfb6be8",
+      "output": "Textures/citadel_joint_earth_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 Citadel scans: real mineral relief, compacted earth and moss",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/source-lock.json",
+          "sha256": "4228cb5e36ddffd0a80380ae3f0c893f201f36c0d51ba4055f9ba7ae627f6574"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rocky_trail_02/albedo.jpg",
+          "sha256": "0e4ecfdde26be06d79356e883e69267fe757f24be0f94af932e53a4b583bded1"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rocky_trail_02/normal.jpg",
+          "sha256": "8c3dfad18e97ad8369c9c6832cae34671bb5d44f86f65f3b068a33b475eca1e1"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rocky_trail_02/occlusion.jpg",
+          "sha256": "113ae36fbbbcd4e8392f9cc55ce16c0b8b7d72beac6bce449db4136431efe497"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rocky_trail_02/roughness.jpg",
+          "sha256": "ccd51c8b3669a75ed6f2034f067d3c6cd86079cfca6b7fec0c961ff5b020941a"
+        },
+        {
+          "source": "tools/unity_pipeline/hero_materials.py",
+          "sha256": "227ee343b59b7a9d622afd9f890fca102408da1427e4beec035dd04889de764e"
+        },
+        {
+          "source": "tools/unity_pipeline/forest_surface_material.py",
+          "sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/citadel_surface_material.py",
+      "source_sha256": "0e3cbe2462e73a58c4db5bd6cca103a0d995713c457f2a45e38c1c7b1bfb6be8",
+      "output": "Textures/citadel_joint_earth_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 Citadel scans: real mineral relief, compacted earth and moss",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/source-lock.json",
+          "sha256": "4228cb5e36ddffd0a80380ae3f0c893f201f36c0d51ba4055f9ba7ae627f6574"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rocky_trail_02/albedo.jpg",
+          "sha256": "0e4ecfdde26be06d79356e883e69267fe757f24be0f94af932e53a4b583bded1"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rocky_trail_02/normal.jpg",
+          "sha256": "8c3dfad18e97ad8369c9c6832cae34671bb5d44f86f65f3b068a33b475eca1e1"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rocky_trail_02/occlusion.jpg",
+          "sha256": "113ae36fbbbcd4e8392f9cc55ce16c0b8b7d72beac6bce449db4136431efe497"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rocky_trail_02/roughness.jpg",
+          "sha256": "ccd51c8b3669a75ed6f2034f067d3c6cd86079cfca6b7fec0c961ff5b020941a"
+        },
+        {
+          "source": "tools/unity_pipeline/hero_materials.py",
+          "sha256": "227ee343b59b7a9d622afd9f890fca102408da1427e4beec035dd04889de764e"
+        },
+        {
+          "source": "tools/unity_pipeline/forest_surface_material.py",
+          "sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/citadel_surface_material.py",
+      "source_sha256": "0e3cbe2462e73a58c4db5bd6cca103a0d995713c457f2a45e38c1c7b1bfb6be8",
+      "output": "Textures/citadel_joint_earth_occlusion.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 Citadel scans: real mineral relief, compacted earth and moss",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/source-lock.json",
+          "sha256": "4228cb5e36ddffd0a80380ae3f0c893f201f36c0d51ba4055f9ba7ae627f6574"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rocky_trail_02/albedo.jpg",
+          "sha256": "0e4ecfdde26be06d79356e883e69267fe757f24be0f94af932e53a4b583bded1"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rocky_trail_02/normal.jpg",
+          "sha256": "8c3dfad18e97ad8369c9c6832cae34671bb5d44f86f65f3b068a33b475eca1e1"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rocky_trail_02/occlusion.jpg",
+          "sha256": "113ae36fbbbcd4e8392f9cc55ce16c0b8b7d72beac6bce449db4136431efe497"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rocky_trail_02/roughness.jpg",
+          "sha256": "ccd51c8b3669a75ed6f2034f067d3c6cd86079cfca6b7fec0c961ff5b020941a"
+        },
+        {
+          "source": "tools/unity_pipeline/hero_materials.py",
+          "sha256": "227ee343b59b7a9d622afd9f890fca102408da1427e4beec035dd04889de764e"
+        },
+        {
+          "source": "tools/unity_pipeline/forest_surface_material.py",
+          "sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/citadel_surface_material.py",
+      "source_sha256": "0e3cbe2462e73a58c4db5bd6cca103a0d995713c457f2a45e38c1c7b1bfb6be8",
+      "output": "Textures/citadel_relief_moss_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 Citadel scans: real mineral relief, compacted earth and moss",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/source-lock.json",
+          "sha256": "4228cb5e36ddffd0a80380ae3f0c893f201f36c0d51ba4055f9ba7ae627f6574"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_pitted_mossy/albedo.jpg",
+          "sha256": "afc60b7dee7c161c12a9fb3fffee2c118f1fe47aa1f1e21e4670180bbf29de3c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_pitted_mossy/normal.jpg",
+          "sha256": "070501836252ec7a7c2193531095fe4d442b649b9374361500183c3ed832f2fb"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_pitted_mossy/occlusion.jpg",
+          "sha256": "8ebcb37b071cac5ff09d0bcc90b6e778a324e4d2753e882a5deffb2d30ab5f88"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_pitted_mossy/roughness.jpg",
+          "sha256": "684e3314a64f2a9c89a79795adb71be88d90fdf0bda2a3c12685da425e5a413f"
+        },
+        {
+          "source": "tools/unity_pipeline/hero_materials.py",
+          "sha256": "227ee343b59b7a9d622afd9f890fca102408da1427e4beec035dd04889de764e"
+        },
+        {
+          "source": "tools/unity_pipeline/forest_surface_material.py",
+          "sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/citadel_surface_material.py",
+      "source_sha256": "0e3cbe2462e73a58c4db5bd6cca103a0d995713c457f2a45e38c1c7b1bfb6be8",
+      "output": "Textures/citadel_relief_moss_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 Citadel scans: real mineral relief, compacted earth and moss",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/source-lock.json",
+          "sha256": "4228cb5e36ddffd0a80380ae3f0c893f201f36c0d51ba4055f9ba7ae627f6574"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_pitted_mossy/albedo.jpg",
+          "sha256": "afc60b7dee7c161c12a9fb3fffee2c118f1fe47aa1f1e21e4670180bbf29de3c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_pitted_mossy/normal.jpg",
+          "sha256": "070501836252ec7a7c2193531095fe4d442b649b9374361500183c3ed832f2fb"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_pitted_mossy/occlusion.jpg",
+          "sha256": "8ebcb37b071cac5ff09d0bcc90b6e778a324e4d2753e882a5deffb2d30ab5f88"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_pitted_mossy/roughness.jpg",
+          "sha256": "684e3314a64f2a9c89a79795adb71be88d90fdf0bda2a3c12685da425e5a413f"
+        },
+        {
+          "source": "tools/unity_pipeline/hero_materials.py",
+          "sha256": "227ee343b59b7a9d622afd9f890fca102408da1427e4beec035dd04889de764e"
+        },
+        {
+          "source": "tools/unity_pipeline/forest_surface_material.py",
+          "sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/citadel_surface_material.py",
+      "source_sha256": "0e3cbe2462e73a58c4db5bd6cca103a0d995713c457f2a45e38c1c7b1bfb6be8",
+      "output": "Textures/citadel_relief_moss_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 Citadel scans: real mineral relief, compacted earth and moss",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/source-lock.json",
+          "sha256": "4228cb5e36ddffd0a80380ae3f0c893f201f36c0d51ba4055f9ba7ae627f6574"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_pitted_mossy/albedo.jpg",
+          "sha256": "afc60b7dee7c161c12a9fb3fffee2c118f1fe47aa1f1e21e4670180bbf29de3c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_pitted_mossy/normal.jpg",
+          "sha256": "070501836252ec7a7c2193531095fe4d442b649b9374361500183c3ed832f2fb"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_pitted_mossy/occlusion.jpg",
+          "sha256": "8ebcb37b071cac5ff09d0bcc90b6e778a324e4d2753e882a5deffb2d30ab5f88"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_pitted_mossy/roughness.jpg",
+          "sha256": "684e3314a64f2a9c89a79795adb71be88d90fdf0bda2a3c12685da425e5a413f"
+        },
+        {
+          "source": "tools/unity_pipeline/hero_materials.py",
+          "sha256": "227ee343b59b7a9d622afd9f890fca102408da1427e4beec035dd04889de764e"
+        },
+        {
+          "source": "tools/unity_pipeline/forest_surface_material.py",
+          "sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/citadel_surface_material.py",
+      "source_sha256": "0e3cbe2462e73a58c4db5bd6cca103a0d995713c457f2a45e38c1c7b1bfb6be8",
+      "output": "Textures/citadel_relief_moss_occlusion.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 Citadel scans: real mineral relief, compacted earth and moss",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/source-lock.json",
+          "sha256": "4228cb5e36ddffd0a80380ae3f0c893f201f36c0d51ba4055f9ba7ae627f6574"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_pitted_mossy/albedo.jpg",
+          "sha256": "afc60b7dee7c161c12a9fb3fffee2c118f1fe47aa1f1e21e4670180bbf29de3c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_pitted_mossy/normal.jpg",
+          "sha256": "070501836252ec7a7c2193531095fe4d442b649b9374361500183c3ed832f2fb"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_pitted_mossy/occlusion.jpg",
+          "sha256": "8ebcb37b071cac5ff09d0bcc90b6e778a324e4d2753e882a5deffb2d30ab5f88"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/citadel-surfaces/rock_pitted_mossy/roughness.jpg",
+          "sha256": "684e3314a64f2a9c89a79795adb71be88d90fdf0bda2a3c12685da425e5a413f"
+        },
+        {
+          "source": "tools/unity_pipeline/hero_materials.py",
+          "sha256": "227ee343b59b7a9d622afd9f890fca102408da1427e4beec035dd04889de764e"
+        },
+        {
+          "source": "tools/unity_pipeline/forest_surface_material.py",
+          "sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4"
         }
       ]
     },

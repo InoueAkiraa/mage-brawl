@@ -1,0 +1,160 @@
+[
+  {
+    "asset": "sandstone_cracks",
+    "source": "https://polyhaven.com/a/sandstone_cracks",
+    "authors": {
+      "Rob Tuytel": "All"
+    },
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "files": [
+      {
+        "file": "albedo.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sandstone_cracks/sandstone_cracks_diff_1k.jpg",
+        "bytes": 696657,
+        "md5": "94619de4f4d33ad9fe6711d3ad88ec4a",
+        "sha256": "cf381bbcf60aac570ce895719025a2b7adae7c03369b3d545b4f52f94e57e0e9"
+      },
+      {
+        "file": "normal.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sandstone_cracks/sandstone_cracks_nor_gl_1k.jpg",
+        "bytes": 1307622,
+        "md5": "e778ce4e2ecc6a2837800022196b4118",
+        "sha256": "cb983540cae33979e79862fe27b4ec23a5d41c627230d3730e9d5ff6671859f9"
+      },
+      {
+        "file": "roughness.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sandstone_cracks/sandstone_cracks_rough_1k.jpg",
+        "bytes": 352483,
+        "md5": "800ad67a79fb6f976b9aeba32d197260",
+        "sha256": "4995b3ce148ceef48ea3bc0b83a8799fd0bf38e00c75677ff2de857a7d4cbdbb"
+      },
+      {
+        "file": "occlusion.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sandstone_cracks/sandstone_cracks_ao_1k.jpg",
+        "bytes": 538037,
+        "md5": "a4d643e24da5e15d2be3e58272d8d081",
+        "sha256": "b2b0577e85c1ae95d088cc06e5d013730a98b75dc9735b72b76268299b387b87"
+      }
+    ]
+  },
+  {
+    "asset": "rock_boulder_cracked",
+    "source": "https://polyhaven.com/a/rock_boulder_cracked",
+    "authors": {
+      "Dario Barresi": "Processing",
+      "Dimitrios Savva": "Photography"
+    },
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "files": [
+      {
+        "file": "albedo.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_boulder_cracked/rock_boulder_cracked_diff_1k.jpg",
+        "bytes": 998110,
+        "md5": "2eee29ef1257ce79569e4be0b76cd1ad",
+        "sha256": "e88c9e50109c7f610bc380a00b9bdac5954c392bb02134dedeea3358da57276a"
+      },
+      {
+        "file": "normal.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_boulder_cracked/rock_boulder_cracked_nor_gl_1k.jpg",
+        "bytes": 1079683,
+        "md5": "1185717651f6fa2db0face12425d0a74",
+        "sha256": "022000a37cb91457de2e0c738baebbc1b0b8eb864ba99321d07c248d5c0741bc"
+      },
+      {
+        "file": "roughness.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_boulder_cracked/rock_boulder_cracked_rough_1k.jpg",
+        "bytes": 379850,
+        "md5": "8610432e3011c02abb70433f050cf651",
+        "sha256": "47e6c4b43c9cc5331d0392e3f74777f9a6712edda141dd148586b404c6c30e73"
+      },
+      {
+        "file": "occlusion.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_boulder_cracked/rock_boulder_cracked_ao_1k.jpg",
+        "bytes": 489666,
+        "md5": "563628671719e29b92190e8431eeaa16",
+        "sha256": "9d6bfe436575820b4b7d9b730f38845a7bcb5356c870e4845b82b3b43d2f3e7a"
+      }
+    ]
+  },
+  {
+    "asset": "rock_pitted_mossy",
+    "source": "https://polyhaven.com/a/rock_pitted_mossy",
+    "authors": {
+      "Dimitrios Savva": "Photography",
+      "Rico Cilliers": "Processing"
+    },
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "files": [
+      {
+        "file": "albedo.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_pitted_mossy/rock_pitted_mossy_diff_1k.jpg",
+        "bytes": 1087680,
+        "md5": "03b18a8408cda2cd99c08da2b567c6ce",
+        "sha256": "afc60b7dee7c161c12a9fb3fffee2c118f1fe47aa1f1e21e4670180bbf29de3c"
+      },
+      {
+        "file": "normal.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_pitted_mossy/rock_pitted_mossy_nor_gl_1k.jpg",
+        "bytes": 1137508,
+        "md5": "b59f8349d301c3c3e886acfba561352b",
+        "sha256": "070501836252ec7a7c2193531095fe4d442b649b9374361500183c3ed832f2fb"
+      },
+      {
+        "file": "roughness.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_pitted_mossy/rock_pitted_mossy_rough_1k.jpg",
+        "bytes": 647478,
+        "md5": "2ea5c41d5f89e77ff8b295922610e53f",
+        "sha256": "684e3314a64f2a9c89a79795adb71be88d90fdf0bda2a3c12685da425e5a413f"
+      },
+      {
+        "file": "occlusion.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_pitted_mossy/rock_pitted_mossy_ao_1k.jpg",
+        "bytes": 564275,
+        "md5": "42ede5111003de83c584a22bdb289770",
+        "sha256": "8ebcb37b071cac5ff09d0bcc90b6e778a324e4d2753e882a5deffb2d30ab5f88"
+      }
+    ]
+  },
+  {
+    "asset": "rocky_trail_02",
+    "source": "https://polyhaven.com/a/rocky_trail_02",
+    "authors": {
+      "Amal Kumar": "All"
+    },
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "files": [
+      {
+        "file": "albedo.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocky_trail_02/rocky_trail_02_diff_1k.jpg",
+        "bytes": 869368,
+        "md5": "45b85f90c5ae0eb9ee0c4789d48974c5",
+        "sha256": "0e4ecfdde26be06d79356e883e69267fe757f24be0f94af932e53a4b583bded1"
+      },
+      {
+        "file": "normal.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocky_trail_02/rocky_trail_02_nor_gl_1k.jpg",
+        "bytes": 1400149,
+        "md5": "0c46a1471c8d09051a52e4c1628378c3",
+        "sha256": "8c3dfad18e97ad8369c9c6832cae34671bb5d44f86f65f3b068a33b475eca1e1"
+      },
+      {
+        "file": "roughness.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocky_trail_02/rocky_trail_02_rough_1k.jpg",
+        "bytes": 564545,
+        "md5": "d5b837bd0c3d2ba798b45b61e55dfa18",
+        "sha256": "ccd51c8b3669a75ed6f2034f067d3c6cd86079cfca6b7fec0c961ff5b020941a"
+      },
+      {
+        "file": "occlusion.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocky_trail_02/rocky_trail_02_ao_1k.jpg",
+        "bytes": 1054552,
+        "md5": "2e62b163e7cb3c26460635aeb90963e5",
+        "sha256": "113ae36fbbbcd4e8392f9cc55ce16c0b8b7d72beac6bce449db4136431efe497"
+      }
+    ]
+  }
+]

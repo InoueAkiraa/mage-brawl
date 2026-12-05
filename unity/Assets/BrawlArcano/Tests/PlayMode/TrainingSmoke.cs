@@ -255,6 +255,13 @@ public sealed class TrainingSmoke {
             Object.Destroy(projectile);
             s.effects.Impact(spell,position,3,false,feet);
         }
+        var storm=s.effects.ZoneAt(s.catalog.Spell("thunder_storm"),feet,3.8f);
+        var charged=storm.GetComponentsInChildren<ParticleSystem>().FirstOrDefault(p=>p.name=="Charged storm cloud");
+        Assert.That(charged,Is.Not.Null);
+        Assert.That(charged.main.maxParticles,Is.LessThanOrEqualTo(42));
+        Assert.That(charged.GetComponent<ParticleSystemRenderer>().sharedMaterial.name,Is.EqualTo("VolcanicSmoke"));
+        Assert.That(storm.GetComponentsInChildren<Collider>().Length,Is.Zero);
+        Object.Destroy(storm);
         Assert.That(s.effects.Visuals.Meshes.MeshCount,Is.EqualTo(12));
         var m=s.effects.Visuals.Meshes;
         bool Finite(float f)=>!float.IsNaN(f)&&!float.IsInfinity(f);
@@ -267,6 +274,37 @@ public sealed class TrainingSmoke {
         Assert.That(s.effects.ParticlePoolCount,Is.LessThanOrEqualTo(32));
         Assert.That(s.effects.ActiveImpactCount,Is.LessThanOrEqualTo(22));
         Assert.That(s.effects.GetComponentsInChildren<BrawlArcano.VFX.FxEnvelope>().All(x=>x.GetComponentsInChildren<Collider>().Length==0),Is.True);
+        s.BackToLobby();yield return null;
+    }
+    [UnityTest] public IEnumerator CitadelReliefIsWeatheredAndStageOwned(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;
+        Assert.That(s.SelectArena("island"),Is.True);s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);yield return new WaitForFixedUpdate();
+        var paving=s.art.Material("CitadelPaving");
+        Assert.That(paving.shader.name,Is.EqualTo("BrawlArcano/CitadelPaving"));
+        foreach(var key in new[]{"_BaseMap","_BumpMap","_StoneSurface","_MossMap","_MossNormal","_MossSurface"})
+            Assert.That(paving.GetTexture(key),Is.Not.Null,key);
+        var tile=s.Arena.terrain.First(t=>!t.reinforced&&t.stages[0].GetIndexCount(10)>0);
+        var mesh=tile.stages[0];var colors=mesh.colors;
+        Assert.That(colors.Length,Is.EqualTo(mesh.vertexCount));
+        Assert.That(colors.Any(c=>c.r>.9f&&c.g>.3f),Is.True,"weathered joints use a real seam mask");
+        Assert.That(colors.Any(c=>c.r<.01f&&c.g<.01f),Is.True,"stone centres remain clean and legible");
+        Assert.That(s.Arena.terrain.Any(t=>t.surface.GetComponentsInChildren<Transform>().Any(x=>x.name.StartsWith("Library · lib_grass_medium"))),Is.True,"CC0 grass attached to the real terrain owner");
+        Assert.That(mesh.GetIndexCount(10),Is.GreaterThan(tile.stages[2].GetIndexCount(10)));
+        Assert.That(tile.stages[2].GetIndexCount(10),Is.Zero);
+        var collisionMesh=tile.collision.sharedMesh;
+        tile.Damage(49,s.Clock);
+        Assert.That(tile.collision.sharedMesh,Is.SameAs(collisionMesh));Assert.That(tile.collision.enabled,Is.True);
+        tile.Restore();
+        var col=s.Arena.structures.First(x=>x.spec.kind=="column");
+        Assert.That(col.HasStages&&col.top&&col.middle&&col.lower&&col.ruin,Is.True);
+        Assert.That(col.visual.GetComponentsInChildren<Transform>().Any(x=>x.name.Contains("hero_column")),Is.True);
+        Assert.That(s.art.Material("CitadelAshlar").GetTexture("_OcclusionMap"),Is.Not.Null);
+        foreach(var key in new[]{"Crystal","AstralCrystal","ForestRelicCrystal","SanctuaryPortalCrystal"}){
+            var m=s.art.Material(key);Assert.That(m.shader.name,Is.EqualTo("BrawlArcano/AstralGem"),key);
+            Assert.That(m.GetFloat("_InnerGlow"),Is.LessThan(.85f));
+        }
+        Assert.That(s.art.Material("ForestRelicCrystal").GetColor("_BaseColor"),Is.Not.EqualTo(s.art.Material("SanctuaryPortalCrystal").GetColor("_BaseColor")));
         s.BackToLobby();yield return null;
     }
     [UnityTest] public IEnumerator ElementalContactsFollowRealSurfacesAndNeverBridgeCollapse(){

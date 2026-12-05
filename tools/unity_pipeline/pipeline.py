@@ -353,6 +353,17 @@ def prepare():
                     "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project with CC0 inputs",
                     "origin":"Generated weathered tileable mineral material, original sandstone/slate and Poly Haven CC0 scan details",
                     "original_project_dependencies":[{"source":f.relative_to(ROOT).as_posix(),"sha256":sha(f)} for f in dependencies]})
+        relief_script=ROOT/"tools/unity_pipeline/citadel_surface_material.py"
+        checkrun([sys.executable,relief_script,stage/"Textures"])
+        from citadel_surface_material import SETS as CITADEL_RELIEF,inputs as relief_inputs
+        for key in CITADEL_RELIEF:
+            deps=relief_inputs(key)+[material_script,ROOT/"tools/unity_pipeline/forest_surface_material.py"]
+            for suffix in ("albedo","normal","metallicsmooth","occlusion"):
+                dst="Textures/"+key+"_"+suffix+".png"
+                records.append({"source":relief_script.relative_to(ROOT).as_posix(),"source_sha256":sha(relief_script),
+                    "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project with CC0 inputs",
+                    "origin":"Graded Poly Haven CC0 Citadel scans: real mineral relief, compacted earth and moss",
+                    "original_project_dependencies":[{"source":f.relative_to(ROOT).as_posix(),"sha256":sha(f)} for f in deps]})
         # CC0 scanned microdetail, controlled palette: retained source maps with direct provenance.
         cc0=ROOT/"tools/unity_pipeline/third_party/polyhaven-stone-floor"
         def stone_albedo(src,dst):

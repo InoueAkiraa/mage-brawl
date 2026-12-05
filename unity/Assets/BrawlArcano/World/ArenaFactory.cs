@@ -74,7 +74,7 @@ namespace BrawlArcano.World {
                     biome=="traps"&&spec.kind=="sanctuary_portal"?"hero_sanctuary_gateway":
                     biome=="traps"&&spec.kind=="column"?"hero_sanctuary_pier":
                     biome=="traps"&&spec.kind=="sanctuary_brazier"?"hero_sanctuary_brazier":
-                    biome=="traps"&&spec.kind=="obelisk"?"hero_sanctuary_obelisk_"+spec.id.Substring(1):citadel&&spec.kind=="tower"?"hero_observatory":citadel&&spec.kind=="astral_buttress"?"hero_buttress":citadel&&spec.kind=="statue"?(Mathf.Abs(spec.x)>1?"hero_guardian_astrolabe":"hero_guardian_crystal"):art.Model("damage_"+spec.kind)?"damage_"+spec.kind:
+                    biome=="traps"&&spec.kind=="obelisk"?"hero_sanctuary_obelisk_"+spec.id.Substring(1):citadel&&spec.kind=="tower"?"hero_observatory":citadel&&spec.kind=="column"?"hero_column":citadel&&spec.kind=="astral_buttress"?"hero_buttress":citadel&&spec.kind=="statue"?(Mathf.Abs(spec.x)>1?"hero_guardian_astrolabe":"hero_guardian_crystal"):art.Model("damage_"+spec.kind)?"damage_"+spec.kind:
                     biome!=""&&biome!="island"&&spec.kind=="wall"?"damage_wing_wall":spec.kind;
                 if(forestTree){
                     // Root pivot is at the base of the actual trunk; retain the broader overhead crown.
@@ -222,7 +222,7 @@ namespace BrawlArcano.World {
                 covers.Add(cover);
             }
             arena.structures=covers.ToArray();arena.platforms=movers.ToArray();
-            if(spec.id=="island"){DressCitadel(spec,art,deco.transform,arena.terrain);dressing.Exterior(deco.transform);}
+            if(spec.id=="island"){DressCitadel(spec,art,deco.transform,arena.terrain);dressing.FieldEcology();dressing.Exterior(deco.transform);}
             if(forest||sky)new BiomeDressing(spec,art,arena,saveTerrain).Build(deco.transform);
             if(glacier||volcano||traps)new ExtremeDressing(spec,art,arena,saveTerrain).Build(deco.transform);
             return arena;

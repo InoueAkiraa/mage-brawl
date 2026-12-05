@@ -1,0 +1,50 @@
+[
+  {
+    "arena": "island",
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "material": "AstralCrystal",
+    "shader": "BrawlArcano/AstralGem",
+    "screenshot": "island.png",
+    "owner": "s19"
+  },
+  {
+    "arena": "glacier",
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "material": "GlacierFrostEdge",
+    "shader": "BrawlArcano/GlacierStrata",
+    "screenshot": "glacier.png",
+    "owner": "s2"
+  },
+  {
+    "arena": "volcano",
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "material": "Crystal",
+    "shader": "BrawlArcano/AstralGem",
+    "screenshot": "volcano.png",
+    "owner": "s16"
+  },
+  {
+    "arena": "sky",
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "material": "AstralCrystal",
+    "shader": "BrawlArcano/AstralGem",
+    "screenshot": "sky.png",
+    "owner": "s16"
+  },
+  {
+    "arena": "forest",
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "material": "ForestRelicCrystal",
+    "shader": "BrawlArcano/AstralGem",
+    "screenshot": "forest.png",
+    "owner": "s44"
+  },
+  {
+    "arena": "traps",
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "material": "Crystal",
+    "shader": "BrawlArcano/AstralGem",
+    "screenshot": "traps.png",
+    "owner": "s16"
+  }
+]

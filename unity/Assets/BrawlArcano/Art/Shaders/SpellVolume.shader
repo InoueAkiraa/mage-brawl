@@ -78,7 +78,7 @@ Shader "BrawlArcano/SpellVolume"{
         float torn=N(float3(i.uv.x*12,i.uv.y*7-t*2,1.3));
         float crest=top*smoothstep(.18,.75,torn);
         float sides=pow(saturate(sin(i.uv.x*PI)),.45);
-        float veil=(.12+.12*foam+.35*crest)*sides;
+        float veil=(.16+.15*foam+.40*crest)*sides;
         rgb=lerp(rgb,half3(.86,1.22,1.25),crest*.91);
         alpha=veil*(.63+.37*smoothstep(.18,.70,torn));
       }
