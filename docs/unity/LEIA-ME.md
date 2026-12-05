@@ -58,3 +58,7 @@
 O fluxo padrão dos agentes é diagnosticar → editar fonte → gerar assets/cenas/prefabs → compilar/testar → capturar Unity → corrigir. Evitar edições manuais em Baked sem uma fonte reproduzível; usar Blender e CLI/MCP local. Não baixar modelos generativos ou recursos com licenças inadequadas; não ligar serviços pagos; não mexer na main Godot até a aprovação da equivalência.
 
 - [Nova cantaria do Santuário, escala da Cidadela e legibilidade dos impactos](SANCTUARY_DEPTH.md)
+
+### Grimório físico e instrumentos
+
+[Checkpoint da nova interface, capturas e testes](GRIMOIRE_HUD.md).

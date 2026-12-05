@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 namespace BrawlArcano.UI {
-    public enum ArcaneDialKind {Vital,SlotMask,SlotRim,Reticle,RitualMark,ClockFiligree,CaptionGround}
+    public enum ArcaneDialKind {Vital,SlotMask,SlotRim,Reticle,RitualMark,ClockFiligree,CaptionGround,ChargeRibbon}
     /// <summary>Original, resolution-independent engraved instruments.
     /// The same bevel/metal palette as the staff, not a generic UI sprite pack.
     /// Actual values only change the luminous segments. No world overlay.</summary>
@@ -104,12 +104,32 @@ namespace BrawlArcano.UI {
         void Reticle(VertexHelper h,float r){
             var c=focused?Color.Lerp(pigment,Color.white,.47f):Color.Lerp(pigment,new Color(.72f,.66f,.58f),.65f);
             // Exact centre remains transparent apart from a 2-pixel diamond.
-            Diamond(h,Vector2.zero,1.7f,1.7f,Color.Lerp(c,Color.white,.45f),Alpha(metalDark,.92f));
+            Diamond(h,Vector2.zero,2f,2f,Color.Lerp(c,Color.white,.55f),new Color(.015f,.009f,.019f,.98f));
             for(int i=0;i<4;i++){
                 float a=i*Mathf.PI*.5f;var d=P(1,a);
-                Segment(h,d*(r*.48f),d*(r*.85f),1.05f,Alpha(metalDark,.95f),Alpha(metalDark,.95f));
-                Segment(h,d*(r*.50f),d*(r*.80f),.60f,Alpha(c,.83f),Alpha(c,.83f));
+                Segment(h,d*(r*.42f),d*(r*.91f),1.9f,new Color(.015f,.009f,.019f,.98f),new Color(.015f,.009f,.019f,.98f));
+                Segment(h,d*(r*.47f),d*(r*.85f),.94f,Alpha(c,.96f),Alpha(c,.96f));
             }
+        }
+        void Charge(VertexHelper h,float radius){
+            // Small engraved segments, independent of colour and readable
+            // alongside the numerical charge state. Fixed geometry budget.
+            float w=rectTransform.rect.width*.5f,ry=Mathf.Min(radius,5f);
+            var baseInk=new Color(.025f,.016f,.036f,.94f);
+            Segment(h,new Vector2(-w*.96f,0),new Vector2(w*.96f,0),ry*1.8f,baseInk,baseInk);
+            int n=10;float span=w*1.86f/n;
+            for(int i=0;i<n;i++){
+                float x=-w*.93f+(i+.5f)*span;
+                float fill=Mathf.Clamp01(amount*n-i);
+                var c=new Color(.14f,.11f,.16f,.92f);
+                Diamond(h,new Vector2(x,0),span*.44f,ry*.65f,c,Alpha(bronze,.85f));
+                if(fill>.001f){
+                    var accent=Color.Lerp(pigment,Color.white,focused?.4f:.18f);
+                    Diamond(h,new Vector2(x-span*.38f*(1-fill),0),span*.38f*fill,ry*.43f,accent,Alpha(pigment,.92f));
+                }
+            }
+            Diamond(h,new Vector2(-w*.985f,0),ry*.52f,ry*.75f,gold,metalDark);
+            Diamond(h,new Vector2(w*.985f,0),ry*.52f,ry*.75f,gold,metalDark);
         }
         protected override void OnPopulateMesh(VertexHelper h){
             h.Clear();float r=Mathf.Min(rectTransform.rect.width,rectTransform.rect.height)*.5f;
@@ -125,17 +145,26 @@ namespace BrawlArcano.UI {
                     Diamond(h,Vector2.zero,r*.26f,r*.27f,focused?Color.Lerp(pigment,Color.white,.54f):Alpha(gold,.21f),metalDark);
                     break;
                 case ArcaneDialKind.CaptionGround:
-                    // An almost invisible tapered shadow behind the lettering,
-                    // not a solid rectangular interface panel.
+                    // A tapered ink/wax impression underneath typography;
+                    // stronger inner opacity prevents bright snow and pale
+                    // skies washing out the lettering, feathered corners
+                    // remain transparent instead of a rigid HUD plate.
                     float rx=rectTransform.rect.width*.5f,ry=rectTransform.rect.height*.5f;
-                    for(int j=0;j<48;j++){
-                        float a=j*2*Mathf.PI/48,b=(j+1)*2*Mathf.PI/48;
-                        var p1=new Vector2(rx*Mathf.Cos(a),ry*Mathf.Sin(a));var p2=new Vector2(rx*Mathf.Cos(b),ry*Mathf.Sin(b));
-                        var c=new Color(.018f,.014f,.025f,.66f);var e=new Color(.018f,.014f,.025f,0);
-                        Tri(h,Vector2.zero,p1*.58f,p2*.58f,c,c,c);
-                        Quad(h,p1*.58f,p2*.58f,p2,p1,c,e);
+                    const int n=36;
+                    for(int j=0;j<n;j++){
+                        float a=j*2*Mathf.PI/n,b=(j+1)*2*Mathf.PI/n;
+                        Vector2 Point(float theta){
+                            float x=Mathf.Cos(theta),y=Mathf.Sin(theta);
+                            return new Vector2(rx*Mathf.Sign(x)*Mathf.Pow(Mathf.Abs(x),.54f),ry*Mathf.Sign(y)*Mathf.Pow(Mathf.Abs(y),.62f));
+                        }
+                        var p1=Point(a);var p2=Point(b);
+                        var c=new Color(.025f,.015f,.033f,.86f);
+                        var e=new Color(.025f,.015f,.033f,0);
+                        Tri(h,Vector2.zero,p1*.77f,p2*.77f,c,c,c);
+                        Quad(h,p1*.77f,p2*.77f,p2,p1,c,e);
                     }
                     break;
+                case ArcaneDialKind.ChargeRibbon:Charge(h,r);break;
                 case ArcaneDialKind.ClockFiligree:
                     float half=rectTransform.rect.width*.5f;
                     for(int sign=-1;sign<=1;sign+=2){

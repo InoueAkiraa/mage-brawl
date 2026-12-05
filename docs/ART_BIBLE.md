@@ -77,3 +77,7 @@ A mutação dos eventos pode romper deliberadamente a linguagem de materiais sem
 A quebra de linguagem é intencional, opcional e temporária dentro do duelo. Não se trata de redesenhar permanentemente os familiares ou copiar outro título: o instrumento de energia impossível e a lâmina prismática têm desenho próprio, acabamento industrial mais contrastante, encaixe na mão, inspeções distintas, VFX e comportamento virtual legível. Os outros acontecimentos globais precisam de assinaturas próprias além de uma troca de cajado, preservando as condições físicas e a identidade de cada mapa.
 
 O aparato contemporâneo mantém desenho óptico autoral, matéria grafite e metal, e uma lâmina de luz curta; o contraste não depende de copiar um modelo de arma real. A origem visual é parte da qualidade da animação: um marcador da malha, um pulso luminoso ligado ao contato confirmado e uma única trajetória visível na primeira pessoa. O Grimório Embaralhado utiliza tinta/sigilos soltos; Troca de Destinos utiliza pares de marcas geometricamente diferentes e portais apenas para os deslocamentos seguros confirmados.
+
+## Unity — Grimório físico e instrumentos arcanos
+
+Encadernação 3D original, couro quente, ferragens de bronze, papel fiado creme, margens de tinta sépia, folha com curvatura real. Selos octogonais, dials e avisos usam o mesmo desenho de bronze/tinta/pigmento, procurando manter leitura em fundos claros e escuros. [Checkpoint visual](unity/GRIMOIRE_HUD.md).

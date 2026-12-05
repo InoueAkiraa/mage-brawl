@@ -1,0 +1,5744 @@
+{
+  "method": "Actual same-mode matched player captures; software GL is NOT hardware GPU FPS. Missing counters explicitly unavailable.",
+  "beforeFingerprint": "a5e6fb79c70bc39a5b1fff15e2b569a2622bc3ffc42a75513e56bdafb45e56eb",
+  "afterFingerprint": "b589a787f3cda3139d9638f5f732a55cadfc4bf3450ee90b61c5a8822288db29",
+  "configuration": {
+    "width": 960,
+    "height": 540,
+    "frames": 20,
+    "repeat": 1,
+    "cases": [
+      [
+        "island",
+        "high"
+      ],
+      [
+        "island",
+        "medium"
+      ],
+      [
+        "island",
+        "potato"
+      ],
+      [
+        "sky",
+        "high"
+      ],
+      [
+        "traps",
+        "high"
+      ]
+    ],
+    "modes": [
+      "lobby",
+      "combat"
+    ],
+    "command": "review_arenas.py --profile --glcore",
+    "benchmark": "real native profile, one fresh process per case"
+  },
+  "physicalSame": true,
+  "physical": {
+    "island": {
+      "structures": 53,
+      "terrainSectors": 120,
+      "stagedStructures": 43,
+      "visualSlabs": 1255,
+      "stageVertices": 971692,
+      "terrainFingerprint": "789b4bff4b3783f8",
+      "triangles": 747171
+    },
+    "glacier": {
+      "structures": 15,
+      "terrainSectors": 76,
+      "stagedStructures": 12,
+      "visualSlabs": 377,
+      "stageVertices": 281444,
+      "terrainFingerprint": "add5c2037d0e691b",
+      "triangles": 417773
+    },
+    "volcano": {
+      "structures": 23,
+      "terrainSectors": 60,
+      "stagedStructures": 21,
+      "visualSlabs": 1028,
+      "stageVertices": 434422,
+      "terrainFingerprint": "0e476c22cda76886",
+      "triangles": 470766
+    },
+    "sky": {
+      "structures": 29,
+      "terrainSectors": 76,
+      "stagedStructures": 29,
+      "visualSlabs": 262,
+      "stageVertices": 245886,
+      "terrainFingerprint": "f2407a1346412d81",
+      "triangles": 507535
+    },
+    "forest": {
+      "structures": 98,
+      "terrainSectors": 170,
+      "stagedStructures": 89,
+      "visualSlabs": 2217,
+      "stageVertices": 406339,
+      "terrainFingerprint": "5153f69e54d708ca",
+      "triangles": 1298166
+    },
+    "traps": {
+      "structures": 27,
+      "terrainSectors": 87,
+      "stagedStructures": 17,
+      "visualSlabs": 1928,
+      "stageVertices": 918654,
+      "terrainFingerprint": "4db22a4fd96a297a",
+      "triangles": 360902
+    }
+  },
+  "build": {
+    "beforeBytes": 356194909,
+    "afterBytes": 356333994,
+    "deltaBytes": 139085,
+    "deltaPercent": 0.0390474418599851
+  },
+  "cases": [
+    {
+      "arena": "island",
+      "quality": "high",
+      "mode": "lobby",
+      "device": [
+        "OpenGLCore",
+        "llvmpipe (LLVM 19.1.7, 256 bits)"
+      ],
+      "samplesPerRun": 20,
+      "runs": 1,
+      "metrics": {
+        "medianMs": {
+          "unit": "Milliseconds",
+          "beforeMedian": 406.218505859375,
+          "afterMedian": 407.0503234863281,
+          "delta": 0.831817626953125,
+          "deltaPercent": 0.20477098284663597,
+          "beforePerRun": [
+            406.218505859375
+          ],
+          "afterPerRun": [
+            407.0503234863281
+          ]
+        },
+        "p90Ms": {
+          "unit": "Milliseconds",
+          "beforeMedian": 452.58746337890625,
+          "afterMedian": 439.6678771972656,
+          "delta": -12.919586181640625,
+          "deltaPercent": -2.8546054027184464,
+          "beforePerRun": [
+            452.58746337890625
+          ],
+          "afterPerRun": [
+            439.6678771972656
+          ]
+        },
+        "p99Ms": {
+          "unit": "Milliseconds",
+          "beforeMedian": 507.6759338378906,
+          "afterMedian": 447.38067626953125,
+          "delta": -60.295257568359375,
+          "deltaPercent": -11.87672165441127,
+          "beforePerRun": [
+            507.6759338378906
+          ],
+          "afterPerRun": [
+            447.38067626953125
+          ]
+        },
+        "Batches Count:median": {
+          "unit": "Count",
+          "beforeMedian": 6992.0,
+          "afterMedian": 6981.0,
+          "delta": -11.0,
+          "deltaPercent": -0.15732265446224414,
+          "beforePerRun": [
+            6992.0
+          ],
+          "afterPerRun": [
+            6981.0
+          ]
+        },
+        "Batches Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 7107.0,
+          "afterMedian": 7096.0,
+          "delta": -11.0,
+          "deltaPercent": -0.15477698044181754,
+          "beforePerRun": [
+            7107.0
+          ],
+          "afterPerRun": [
+            7096.0
+          ]
+        },
+        "Batches Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 7191.0,
+          "afterMedian": 7180.0,
+          "delta": -11.0,
+          "deltaPercent": -0.1529689890140462,
+          "beforePerRun": [
+            7191.0
+          ],
+          "afterPerRun": [
+            7180.0
+          ]
+        },
+        "Draw Calls Count:median": {
+          "unit": "Count",
+          "beforeMedian": 6992.0,
+          "afterMedian": 6981.0,
+          "delta": -11.0,
+          "deltaPercent": -0.15732265446224414,
+          "beforePerRun": [
+            6992.0
+          ],
+          "afterPerRun": [
+            6981.0
+          ]
+        },
+        "Draw Calls Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 7107.0,
+          "afterMedian": 7096.0,
+          "delta": -11.0,
+          "deltaPercent": -0.15477698044181754,
+          "beforePerRun": [
+            7107.0
+          ],
+          "afterPerRun": [
+            7096.0
+          ]
+        },
+        "Draw Calls Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 7191.0,
+          "afterMedian": 7180.0,
+          "delta": -11.0,
+          "deltaPercent": -0.1529689890140462,
+          "beforePerRun": [
+            7191.0
+          ],
+          "afterPerRun": [
+            7180.0
+          ]
+        },
+        "FrameTiming CPU:median": {
+          "unit": "Milliseconds",
+          "beforeMedian": 407.518039,
+          "afterMedian": 413.834331,
+          "delta": 6.316292000000033,
+          "deltaPercent": 1.5499416947282851,
+          "beforePerRun": [
+            407.518039
+          ],
+          "afterPerRun": [
+            413.834331
+          ]
+        },
+        "FrameTiming CPU:p90": {
+          "unit": "Milliseconds",
+          "beforeMedian": 447.123952,
+          "afterMedian": 430.535122,
+          "delta": -16.588829999999973,
+          "deltaPercent": -3.710118844181265,
+          "beforePerRun": [
+            447.123952
+          ],
+          "afterPerRun": [
+            430.535122
+          ]
+        },
+        "FrameTiming CPU:peak": {
+          "unit": "Milliseconds",
+          "beforeMedian": 507.679429,
+          "afterMedian": 446.576284,
+          "delta": -61.10314500000004,
+          "deltaPercent": -12.035773267464823,
+          "beforePerRun": [
+            507.679429
+          ],
+          "afterPerRun": [
+            446.576284
+          ]
+        },
+        "Main Thread:median": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 406212449.0,
+          "afterMedian": 407046268.0,
+          "delta": 833819.0,
+          "deltaPercent": 0.20526672731293605,
+          "beforePerRun": [
+            406212449.0
+          ],
+          "afterPerRun": [
+            407046268.0
+          ]
+        },
+        "Main Thread:p90": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 452582378.0,
+          "afterMedian": 439662273.0,
+          "delta": -12920105.0,
+          "deltaPercent": -2.8547521132163967,
+          "beforePerRun": [
+            452582378.0
+          ],
+          "afterPerRun": [
+            439662273.0
+          ]
+        },
+        "Main Thread:peak": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 507674202.0,
+          "afterMedian": 447376623.0,
+          "delta": -60297579.0,
+          "deltaPercent": -11.877219437673926,
+          "beforePerRun": [
+            507674202.0
+          ],
+          "afterPerRun": [
+            447376623.0
+          ]
+        },
+        "Render Textures Bytes:median": {
+          "unit": "Bytes",
+          "beforeMedian": 32191844.0,
+          "afterMedian": 34265444.0,
+          "delta": 2073600.0,
+          "deltaPercent": 6.441383103123877,
+          "beforePerRun": [
+            32191844.0
+          ],
+          "afterPerRun": [
+            34265444.0
+          ]
+        },
+        "Render Textures Bytes:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 32191844.0,
+          "afterMedian": 34265444.0,
+          "delta": 2073600.0,
+          "deltaPercent": 6.441383103123877,
+          "beforePerRun": [
+            32191844.0
+          ],
+          "afterPerRun": [
+            34265444.0
+          ]
+        },
+        "Render Textures Bytes:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 32191844.0,
+          "afterMedian": 34265444.0,
+          "delta": 2073600.0,
+          "deltaPercent": 6.441383103123877,
+          "beforePerRun": [
+            32191844.0
+          ],
+          "afterPerRun": [
+            34265444.0
+          ]
+        },
+        "SetPass Calls Count:median": {
+          "unit": "Count",
+          "beforeMedian": 137.0,
+          "afterMedian": 142.0,
+          "delta": 5.0,
+          "deltaPercent": 3.649635036496357,
+          "beforePerRun": [
+            137.0
+          ],
+          "afterPerRun": [
+            142.0
+          ]
+        },
+        "SetPass Calls Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 139.0,
+          "afterMedian": 144.0,
+          "delta": 5.0,
+          "deltaPercent": 3.597122302158273,
+          "beforePerRun": [
+            139.0
+          ],
+          "afterPerRun": [
+            144.0
+          ]
+        },
+        "SetPass Calls Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 139.0,
+          "afterMedian": 144.0,
+          "delta": 5.0,
+          "deltaPercent": 3.597122302158273,
+          "beforePerRun": [
+            139.0
+          ],
+          "afterPerRun": [
+            144.0
+          ]
+        },
+        "Shadow Casters Count:median": {
+          "unit": "Count",
+          "beforeMedian": 1823.0,
+          "afterMedian": 1823.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            1823.0
+          ],
+          "afterPerRun": [
+            1823.0
+          ]
+        },
+        "Shadow Casters Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 2014.0,
+          "afterMedian": 2014.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            2014.0
+          ],
+          "afterPerRun": [
+            2014.0
+          ]
+        },
+        "Shadow Casters Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 2078.0,
+          "afterMedian": 2078.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            2078.0
+          ],
+          "afterPerRun": [
+            2078.0
+          ]
+        },
+        "Total Reserved Memory:median": {
+          "unit": "Bytes",
+          "beforeMedian": 462462976.0,
+          "afterMedian": 458682368.0,
+          "delta": -3780608.0,
+          "deltaPercent": -0.817494198713975,
+          "beforePerRun": [
+            462462976.0
+          ],
+          "afterPerRun": [
+            458682368.0
+          ]
+        },
+        "Total Reserved Memory:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 462462976.0,
+          "afterMedian": 458682368.0,
+          "delta": -3780608.0,
+          "deltaPercent": -0.817494198713975,
+          "beforePerRun": [
+            462462976.0
+          ],
+          "afterPerRun": [
+            458682368.0
+          ]
+        },
+        "Total Reserved Memory:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 462462976.0,
+          "afterMedian": 458682368.0,
+          "delta": -3780608.0,
+          "deltaPercent": -0.817494198713975,
+          "beforePerRun": [
+            462462976.0
+          ],
+          "afterPerRun": [
+            458682368.0
+          ]
+        },
+        "Total Used Memory:median": {
+          "unit": "Bytes",
+          "beforeMedian": 338314400.0,
+          "afterMedian": 341746889.0,
+          "delta": 3432489.0,
+          "deltaPercent": 1.014585545279778,
+          "beforePerRun": [
+            338314400.0
+          ],
+          "afterPerRun": [
+            341746889.0
+          ]
+        },
+        "Total Used Memory:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 338997538.0,
+          "afterMedian": 342667218.0,
+          "delta": 3669680.0,
+          "deltaPercent": 1.0825093366902294,
+          "beforePerRun": [
+            338997538.0
+          ],
+          "afterPerRun": [
+            342667218.0
+          ]
+        },
+        "Total Used Memory:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 339030328.0,
+          "afterMedian": 342752203.0,
+          "delta": 3721875.0,
+          "deltaPercent": 1.0978000174662883,
+          "beforePerRun": [
+            339030328.0
+          ],
+          "afterPerRun": [
+            342752203.0
+          ]
+        },
+        "Triangles Count:median": {
+          "unit": "Count",
+          "beforeMedian": 2146790.0,
+          "afterMedian": 2152081.0,
+          "delta": 5291.0,
+          "deltaPercent": 0.2464609952533836,
+          "beforePerRun": [
+            2146790.0
+          ],
+          "afterPerRun": [
+            2152081.0
+          ]
+        },
+        "Triangles Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 2244199.0,
+          "afterMedian": 2249486.0,
+          "delta": 5287.0,
+          "deltaPercent": 0.23558516869492951,
+          "beforePerRun": [
+            2244199.0
+          ],
+          "afterPerRun": [
+            2249486.0
+          ]
+        },
+        "Triangles Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 2291011.0,
+          "afterMedian": 2296304.0,
+          "delta": 5293.0,
+          "deltaPercent": 0.23103337347571973,
+          "beforePerRun": [
+            2291011.0
+          ],
+          "afterPerRun": [
+            2296304.0
+          ]
+        },
+        "Vertices Count:median": {
+          "unit": "Count",
+          "beforeMedian": 3972536.0,
+          "afterMedian": 3987055.0,
+          "delta": 14519.0,
+          "deltaPercent": 0.36548441600026127,
+          "beforePerRun": [
+            3972536.0
+          ],
+          "afterPerRun": [
+            3987055.0
+          ]
+        },
+        "Vertices Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 4133357.0,
+          "afterMedian": 4147868.0,
+          "delta": 14511.0,
+          "deltaPercent": 0.35107057048302526,
+          "beforePerRun": [
+            4133357.0
+          ],
+          "afterPerRun": [
+            4147868.0
+          ]
+        },
+        "Vertices Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 4210451.0,
+          "afterMedian": 4224974.0,
+          "delta": 14523.0,
+          "deltaPercent": 0.34492741988922937,
+          "beforePerRun": [
+            4210451.0
+          ],
+          "afterPerRun": [
+            4224974.0
+          ]
+        }
+      },
+      "counterSamplesByRun": [
+        {
+          "run": 1,
+          "before": {
+            "Main Thread": 20,
+            "Draw Calls Count": 20,
+            "SetPass Calls Count": 20,
+            "Batches Count": 20,
+            "Triangles Count": 20,
+            "Vertices Count": 20,
+            "Shadow Casters Count": 20,
+            "Total Used Memory": 20,
+            "Total Reserved Memory": 20,
+            "Render Textures Bytes": 20,
+            "FrameTiming CPU": 20
+          },
+          "after": {
+            "Main Thread": 20,
+            "Draw Calls Count": 20,
+            "SetPass Calls Count": 20,
+            "Batches Count": 20,
+            "Triangles Count": 20,
+            "Vertices Count": 20,
+            "Shadow Casters Count": 20,
+            "Total Used Memory": 20,
+            "Total Reserved Memory": 20,
+            "Render Textures Bytes": 20,
+            "FrameTiming CPU": 20
+          }
+        }
+      ],
+      "unavailable": [
+        "FrameTiming GPU",
+        "GC Allocated In Frame",
+        "Gfx Used Memory",
+        "Mesh Memory",
+        "Render Thread",
+        "Texture Memory"
+      ],
+      "diagnosticBudget": [
+        {
+          "metric": "Draw Calls Count:median",
+          "delta": -11.0,
+          "limit": 20,
+          "status": "within"
+        },
+        {
+          "metric": "SetPass Calls Count:median",
+          "delta": 5.0,
+          "limit": 12,
+          "status": "within"
+        },
+        {
+          "metric": "Total Used Memory:median",
+          "delta": 3432489.0,
+          "limit": 4194304,
+          "status": "within"
+        },
+        {
+          "metric": "Total Reserved Memory:median",
+          "delta": -3780608.0,
+          "limit": 8388608,
+          "status": "within"
+        },
+        {
+          "metric": "Render Textures Bytes:median",
+          "delta": 2073600.0,
+          "limit": 0,
+          "status": "remeasure"
+        },
+        {
+          "metric": "medianMs",
+          "delta": 0.20477098284663597,
+          "limit": 10,
+          "status": "within"
+        },
+        {
+          "metric": "p90Ms",
+          "delta": -2.8546054027184464,
+          "limit": 10,
+          "status": "within"
+        }
+      ]
+    },
+    {
+      "arena": "island",
+      "quality": "high",
+      "mode": "combat",
+      "device": [
+        "OpenGLCore",
+        "llvmpipe (LLVM 19.1.7, 256 bits)"
+      ],
+      "samplesPerRun": 20,
+      "runs": 1,
+      "metrics": {
+        "medianMs": {
+          "unit": "Milliseconds",
+          "beforeMedian": 394.1545104980469,
+          "afterMedian": 364.99432373046875,
+          "delta": -29.160186767578125,
+          "deltaPercent": -7.398161378575074,
+          "beforePerRun": [
+            394.1545104980469
+          ],
+          "afterPerRun": [
+            364.99432373046875
+          ]
+        },
+        "p90Ms": {
+          "unit": "Milliseconds",
+          "beforeMedian": 450.0377197265625,
+          "afterMedian": 388.6415100097656,
+          "delta": -61.396209716796875,
+          "deltaPercent": -13.64245862637925,
+          "beforePerRun": [
+            450.0377197265625
+          ],
+          "afterPerRun": [
+            388.6415100097656
+          ]
+        },
+        "p99Ms": {
+          "unit": "Milliseconds",
+          "beforeMedian": 591.9179077148438,
+          "afterMedian": 451.8407287597656,
+          "delta": -140.07717895507812,
+          "deltaPercent": -23.664967241126323,
+          "beforePerRun": [
+            591.9179077148438
+          ],
+          "afterPerRun": [
+            451.8407287597656
+          ]
+        },
+        "Batches Count:median": {
+          "unit": "Count",
+          "beforeMedian": 7333.0,
+          "afterMedian": 7332.0,
+          "delta": -1.0,
+          "deltaPercent": -0.013636983499254463,
+          "beforePerRun": [
+            7333.0
+          ],
+          "afterPerRun": [
+            7332.0
+          ]
+        },
+        "Batches Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 7334.0,
+          "afterMedian": 7333.0,
+          "delta": -1.0,
+          "deltaPercent": -0.013635124079625083,
+          "beforePerRun": [
+            7334.0
+          ],
+          "afterPerRun": [
+            7333.0
+          ]
+        },
+        "Batches Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 7334.0,
+          "afterMedian": 7333.0,
+          "delta": -1.0,
+          "deltaPercent": -0.013635124079625083,
+          "beforePerRun": [
+            7334.0
+          ],
+          "afterPerRun": [
+            7333.0
+          ]
+        },
+        "Draw Calls Count:median": {
+          "unit": "Count",
+          "beforeMedian": 7333.0,
+          "afterMedian": 7332.0,
+          "delta": -1.0,
+          "deltaPercent": -0.013636983499254463,
+          "beforePerRun": [
+            7333.0
+          ],
+          "afterPerRun": [
+            7332.0
+          ]
+        },
+        "Draw Calls Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 7334.0,
+          "afterMedian": 7333.0,
+          "delta": -1.0,
+          "deltaPercent": -0.013635124079625083,
+          "beforePerRun": [
+            7334.0
+          ],
+          "afterPerRun": [
+            7333.0
+          ]
+        },
+        "Draw Calls Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 7334.0,
+          "afterMedian": 7333.0,
+          "delta": -1.0,
+          "deltaPercent": -0.013635124079625083,
+          "beforePerRun": [
+            7334.0
+          ],
+          "afterPerRun": [
+            7333.0
+          ]
+        },
+        "FrameTiming CPU:median": {
+          "unit": "Milliseconds",
+          "beforeMedian": 394.155842,
+          "afterMedian": 368.233429,
+          "delta": -25.922413000000006,
+          "deltaPercent": -6.576691307800031,
+          "beforePerRun": [
+            394.155842
+          ],
+          "afterPerRun": [
+            368.233429
+          ]
+        },
+        "FrameTiming CPU:p90": {
+          "unit": "Milliseconds",
+          "beforeMedian": 450.037109,
+          "afterMedian": 397.551731,
+          "delta": -52.48537799999997,
+          "deltaPercent": -11.662455595411792,
+          "beforePerRun": [
+            450.037109
+          ],
+          "afterPerRun": [
+            397.551731
+          ]
+        },
+        "FrameTiming CPU:peak": {
+          "unit": "Milliseconds",
+          "beforeMedian": 591.915716,
+          "afterMedian": 451.841522,
+          "delta": -140.07419399999998,
+          "deltaPercent": -23.664550579359844,
+          "beforePerRun": [
+            591.915716
+          ],
+          "afterPerRun": [
+            451.841522
+          ]
+        },
+        "Main Thread:median": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 392892108.0,
+          "afterMedian": 364990727.0,
+          "delta": -27901381.0,
+          "deltaPercent": -7.101537656745194,
+          "beforePerRun": [
+            392892108.0
+          ],
+          "afterPerRun": [
+            364990727.0
+          ]
+        },
+        "Main Thread:p90": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 437472692.0,
+          "afterMedian": 388638789.0,
+          "delta": -48833903.0,
+          "deltaPercent": -11.162731730007048,
+          "beforePerRun": [
+            437472692.0
+          ],
+          "afterPerRun": [
+            388638789.0
+          ]
+        },
+        "Main Thread:peak": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 591913223.0,
+          "afterMedian": 451836265.0,
+          "delta": -140076958.0,
+          "deltaPercent": -23.66511720925011,
+          "beforePerRun": [
+            591913223.0
+          ],
+          "afterPerRun": [
+            451836265.0
+          ]
+        },
+        "Render Textures Bytes:median": {
+          "unit": "Bytes",
+          "beforeMedian": 34265444.0,
+          "afterMedian": 34265444.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            34265444.0
+          ],
+          "afterPerRun": [
+            34265444.0
+          ]
+        },
+        "Render Textures Bytes:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 40486244.0,
+          "afterMedian": 34265444.0,
+          "delta": -6220800.0,
+          "deltaPercent": -15.365218862979734,
+          "beforePerRun": [
+            40486244.0
+          ],
+          "afterPerRun": [
+            34265444.0
+          ]
+        },
+        "Render Textures Bytes:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 40486244.0,
+          "afterMedian": 34265444.0,
+          "delta": -6220800.0,
+          "deltaPercent": -15.365218862979734,
+          "beforePerRun": [
+            40486244.0
+          ],
+          "afterPerRun": [
+            34265444.0
+          ]
+        },
+        "SetPass Calls Count:median": {
+          "unit": "Count",
+          "beforeMedian": 214.0,
+          "afterMedian": 214.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            214.0
+          ],
+          "afterPerRun": [
+            214.0
+          ]
+        },
+        "SetPass Calls Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 214.0,
+          "afterMedian": 214.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            214.0
+          ],
+          "afterPerRun": [
+            214.0
+          ]
+        },
+        "SetPass Calls Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 214.0,
+          "afterMedian": 214.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            214.0
+          ],
+          "afterPerRun": [
+            214.0
+          ]
+        },
+        "Shadow Casters Count:median": {
+          "unit": "Count",
+          "beforeMedian": 2427.0,
+          "afterMedian": 2427.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            2427.0
+          ],
+          "afterPerRun": [
+            2427.0
+          ]
+        },
+        "Shadow Casters Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 2428.0,
+          "afterMedian": 2428.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            2428.0
+          ],
+          "afterPerRun": [
+            2428.0
+          ]
+        },
+        "Shadow Casters Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 2428.0,
+          "afterMedian": 2428.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            2428.0
+          ],
+          "afterPerRun": [
+            2428.0
+          ]
+        },
+        "Total Reserved Memory:median": {
+          "unit": "Bytes",
+          "beforeMedian": 480342016.0,
+          "afterMedian": 465010688.0,
+          "delta": -15331328.0,
+          "deltaPercent": -3.1917524366637973,
+          "beforePerRun": [
+            480342016.0
+          ],
+          "afterPerRun": [
+            465010688.0
+          ]
+        },
+        "Total Reserved Memory:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 480342016.0,
+          "afterMedian": 465010688.0,
+          "delta": -15331328.0,
+          "deltaPercent": -3.1917524366637973,
+          "beforePerRun": [
+            480342016.0
+          ],
+          "afterPerRun": [
+            465010688.0
+          ]
+        },
+        "Total Reserved Memory:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 480342016.0,
+          "afterMedian": 465010688.0,
+          "delta": -15331328.0,
+          "deltaPercent": -3.1917524366637973,
+          "beforePerRun": [
+            480342016.0
+          ],
+          "afterPerRun": [
+            465010688.0
+          ]
+        },
+        "Total Used Memory:median": {
+          "unit": "Bytes",
+          "beforeMedian": 340788541.0,
+          "afterMedian": 344094187.0,
+          "delta": 3305646.0,
+          "deltaPercent": 0.9699991643791872,
+          "beforePerRun": [
+            340788541.0
+          ],
+          "afterPerRun": [
+            344094187.0
+          ]
+        },
+        "Total Used Memory:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 341516840.0,
+          "afterMedian": 344124167.0,
+          "delta": 2607327.0,
+          "deltaPercent": 0.7634548855628864,
+          "beforePerRun": [
+            341516840.0
+          ],
+          "afterPerRun": [
+            344124167.0
+          ]
+        },
+        "Total Used Memory:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 342190656.0,
+          "afterMedian": 344135748.0,
+          "delta": 1945092.0,
+          "deltaPercent": 0.5684234697513224,
+          "beforePerRun": [
+            342190656.0
+          ],
+          "afterPerRun": [
+            344135748.0
+          ]
+        },
+        "Triangles Count:median": {
+          "unit": "Count",
+          "beforeMedian": 2565636.0,
+          "afterMedian": 2565638.0,
+          "delta": 2.0,
+          "deltaPercent": 7.795338075045066e-05,
+          "beforePerRun": [
+            2565636.0
+          ],
+          "afterPerRun": [
+            2565638.0
+          ]
+        },
+        "Triangles Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 2565704.0,
+          "afterMedian": 2565704.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            2565704.0
+          ],
+          "afterPerRun": [
+            2565704.0
+          ]
+        },
+        "Triangles Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 2565708.0,
+          "afterMedian": 2565712.0,
+          "delta": 4.0,
+          "deltaPercent": 0.00015590238640061926,
+          "beforePerRun": [
+            2565708.0
+          ],
+          "afterPerRun": [
+            2565712.0
+          ]
+        },
+        "Vertices Count:median": {
+          "unit": "Count",
+          "beforeMedian": 4620236.0,
+          "afterMedian": 4620240.0,
+          "delta": 4.0,
+          "deltaPercent": 8.657566410441575e-05,
+          "beforePerRun": [
+            4620236.0
+          ],
+          "afterPerRun": [
+            4620240.0
+          ]
+        },
+        "Vertices Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 4620435.0,
+          "afterMedian": 4620435.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            4620435.0
+          ],
+          "afterPerRun": [
+            4620435.0
+          ]
+        },
+        "Vertices Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 4620443.0,
+          "afterMedian": 4620451.0,
+          "delta": 8.0,
+          "deltaPercent": 0.00017314357085851384,
+          "beforePerRun": [
+            4620443.0
+          ],
+          "afterPerRun": [
+            4620451.0
+          ]
+        }
+      },
+      "counterSamplesByRun": [
+        {
+          "run": 1,
+          "before": {
+            "Main Thread": 20,
+            "Draw Calls Count": 20,
+            "SetPass Calls Count": 20,
+            "Batches Count": 20,
+            "Triangles Count": 20,
+            "Vertices Count": 20,
+            "Shadow Casters Count": 20,
+            "Total Used Memory": 20,
+            "Total Reserved Memory": 20,
+            "Render Textures Bytes": 20,
+            "FrameTiming CPU": 20
+          },
+          "after": {
+            "Main Thread": 20,
+            "Draw Calls Count": 20,
+            "SetPass Calls Count": 20,
+            "Batches Count": 20,
+            "Triangles Count": 20,
+            "Vertices Count": 20,
+            "Shadow Casters Count": 20,
+            "Total Used Memory": 20,
+            "Total Reserved Memory": 20,
+            "Render Textures Bytes": 20,
+            "FrameTiming CPU": 20
+          }
+        }
+      ],
+      "unavailable": [
+        "FrameTiming GPU",
+        "GC Allocated In Frame",
+        "Gfx Used Memory",
+        "Mesh Memory",
+        "Render Thread",
+        "Texture Memory"
+      ],
+      "diagnosticBudget": [
+        {
+          "metric": "Draw Calls Count:median",
+          "delta": -1.0,
+          "limit": 10,
+          "status": "within"
+        },
+        {
+          "metric": "SetPass Calls Count:median",
+          "delta": 0.0,
+          "limit": 10,
+          "status": "within"
+        },
+        {
+          "metric": "Total Used Memory:median",
+          "delta": 3305646.0,
+          "limit": 1048576,
+          "status": "remeasure"
+        },
+        {
+          "metric": "Total Reserved Memory:median",
+          "delta": -15331328.0,
+          "limit": 8388608,
+          "status": "within"
+        },
+        {
+          "metric": "Render Textures Bytes:median",
+          "delta": 0.0,
+          "limit": 0,
+          "status": "within"
+        },
+        {
+          "metric": "medianMs",
+          "delta": -7.398161378575074,
+          "limit": 5,
+          "status": "within"
+        },
+        {
+          "metric": "p90Ms",
+          "delta": -13.64245862637925,
+          "limit": 5,
+          "status": "within"
+        }
+      ]
+    },
+    {
+      "arena": "island",
+      "quality": "medium",
+      "mode": "lobby",
+      "device": [
+        "OpenGLCore",
+        "llvmpipe (LLVM 19.1.7, 256 bits)"
+      ],
+      "samplesPerRun": 20,
+      "runs": 1,
+      "metrics": {
+        "medianMs": {
+          "unit": "Milliseconds",
+          "beforeMedian": 334.6784362792969,
+          "afterMedian": 337.44525146484375,
+          "delta": 2.766815185546875,
+          "deltaPercent": 0.8267085314208611,
+          "beforePerRun": [
+            334.6784362792969
+          ],
+          "afterPerRun": [
+            337.44525146484375
+          ]
+        },
+        "p90Ms": {
+          "unit": "Milliseconds",
+          "beforeMedian": 356.9905700683594,
+          "afterMedian": 371.2770080566406,
+          "delta": 14.28643798828125,
+          "deltaPercent": 4.001909065986142,
+          "beforePerRun": [
+            356.9905700683594
+          ],
+          "afterPerRun": [
+            371.2770080566406
+          ]
+        },
+        "p99Ms": {
+          "unit": "Milliseconds",
+          "beforeMedian": 441.5530700683594,
+          "afterMedian": 392.8648986816406,
+          "delta": -48.68817138671875,
+          "deltaPercent": -11.026572950603885,
+          "beforePerRun": [
+            441.5530700683594
+          ],
+          "afterPerRun": [
+            392.8648986816406
+          ]
+        },
+        "Batches Count:median": {
+          "unit": "Count",
+          "beforeMedian": 6696.0,
+          "afterMedian": 6682.0,
+          "delta": -14.0,
+          "deltaPercent": -0.20908004778972256,
+          "beforePerRun": [
+            6696.0
+          ],
+          "afterPerRun": [
+            6682.0
+          ]
+        },
+        "Batches Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 6760.0,
+          "afterMedian": 6748.0,
+          "delta": -12.0,
+          "deltaPercent": -0.17751479289941363,
+          "beforePerRun": [
+            6760.0
+          ],
+          "afterPerRun": [
+            6748.0
+          ]
+        },
+        "Batches Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 6784.0,
+          "afterMedian": 6769.0,
+          "delta": -15.0,
+          "deltaPercent": -0.22110849056603543,
+          "beforePerRun": [
+            6784.0
+          ],
+          "afterPerRun": [
+            6769.0
+          ]
+        },
+        "Draw Calls Count:median": {
+          "unit": "Count",
+          "beforeMedian": 6696.0,
+          "afterMedian": 6682.0,
+          "delta": -14.0,
+          "deltaPercent": -0.20908004778972256,
+          "beforePerRun": [
+            6696.0
+          ],
+          "afterPerRun": [
+            6682.0
+          ]
+        },
+        "Draw Calls Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 6760.0,
+          "afterMedian": 6748.0,
+          "delta": -12.0,
+          "deltaPercent": -0.17751479289941363,
+          "beforePerRun": [
+            6760.0
+          ],
+          "afterPerRun": [
+            6748.0
+          ]
+        },
+        "Draw Calls Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 6784.0,
+          "afterMedian": 6769.0,
+          "delta": -15.0,
+          "deltaPercent": -0.22110849056603543,
+          "beforePerRun": [
+            6784.0
+          ],
+          "afterPerRun": [
+            6769.0
+          ]
+        },
+        "FrameTiming CPU:median": {
+          "unit": "Milliseconds",
+          "beforeMedian": 341.23088,
+          "afterMedian": 338.101728,
+          "delta": -3.1291520000000332,
+          "deltaPercent": -0.9170189989839206,
+          "beforePerRun": [
+            341.23088
+          ],
+          "afterPerRun": [
+            338.101728
+          ]
+        },
+        "FrameTiming CPU:p90": {
+          "unit": "Milliseconds",
+          "beforeMedian": 374.014334,
+          "afterMedian": 376.945052,
+          "delta": 2.930717999999956,
+          "deltaPercent": 0.7835844066874653,
+          "beforePerRun": [
+            374.014334
+          ],
+          "afterPerRun": [
+            376.945052
+          ]
+        },
+        "FrameTiming CPU:peak": {
+          "unit": "Milliseconds",
+          "beforeMedian": 441.486546,
+          "afterMedian": 408.575001,
+          "delta": -32.91154499999999,
+          "deltaPercent": -7.4547107489884805,
+          "beforePerRun": [
+            441.486546
+          ],
+          "afterPerRun": [
+            408.575001
+          ]
+        },
+        "Main Thread:median": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 334675964.0,
+          "afterMedian": 337247868.0,
+          "delta": 2571904.0,
+          "deltaPercent": 0.7684758622223509,
+          "beforePerRun": [
+            334675964.0
+          ],
+          "afterPerRun": [
+            337247868.0
+          ]
+        },
+        "Main Thread:p90": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 356988610.0,
+          "afterMedian": 371272268.0,
+          "delta": 14283658.0,
+          "deltaPercent": 4.001152305671596,
+          "beforePerRun": [
+            356988610.0
+          ],
+          "afterPerRun": [
+            371272268.0
+          ]
+        },
+        "Main Thread:peak": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 441480536.0,
+          "afterMedian": 392860696.0,
+          "delta": -48619840.0,
+          "deltaPercent": -11.012906806835987,
+          "beforePerRun": [
+            441480536.0
+          ],
+          "afterPerRun": [
+            392860696.0
+          ]
+        },
+        "Render Textures Bytes:median": {
+          "unit": "Bytes",
+          "beforeMedian": 17464004.0,
+          "afterMedian": 18890436.0,
+          "delta": 1426432.0,
+          "deltaPercent": 8.167840547906424,
+          "beforePerRun": [
+            17464004.0
+          ],
+          "afterPerRun": [
+            18890436.0
+          ]
+        },
+        "Render Textures Bytes:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 17464004.0,
+          "afterMedian": 18890436.0,
+          "delta": 1426432.0,
+          "deltaPercent": 8.167840547906424,
+          "beforePerRun": [
+            17464004.0
+          ],
+          "afterPerRun": [
+            18890436.0
+          ]
+        },
+        "Render Textures Bytes:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 17464004.0,
+          "afterMedian": 18890436.0,
+          "delta": 1426432.0,
+          "deltaPercent": 8.167840547906424,
+          "beforePerRun": [
+            17464004.0
+          ],
+          "afterPerRun": [
+            18890436.0
+          ]
+        },
+        "SetPass Calls Count:median": {
+          "unit": "Count",
+          "beforeMedian": 132.0,
+          "afterMedian": 137.0,
+          "delta": 5.0,
+          "deltaPercent": 3.7878787878787845,
+          "beforePerRun": [
+            132.0
+          ],
+          "afterPerRun": [
+            137.0
+          ]
+        },
+        "SetPass Calls Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 132.0,
+          "afterMedian": 137.0,
+          "delta": 5.0,
+          "deltaPercent": 3.7878787878787845,
+          "beforePerRun": [
+            132.0
+          ],
+          "afterPerRun": [
+            137.0
+          ]
+        },
+        "SetPass Calls Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 134.0,
+          "afterMedian": 139.0,
+          "delta": 5.0,
+          "deltaPercent": 3.731343283582089,
+          "beforePerRun": [
+            134.0
+          ],
+          "afterPerRun": [
+            139.0
+          ]
+        },
+        "Shadow Casters Count:median": {
+          "unit": "Count",
+          "beforeMedian": 1605.0,
+          "afterMedian": 1602.0,
+          "delta": -3.0,
+          "deltaPercent": -0.18691588785046953,
+          "beforePerRun": [
+            1605.0
+          ],
+          "afterPerRun": [
+            1602.0
+          ]
+        },
+        "Shadow Casters Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 1632.0,
+          "afterMedian": 1632.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            1632.0
+          ],
+          "afterPerRun": [
+            1632.0
+          ]
+        },
+        "Shadow Casters Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 1634.0,
+          "afterMedian": 1639.0,
+          "delta": 5.0,
+          "deltaPercent": 0.3059975520195879,
+          "beforePerRun": [
+            1634.0
+          ],
+          "afterPerRun": [
+            1639.0
+          ]
+        },
+        "Total Reserved Memory:median": {
+          "unit": "Bytes",
+          "beforeMedian": 455151616.0,
+          "afterMedian": 460816384.0,
+          "delta": 5664768.0,
+          "deltaPercent": 1.2445892315583906,
+          "beforePerRun": [
+            455151616.0
+          ],
+          "afterPerRun": [
+            460816384.0
+          ]
+        },
+        "Total Reserved Memory:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 455151616.0,
+          "afterMedian": 460816384.0,
+          "delta": 5664768.0,
+          "deltaPercent": 1.2445892315583906,
+          "beforePerRun": [
+            455151616.0
+          ],
+          "afterPerRun": [
+            460816384.0
+          ]
+        },
+        "Total Reserved Memory:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 455151616.0,
+          "afterMedian": 460816384.0,
+          "delta": 5664768.0,
+          "deltaPercent": 1.2445892315583906,
+          "beforePerRun": [
+            455151616.0
+          ],
+          "afterPerRun": [
+            460816384.0
+          ]
+        },
+        "Total Used Memory:median": {
+          "unit": "Bytes",
+          "beforeMedian": 338325562.0,
+          "afterMedian": 342432686.0,
+          "delta": 4107124.0,
+          "deltaPercent": 1.2139561597772408,
+          "beforePerRun": [
+            338325562.0
+          ],
+          "afterPerRun": [
+            342432686.0
+          ]
+        },
+        "Total Used Memory:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 339178263.0,
+          "afterMedian": 342691519.0,
+          "delta": 3513256.0,
+          "deltaPercent": 1.0358140197209487,
+          "beforePerRun": [
+            339178263.0
+          ],
+          "afterPerRun": [
+            342691519.0
+          ]
+        },
+        "Total Used Memory:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 339191953.0,
+          "afterMedian": 343275553.0,
+          "delta": 4083600.0,
+          "deltaPercent": 1.2039200705920017,
+          "beforePerRun": [
+            339191953.0
+          ],
+          "afterPerRun": [
+            343275553.0
+          ]
+        },
+        "Triangles Count:median": {
+          "unit": "Count",
+          "beforeMedian": 2035297.0,
+          "afterMedian": 2040226.0,
+          "delta": 4929.0,
+          "deltaPercent": 0.24217595761208965,
+          "beforePerRun": [
+            2035297.0
+          ],
+          "afterPerRun": [
+            2040226.0
+          ]
+        },
+        "Triangles Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 2049667.0,
+          "afterMedian": 2054270.0,
+          "delta": 4603.0,
+          "deltaPercent": 0.22457306479539696,
+          "beforePerRun": [
+            2049667.0
+          ],
+          "afterPerRun": [
+            2054270.0
+          ]
+        },
+        "Triangles Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 2052641.0,
+          "afterMedian": 2056341.0,
+          "delta": 3700.0,
+          "deltaPercent": 0.1802555829295116,
+          "beforePerRun": [
+            2052641.0
+          ],
+          "afterPerRun": [
+            2056341.0
+          ]
+        },
+        "Vertices Count:median": {
+          "unit": "Count",
+          "beforeMedian": 3735242.0,
+          "afterMedian": 3749704.0,
+          "delta": 14462.0,
+          "deltaPercent": 0.38717705573025896,
+          "beforePerRun": [
+            3735242.0
+          ],
+          "afterPerRun": [
+            3749704.0
+          ]
+        },
+        "Vertices Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 3761333.0,
+          "afterMedian": 3773304.0,
+          "delta": 11971.0,
+          "deltaPercent": 0.31826482792138844,
+          "beforePerRun": [
+            3761333.0
+          ],
+          "afterPerRun": [
+            3773304.0
+          ]
+        },
+        "Vertices Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 3776076.0,
+          "afterMedian": 3790094.0,
+          "delta": 14018.0,
+          "deltaPercent": 0.3712319349504556,
+          "beforePerRun": [
+            3776076.0
+          ],
+          "afterPerRun": [
+            3790094.0
+          ]
+        }
+      },
+      "counterSamplesByRun": [
+        {
+          "run": 1,
+          "before": {
+            "Main Thread": 20,
+            "Draw Calls Count": 20,
+            "SetPass Calls Count": 20,
+            "Batches Count": 20,
+            "Triangles Count": 20,
+            "Vertices Count": 20,
+            "Shadow Casters Count": 20,
+            "Total Used Memory": 20,
+            "Total Reserved Memory": 20,
+            "Render Textures Bytes": 20,
+            "FrameTiming CPU": 20
+          },
+          "after": {
+            "Main Thread": 20,
+            "Draw Calls Count": 20,
+            "SetPass Calls Count": 20,
+            "Batches Count": 20,
+            "Triangles Count": 20,
+            "Vertices Count": 20,
+            "Shadow Casters Count": 20,
+            "Total Used Memory": 20,
+            "Total Reserved Memory": 20,
+            "Render Textures Bytes": 20,
+            "FrameTiming CPU": 20
+          }
+        }
+      ],
+      "unavailable": [
+        "FrameTiming GPU",
+        "GC Allocated In Frame",
+        "Gfx Used Memory",
+        "Mesh Memory",
+        "Render Thread",
+        "Texture Memory"
+      ],
+      "diagnosticBudget": [
+        {
+          "metric": "Draw Calls Count:median",
+          "delta": -14.0,
+          "limit": 20,
+          "status": "within"
+        },
+        {
+          "metric": "SetPass Calls Count:median",
+          "delta": 5.0,
+          "limit": 12,
+          "status": "within"
+        },
+        {
+          "metric": "Total Used Memory:median",
+          "delta": 4107124.0,
+          "limit": 4194304,
+          "status": "within"
+        },
+        {
+          "metric": "Total Reserved Memory:median",
+          "delta": 5664768.0,
+          "limit": 8388608,
+          "status": "within"
+        },
+        {
+          "metric": "Render Textures Bytes:median",
+          "delta": 1426432.0,
+          "limit": 0,
+          "status": "remeasure"
+        },
+        {
+          "metric": "medianMs",
+          "delta": 0.8267085314208611,
+          "limit": 10,
+          "status": "within"
+        },
+        {
+          "metric": "p90Ms",
+          "delta": 4.001909065986142,
+          "limit": 10,
+          "status": "within"
+        }
+      ]
+    },
+    {
+      "arena": "island",
+      "quality": "medium",
+      "mode": "combat",
+      "device": [
+        "OpenGLCore",
+        "llvmpipe (LLVM 19.1.7, 256 bits)"
+      ],
+      "samplesPerRun": 20,
+      "runs": 1,
+      "metrics": {
+        "medianMs": {
+          "unit": "Milliseconds",
+          "beforeMedian": 307.8943176269531,
+          "afterMedian": 304.8287658691406,
+          "delta": -3.0655517578125,
+          "deltaPercent": -0.995650644493784,
+          "beforePerRun": [
+            307.8943176269531
+          ],
+          "afterPerRun": [
+            304.8287658691406
+          ]
+        },
+        "p90Ms": {
+          "unit": "Milliseconds",
+          "beforeMedian": 322.8900451660156,
+          "afterMedian": 341.68597412109375,
+          "delta": 18.795928955078125,
+          "deltaPercent": 5.821154673695217,
+          "beforePerRun": [
+            322.8900451660156
+          ],
+          "afterPerRun": [
+            341.68597412109375
+          ]
+        },
+        "p99Ms": {
+          "unit": "Milliseconds",
+          "beforeMedian": 347.7322082519531,
+          "afterMedian": 362.3639221191406,
+          "delta": 14.6317138671875,
+          "deltaPercent": 4.207753414830617,
+          "beforePerRun": [
+            347.7322082519531
+          ],
+          "afterPerRun": [
+            362.3639221191406
+          ]
+        },
+        "Batches Count:median": {
+          "unit": "Count",
+          "beforeMedian": 6634.0,
+          "afterMedian": 6633.0,
+          "delta": -1.0,
+          "deltaPercent": -0.015073861923420306,
+          "beforePerRun": [
+            6634.0
+          ],
+          "afterPerRun": [
+            6633.0
+          ]
+        },
+        "Batches Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 6634.0,
+          "afterMedian": 6633.0,
+          "delta": -1.0,
+          "deltaPercent": -0.015073861923420306,
+          "beforePerRun": [
+            6634.0
+          ],
+          "afterPerRun": [
+            6633.0
+          ]
+        },
+        "Batches Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 6635.0,
+          "afterMedian": 6634.0,
+          "delta": -1.0,
+          "deltaPercent": -0.015071590052750938,
+          "beforePerRun": [
+            6635.0
+          ],
+          "afterPerRun": [
+            6634.0
+          ]
+        },
+        "Draw Calls Count:median": {
+          "unit": "Count",
+          "beforeMedian": 6634.0,
+          "afterMedian": 6633.0,
+          "delta": -1.0,
+          "deltaPercent": -0.015073861923420306,
+          "beforePerRun": [
+            6634.0
+          ],
+          "afterPerRun": [
+            6633.0
+          ]
+        },
+        "Draw Calls Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 6634.0,
+          "afterMedian": 6633.0,
+          "delta": -1.0,
+          "deltaPercent": -0.015073861923420306,
+          "beforePerRun": [
+            6634.0
+          ],
+          "afterPerRun": [
+            6633.0
+          ]
+        },
+        "Draw Calls Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 6635.0,
+          "afterMedian": 6634.0,
+          "delta": -1.0,
+          "deltaPercent": -0.015071590052750938,
+          "beforePerRun": [
+            6635.0
+          ],
+          "afterPerRun": [
+            6634.0
+          ]
+        },
+        "FrameTiming CPU:median": {
+          "unit": "Milliseconds",
+          "beforeMedian": 308.281108,
+          "afterMedian": 301.698051,
+          "delta": -6.583056999999997,
+          "deltaPercent": -2.1354072076320674,
+          "beforePerRun": [
+            308.281108
+          ],
+          "afterPerRun": [
+            301.698051
+          ]
+        },
+        "FrameTiming CPU:p90": {
+          "unit": "Milliseconds",
+          "beforeMedian": 322.888983,
+          "afterMedian": 341.687424,
+          "delta": 18.798441000000025,
+          "deltaPercent": 5.821951813078741,
+          "beforePerRun": [
+            322.888983
+          ],
+          "afterPerRun": [
+            341.687424
+          ]
+        },
+        "FrameTiming CPU:peak": {
+          "unit": "Milliseconds",
+          "beforeMedian": 347.731811,
+          "afterMedian": 362.363561,
+          "delta": 14.631750000000011,
+          "deltaPercent": 4.207768612806029,
+          "beforePerRun": [
+            347.731811
+          ],
+          "afterPerRun": [
+            362.363561
+          ]
+        },
+        "Main Thread:median": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 305550068.0,
+          "afterMedian": 299264858.0,
+          "delta": -6285210.0,
+          "deltaPercent": -2.0570147606709055,
+          "beforePerRun": [
+            305550068.0
+          ],
+          "afterPerRun": [
+            299264858.0
+          ]
+        },
+        "Main Thread:p90": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 322886229.0,
+          "afterMedian": 341682096.0,
+          "delta": 18795867.0,
+          "deltaPercent": 5.821204285550374,
+          "beforePerRun": [
+            322886229.0
+          ],
+          "afterPerRun": [
+            341682096.0
+          ]
+        },
+        "Main Thread:peak": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 347726704.0,
+          "afterMedian": 362358604.0,
+          "delta": 14631900.0,
+          "deltaPercent": 4.207873548877616,
+          "beforePerRun": [
+            347726704.0
+          ],
+          "afterPerRun": [
+            362358604.0
+          ]
+        },
+        "Render Textures Bytes:median": {
+          "unit": "Bytes",
+          "beforeMedian": 18890436.0,
+          "afterMedian": 18890436.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            18890436.0
+          ],
+          "afterPerRun": [
+            18890436.0
+          ]
+        },
+        "Render Textures Bytes:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 18890436.0,
+          "afterMedian": 18890436.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            18890436.0
+          ],
+          "afterPerRun": [
+            18890436.0
+          ]
+        },
+        "Render Textures Bytes:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 23169732.0,
+          "afterMedian": 18890436.0,
+          "delta": -4279296.0,
+          "deltaPercent": -18.469337496005565,
+          "beforePerRun": [
+            23169732.0
+          ],
+          "afterPerRun": [
+            18890436.0
+          ]
+        },
+        "SetPass Calls Count:median": {
+          "unit": "Count",
+          "beforeMedian": 200.0,
+          "afterMedian": 200.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            200.0
+          ],
+          "afterPerRun": [
+            200.0
+          ]
+        },
+        "SetPass Calls Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 200.0,
+          "afterMedian": 200.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            200.0
+          ],
+          "afterPerRun": [
+            200.0
+          ]
+        },
+        "SetPass Calls Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 200.0,
+          "afterMedian": 200.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            200.0
+          ],
+          "afterPerRun": [
+            200.0
+          ]
+        },
+        "Shadow Casters Count:median": {
+          "unit": "Count",
+          "beforeMedian": 1741.0,
+          "afterMedian": 1741.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            1741.0
+          ],
+          "afterPerRun": [
+            1741.0
+          ]
+        },
+        "Shadow Casters Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 1741.0,
+          "afterMedian": 1741.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            1741.0
+          ],
+          "afterPerRun": [
+            1741.0
+          ]
+        },
+        "Shadow Casters Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 1742.0,
+          "afterMedian": 1742.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            1742.0
+          ],
+          "afterPerRun": [
+            1742.0
+          ]
+        },
+        "Total Reserved Memory:median": {
+          "unit": "Bytes",
+          "beforeMedian": 480264192.0,
+          "afterMedian": 484933632.0,
+          "delta": 4669440.0,
+          "deltaPercent": 0.9722648654180821,
+          "beforePerRun": [
+            480264192.0
+          ],
+          "afterPerRun": [
+            484933632.0
+          ]
+        },
+        "Total Reserved Memory:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 480264192.0,
+          "afterMedian": 484933632.0,
+          "delta": 4669440.0,
+          "deltaPercent": 0.9722648654180821,
+          "beforePerRun": [
+            480264192.0
+          ],
+          "afterPerRun": [
+            484933632.0
+          ]
+        },
+        "Total Reserved Memory:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 480264192.0,
+          "afterMedian": 484933632.0,
+          "delta": 4669440.0,
+          "deltaPercent": 0.9722648654180821,
+          "beforePerRun": [
+            480264192.0
+          ],
+          "afterPerRun": [
+            484933632.0
+          ]
+        },
+        "Total Used Memory:median": {
+          "unit": "Bytes",
+          "beforeMedian": 341440985.0,
+          "afterMedian": 344297184.0,
+          "delta": 2856199.0,
+          "deltaPercent": 0.836513226436475,
+          "beforePerRun": [
+            341440985.0
+          ],
+          "afterPerRun": [
+            344297184.0
+          ]
+        },
+        "Total Used Memory:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 342517871.0,
+          "afterMedian": 345096949.0,
+          "delta": 2579078.0,
+          "deltaPercent": 0.7529761855841866,
+          "beforePerRun": [
+            342517871.0
+          ],
+          "afterPerRun": [
+            345096949.0
+          ]
+        },
+        "Total Used Memory:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 342606057.0,
+          "afterMedian": 345401209.0,
+          "delta": 2795152.0,
+          "deltaPercent": 0.8158501412600438,
+          "beforePerRun": [
+            342606057.0
+          ],
+          "afterPerRun": [
+            345401209.0
+          ]
+        },
+        "Triangles Count:median": {
+          "unit": "Count",
+          "beforeMedian": 2227378.0,
+          "afterMedian": 2227376.0,
+          "delta": -2.0,
+          "deltaPercent": -8.979167434031154e-05,
+          "beforePerRun": [
+            2227378.0
+          ],
+          "afterPerRun": [
+            2227376.0
+          ]
+        },
+        "Triangles Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 2227384.0,
+          "afterMedian": 2227382.0,
+          "delta": -2.0,
+          "deltaPercent": -8.979143245602117e-05,
+          "beforePerRun": [
+            2227384.0
+          ],
+          "afterPerRun": [
+            2227382.0
+          ]
+        },
+        "Triangles Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 2227458.0,
+          "afterMedian": 2227452.0,
+          "delta": -6.0,
+          "deltaPercent": -0.0002693653483043512,
+          "beforePerRun": [
+            2227458.0
+          ],
+          "afterPerRun": [
+            2227452.0
+          ]
+        },
+        "Vertices Count:median": {
+          "unit": "Count",
+          "beforeMedian": 4002178.0,
+          "afterMedian": 4002174.0,
+          "delta": -4.0,
+          "deltaPercent": -9.994557963466377e-05,
+          "beforePerRun": [
+            4002178.0
+          ],
+          "afterPerRun": [
+            4002174.0
+          ]
+        },
+        "Vertices Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 4002190.0,
+          "afterMedian": 4002186.0,
+          "delta": -4.0,
+          "deltaPercent": -9.994527996326497e-05,
+          "beforePerRun": [
+            4002190.0
+          ],
+          "afterPerRun": [
+            4002186.0
+          ]
+        },
+        "Vertices Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 4002401.0,
+          "afterMedian": 4002389.0,
+          "delta": -12.0,
+          "deltaPercent": -0.0002998200330228684,
+          "beforePerRun": [
+            4002401.0
+          ],
+          "afterPerRun": [
+            4002389.0
+          ]
+        }
+      },
+      "counterSamplesByRun": [
+        {
+          "run": 1,
+          "before": {
+            "Main Thread": 20,
+            "Draw Calls Count": 20,
+            "SetPass Calls Count": 20,
+            "Batches Count": 20,
+            "Triangles Count": 20,
+            "Vertices Count": 20,
+            "Shadow Casters Count": 20,
+            "Total Used Memory": 20,
+            "Total Reserved Memory": 20,
+            "Render Textures Bytes": 20,
+            "FrameTiming CPU": 20
+          },
+          "after": {
+            "Main Thread": 20,
+            "Draw Calls Count": 20,
+            "SetPass Calls Count": 20,
+            "Batches Count": 20,
+            "Triangles Count": 20,
+            "Vertices Count": 20,
+            "Shadow Casters Count": 20,
+            "Total Used Memory": 20,
+            "Total Reserved Memory": 20,
+            "Render Textures Bytes": 20,
+            "FrameTiming CPU": 20
+          }
+        }
+      ],
+      "unavailable": [
+        "FrameTiming GPU",
+        "GC Allocated In Frame",
+        "Gfx Used Memory",
+        "Mesh Memory",
+        "Render Thread",
+        "Texture Memory"
+      ],
+      "diagnosticBudget": [
+        {
+          "metric": "Draw Calls Count:median",
+          "delta": -1.0,
+          "limit": 10,
+          "status": "within"
+        },
+        {
+          "metric": "SetPass Calls Count:median",
+          "delta": 0.0,
+          "limit": 10,
+          "status": "within"
+        },
+        {
+          "metric": "Total Used Memory:median",
+          "delta": 2856199.0,
+          "limit": 1048576,
+          "status": "remeasure"
+        },
+        {
+          "metric": "Total Reserved Memory:median",
+          "delta": 4669440.0,
+          "limit": 8388608,
+          "status": "within"
+        },
+        {
+          "metric": "Render Textures Bytes:median",
+          "delta": 0.0,
+          "limit": 0,
+          "status": "within"
+        },
+        {
+          "metric": "medianMs",
+          "delta": -0.995650644493784,
+          "limit": 5,
+          "status": "within"
+        },
+        {
+          "metric": "p90Ms",
+          "delta": 5.821154673695217,
+          "limit": 5,
+          "status": "remeasure"
+        }
+      ]
+    },
+    {
+      "arena": "island",
+      "quality": "potato",
+      "mode": "lobby",
+      "device": [
+        "OpenGLCore",
+        "llvmpipe (LLVM 19.1.7, 256 bits)"
+      ],
+      "samplesPerRun": 20,
+      "runs": 1,
+      "metrics": {
+        "medianMs": {
+          "unit": "Milliseconds",
+          "beforeMedian": 205.29592895507812,
+          "afterMedian": 198.4324188232422,
+          "delta": -6.8635101318359375,
+          "deltaPercent": -3.3432275870106443,
+          "beforePerRun": [
+            205.29592895507812
+          ],
+          "afterPerRun": [
+            198.4324188232422
+          ]
+        },
+        "p90Ms": {
+          "unit": "Milliseconds",
+          "beforeMedian": 233.34622192382812,
+          "afterMedian": 221.403564453125,
+          "delta": -11.942657470703125,
+          "deltaPercent": -5.117999071183421,
+          "beforePerRun": [
+            233.34622192382812
+          ],
+          "afterPerRun": [
+            221.403564453125
+          ]
+        },
+        "p99Ms": {
+          "unit": "Milliseconds",
+          "beforeMedian": 361.65447998046875,
+          "afterMedian": 225.03329467773438,
+          "delta": -136.62118530273438,
+          "deltaPercent": -37.776715861535195,
+          "beforePerRun": [
+            361.65447998046875
+          ],
+          "afterPerRun": [
+            225.03329467773438
+          ]
+        },
+        "Batches Count:median": {
+          "unit": "Count",
+          "beforeMedian": 3251.0,
+          "afterMedian": 3239.0,
+          "delta": -12.0,
+          "deltaPercent": -0.369117194709323,
+          "beforePerRun": [
+            3251.0
+          ],
+          "afterPerRun": [
+            3239.0
+          ]
+        },
+        "Batches Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 3432.0,
+          "afterMedian": 3419.0,
+          "delta": -13.0,
+          "deltaPercent": -0.37878787878787845,
+          "beforePerRun": [
+            3432.0
+          ],
+          "afterPerRun": [
+            3419.0
+          ]
+        },
+        "Batches Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 3463.0,
+          "afterMedian": 3439.0,
+          "delta": -24.0,
+          "deltaPercent": -0.6930407161420682,
+          "beforePerRun": [
+            3463.0
+          ],
+          "afterPerRun": [
+            3439.0
+          ]
+        },
+        "Draw Calls Count:median": {
+          "unit": "Count",
+          "beforeMedian": 3251.0,
+          "afterMedian": 3239.0,
+          "delta": -12.0,
+          "deltaPercent": -0.369117194709323,
+          "beforePerRun": [
+            3251.0
+          ],
+          "afterPerRun": [
+            3239.0
+          ]
+        },
+        "Draw Calls Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 3432.0,
+          "afterMedian": 3419.0,
+          "delta": -13.0,
+          "deltaPercent": -0.37878787878787845,
+          "beforePerRun": [
+            3432.0
+          ],
+          "afterPerRun": [
+            3419.0
+          ]
+        },
+        "Draw Calls Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 3463.0,
+          "afterMedian": 3439.0,
+          "delta": -24.0,
+          "deltaPercent": -0.6930407161420682,
+          "beforePerRun": [
+            3463.0
+          ],
+          "afterPerRun": [
+            3439.0
+          ]
+        },
+        "FrameTiming CPU:median": {
+          "unit": "Milliseconds",
+          "beforeMedian": 215.625163,
+          "afterMedian": 198.810021,
+          "delta": -16.81514199999998,
+          "deltaPercent": -7.798320829559202,
+          "beforePerRun": [
+            215.625163
+          ],
+          "afterPerRun": [
+            198.810021
+          ]
+        },
+        "FrameTiming CPU:p90": {
+          "unit": "Milliseconds",
+          "beforeMedian": 233.345641,
+          "afterMedian": 221.401651,
+          "delta": -11.943990000000014,
+          "deltaPercent": -5.118582866521182,
+          "beforePerRun": [
+            233.345641
+          ],
+          "afterPerRun": [
+            221.401651
+          ]
+        },
+        "FrameTiming CPU:peak": {
+          "unit": "Milliseconds",
+          "beforeMedian": 361.656956,
+          "afterMedian": 225.034147,
+          "delta": -136.622809,
+          "deltaPercent": -37.77690619062778,
+          "beforePerRun": [
+            361.656956
+          ],
+          "afterPerRun": [
+            225.034147
+          ]
+        },
+        "Main Thread:median": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 204274966.0,
+          "afterMedian": 197981279.0,
+          "delta": -6293687.0,
+          "deltaPercent": -3.0809879072504653,
+          "beforePerRun": [
+            204274966.0
+          ],
+          "afterPerRun": [
+            197981279.0
+          ]
+        },
+        "Main Thread:p90": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 233340663.0,
+          "afterMedian": 213446023.0,
+          "delta": -19894640.0,
+          "deltaPercent": -8.526006459491375,
+          "beforePerRun": [
+            233340663.0
+          ],
+          "afterPerRun": [
+            213446023.0
+          ]
+        },
+        "Main Thread:peak": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 361650416.0,
+          "afterMedian": 225030502.0,
+          "delta": -136619914.0,
+          "deltaPercent": -37.77678884240521,
+          "beforePerRun": [
+            361650416.0
+          ],
+          "afterPerRun": [
+            225030502.0
+          ]
+        },
+        "Render Textures Bytes:median": {
+          "unit": "Bytes",
+          "beforeMedian": 7338796.0,
+          "afterMedian": 7338796.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            7338796.0
+          ],
+          "afterPerRun": [
+            7338796.0
+          ]
+        },
+        "Render Textures Bytes:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 7338796.0,
+          "afterMedian": 7338796.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            7338796.0
+          ],
+          "afterPerRun": [
+            7338796.0
+          ]
+        },
+        "Render Textures Bytes:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 7338796.0,
+          "afterMedian": 7338796.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            7338796.0
+          ],
+          "afterPerRun": [
+            7338796.0
+          ]
+        },
+        "SetPass Calls Count:median": {
+          "unit": "Count",
+          "beforeMedian": 81.0,
+          "afterMedian": 86.0,
+          "delta": 5.0,
+          "deltaPercent": 6.172839506172845,
+          "beforePerRun": [
+            81.0
+          ],
+          "afterPerRun": [
+            86.0
+          ]
+        },
+        "SetPass Calls Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 82.0,
+          "afterMedian": 86.0,
+          "delta": 4.0,
+          "deltaPercent": 4.878048780487809,
+          "beforePerRun": [
+            82.0
+          ],
+          "afterPerRun": [
+            86.0
+          ]
+        },
+        "SetPass Calls Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 82.0,
+          "afterMedian": 87.0,
+          "delta": 5.0,
+          "deltaPercent": 6.0975609756097615,
+          "beforePerRun": [
+            82.0
+          ],
+          "afterPerRun": [
+            87.0
+          ]
+        },
+        "Shadow Casters Count:median": {
+          "unit": "Count",
+          "beforeMedian": 696.0,
+          "afterMedian": 696.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            696.0
+          ],
+          "afterPerRun": [
+            696.0
+          ]
+        },
+        "Shadow Casters Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 838.0,
+          "afterMedian": 836.0,
+          "delta": -2.0,
+          "deltaPercent": -0.23866348448687846,
+          "beforePerRun": [
+            838.0
+          ],
+          "afterPerRun": [
+            836.0
+          ]
+        },
+        "Shadow Casters Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 865.0,
+          "afterMedian": 853.0,
+          "delta": -12.0,
+          "deltaPercent": -1.387283236994219,
+          "beforePerRun": [
+            865.0
+          ],
+          "afterPerRun": [
+            853.0
+          ]
+        },
+        "Total Reserved Memory:median": {
+          "unit": "Bytes",
+          "beforeMedian": 460365824.0,
+          "afterMedian": 479690752.0,
+          "delta": 19324928.0,
+          "deltaPercent": 4.1977329750698456,
+          "beforePerRun": [
+            460365824.0
+          ],
+          "afterPerRun": [
+            479690752.0
+          ]
+        },
+        "Total Reserved Memory:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 460365824.0,
+          "afterMedian": 479690752.0,
+          "delta": 19324928.0,
+          "deltaPercent": 4.1977329750698456,
+          "beforePerRun": [
+            460365824.0
+          ],
+          "afterPerRun": [
+            479690752.0
+          ]
+        },
+        "Total Reserved Memory:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 460365824.0,
+          "afterMedian": 479690752.0,
+          "delta": 19324928.0,
+          "deltaPercent": 4.1977329750698456,
+          "beforePerRun": [
+            460365824.0
+          ],
+          "afterPerRun": [
+            479690752.0
+          ]
+        },
+        "Total Used Memory:median": {
+          "unit": "Bytes",
+          "beforeMedian": 337557608.0,
+          "afterMedian": 340601367.0,
+          "delta": 3043759.0,
+          "deltaPercent": 0.9017006069079514,
+          "beforePerRun": [
+            337557608.0
+          ],
+          "afterPerRun": [
+            340601367.0
+          ]
+        },
+        "Total Used Memory:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 338237059.0,
+          "afterMedian": 340732326.0,
+          "delta": 2495267.0,
+          "deltaPercent": 0.7377272636467591,
+          "beforePerRun": [
+            338237059.0
+          ],
+          "afterPerRun": [
+            340732326.0
+          ]
+        },
+        "Total Used Memory:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 338280844.0,
+          "afterMedian": 341902005.0,
+          "delta": 3621161.0,
+          "deltaPercent": 1.070459963733561,
+          "beforePerRun": [
+            338280844.0
+          ],
+          "afterPerRun": [
+            341902005.0
+          ]
+        },
+        "Triangles Count:median": {
+          "unit": "Count",
+          "beforeMedian": 971237.0,
+          "afterMedian": 976455.0,
+          "delta": 5218.0,
+          "deltaPercent": 0.5372530082770721,
+          "beforePerRun": [
+            971237.0
+          ],
+          "afterPerRun": [
+            976455.0
+          ]
+        },
+        "Triangles Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 1037802.0,
+          "afterMedian": 1040883.0,
+          "delta": 3081.0,
+          "deltaPercent": 0.29687743904907027,
+          "beforePerRun": [
+            1037802.0
+          ],
+          "afterPerRun": [
+            1040883.0
+          ]
+        },
+        "Triangles Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 1047420.0,
+          "afterMedian": 1048117.0,
+          "delta": 697.0,
+          "deltaPercent": 0.06654446162952521,
+          "beforePerRun": [
+            1047420.0
+          ],
+          "afterPerRun": [
+            1048117.0
+          ]
+        },
+        "Vertices Count:median": {
+          "unit": "Count",
+          "beforeMedian": 1795095.0,
+          "afterMedian": 1809399.0,
+          "delta": 14304.0,
+          "deltaPercent": 0.7968380503538874,
+          "beforePerRun": [
+            1795095.0
+          ],
+          "afterPerRun": [
+            1809399.0
+          ]
+        },
+        "Vertices Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 1908637.0,
+          "afterMedian": 1916838.0,
+          "delta": 8201.0,
+          "deltaPercent": 0.4296783516195113,
+          "beforePerRun": [
+            1908637.0
+          ],
+          "afterPerRun": [
+            1916838.0
+          ]
+        },
+        "Vertices Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 1926859.0,
+          "afterMedian": 1933450.0,
+          "delta": 6591.0,
+          "deltaPercent": 0.342059278857465,
+          "beforePerRun": [
+            1926859.0
+          ],
+          "afterPerRun": [
+            1933450.0
+          ]
+        }
+      },
+      "counterSamplesByRun": [
+        {
+          "run": 1,
+          "before": {
+            "Main Thread": 20,
+            "Draw Calls Count": 20,
+            "SetPass Calls Count": 20,
+            "Batches Count": 20,
+            "Triangles Count": 20,
+            "Vertices Count": 20,
+            "Shadow Casters Count": 20,
+            "Total Used Memory": 20,
+            "Total Reserved Memory": 20,
+            "Render Textures Bytes": 20,
+            "FrameTiming CPU": 20
+          },
+          "after": {
+            "Main Thread": 20,
+            "Draw Calls Count": 20,
+            "SetPass Calls Count": 20,
+            "Batches Count": 20,
+            "Triangles Count": 20,
+            "Vertices Count": 20,
+            "Shadow Casters Count": 20,
+            "Total Used Memory": 20,
+            "Total Reserved Memory": 20,
+            "Render Textures Bytes": 20,
+            "FrameTiming CPU": 20
+          }
+        }
+      ],
+      "unavailable": [
+        "FrameTiming GPU",
+        "GC Allocated In Frame",
+        "Gfx Used Memory",
+        "Mesh Memory",
+        "Render Thread",
+        "Texture Memory"
+      ],
+      "diagnosticBudget": [
+        {
+          "metric": "Draw Calls Count:median",
+          "delta": -12.0,
+          "limit": 20,
+          "status": "within"
+        },
+        {
+          "metric": "SetPass Calls Count:median",
+          "delta": 5.0,
+          "limit": 12,
+          "status": "within"
+        },
+        {
+          "metric": "Total Used Memory:median",
+          "delta": 3043759.0,
+          "limit": 4194304,
+          "status": "within"
+        },
+        {
+          "metric": "Total Reserved Memory:median",
+          "delta": 19324928.0,
+          "limit": 8388608,
+          "status": "remeasure"
+        },
+        {
+          "metric": "Render Textures Bytes:median",
+          "delta": 0.0,
+          "limit": 0,
+          "status": "within"
+        },
+        {
+          "metric": "medianMs",
+          "delta": -3.3432275870106443,
+          "limit": 10,
+          "status": "within"
+        },
+        {
+          "metric": "p90Ms",
+          "delta": -5.117999071183421,
+          "limit": 10,
+          "status": "within"
+        }
+      ]
+    },
+    {
+      "arena": "island",
+      "quality": "potato",
+      "mode": "combat",
+      "device": [
+        "OpenGLCore",
+        "llvmpipe (LLVM 19.1.7, 256 bits)"
+      ],
+      "samplesPerRun": 20,
+      "runs": 1,
+      "metrics": {
+        "medianMs": {
+          "unit": "Milliseconds",
+          "beforeMedian": 170.04190063476562,
+          "afterMedian": 190.46075439453125,
+          "delta": 20.418853759765625,
+          "deltaPercent": 12.008130751033796,
+          "beforePerRun": [
+            170.04190063476562
+          ],
+          "afterPerRun": [
+            190.46075439453125
+          ]
+        },
+        "p90Ms": {
+          "unit": "Milliseconds",
+          "beforeMedian": 185.8348388671875,
+          "afterMedian": 254.07460021972656,
+          "delta": 68.23976135253906,
+          "deltaPercent": 36.72065031966836,
+          "beforePerRun": [
+            185.8348388671875
+          ],
+          "afterPerRun": [
+            254.07460021972656
+          ]
+        },
+        "p99Ms": {
+          "unit": "Milliseconds",
+          "beforeMedian": 207.96633911132812,
+          "afterMedian": 369.135498046875,
+          "delta": 161.16915893554688,
+          "deltaPercent": 77.4977141128931,
+          "beforePerRun": [
+            207.96633911132812
+          ],
+          "afterPerRun": [
+            369.135498046875
+          ]
+        },
+        "Batches Count:median": {
+          "unit": "Count",
+          "beforeMedian": 3086.0,
+          "afterMedian": 3085.0,
+          "delta": -1.0,
+          "deltaPercent": -0.03240440699935343,
+          "beforePerRun": [
+            3086.0
+          ],
+          "afterPerRun": [
+            3085.0
+          ]
+        },
+        "Batches Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 3086.0,
+          "afterMedian": 3085.0,
+          "delta": -1.0,
+          "deltaPercent": -0.03240440699935343,
+          "beforePerRun": [
+            3086.0
+          ],
+          "afterPerRun": [
+            3085.0
+          ]
+        },
+        "Batches Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 3087.0,
+          "afterMedian": 3086.0,
+          "delta": -1.0,
+          "deltaPercent": -0.032393909944927746,
+          "beforePerRun": [
+            3087.0
+          ],
+          "afterPerRun": [
+            3086.0
+          ]
+        },
+        "Draw Calls Count:median": {
+          "unit": "Count",
+          "beforeMedian": 3086.0,
+          "afterMedian": 3085.0,
+          "delta": -1.0,
+          "deltaPercent": -0.03240440699935343,
+          "beforePerRun": [
+            3086.0
+          ],
+          "afterPerRun": [
+            3085.0
+          ]
+        },
+        "Draw Calls Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 3086.0,
+          "afterMedian": 3085.0,
+          "delta": -1.0,
+          "deltaPercent": -0.03240440699935343,
+          "beforePerRun": [
+            3086.0
+          ],
+          "afterPerRun": [
+            3085.0
+          ]
+        },
+        "Draw Calls Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 3087.0,
+          "afterMedian": 3086.0,
+          "delta": -1.0,
+          "deltaPercent": -0.032393909944927746,
+          "beforePerRun": [
+            3087.0
+          ],
+          "afterPerRun": [
+            3086.0
+          ]
+        },
+        "FrameTiming CPU:median": {
+          "unit": "Milliseconds",
+          "beforeMedian": 167.629955,
+          "afterMedian": 187.22444,
+          "delta": 19.59448499999999,
+          "deltaPercent": 11.689130979006702,
+          "beforePerRun": [
+            167.629955
+          ],
+          "afterPerRun": [
+            187.22444
+          ]
+        },
+        "FrameTiming CPU:p90": {
+          "unit": "Milliseconds",
+          "beforeMedian": 187.36873,
+          "afterMedian": 254.079849,
+          "delta": 66.711119,
+          "deltaPercent": 35.604190197585275,
+          "beforePerRun": [
+            187.36873
+          ],
+          "afterPerRun": [
+            254.079849
+          ]
+        },
+        "FrameTiming CPU:peak": {
+          "unit": "Milliseconds",
+          "beforeMedian": 231.500777,
+          "afterMedian": 369.135435,
+          "delta": 137.63465799999997,
+          "deltaPercent": 59.45321643564072,
+          "beforePerRun": [
+            231.500777
+          ],
+          "afterPerRun": [
+            369.135435
+          ]
+        },
+        "Main Thread:median": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 170035608.0,
+          "afterMedian": 190456906.0,
+          "delta": 20421298.0,
+          "deltaPercent": 12.010012632177602,
+          "beforePerRun": [
+            170035608.0
+          ],
+          "afterPerRun": [
+            190456906.0
+          ]
+        },
+        "Main Thread:p90": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 185829492.0,
+          "afterMedian": 254071868.0,
+          "delta": 68242376.0,
+          "deltaPercent": 36.723113896259264,
+          "beforePerRun": [
+            185829492.0
+          ],
+          "afterPerRun": [
+            254071868.0
+          ]
+        },
+        "Main Thread:peak": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 207960412.0,
+          "afterMedian": 369130127.0,
+          "delta": 161169715.0,
+          "deltaPercent": 77.50019027659938,
+          "beforePerRun": [
+            207960412.0
+          ],
+          "afterPerRun": [
+            369130127.0
+          ]
+        },
+        "Render Textures Bytes:median": {
+          "unit": "Bytes",
+          "beforeMedian": 7338796.0,
+          "afterMedian": 7338796.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            7338796.0
+          ],
+          "afterPerRun": [
+            7338796.0
+          ]
+        },
+        "Render Textures Bytes:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 7338796.0,
+          "afterMedian": 7338796.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            7338796.0
+          ],
+          "afterPerRun": [
+            7338796.0
+          ]
+        },
+        "Render Textures Bytes:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 7338796.0,
+          "afterMedian": 7338796.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            7338796.0
+          ],
+          "afterPerRun": [
+            7338796.0
+          ]
+        },
+        "SetPass Calls Count:median": {
+          "unit": "Count",
+          "beforeMedian": 126.0,
+          "afterMedian": 126.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            126.0
+          ],
+          "afterPerRun": [
+            126.0
+          ]
+        },
+        "SetPass Calls Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 126.0,
+          "afterMedian": 126.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            126.0
+          ],
+          "afterPerRun": [
+            126.0
+          ]
+        },
+        "SetPass Calls Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 126.0,
+          "afterMedian": 126.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            126.0
+          ],
+          "afterPerRun": [
+            126.0
+          ]
+        },
+        "Shadow Casters Count:median": {
+          "unit": "Count",
+          "beforeMedian": 614.0,
+          "afterMedian": 614.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            614.0
+          ],
+          "afterPerRun": [
+            614.0
+          ]
+        },
+        "Shadow Casters Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 614.0,
+          "afterMedian": 614.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            614.0
+          ],
+          "afterPerRun": [
+            614.0
+          ]
+        },
+        "Shadow Casters Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 615.0,
+          "afterMedian": 615.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            615.0
+          ],
+          "afterPerRun": [
+            615.0
+          ]
+        },
+        "Total Reserved Memory:median": {
+          "unit": "Bytes",
+          "beforeMedian": 461406208.0,
+          "afterMedian": 483885056.0,
+          "delta": 22478848.0,
+          "deltaPercent": 4.871813081457277,
+          "beforePerRun": [
+            461406208.0
+          ],
+          "afterPerRun": [
+            483885056.0
+          ]
+        },
+        "Total Reserved Memory:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 461406208.0,
+          "afterMedian": 483885056.0,
+          "delta": 22478848.0,
+          "deltaPercent": 4.871813081457277,
+          "beforePerRun": [
+            461406208.0
+          ],
+          "afterPerRun": [
+            483885056.0
+          ]
+        },
+        "Total Reserved Memory:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 461406208.0,
+          "afterMedian": 483885056.0,
+          "delta": 22478848.0,
+          "deltaPercent": 4.871813081457277,
+          "beforePerRun": [
+            461406208.0
+          ],
+          "afterPerRun": [
+            483885056.0
+          ]
+        },
+        "Total Used Memory:median": {
+          "unit": "Bytes",
+          "beforeMedian": 339373155.0,
+          "afterMedian": 342225809.0,
+          "delta": 2852654.0,
+          "deltaPercent": 0.8405656010122442,
+          "beforePerRun": [
+            339373155.0
+          ],
+          "afterPerRun": [
+            342225809.0
+          ]
+        },
+        "Total Used Memory:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 340225260.0,
+          "afterMedian": 342242889.0,
+          "delta": 2017629.0,
+          "deltaPercent": 0.5930273960258026,
+          "beforePerRun": [
+            340225260.0
+          ],
+          "afterPerRun": [
+            342242889.0
+          ]
+        },
+        "Total Used Memory:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 340500748.0,
+          "afterMedian": 343277427.0,
+          "delta": 2776679.0,
+          "deltaPercent": 0.8154692805550035,
+          "beforePerRun": [
+            340500748.0
+          ],
+          "afterPerRun": [
+            343277427.0
+          ]
+        },
+        "Triangles Count:median": {
+          "unit": "Count",
+          "beforeMedian": 1017652.0,
+          "afterMedian": 1017654.0,
+          "delta": 2.0,
+          "deltaPercent": 0.00019653083764836765,
+          "beforePerRun": [
+            1017652.0
+          ],
+          "afterPerRun": [
+            1017654.0
+          ]
+        },
+        "Triangles Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 1017654.0,
+          "afterMedian": 1017656.0,
+          "delta": 2.0,
+          "deltaPercent": 0.00019653045140177738,
+          "beforePerRun": [
+            1017654.0
+          ],
+          "afterPerRun": [
+            1017656.0
+          ]
+        },
+        "Triangles Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 1017730.0,
+          "afterMedian": 1017730.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            1017730.0
+          ],
+          "afterPerRun": [
+            1017730.0
+          ]
+        },
+        "Vertices Count:median": {
+          "unit": "Count",
+          "beforeMedian": 1827612.0,
+          "afterMedian": 1827616.0,
+          "delta": 4.0,
+          "deltaPercent": 0.00021886483563271497,
+          "beforePerRun": [
+            1827612.0
+          ],
+          "afterPerRun": [
+            1827616.0
+          ]
+        },
+        "Vertices Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 1827616.0,
+          "afterMedian": 1827620.0,
+          "delta": 4.0,
+          "deltaPercent": 0.00021886435661588877,
+          "beforePerRun": [
+            1827616.0
+          ],
+          "afterPerRun": [
+            1827620.0
+          ]
+        },
+        "Vertices Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 1827831.0,
+          "afterMedian": 1827831.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            1827831.0
+          ],
+          "afterPerRun": [
+            1827831.0
+          ]
+        }
+      },
+      "counterSamplesByRun": [
+        {
+          "run": 1,
+          "before": {
+            "Main Thread": 20,
+            "Draw Calls Count": 20,
+            "SetPass Calls Count": 20,
+            "Batches Count": 20,
+            "Triangles Count": 20,
+            "Vertices Count": 20,
+            "Shadow Casters Count": 20,
+            "Total Used Memory": 20,
+            "Total Reserved Memory": 20,
+            "Render Textures Bytes": 20,
+            "FrameTiming CPU": 20
+          },
+          "after": {
+            "Main Thread": 20,
+            "Draw Calls Count": 20,
+            "SetPass Calls Count": 20,
+            "Batches Count": 20,
+            "Triangles Count": 20,
+            "Vertices Count": 20,
+            "Shadow Casters Count": 20,
+            "Total Used Memory": 20,
+            "Total Reserved Memory": 20,
+            "Render Textures Bytes": 20,
+            "FrameTiming CPU": 20
+          }
+        }
+      ],
+      "unavailable": [
+        "FrameTiming GPU",
+        "GC Allocated In Frame",
+        "Gfx Used Memory",
+        "Mesh Memory",
+        "Render Thread",
+        "Texture Memory"
+      ],
+      "diagnosticBudget": [
+        {
+          "metric": "Draw Calls Count:median",
+          "delta": -1.0,
+          "limit": 10,
+          "status": "within"
+        },
+        {
+          "metric": "SetPass Calls Count:median",
+          "delta": 0.0,
+          "limit": 10,
+          "status": "within"
+        },
+        {
+          "metric": "Total Used Memory:median",
+          "delta": 2852654.0,
+          "limit": 1048576,
+          "status": "remeasure"
+        },
+        {
+          "metric": "Total Reserved Memory:median",
+          "delta": 22478848.0,
+          "limit": 8388608,
+          "status": "remeasure"
+        },
+        {
+          "metric": "Render Textures Bytes:median",
+          "delta": 0.0,
+          "limit": 0,
+          "status": "within"
+        },
+        {
+          "metric": "medianMs",
+          "delta": 12.008130751033796,
+          "limit": 5,
+          "status": "remeasure"
+        },
+        {
+          "metric": "p90Ms",
+          "delta": 36.72065031966836,
+          "limit": 5,
+          "status": "remeasure"
+        }
+      ]
+    },
+    {
+      "arena": "sky",
+      "quality": "high",
+      "mode": "lobby",
+      "device": [
+        "OpenGLCore",
+        "llvmpipe (LLVM 19.1.7, 256 bits)"
+      ],
+      "samplesPerRun": 20,
+      "runs": 1,
+      "metrics": {
+        "medianMs": {
+          "unit": "Milliseconds",
+          "beforeMedian": 267.88519287109375,
+          "afterMedian": 291.5723571777344,
+          "delta": 23.687164306640625,
+          "deltaPercent": 8.842282043576354,
+          "beforePerRun": [
+            267.88519287109375
+          ],
+          "afterPerRun": [
+            291.5723571777344
+          ]
+        },
+        "p90Ms": {
+          "unit": "Milliseconds",
+          "beforeMedian": 286.2076416015625,
+          "afterMedian": 305.2527770996094,
+          "delta": 19.045135498046875,
+          "deltaPercent": 6.654307128724435,
+          "beforePerRun": [
+            286.2076416015625
+          ],
+          "afterPerRun": [
+            305.2527770996094
+          ]
+        },
+        "p99Ms": {
+          "unit": "Milliseconds",
+          "beforeMedian": 307.554931640625,
+          "afterMedian": 340.49810791015625,
+          "delta": 32.94317626953125,
+          "deltaPercent": 10.711314591445099,
+          "beforePerRun": [
+            307.554931640625
+          ],
+          "afterPerRun": [
+            340.49810791015625
+          ]
+        },
+        "Batches Count:median": {
+          "unit": "Count",
+          "beforeMedian": 4916.0,
+          "afterMedian": 4910.0,
+          "delta": -6.0,
+          "deltaPercent": -0.12205044751830707,
+          "beforePerRun": [
+            4916.0
+          ],
+          "afterPerRun": [
+            4910.0
+          ]
+        },
+        "Batches Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 4963.0,
+          "afterMedian": 4965.0,
+          "delta": 2.0,
+          "deltaPercent": 0.04029820672979412,
+          "beforePerRun": [
+            4963.0
+          ],
+          "afterPerRun": [
+            4965.0
+          ]
+        },
+        "Batches Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 4978.0,
+          "afterMedian": 4969.0,
+          "delta": -9.0,
+          "deltaPercent": -0.18079550020088098,
+          "beforePerRun": [
+            4978.0
+          ],
+          "afterPerRun": [
+            4969.0
+          ]
+        },
+        "Draw Calls Count:median": {
+          "unit": "Count",
+          "beforeMedian": 4918.0,
+          "afterMedian": 4912.0,
+          "delta": -6.0,
+          "deltaPercent": -0.12200081333875179,
+          "beforePerRun": [
+            4918.0
+          ],
+          "afterPerRun": [
+            4912.0
+          ]
+        },
+        "Draw Calls Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 4965.0,
+          "afterMedian": 4967.0,
+          "delta": 2.0,
+          "deltaPercent": 0.04028197381671372,
+          "beforePerRun": [
+            4965.0
+          ],
+          "afterPerRun": [
+            4967.0
+          ]
+        },
+        "Draw Calls Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 4980.0,
+          "afterMedian": 4971.0,
+          "delta": -9.0,
+          "deltaPercent": -0.1807228915662651,
+          "beforePerRun": [
+            4980.0
+          ],
+          "afterPerRun": [
+            4971.0
+          ]
+        },
+        "FrameTiming CPU:median": {
+          "unit": "Milliseconds",
+          "beforeMedian": 266.704751,
+          "afterMedian": 288.847384,
+          "delta": 22.14263299999999,
+          "deltaPercent": 8.302301671408907,
+          "beforePerRun": [
+            266.704751
+          ],
+          "afterPerRun": [
+            288.847384
+          ]
+        },
+        "FrameTiming CPU:p90": {
+          "unit": "Milliseconds",
+          "beforeMedian": 286.207668,
+          "afterMedian": 305.252761,
+          "delta": 19.04509300000001,
+          "deltaPercent": 6.654291666287571,
+          "beforePerRun": [
+            286.207668
+          ],
+          "afterPerRun": [
+            305.252761
+          ]
+        },
+        "FrameTiming CPU:peak": {
+          "unit": "Milliseconds",
+          "beforeMedian": 307.554117,
+          "afterMedian": 340.497099,
+          "delta": 32.94298199999997,
+          "deltaPercent": 10.71127979730473,
+          "beforePerRun": [
+            307.554117
+          ],
+          "afterPerRun": [
+            340.497099
+          ]
+        },
+        "Main Thread:median": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 267879137.0,
+          "afterMedian": 289992281.0,
+          "delta": 22113144.0,
+          "deltaPercent": 8.254895938387307,
+          "beforePerRun": [
+            267879137.0
+          ],
+          "afterPerRun": [
+            289992281.0
+          ]
+        },
+        "Main Thread:p90": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 286203833.0,
+          "afterMedian": 304395601.0,
+          "delta": 18191768.0,
+          "deltaPercent": 6.356227940525172,
+          "beforePerRun": [
+            286203833.0
+          ],
+          "afterPerRun": [
+            304395601.0
+          ]
+        },
+        "Main Thread:peak": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 307547929.0,
+          "afterMedian": 340492392.0,
+          "delta": 32944463.0,
+          "deltaPercent": 10.711976863937856,
+          "beforePerRun": [
+            307547929.0
+          ],
+          "afterPerRun": [
+            340492392.0
+          ]
+        },
+        "Render Textures Bytes:median": {
+          "unit": "Bytes",
+          "beforeMedian": 32191844.0,
+          "afterMedian": 34265444.0,
+          "delta": 2073600.0,
+          "deltaPercent": 6.441383103123877,
+          "beforePerRun": [
+            32191844.0
+          ],
+          "afterPerRun": [
+            34265444.0
+          ]
+        },
+        "Render Textures Bytes:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 32191844.0,
+          "afterMedian": 34265444.0,
+          "delta": 2073600.0,
+          "deltaPercent": 6.441383103123877,
+          "beforePerRun": [
+            32191844.0
+          ],
+          "afterPerRun": [
+            34265444.0
+          ]
+        },
+        "Render Textures Bytes:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 32191844.0,
+          "afterMedian": 34265444.0,
+          "delta": 2073600.0,
+          "deltaPercent": 6.441383103123877,
+          "beforePerRun": [
+            32191844.0
+          ],
+          "afterPerRun": [
+            34265444.0
+          ]
+        },
+        "SetPass Calls Count:median": {
+          "unit": "Count",
+          "beforeMedian": 102.0,
+          "afterMedian": 107.0,
+          "delta": 5.0,
+          "deltaPercent": 4.90196078431373,
+          "beforePerRun": [
+            102.0
+          ],
+          "afterPerRun": [
+            107.0
+          ]
+        },
+        "SetPass Calls Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 104.0,
+          "afterMedian": 107.0,
+          "delta": 3.0,
+          "deltaPercent": 2.8846153846153744,
+          "beforePerRun": [
+            104.0
+          ],
+          "afterPerRun": [
+            107.0
+          ]
+        },
+        "SetPass Calls Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 104.0,
+          "afterMedian": 109.0,
+          "delta": 5.0,
+          "deltaPercent": 4.807692307692313,
+          "beforePerRun": [
+            104.0
+          ],
+          "afterPerRun": [
+            109.0
+          ]
+        },
+        "Shadow Casters Count:median": {
+          "unit": "Count",
+          "beforeMedian": 1081.0,
+          "afterMedian": 1081.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            1081.0
+          ],
+          "afterPerRun": [
+            1081.0
+          ]
+        },
+        "Shadow Casters Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 1119.0,
+          "afterMedian": 1119.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            1119.0
+          ],
+          "afterPerRun": [
+            1119.0
+          ]
+        },
+        "Shadow Casters Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 1123.0,
+          "afterMedian": 1123.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            1123.0
+          ],
+          "afterPerRun": [
+            1123.0
+          ]
+        },
+        "Total Reserved Memory:median": {
+          "unit": "Bytes",
+          "beforeMedian": 465600512.0,
+          "afterMedian": 463933440.0,
+          "delta": -1667072.0,
+          "deltaPercent": -0.35804771623618725,
+          "beforePerRun": [
+            465600512.0
+          ],
+          "afterPerRun": [
+            463933440.0
+          ]
+        },
+        "Total Reserved Memory:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 465600512.0,
+          "afterMedian": 463933440.0,
+          "delta": -1667072.0,
+          "deltaPercent": -0.35804771623618725,
+          "beforePerRun": [
+            465600512.0
+          ],
+          "afterPerRun": [
+            463933440.0
+          ]
+        },
+        "Total Reserved Memory:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 465600512.0,
+          "afterMedian": 463933440.0,
+          "delta": -1667072.0,
+          "deltaPercent": -0.35804771623618725,
+          "beforePerRun": [
+            465600512.0
+          ],
+          "afterPerRun": [
+            463933440.0
+          ]
+        },
+        "Total Used Memory:median": {
+          "unit": "Bytes",
+          "beforeMedian": 330635469.0,
+          "afterMedian": 333789708.0,
+          "delta": 3154239.0,
+          "deltaPercent": 0.9539929305043771,
+          "beforePerRun": [
+            330635469.0
+          ],
+          "afterPerRun": [
+            333789708.0
+          ]
+        },
+        "Total Used Memory:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 331239019.0,
+          "afterMedian": 334637907.0,
+          "delta": 3398888.0,
+          "deltaPercent": 1.0261134120796322,
+          "beforePerRun": [
+            331239019.0
+          ],
+          "afterPerRun": [
+            334637907.0
+          ]
+        },
+        "Total Used Memory:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 331459827.0,
+          "afterMedian": 334687983.0,
+          "delta": 3228156.0,
+          "deltaPercent": 0.9739207400238037,
+          "beforePerRun": [
+            331459827.0
+          ],
+          "afterPerRun": [
+            334687983.0
+          ]
+        },
+        "Triangles Count:median": {
+          "unit": "Count",
+          "beforeMedian": 1090603.0,
+          "afterMedian": 1096925.0,
+          "delta": 6322.0,
+          "deltaPercent": 0.5796793150211421,
+          "beforePerRun": [
+            1090603.0
+          ],
+          "afterPerRun": [
+            1096925.0
+          ]
+        },
+        "Triangles Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 1112320.0,
+          "afterMedian": 1117453.0,
+          "delta": 5133.0,
+          "deltaPercent": 0.46146792289989413,
+          "beforePerRun": [
+            1112320.0
+          ],
+          "afterPerRun": [
+            1117453.0
+          ]
+        },
+        "Triangles Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 1116322.0,
+          "afterMedian": 1122322.0,
+          "delta": 6000.0,
+          "deltaPercent": 0.5374793294407931,
+          "beforePerRun": [
+            1116322.0
+          ],
+          "afterPerRun": [
+            1122322.0
+          ]
+        },
+        "Vertices Count:median": {
+          "unit": "Count",
+          "beforeMedian": 1981923.0,
+          "afterMedian": 1999802.0,
+          "delta": 17879.0,
+          "deltaPercent": 0.902103663966769,
+          "beforePerRun": [
+            1981923.0
+          ],
+          "afterPerRun": [
+            1999802.0
+          ]
+        },
+        "Vertices Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 2012440.0,
+          "afterMedian": 2026643.0,
+          "delta": 14203.0,
+          "deltaPercent": 0.7057601717318285,
+          "beforePerRun": [
+            2012440.0
+          ],
+          "afterPerRun": [
+            2026643.0
+          ]
+        },
+        "Vertices Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 2017965.0,
+          "afterMedian": 2033704.0,
+          "delta": 15739.0,
+          "deltaPercent": 0.779944151657741,
+          "beforePerRun": [
+            2017965.0
+          ],
+          "afterPerRun": [
+            2033704.0
+          ]
+        }
+      },
+      "counterSamplesByRun": [
+        {
+          "run": 1,
+          "before": {
+            "Main Thread": 20,
+            "Draw Calls Count": 20,
+            "SetPass Calls Count": 20,
+            "Batches Count": 20,
+            "Triangles Count": 20,
+            "Vertices Count": 20,
+            "Shadow Casters Count": 20,
+            "Total Used Memory": 20,
+            "Total Reserved Memory": 20,
+            "Render Textures Bytes": 20,
+            "FrameTiming CPU": 20
+          },
+          "after": {
+            "Main Thread": 20,
+            "Draw Calls Count": 20,
+            "SetPass Calls Count": 20,
+            "Batches Count": 20,
+            "Triangles Count": 20,
+            "Vertices Count": 20,
+            "Shadow Casters Count": 20,
+            "Total Used Memory": 20,
+            "Total Reserved Memory": 20,
+            "Render Textures Bytes": 20,
+            "FrameTiming CPU": 20
+          }
+        }
+      ],
+      "unavailable": [
+        "FrameTiming GPU",
+        "GC Allocated In Frame",
+        "Gfx Used Memory",
+        "Mesh Memory",
+        "Render Thread",
+        "Texture Memory"
+      ],
+      "diagnosticBudget": [
+        {
+          "metric": "Draw Calls Count:median",
+          "delta": -6.0,
+          "limit": 20,
+          "status": "within"
+        },
+        {
+          "metric": "SetPass Calls Count:median",
+          "delta": 5.0,
+          "limit": 12,
+          "status": "within"
+        },
+        {
+          "metric": "Total Used Memory:median",
+          "delta": 3154239.0,
+          "limit": 4194304,
+          "status": "within"
+        },
+        {
+          "metric": "Total Reserved Memory:median",
+          "delta": -1667072.0,
+          "limit": 8388608,
+          "status": "within"
+        },
+        {
+          "metric": "Render Textures Bytes:median",
+          "delta": 2073600.0,
+          "limit": 0,
+          "status": "remeasure"
+        },
+        {
+          "metric": "medianMs",
+          "delta": 8.842282043576354,
+          "limit": 10,
+          "status": "within"
+        },
+        {
+          "metric": "p90Ms",
+          "delta": 6.654307128724435,
+          "limit": 10,
+          "status": "within"
+        }
+      ]
+    },
+    {
+      "arena": "sky",
+      "quality": "high",
+      "mode": "combat",
+      "device": [
+        "OpenGLCore",
+        "llvmpipe (LLVM 19.1.7, 256 bits)"
+      ],
+      "samplesPerRun": 20,
+      "runs": 1,
+      "metrics": {
+        "medianMs": {
+          "unit": "Milliseconds",
+          "beforeMedian": 258.2829284667969,
+          "afterMedian": 263.89520263671875,
+          "delta": 5.612274169921875,
+          "deltaPercent": 2.1729171971361483,
+          "beforePerRun": [
+            258.2829284667969
+          ],
+          "afterPerRun": [
+            263.89520263671875
+          ]
+        },
+        "p90Ms": {
+          "unit": "Milliseconds",
+          "beforeMedian": 270.7667541503906,
+          "afterMedian": 298.23468017578125,
+          "delta": 27.467926025390625,
+          "deltaPercent": 10.144497285709697,
+          "beforePerRun": [
+            270.7667541503906
+          ],
+          "afterPerRun": [
+            298.23468017578125
+          ]
+        },
+        "p99Ms": {
+          "unit": "Milliseconds",
+          "beforeMedian": 278.4155578613281,
+          "afterMedian": 354.7304992675781,
+          "delta": 76.31494140625,
+          "deltaPercent": 27.41044429861228,
+          "beforePerRun": [
+            278.4155578613281
+          ],
+          "afterPerRun": [
+            354.7304992675781
+          ]
+        },
+        "Batches Count:median": {
+          "unit": "Count",
+          "beforeMedian": 5184.0,
+          "afterMedian": 5183.0,
+          "delta": -1.0,
+          "deltaPercent": -0.019290123456794372,
+          "beforePerRun": [
+            5184.0
+          ],
+          "afterPerRun": [
+            5183.0
+          ]
+        },
+        "Batches Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 5185.0,
+          "afterMedian": 5183.0,
+          "delta": -2.0,
+          "deltaPercent": -0.038572806171643936,
+          "beforePerRun": [
+            5185.0
+          ],
+          "afterPerRun": [
+            5183.0
+          ]
+        },
+        "Batches Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 10368.0,
+          "afterMedian": 5184.0,
+          "delta": -5184.0,
+          "deltaPercent": -50.0,
+          "beforePerRun": [
+            10368.0
+          ],
+          "afterPerRun": [
+            5184.0
+          ]
+        },
+        "Draw Calls Count:median": {
+          "unit": "Count",
+          "beforeMedian": 5186.0,
+          "afterMedian": 5185.0,
+          "delta": -1.0,
+          "deltaPercent": -0.019282684149635188,
+          "beforePerRun": [
+            5186.0
+          ],
+          "afterPerRun": [
+            5185.0
+          ]
+        },
+        "Draw Calls Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 5187.0,
+          "afterMedian": 5185.0,
+          "delta": -2.0,
+          "deltaPercent": -0.03855793329478052,
+          "beforePerRun": [
+            5187.0
+          ],
+          "afterPerRun": [
+            5185.0
+          ]
+        },
+        "Draw Calls Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 10372.0,
+          "afterMedian": 5186.0,
+          "delta": -5186.0,
+          "deltaPercent": -50.0,
+          "beforePerRun": [
+            10372.0
+          ],
+          "afterPerRun": [
+            5186.0
+          ]
+        },
+        "FrameTiming CPU:median": {
+          "unit": "Milliseconds",
+          "beforeMedian": 258.285132,
+          "afterMedian": 263.894934,
+          "delta": 5.609802000000002,
+          "deltaPercent": 2.171941511523001,
+          "beforePerRun": [
+            258.285132
+          ],
+          "afterPerRun": [
+            263.894934
+          ]
+        },
+        "FrameTiming CPU:p90": {
+          "unit": "Milliseconds",
+          "beforeMedian": 270.767095,
+          "afterMedian": 298.233424,
+          "delta": 27.46632900000003,
+          "deltaPercent": 10.143894700351241,
+          "beforePerRun": [
+            270.767095
+          ],
+          "afterPerRun": [
+            298.233424
+          ]
+        },
+        "FrameTiming CPU:peak": {
+          "unit": "Milliseconds",
+          "beforeMedian": 278.416394,
+          "afterMedian": 321.886224,
+          "delta": 43.46983,
+          "deltaPercent": 15.613243665529275,
+          "beforePerRun": [
+            278.416394
+          ],
+          "afterPerRun": [
+            321.886224
+          ]
+        },
+        "Main Thread:median": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 258279493.0,
+          "afterMedian": 263891498.0,
+          "delta": 5612005.0,
+          "deltaPercent": 2.1728418833468988,
+          "beforePerRun": [
+            258279493.0
+          ],
+          "afterPerRun": [
+            263891498.0
+          ]
+        },
+        "Main Thread:p90": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 270760776.0,
+          "afterMedian": 298230781.0,
+          "delta": 27470005.0,
+          "deltaPercent": 10.145489094033323,
+          "beforePerRun": [
+            270760776.0
+          ],
+          "afterPerRun": [
+            298230781.0
+          ]
+        },
+        "Main Thread:peak": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 278410656.0,
+          "afterMedian": 354725826.0,
+          "delta": 76315170.0,
+          "deltaPercent": 27.41100900965514,
+          "beforePerRun": [
+            278410656.0
+          ],
+          "afterPerRun": [
+            354725826.0
+          ]
+        },
+        "Render Textures Bytes:median": {
+          "unit": "Bytes",
+          "beforeMedian": 34265444.0,
+          "afterMedian": 34265444.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            34265444.0
+          ],
+          "afterPerRun": [
+            34265444.0
+          ]
+        },
+        "Render Textures Bytes:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 34265444.0,
+          "afterMedian": 34265444.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            34265444.0
+          ],
+          "afterPerRun": [
+            34265444.0
+          ]
+        },
+        "Render Textures Bytes:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 34265444.0,
+          "afterMedian": 34265444.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            34265444.0
+          ],
+          "afterPerRun": [
+            34265444.0
+          ]
+        },
+        "SetPass Calls Count:median": {
+          "unit": "Count",
+          "beforeMedian": 166.0,
+          "afterMedian": 166.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            166.0
+          ],
+          "afterPerRun": [
+            166.0
+          ]
+        },
+        "SetPass Calls Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 167.0,
+          "afterMedian": 167.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            167.0
+          ],
+          "afterPerRun": [
+            167.0
+          ]
+        },
+        "SetPass Calls Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 332.0,
+          "afterMedian": 167.0,
+          "delta": -165.0,
+          "deltaPercent": -49.69879518072289,
+          "beforePerRun": [
+            332.0
+          ],
+          "afterPerRun": [
+            167.0
+          ]
+        },
+        "Shadow Casters Count:median": {
+          "unit": "Count",
+          "beforeMedian": 1194.0,
+          "afterMedian": 1194.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            1194.0
+          ],
+          "afterPerRun": [
+            1194.0
+          ]
+        },
+        "Shadow Casters Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 1195.0,
+          "afterMedian": 1194.0,
+          "delta": -1.0,
+          "deltaPercent": -0.08368200836820217,
+          "beforePerRun": [
+            1195.0
+          ],
+          "afterPerRun": [
+            1194.0
+          ]
+        },
+        "Shadow Casters Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 2388.0,
+          "afterMedian": 1195.0,
+          "delta": -1193.0,
+          "deltaPercent": -49.958123953098834,
+          "beforePerRun": [
+            2388.0
+          ],
+          "afterPerRun": [
+            1195.0
+          ]
+        },
+        "Total Reserved Memory:median": {
+          "unit": "Bytes",
+          "beforeMedian": 464551936.0,
+          "afterMedian": 463962112.0,
+          "delta": -589824.0,
+          "deltaPercent": -0.12696621288001975,
+          "beforePerRun": [
+            464551936.0
+          ],
+          "afterPerRun": [
+            463962112.0
+          ]
+        },
+        "Total Reserved Memory:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 464551936.0,
+          "afterMedian": 463962112.0,
+          "delta": -589824.0,
+          "deltaPercent": -0.12696621288001975,
+          "beforePerRun": [
+            464551936.0
+          ],
+          "afterPerRun": [
+            463962112.0
+          ]
+        },
+        "Total Reserved Memory:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 464551936.0,
+          "afterMedian": 463962112.0,
+          "delta": -589824.0,
+          "deltaPercent": -0.12696621288001975,
+          "beforePerRun": [
+            464551936.0
+          ],
+          "afterPerRun": [
+            463962112.0
+          ]
+        },
+        "Total Used Memory:median": {
+          "unit": "Bytes",
+          "beforeMedian": 332548720.0,
+          "afterMedian": 335632224.0,
+          "delta": 3083504.0,
+          "deltaPercent": 0.9272337599134373,
+          "beforePerRun": [
+            332548720.0
+          ],
+          "afterPerRun": [
+            335632224.0
+          ]
+        },
+        "Total Used Memory:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 333106150.0,
+          "afterMedian": 335983990.0,
+          "delta": 2877840.0,
+          "deltaPercent": 0.8639408188650943,
+          "beforePerRun": [
+            333106150.0
+          ],
+          "afterPerRun": [
+            335983990.0
+          ]
+        },
+        "Total Used Memory:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 333457195.0,
+          "afterMedian": 336319915.0,
+          "delta": 2862720.0,
+          "deltaPercent": 0.8584969953939758,
+          "beforePerRun": [
+            333457195.0
+          ],
+          "afterPerRun": [
+            336319915.0
+          ]
+        },
+        "Triangles Count:median": {
+          "unit": "Count",
+          "beforeMedian": 1395149.0,
+          "afterMedian": 1395149.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            1395149.0
+          ],
+          "afterPerRun": [
+            1395149.0
+          ]
+        },
+        "Triangles Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 1395753.0,
+          "afterMedian": 1395149.0,
+          "delta": -604.0,
+          "deltaPercent": -0.0432741323142416,
+          "beforePerRun": [
+            1395753.0
+          ],
+          "afterPerRun": [
+            1395149.0
+          ]
+        },
+        "Triangles Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 2790298.0,
+          "afterMedian": 1395753.0,
+          "delta": -1394545.0,
+          "deltaPercent": -49.978353566536626,
+          "beforePerRun": [
+            2790298.0
+          ],
+          "afterPerRun": [
+            1395753.0
+          ]
+        },
+        "Vertices Count:median": {
+          "unit": "Count",
+          "beforeMedian": 2408767.0,
+          "afterMedian": 2408767.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            2408767.0
+          ],
+          "afterPerRun": [
+            2408767.0
+          ]
+        },
+        "Vertices Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 2410551.0,
+          "afterMedian": 2408767.0,
+          "delta": -1784.0,
+          "deltaPercent": -0.07400797576985196,
+          "beforePerRun": [
+            2410551.0
+          ],
+          "afterPerRun": [
+            2408767.0
+          ]
+        },
+        "Vertices Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 4817534.0,
+          "afterMedian": 2410551.0,
+          "delta": -2406983.0,
+          "deltaPercent": -49.96296860592992,
+          "beforePerRun": [
+            4817534.0
+          ],
+          "afterPerRun": [
+            2410551.0
+          ]
+        }
+      },
+      "counterSamplesByRun": [
+        {
+          "run": 1,
+          "before": {
+            "Main Thread": 20,
+            "Draw Calls Count": 20,
+            "SetPass Calls Count": 20,
+            "Batches Count": 20,
+            "Triangles Count": 20,
+            "Vertices Count": 20,
+            "Shadow Casters Count": 20,
+            "Total Used Memory": 20,
+            "Total Reserved Memory": 20,
+            "Render Textures Bytes": 20,
+            "FrameTiming CPU": 20
+          },
+          "after": {
+            "Main Thread": 20,
+            "Draw Calls Count": 20,
+            "SetPass Calls Count": 20,
+            "Batches Count": 20,
+            "Triangles Count": 20,
+            "Vertices Count": 20,
+            "Shadow Casters Count": 20,
+            "Total Used Memory": 20,
+            "Total Reserved Memory": 20,
+            "Render Textures Bytes": 20,
+            "FrameTiming CPU": 20
+          }
+        }
+      ],
+      "unavailable": [
+        "FrameTiming GPU",
+        "GC Allocated In Frame",
+        "Gfx Used Memory",
+        "Mesh Memory",
+        "Render Thread",
+        "Texture Memory"
+      ],
+      "diagnosticBudget": [
+        {
+          "metric": "Draw Calls Count:median",
+          "delta": -1.0,
+          "limit": 10,
+          "status": "within"
+        },
+        {
+          "metric": "SetPass Calls Count:median",
+          "delta": 0.0,
+          "limit": 10,
+          "status": "within"
+        },
+        {
+          "metric": "Total Used Memory:median",
+          "delta": 3083504.0,
+          "limit": 1048576,
+          "status": "remeasure"
+        },
+        {
+          "metric": "Total Reserved Memory:median",
+          "delta": -589824.0,
+          "limit": 8388608,
+          "status": "within"
+        },
+        {
+          "metric": "Render Textures Bytes:median",
+          "delta": 0.0,
+          "limit": 0,
+          "status": "within"
+        },
+        {
+          "metric": "medianMs",
+          "delta": 2.1729171971361483,
+          "limit": 5,
+          "status": "within"
+        },
+        {
+          "metric": "p90Ms",
+          "delta": 10.144497285709697,
+          "limit": 5,
+          "status": "remeasure"
+        }
+      ]
+    },
+    {
+      "arena": "traps",
+      "quality": "high",
+      "mode": "lobby",
+      "device": [
+        "OpenGLCore",
+        "llvmpipe (LLVM 19.1.7, 256 bits)"
+      ],
+      "samplesPerRun": 20,
+      "runs": 1,
+      "metrics": {
+        "medianMs": {
+          "unit": "Milliseconds",
+          "beforeMedian": 302.13653564453125,
+          "afterMedian": 328.54144287109375,
+          "delta": 26.4049072265625,
+          "deltaPercent": 8.739395641190617,
+          "beforePerRun": [
+            302.13653564453125
+          ],
+          "afterPerRun": [
+            328.54144287109375
+          ]
+        },
+        "p90Ms": {
+          "unit": "Milliseconds",
+          "beforeMedian": 321.97381591796875,
+          "afterMedian": 353.23876953125,
+          "delta": 31.26495361328125,
+          "deltaPercent": 9.710402544425168,
+          "beforePerRun": [
+            321.97381591796875
+          ],
+          "afterPerRun": [
+            353.23876953125
+          ]
+        },
+        "p99Ms": {
+          "unit": "Milliseconds",
+          "beforeMedian": 342.24163818359375,
+          "afterMedian": 360.64654541015625,
+          "delta": 18.4049072265625,
+          "deltaPercent": 5.377752199949826,
+          "beforePerRun": [
+            342.24163818359375
+          ],
+          "afterPerRun": [
+            360.64654541015625
+          ]
+        },
+        "Batches Count:median": {
+          "unit": "Count",
+          "beforeMedian": 3516.0,
+          "afterMedian": 3498.0,
+          "delta": -18.0,
+          "deltaPercent": -0.5119453924914641,
+          "beforePerRun": [
+            3516.0
+          ],
+          "afterPerRun": [
+            3498.0
+          ]
+        },
+        "Batches Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 3571.0,
+          "afterMedian": 3557.0,
+          "delta": -14.0,
+          "deltaPercent": -0.39204704564548276,
+          "beforePerRun": [
+            3571.0
+          ],
+          "afterPerRun": [
+            3557.0
+          ]
+        },
+        "Batches Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 3597.0,
+          "afterMedian": 3581.0,
+          "delta": -16.0,
+          "deltaPercent": -0.44481512371420395,
+          "beforePerRun": [
+            3597.0
+          ],
+          "afterPerRun": [
+            3581.0
+          ]
+        },
+        "Draw Calls Count:median": {
+          "unit": "Count",
+          "beforeMedian": 3516.0,
+          "afterMedian": 3501.0,
+          "delta": -15.0,
+          "deltaPercent": -0.4266211604095571,
+          "beforePerRun": [
+            3516.0
+          ],
+          "afterPerRun": [
+            3501.0
+          ]
+        },
+        "Draw Calls Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 3573.0,
+          "afterMedian": 3559.0,
+          "delta": -14.0,
+          "deltaPercent": -0.3918275958578188,
+          "beforePerRun": [
+            3573.0
+          ],
+          "afterPerRun": [
+            3559.0
+          ]
+        },
+        "Draw Calls Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 3600.0,
+          "afterMedian": 3584.0,
+          "delta": -16.0,
+          "deltaPercent": -0.4444444444444473,
+          "beforePerRun": [
+            3600.0
+          ],
+          "afterPerRun": [
+            3584.0
+          ]
+        },
+        "FrameTiming CPU:median": {
+          "unit": "Milliseconds",
+          "beforeMedian": 303.839164,
+          "afterMedian": 323.901999,
+          "delta": 20.062835000000007,
+          "deltaPercent": 6.603110256056399,
+          "beforePerRun": [
+            303.839164
+          ],
+          "afterPerRun": [
+            323.901999
+          ]
+        },
+        "FrameTiming CPU:p90": {
+          "unit": "Milliseconds",
+          "beforeMedian": 321.970453,
+          "afterMedian": 353.238424,
+          "delta": 31.26797099999999,
+          "deltaPercent": 9.71144113028284,
+          "beforePerRun": [
+            321.970453
+          ],
+          "afterPerRun": [
+            353.238424
+          ]
+        },
+        "FrameTiming CPU:peak": {
+          "unit": "Milliseconds",
+          "beforeMedian": 342.241638,
+          "afterMedian": 360.647505,
+          "delta": 18.405867,
+          "deltaPercent": 5.3780326402014245,
+          "beforePerRun": [
+            342.241638
+          ],
+          "afterPerRun": [
+            360.647505
+          ]
+        },
+        "Main Thread:median": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 302130975.0,
+          "afterMedian": 328535408.0,
+          "delta": 26404433.0,
+          "deltaPercent": 8.739399526976666,
+          "beforePerRun": [
+            302130975.0
+          ],
+          "afterPerRun": [
+            328535408.0
+          ]
+        },
+        "Main Thread:p90": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 321967418.0,
+          "afterMedian": 353232975.0,
+          "delta": 31265557.0,
+          "deltaPercent": 9.710782909095483,
+          "beforePerRun": [
+            321967418.0
+          ],
+          "afterPerRun": [
+            353232975.0
+          ]
+        },
+        "Main Thread:peak": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 342237943.0,
+          "afterMedian": 360641406.0,
+          "delta": 18403463.0,
+          "deltaPercent": 5.377388269307115,
+          "beforePerRun": [
+            342237943.0
+          ],
+          "afterPerRun": [
+            360641406.0
+          ]
+        },
+        "Render Textures Bytes:median": {
+          "unit": "Bytes",
+          "beforeMedian": 32191844.0,
+          "afterMedian": 34265444.0,
+          "delta": 2073600.0,
+          "deltaPercent": 6.441383103123877,
+          "beforePerRun": [
+            32191844.0
+          ],
+          "afterPerRun": [
+            34265444.0
+          ]
+        },
+        "Render Textures Bytes:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 32191844.0,
+          "afterMedian": 34265444.0,
+          "delta": 2073600.0,
+          "deltaPercent": 6.441383103123877,
+          "beforePerRun": [
+            32191844.0
+          ],
+          "afterPerRun": [
+            34265444.0
+          ]
+        },
+        "Render Textures Bytes:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 32191844.0,
+          "afterMedian": 34265444.0,
+          "delta": 2073600.0,
+          "deltaPercent": 6.441383103123877,
+          "beforePerRun": [
+            32191844.0
+          ],
+          "afterPerRun": [
+            34265444.0
+          ]
+        },
+        "SetPass Calls Count:median": {
+          "unit": "Count",
+          "beforeMedian": 124.0,
+          "afterMedian": 129.0,
+          "delta": 5.0,
+          "deltaPercent": 4.0322580645161255,
+          "beforePerRun": [
+            124.0
+          ],
+          "afterPerRun": [
+            129.0
+          ]
+        },
+        "SetPass Calls Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 127.0,
+          "afterMedian": 132.0,
+          "delta": 5.0,
+          "deltaPercent": 3.937007874015741,
+          "beforePerRun": [
+            127.0
+          ],
+          "afterPerRun": [
+            132.0
+          ]
+        },
+        "SetPass Calls Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 130.0,
+          "afterMedian": 135.0,
+          "delta": 5.0,
+          "deltaPercent": 3.8461538461538547,
+          "beforePerRun": [
+            130.0
+          ],
+          "afterPerRun": [
+            135.0
+          ]
+        },
+        "Shadow Casters Count:median": {
+          "unit": "Count",
+          "beforeMedian": 633.0,
+          "afterMedian": 633.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            633.0
+          ],
+          "afterPerRun": [
+            633.0
+          ]
+        },
+        "Shadow Casters Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 638.0,
+          "afterMedian": 644.0,
+          "delta": 6.0,
+          "deltaPercent": 0.940438871473348,
+          "beforePerRun": [
+            638.0
+          ],
+          "afterPerRun": [
+            644.0
+          ]
+        },
+        "Shadow Casters Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 645.0,
+          "afterMedian": 645.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            645.0
+          ],
+          "afterPerRun": [
+            645.0
+          ]
+        },
+        "Total Reserved Memory:median": {
+          "unit": "Bytes",
+          "beforeMedian": 460341248.0,
+          "afterMedian": 461864960.0,
+          "delta": 1523712.0,
+          "deltaPercent": 0.33099619176424344,
+          "beforePerRun": [
+            460341248.0
+          ],
+          "afterPerRun": [
+            461864960.0
+          ]
+        },
+        "Total Reserved Memory:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 460341248.0,
+          "afterMedian": 461864960.0,
+          "delta": 1523712.0,
+          "deltaPercent": 0.33099619176424344,
+          "beforePerRun": [
+            460341248.0
+          ],
+          "afterPerRun": [
+            461864960.0
+          ]
+        },
+        "Total Reserved Memory:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 460341248.0,
+          "afterMedian": 461864960.0,
+          "delta": 1523712.0,
+          "deltaPercent": 0.33099619176424344,
+          "beforePerRun": [
+            460341248.0
+          ],
+          "afterPerRun": [
+            461864960.0
+          ]
+        },
+        "Total Used Memory:median": {
+          "unit": "Bytes",
+          "beforeMedian": 307380491.0,
+          "afterMedian": 310891437.0,
+          "delta": 3510946.0,
+          "deltaPercent": 1.1422149755105915,
+          "beforePerRun": [
+            307380491.0
+          ],
+          "afterPerRun": [
+            310891437.0
+          ]
+        },
+        "Total Used Memory:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 308145507.0,
+          "afterMedian": 311569949.0,
+          "delta": 3424442.0,
+          "deltaPercent": 1.1113068087019062,
+          "beforePerRun": [
+            308145507.0
+          ],
+          "afterPerRun": [
+            311569949.0
+          ]
+        },
+        "Total Used Memory:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 308153219.0,
+          "afterMedian": 311626960.0,
+          "delta": 3473741.0,
+          "deltaPercent": 1.127277206862476,
+          "beforePerRun": [
+            308153219.0
+          ],
+          "afterPerRun": [
+            311626960.0
+          ]
+        },
+        "Triangles Count:median": {
+          "unit": "Count",
+          "beforeMedian": 966753.0,
+          "afterMedian": 971874.0,
+          "delta": 5121.0,
+          "deltaPercent": 0.5297113119897112,
+          "beforePerRun": [
+            966753.0
+          ],
+          "afterPerRun": [
+            971874.0
+          ]
+        },
+        "Triangles Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 974984.0,
+          "afterMedian": 979917.0,
+          "delta": 4933.0,
+          "deltaPercent": 0.5059570208331587,
+          "beforePerRun": [
+            974984.0
+          ],
+          "afterPerRun": [
+            979917.0
+          ]
+        },
+        "Triangles Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 991093.0,
+          "afterMedian": 996315.0,
+          "delta": 5222.0,
+          "deltaPercent": 0.5268930362740898,
+          "beforePerRun": [
+            991093.0
+          ],
+          "afterPerRun": [
+            996315.0
+          ]
+        },
+        "Vertices Count:median": {
+          "unit": "Count",
+          "beforeMedian": 2024915.0,
+          "afterMedian": 2037749.0,
+          "delta": 12834.0,
+          "deltaPercent": 0.6338043819123174,
+          "beforePerRun": [
+            2024915.0
+          ],
+          "afterPerRun": [
+            2037749.0
+          ]
+        },
+        "Vertices Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 2042065.0,
+          "afterMedian": 2055886.0,
+          "delta": 13821.0,
+          "deltaPercent": 0.6768148908090632,
+          "beforePerRun": [
+            2042065.0
+          ],
+          "afterPerRun": [
+            2055886.0
+          ]
+        },
+        "Vertices Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 2058726.0,
+          "afterMedian": 2066796.0,
+          "delta": 8070.0,
+          "deltaPercent": 0.391989997697606,
+          "beforePerRun": [
+            2058726.0
+          ],
+          "afterPerRun": [
+            2066796.0
+          ]
+        }
+      },
+      "counterSamplesByRun": [
+        {
+          "run": 1,
+          "before": {
+            "Main Thread": 20,
+            "Draw Calls Count": 20,
+            "SetPass Calls Count": 20,
+            "Batches Count": 20,
+            "Triangles Count": 20,
+            "Vertices Count": 20,
+            "Shadow Casters Count": 20,
+            "Total Used Memory": 20,
+            "Total Reserved Memory": 20,
+            "Render Textures Bytes": 20,
+            "FrameTiming CPU": 20
+          },
+          "after": {
+            "Main Thread": 20,
+            "Draw Calls Count": 20,
+            "SetPass Calls Count": 20,
+            "Batches Count": 20,
+            "Triangles Count": 20,
+            "Vertices Count": 20,
+            "Shadow Casters Count": 20,
+            "Total Used Memory": 20,
+            "Total Reserved Memory": 20,
+            "Render Textures Bytes": 20,
+            "FrameTiming CPU": 20
+          }
+        }
+      ],
+      "unavailable": [
+        "FrameTiming GPU",
+        "GC Allocated In Frame",
+        "Gfx Used Memory",
+        "Mesh Memory",
+        "Render Thread",
+        "Texture Memory"
+      ],
+      "diagnosticBudget": [
+        {
+          "metric": "Draw Calls Count:median",
+          "delta": -15.0,
+          "limit": 20,
+          "status": "within"
+        },
+        {
+          "metric": "SetPass Calls Count:median",
+          "delta": 5.0,
+          "limit": 12,
+          "status": "within"
+        },
+        {
+          "metric": "Total Used Memory:median",
+          "delta": 3510946.0,
+          "limit": 4194304,
+          "status": "within"
+        },
+        {
+          "metric": "Total Reserved Memory:median",
+          "delta": 1523712.0,
+          "limit": 8388608,
+          "status": "within"
+        },
+        {
+          "metric": "Render Textures Bytes:median",
+          "delta": 2073600.0,
+          "limit": 0,
+          "status": "remeasure"
+        },
+        {
+          "metric": "medianMs",
+          "delta": 8.739395641190617,
+          "limit": 10,
+          "status": "within"
+        },
+        {
+          "metric": "p90Ms",
+          "delta": 9.710402544425168,
+          "limit": 10,
+          "status": "within"
+        }
+      ]
+    },
+    {
+      "arena": "traps",
+      "quality": "high",
+      "mode": "combat",
+      "device": [
+        "OpenGLCore",
+        "llvmpipe (LLVM 19.1.7, 256 bits)"
+      ],
+      "samplesPerRun": 20,
+      "runs": 1,
+      "metrics": {
+        "medianMs": {
+          "unit": "Milliseconds",
+          "beforeMedian": 309.3499450683594,
+          "afterMedian": 314.7772521972656,
+          "delta": 5.42730712890625,
+          "deltaPercent": 1.7544231752512296,
+          "beforePerRun": [
+            309.3499450683594
+          ],
+          "afterPerRun": [
+            314.7772521972656
+          ]
+        },
+        "p90Ms": {
+          "unit": "Milliseconds",
+          "beforeMedian": 318.491943359375,
+          "afterMedian": 343.8245544433594,
+          "delta": 25.332611083984375,
+          "deltaPercent": 7.953925244319282,
+          "beforePerRun": [
+            318.491943359375
+          ],
+          "afterPerRun": [
+            343.8245544433594
+          ]
+        },
+        "p99Ms": {
+          "unit": "Milliseconds",
+          "beforeMedian": 325.9349365234375,
+          "afterMedian": 365.43560791015625,
+          "delta": 39.50067138671875,
+          "deltaPercent": 12.119189126532405,
+          "beforePerRun": [
+            325.9349365234375
+          ],
+          "afterPerRun": [
+            365.43560791015625
+          ]
+        },
+        "Batches Count:median": {
+          "unit": "Count",
+          "beforeMedian": 3901.0,
+          "afterMedian": 3902.0,
+          "delta": 1.0,
+          "deltaPercent": 0.025634452704426103,
+          "beforePerRun": [
+            3901.0
+          ],
+          "afterPerRun": [
+            3902.0
+          ]
+        },
+        "Batches Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 3926.0,
+          "afterMedian": 3930.0,
+          "delta": 4.0,
+          "deltaPercent": 0.10188487009679115,
+          "beforePerRun": [
+            3926.0
+          ],
+          "afterPerRun": [
+            3930.0
+          ]
+        },
+        "Batches Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 3933.0,
+          "afterMedian": 3939.0,
+          "delta": 6.0,
+          "deltaPercent": 0.15255530129671957,
+          "beforePerRun": [
+            3933.0
+          ],
+          "afterPerRun": [
+            3939.0
+          ]
+        },
+        "Draw Calls Count:median": {
+          "unit": "Count",
+          "beforeMedian": 3902.0,
+          "afterMedian": 3902.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            3902.0
+          ],
+          "afterPerRun": [
+            3902.0
+          ]
+        },
+        "Draw Calls Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 3934.0,
+          "afterMedian": 3939.0,
+          "delta": 5.0,
+          "deltaPercent": 0.12709710218608006,
+          "beforePerRun": [
+            3934.0
+          ],
+          "afterPerRun": [
+            3939.0
+          ]
+        },
+        "Draw Calls Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 3963.0,
+          "afterMedian": 3955.0,
+          "delta": -8.0,
+          "deltaPercent": -0.20186727226848555,
+          "beforePerRun": [
+            3963.0
+          ],
+          "afterPerRun": [
+            3955.0
+          ]
+        },
+        "FrameTiming CPU:median": {
+          "unit": "Milliseconds",
+          "beforeMedian": 312.14951,
+          "afterMedian": 314.776326,
+          "delta": 2.6268159999999625,
+          "deltaPercent": 0.8415249474522435,
+          "beforePerRun": [
+            312.14951
+          ],
+          "afterPerRun": [
+            314.776326
+          ]
+        },
+        "FrameTiming CPU:p90": {
+          "unit": "Milliseconds",
+          "beforeMedian": 321.872767,
+          "afterMedian": 343.825407,
+          "delta": 21.952639999999974,
+          "deltaPercent": 6.820284985464453,
+          "beforePerRun": [
+            321.872767
+          ],
+          "afterPerRun": [
+            343.825407
+          ]
+        },
+        "FrameTiming CPU:peak": {
+          "unit": "Milliseconds",
+          "beforeMedian": 327.179498,
+          "afterMedian": 365.435499,
+          "delta": 38.25600099999997,
+          "deltaPercent": 11.692664495744154,
+          "beforePerRun": [
+            327.179498
+          ],
+          "afterPerRun": [
+            365.435499
+          ]
+        },
+        "Main Thread:median": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 309088158.0,
+          "afterMedian": 313213142.0,
+          "delta": 4124984.0,
+          "deltaPercent": 1.3345655254770383,
+          "beforePerRun": [
+            309088158.0
+          ],
+          "afterPerRun": [
+            313213142.0
+          ]
+        },
+        "Main Thread:p90": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 318481996.0,
+          "afterMedian": 343821663.0,
+          "delta": 25339667.0,
+          "deltaPercent": 7.956389158023236,
+          "beforePerRun": [
+            318481996.0
+          ],
+          "afterPerRun": [
+            343821663.0
+          ]
+        },
+        "Main Thread:peak": {
+          "unit": "TimeNanoseconds",
+          "beforeMedian": 325926064.0,
+          "afterMedian": 365431763.0,
+          "delta": 39505699.0,
+          "deltaPercent": 12.121061603713912,
+          "beforePerRun": [
+            325926064.0
+          ],
+          "afterPerRun": [
+            365431763.0
+          ]
+        },
+        "Render Textures Bytes:median": {
+          "unit": "Bytes",
+          "beforeMedian": 34265444.0,
+          "afterMedian": 34265444.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            34265444.0
+          ],
+          "afterPerRun": [
+            34265444.0
+          ]
+        },
+        "Render Textures Bytes:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 34265444.0,
+          "afterMedian": 34265444.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            34265444.0
+          ],
+          "afterPerRun": [
+            34265444.0
+          ]
+        },
+        "Render Textures Bytes:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 40486244.0,
+          "afterMedian": 34265444.0,
+          "delta": -6220800.0,
+          "deltaPercent": -15.365218862979734,
+          "beforePerRun": [
+            40486244.0
+          ],
+          "afterPerRun": [
+            34265444.0
+          ]
+        },
+        "SetPass Calls Count:median": {
+          "unit": "Count",
+          "beforeMedian": 195.0,
+          "afterMedian": 194.0,
+          "delta": -1.0,
+          "deltaPercent": -0.512820512820511,
+          "beforePerRun": [
+            195.0
+          ],
+          "afterPerRun": [
+            194.0
+          ]
+        },
+        "SetPass Calls Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 224.0,
+          "afterMedian": 225.0,
+          "delta": 1.0,
+          "deltaPercent": 0.44642857142858094,
+          "beforePerRun": [
+            224.0
+          ],
+          "afterPerRun": [
+            225.0
+          ]
+        },
+        "SetPass Calls Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 226.0,
+          "afterMedian": 239.0,
+          "delta": 13.0,
+          "deltaPercent": 5.752212389380529,
+          "beforePerRun": [
+            226.0
+          ],
+          "afterPerRun": [
+            239.0
+          ]
+        },
+        "Shadow Casters Count:median": {
+          "unit": "Count",
+          "beforeMedian": 945.0,
+          "afterMedian": 945.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            945.0
+          ],
+          "afterPerRun": [
+            945.0
+          ]
+        },
+        "Shadow Casters Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 945.0,
+          "afterMedian": 945.0,
+          "delta": 0.0,
+          "deltaPercent": 0.0,
+          "beforePerRun": [
+            945.0
+          ],
+          "afterPerRun": [
+            945.0
+          ]
+        },
+        "Shadow Casters Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 945.0,
+          "afterMedian": 950.0,
+          "delta": 5.0,
+          "deltaPercent": 0.5291005291005346,
+          "beforePerRun": [
+            945.0
+          ],
+          "afterPerRun": [
+            950.0
+          ]
+        },
+        "Total Reserved Memory:median": {
+          "unit": "Bytes",
+          "beforeMedian": 480325632.0,
+          "afterMedian": 480739328.0,
+          "delta": 413696.0,
+          "deltaPercent": 0.08612823727049967,
+          "beforePerRun": [
+            480325632.0
+          ],
+          "afterPerRun": [
+            480739328.0
+          ]
+        },
+        "Total Reserved Memory:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 480325632.0,
+          "afterMedian": 480739328.0,
+          "delta": 413696.0,
+          "deltaPercent": 0.08612823727049967,
+          "beforePerRun": [
+            480325632.0
+          ],
+          "afterPerRun": [
+            480739328.0
+          ]
+        },
+        "Total Reserved Memory:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 480325632.0,
+          "afterMedian": 480739328.0,
+          "delta": 413696.0,
+          "deltaPercent": 0.08612823727049967,
+          "beforePerRun": [
+            480325632.0
+          ],
+          "afterPerRun": [
+            480739328.0
+          ]
+        },
+        "Total Used Memory:median": {
+          "unit": "Bytes",
+          "beforeMedian": 310664522.0,
+          "afterMedian": 312811535.0,
+          "delta": 2147013.0,
+          "deltaPercent": 0.6911033761364038,
+          "beforePerRun": [
+            310664522.0
+          ],
+          "afterPerRun": [
+            312811535.0
+          ]
+        },
+        "Total Used Memory:p90": {
+          "unit": "Bytes",
+          "beforeMedian": 311296251.0,
+          "afterMedian": 313126539.0,
+          "delta": 1830288.0,
+          "deltaPercent": 0.58795696836067,
+          "beforePerRun": [
+            311296251.0
+          ],
+          "afterPerRun": [
+            313126539.0
+          ]
+        },
+        "Total Used Memory:peak": {
+          "unit": "Bytes",
+          "beforeMedian": 311752395.0,
+          "afterMedian": 313416847.0,
+          "delta": 1664452.0,
+          "deltaPercent": 0.533901912766388,
+          "beforePerRun": [
+            311752395.0
+          ],
+          "afterPerRun": [
+            313416847.0
+          ]
+        },
+        "Triangles Count:median": {
+          "unit": "Count",
+          "beforeMedian": 1321924.0,
+          "afterMedian": 1322022.0,
+          "delta": 98.0,
+          "deltaPercent": 0.007413436778502813,
+          "beforePerRun": [
+            1321924.0
+          ],
+          "afterPerRun": [
+            1322022.0
+          ]
+        },
+        "Triangles Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 1326997.0,
+          "afterMedian": 1327035.0,
+          "delta": 38.0,
+          "deltaPercent": 0.002863608583902888,
+          "beforePerRun": [
+            1326997.0
+          ],
+          "afterPerRun": [
+            1327035.0
+          ]
+        },
+        "Triangles Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 1327069.0,
+          "afterMedian": 1333694.0,
+          "delta": 6625.0,
+          "deltaPercent": 0.49922046253811914,
+          "beforePerRun": [
+            1327069.0
+          ],
+          "afterPerRun": [
+            1333694.0
+          ]
+        },
+        "Vertices Count:median": {
+          "unit": "Count",
+          "beforeMedian": 2590821.0,
+          "afterMedian": 2591465.0,
+          "delta": 644.0,
+          "deltaPercent": 0.024856985488375116,
+          "beforePerRun": [
+            2590821.0
+          ],
+          "afterPerRun": [
+            2591465.0
+          ]
+        },
+        "Vertices Count:p90": {
+          "unit": "Count",
+          "beforeMedian": 2601484.0,
+          "afterMedian": 2601554.0,
+          "delta": 70.0,
+          "deltaPercent": 0.0026907718825075477,
+          "beforePerRun": [
+            2601484.0
+          ],
+          "afterPerRun": [
+            2601554.0
+          ]
+        },
+        "Vertices Count:peak": {
+          "unit": "Count",
+          "beforeMedian": 2602087.0,
+          "afterMedian": 2601899.0,
+          "delta": -188.0,
+          "deltaPercent": -0.007224969803087955,
+          "beforePerRun": [
+            2602087.0
+          ],
+          "afterPerRun": [
+            2601899.0
+          ]
+        }
+      },
+      "counterSamplesByRun": [
+        {
+          "run": 1,
+          "before": {
+            "Main Thread": 20,
+            "Draw Calls Count": 20,
+            "SetPass Calls Count": 20,
+            "Batches Count": 20,
+            "Triangles Count": 20,
+            "Vertices Count": 20,
+            "Shadow Casters Count": 20,
+            "Total Used Memory": 20,
+            "Total Reserved Memory": 20,
+            "Render Textures Bytes": 20,
+            "FrameTiming CPU": 20
+          },
+          "after": {
+            "Main Thread": 20,
+            "Draw Calls Count": 20,
+            "SetPass Calls Count": 20,
+            "Batches Count": 20,
+            "Triangles Count": 20,
+            "Vertices Count": 20,
+            "Shadow Casters Count": 20,
+            "Total Used Memory": 20,
+            "Total Reserved Memory": 20,
+            "Render Textures Bytes": 20,
+            "FrameTiming CPU": 20
+          }
+        }
+      ],
+      "unavailable": [
+        "FrameTiming GPU",
+        "GC Allocated In Frame",
+        "Gfx Used Memory",
+        "Mesh Memory",
+        "Render Thread",
+        "Texture Memory"
+      ],
+      "diagnosticBudget": [
+        {
+          "metric": "Draw Calls Count:median",
+          "delta": 0.0,
+          "limit": 10,
+          "status": "within"
+        },
+        {
+          "metric": "SetPass Calls Count:median",
+          "delta": -1.0,
+          "limit": 10,
+          "status": "within"
+        },
+        {
+          "metric": "Total Used Memory:median",
+          "delta": 2147013.0,
+          "limit": 1048576,
+          "status": "remeasure"
+        },
+        {
+          "metric": "Total Reserved Memory:median",
+          "delta": 413696.0,
+          "limit": 8388608,
+          "status": "within"
+        },
+        {
+          "metric": "Render Textures Bytes:median",
+          "delta": 0.0,
+          "limit": 0,
+          "status": "within"
+        },
+        {
+          "metric": "medianMs",
+          "delta": 1.7544231752512296,
+          "limit": 5,
+          "status": "within"
+        },
+        {
+          "metric": "p90Ms",
+          "delta": 7.953925244319282,
+          "limit": 5,
+          "status": "remeasure"
+        }
+      ]
+    }
+  ]
+}

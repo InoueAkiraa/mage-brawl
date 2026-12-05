@@ -1,0 +1,388 @@
+{
+  "native": true,
+  "nativeFingerprint": "b589a787f3cda3139d9638f5f732a55cadfc4bf3450ee90b61c5a8822288db29",
+  "samePhysicalGeometry": true,
+  "buildBytes": 356333994,
+  "tests": {
+    "editmode": {
+      "total": 19,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0
+    },
+    "playmode": {
+      "total": 57,
+      "passed": 57,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "reviews": [
+    {
+      "arena": "island",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "quality": "high",
+      "width": 1280,
+      "height": 720,
+      "isolatedCamera": true,
+      "allGestures": true,
+      "allScreens": true,
+      "walked": 0.0,
+      "lookLag": 0.0,
+      "maxLookLag": 0.0,
+      "frames": [
+        {
+          "name": "idle",
+          "file": "island-first-person-hud-idle.png",
+          "gesture": "Thrust",
+          "pulse": 0.0,
+          "grip": 0.1398387849330902,
+          "gait": 0.0,
+          "land": 0.13629566133022308,
+          "dash": 0.0,
+          "crystalX": 0.7356936931610107,
+          "crystalY": 0.47013312578201294,
+          "hp": 100.0,
+          "mana": 100.0,
+          "confirmed": false,
+          "focusSpell": "",
+          "sparks": 0
+        },
+        {
+          "name": "status",
+          "file": "island-first-person-hud-status.png",
+          "gesture": "Thrust",
+          "pulse": 0.9986752271652222,
+          "grip": 0.7384790778160095,
+          "gait": 0.0,
+          "land": 0.07544829696416855,
+          "dash": 0.0,
+          "crystalX": 0.7602361440658569,
+          "crystalY": 0.4841998517513275,
+          "hp": 78.0,
+          "mana": 84.4000015258789,
+          "confirmed": true,
+          "focusSpell": "water",
+          "sparks": 18
+        }
+      ],
+      "hudProofs": [
+        {
+          "phase": "idle",
+          "health": "100",
+          "mana": "100",
+          "selected": "Meteoro",
+          "metadata": "36 MANA  ·  PRONTO",
+          "status": "",
+          "ritual": "CHUVA DO FIM",
+          "clock": "03:00",
+          "stateMatches": true,
+          "paintingsMatch": true,
+          "safeText": true,
+          "centeredReticle": true,
+          "scoreMatches": true,
+          "slots": 8,
+          "visibleTexts": 17,
+          "minCriticalTextPx": 18.0,
+          "selectedCooldown": 0.0,
+          "medianMs": 439.2037658691406,
+          "p90Ms": 459.435302734375,
+          "p99Ms": 459.435302734375,
+          "performance": {
+            "quality": "high",
+            "renderScale": 1.0,
+            "msaa": 2,
+            "shadowResolution": 2048,
+            "shadowCascades": 3,
+            "additionalLights": 8,
+            "mipLimit": 0,
+            "eligibleDetails": 55,
+            "culledDetails": 0,
+            "ambientEmitters": 1,
+            "lodCandidates": 0,
+            "activeLods": 0,
+            "shadowDistance": 64.0,
+            "spatialQueries": true,
+            "shadowBatchesEnabled": true,
+            "releaseVisualCpu": true,
+            "spatialCells": 77,
+            "movingSectors": 0,
+            "shadowBatches": 120,
+            "shadowSlotsAvoided": 379,
+            "readableActiveVisualMeshes": 0,
+            "releasedVisualStageMeshes": 120,
+            "floorQueries": 32,
+            "floorCandidateChecks": 104,
+            "rangeQueries": 0,
+            "rangeCandidates": 0,
+            "lobbyReadyMs": 3093.246651829932,
+            "arenaSetupMs": 26.5289,
+            "matchSetupMs": 48.647200000000005,
+            "visualBudgetSetupMs": 0.24779999999999802,
+            "totalAllocatedBytes": 334192439,
+            "totalReservedBytes": 470183936,
+            "monoUsedBytes": 9216000,
+            "monoHeapBytes": 10555392,
+            "counters": [
+              {
+                "name": "Main Thread",
+                "unit": "TimeNanoseconds",
+                "samples": 8,
+                "median": 440523614.0,
+                "p90": 459449554.0,
+                "peak": 459449554.0
+              },
+              {
+                "name": "Draw Calls Count",
+                "unit": "Count",
+                "samples": 8,
+                "median": 6159.0,
+                "p90": 6160.0,
+                "peak": 6160.0
+              },
+              {
+                "name": "SetPass Calls Count",
+                "unit": "Count",
+                "samples": 8,
+                "median": 194.0,
+                "p90": 194.0,
+                "peak": 194.0
+              },
+              {
+                "name": "Batches Count",
+                "unit": "Count",
+                "samples": 8,
+                "median": 6159.0,
+                "p90": 6160.0,
+                "peak": 6160.0
+              },
+              {
+                "name": "Triangles Count",
+                "unit": "Count",
+                "samples": 8,
+                "median": 2161391.0,
+                "p90": 2162308.0,
+                "peak": 2162308.0
+              },
+              {
+                "name": "Vertices Count",
+                "unit": "Count",
+                "samples": 8,
+                "median": 4007559.0,
+                "p90": 4009992.0,
+                "peak": 4009992.0
+              },
+              {
+                "name": "Shadow Casters Count",
+                "unit": "Count",
+                "samples": 8,
+                "median": 1834.0,
+                "p90": 1835.0,
+                "peak": 1835.0
+              },
+              {
+                "name": "Total Used Memory",
+                "unit": "Bytes",
+                "samples": 8,
+                "median": 343405598.0,
+                "p90": 344345881.0,
+                "peak": 344345881.0
+              },
+              {
+                "name": "Total Reserved Memory",
+                "unit": "Bytes",
+                "samples": 8,
+                "median": 480739328.0,
+                "p90": 480739328.0,
+                "peak": 480739328.0
+              },
+              {
+                "name": "Render Textures Bytes",
+                "unit": "Bytes",
+                "samples": 8,
+                "median": 54291684.0,
+                "p90": 54291684.0,
+                "peak": 54291684.0
+              },
+              {
+                "name": "FrameTiming CPU",
+                "unit": "Milliseconds",
+                "samples": 8,
+                "median": 436.755661,
+                "p90": 937.598055,
+                "peak": 937.598055
+              }
+            ],
+            "unavailable": [
+              "Render Thread",
+              "GC Allocated In Frame",
+              "Gfx Used Memory",
+              "Texture Memory",
+              "Mesh Memory",
+              "FrameTiming GPU"
+            ]
+          }
+        },
+        {
+          "phase": "status",
+          "health": "78",
+          "mana": "84",
+          "selected": "Jato d'Água",
+          "metadata": "16 MANA  ·  1.1s",
+          "status": "<color=#ffb46e>QUEIMANDO 3.0s</color>",
+          "ritual": "CHUVA DO FIM",
+          "clock": "03:00",
+          "stateMatches": true,
+          "paintingsMatch": true,
+          "safeText": true,
+          "centeredReticle": true,
+          "scoreMatches": true,
+          "slots": 8,
+          "visibleTexts": 19,
+          "minCriticalTextPx": 18.0,
+          "selectedCooldown": 0.9696969985961914,
+          "medianMs": 436.2928771972656,
+          "p90Ms": 489.0703430175781,
+          "p99Ms": 489.0703430175781,
+          "performance": {
+            "quality": "high",
+            "renderScale": 1.0,
+            "msaa": 2,
+            "shadowResolution": 2048,
+            "shadowCascades": 3,
+            "additionalLights": 8,
+            "mipLimit": 0,
+            "eligibleDetails": 55,
+            "culledDetails": 0,
+            "ambientEmitters": 1,
+            "lodCandidates": 0,
+            "activeLods": 0,
+            "shadowDistance": 64.0,
+            "spatialQueries": true,
+            "shadowBatchesEnabled": true,
+            "releaseVisualCpu": true,
+            "spatialCells": 77,
+            "movingSectors": 0,
+            "shadowBatches": 120,
+            "shadowSlotsAvoided": 379,
+            "readableActiveVisualMeshes": 0,
+            "releasedVisualStageMeshes": 120,
+            "floorQueries": 35,
+            "floorCandidateChecks": 119,
+            "rangeQueries": 2,
+            "rangeCandidates": 18,
+            "lobbyReadyMs": 3093.246651829932,
+            "arenaSetupMs": 26.5289,
+            "matchSetupMs": 48.647200000000005,
+            "visualBudgetSetupMs": 0.24779999999999802,
+            "totalAllocatedBytes": 335654779,
+            "totalReservedBytes": 470183936,
+            "monoUsedBytes": 8998912,
+            "monoHeapBytes": 10555392,
+            "counters": [
+              {
+                "name": "Main Thread",
+                "unit": "TimeNanoseconds",
+                "samples": 8,
+                "median": 441535073.0,
+                "p90": 468359802.0,
+                "peak": 468359802.0
+              },
+              {
+                "name": "Draw Calls Count",
+                "unit": "Count",
+                "samples": 8,
+                "median": 6164.0,
+                "p90": 6166.0,
+                "peak": 6166.0
+              },
+              {
+                "name": "SetPass Calls Count",
+                "unit": "Count",
+                "samples": 8,
+                "median": 204.0,
+                "p90": 206.0,
+                "peak": 206.0
+              },
+              {
+                "name": "Batches Count",
+                "unit": "Count",
+                "samples": 8,
+                "median": 6164.0,
+                "p90": 6166.0,
+                "peak": 6166.0
+              },
+              {
+                "name": "Triangles Count",
+                "unit": "Count",
+                "samples": 8,
+                "median": 2163077.0,
+                "p90": 2163079.0,
+                "peak": 2163079.0
+              },
+              {
+                "name": "Vertices Count",
+                "unit": "Count",
+                "samples": 8,
+                "median": 4008703.0,
+                "p90": 4008715.0,
+                "peak": 4008715.0
+              },
+              {
+                "name": "Shadow Casters Count",
+                "unit": "Count",
+                "samples": 8,
+                "median": 1832.0,
+                "p90": 1832.0,
+                "peak": 1832.0
+              },
+              {
+                "name": "Total Used Memory",
+                "unit": "Bytes",
+                "samples": 8,
+                "median": 343486580.0,
+                "p90": 344677537.0,
+                "peak": 344677537.0
+              },
+              {
+                "name": "Total Reserved Memory",
+                "unit": "Bytes",
+                "samples": 8,
+                "median": 480739328.0,
+                "p90": 480739328.0,
+                "peak": 480739328.0
+              },
+              {
+                "name": "Render Textures Bytes",
+                "unit": "Bytes",
+                "samples": 8,
+                "median": 54291684.0,
+                "p90": 54291684.0,
+                "peak": 54291684.0
+              },
+              {
+                "name": "FrameTiming CPU",
+                "unit": "Milliseconds",
+                "samples": 8,
+                "median": 450.116928,
+                "p90": 902.179768,
+                "peak": 902.179768
+              }
+            ],
+            "unavailable": [
+              "Render Thread",
+              "GC Allocated In Frame",
+              "Gfx Used Memory",
+              "Texture Memory",
+              "Mesh Memory",
+              "FrameTiming GPU"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "matrixStatus": "partial checkpoint; final cross-profile review in progress",
+  "expectedCases": 18
+}

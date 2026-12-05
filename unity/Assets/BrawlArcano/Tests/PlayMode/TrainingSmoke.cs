@@ -421,7 +421,11 @@ public sealed class TrainingSmoke {
             Assert.That(PlayerPrefs.GetInt(GraphicsQuality.PreferenceKey),Is.EqualTo(0));
             Assert.That(QualitySettings.renderPipeline,Is.SameAs(session.graphics.potato));
             Assert.That(QualitySettings.globalTextureMipmapLimit,Is.EqualTo(2));
-            var medium=session.hud.GetComponentsInChildren<UnityEngine.UI.Button>(true).First(x=>x.gameObject.activeInHierarchy&&x.name=="MÉDIO");
+            session.ReviewControlled=true;
+            Assert.That(session.hud.SetGrimoireManualSamplingForReview(true),Is.True);
+            Assert.That(session.hud.RequestGrimoireSpread(BrawlArcano.UI.GrimoireSpread.Settings),Is.True);
+            Assert.That(session.hud.SampleGrimoireTurnForReview(1),Is.True);
+            var medium=session.hud.GetComponentsInChildren<UnityEngine.UI.Button>(true).First(x=>x.gameObject.activeInHierarchy&&x.name=="Grimoire control · quality-medium");
             medium.onClick.Invoke();
             Assert.That(session.graphics.Current,Is.EqualTo(GraphicsTier.Medium));
             Assert.That(PlayerPrefs.GetInt(GraphicsQuality.PreferenceKey),Is.EqualTo(1));
@@ -431,7 +435,7 @@ public sealed class TrainingSmoke {
             var arena=session.Arena;var sector=arena.terrain[0];var structure=arena.structures[0];var hp=structure.Hp;
             var mesh=sector.collision.sharedMesh;var position=session.Local.transform.position;
             session.hud.ShowPause(true);
-            var potato=session.hud.GetComponentsInChildren<UnityEngine.UI.Button>(true).First(x=>x.gameObject.activeInHierarchy&&x.name=="BATATA");
+            var potato=session.hud.GetComponentsInChildren<UnityEngine.UI.Button>(true).First(x=>x.gameObject.activeInHierarchy&&x.name=="Grimoire control · pause-quality-potato");
             potato.onClick.Invoke();
             Assert.That(session.graphics.Current,Is.EqualTo(GraphicsTier.Potato));
             Assert.That(PlayerPrefs.GetInt(GraphicsQuality.PreferenceKey),Is.EqualTo(0));
@@ -1318,7 +1322,9 @@ public sealed class TrainingSmoke {
         yield return SceneManager.LoadSceneAsync("Training");yield return null;
         var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;
         s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);yield return new WaitForFixedUpdate();
-        var dials=s.hud.GetComponentsInChildren<BrawlArcano.UI.ArcaneDialGraphic>(true);
+        // The new physical lobby has an independent ritual engraving.
+        // Validate the actual battle dials, never hidden menu Selectables.
+        var dials=s.hud.GetComponentsInChildren<BrawlArcano.UI.ArcaneDialGraphic>(true).Where(x=>x.gameObject.activeInHierarchy).ToArray();
         var health=dials.Single(x=>x.name=="Vitality • engraved dial");var mana=dials.Single(x=>x.name=="Essence • engraved dial");
         Assert.That(dials.Count(x=>x.kind==BrawlArcano.UI.ArcaneDialKind.SlotMask),Is.EqualTo(8));
         Assert.That(s.hud.GetComponentsInChildren<UnityEngine.UI.Mask>(true).Length,Is.GreaterThanOrEqualTo(8));
@@ -1366,8 +1372,11 @@ public sealed class TrainingSmoke {
         Assert.That(Vector2.Distance(new Vector2(view.transform.position.x,view.transform.position.z),new Vector2(s.Local.transform.position.x,s.Local.transform.position.z)),Is.LessThan(.14f));
         cam.ResetLook();Assert.That(cam.Focus.Active,Is.False);Assert.That(cam.Focus.ParticleCount,Is.Zero);Assert.That(cam.Pose.CastPulse,Is.Zero);Assert.That(relic.GripWeight,Is.Zero);
         s.BackToLobby();yield return null;
-        Assert.That(view.GetUniversalAdditionalCameraData().cameraStack,Is.Empty);
-        Assert.That(view.GetUniversalAdditionalCameraData().renderPostProcessing,Is.True);
+        Assert.That(cam.WeaponCamera,Is.Null);
+        Assert.That(s.hud.GrimoireVisible,Is.True);
+        Assert.That(view.GetUniversalAdditionalCameraData().cameraStack,Is.EqualTo(new[]{s.hud.GrimoireCamera}));
+        Assert.That(view.GetUniversalAdditionalCameraData().renderPostProcessing,Is.False);
+        Assert.That(s.hud.GrimoireCamera.GetUniversalAdditionalCameraData().renderPostProcessing,Is.True);
     }
     [UnityTest] public IEnumerator AdaptedFamiliarGaitCastStaffAndConnectedRagdoll(){
         yield return SceneManager.LoadSceneAsync("Training");yield return null;

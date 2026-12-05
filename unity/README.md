@@ -103,3 +103,7 @@ python tools/unity_pipeline/dev.py profile --arena island --arena forest --arena
 ### Anomalias opcionais e profundidade ambiental
 
 Ative **ANOMALIAS DE CAOS** no grimório para permitir surpresas globais aleatórias no duelo normal; a opção começa desligada. O catálogo sorteia uma de três assinaturas: Curto-circuito da Realidade, Grimório Embaralhado e Troca de Destinos. No Curto-circuito, **1/2, Q/E ou roda** alternam aparatos fictícios, mouse esquerdo executa a ação virtual temporária e **I** / D-pad acima inspeciona. A conjuração normal retorna após a fase ativa. [Regras, arte, capturas e medições](../docs/unity/CHAOS_EXPANSION.md) · [Geleira e Santuário](../docs/unity/CONTEXT_REFINEMENT.md).
+
+### Grimório físico e HUD de combate
+
+O lobby é uma encadernação 3D real com folha curva. Capítulos Duelo, Magias, Rituais e Ajustes; mouse, PageUp/PageDown e Tab/Shift+Tab para navegar. No combate, instrumentos e avisos usam o estado real; G abre pausa. [Checkpoint com provas nativas e comparação](../docs/unity/GRIMOIRE_HUD.md). Validação de todos os aspectos/presets continua.

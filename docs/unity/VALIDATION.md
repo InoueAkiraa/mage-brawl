@@ -315,3 +315,7 @@ O executável de release Linux LZ4HC tem **356.038.316 bytes**, +137.189 bytes a
 ### Expansão das anomalias globais
 
 **72 testes Unity aprovados** (19 EditMode e 53 PlayMode), 1.118 asserções Core e 114 arquivos sintaticamente válidos, 624 ativos. O servidor original passou regressões reais de balanceamento, smoke e ritual de rede. Os dois novos catálogos de captura verificaram **72 casos nativos** (36 seleção dos equipamentos + 36 grimório e destinos). Provas de estado, contagem de colliders e origem óptica/limpeza são geradas do executável, mesmo fingerprint. Build 356,194,909 bytes. [Catálogo global, métricas e galerias](CHAOS_EXPANSION.md).
+
+### Grimório 3D e HUD
+
+Checkpoint funcional: 19 EditMode +57 PlayMode aprovados, Core 1118, Roslyn 122, 624 assets, 356333994 bytes, seis assinaturas físicas preservadas. Três rotas nativas completas Alto (16:9/16:10/21:9), uma revisão real de HUD e dez pares de desempenho comparado; a matriz restante está em execução. [Dados e capturas](GRIMOIRE_HUD.md).

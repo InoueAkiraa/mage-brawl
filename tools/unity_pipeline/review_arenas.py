@@ -3,7 +3,8 @@
 Runs one player per arena/mode, checks native JSON and emits a gallery report.
 Use DISPLAY or the platform's actual graphical session; never -nographics.
 """
-import argparse,json,os,subprocess
+import argparse,json,os,subprocess,time
+from native_window_focus import owned_display,focus_owned_xvfb
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 ARENAS=("island","forest","sky","glacier","volcano","traps")
@@ -12,7 +13,8 @@ def main():
  p.add_argument("--player",type=Path,default=ROOT/"unity/Builds/BrawlArcano.x86_64")
  p.add_argument("--out",type=Path,default=ROOT/"art-review/arena-review")
  p.add_argument("--arena",choices=ARENAS,action="append")
- p.add_argument("--mode",choices=("reference","overview","lobby","lobby-chaos","combat","stress","citadel-crown","citadel-district","composition","ground-detail","edge","edge-glyph","destruction","glacier-edge","glacier-bridge","glacier-break","glacier-dais","glacier-alpine","glacier-snow","volcano-approach","volcano-edge","volcano-break","volcano-lava","volcano-eruption","forest-court","forest-oak","forest-break","forest-path","forest-roots","forest-root-break","forest-approach","chaos-event-emitter","chaos-event-blade","chaos-event-shuffle","chaos-event-swap","chaos-event-switch-emitter","chaos-event-switch-blade","citadel-event-alignment","citadel-event-parade","citadel-event-festival","citadel-event-festival-classic","glacier-event-aurora","glacier-event-fracture","glacier-event-giant","volcano-event-caldera","volcano-event-ash","volcano-event-inversion","forest-event-bloom","forest-event-walking","forest-event-carnival","traps-event-ghostbells","traps-event-resonance","traps-event-mirror-moon","ritual-review-meteorfall","ritual-review-astral_shift","ritual-review-frost_age","sky-event-tide","sky-event-leviathans","sky-event-windturn","sky-crossing","sky-edge","sky-break","sky-clouds","sky-clouds-clear","sky-horizon","sky-winch","sky-winch-break","sky-approach","sky-district","sky-drain","light-study","traps-approach","traps-obelisk","traps-break","traps-ground","traps-edge"),action="append")
+ p.add_argument("--mode",choices=("reference","overview","lobby","lobby-chaos","menu-book-flow","combat","stress","citadel-crown","citadel-district","composition","ground-detail","edge","edge-glyph","destruction","glacier-edge","glacier-bridge","glacier-break","glacier-dais","glacier-alpine","glacier-snow","volcano-approach","volcano-edge","volcano-break","volcano-lava","volcano-eruption","forest-court","forest-oak","forest-break","forest-path","forest-roots","forest-root-break","forest-approach","chaos-event-emitter","chaos-event-blade","chaos-event-shuffle","chaos-event-swap","chaos-event-switch-emitter","chaos-event-switch-blade","citadel-event-alignment","citadel-event-parade","citadel-event-festival","citadel-event-festival-classic","glacier-event-aurora","glacier-event-fracture","glacier-event-giant","volcano-event-caldera","volcano-event-ash","volcano-event-inversion","forest-event-bloom","forest-event-walking","forest-event-carnival","traps-event-ghostbells","traps-event-resonance","traps-event-mirror-moon","ritual-review-meteorfall","ritual-review-astral_shift","ritual-review-frost_age","sky-event-tide","sky-event-leviathans","sky-event-windturn","sky-crossing","sky-edge","sky-break","sky-clouds","sky-clouds-clear","sky-horizon","sky-winch","sky-winch-break","sky-approach","sky-district","sky-drain","light-study","traps-approach","traps-obelisk","traps-break","traps-ground","traps-edge"),action="append")
+ p.add_argument("--book-short",action="store_true")
  p.add_argument("--frames",type=int,default=60)
  p.add_argument("--width",type=int,default=1280)
  p.add_argument("--height",type=int,default=720)
@@ -51,9 +53,26 @@ def main():
    if a.legacy_physics:cmd.append("--physics-queries=linear")
    if a.original_shadows:cmd.append("--terrain-shadows=original")
    if a.retain_visual_cpu:cmd.append("--retain-visual-mesh-cpu")
+   if mode=="menu-book-flow" and a.book_short:cmd.append("--book-short")
    if mode=="stress":cmd.append(f"--stress-seconds={a.stress_seconds}")
    if a.quality:cmd.append("--graphics="+a.quality)
-   print("REVIEW",id,mode,flush=True);subprocess.run(cmd,check=True,timeout=240,stdout=subprocess.DEVNULL)
+   print("REVIEW",id,mode,flush=True)
+   timeout=600 if mode=="menu-book-flow" else 240
+   private_display=owned_display(os.environ) if mode=="menu-book-flow" else None
+   if private_display:
+    # Only dev.display's own fresh Xvfb. Never focus a user's real desktop.
+    start=time.monotonic()
+    with subprocess.Popen(cmd,stdout=subprocess.DEVNULL) as child:
+     try:
+      focus_owned_xvfb(child,private_display,(a.width,a.height))
+      code=child.wait(timeout=max(1,timeout-(time.monotonic()-start)))
+      if code:raise subprocess.CalledProcessError(code,cmd)
+     finally:
+      if child.poll() is None:
+       child.terminate()
+       try:child.wait(timeout=8)
+       except subprocess.TimeoutExpired:child.kill();child.wait()
+   else:subprocess.run(cmd,check=True,timeout=timeout,stdout=subprocess.DEVNULL)
    if not dest.is_file() or dest.stat().st_size<1024 or not report.is_file():raise RuntimeError("Capture missing: "+str(dest))
    row=json.loads(report.read_text())
    if row.get("arena")!=id or row.get("mode")!=mode or row.get("screenshot")=="MISSING" or row.get("renderer")=="Null":raise RuntimeError("Invalid real review result: "+str(row))

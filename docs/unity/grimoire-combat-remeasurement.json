@@ -1,0 +1,52 @@
+{
+  "native": true,
+  "nativeFingerprint": "b589a787f3cda3139d9638f5f732a55cadfc4bf3450ee90b61c5a8822288db29",
+  "case": "island/potato/combat",
+  "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "renderer": "OpenGLCore",
+  "width": 960,
+  "height": 540,
+  "framesPerRun": 20,
+  "baselineSingleRunMs": 170.04190063476562,
+  "candidateInitialRunMs": 190.46075439453125,
+  "candidateIsolatedRepeats": [
+    {
+      "repeat": 1,
+      "medianMs": 168.59205627441406,
+      "p90Ms": 184.13787841796875,
+      "p99Ms": 187.4770050048828,
+      "drawCalls": 3085.0,
+      "triangles": 1017654.0,
+      "usedMemoryBytes": 342974636.0,
+      "renderTextureBytes": 7338796.0,
+      "reportSha256": "e546c6f1897086cc3ba8111e8cc2d54fc7103b07da7374c9ab4ba0d0a442d3ee",
+      "imageSha256": "67117babc8346c762a78952dbe09b257d7a8b67096f9dd7bedd0e8db55018409"
+    },
+    {
+      "repeat": 2,
+      "medianMs": 180.8809356689453,
+      "p90Ms": 227.533203125,
+      "p99Ms": 272.6273193359375,
+      "drawCalls": 3085.0,
+      "triangles": 1017654.0,
+      "usedMemoryBytes": 342667679.0,
+      "renderTextureBytes": 7338796.0,
+      "reportSha256": "1ae3ae373fcaeff40a9ddf2563a93f8aaa77c7fc5c4eefbcbf4b65670e98fe85",
+      "imageSha256": "f668c3c4d28d287d89fcc04a7ac54ee4c14559e79981399465977f4f72929d78"
+    },
+    {
+      "repeat": 3,
+      "medianMs": 185.322021484375,
+      "p90Ms": 247.8817901611328,
+      "p99Ms": 273.02691650390625,
+      "drawCalls": 3085.0,
+      "triangles": 1017654.0,
+      "usedMemoryBytes": 342988290.0,
+      "renderTextureBytes": 7338796.0,
+      "reportSha256": "0e6c75f42ac142f63f490e5aad60b0e0e879f537da3a2663c35f506c25b5c232",
+      "imageSha256": "787b4f5ce82c42410411a8273c597971abdd7fa896af86b16da05b384e99c0ed"
+    }
+  ],
+  "candidateRepeatMedianMs": 180.8809356689453,
+  "caveat": "Short software-rendered samples; isolated repeats measure final player only. Do not infer hardware GPU FPS or cause of timing variance. No change to simulation or graphics tier."
+}

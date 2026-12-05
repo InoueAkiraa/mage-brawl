@@ -182,3 +182,7 @@ A [vertical inicial de Anomalias de Caos](CHAOS_ANOMALY.md) separa uma surpresa 
 ## Atualização — três anomalias e origem óptica
 
 O [catálogo de anomalias globais](CHAOS_EXPANSION.md) mantém os 18 eventos locais e as três catástrofes previamente validados. A nova expansão teve 72 casos nativos (seis arenas, três presets, quatro variantes/regras), mesma geometria física e restauração de estados. O projetor de luz utiliza o ponto emissor da malha empunhada, sem trajetória visual duplicada nos contatos próximos; os testes também verificam a linha em vista de mundo. A validação visual não equivale a fidelidade integral a um jogo de referência. A direção autoral, leitura do HUD em fundos claros/escuros e um grimório físico navegável são o próximo gate de produção.
+
+## Atualização — grimório físico e leitura de combate
+
+O [checkpoint do grimório/HUD](GRIMOIRE_HUD.md) já tem malha volumétrica, folha deformável e entrada real validada. Capturas em Alto e três formatos provam o fluxo; os demais casos ainda estão em revisão, sem prometer fidelidade total ou FPS de GPU física.

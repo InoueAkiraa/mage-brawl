@@ -129,3 +129,7 @@ Após a matriz, `review_phenomena_index.py` agrega as medições e a cobertura d
 ### Catálogo global ampliado
 
 `review_chaos_switch.py capture` revisa as duas direções de seleção, ataques aceitos e origem óptica real dos modelos fictícios, sem alterar o resultado da autoridade. `review_chaos_world.py capture` percorre a permutação do grimório e a troca de posições: congela apenas o relógio do ensaio, usa atores/colisores reais, prova conjuração durante e depois e registra os estados. Cada matriz tem seis arenas × duas variantes × três presets. Ambas exigem o mesmo fingerprint real e `report` produz as galerias e os JSONs.
+
+### Revisão nativa do grimório e HUD
+
+Os comandos review_grimoire.py, review_hud_matrix.py, review_hud_phenomena.py, review_grimoire_arenas.py e review_grimoire_performance.py produzem provas nativas e medições reais vinculadas a fingerprint/hash. O helper de foco opera somente em Xvfb privado criado por dev.py. [Checkpoint, comandos e dados](GRIMOIRE_HUD.md). Não executar matrizes gráficas em paralelo.

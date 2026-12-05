@@ -29,6 +29,10 @@ Modo de treino offline jogável, quatro familiares e seis arenas. A integração
 
 <table><tr><td width="50%"><img src="docs/unity/media/keeper-keeper-idle.webp" alt="Cidadela, cajado e HUD reais da Unity"></td><td width="50%"><img src="docs/unity/media/six-arena-current-comparison.webp" alt="Seis arenas reais da Unity"></td></tr></table>
 
+**Grimório físico e HUD da Unity** — [checkpoint funcional, capturas e testes](docs/unity/GRIMOIRE_HUD.md) · [virada de página](docs/unity/media/grimoire-leaf-native.webp) · [magias](docs/unity/media/grimoire-loadout-native.webp) · [ajustes](docs/unity/media/grimoire-settings-native.webp).
+
+<table><tr><td width="50%"><img src="docs/unity/media/grimoire-lobby-native.webp" alt="Grimório físico em 3D na Unity"></td><td width="50%"><img src="docs/unity/media/grimoire-hud-native.webp" alt="HUD de combate com estado real"></td></tr></table>
+
 [**Executar a versão Unity →**](unity/README.md) · [Validação e pendências](docs/unity/VALIDATION.md) · [Perfis Batata, Médio e Alto / medições](docs/unity/PERFORMANCE.md) · [Cidadela: coroa e cidade suspensa](docs/unity/CITADEL_DISTRICTS.md)
 > **Revisão de produção:** [Ruínas Celestes](docs/unity/SKY_DISTRICTS.md) · [Auditoria de iluminação das seis arenas](docs/unity/CELESTIAL_LIGHTING.md) · [Eventos das Ruínas Celestes](docs/unity/LIVE_SKY_EVENTS.md) · [Eventos da Cidadela](docs/unity/LIVE_CITADEL_EVENTS.md) · [Fenômenos das quatro outras arenas](docs/unity/WORLD_PHENOMENA.md) — **18/18** · [Ults ampliadas](docs/unity/ULTIMATES_V2.md) · [Feira de relíquias v2](docs/unity/FESTIVAL_V2.md) · [Validação nativa e performance](docs/unity/PHENOMENA_VALIDATION.md).
 

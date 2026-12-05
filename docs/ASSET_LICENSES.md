@@ -75,3 +75,7 @@ Malhas dos dois equipamentos de luz, poses de inspeção/ação, apresentação 
 ### Expansão das anomalias globais
 
 Redesenhos dos aparatos de energia e luz, âncora visual da malha, gestos e efeitos de seleção/disparo fictício, glifos de manuscrito, marcas e portais: fontes autorais procedurais, incluindo shader e síntese sonora local; reutilizam materiais já licenciados. Nenhum modelo ou procedimento de arma real, ativo/animação proprietária de outro jogo ou gravação externa foi integrado. A pesquisa de fontes comerciais gratuitas e a decisão de não importar o candidato alienígena para a assinatura contemporânea principal são documentadas no catálogo.
+
+### Unity — Grimório 3D e HUD
+
+Geometria, folha curva, texturas procedurais, ornamentos e clipes de navegação autorais. Reutilização de Brown Leather (Poly Haven CC0), demais materiais, pintura e fontes previamente catalogados. Nenhum novo pacote externo de armamento, assets ou animações proprietárias foi integrado.

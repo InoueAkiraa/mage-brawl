@@ -5,6 +5,8 @@ using BrawlArcano.Gameplay;
 using BrawlArcano.Magic;
 using BrawlArcano.Player;
 using BrawlArcano.VFX;
+using BrawlArcano.UI;
+using UnityEngine.UI;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -53,6 +55,28 @@ public sealed class ChaosSwitchSmoke {
         if(blade){Assert.That(world,Is.Null);Assert.That(view,Is.Null);}
         else{Assert.That(world,Is.Not.Null);Assert.That(view,Is.Not.Null);}
     }
+    static void AssertHud(TrainingSession s,bool equipment,string eventPhase){
+        s.hud.Refresh(false);
+        var labels=s.hud.GetComponentsInChildren<Text>(true);
+        var selected=labels.Single(x=>x.name=="Selected spell");
+        var metadata=labels.Single(x=>x.name=="Selected spell state");
+        var ribbon=s.hud.GetComponentsInChildren<ArcaneDialGraphic>(true).Single(x=>x.kind==ArcaneDialKind.ChargeRibbon);
+        Assert.That(ribbon.gameObject.activeInHierarchy,Is.EqualTo(equipment),"the real charge instrument is exclusive to the equipment anomaly");
+        for(int i=1;i<=8;i++){
+            var slot=s.hud.GetComponentsInChildren<RectTransform>(true).Single(x=>x.name=="Grimoire seal "+i);
+            Assert.That(slot.gameObject.activeInHierarchy,Is.EqualTo(!equipment),"no obsolete spell/charge UI during the temporary action");
+        }
+        if(equipment){
+            Assert.That(selected.text,Is.EqualTo(s.ChaosEquipmentName));
+            Assert.That(metadata.text,Does.Contain($"CARGA {Mathf.FloorToInt(s.ChaosCharge)}/100"));
+            Assert.That(ribbon.Value,Is.EqualTo(s.ChaosCharge*.01f).Within(.002f));
+            if(s.ChaosAttackRemaining>.01f&&s.Local.State.Stun<=0)Assert.That(metadata.text,Does.Contain("RECARGA"));
+        }else Assert.That(selected.text,Is.EqualTo(s.SelectedSpell.spec.name));
+        var eventTitle=labels.Single(x=>x.name=="World event title");
+        var phase=labels.Single(x=>x.name=="World event phase");
+        Assert.That(eventTitle.gameObject.activeInHierarchy,Is.EqualTo(eventPhase!=null));
+        if(eventPhase!=null){Assert.That(phase.text,Does.StartWith(eventPhase));Assert.That(eventTitle.text,Is.EqualTo(s.LiveEvent.Spec.Title));}
+    }
     static void AssertEmission(TrainingSession s,bool blade){
         if(blade)return;
         s.cameraRig.Present(.033f);s.effects.RefreshChaosOpticalPresentation();
@@ -95,21 +119,21 @@ public sealed class ChaosSwitchSmoke {
             Assert.That(s.TryChaosSelectForReview(!initialBlade),Is.False);
             Assert.That(s.TryReviewLiveEvent(EventId),Is.True);
             float start=s.LiveEvent.Start,active=start+def.Warning+.7f;
-            s.SampleLiveEventForReview(start+def.Warning*.8f);
+            s.SampleLiveEventForReview(start+def.Warning*.8f);AssertHud(s,false,"AVISO");
             Assert.That(s.TryChaosSelectForReview(!initialBlade),Is.False,"selection not available during warning");
-            s.SampleLiveEventForReview(active);AssertChoice(s,initialBlade);
+            s.SampleLiveEventForReview(active);AssertChoice(s,initialBlade);AssertHud(s,true,"EVENTO ATIVO");
             Assert.That(s.ChaosCharge,Is.EqualTo(ChaosCombat.Capacity).Within(.001f));
             var otherNames=s.Actors.Skip(1).Select(a=>a.staffRelic.FestivalArtifact).ToArray();
             string impact="";s.Magic.ImpactConfirmed+=(a,point,id)=>{if(a==local)impact=id;};
             float hp=target.State.Hp;Assert.That(s.TryChaosAttackForReview(target.Center),Is.True);
             Assert.That(target.State.Hp,Is.EqualTo(hp-Damage(initialBlade)).Within(.001f));Assert.That(impact,Is.EqualTo(Id(initialBlade)));
-            Assert.That(s.cameraRig.Gesture,Is.EqualTo(Gesture(initialBlade)));AssertEmission(s,initialBlade);
+            Assert.That(s.cameraRig.Gesture,Is.EqualTo(Gesture(initialBlade)));AssertEmission(s,initialBlade);AssertHud(s,true,"EVENTO ATIVO");
             float spent=s.ChaosCharge,originalWait=s.ChaosAttackRemaining;
             Assert.That(spent,Is.EqualTo(ChaosCombat.Capacity-Cost(initialBlade)).Within(.001f));
             Assert.That(originalWait,Is.GreaterThan(ChaosCombat.SelectionDelay));
             Assert.That(s.cameraRig.TryInspectArtifact(),Is.True);
             Assert.That(s.TryChaosSelectForReview(!initialBlade),Is.True,"select opposite virtual tool even during prior attack recovery");
-            AssertChoice(s,!initialBlade);Assert.That(s.cameraRig.Inspecting,Is.False,"switch cancels obsolete inspection");
+            AssertChoice(s,!initialBlade);AssertHud(s,true,"EVENTO ATIVO");Assert.That(s.cameraRig.Inspecting,Is.False,"switch cancels obsolete inspection");
             Assert.That(s.ChaosCharge,Is.EqualTo(spent).Within(.001f),"selection cannot refill or spend the shared charge");
             Assert.That(s.ChaosAttackRemaining,Is.GreaterThanOrEqualTo(originalWait-.001f),"selection never shortens an earlier action cooldown");
             Assert.That(s.TryChaosSelectForReview(!initialBlade),Is.False,"same choice is a no-op");
@@ -123,7 +147,7 @@ public sealed class ChaosSwitchSmoke {
             Assert.That(s.TryChaosAttackForReview(target.Center),Is.True);
             Assert.That(target.State.Hp,Is.EqualTo(hp-Damage(!initialBlade)).Within(.001f));
             Assert.That(impact,Is.EqualTo(Id(!initialBlade)),"authority now resolves selected counterpart, not seed parity");
-            Assert.That(s.cameraRig.Gesture,Is.EqualTo(Gesture(!initialBlade)));AssertEmission(s,!initialBlade);
+            Assert.That(s.cameraRig.Gesture,Is.EqualTo(Gesture(!initialBlade)));AssertEmission(s,!initialBlade);AssertHud(s,true,"EVENTO ATIVO");
             Assert.That(s.ChaosCharge,Is.EqualTo(chargeBefore-Cost(!initialBlade)).Within(.001f));
 
             // Switching when otherwise ready introduces the short common
@@ -147,9 +171,9 @@ public sealed class ChaosSwitchSmoke {
             s.SampleLiveEventForReview(readyAt+ChaosCombat.SelectionDelay+.4f);
             Assert.That(s.TryChaosSelectForReview(!initialBlade),Is.True);
             float retainedHp=target.State.Hp;
-            s.SampleLiveEventForReview(start+def.Warning+def.Duration+.3f);
+            s.SampleLiveEventForReview(start+def.Warning+def.Duration+.3f);AssertHud(s,false,"RETORNO");
             Assert.That(s.TryChaosSelectForReview(initialBlade),Is.False);
-            s.SampleLiveEventForReview(start+def.Total+.1f);yield return null;
+            s.SampleLiveEventForReview(start+def.Total+.1f);yield return null;AssertHud(s,false,null);
             Assert.That(s.ChaosActive,Is.False);Assert.That(s.Local.staffRelic.FestivalArtifact,Is.Empty);Assert.That(s.cameraRig.Relic.FestivalArtifact,Is.Empty);
             Assert.That(local.staffRelic.OpticalEmitterAnchor,Is.Null);Assert.That(s.cameraRig.Relic.OpticalEmitterAnchor,Is.Null);
             Assert.That(s.effects.HasChaosEmission,Is.False);Assert.That(s.effects.HasChaosOpticalPacket,Is.False);Assert.That(s.effects.HasChaosLocalConnector,Is.False);
@@ -171,5 +195,58 @@ public sealed class ChaosSwitchSmoke {
             s.BackToLobby();s.enabled=true;yield return null;
         }
         s.SetChaosEnabled(false);
+    }
+
+    [UnityTest] public IEnumerator OpticalPresentationCanJoinAVisibleWorldContinuation(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;s.SetChaosEnabled(true);
+        var def=LiveEventCatalog.Find(EventId);
+        s.Begin(GameData.Elements,"meteorfall",SeedFor(false));yield return new WaitForFixedUpdate();
+        s.enabled=false;
+        try{
+            Assert.That(s.TryReviewLiveEvent(EventId),Is.True);
+            s.SampleLiveEventForReview(s.LiveEvent.Start+def.Warning+.7f);
+            AssertChoice(s,false);
+            var rig=s.cameraRig;rig.Present(.033f);
+            var state=s.Local.State;float hp=state.Hp,mana=state.Mana,charge=s.ChaosCharge;
+            Vector3 end=Vector3.zero;bool found=false;
+            // Presentation-only diagnostic points in the virtual world.
+            // No contact, damage, aim or gameplay rules are resolved here.
+            // Near real-contact cases have already been tested above; cover
+            // the world-tail branch using actual camera and model geometry.
+            foreach(float z in new[]{5f,9f,14f}){
+                if(found)break;
+                for(int y=1;y<=9&&!found;y++)for(int x=1;x<=9&&!found;x++){
+                    s.effects.ClearChaosAttacks();
+                    end=rig.view.ViewportToWorldPoint(new Vector3(x*.1f,y*.1f,z));
+                    var marker=s.Local.staffRelic.OpticalEmitterAnchor;
+                    s.effects.ChaosAttack(marker.position,(end-marker.position).normalized,end,false,false,s.Local.staffRelic,rig);
+                    s.effects.RefreshChaosOpticalPresentation();
+                    found=s.effects.HasChaosLocalTail;
+                }
+            }
+            Assert.That(found,Is.True,"At least one on-screen virtual endpoint must admit the world-tail presentation");
+            Assert.That(s.effects.HasChaosLocalConnector,Is.True);
+            Assert.That(s.effects.ChaosFullWorldLinkVisible,Is.False);
+            float t=s.effects.LastChaosWorldJoinProgress;
+            Assert.That(t,Is.GreaterThan(0).And.LessThan(1));
+            var worldJoin=Vector3.Lerp(s.effects.LastChaosWorldOrigin,end,t);
+            Assert.That(Vector3.Distance(s.effects.LastChaosLocalTailOrigin,worldJoin),Is.LessThan(.003f));
+            Assert.That(Vector3.Distance(s.effects.LastChaosContact,end),Is.LessThan(.003f));
+            Assert.That(Vector3.Distance(s.effects.LastChaosLocalOrigin,rig.Relic.OpticalEmitterAnchor.position),Is.LessThan(.003f));
+            var fp=rig.WeaponCamera.WorldToViewportPoint(s.effects.LastChaosLocalConnectorEnd);
+            var wp=rig.view.WorldToViewportPoint(worldJoin);
+            Assert.That(Vector2.Distance(new Vector2(fp.x,fp.y),new Vector2(wp.x,wp.y)),Is.LessThan(.003f));
+            Assert.That(s.effects.HasChaosLocalPacket,Is.True);
+            Assert.That(s.effects.HasChaosOpticalPacket,Is.True);
+            Assert.That(s.effects.LastChaosPacketProgress,Is.LessThan(t));
+            Assert.That(state.Hp,Is.EqualTo(hp));Assert.That(state.Mana,Is.EqualTo(mana));Assert.That(s.ChaosCharge,Is.EqualTo(charge));
+        }finally{
+            s.effects.ClearChaosAttacks();s.BackToLobby();s.enabled=true;s.SetChaosEnabled(false);
+        }
+        yield return null;
+        Assert.That(s.effects.HasChaosEmission,Is.False);
+        Assert.That(s.effects.HasChaosLocalTail,Is.False);
+        Assert.That(s.effects.HasChaosLocalPacket,Is.False);
     }
 }
