@@ -130,6 +130,13 @@ def prepare():
             records.append({"source":extremes.relative_to(ROOT).as_posix(),"source_sha256":sha(extremes),"output":dst,"output_sha256":sha(stage/dst),
                 "license":"LicenseRef-Original-Project","origin":"Original concept-led glacial, volcanic and sanctuary architecture; Blender geometry",
                 "concept_sha256":sha(ROOT/"docs/reference/six-arena-mood-sheet.png"),**{k:v for k,v in row.items() if k!="output"}})
+        spell_meshes=ROOT/"tools/unity_pipeline/spell_mesh_assets.py"
+        checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",spell_meshes,"--",stage/"Models",REVIEW/"spell-meshes.json"],stdout=(REVIEW/"spell-meshes.log").open("w"),stderr=subprocess.STDOUT)
+        for row in read(REVIEW/"spell-meshes.json"):
+            dst="Models/"+row["output"]
+            records.append({"source":spell_meshes.relative_to(ROOT).as_posix(),"source_sha256":sha(spell_meshes),"output":dst,
+                "output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project","origin":"Original solid glacial spell mesh; canonical wall envelope",
+                **{k:v for k,v in row.items() if k!="output"}})
         # Source-based seamless mineral materials: original art + CC0 scan detail.
         material_script=ROOT/"tools/unity_pipeline/hero_materials.py"
         checkrun([sys.executable,material_script,stage/"Textures"])

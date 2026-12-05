@@ -51,11 +51,9 @@ namespace BrawlArcano.World {
             bool cylinder=spec.shape=="cyl";var size=cylinder?new Vector3(spec.r*2,spec.h,spec.r*2):new Vector3(spec.w,spec.h,spec.d);
             var visual=Child("Visual",root.transform);
             if(temporary){
-                var mat=art.Material("Ice");Primitive(PrimitiveType.Cube,visual.transform,"Facet core",new Vector3(0,size.y*.5f,0),size,mat);
-                for(int i=0;i<5;i++){
-                    var shard=Primitive(PrimitiveType.Cube,visual.transform,"Ice facets",new Vector3((i-2)*size.x/5,size.y*.82f,0),new Vector3(size.x*.14f,size.y*.3f,size.z*.72f),art.Material("IceLight"));
-                    shard.transform.localRotation=Quaternion.Euler(0,15*(i%2),8*(i-2));
-                }
+                // The canonical wall collider stays a solid box. Art is a bevelled,
+                // crystalline masonry slab fitted to that exact envelope.
+                Fit(art,"fx_ice_wall",visual.transform,size);
             }else{
                 bool forestTree=biome=="forest"&&(spec.kind=="tree"||spec.kind=="bigtree");
                 string key=forestTree?"lib_forest_tree_"+((spec.id[spec.id.Length-1]%2)+1):

@@ -5,7 +5,11 @@ using UnityEngine.Rendering;
 namespace BrawlArcano.World {
     public sealed class MapAtmosphere : MonoBehaviour {
         public Light sun,fill;
-        Material sky;Material eclipseMaterial;GameObject weatherRoot,ambientRoot;ArtCatalog art;float arenaRadius;
+        Material sky,ritualSky;GameObject weatherRoot,ambientRoot;ArtCatalog art;float arenaRadius;
+        BrawlArcano.VFX.RitualWeatherVisual ritualWeather;
+        string runningWeather="";
+        public string ActiveWeather=>runningWeather;
+        public int FrostedSlots=>ritualWeather?.FrostedMaterialSlots??0;
         Color fog,ambient,sunColor,skyTint;
         float sunIntensity,density;
         public void Apply(ArenaSpec arena,ArtCatalog art){
@@ -69,39 +73,35 @@ namespace BrawlArcano.World {
             amount=Mathf.Clamp01(amount);
             RenderSettings.fogColor=Color.Lerp(fog,value,amount*.58f);
             RenderSettings.ambientLight=Color.Lerp(ambient,value,amount*.38f);
-            RenderSettings.fogDensity=density*(1+amount*.55f);
+            RenderSettings.fogDensity=density*(1+amount*(runningWeather=="frost_age"?1.65f:runningWeather=="astral_shift"?.95f:.60f));
             if(sun){sun.color=Color.Lerp(sunColor,value,amount*.7f);sun.intensity=sunIntensity*(1-amount*.31f);}
-            if(sky){string prop=sky.HasProperty("_Tint")?"_Tint":"_SkyTint";sky.SetColor(prop,Color.Lerp(skyTint,value,amount*.57f));}
+            if(ritualSky)ritualSky.SetFloat("_Strength",amount);else if(sky){string prop=sky.HasProperty("_Tint")?"_Tint":"_SkyTint";sky.SetColor(prop,Color.Lerp(skyTint,value,amount*.57f));}
         }
-        public void BeginWeather(string id,Color color){
-            EndWeather();weatherRoot=new GameObject("Ritual weather • "+id);
-            var weather=new GameObject(id=="frost_age"?"Snow":"Astral dust");weather.transform.SetParent(weatherRoot.transform,false);
-            weather.transform.position=Vector3.up*(id=="astral_shift"?.3f:14);
-            var p=weather.AddComponent<ParticleSystem>();p.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
-            var main=p.main;main.loop=true;main.playOnAwake=false;main.simulationSpace=ParticleSystemSimulationSpace.World;
-            main.startLifetime=new ParticleSystem.MinMaxCurve(2.2f,4.8f);main.startSize=new ParticleSystem.MinMaxCurve(.05f,.17f);
-            main.startColor=new Color(color.r,color.g,color.b,.48f);main.startSpeed=0;main.maxParticles=300;
-            var shape=p.shape;shape.shapeType=ParticleSystemShapeType.Box;shape.scale=new Vector3(arenaRadius*1.8f,.4f,arenaRadius*1.8f);
-            var velocity=p.velocityOverLifetime;velocity.enabled=true;velocity.space=ParticleSystemSimulationSpace.World;
-            velocity.x=new ParticleSystem.MinMaxCurve(-1.2f,1.2f);velocity.y=new ParticleSystem.MinMaxCurve(id=="astral_shift"?1.7f:-4.0f,id=="astral_shift"?4.0f:-2.4f);
-            velocity.z=new ParticleSystem.MinMaxCurve(-1.1f,1.1f);
-            var em=p.emission;em.rateOverTime=id=="frost_age"?65:37;
-            var r=weather.GetComponent<ParticleSystemRenderer>();r.sharedMaterial=art.Material("FxParticle");r.shadowCastingMode=ShadowCastingMode.Off;
-            p.Play();
-            if(id=="astral_shift"){
-                var eclipse=GameObject.CreatePrimitive(PrimitiveType.Sphere);eclipse.name="Astral eclipse";eclipse.transform.SetParent(weatherRoot.transform,false);
-                eclipse.transform.position=new Vector3(-54,65,-100);eclipse.transform.localScale=Vector3.one*28;
-                var c=eclipse.GetComponent<Collider>();c.enabled=false;Destroy(c);
-                eclipseMaterial=new Material(art.Material("FxSolid"));eclipseMaterial.SetColor("_BaseColor",new Color(.11f,.025f,.16f));
-                eclipse.GetComponent<Renderer>().sharedMaterial=eclipseMaterial;eclipse.GetComponent<Renderer>().shadowCastingMode=ShadowCastingMode.Off;
+        public void BeginWeather(string id,Color color,ArenaRuntime arena=null){
+            EndWeather();runningWeather=id;weatherRoot=new GameObject("Ritual weather • "+id);
+            weatherRoot.transform.SetParent(transform,false);
+            if(ambientRoot)ambientRoot.SetActive(false);
+            // Use a distinct temporary sky material. The base panorama object is
+            // never destroyed or recolored permanently by the ritual.
+            if(sky&&sky.HasProperty("_MainTex")&&art.Material("FxRitualSky")){
+                ritualSky=new Material(art.Material("FxRitualSky"));
+                ritualSky.SetTexture("_MainTex",sky.GetTexture("_MainTex"));
+                ritualSky.SetFloat("_Exposure",sky.HasProperty("_Exposure")?sky.GetFloat("_Exposure"):.75f);
+                ritualSky.SetFloat("_Rotation",sky.HasProperty("_Rotation")?sky.GetFloat("_Rotation"):0);
+                ritualSky.SetFloat("_RitualStyle",id=="meteorfall"?1:id=="astral_shift"?2:3);
+                ritualSky.SetFloat("_Strength",1);
+                RenderSettings.skybox=ritualSky;
             }
+            ritualWeather=new BrawlArcano.VFX.RitualWeatherVisual(art,weatherRoot.transform,arena,id,color);
         }
         void EndWeather(){
-            if(weatherRoot){Destroy(weatherRoot);weatherRoot=null;}
-            if(eclipseMaterial){Destroy(eclipseMaterial);eclipseMaterial=null;}
+            ritualWeather?.Dispose();ritualWeather=null;
+            if(weatherRoot){weatherRoot.SetActive(false);Destroy(weatherRoot);weatherRoot=null;}
+            if(ritualSky){if(RenderSettings.skybox==ritualSky)RenderSettings.skybox=sky;Destroy(ritualSky);ritualSky=null;}
+            if(ambientRoot)ambientRoot.SetActive(true);runningWeather="";
         }
         public void Restore(){
-            EndWeather();
+            EndWeather();if(sky)RenderSettings.skybox=sky;
             RenderSettings.fogColor=fog;RenderSettings.fogDensity=density;RenderSettings.ambientLight=ambient;
             if(sun){sun.color=sunColor;sun.intensity=sunIntensity;}
             if(sky)sky.SetColor(sky.HasProperty("_Tint")?"_Tint":"_SkyTint",skyTint);

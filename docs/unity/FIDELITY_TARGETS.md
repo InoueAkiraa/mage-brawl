@@ -29,3 +29,23 @@ Prancha: [seis mapas](../reference/six-arena-mood-sheet.png), [construção](../
 ## Fluxo
 
 Usar as bibliotecas CC0 já baixadas, buscar recursos adicionais somente quando faltarem formas ou materiais, adaptar no Blender, gerar ou esculpir os elementos exclusivos necessários. Os seis mapas já estão acessíveis no treino; fazer cada um capturável com revisão repetível, com a mesma autoridade e testes. Priorizar a conclusão do visual de todos os mapas antes de dispersar para adições de quantidade; depois aprofundar as diferenças de arte remanescentes.
+
+
+## Atualização — volume, assinatura e clima da magia
+
+A [passagem visual dos feitiços](SPELL_VFX.md) aplica malhas tridimensionais, shaders especializados, partículas, luz, movimento, formas de impacto e status do CombatState em todas as oito famílias e 24 variantes. Os três rituais mudam o céu/clima no player, com cobertura de gelo temporária e levitação cosmética, respeitando avisos e efeitos da autoridade. A parede de gelo é um FBX autoral com 2.188 triângulos reimportado e validado no Blender.
+
+[Galeria dos 24 feitiços](media/spellbook-vfx.webp) · [Galeria dos rituais](media/ritual-vfx.webp). A aprovação final do visual dos mapas, calibração de VFX em jogo humano, GPU-alvo, áudio e multiplayer permanece aberta.
+
+## Próxima revisão: lacunas visíveis, não quantidade de assets
+
+A releitura da comparação das seis arenas deixou claras as diferenças que um simples aumento do catálogo não resolverá. Antes de considerar qualquer mapa terminado, trabalhar nestes pontos, mantendo todas as novas peças jogáveis ligadas ao setor/estrutura que possui seu dano:
+
+- **Cidadela:** a referência é um observatório largo com fachada, alas, estátuas e grandes anéis astronômicos; no jogo o ponto focal ainda lê como uma torre isolada. Produzir uma composição larga com alas, pedestal e arcos laterais com silhueta de templo. Mapear o volume jogável para colisão real e os fundos monumentais fora do limite de jogo para arquitetura não jogável explicitamente distante. Repetir a captura no chão: fachada, coroa e estátuas precisam ser legíveis juntos. Atenuar a grade de juntas escuras repetidas e distribuir destroços/musgo em clusters.
+- **Geleira:** formas de montanha ainda muito facetadas; criar estratos de neve e gelo, falésias reconhecíveis e uma camada de montanha distante mais natural. Manter as dez passagens originais e fendas físicas. Medir contraste de cristais/túnel e profundidade na câmera de jogador.
+- **Vulcão:** a lava ainda mostra células muito uniformes, o templo se perde em marrom e o fundo carece de relevo. Usar fluxo, bordas de magma e fumaça em geologia irregular; criar fachada monumental, luz localizada e bandeiras. Os hazards continuam usando os recortes e DPS canônicos. Comparar fissuras incandescentes e limites visíveis em jogo, não apenas o brilho.
+- **Ruínas no Céu:** há arcos e plataformas reais, mas falta um mar de nuvens abaixo com várias profundidades, terraços e ruínas monumentais distantes; criar composição de ilhas em camadas sem falsa superfície de colisão. Decorar as pontes e setores que se movem com eles, testar depois da ruptura.
+- **Floresta:** o plano ainda parece pavimento rodeado de árvore baixa e fog verde. Priorizar raízes, escala de copa, musgo/terra entre pedras, variação vertical de ruínas e raios de luz dourada/filtrada. Comprar ou copiar arte não é necessário; o catálogo CC0 já permite combinações e autoria no Blender.
+- **Santuário:** mono-violeta e silhueta de fachada rasa. Precisam aparecer grandes molduras de cantaria, chama âmbar, gradação de penumbra e piso com canaletas/símbolos que orientem as armadilhas. Não adicionar espinhos que pareçam perigosos mas não funcionem; se forem introduzidos futuramente devem ter aviso, dano e integração canônica explícitos.
+
+**Ordem de fechamento:** silhueta e escala do ponto focal → materiais do solo/escala de juntas → profundidade atmosférica → enquadramento de combate com magias → capturas e teste de dano. A mesma comparação deve documentar cada correção e qualquer compromisso de jogabilidade. A imagem conceitual é pintura; a arte final precisa traduzir suas formas, materiais, composição e clima em geometria/materiais de verdade.

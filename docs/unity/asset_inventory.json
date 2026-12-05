@@ -2627,6 +2627,23 @@
       "roundtrip": "pass"
     },
     {
+      "source": "tools/unity_pipeline/spell_mesh_assets.py",
+      "source_sha256": "aafe8b9752f2ad11aaacda39aa7d7a1eff0b9a4efdb3364930301276037587fb",
+      "output": "Models/fx_ice_wall.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original solid glacial spell mesh; canonical wall envelope",
+      "triangles": 2188,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "GlacialIce",
+        "GlacierTrim",
+        "TempleRuneIce"
+      ],
+      "roundtrip": "pass"
+    },
+    {
       "source": "tools/unity_pipeline/hero_materials.py",
       "source_sha256": "e1ceed395a10bf24cd3010f1bc7ba863b6a2742cf05501e42aa055bfbd09dd24",
       "output": "Textures/hero_paving_albedo.png",

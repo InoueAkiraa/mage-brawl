@@ -64,6 +64,104 @@ namespace BrawlArcano.Gameplay {
             File.WriteAllText(Path.ChangeExtension(path,"json"),JsonUtility.ToJson(report,true));
             Debug.Log("BRAWL ELEMENT REVIEW "+JsonUtility.ToJson(report));Application.Quit(0);
         }
+        string ReviewFile(string path,string suffix)=>Path.Combine(Path.GetDirectoryName(path),Path.GetFileNameWithoutExtension(path)+"-"+suffix+".png");
+        IEnumerator SaveFrame(string file){
+            if(File.Exists(file))File.Delete(file);
+            yield return new WaitForEndOfFrame();ScreenCapture.CaptureScreenshot(file);
+            for(int i=0;i<120&&!File.Exists(file);i++)yield return null;
+        }
+        void FrameImpact(TrainingSession s,Vector3 point,Vector3 feet,float radius,bool thunder){
+            var direction=feet-point;direction.y=0;if(direction.sqrMagnitude<1)direction=new Vector3(.8f,0,.6f);
+            direction.Normalize();
+            float distance=Mathf.Max(3.6f,radius*1.55f);
+            Vector3 center=point+Vector3.up*(thunder?1.55f:Mathf.Max(.42f,radius*.19f));
+            Vector3 chosen=point+direction*distance+Vector3.Cross(Vector3.up,direction)*distance*.55f+Vector3.up*(distance*.62f+.65f);
+            float score=-1;
+            for(int i=0;i<8;i++){
+                var side=Quaternion.Euler(0,30+i*45,0)*direction;
+                var candidate=point+side*distance*1.12f+Vector3.up*(distance*.62f+.65f);
+                if(Physics.CheckSphere(candidate,.35f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore))continue;
+                var ray=center-candidate;
+                float sight=Physics.Raycast(candidate,ray.normalized,out var obstruction,ray.magnitude,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)?obstruction.distance/ray.magnitude:1;
+                if(sight>score){chosen=candidate;score=sight;}
+                if(sight>=.96f)break;
+            }
+            s.cameraRig.transform.position=chosen;s.cameraRig.transform.LookAt(center);
+        }
+        IEnumerator CaptureSpellbook(TrainingSession s,string path){
+            // Fixed presentation clock lets CPU rasterizers capture an equivalent
+            // animation phase rather than skipping effects on slow machines.
+            Time.captureFramerate=15;s.ReviewControlled=true;
+            var names=new List<string>();var impacts=new List<string>();
+            foreach(var spell in s.catalog.spells){
+                string id=spell.spec.id;s.BackToLobby();yield return null;
+                s.Begin(new[]{id},s.catalog.presets[0].ultimate);s.hud.gameObject.SetActive(false);
+                s.cameraRig.ClearActor();yield return new WaitForFixedUpdate();
+                var feet=new Vector3(18,0,0);
+                if(!s.Arena.TryFloor(feet.x,feet.z,s.Clock,out var y)){Application.Quit(4);yield break;}
+                feet.y=y+.10f;s.Local.Respawn(feet);Physics.SyncTransforms();
+                for(int i=0;i<14&&!s.Local.Controller.isGrounded;i++)yield return new WaitForFixedUpdate();
+                var target=s.Arena.structures[1].transform.position+Vector3.up*Mathf.Max(1.3f,spell.spec.radius+.22f);
+                bool confirmed=false;Vector3 point=target;
+                s.Magic.ImpactConfirmed+=(actor,where,spellId)=>{if(actor==s.Local&&spellId==id&&!confirmed){confirmed=true;point=where;}};
+                bool accepted=false;
+                if(spell.spec.type=="wall"){
+                    for(int i=0;i<16&&!accepted;i++){
+                        var aim=feet+Quaternion.Euler(0,i*22.5f,0)*Vector3.forward*5.5f;
+                        accepted=s.Magic.TryCast(s.Local,spell,aim,s.Clock);
+                    }
+                }else accepted=s.Magic.TryCast(s.Local,spell,target,s.Clock);
+                if(!accepted){Debug.LogError("Spellbook cast rejected "+id);Application.Quit(4);yield break;}
+                float deadline=Time.realtimeSinceStartup+45;
+                while(!confirmed&&Time.realtimeSinceStartup<deadline)yield return null;
+                if(!confirmed){Debug.LogError("Spellbook impact missing "+id);Application.Quit(5);yield break;}
+                float radius=Mathf.Max(1.05f,spell.spec.radius,spell.spec.aoe,spell.spec.zone?.radius??0,spell.spec.wall?.width*.5f??0);
+                FrameImpact(s,point,feet,radius,spell.spec.element=="thunder");
+                yield return null;yield return null;yield return null;
+                string file=ReviewFile(path,id);yield return SaveFrame(file);
+                if(!File.Exists(file)){Application.Quit(3);yield break;}
+                names.Add(file);impacts.Add(id);
+                Debug.Log("BRAWL SPELLBOOK CONFIRMED "+id+" point "+point);
+            }
+            var report=new ElementReview{renderer=SystemInfo.graphicsDeviceName,confirmed=impacts.ToArray(),screenshots=names.ToArray()};
+            File.WriteAllText(Path.ChangeExtension(path,"json"),JsonUtility.ToJson(report,true));Application.Quit(0);
+        }
+        [Serializable] sealed class RitualReview {public string renderer;public string[] confirmed,screenshots;public bool restored;}
+        IEnumerator CaptureRituals(TrainingSession s,string path){
+            Time.captureFramerate=15;s.ReviewControlled=true;
+            var names=new List<string>();var confirmed=new List<string>();
+            bool restored=true;
+            foreach(var ritual in s.catalog.ultimates){
+                s.BackToLobby();yield return null;
+                s.Begin(GameData.Elements,ritual.id);s.hud.gameObject.SetActive(false);s.cameraRig.ClearActor();yield return new WaitForFixedUpdate();
+                var baseSky=RenderSettings.skybox;var baseFog=RenderSettings.fogColor;
+                for(int i=0;i<s.catalog.combat.ultimateKills;i++)s.Local.State.CreditKill(false);
+                bool hit=false;Vector3 point=Vector3.zero;
+                s.Magic.ImpactConfirmed+=(a,p,id)=>{if(a==s.Local&&!hit){point=p;hit=true;}};
+                if(!s.Ritual.TryStart(s.Local,s.Clock,s.Remaining)){Debug.LogError("Ritual gate rejected "+ritual.id);Application.Quit(4);yield break;}
+                s.cameraRig.transform.position=new Vector3(22,13,25);s.cameraRig.transform.LookAt(new Vector3(0,4,0));
+                yield return null;yield return null;
+                string warning=ReviewFile(path,ritual.id+"-warning");yield return SaveFrame(warning);names.Add(warning);
+                float deadline=Time.realtimeSinceStartup+70;
+                while((!s.Ritual.running||!hit)&&Time.realtimeSinceStartup<deadline)yield return null;
+                if(!hit||s.atmosphere.ActiveWeather!=ritual.id){Debug.LogError("Ritual weather/impact missing "+ritual.id);Application.Quit(5);yield break;}
+                // Framing a real marked impact from inside the arena; then a
+                // separate wide view of the same running match's sky.
+                FrameImpact(s,point,new Vector3(10,0,5),6.5f,false);
+                yield return null;yield return null;yield return null;
+                string actual=ReviewFile(path,ritual.id+"-impact");yield return SaveFrame(actual);names.Add(actual);
+                s.cameraRig.transform.position=new Vector3(23,6.8f,25);
+                s.cameraRig.transform.LookAt(ritual.id=="astral_shift"?new Vector3(2,15,-18):new Vector3(0,8,-5));
+                yield return null;
+                string weather=ReviewFile(path,ritual.id+"-weather");yield return SaveFrame(weather);names.Add(weather);
+                if(ritual.id=="frost_age"&&s.atmosphere.FrostedSlots<=0){Debug.LogError("No frost coating");Application.Quit(5);yield break;}
+                s.Ritual.Clear();
+                restored&=s.atmosphere.ActiveWeather==""&&RenderSettings.skybox==baseSky&&RenderSettings.fogColor==baseFog&&!s.Ritual.running;
+                confirmed.Add(ritual.id);Debug.Log("BRAWL RITUAL CONFIRMED "+ritual.id);
+            }
+            var report=new RitualReview{renderer=SystemInfo.graphicsDeviceName,confirmed=confirmed.ToArray(),screenshots=names.ToArray(),restored=restored};
+            File.WriteAllText(Path.ChangeExtension(path,"json"),JsonUtility.ToJson(report,true));Application.Quit(restored&&names.All(File.Exists)?0:3);
+        }
         IEnumerator Start(){
             var args=Environment.GetCommandLineArgs();
             var capture=args.FirstOrDefault(a=>a.StartsWith("--capture=",StringComparison.Ordinal));
@@ -77,11 +175,13 @@ namespace BrawlArcano.Gameplay {
             if(arenaArg!=null&&!s.SelectArena(arenaArg.Substring(8))){Debug.LogError("Unknown review arena: "+arenaArg);Application.Quit(6);yield break;}
             if(mode=="lobby")s.hud.ShowLobby();
             // Element and destruction technical captures use the established Citadel target geometry.
-            if(s.ArenaId!="island"&&(mode=="elements"||mode=="destruction"||mode.StartsWith("impact-",StringComparison.Ordinal))){Debug.LogError("This review requires --arena=island");Application.Quit(6);yield break;}
+            if(s.ArenaId!="island"&&(mode=="elements"||mode=="spellbook"||mode=="rituals"||mode=="destruction"||mode.StartsWith("impact-",StringComparison.Ordinal))){Debug.LogError("This review requires --arena=island");Application.Quit(6);yield break;}
             if(mode=="trap"){
                 if(s.ArenaId!="traps"){Debug.LogError("Trap review requires --arena=traps");Application.Quit(6);yield break;}
                 yield return CaptureTrap(s,path);yield break;
             }
+            if(mode=="spellbook"){yield return CaptureSpellbook(s,path);yield break;}
+            if(mode=="rituals"){yield return CaptureRituals(s,path);yield break;}
             if(mode=="elements"){yield return CaptureElements(s,path);yield break;}
             bool impactMode=mode.StartsWith("impact-",StringComparison.Ordinal);
             bool arenaMode=mode=="overview"||mode=="destruction";

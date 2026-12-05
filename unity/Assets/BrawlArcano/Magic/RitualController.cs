@@ -37,7 +37,7 @@ namespace BrawlArcano.Magic {
                 var pt=new Vector3(p.x,y,p.z);
                 if(marks.Exists(m=>Vector3.Distance(m.point,pt)<5))continue;
                 var m=new Mark{point=pt,radius=rad,at=start+marks.Count*(def.id=="meteorfall"?.8f:1.04f)};
-                m.ring=fx.RingAt(fx.transform,pt+Vector3.up*.03f,rad,color,0,.10f);marks.Add(m);
+                m.ring=fx.WarningAt(fx.transform,pt+Vector3.up*.03f,rad,color,arena,now);marks.Add(m);
             }
             fx.Play("ritual_"+def.id,a.Center,.9f);return true;
         }
@@ -52,7 +52,7 @@ namespace BrawlArcano.Magic {
             var color=ArenaFactory.Parse(active.color,Color.magenta);
             if(now>=end){Clear();return;}
             bool wasRunning=running;running=now>=start;
-            if(running&&!wasRunning)atmosphere.BeginWeather(active.id,color);
+            if(running&&!wasRunning)atmosphere.BeginWeather(active.id,color,arena);
             atmosphere.Tint(color,running?Mathf.Clamp01((end-now)*.8f):.25f);
             if(!running)return;
             for(int i=marks.Count-1;i>=0;i--){

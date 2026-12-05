@@ -54,7 +54,7 @@ namespace BrawlArcano.Magic {
             if(s.id=="rock_quake"&&!a.Controller.isGrounded)return false;
             if(s.type=="wall"&&!CanPlaceWall(a,s,d,len,now,out var wallPos))return false;
             if(!a.State.TryCast(s,now))return false;
-            a.CastPose();fx.Play("cast",a.Center,.58f);CastConfirmed?.Invoke(a,spell);
+            a.CastPose();fx.Play("cast",a.Center,.58f);fx.Cast(spell,a.Center,d,a.Local);CastConfirmed?.Invoke(a,spell);
             switch(s.type){
                 case "self":
                     foreach(var t in actors)if(t.State.Alive&&!a.State.IsEnemy(t.State)&&Vector3.Distance(t.transform.position,pos)<=s.radius){
@@ -81,7 +81,7 @@ namespace BrawlArcano.Magic {
             return true;
         }
         void Launch(ArcaneActor a,SpellAsset spell,Vector3 feet,Vector3 aim,Vector3 d,float len,HashSet<string> fan,StructureView source=null){
-            var s=spell.spec;var origin=feet+Vector3.up*1.3f+d*.8f;float speed=s.speed>0?s.speed:20;
+            var s=spell.spec;var origin=feet+Vector3.up*Mathf.Max(1.3f,s.radius+.09f)+d*.8f;float speed=s.speed>0?s.speed:20;
             Vector3 vel;float age=0;
             if(s.type=="lob"){
                 float range=Mathf.Min(len,s.range);float flight=Mathf.Clamp(range/speed,.35f,1.4f);
@@ -98,7 +98,7 @@ namespace BrawlArcano.Magic {
             fx.Play("cast",p+Vector3.up*1.9f,.70f);
             if(nova){Explosion(null,spell,p+Vector3.up*.12f,Mathf.Max(s.aoe,s.radius),now,null,source,true);return;}
             var d=Flat(aim-p);float len=d.magnitude;if(len<.08f)return;d/=len;
-            var fan=new HashSet<string>();int count=s.type=="lob"?1:Mathf.Max(1,s.multi?.count??1);
+            fx.Cast(spell,p+Vector3.up*1.55f,d,false);var fan=new HashSet<string>();int count=s.type=="lob"?1:Mathf.Max(1,s.multi?.count??1);
             for(int i=0;i<count;i++){
                 var dir=Quaternion.Euler(0,(i-(count-1)*.5f)*(s.multi?.spread??0)*Mathf.Rad2Deg,0)*d;
                 Launch(null,spell,p+Vector3.up*.70f,aim,dir,len,fan,source);
@@ -124,7 +124,11 @@ namespace BrawlArcano.Magic {
             var view=ArenaFactory.CreateStructure(spec,art,arena.transform,true);view.Initialize();arena.Cover.Add(view);
             walls.Add(new Wall{view=view,caster=a,expires=now+w.time});Impact(a,s,point,w.width*.5f);
         }
-        void Impact(ArcaneActor a,SpellAsset s,Vector3 p,float radius=0){fx.Impact(s,p,radius);ImpactConfirmed?.Invoke(a,p,s.spec.id);}
+        void Impact(ArcaneActor a,SpellAsset s,Vector3 p,float radius=0,SpellAsset presentation=null){
+            Vector3? ground=null;
+            if(arena.TryFloor(p.x,p.z,0,out var y)&&p.y-y<3.4f&&p.y-y>-.5f)ground=new Vector3(p.x,y,p.z);
+            fx.Impact(presentation?presentation:s,p,radius,true,ground);ImpactConfirmed?.Invoke(a,p,s.spec.id);
+        }
         void HitActor(ArcaneActor owner,ArcaneActor target,SpellAsset spell,float amount,Vector3 impulse,float now,float scale=1,bool control=true,bool stun=true)
         {
             if(!target.State.Alive||!Enemy(owner,target))return;
@@ -210,7 +214,10 @@ namespace BrawlArcano.Magic {
         }
         public void FrostZone(ArcaneActor owner,SpellAsset ice,Vector3 point,float r)=>AddZone(owner,ice,point,new ZoneSpec{radius=r,time=3.1f,slow=.6f},true);
         public void RitualImpact(ArcaneActor owner,SpellAsset spell,Vector3 point,float radius,float now,string id){
-            Impact(owner,spell,point,radius);
+            // High-energy visual variant only; damage, terrain coefficient and
+            // player status continue to use the unchanged ritual authority.
+            var presentation=data.Spell(id=="meteorfall"?"fire_meteor":id=="astral_shift"?"gravity_repulse":"ice_nova");
+            Impact(owner,spell,point,radius,presentation);
             foreach(var a in actors){
                 if(!a.State.Alive||!Enemy(owner,a))continue;var delta=a.transform.position-point;float dist=delta.magnitude;
                 if(dist>radius||Covered(point+Vector3.up,a.Center))continue;float fall=1-.35f*dist/radius;
@@ -238,6 +245,7 @@ namespace BrawlArcano.Magic {
                 Array.Sort(projectileHits,0,n,HitOrder);
                 for(int j=0;j<n;j++){
                     var hit=projectileHits[j];
+                    var contact=hit.distance<=.0001f&&hit.point==Vector3.zero?hit.collider.ClosestPoint(prev):hit.point;
                     var target=hit.collider.GetComponentInParent<ArcaneActor>();
                     if(target){
                         if(!target.State.Alive||!Enemy(shot.caster,target)||!shot.hits.Add(target.State.Id))continue;
@@ -245,12 +253,12 @@ namespace BrawlArcano.Magic {
                         var k=Flat(shot.vel).normalized*s.knock+Vector3.up*(s.knock*.3f+s.lift);
                         HitActor(shot.caster,target,shot.spell,s.damage,k,now,1,control);
                         if(s.pierce)continue;
-                        Explosion(shot.caster,shot.spell,hit.point,s.aoe,now,target,null);stop=true;break;
+                        Explosion(shot.caster,shot.spell,contact,s.aoe,now,target,null);stop=true;break;
                     }
                     var st=hit.collider.GetComponentInParent<StructureView>();
                     if(st&&(!st.IsAlive||st==shot.source))continue;
                     if(st)DamageStructure(st,s.structure,shot.spell,shot.caster,now);
-                    Explosion(shot.caster,shot.spell,hit.point,s.aoe,now,null,st,false,hit.collider.GetComponentInParent<TerrainTile>());stop=true;break;
+                    Explosion(shot.caster,shot.spell,contact,s.aoe,now,null,st,false,hit.collider.GetComponentInParent<TerrainTile>());stop=true;break;
                 }
                 shot.pos+=displacement;shot.travelled+=s.type=="lob"?Flat(displacement).magnitude:len;
                 if(!stop&&(shot.travelled>s.range||shot.age>=shot.maxAge||shot.pos.y<arena.Spec.killY)){Explosion(shot.caster,shot.spell,shot.pos,s.aoe,now,null,null);stop=true;}

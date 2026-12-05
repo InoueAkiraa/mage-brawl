@@ -213,6 +213,10 @@ namespace BrawlArcano.EditorTools {
                 var m=MaterialAsset(key,key=="FxParticle"?"BrawlArcano/ArcaneParticle":"BrawlArcano/ArcaneVfx");m.SetColor("_BaseColor",Color.white);m.enableInstancing=true;materials.Add(new MaterialEntry{key=key,material=m});
             }
             var flame=MaterialAsset("BiomeFlame","BrawlArcano/ArcaneParticle");flame.SetColor("_BaseColor",Color.white);flame.SetFloat("_Style",1);EditorUtility.SetDirty(flame);materials.Add(new MaterialEntry{key="BiomeFlame",material=flame});
+            foreach(var pair in new[]{("FxField","BrawlArcano/SpellField"),("FxVolume","BrawlArcano/SpellVolume")}){
+                var m=MaterialAsset(pair.Item1,pair.Item2);m.SetColor("_BaseColor",Color.white);m.SetFloat("_Opacity",1);m.enableInstancing=true;EditorUtility.SetDirty(m);materials.Add(new MaterialEntry{key=pair.Item1,material=m});
+            }
+            var ritualSky=MaterialAsset("FxRitualSky","BrawlArcano/RitualSky");EditorUtility.SetDirty(ritualSky);materials.Add(new MaterialEntry{key="FxRitualSky",material=ritualSky});
             var solid=MaterialAsset("FxSolid","Universal Render Pipeline/Unlit");solid.SetColor("_BaseColor",Color.white);materials.Add(new MaterialEntry{key="FxSolid",material=solid});
             result.materials=materials.ToArray();EditorUtility.SetDirty(result);return result;
         }

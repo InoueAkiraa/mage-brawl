@@ -41,6 +41,7 @@ namespace BrawlArcano.Gameplay {
         public string Winner{get;private set;}
         public SpellAsset SelectedSpell=>local?catalog.Spell(local.Loadout[selected]):null;
         public SpellCombat Magic=>magic;
+        public RitualController Ritual=>ritual;
         public MapMechanics MapMechanics=>mapMechanics;
         float previewAngle,stepDistance;bool localWasGrounded;int stepIndex;
         void Start(){
@@ -83,7 +84,7 @@ namespace BrawlArcano.Gameplay {
                 a.Slot=i;
                 a.Initialize("p"+i,i==0?"Você":new[]{"","Brasa","Garoa","Faísca"}[i],i+1,catalog.player,catalog.combat,
                     i==0?playerLoadout:GameData.ResolveLoadout(book,preset.spells),i==0?ultimate:preset.ultimate,i==0);
-                a.Respawn(arena.Spawn(i));
+                a.Respawn(arena.Spawn(i));effects.AttachStatus(a);
                 if(i!=0){
                     var block=new MaterialPropertyBlock();
                     var tint=new[]{Color.white,new Color(.75f,.34f,.20f),new Color(.20f,.55f,.65f),new Color(.52f,.35f,.68f)}[i];
@@ -96,7 +97,12 @@ namespace BrawlArcano.Gameplay {
             local=actors[0];stepDistance=0;localWasGrounded=false;cameraRig.Initialize(local,art);
             magic=new SpellCombat(catalog,art,arena,effects,actors);ritual=new RitualController(arena,effects,magic,catalog,atmosphere,actors);mapMechanics=new MapMechanics(arena,catalog,magic,effects,actors);
             magic.CastConfirmed+=(a,s)=>{if(a==local)cameraRig.Kick();};
-            magic.ImpactConfirmed+=(a,p,id)=>{if(local&&local.State.Alive)cameraRig.Shake(Mathf.Clamp01(1-Vector3.Distance(local.Center,p)/12)*.28f);};
+            magic.ImpactConfirmed+=(a,p,id)=>{
+                if(!local||!local.State.Alive)return;
+                var spell=catalog.Spell(id);float radius=spell?Mathf.Max(spell.spec.aoe,spell.spec.radius):4f;
+                float strength=Mathf.Clamp(.20f+radius*.065f,.22f,.57f);
+                cameraRig.Shake(Mathf.Clamp01(1-Vector3.Distance(local.Center,p)/(10+radius*1.2f))*strength);
+            };
             hud.ShowGame();Pointer(true);
         }
         public void StopMatch(){

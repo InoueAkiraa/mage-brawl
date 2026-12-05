@@ -228,4 +228,100 @@ public sealed class TrainingSmoke {
         tile.Restore();Assert.That(tile.surface.sharedMesh,Is.EqualTo(tile.stages[0]));
         session.BackToLobby();yield return null;
     }
+    [UnityTest] public IEnumerator NativeElementalMeshesAreVisualOnlyAndBounded(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;
+        s.Begin(new[]{"ice_freeze"},s.catalog.presets[0].ultimate);yield return new WaitForFixedUpdate();
+        var feet=new Vector3(18,0,0);Assert.That(s.Arena.TryFloor(feet.x,feet.z,s.Clock,out var y),Is.True);
+        feet.y=y+.1f;s.Local.Respawn(feet);Physics.SyncTransforms();
+        var wall=s.catalog.Spell("ice_freeze");bool accepted=false;
+        for(int i=0;i<16&&!accepted;i++)accepted=s.Magic.TryCast(s.Local,wall,feet+Quaternion.Euler(0,i*22.5f,0)*Vector3.forward*5.5f,s.Clock);
+        Assert.That(accepted,Is.True);
+        var cover=s.Arena.Cover.Single(t=>t.temporary);
+        Assert.That(cover.collision.enabled,Is.True);Assert.That(cover.Hp,Is.EqualTo(wall.spec.wall.hp));
+        Assert.That(cover.GetComponentsInChildren<MeshFilter>().Any(x=>x.sharedMesh&&x.sharedMesh.vertexCount>100),Is.True,"Baked glacial polygon mesh");
+        var position=feet+Vector3.up*.4f;
+        foreach(var spell in s.catalog.spells){
+            var projectile=s.effects.Projectile(spell);
+            Assert.That(projectile.GetComponentsInChildren<MeshFilter>().Length,Is.GreaterThan(0),spell.spec.id);
+            Assert.That(projectile.GetComponentsInChildren<Collider>().Length,Is.Zero);
+            Object.Destroy(projectile);
+            s.effects.Impact(spell,position,3,false,feet);
+        }
+        Assert.That(s.effects.Visuals.Meshes.MeshCount,Is.EqualTo(10));
+        var m=s.effects.Visuals.Meshes;
+        bool Finite(float f)=>!float.IsNaN(f)&&!float.IsInfinity(f);
+        foreach(var mesh in new[]{m.Disk,m.Sphere,m.Dome,m.Shard,m.Rock,m.Torus,m.Wave,m.WaveRing,m.Spiral,m.Ray}){
+            Assert.That(mesh.vertexCount,Is.GreaterThan(0));
+            Assert.That(mesh.vertices.All(v=>Finite(v.x)&&Finite(v.y)&&Finite(v.z)),Is.True,mesh.name+" vertices");
+            Assert.That(mesh.normals.All(v=>Finite(v.x)&&Finite(v.y)&&Finite(v.z)),Is.True,mesh.name+" normals");
+            Assert.That(mesh.bounds.size.sqrMagnitude,Is.GreaterThan(.001f),mesh.name+" bounds");
+        }
+        Assert.That(s.effects.ParticlePoolCount,Is.LessThanOrEqualTo(32));
+        Assert.That(s.effects.ActiveImpactCount,Is.LessThanOrEqualTo(22));
+        Assert.That(s.effects.GetComponentsInChildren<BrawlArcano.VFX.FxEnvelope>().All(x=>x.GetComponentsInChildren<Collider>().Length==0),Is.True);
+        s.BackToLobby();yield return null;
+    }
+    [UnityTest] public IEnumerator RitualWeatherUsesAuthorityAndRestoresAllMaps(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;
+        foreach(var arena in new[]{"island","forest","glacier","volcano","sky","traps"}){
+            Assert.That(s.SelectArena(arena),Is.True);yield return null;
+            foreach(var ritual in s.catalog.ultimates){
+                s.Begin(GameData.Elements,ritual.id);yield return new WaitForFixedUpdate();
+                var before=RenderSettings.skybox;var fog=RenderSettings.fogColor;var density=RenderSettings.fogDensity;
+                Assert.That(s.Ritual.TryStart(s.Local,s.Clock,s.Remaining),Is.False,"Ritual requires charges");
+                for(int i=0;i<s.catalog.combat.ultimateKills;i++)s.Local.State.CreditKill(false);
+                Assert.That(s.Ritual.TryStart(s.Local,s.Clock,s.Remaining),Is.True);
+                Assert.That(s.Ritual.running,Is.False);
+                var seals=s.effects.GetComponentsInChildren<BrawlArcano.VFX.ProjectedSeal>();
+                Assert.That(seals.Length,Is.GreaterThan(0));
+                Assert.That(seals.All(x=>x.GetComponent<MeshFilter>().sharedMesh.vertexCount==321&&x.GetComponent<Collider>()==null),Is.True);
+                s.Ritual.Tick(s.Clock+s.catalog.combat.ultWarning+.1f);
+                Assert.That(s.Ritual.running,Is.True);Assert.That(s.atmosphere.ActiveWeather,Is.EqualTo(ritual.id));
+                Assert.That(RenderSettings.skybox,Is.Not.SameAs(before));
+                if(ritual.id=="frost_age")Assert.That(s.atmosphere.FrostedSlots,Is.GreaterThan(0));
+                s.Ritual.Clear();Assert.That(s.atmosphere.ActiveWeather,Is.Empty);
+                Assert.That(s.atmosphere.FrostedSlots,Is.Zero);
+                Assert.That(RenderSettings.skybox,Is.SameAs(before));Assert.That(RenderSettings.fogColor,Is.EqualTo(fog));
+                Assert.That(RenderSettings.fogDensity,Is.EqualTo(density));
+                Assert.That(s.Ritual.Gravity,Is.EqualTo(1));Assert.That(s.Ritual.Friction,Is.EqualTo(1));
+                s.BackToLobby();yield return null;
+            }
+        }
+    }
+    [UnityTest] public IEnumerator WideWaterProjectileDoesNotHitItsOwnLaunchFloor(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;
+        s.Begin(new[]{"water_wave"},s.catalog.presets[0].ultimate);yield return new WaitForFixedUpdate();
+        var feet=new Vector3(18,0,0);Assert.That(s.Arena.TryFloor(feet.x,feet.z,s.Clock,out var y),Is.True);
+        feet.y=y+.13f;s.Local.Respawn(feet);Physics.SyncTransforms();
+        var wave=s.catalog.Spell("water_wave");var target=s.Arena.structures[1].transform.position+Vector3.up*(wave.spec.radius+.22f);
+        bool hit=false;Vector3 point=Vector3.zero;
+        s.Magic.ImpactConfirmed+=(a,p,id)=>{if(a==s.Local&&id==wave.spec.id){hit=true;point=p;}};
+        Assert.That(s.Magic.TryCast(s.Local,wave,target,s.Clock),Is.True);
+        s.Magic.Tick(s.Clock,.02f);Assert.That(hit,Is.False,"Wide spell must clear the launch floor");
+        float deadline=Time.realtimeSinceStartup+12;
+        while(!hit&&Time.realtimeSinceStartup<deadline)yield return null;
+        Assert.That(hit,Is.True);Assert.That(point.sqrMagnitude,Is.GreaterThan(.01f));
+        Assert.That(Vector3.Distance(point,feet),Is.GreaterThan(1.8f));
+        s.BackToLobby();yield return null;
+    }
+    [UnityTest] public IEnumerator ActorEffectsFollowActualElementalStatus(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;
+        s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);yield return new WaitForFixedUpdate();
+        var enemy=s.Actors[1];var state=enemy.State;
+        var burn=enemy.transform.Find("Burning embers").GetComponent<ParticleSystem>();
+        var wet=enemy.transform.Find("Visible water droplets").GetComponent<ParticleSystem>();
+        var frost=enemy.transform.Find("Frozen familiar presentation").gameObject;
+        var shield=enemy.transform.Find("Actor's active ward").gameObject;
+        state.Hit(s.catalog.Spell("fire").spec,1,s.Local.State.Id,s.Clock);yield return null;yield return null;
+        Assert.That(state.Burn,Is.GreaterThan(0));Assert.That(burn.isPlaying,Is.True);
+        state.Soak();yield return null;yield return null;
+        Assert.That(state.Burn,Is.Zero);Assert.That(burn.isPlaying,Is.False);Assert.That(wet.isPlaying,Is.True);
+        state.ApplySlow(.65f,2,"ice");yield return null;yield return null;Assert.That(frost.activeSelf,Is.True);
+        state.ApplyShield(s.catalog.Spell("light_barrier").spec.shield);yield return null;yield return null;Assert.That(shield.activeSelf,Is.True);
+        s.BackToLobby();yield return null;
+    }
 }
