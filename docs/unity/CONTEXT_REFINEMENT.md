@@ -25,12 +25,20 @@ Doze capturas antes e doze depois, com o mesmo modo/câmera/resolução e preset
 | Arena / preset | Mediana ms antes → depois | Draw calls | Memória usada (MiB) |
 |---|---:|---:|---:|
 | Geleira · Alto | 312.2 → 318.1 | 3345 → 3345 | 313.9 → 313.9 |
-| Geleira · Médio | 242.1 → 319.5 | 3289 → 3289 | 314.1 → 314.8 |
-| Geleira · Batata | 134.0 → 205.6 | 1647 → 1647 | 313.3 → 313.6 |
+| Geleira · Médio | 242.1 → 255.9 | 3289 → 3289 | 314.1 → 314.6 |
+| Geleira · Batata | 134.0 → 132.7 | 1647 → 1647 | 313.3 → 313.9 |
 | Santuário · Alto | 324.2 → 331.3 | 1692 → 1838 | 293.4 → 292.8 |
 | Santuário · Médio | 250.1 → 265.9 | 1637 → 1783 | 293.4 → 294.1 |
 | Santuário · Batata | 156.8 → 158.1 | 987 → 1059 | 292.7 → 293.1 |
 
 As capturas em software têm alta variância e não são benchmarking de GPU física. A camada extra do shader alpino e os distritos do Santuário têm custo, não uma suposta otimização de FPS. A revisão artística constatou maior variedade de silhuetas e neve visível nas cristas; as bordas abertas de alguns recortes DEM no horizonte amplo permanecem uma limitação conhecida, sem alterar as áreas jogáveis. O claustro ganhou leitura de escala/degraus/arcadas mais clara, mantendo lua, portal e armadilhas.
 
-A primeira rodada de referência em Médio/Batata da Geleira coincidiu parcialmente com um ensaio curto de arte externa em Blender; a amostragem tem variância adicional. A repetição isolada desses pares e dos seis eventos locais em Alto está em execução no mesmo player. Esses números ficam registrados como medição de software, não uma reivindicação de ganho de performance.
+### Regressão dos seis eventos locais em Alto
+
+As três assinaturas da Geleira e as três do Santuário foram recapturadas e passaram no mesmo fingerprint após os ajustes de contexto. As imagens mantêm a leitura do Titã/aurora/fissuras, sinos/altares/lua e o retorno dos estados físicos. [Relatório](context-events-high-report.json).
+
+![Eventos no cenário refinado](media/context-events-high.webp)
+
+### Repetição isolada das medições
+
+Na primeira rodada, uma breve renderização de arte externa em Blender coincidiu com medições do player por software. Repetimos isoladamente, no **mesmo fingerprint**, as referências da Geleira em Médio/Batata e o estudo de luz do Santuário em Alto. As referências repetidas (255,9 ms e 132,7 ms) substituem as amostras inicialmente afetadas (319,5 ms e 205,6 ms). Estudo de luz do Santuário: 337,3 ms. Os JSONs de captura e a tabela refletem a repetição real; a variância de llvmpipe e a ausência de GPU física continuam limitações. Não houve alteração de cena, física ou resolução entre a captura inicial e a repetição.
