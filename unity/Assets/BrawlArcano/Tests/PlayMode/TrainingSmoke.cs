@@ -406,4 +406,35 @@ public sealed class TrainingSmoke {
         tile.Restore();Assert.That(ice.gameObject.activeInHierarchy&&tile.collision.enabled,Is.True);
         s.BackToLobby();yield return null;
     }
+    [UnityTest] public IEnumerator VolcanoTempleAndMagmaFollowPhysicalSectors(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;s.SelectArena("volcano");
+        s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);yield return new WaitForFixedUpdate();
+        Assert.That(s.Arena.Spec.hazards.Length,Is.EqualTo(9));
+        foreach(var h in s.Arena.Spec.hazards)Assert.That(s.Arena.TryFloor(h.x,h.z,s.Clock,out _),Is.True);
+        foreach(var spawn in s.Arena.Spec.spawns)Assert.That(s.Arena.TryFloor(spawn.x,spawn.z,s.Clock,out _),Is.True);
+        var spell=s.catalog.Spell("fire");
+        foreach(var link in s.Arena.GetComponentsInChildren<LinkedArch>()){
+            var st=link.first;Assert.That(st.HasStages,Is.True);Assert.That(link.crown.activeSelf,Is.True);
+            s.Magic.DamageStructure(st,st.Hp*.36f,spell,s.Local,s.Clock);
+            yield return null;
+            Assert.That(st.top.gameObject.activeSelf,Is.False);Assert.That(st.collision.enabled,Is.True);
+            Assert.That(link.crown.activeSelf,Is.False);
+            st.ApplyHp(st.spec.hp,s.Clock,Color.clear);yield return null;
+            Assert.That(link.crown.activeSelf,Is.True);
+        }
+        var tile=s.Arena.terrain.First(t=>!t.reinforced&&t.stages[0].GetIndexCount(7)>0);
+        var point=tile.WorldCenter;
+        Assert.That(tile.Damage(60,s.Clock),Is.True);Assert.That(tile.surface.sharedMesh.GetIndexCount(7),Is.GreaterThan(0));
+        tile.Damage(200,s.Clock);Physics.SyncTransforms();
+        Assert.That(tile.collision.enabled,Is.False);Assert.That(tile.surface.gameObject.activeSelf,Is.False);
+        tile.Restore();Assert.That(tile.collision.enabled&&tile.surface.gameObject.activeSelf,Is.True);
+        var cliffTile=s.Arena.terrain.First(t=>!t.reinforced&&t.surface.GetComponentsInChildren<Transform>().Any(p=>p.name.StartsWith("Biome · volcano_basalt_cliff_")));
+        var cliff=cliffTile.surface.GetComponentsInChildren<Transform>().First(p=>p.name.StartsWith("Biome · volcano_basalt_cliff_"));
+        Assert.That(cliff.GetComponentsInChildren<Collider>(true),Is.Empty);
+        cliffTile.Damage(200,s.Clock);Assert.That(cliff.gameObject.activeInHierarchy,Is.False);
+        cliffTile.Restore();Assert.That(cliff.gameObject.activeInHierarchy,Is.True);
+        s.BackToLobby();yield return null;
+    }
+
 }

@@ -1,5 +1,13 @@
 Shader "BrawlArcano/MoltenLava"{
- Properties{_BaseColor("Molten color",Color)=(1,.35,.06,1) _Crust("Cooling basalt",Color)=(.11,.035,.024,1) _Scale("Crust scale",Float)=1.1}
+ Properties{
+  _BaseColor("Molten color",Color)=(1,.85,.65,1)
+  _Crust("Cooling basalt",Color)=(.095,.075,.09,1)
+  _Scale("Flow scale",Float)=1.0
+  _Rim("Hot channel edge",Range(0,1))=0
+  _Cooling("Cooled crust coverage",Range(0,.7))=.02
+  _FlowMap("Periodic flow field",2D)="gray"{}
+  _RockMap("Basalt scan",2D)="gray"{}
+ }
  SubShader{
   Tags{"RenderPipeline"="UniversalPipeline" "RenderType"="Opaque" "Queue"="Geometry"}
   Pass{
@@ -9,29 +17,32 @@ Shader "BrawlArcano/MoltenLava"{
    #pragma fragment Frag
    #pragma multi_compile_fog
    #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+   TEXTURE2D(_FlowMap);SAMPLER(sampler_FlowMap);
+   TEXTURE2D(_RockMap);SAMPLER(sampler_RockMap);
    CBUFFER_START(UnityPerMaterial)
-    half4 _BaseColor,_Crust;float _Scale;
+    half4 _BaseColor,_Crust;float _Scale,_Rim,_Cooling;
    CBUFFER_END
-   struct In{float4 positionOS:POSITION;};struct Out{float4 positionCS:SV_POSITION;float3 pos:TEXCOORD0;half fog:TEXCOORD1;};
+   struct In{float4 positionOS:POSITION;};
+   struct Out{float4 positionCS:SV_POSITION;float3 pos:TEXCOORD0;half fog:TEXCOORD1;};
    Out Vert(In v){Out o;VertexPositionInputs p=GetVertexPositionInputs(v.positionOS.xyz);o.positionCS=p.positionCS;o.pos=p.positionWS;o.fog=ComputeFogFactor(p.positionCS.z);return o;}
-   float2 Hash(float2 p){return frac(sin(float2(dot(p,float2(127.1,311.7)),dot(p,float2(269.5,183.3))))*43758.5453);}
-   float Noise(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(Hash(i).x,Hash(i+float2(1,0)).x,f.x),lerp(Hash(i+float2(0,1)).x,Hash(i+1).x,f.x),f.y);}
    half4 Frag(Out i):SV_Target{
-    float2 p=(i.pos.xz+float2(i.pos.y*.42,i.pos.y*.21))*_Scale*1.95;
-    float t=_Time.y*.16; p+=float2(Noise(p*.48+t),Noise(p*.43-t))*1.35+float2(t*.17,-t*.11);
-    p+=float2(Noise(p*1.7+float2(3.1,t))-.5,Noise(p*1.9+float2(-t,5.4))-.5)*.23;
-    float2 cell=floor(p),f=frac(p);float a=20,b=20;
-    [unroll] for(int y=-1;y<=1;y++){[unroll] for(int x=-1;x<=1;x++){
-       float2 k=float2(x,y);float2 j=k+.18+Hash(cell+k)*.64-f;float d=dot(j,j);
-       if(d<a){b=a;a=d;}else if(d<b)b=d;
-    }}
-    float edge=max(0,sqrt(b)-sqrt(a)+(Noise(p*2.65+t)-.5)*.17);
-    float grain=Noise(p*5.7+float2(t,-t));
-    float hot=1-smoothstep(.025,.16,edge+grain*.035);
-    float islands=smoothstep(.14,.40,edge)*(.72+grain*.28);
-    half3 melt=lerp(half3(2.2,.16,.009),half3(3.8,1.18,.085),pow(hot,.62));
-    half3 dark=_Crust.rgb*(.54+grain*.92)+half3(.14,.025,.012)*(1-islands);
-    half3 rgb=lerp(melt,dark,smoothstep(.13,.37,edge))*_BaseColor.rgb;
+    float2 x=(i.pos.xz+float2(i.pos.y*.41,i.pos.y*.63))*_Scale*.25;
+    float t=_Time.y*.035;
+    float2 uv=float2(x.x*.87+x.y*.49,-x.x*.49+x.y*.87);
+    float3 slow=SAMPLE_TEXTURE2D(_FlowMap,sampler_FlowMap,uv*.48+float2(t*.12,-t*.18)).rgb;
+    float2 warp=(slow.rg-.5)*.64;
+    float3 flow=SAMPLE_TEXTURE2D(_FlowMap,sampler_FlowMap,uv*float2(.72,1.12)+warp+float2(t*.71,-t*.28)).rgb;
+    float3 fast=SAMPLE_TEXTURE2D(_FlowMap,sampler_FlowMap,uv*2.25+warp*.6+float2(-t*.31,t*.56)).rgb;
+    float grain=SAMPLE_TEXTURE2D(_RockMap,sampler_RockMap,uv*5.3).r;
+    float ridges=flow.r*.74+slow.g*.26+(fast.g-.5)*.11;
+    // Rolling sheets of liquid and elongated basalt islands, not a tiled Voronoi diagram.
+    float crust=smoothstep(.36,.63,ridges+_Cooling+(grain-.5)*.065)*(1-_Rim*.94);
+    float streak=smoothstep(.25,.62,flow.g*.51+fast.r*.29+fast.b*.20);
+    float heat=saturate((1-ridges)*.66+streak*.36+_Rim*.27);
+    half3 liquid=lerp(half3(.48,.022,.003),half3(2.05,.29,.018),pow(heat,1.3));
+    liquid+=half3(.28,.075,.008)*smoothstep(.72,.96,fast.r)*(1-crust);
+    half3 cooled=_Crust.rgb*(.70+grain*.62)+half3(.14,.026,.010)*(1-smoothstep(.47,.74,ridges));
+    half3 rgb=lerp(liquid,cooled,crust)*_BaseColor.rgb;
     return half4(MixFog(rgb,i.fog),1);
    }
    ENDHLSL

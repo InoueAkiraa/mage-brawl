@@ -60,6 +60,9 @@ namespace BrawlArcano.World {
                     biome=="glacier"&&spec.kind=="glacier_portal"?"hero_glacier_gateway":
                     biome=="glacier"&&spec.kind=="glacier_buttress"?"hero_glacier_wing":
                     biome=="glacier"&&spec.kind=="icepillar"?"hero_glacier_pier":
+                    biome=="volcano"&&spec.kind=="volcano_portal"?"hero_volcano_gateway":
+                    biome=="volcano"&&spec.kind=="column"?"hero_volcano_ward":
+                    biome=="volcano"&&spec.kind=="basalt"?"hero_volcano_column":
                     biome=="traps"&&spec.kind=="obelisk"?"hero_obelisk":citadel&&spec.kind=="tower"?"hero_observatory":citadel&&spec.kind=="astral_buttress"?"hero_buttress":citadel&&spec.kind=="statue"?(Mathf.Abs(spec.x)>1?"hero_guardian_astrolabe":"hero_guardian_crystal"):art.Model("damage_"+spec.kind)?"damage_"+spec.kind:
                     biome!=""&&biome!="island"&&spec.kind=="wall"?"damage_wing_wall":spec.kind;
                 if(forestTree){

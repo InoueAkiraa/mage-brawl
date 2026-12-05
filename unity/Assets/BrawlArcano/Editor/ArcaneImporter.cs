@@ -4,7 +4,7 @@ using UnityEngine;
 namespace BrawlArcano.EditorTools {
     public sealed class ArcaneImporter:AssetPostprocessor {
         const string Prefix="Assets/BrawlArcano/Generated/";
-        public override uint GetVersion()=>2;
+        public override uint GetVersion()=>3;
         bool Relevant=>assetPath.StartsWith(Prefix,System.StringComparison.Ordinal);
         void OnPreprocessTexture(){
             if(!Relevant)return;
@@ -13,7 +13,7 @@ namespace BrawlArcano.EditorTools {
             if(ui){t.textureType=TextureImporterType.Sprite;t.spriteImportMode=SpriteImportMode.Single;t.alphaIsTransparency=true;t.mipmapEnabled=false;t.maxTextureSize=2048;t.wrapMode=TextureWrapMode.Clamp;}
             else{
                 t.textureType=assetPath.EndsWith("_normal.png")?TextureImporterType.NormalMap:TextureImporterType.Default;
-                t.sRGBTexture=!assetPath.EndsWith("_normal.png")&&!assetPath.EndsWith("_roughness.png")&&!assetPath.EndsWith("_metallicsmooth.png")&&!assetPath.EndsWith("_occlusion.png");
+                t.sRGBTexture=!assetPath.EndsWith("_normal.png")&&!assetPath.EndsWith("_roughness.png")&&!assetPath.EndsWith("_metallicsmooth.png")&&!assetPath.EndsWith("_occlusion.png")&&!assetPath.EndsWith("_flow_field.png");
                 bool panorama=assetPath.Contains("/Textures/sky_");
                 t.mipmapEnabled=!panorama;t.maxTextureSize=panorama?2048:1024;t.wrapMode=TextureWrapMode.Repeat;
                 if(panorama){

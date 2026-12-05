@@ -3238,6 +3238,421 @@
       ]
     },
     {
+      "source": "tools/unity_pipeline/volcano_production.py",
+      "source_sha256": "3b9ed5eeb3a2b79f0de5bc3b1b716611d53bec3c3928b6bea40d8de68277f2fe",
+      "output": "Models/hero_volcano_gateway.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Reference-led basalt temple, eroded volcanic masses and closed fissured escarpments; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "triangles": 11504,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "TempleRuneFire",
+        "VolcanicBanner",
+        "VolcanicBronze",
+        "VolcanicMasonry",
+        "VolcanicRecess",
+        "VolcanicTrim"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/volcano_production.py",
+      "source_sha256": "3b9ed5eeb3a2b79f0de5bc3b1b716611d53bec3c3928b6bea40d8de68277f2fe",
+      "output": "Models/hero_volcano_column.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Reference-led basalt temple, eroded volcanic masses and closed fissured escarpments; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "triangles": 2790,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "VolcanicBronze",
+        "VolcanicMasonry",
+        "VolcanicRecess",
+        "VolcanicRock",
+        "VolcanicTrim"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/volcano_production.py",
+      "source_sha256": "3b9ed5eeb3a2b79f0de5bc3b1b716611d53bec3c3928b6bea40d8de68277f2fe",
+      "output": "Models/hero_volcano_ward.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Reference-led basalt temple, eroded volcanic masses and closed fissured escarpments; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "triangles": 3680,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "TempleRuneFire",
+        "VolcanicBanner",
+        "VolcanicBronze",
+        "VolcanicMasonry",
+        "VolcanicRecess",
+        "VolcanicRock",
+        "VolcanicTrim"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/volcano_production.py",
+      "source_sha256": "3b9ed5eeb3a2b79f0de5bc3b1b716611d53bec3c3928b6bea40d8de68277f2fe",
+      "output": "Models/volcano_basalt_cliff_1.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Reference-led basalt temple, eroded volcanic masses and closed fissured escarpments; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "groups": [
+        "Basalt strata and cooled columns"
+      ],
+      "triangles": 1042,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "MoltenLava",
+        "VolcanicAsh",
+        "VolcanicRecess",
+        "VolcanicRock"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/volcano_production.py",
+      "source_sha256": "3b9ed5eeb3a2b79f0de5bc3b1b716611d53bec3c3928b6bea40d8de68277f2fe",
+      "output": "Models/volcano_basalt_cliff_2.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Reference-led basalt temple, eroded volcanic masses and closed fissured escarpments; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "groups": [
+        "Basalt strata and cooled columns"
+      ],
+      "triangles": 1042,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "MoltenLava",
+        "VolcanicAsh",
+        "VolcanicRecess",
+        "VolcanicRock"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/volcano_production.py",
+      "source_sha256": "3b9ed5eeb3a2b79f0de5bc3b1b716611d53bec3c3928b6bea40d8de68277f2fe",
+      "output": "Models/volcano_massif_1.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Reference-led basalt temple, eroded volcanic masses and closed fissured escarpments; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "groups": [
+        "Volcanic massif"
+      ],
+      "triangles": 4232,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "VolcanicAsh",
+        "VolcanicRecess",
+        "VolcanicRock"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/volcano_production.py",
+      "source_sha256": "3b9ed5eeb3a2b79f0de5bc3b1b716611d53bec3c3928b6bea40d8de68277f2fe",
+      "output": "Models/volcano_massif_2.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Reference-led basalt temple, eroded volcanic masses and closed fissured escarpments; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "groups": [
+        "Volcanic massif"
+      ],
+      "triangles": 4232,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "VolcanicAsh",
+        "VolcanicRecess",
+        "VolcanicRock"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/volcano_production.py",
+      "source_sha256": "3b9ed5eeb3a2b79f0de5bc3b1b716611d53bec3c3928b6bea40d8de68277f2fe",
+      "output": "Models/volcano_active_caldera.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Reference-led basalt temple, eroded volcanic masses and closed fissured escarpments; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "groups": [
+        "Active eroded caldera"
+      ],
+      "triangles": 12800,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "MoltenLava",
+        "VolcanicAsh",
+        "VolcanicRecess",
+        "VolcanicRock"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/volcano_material.py",
+      "source_sha256": "6b008a266e8b29f12e5e0c04aab062f041f4c7d559d63a480415023a419e8774",
+      "output": "Textures/volcanic_weathered_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Original graded basalt, periodic flow field and ash panorama using audited CC0 maps and the original project's authored clouds",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/volcanic_paving_albedo.png",
+          "sha256": "3fe871a3cbc5fc51513d8c1e874c8470d48f950d06b9124704870e2cfa43c1eb"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/volcanic_paving_normal.png",
+          "sha256": "41559168465f896928be24533325e10967e4ca357d65cd731b7bf70cd55afe31"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/volcanic_paving_occlusion.png",
+          "sha256": "45d9dce681bca859cd7c2584bd0985da7524812d9824e71e6ed41192a69b2b12"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_face_albedo.png",
+          "sha256": "73fdd7887df4a3d64cb710ecd3150ce54408582fb4a67855fc40d12a3231831b"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_face_normal.png",
+          "sha256": "9ed9c09bf4c1094c2055dcfc6fc041300980fe732d02dc660257d4bf1ece5f62"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_crust_albedo.png",
+          "sha256": "70b82fb2b1e430bf08817fb657d87035dd27082748e7b34f3bcc857d19d2a191"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sky_extreme_volcano.png",
+          "sha256": "1feacf6656df09508c456ce835e6056c5c6383239a5cde1a708a877fe98066d6"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/volcano_material.py",
+      "source_sha256": "6b008a266e8b29f12e5e0c04aab062f041f4c7d559d63a480415023a419e8774",
+      "output": "Textures/volcanic_weathered_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Original graded basalt, periodic flow field and ash panorama using audited CC0 maps and the original project's authored clouds",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/volcanic_paving_albedo.png",
+          "sha256": "3fe871a3cbc5fc51513d8c1e874c8470d48f950d06b9124704870e2cfa43c1eb"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/volcanic_paving_normal.png",
+          "sha256": "41559168465f896928be24533325e10967e4ca357d65cd731b7bf70cd55afe31"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/volcanic_paving_occlusion.png",
+          "sha256": "45d9dce681bca859cd7c2584bd0985da7524812d9824e71e6ed41192a69b2b12"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_face_albedo.png",
+          "sha256": "73fdd7887df4a3d64cb710ecd3150ce54408582fb4a67855fc40d12a3231831b"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_face_normal.png",
+          "sha256": "9ed9c09bf4c1094c2055dcfc6fc041300980fe732d02dc660257d4bf1ece5f62"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_crust_albedo.png",
+          "sha256": "70b82fb2b1e430bf08817fb657d87035dd27082748e7b34f3bcc857d19d2a191"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sky_extreme_volcano.png",
+          "sha256": "1feacf6656df09508c456ce835e6056c5c6383239a5cde1a708a877fe98066d6"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/volcano_material.py",
+      "source_sha256": "6b008a266e8b29f12e5e0c04aab062f041f4c7d559d63a480415023a419e8774",
+      "output": "Textures/volcanic_weathered_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Original graded basalt, periodic flow field and ash panorama using audited CC0 maps and the original project's authored clouds",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/volcanic_paving_albedo.png",
+          "sha256": "3fe871a3cbc5fc51513d8c1e874c8470d48f950d06b9124704870e2cfa43c1eb"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/volcanic_paving_normal.png",
+          "sha256": "41559168465f896928be24533325e10967e4ca357d65cd731b7bf70cd55afe31"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/volcanic_paving_occlusion.png",
+          "sha256": "45d9dce681bca859cd7c2584bd0985da7524812d9824e71e6ed41192a69b2b12"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_face_albedo.png",
+          "sha256": "73fdd7887df4a3d64cb710ecd3150ce54408582fb4a67855fc40d12a3231831b"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_face_normal.png",
+          "sha256": "9ed9c09bf4c1094c2055dcfc6fc041300980fe732d02dc660257d4bf1ece5f62"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_crust_albedo.png",
+          "sha256": "70b82fb2b1e430bf08817fb657d87035dd27082748e7b34f3bcc857d19d2a191"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sky_extreme_volcano.png",
+          "sha256": "1feacf6656df09508c456ce835e6056c5c6383239a5cde1a708a877fe98066d6"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/volcano_material.py",
+      "source_sha256": "6b008a266e8b29f12e5e0c04aab062f041f4c7d559d63a480415023a419e8774",
+      "output": "Textures/volcanic_weathered_occlusion.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Original graded basalt, periodic flow field and ash panorama using audited CC0 maps and the original project's authored clouds",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/volcanic_paving_albedo.png",
+          "sha256": "3fe871a3cbc5fc51513d8c1e874c8470d48f950d06b9124704870e2cfa43c1eb"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/volcanic_paving_normal.png",
+          "sha256": "41559168465f896928be24533325e10967e4ca357d65cd731b7bf70cd55afe31"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/volcanic_paving_occlusion.png",
+          "sha256": "45d9dce681bca859cd7c2584bd0985da7524812d9824e71e6ed41192a69b2b12"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_face_albedo.png",
+          "sha256": "73fdd7887df4a3d64cb710ecd3150ce54408582fb4a67855fc40d12a3231831b"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_face_normal.png",
+          "sha256": "9ed9c09bf4c1094c2055dcfc6fc041300980fe732d02dc660257d4bf1ece5f62"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_crust_albedo.png",
+          "sha256": "70b82fb2b1e430bf08817fb657d87035dd27082748e7b34f3bcc857d19d2a191"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sky_extreme_volcano.png",
+          "sha256": "1feacf6656df09508c456ce835e6056c5c6383239a5cde1a708a877fe98066d6"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/volcano_material.py",
+      "source_sha256": "6b008a266e8b29f12e5e0c04aab062f041f4c7d559d63a480415023a419e8774",
+      "output": "Textures/volcanic_flow_field.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Original graded basalt, periodic flow field and ash panorama using audited CC0 maps and the original project's authored clouds",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/volcanic_paving_albedo.png",
+          "sha256": "3fe871a3cbc5fc51513d8c1e874c8470d48f950d06b9124704870e2cfa43c1eb"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/volcanic_paving_normal.png",
+          "sha256": "41559168465f896928be24533325e10967e4ca357d65cd731b7bf70cd55afe31"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/volcanic_paving_occlusion.png",
+          "sha256": "45d9dce681bca859cd7c2584bd0985da7524812d9824e71e6ed41192a69b2b12"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_face_albedo.png",
+          "sha256": "73fdd7887df4a3d64cb710ecd3150ce54408582fb4a67855fc40d12a3231831b"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_face_normal.png",
+          "sha256": "9ed9c09bf4c1094c2055dcfc6fc041300980fe732d02dc660257d4bf1ece5f62"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_crust_albedo.png",
+          "sha256": "70b82fb2b1e430bf08817fb657d87035dd27082748e7b34f3bcc857d19d2a191"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sky_extreme_volcano.png",
+          "sha256": "1feacf6656df09508c456ce835e6056c5c6383239a5cde1a708a877fe98066d6"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/volcano_material.py",
+      "source_sha256": "6b008a266e8b29f12e5e0c04aab062f041f4c7d559d63a480415023a419e8774",
+      "output": "Textures/sky_volcanic_caldera.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Original graded basalt, periodic flow field and ash panorama using audited CC0 maps and the original project's authored clouds",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/volcanic_paving_albedo.png",
+          "sha256": "3fe871a3cbc5fc51513d8c1e874c8470d48f950d06b9124704870e2cfa43c1eb"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/volcanic_paving_normal.png",
+          "sha256": "41559168465f896928be24533325e10967e4ca357d65cd731b7bf70cd55afe31"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/volcanic_paving_occlusion.png",
+          "sha256": "45d9dce681bca859cd7c2584bd0985da7524812d9824e71e6ed41192a69b2b12"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_face_albedo.png",
+          "sha256": "73fdd7887df4a3d64cb710ecd3150ce54408582fb4a67855fc40d12a3231831b"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_face_normal.png",
+          "sha256": "9ed9c09bf4c1094c2055dcfc6fc041300980fe732d02dc660257d4bf1ece5f62"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/extreme_crust_albedo.png",
+          "sha256": "70b82fb2b1e430bf08817fb657d87035dd27082748e7b34f3bcc857d19d2a191"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/sky_extreme_volcano.png",
+          "sha256": "1feacf6656df09508c456ce835e6056c5c6383239a5cde1a708a877fe98066d6"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/sky_citadel.png",
+          "sha256": "02b8977759b99102be8a9b7f766f77680be55e7c6148d96564c9dc93275f4eb4"
+        }
+      ]
+    },
+    {
       "source": "tools/unity_pipeline/spell_mesh_assets.py",
       "source_sha256": "aafe8b9752f2ad11aaacda39aa7d7a1eff0b9a4efdb3364930301276037587fb",
       "output": "Models/fx_ice_wall.fbx",

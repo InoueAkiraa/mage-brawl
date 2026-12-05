@@ -17,8 +17,21 @@ def main(model,output,texture_dir=None):
     mapping={"Sandstone":"sandstone","StoneLight":"sandstone","StoneDark":"sandstone","Slate":"slate",
              "Bronze":"bronze","Patina":"bronze","Wood":"wood","Leather":"wood","TeamCloth":"robe","TeamTrim":"robe",
              "CitadelAshlar":"hero_ashlar","CitadelTrim":"hero_ashlar","CitadelRecess":"hero_ashlar","ObservatoryPanel":"bronze","LibraryRockSurface":"library_rocksurface","GlacierMasonry":"glacier_strata","GlacierTrim":"glacier_strata","GlacierRecess":"glacier_strata","GlacierSnow":"glacier_snow","GlacierMountainBlue":"glacier_strata","GlacierMountainDark":"glacier_strata","Cloth":"cloth","Basalt":"slate","Bark":"wood","Moss":"moss","Leaf":"moss","LeafDark":"moss"}
+    for name in ("VolcanicRock","VolcanicMasonry","VolcanicTrim","VolcanicRecess","VolcanicAsh"):
+        mapping[name]="volcanic_weathered"
+    mapping.update({"VolcanicBronze":"bronze","VolcanicBanner":"robe"})
     for mat in bpy.data.materials:
         folder=Path(texture_dir) if texture_dir else None
+        if mat.name in ("TempleRuneFire","MoltenLava"):
+            # Match the runtime's warm emissive material rather than FBX's
+            # fallback turquoise rune color. This is Blender preview only.
+            mat.use_nodes=True
+            bs=next((n for n in mat.node_tree.nodes if n.type=="BSDF_PRINCIPLED"),None)
+            if bs:
+                orange=(1.,.14,.013,1)
+                bs.inputs["Base Color"].default_value=orange
+                bs.inputs["Emission Color"].default_value=orange
+                bs.inputs["Emission Strength"].default_value=1.20
         key=mapping.get(mat.name)
         if not key or not folder:continue
         mat.use_nodes=True;nodes=mat.node_tree.nodes;links=mat.node_tree.links
@@ -31,7 +44,7 @@ def main(model,output,texture_dir=None):
             if suffix=="albedo":
                 mix=nodes.new("ShaderNodeMixRGB");mix.blend_type="MULTIPLY";mix.inputs[0].default_value=1
                 tint={"TeamCloth":(.34,.23,.36,1),"TeamTrim":(.63,.49,.33,1),"StoneDark":(.67,.68,.72,1),
-                      "Slate":(.77,.78,.84,1),"Sandstone":(.86,.83,.83,1),"Patina":(.52,.80,.72,1),"CitadelAshlar":(.90,.85,.78,1),"CitadelTrim":(1,.96,.86,1),"CitadelRecess":(.67,.66,.74,1)}.get(mat.name,(1,1,1,1))
+                      "VolcanicBronze":(.90,.57,.32,1),"VolcanicBanner":(.65,.18,.10,1),"VolcanicRock":(.68,.67,.76,1),"VolcanicRecess":(.44,.43,.49,1),"Slate":(.77,.78,.84,1),"Sandstone":(.86,.83,.83,1),"Patina":(.52,.80,.72,1),"CitadelAshlar":(.90,.85,.78,1),"CitadelTrim":(1,.96,.86,1),"CitadelRecess":(.67,.66,.74,1)}.get(mat.name,(1,1,1,1))
                 mix.inputs[2].default_value=tint;links.new(n.outputs["Color"],mix.inputs[1]);links.new(mix.outputs[0],bs.inputs["Base Color"])
             elif suffix=="roughness":
                 n.image.colorspace_settings.name="Non-Color";links.new(n.outputs["Color"],bs.inputs["Roughness"])

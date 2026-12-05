@@ -34,9 +34,13 @@ namespace BrawlArcano.World {
                     x=-7.13f,z=side*3.52f,w=1.66f,d=1.82f,h=5.2f,ry=Mathf.PI*.5f,hp=165
                 });
             }else if(spec.id=="volcano"){
-                Portal("volcano_sanctuary","volcano_portal",0,-20.8f,9.1f,2.5f,9.5f,0);
-                Pier("volcano_wing_l",new Vector3(-6.2f,0,-20.2f),5.5f,1.16f);
-                Pier("volcano_wing_r",new Vector3(6.2f,0,-20.2f),5.5f,1.16f);
+                Portal("volcano_sanctuary","volcano_portal",0,-20.8f,9.9f,2.55f,12.3f,0);
+                Pier("volcano_wing_l",new Vector3(-6.2f,0,-20.2f),6.4f,1.16f);
+                Pier("volcano_wing_r",new Vector3(6.2f,0,-20.2f),6.4f,1.16f);
+                // Two outer local piers anchor the open temple colonnade.
+                // Same canonical floor, spawn and nine lava pools.
+                Pier("volcano_arch_l",new Vector3(-13.0f,0,-17.8f),6.5f,1.15f);
+                Pier("volcano_arch_r",new Vector3(13.0f,0,-17.8f),6.5f,1.15f);
             }else if(spec.id=="traps"){
                 Portal("traps_sanctuary","sanctuary_portal",0,-25.2f,9.4f,2.2f,10.2f,0);
                 Pier("traps_wing_l",new Vector3(-6.6f,0,-24.1f),6.8f,1.24f);

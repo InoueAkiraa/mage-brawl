@@ -156,6 +156,23 @@ def prepare():
                 "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project with CC0 inputs",
                 "origin":"Procedural frost and fissures on the existing audited Poly Haven CC0 glacial stone/snow",
                 "original_project_dependencies":[{"source":f.relative_to(ROOT).as_posix(),"sha256":sha(f)} for f in dependencies]})
+        volcano=ROOT/"tools/unity_pipeline/volcano_production.py"
+        checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",volcano,"--",stage/"Models",REVIEW/"volcano-production.json"],stdout=(REVIEW/"volcano-production.log").open("w"),stderr=subprocess.STDOUT)
+        for row in read(REVIEW/"volcano-production.json"):
+            dst="Models/"+row["output"]
+            records.append({"source":volcano.relative_to(ROOT).as_posix(),"source_sha256":sha(volcano),
+                "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project",
+                "origin":"Reference-led basalt temple, eroded volcanic masses and closed fissured escarpments; Blender roundtrip",
+                "concept_sha256":sha(ROOT/"docs/reference/six-arena-mood-sheet.png"),**{k:v for k,v in row.items() if k!="output"}})
+        volcano_material=ROOT/"tools/unity_pipeline/volcano_material.py"
+        checkrun([sys.executable,volcano_material,stage/"Textures"])
+        volcano_sources=[glacier_lib/(key+".png") for key in ("volcanic_paving_albedo","volcanic_paving_normal","volcanic_paving_occlusion","extreme_face_albedo","extreme_face_normal","extreme_crust_albedo","sky_extreme_volcano")]
+        for key in ("volcanic_weathered_albedo","volcanic_weathered_normal","volcanic_weathered_metallicsmooth","volcanic_weathered_occlusion","volcanic_flow_field","sky_volcanic_caldera"):
+            dst="Textures/"+key+".png"
+            records.append({"source":volcano_material.relative_to(ROOT).as_posix(),"source_sha256":sha(volcano_material),
+                "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project with CC0 inputs",
+                "origin":"Original graded basalt, periodic flow field and ash panorama using audited CC0 maps and the original project's authored clouds",
+                "original_project_dependencies":[{"source":f.relative_to(ROOT).as_posix(),"sha256":sha(f)} for f in volcano_sources+([base/"textures/sky_citadel.png"] if key=="sky_volcanic_caldera" else [])]})
         spell_meshes=ROOT/"tools/unity_pipeline/spell_mesh_assets.py"
         checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",spell_meshes,"--",stage/"Models",REVIEW/"spell-meshes.json"],stdout=(REVIEW/"spell-meshes.log").open("w"),stderr=subprocess.STDOUT)
         for row in read(REVIEW/"spell-meshes.json"):

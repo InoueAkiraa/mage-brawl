@@ -12,7 +12,7 @@ def main():
  p.add_argument("--player",type=Path,default=ROOT/"unity/Builds/BrawlArcano.x86_64")
  p.add_argument("--out",type=Path,default=ROOT/"art-review/arena-review")
  p.add_argument("--arena",choices=ARENAS,action="append")
- p.add_argument("--mode",choices=("reference","overview","lobby","combat","composition","ground-detail","edge","edge-glyph","destruction","glacier-edge","glacier-bridge","glacier-break"),action="append")
+ p.add_argument("--mode",choices=("reference","overview","lobby","combat","composition","ground-detail","edge","edge-glyph","destruction","glacier-edge","glacier-bridge","glacier-break","volcano-approach","volcano-edge","volcano-break"),action="append")
  p.add_argument("--frames",type=int,default=60)
  p.add_argument("--width",type=int,default=1280)
  p.add_argument("--height",type=int,default=720)
@@ -23,10 +23,12 @@ def main():
  modes=a.mode or ["reference","overview"]
  restricted=any(mode in ("composition","ground-detail","edge","edge-glyph","destruction") for mode in modes)
  glacier=any(mode.startswith("glacier-") for mode in modes)
- if restricted and glacier:p.error("Use separate Citadel and Glacier-specific reviews")
- arenas=a.arena or (("island",) if restricted else ("glacier",) if glacier else ARENAS)
+ volcano=any(mode.startswith("volcano-") for mode in modes)
+ if sum((restricted,glacier,volcano))>1:p.error("Use separate map-specific reviews")
+ arenas=a.arena or (("island",) if restricted else ("glacier",) if glacier else ("volcano",) if volcano else ARENAS)
  if restricted and any(id!="island" for id in arenas):p.error("Citadel-specific review requires island")
  if glacier and any(id!="glacier" for id in arenas):p.error("Glacier-specific review requires glacier")
+ if volcano and any(id!="volcano" for id in arenas):p.error("Volcano-specific review requires volcano")
  for id in arenas:
   for mode in modes:
    dest=out/f"{id}-{mode}.png";report=dest.with_suffix(".json");log=dest.with_suffix(".log")

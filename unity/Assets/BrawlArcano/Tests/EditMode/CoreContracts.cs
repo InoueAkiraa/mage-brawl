@@ -91,8 +91,36 @@ public sealed class CoreContracts {
         Assert.That(art.Model("glacier_massif_low_1"),Is.Not.Null);
         Assert.That(art.Material("GlacierStratifiedIce").shader.name,Is.EqualTo("BrawlArcano/GlacierStrata"));
 
-        Assert.That(volcano.structures.Count(s=>s.spec.id.StartsWith("s")),Is.EqualTo(18));Assert.That(volcano.terrain.Any(t=>t.stages[0].subMeshCount==8&&t.stages[0].GetIndexCount(7)>0),Is.True);
+        Assert.That(volcano.structures.Count(s=>s.spec.id.StartsWith("s")),Is.EqualTo(18));Assert.That(volcano.terrain.Any(t=>t.stages[0].subMeshCount==9&&t.stages[0].GetIndexCount(7)>0),Is.True);
         Assert.That(volcano.structures.Single(s=>s.spec.id=="volcano_sanctuary").HasStages,Is.True);
+        Assert.That(volcano.structures.Length,Is.EqualTo(23));
+        Assert.That(volcano.GetComponentsInChildren<LinkedArch>().Length,Is.EqualTo(2));
+        Assert.That(art.Model("hero_volcano_gateway"),Is.Not.Null);
+        Assert.That(art.Model("volcano_active_caldera"),Is.Not.Null);
+        Assert.That(art.Material("MoltenLava").GetTexture("_FlowMap"),Is.Not.Null);
+        Assert.That(art.Material("MoltenRim").GetFloat("_Rim"),Is.EqualTo(1));
+        Assert.That(volcano.terrain.Sum(t=>(long)t.stages[0].GetIndexCount(8)),Is.GreaterThan(200));
+        // Confirm all nine canonical lava pools have visual coverage equal to
+        // their authoritative area, and neither pavement nor hot rim leaks.
+        double lavaArea=0;
+        var hazards=c.Arena("volcano").spec.hazards;
+        Assert.That(hazards.Length,Is.EqualTo(9));
+        foreach(var tile in volcano.terrain){
+            var mesh=tile.stages[0];var vertices=mesh.vertices;
+            for(int m=0;m<9;m++){
+                if(m!=0&&m!=1&&m!=7&&m!=8)continue;
+                var triangles=mesh.GetTriangles(m);
+                for(int j=0;j<triangles.Length;j+=3){
+                    var v=vertices[triangles[j]];var w=vertices[triangles[j+1]];var u=vertices[triangles[j+2]];
+                    var center=(v+w+u)/3;var point=new Vector2(center.x,center.z);
+                    bool inside=hazards.Any(h=>Vector2.Distance(point,new Vector2(h.x,h.z))<h.r-.025f);
+                    if(m<2){Assert.That(inside,Is.False,"No visually safe stone in a lava pool");continue;}
+                    Assert.That(hazards.Any(h=>Vector2.Distance(point,new Vector2(h.x,h.z))<=h.r+.001f),Is.True,"No dangerous magma drawn outside the pool");
+                    if(m==7)lavaArea+=Mathf.Abs((w.x-v.x)*(u.z-v.z)-(w.z-v.z)*(u.x-v.x))*.5f;
+                }
+            }
+        }
+        Assert.That(lavaArea,Is.EqualTo(hazards.Sum(h=>Mathf.PI*h.r*h.r)).Within(1.2),"Lava mesh area versus nine canonical circles");
         Assert.That(traps.structures.Count(s=>s.spec.id.StartsWith("s")),Is.EqualTo(18));Assert.That(traps.GetComponentsInChildren<TrapObeliskView>().Length,Is.EqualTo(8));
         Assert.That(traps.structures.Single(s=>s.spec.id=="traps_sanctuary").HasStages,Is.True);
         foreach(var st in traps.structures.Where(s=>s.spec.@fixed))Assert.That(traps.terrain.Any(t=>t.reinforced&&t.Contains(st.spec.x,st.spec.z)),Is.True);
