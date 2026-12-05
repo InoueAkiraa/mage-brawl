@@ -36,6 +36,12 @@ namespace BrawlArcano.Player {
             for(int i=0;i<slots.Length;i++)if(slots[i].WasPressedThisFrame())return i;
             float w=cycle.ReadValue<float>();if(w<0||next.WasPressedThisFrame())return(current+1)%8;if(w>0||prev.WasPressedThisFrame())return(current+7)%8;return current;
         }
+        public bool SelectChaos(bool blade){
+            if(slots[0].WasPressedThisFrame())return false;
+            if(slots[1].WasPressedThisFrame())return true;
+            if(Mathf.Abs(cycle.ReadValue<float>())>.01f||next.WasPressedThisFrame()||prev.WasPressedThisFrame())return !blade;
+            return blade;
+        }
         public void Dispose(){map.Disable();map.Dispose();}
     }
 }

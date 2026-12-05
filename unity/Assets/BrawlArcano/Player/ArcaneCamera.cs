@@ -71,6 +71,15 @@ namespace BrawlArcano.Player {
             if(relic)relic.ResetGrip();if(focus)focus.ResetFocus();
             if(view)view.fieldOfView=78;if(weaponView){weaponView.enabled=true;view.GetUniversalAdditionalCameraData().renderPostProcessing=false;}
         }
+        /// <summary>Preserve look pitch/yaw, current pose and input/attack
+        /// timing during a legitimate fictional world-rule relocation. The
+        /// next same-tick aim query must not originate at the old position.</summary>
+        public void NotifyRelocation(Vector3 previousFeet){
+            if(!actor)return;
+            var feet=actor.transform.position;var delta=feet-previousFeet;
+            if(!GameData.Finite(delta.x)||!GameData.Finite(delta.y)||!GameData.Finite(delta.z))return;
+            eyeY+=delta.y;eyeXZ+=delta;lastGround+=delta.y;lastFeet=feet;transform.position+=delta;
+        }
         public void LookAt(Vector3 target){
             if(!actor)return;
             var direction=target-(actor.transform.position+Vector3.up*1.62f);
@@ -81,6 +90,7 @@ namespace BrawlArcano.Player {
         public Vector3 FlatForward=>Quaternion.Euler(0,look.Yaw,0)*Vector3.forward;
         public Vector3 FlatRight=>Quaternion.Euler(0,look.Yaw,0)*Vector3.right;
         public void SelectStaff(Color color)=>relic?.Select(color);
+        public void ConfirmChaosSwitch(){CancelInspect();motion.EquipmentSwitch();}
         public void ConfirmChaosAttack(bool blade){
             CancelInspect();motion.EquipmentAttack(blade);
             // Graphic energy response only: no simulation of a real weapon

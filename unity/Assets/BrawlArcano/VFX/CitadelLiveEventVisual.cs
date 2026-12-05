@@ -21,6 +21,7 @@ namespace BrawlArcano.VFX {
         sealed class RelicSwap:IDisposable {
             readonly StaffRelic owner;readonly GameObject root;
             readonly List<(Renderer renderer,bool wasOff)> original=new List<(Renderer,bool)>();
+            public StaffRelic Owner=>owner;
             public bool Visible=>root&&root.activeInHierarchy;
             public RelicSwap(StaffRelic owner,Mesh mesh,Material[] materials,string name,ArtifactPresentation presentation){
                 this.owner=owner;
@@ -41,7 +42,16 @@ namespace BrawlArcano.VFX {
                 var renderer=root.AddComponent<MeshRenderer>();renderer.sharedMaterials=materials;
                 renderer.shadowCastingMode=housing.shadowCastingMode;renderer.receiveShadows=housing.receiveShadows;
                 foreach(var x in original)x.renderer.forceRenderingOff=true;
-                owner.SetFestivalArtifact(name,presentation);
+                Transform outlet=null;
+                if(presentation==ArtifactPresentation.Emitter){
+                    // Child of the same transformed mesh root, so the
+                    // first-person and actor outlet follow grip, scale, pose
+                    // and swaps exactly. No collider, renderer or light.
+                    var marker=new GameObject("Chaos optical outlet");marker.layer=root.layer;
+                    outlet=marker.transform;outlet.SetParent(root.transform,false);
+                    outlet.localPosition=FestivalRelicMesh.ChaosOpticalOutlet;
+                }
+                owner.SetFestivalArtifact(name,presentation,outlet);
             }
             public void Dispose(){
                 foreach(var x in original)if(x.renderer)x.renderer.forceRenderingOff=x.wasOff;
@@ -127,6 +137,22 @@ namespace BrawlArcano.VFX {
                 swaps.Add(new RelicSwap(a.staffRelic,mesh,relicMaterials,name,presentation));
                 if(a.Local&&camera.Relic)swaps.Add(new RelicSwap(camera.Relic,mesh,relicMaterials,name,presentation));
             }
+        }
+        // The two meshes are shared, not rebuilt when the event authority
+        // selects the alternate fictional instrument.
+        public void SetChaosEquipment(ArcaneActor actor,bool blade){
+            if(id!="chaos_relics"||!festivalActive||!actor)return;
+            int variant=blade?FestivalRelicMesh.ChaosLightBladeId:FestivalRelicMesh.ChaosProjectorId;
+            var name=FestivalRelicMesh.ChaosName(variant);
+            var presentation=blade?ArtifactPresentation.Blade:ArtifactPresentation.Emitter;
+            void Replace(StaffRelic owner){
+                if(!owner||owner.FestivalArtifact==name)return;
+                int i=swaps.FindIndex(x=>x.Owner==owner);
+                if(i<0)return;
+                swaps[i].Dispose();swaps[i]=new RelicSwap(owner,meshes[blade?1:0],relicMaterials,name,presentation);
+            }
+            Replace(actor.staffRelic);
+            if(actor.Local&&camera&&camera.Relic)Replace(camera.Relic);
         }
         public LiveAtmosphereFrame Apply(LiveEventFrame f){
             float s=f.Intensity,t=f.Elapsed;

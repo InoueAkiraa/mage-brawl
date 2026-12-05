@@ -279,4 +279,4 @@ Consulte [ASSET_LICENSES.md](docs/ASSET_LICENSES.md) antes de redistribuir o pro
 
 ### Anomalias experimentais (opcionais)
 
-O seletor **Anomalias de Caos** no grimório habilita surpresas aleatórias dentro do próprio duelo. O [Curto-circuito da Realidade](docs/unity/CHAOS_ANOMALY.md) muda temporariamente equipamento, ações, HUD e inspeção, devolvendo o grimório sem apagar o resultado do combate. A [revisão contextual da Geleira e do Santuário](docs/unity/CONTEXT_REFINEMENT.md) preserva os seis fingerprints físicos.
+O seletor **Anomalias de Caos** no grimório habilita surpresas aleatórias dentro do próprio duelo. O [catálogo global](docs/unity/CHAOS_EXPANSION.md) sorteia Curto-circuito da Realidade (equipamento fictício, seleção e ações), Grimório Embaralhado ou Troca de Destinos em posições seguras. A [primeira vertical documentada](docs/unity/CHAOS_ANOMALY.md) registra a origem do sistema. A [revisão contextual da Geleira e do Santuário](docs/unity/CONTEXT_REFINEMENT.md) preserva os seis fingerprints físicos.

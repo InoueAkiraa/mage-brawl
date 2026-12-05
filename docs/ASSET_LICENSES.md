@@ -71,3 +71,7 @@ Fenômenos e ults v2: as novas geometrias e sons são autorais, gerados determin
 ### Curto-circuito da Realidade e passagem contextual
 
 Malhas dos dois equipamentos de luz, poses de inspeção/ação, apresentação óptica e síntese sonora eletrônica: fontes procedurais originais deste projeto, sem assets de armas reais, animações proprietárias ou gravações externas. Reuso de materiais do cajado/Feira já registrados. Geleira e Santuário reutilizam exclusivamente o relevo DEM, PBR CC0 e peças arquitetônicas já inventariados; não houve novo download integrado neste checkpoint. Candidatos pesquisados para uma próxima passagem constam em [Anomalias](unity/CHAOS_ANOMALY.md) e não integram a distribuição deste build.
+
+### Expansão das anomalias globais
+
+Redesenhos dos aparatos de energia e luz, âncora visual da malha, gestos e efeitos de seleção/disparo fictício, glifos de manuscrito, marcas e portais: fontes autorais procedurais, incluindo shader e síntese sonora local; reutilizam materiais já licenciados. Nenhum modelo ou procedimento de arma real, ativo/animação proprietária de outro jogo ou gravação externa foi integrado. A pesquisa de fontes comerciais gratuitas e a decisão de não importar o candidato alienígena para a assinatura contemporânea principal são documentadas no catálogo.

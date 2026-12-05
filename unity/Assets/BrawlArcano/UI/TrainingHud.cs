@@ -4,6 +4,7 @@ using BrawlArcano.Art;
 using BrawlArcano.Core;
 using BrawlArcano.Data;
 using BrawlArcano.Gameplay;
+using BrawlArcano.Player;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
@@ -27,6 +28,7 @@ namespace BrawlArcano.UI {
         string shownEvent="";LiveEventPhase shownEventPhase;int shownEventSecond=-1;float hpTrail=1;
         int shownHp=int.MinValue,shownMana=int.MinValue,shownSecond=int.MinValue,shownMetaTime=int.MinValue;
         readonly int[] shownCooldown=new int[8],shownStatus=new int[6];
+        readonly string[] shownSlotIds=new string[8];
         readonly System.Text.StringBuilder statusBuilder=new System.Text.StringBuilder(180),scoreBuilder=new System.Text.StringBuilder(120);
         SpellAsset shownMetaSpell;CastRejection shownRejection;bool shownAlive;
         int shownScoreHash;bool hasScoreHash;
@@ -289,7 +291,7 @@ namespace BrawlArcano.UI {
             // A match may have ended before the anomaly's presentation
             // recovered. Never keep its collapsed spell row into a new duel.
             PresentAnomaly(false,true);
-            for(int i=0;i<8;i++){shownCooldown[i]=int.MinValue;slotPaint[i].sprite=data.Spell(session.Local.Loadout[i]).illustration;}
+            for(int i=0;i<8;i++){shownSlotIds[i]=null;BindEffectiveSlot(session.Local,i);}
             for(int i=0;i<shownStatus.Length;i++)shownStatus[i]=int.MinValue;
             Refresh(false);}
         public void ShowPause(bool show)=>pause.gameObject.SetActive(show);
@@ -310,6 +312,19 @@ namespace BrawlArcano.UI {
                 worldTitle.color=color;worldProgress.color=color;worldSeal.State(1,1,color,true);
             }
             worldProgress.fillAmount=1-frame.Progress;
+        }
+        SpellAsset BindEffectiveSlot(ArcaneActor actor,int slot){
+            string id=session.SpellIdAtSlot(actor,slot);
+            var equipped=data.Spell(id);
+            // A remapped key keeps its number, but uses the real spell's
+            // painting and invalidates only its cached cooldown label.
+            // Normal mana/selection/color updates read the returned asset.
+            if(shownSlotIds[slot]!=id){
+                shownSlotIds[slot]=id;
+                slotPaint[slot].sprite=equipped.illustration;
+                shownCooldown[slot]=int.MinValue;
+            }
+            return equipped;
         }
         void PresentAnomaly(bool active,bool force=false){
             if(!force&&shownChaosActive==active)return;
@@ -355,7 +370,7 @@ namespace BrawlArcano.UI {
                     spellText.text=st.Alive?equipment:"RESPAWN EM BREVE";
                     spellText.color=st.Alive?accent:paper;
                     spellMeta.text=!st.Alive?"":stunned?$"CARGA {charge}/100  ·  AÇÃO INTERROMPIDA":
-                        ticks>0?$"CARGA {charge}/100  ·  RECARGA {ticks*.1f:0.0}s":$"CARGA {charge}/100  ·  MOUSE ATACAR  ·  I INSPECIONAR";
+                        ticks>0?$"CARGA {charge}/100  ·  RECARGA {ticks*.1f:0.0}s":$"CARGA {charge}/100  ·  1/2 TROCAR  ·  I INSPECIONAR";
                 }
                 crossHair.State(1,1,new Color(.72f,.88f,.98f),readyAttack);
                 crossHair.gameObject.SetActive(st.Alive);
@@ -373,7 +388,7 @@ namespace BrawlArcano.UI {
                 }
                 crossHair.State(1,1,s.Color,rejection==CastRejection.None);crossHair.gameObject.SetActive(st.Alive);
                 for(int i=0;i<8;i++){
-                    var equipped=data.Spell(a.Loadout[i]);float until=st.Remaining(equipped.spec.id,session.Clock);
+                    var equipped=BindEffectiveSlot(a,i);float until=st.Remaining(equipped.spec.id,session.Clock);
                     cooldown[i].fillAmount=Mathf.Clamp01(until/equipped.spec.cooldown);
                     bool active=i==session.Selected;
                     slotFrame[i].State(1,1,equipped.Color,active);

@@ -41,6 +41,7 @@ namespace BrawlArcano.Gameplay {
                     // Future arenas append specialized factories here;
                     // registering a design alone cannot enter the schedule.
                     if(frame.Spec.Id=="chaos_relics")visual=new CitadelLiveEventVisual(frame,arena,art,actors,camera);
+                    else if(frame.Spec.Id=="chaos_shuffle"||frame.Spec.Id=="chaos_swap")visual=new ChaosWorldVisual(frame,arena,art,actors,camera);
                     else if(frame.Spec.Arena=="sky")visual=new SkyLiveEventVisual(frame,arena,art);
                     else if(frame.Spec.Arena=="island")visual=new CitadelLiveEventVisual(frame,arena,art,actors,camera);
                     else if(frame.Spec.Arena=="glacier")visual=new GlacierLiveEventVisual(frame,arena,art);
@@ -56,6 +57,14 @@ namespace BrawlArcano.Gameplay {
                 var look=visual.Apply(frame);
                 atmosphere.ApplyLiveEvent(lease,look.Tint,look.TintAmount,look.Light,look.Clouds,look.Gust,look.Sky);
             }catch{Interrupt(now);throw;}
+        }
+        public void SetSwapOutcome(uint movedMask){
+            if(visual is ChaosWorldVisual world&&Frame.Spec?.Id=="chaos_swap"&&Frame.Phase==LiveEventPhase.Active)
+                world.SetSwapOutcome(movedMask,Frame.Elapsed);
+        }
+        public void SetChaosEquipment(ArcaneActor actor,bool blade){
+            if(visual is CitadelLiveEventVisual equipment&&Frame.Spec?.Id=="chaos_relics"&&Frame.Phase==LiveEventPhase.Active)
+                equipment.SetChaosEquipment(actor,blade);
         }
         public void ApplyBudget()=>visual?.ApplyBudget();
         public void Interrupt(float now){schedule.Interrupt(now);ClearVisual();}

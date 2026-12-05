@@ -41,18 +41,28 @@ namespace BrawlArcano.Core {
             new LiveEventSpec("sanctuary_resonance","traps","RESSONÂNCIA DOS OITO ALTARES","O santuário começa a cantar em oito cores","Luzes elementais · regras intactas",3.8f,13f,4f,1f,1f),
             new LiveEventSpec("sanctuary_mirror_moon","traps","LUA ESPELHADA","Do outro lado do céu surge um reflexo","Miragem lunar · nenhuma inversão de controle",4f,14f,4f,1f,1f)
         };
-        // This additional phenomenon is opt-in, experimental and map-
-        // independent. It does not change the 18 canonical local events.
-        static readonly LiveEventSpec chaosRelics=new LiveEventSpec("chaos_relics","*","CURTO-CIRCUITO DA REALIDADE",
-            "Os equipamentos vão mudar; prepare-se","MOUSE · Atacar  |  I · Inspecionar",3.5f,18f,3.5f);
+        // Optional map-independent anomalies are a separate pool. The
+        // normal rotation keeps its eighteen local events; the opt-in match
+        // lottery draws only one wildcard from the entire eligible pool.
+        static readonly LiveEventSpec[] globalChaos={
+            new LiveEventSpec("chaos_relics","*","CURTO-CIRCUITO DA REALIDADE",
+                "Os equipamentos vão mudar; prepare-se","1/2 · Trocar  |  MOUSE · Atacar  |  I · Inspecionar",3.5f,18f,3.5f),
+            new LiveEventSpec("chaos_shuffle","*","GRIMÓRIO EMBARALHADO",
+                "Os feitiços do grimório vão trocar de ordem","Ordem e seleção trocadas · magias e recargas intactas",3.5f,18f,3.5f),
+            new LiveEventSpec("chaos_swap","*","TROCA DE DESTINOS",
+                "Posições seguras poderão trocar de dono","Troca de posições seguras · estados preservados",4f,16f,3.5f)
+        };
         public static LiveEventSpec Find(string id){
             foreach(var s in implemented)if(s.Id==id)return s;
-            return id==chaosRelics.Id?chaosRelics:null;
+            foreach(var s in globalChaos)if(s.Id==id)return s;
+            return null;
         }
+        // Eligibility, not the schedule: all three global anomalies are
+        // available to an opt-in review/host on a recognized arena.
         public static LiveEventSpec[] ForArena(string arena,bool chaos=false){
-            var result=new List<LiveEventSpec>(chaos?4:3);
+            var result=new List<LiveEventSpec>(chaos?6:3);
             foreach(var s in implemented)if(s.Arena==arena)result.Add(s);
-            if(chaos&&result.Count>0)result.Add(chaosRelics);
+            if(chaos&&result.Count>0)result.AddRange(globalChaos);
             return result.ToArray();
         }
     }
@@ -99,9 +109,18 @@ namespace BrawlArcano.Core {
         public float NextTime=>next;
         public int EventsStarted{get;private set;}
         public LiveEventSchedule(string arena,int seed,float now=0,bool chaos=false){
-            this.arena=arena;order=LiveEventCatalog.ForArena(arena,chaos);
-            this.chaos=Array.Exists(order,s=>s.Arena=="*");
+            this.arena=arena;
+            var eligible=LiveEventCatalog.ForArena(arena,chaos);
+            int firstGlobal=Array.FindIndex(eligible,s=>s.Arena=="*");
+            this.chaos=firstGlobal>=0;
             rng=unchecked((uint)seed)^0x9e3779b9u;if(rng==0)rng=1;
+            // Exactly one global selection before shuffling with the local
+            // events. Normal mode consumes no extra RNG value.
+            if(this.chaos){
+                order=new LiveEventSpec[firstGlobal+1];
+                Array.Copy(eligible,order,firstGlobal);
+                order[firstGlobal]=eligible[firstGlobal+(int)(Next()%(uint)(eligible.Length-firstGlobal))];
+            }else order=eligible;
             for(int i=order.Length-1;i>0;i--){int j=(int)(Next()%(uint)(i+1));var t=order[i];order[i]=order[j];order[j]=t;}
             next=now+30+(Next()%11);
         }

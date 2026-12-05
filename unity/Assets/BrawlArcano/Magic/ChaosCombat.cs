@@ -16,13 +16,15 @@ namespace BrawlArcano.Magic {
         public const string EventId="chaos_relics",PulseId="chaos_pulse",BladeId="chaos_blade",NeutralElement="chaos_neutral";
         public const float Capacity=100,Regeneration=20,PulseCharge=28,BladeCharge=34,
             PulseCadence=.92f,BladeCadence=1.05f,PulseReach=17,BladeReach=2.8f,
-            PulseDamage=13,BladeDamage=23;
+            PulseDamage=13,BladeDamage=23,SelectionDelay=.30f;
         sealed class Bank {
             public float Charge=Capacity;
-            public float Updated,Ready;
+            public float Updated,Ready,SelectReady;
+            public bool Blade;
         }
         readonly SpellCombat magic;
         readonly ArcaneFx fx;
+        readonly ArcaneCamera presentationCamera;
         readonly IReadOnlyList<ArcaneActor> actors;
         readonly Dictionary<ArcaneActor,Bank> banks=new Dictionary<ArcaneActor,Bank>();
         readonly SpellAsset pulse,blade;
@@ -30,9 +32,11 @@ namespace BrawlArcano.Magic {
         float start;
         bool active,disposed;
         public event Action<ArcaneActor,bool> AttackConfirmed;
-        public ChaosCombat(SpellCombat magic,ArcaneFx fx,IReadOnlyList<ArcaneActor> actors){
+        // true = fictional crescent, false = fictional prismatic projection
+        public event Action<ArcaneActor,bool> EquipmentChanged;
+        public ChaosCombat(SpellCombat magic,ArcaneFx fx,IReadOnlyList<ArcaneActor> actors,ArcaneCamera presentationCamera=null){
             this.magic=magic??throw new ArgumentNullException(nameof(magic));
-            this.fx=fx;this.actors=actors??throw new ArgumentNullException(nameof(actors));
+            this.fx=fx;this.presentationCamera=presentationCamera;this.actors=actors??throw new ArgumentNullException(nameof(actors));
             // Offline descriptors are internal adapters for the existing damage
             // path, not real spells and never passed to CombatState.TryCast.
             pulse=Descriptor(PulseId,"Pulso prismático","#68EFF9",PulseDamage,18,.28f,PulseReach,3.0f,.65f);
@@ -49,6 +53,8 @@ namespace BrawlArcano.Magic {
             float first=frame.Start+frame.Spec.Warning,limit=first+frame.Spec.Duration;
             return now>=first&&now<limit;
         }
+        /// <summary>INITIAL seeded choice only. After activation use
+        /// CurrentBlade to read the authoritative shared-bank selection.</summary>
         public static bool BladeFor(ArcaneActor actor,LiveEventFrame frame)=>actor&&((unchecked(frame.Seed+(uint)actor.Slot)&1u)!=0);
         static float Cost(bool blade)=>blade?BladeCharge:PulseCharge;
         static float Cadence(bool blade)=>blade?BladeCadence:PulseCadence;
@@ -70,7 +76,7 @@ namespace BrawlArcano.Magic {
             Tick(frame,now);
             if(!active||!Owns(actor))return null;
             if(!banks.TryGetValue(actor,out var b)){
-                b=new Bank{Updated=now,Ready=now};
+                b=new Bank{Updated=now,Ready=now,SelectReady=now,Blade=BladeFor(actor,frame)};
                 banks.Add(actor,b);
             }
             // Charging uses the simulation clock, not Time.time or the
@@ -79,21 +85,34 @@ namespace BrawlArcano.Magic {
             return b;
         }
         public float Charge(ArcaneActor actor,LiveEventFrame frame,float now)=>ReadBank(actor,frame,now)?.Charge??0;
+        public bool CurrentBlade(ArcaneActor actor,LiveEventFrame frame,float now)=>ReadBank(actor,frame,now)?.Blade??false;
+        /// <summary>Switch between the two fantastical optical implements.
+        /// No additional resource/recovery slot, no refill. Even switching
+        /// during an existing action delay can only extend readiness,
+        /// never bring the next accepted attack forward. The short select
+        /// latch prevents repeated visual replacement on held input.</summary>
+        public bool TrySelect(ArcaneActor actor,LiveEventFrame frame,bool blade,float now){
+            var b=ReadBank(actor,frame,now);
+            if(b==null||!actor.State.Alive||actor.State.Stun>0||!magic.SuppressPlayerMagic||b.Blade==blade
+                ||now<b.Updated||now<b.SelectReady)return false;
+            b.Blade=blade;b.SelectReady=now+SelectionDelay;b.Ready=Mathf.Max(b.Ready,b.SelectReady);
+            EquipmentChanged?.Invoke(actor,blade);return true;
+        }
         public float Remaining(ArcaneActor actor,LiveEventFrame frame,float now){
             var b=ReadBank(actor,frame,now);
             if(b==null)return 0;
-            float chargeWait=Mathf.Max(0,Cost(BladeFor(actor,frame))-b.Charge)/Regeneration;
+            float chargeWait=Mathf.Max(0,Cost(b.Blade)-b.Charge)/Regeneration;
             return Mathf.Max(chargeWait,Mathf.Max(0,b.Ready-now));
         }
         public bool TryAttack(ArcaneActor actor,LiveEventFrame frame,Vector3 aim,float now){
             var b=ReadBank(actor,frame,now);
             if(b==null||!actor.State.Alive||actor.State.Stun>0||now<b.Updated||now<b.Ready
                 ||!GameData.Finite(aim.x)||!GameData.Finite(aim.y)||!GameData.Finite(aim.z))return false;
-            bool useBlade=BladeFor(actor,frame);float cost=Cost(useBlade);
+            bool useBlade=b.Blade;float cost=Cost(useBlade);
             if(b.Charge<cost)return false;
             // Contact/miss both consume charge only once the temporary
             // ability was accepted. An event-end rejection is a no-op.
-            if(!magic.TryChaosContact(actor,useBlade?blade:pulse,aim,now,useBlade))return false;
+            if(!magic.TryChaosContact(actor,useBlade?blade:pulse,aim,now,useBlade,actor.Local?presentationCamera:null))return false;
             b.Charge=Mathf.Max(0,b.Charge-cost);b.Ready=now+Cadence(useBlade);
             AttackConfirmed?.Invoke(actor,useBlade);return true;
         }

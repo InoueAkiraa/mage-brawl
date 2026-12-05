@@ -125,3 +125,7 @@ Após a matriz, `review_phenomena_index.py` agrega as medições e a cobertura d
 `python tools/unity_pipeline/review_chaos.py capture` percorre os seis mapas, três presets e dois equipamentos fictícios no player real. Use `--arena`, `--variant`, `--quality` para um piloto. A prova por combinação inclui hash do player/assemblies, inspeção, ação aceita/pose, dano real e retorno da conjuração; `report` valida todas as 36 e gera galerias de fases e presets. O modo nativo `lobby-chaos` captura o seletor ligado, distinto de `lobby` desligado.
 
 `review_context_refinement.py capture --phase before/after` faz pares reais de 1280×720 (20 frames) nos três presets, incluindo vista ampla e fonte celeste em Alto. Não usar a ação before com um player que já contém a alteração. `report` verifica os fingerprints e os pares físicos, direção da luz e metadados de build antes de montar as pranchas.
+
+### Catálogo global ampliado
+
+`review_chaos_switch.py capture` revisa as duas direções de seleção, ataques aceitos e origem óptica real dos modelos fictícios, sem alterar o resultado da autoridade. `review_chaos_world.py capture` percorre a permutação do grimório e a troca de posições: congela apenas o relógio do ensaio, usa atores/colisores reais, prova conjuração durante e depois e registra os estados. Cada matriz tem seis arenas × duas variantes × três presets. Ambas exigem o mesmo fingerprint real e `report` produz as galerias e os JSONs.

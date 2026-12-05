@@ -25,9 +25,9 @@ namespace BrawlArcano.Gameplay {
         readonly List<ArcaneActor> actors=new List<ArcaneActor>();
         readonly float[] nextBotCast=new float[4];
         readonly RaycastHit[] aimHits=new RaycastHit[64];
-        ArcaneInput input;ArenaRuntime arena;ArcaneActor local;SpellCombat magic;RitualController ritual;MapMechanics mapMechanics;LiveEventDirector liveEvents;ChaosCombat chaosCombat;
+        ArcaneInput input;ArenaRuntime arena;ArcaneActor local;SpellCombat magic;RitualController ritual;MapMechanics mapMechanics;LiveEventDirector liveEvents;ChaosCombat chaosCombat;ChaosWorldRules chaosWorldRules;
         float clock,remaining;int selected;bool jumpQueued,dashQueued,ritualQueued,castHeld;
-        Vector2 movement;
+        Vector2 movement;bool? chaosSelectionQueued;
         public double LobbyReadyMs{get;private set;}
         public double LastArenaSetupMs{get;private set;}
         public double LastVisualBudgetSetupMs{get;private set;}
@@ -50,7 +50,30 @@ namespace BrawlArcano.Gameplay {
         public string ArenaId=>arena?arena.Spec.id:"island";
         public string ActiveRitual=>ritual?.ActiveId??"";
         public string Winner{get;private set;}
-        public SpellAsset SelectedSpell=>local?catalog.Spell(local.Loadout[selected]):null;
+        public SpellAsset SelectedSpell=>local?catalog.Spell(SpellIdAtSlot(local,selected)):null;
+        /// <summary>The effective key mapping never mutates the mage's equipped IDs.
+        /// The same actor/event seed yields the same deranged order each call.</summary>
+        public string SpellIdAtSlot(ArcaneActor actor,int slot){
+            var equipped=actor?actor.Loadout:null;
+            if(equipped==null||slot<0||slot>=equipped.Length)return null;
+            var frame=LiveEvent;
+            if(frame.Spec?.Id!="chaos_shuffle"||frame.Phase!=LiveEventPhase.Active||equipped.Length!=8)return equipped[slot];
+            // Eight four-bit indices in one value: Sattolo's shuffle makes
+            // one cycle, ensuring no key stays in its original slot. Stable
+            // actor/event seed, no Unity/global RNG, no allocated arrays.
+            uint order=0x76543210u;
+            unchecked{
+                uint rng=frame.Seed^((uint)(actor.Slot+1)*0x9e3779b9u);
+                if(rng==0)rng=0x6d2b79f5u;
+                for(int i=7;i>0;i--){
+                    rng^=rng<<13;rng^=rng>>17;rng^=rng<<5;
+                    int j=(int)(rng%(uint)i),si=i*4,sj=j*4;
+                    uint xor=((order>>si)^(order>>sj))&15u;
+                    order^=(xor<<si)|(xor<<sj);
+                }
+            }
+            return equipped[(int)((order>>(slot*4))&15u)];
+        }
         public SpellCombat Magic=>magic;
         public RitualController Ritual=>ritual;
         public MapMechanics MapMechanics=>mapMechanics;
@@ -65,10 +88,18 @@ namespace BrawlArcano.Gameplay {
         public string ChaosEquipmentName=>local&&local.staffRelic?local.staffRelic.FestivalArtifact:"";
         public float ChaosAttackRemaining=>ChaosActive&&chaosCombat!=null?chaosCombat.Remaining(local,LiveEvent,ReviewControlled?LiveEvent.Start+LiveEvent.Elapsed:clock):0;
         public float ChaosCharge=>ChaosActive&&chaosCombat!=null?chaosCombat.Charge(local,LiveEvent,ReviewControlled?LiveEvent.Start+LiveEvent.Elapsed:clock):0;
+        public bool ChaosBladeSelected=>ChaosActive&&chaosCombat!=null&&chaosCombat.CurrentBlade(local,LiveEvent,ReviewControlled?LiveEvent.Start+LiveEvent.Elapsed:clock);
+        public bool TryChaosSelectForReview(bool blade)=>ReviewControlled&&Playing&&ChaosActive&&chaosCombat!=null&&chaosCombat.TrySelect(local,LiveEvent,blade,LiveEvent.Start+LiveEvent.Elapsed);
         public bool TryChaosAttackForReview(Vector3 aim)=>ReviewControlled&&Playing&&ChaosActive&&chaosCombat!=null&&chaosCombat.TryAttack(local,LiveEvent,aim,LiveEvent.Start+LiveEvent.Elapsed);
+        public uint ChaosSwapMovedMask=>chaosWorldRules?.LastMovedMask??0;
+        public bool ChaosSwapAttempted=>chaosWorldRules?.SwapAttempted??false;
         void SyncChaos(float now){
             if(magic!=null)magic.SuppressPlayerMagic=ChaosActive;
             chaosCombat?.Tick(LiveEvent,now);
+            if(chaosWorldRules!=null){
+                chaosWorldRules.Tick(LiveEvent,now,arena,actors,cameraRig);
+                if(chaosWorldRules.SwapAttempted)liveEvents?.SetSwapOutcome(chaosWorldRules.LastMovedMask);
+            }
         }
         public float MatchGravity=>(ritual?.Gravity??1)*(liveEvents?.Gravity??1);
         public float MatchFriction=>(arena&&arena.Spec.friction>0?arena.Spec.friction:1)*(ritual?.Friction??1)*(liveEvents?.Friction??1);
@@ -149,8 +180,12 @@ namespace BrawlArcano.Gameplay {
             local=actors[0];stepDistance=0;localWasGrounded=false;cameraRig.Initialize(local,art);
             magic=new SpellCombat(catalog,art,arena,effects,actors);ritual=new RitualController(arena,effects,magic,catalog,atmosphere,actors);mapMechanics=new MapMechanics(arena,catalog,magic,effects,actors);
             liveEvents=new LiveEventDirector(arena,art,atmosphere,MatchSeed,actors,cameraRig,ChaosEnabled);
-            chaosCombat=new ChaosCombat(magic,effects,actors);
-            chaosCombat.AttackConfirmed+=(a,blade)=>{a.CastPose(blade?new Color(.71f,.84f,.95f):new Color(1,.71f,.32f));if(a==local)cameraRig.ConfirmChaosAttack(blade);};
+            if(ChaosEnabled){
+                chaosCombat=new ChaosCombat(magic,effects,actors,cameraRig);
+                chaosCombat.AttackConfirmed+=(a,blade)=>{a.CastPose(blade?new Color(.71f,.84f,.95f):new Color(1,.71f,.32f));if(a==local)cameraRig.ConfirmChaosAttack(blade);};
+                chaosCombat.EquipmentChanged+=(a,blade)=>{liveEvents?.SetChaosEquipment(a,blade);if(a==local)cameraRig.ConfirmChaosSwitch();};
+                chaosWorldRules=new ChaosWorldRules();
+            }
             ritual.Accepted+=now=>{liveEvents.Interrupt(now);SyncChaos(now);};
             magic.CastConfirmed+=(a,s)=>{if(a==local)cameraRig.ConfirmCast(s);};
             magic.ImpactConfirmed+=(a,p,id)=>{
@@ -162,8 +197,8 @@ namespace BrawlArcano.Gameplay {
             hud.ShowGame();Pointer(true);LastMatchSetupMs=timer.Elapsed.TotalMilliseconds;
         }
         public void StopMatch(){
-            Playing=false;castHeld=jumpQueued=dashQueued=ritualQueued=false;movement=Vector2.zero;
-            liveEvents?.Dispose();liveEvents=null;chaosCombat?.Dispose();chaosCombat=null;ritual?.Clear();magic?.Reset();mapMechanics?.Clear();effects?.ResetEffects();FamiliarRagdoll.Clear();
+            Playing=false;castHeld=jumpQueued=dashQueued=ritualQueued=false;chaosSelectionQueued=null;movement=Vector2.zero;
+            liveEvents?.Dispose();liveEvents=null;chaosCombat?.Dispose();chaosCombat=null;chaosWorldRules?.Clear();chaosWorldRules=null;ritual?.Clear();magic?.Reset();mapMechanics?.Clear();effects?.ResetEffects();FamiliarRagdoll.Clear();
             foreach(var a in actors)if(a){a.Controller.enabled=false;Destroy(a.gameObject);}actors.Clear();
             local=null;magic=null;ritual=null;mapMechanics=null;
             cameraRig?.ClearActor();
@@ -187,7 +222,11 @@ namespace BrawlArcano.Gameplay {
             if(Cursor.lockState!=CursorLockMode.Locked){if(input.CastPressed){Pointer(true);}castHeld=false;movement=Vector2.zero;return;}
             if(!local.State.Alive){movement=Vector2.zero;castHeld=false;return;}
             cameraRig.Look(input.Look);if(input.Inspect)cameraRig.TryInspectArtifact();
-            if(!ChaosActive)SelectSpellSlot(input.Select(selected));movement=input.Move;
+            if(ChaosActive){
+                bool blade=ChaosBladeSelected,next=input.SelectChaos(blade);
+                if(next!=blade)chaosSelectionQueued=next;
+            }else SelectSpellSlot(input.Select(selected));
+            movement=input.Move;
             jumpQueued|=input.Jump;dashQueued|=input.Dash;ritualQueued|=input.Ritual;castHeld=input.Cast;
         }
         void LateUpdate(){if(Playing||Finished){if(SelectedSpell&&!ChaosActive)cameraRig.SelectStaff(SelectedSpell.Color);cameraRig.Present(Time.deltaTime);}if(local)hud.Refresh(input!=null&&input.Score);}
@@ -207,6 +246,8 @@ namespace BrawlArcano.Gameplay {
             float dt=Time.fixedDeltaTime;clock+=dt;remaining=Mathf.Max(0,remaining-dt);
             arena.Sample(clock);ritual.Tick(clock);
             liveEvents.Tick(clock,remaining,ritual.ActiveId!="",!ReviewControlled);SyncChaos(clock);
+            if(ChaosActive&&chaosSelectionQueued.HasValue)chaosCombat.TrySelect(local,LiveEvent,chaosSelectionQueued.Value,clock);
+            chaosSelectionQueued=null;
             Physics.SyncTransforms();
             // Snapshot one rule set for local and bots throughout a tick,
             // even if a ritual is accepted during one actor's input.
@@ -249,7 +290,7 @@ namespace BrawlArcano.Gameplay {
                 float d=Vector3.Distance(a.transform.position,b.transform.position);if(d<dist){dist=d;rival=b;}}
             if(!rival){a.Step(Vector3.zero,false,false,dt,clock,gravity,friction,arena);return;}
             var dir=rival.transform.position-a.transform.position;dir.y=0;var f=dir.normalized;var lateral=Vector3.Cross(Vector3.up,f);
-            var wish=ChaosActive&&ChaosCombat.BladeFor(a,LiveEvent)?f*(dist>2.1f?1:0)+lateral*.30f:f*(dist>11?1:dist<5?-.6f:0)+lateral*Mathf.Sin(clock*.8f+a.Slot*3)*.65f;
+            var wish=ChaosActive&&chaosCombat.CurrentBlade(a,LiveEvent,clock)?f*(dist>2.1f?1:0)+lateral*.30f:f*(dist>11?1:dist<5?-.6f:0)+lateral*Mathf.Sin(clock*.8f+a.Slot*3)*.65f;
             bool jump=false;
             var avoid=ritual.Avoid(a.transform.position,a);wish+=avoid;
             if(arena.Spec.hazards!=null)foreach(var h in arena.Spec.hazards){
@@ -267,7 +308,12 @@ namespace BrawlArcano.Gameplay {
             if(clock<nextBotCast[a.Slot]||a.State.Stun>0)return;
             nextBotCast[a.Slot]=clock+.65f+UnityEngine.Random.value*.55f;
             if(ChaosActive){
-                float reach=ChaosCombat.BladeFor(a,LiveEvent)?ChaosCombat.BladeReach:ChaosCombat.PulseReach;
+                bool blade=chaosCombat.CurrentBlade(a,LiveEvent,clock);
+                // Choose abstract event abilities with hysteresis, not on
+                // every frame; both share the authority's charge/recovery.
+                bool desired=blade?dist<4:dist<2.4f;
+                if(desired!=blade)chaosCombat.TrySelect(a,LiveEvent,desired,clock);
+                float reach=chaosCombat.CurrentBlade(a,LiveEvent,clock)?ChaosCombat.BladeReach:ChaosCombat.PulseReach;
                 // Bots conserve the temporary optical charge until the
                 // fictional ability can actually contact the arena target.
                 if(Vector3.Distance(a.Center,rival.Center)<=reach)chaosCombat.TryAttack(a,LiveEvent,rival.Center,clock);
@@ -276,7 +322,7 @@ namespace BrawlArcano.Gameplay {
             }
             int offset=UnityEngine.Random.Range(0,a.Loadout.Length);
             for(int n=0;n<a.Loadout.Length;n++){
-                var spell=catalog.Spell(a.Loadout[(offset+n)%a.Loadout.Length]);var s=spell.spec;
+                var spell=catalog.Spell(SpellIdAtSlot(a,(offset+n)%a.Loadout.Length));var s=spell.spec;
                 if(s.type=="self"&&a.State.Hp>65)continue;if(s.type=="nova"&&dist>s.aoe)continue;
                 if(s.type=="leap"||s.type=="wall")continue;
                 if(s.type=="projectile"&&dist>s.range)continue;
@@ -304,8 +350,8 @@ namespace BrawlArcano.Gameplay {
             a.Respawn(best);if(a==local)cameraRig.ResetLook();
         }
         void Finish(string winner){
-            Playing=false;Finished=true;Winner=winner;liveEvents?.Dispose();liveEvents=null;chaosCombat?.Dispose();chaosCombat=null;ritual.Clear();magic.Reset();mapMechanics?.Clear();Pointer(false);hud.ShowResult(winner);
+            Playing=false;Finished=true;Winner=winner;liveEvents?.Dispose();liveEvents=null;chaosCombat?.Dispose();chaosCombat=null;chaosWorldRules?.Clear();chaosWorldRules=null;ritual.Clear();magic.Reset();mapMechanics?.Clear();Pointer(false);hud.ShowResult(winner);
         }
-        void OnDestroy(){chaosCombat?.Dispose();liveEvents?.Dispose();if(graphics)graphics.Changed-=OnGraphicsChanged;input?.Dispose();Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}
+        void OnDestroy(){chaosCombat?.Dispose();chaosWorldRules?.Clear();liveEvents?.Dispose();if(graphics)graphics.Changed-=OnGraphicsChanged;input?.Dispose();Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}
     }
 }

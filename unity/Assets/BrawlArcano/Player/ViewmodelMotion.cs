@@ -14,7 +14,7 @@ namespace BrawlArcano.Player {
     /// gesture out of the sightline. A cast starts on the accepted gameplay
     /// event, never on speculative input or by delaying a projectile.</summary>
     public sealed class ViewmodelMotion {
-        float phase,clock,gait,landing,dash,air,castAge=1,castStrength=1,lastVertical;
+        float phase,clock,gait,landing,dash,air,castAge=1,castStrength=1,lastVertical,switchAge=1;
         bool groundedBefore,initialized;
         Vector2 lookImpulse,travel;
         StaffGesture gesture;
@@ -23,7 +23,7 @@ namespace BrawlArcano.Player {
         static float Ease(float rate,float dt)=>1-Mathf.Exp(-rate*dt);
         static float S(float from,float to,float x)=>Mathf.SmoothStep(0,1,Mathf.Clamp01((x-from)/(to-from)));
         public void Reset(){
-            phase=clock=gait=landing=dash=air=lastVertical=0;castAge=1;castStrength=1;
+            phase=clock=gait=landing=dash=air=lastVertical=0;castAge=1;castStrength=1;switchAge=1;
             gesture=StaffGesture.Thrust;groundedBefore=initialized=false;lookImpulse=travel=Vector2.zero;Current=default;
         }
         public void Input(Vector2 pixels){
@@ -40,13 +40,14 @@ namespace BrawlArcano.Player {
                 "self"=>StaffGesture.Invocation,"leap"=>StaffGesture.Leap,_=>StaffGesture.Thrust
             };
         }
+        public void EquipmentSwitch(){switchAge=0;castAge=2;}
         public void EquipmentAttack(bool blade){
             castAge=0;castStrength=1;
             gesture=blade?StaffGesture.BladeArc:StaffGesture.EnergyPulse;
         }
         public ViewmodelFrame Step(float dt,Vector3 localVelocity,bool grounded,bool dashing){
             if(!(dt>0))return Current;
-            clock+=dt;castAge=Mathf.Min(2,castAge+dt);
+            clock+=dt;castAge=Mathf.Min(2,castAge+dt);switchAge=Mathf.Min(1,switchAge+dt);
             float speed=new Vector2(localVelocity.x,localVelocity.z).magnitude;
             if(grounded)phase=Mathf.Repeat(phase+speed*dt*2*Mathf.PI/2.12f,Mathf.PI*2);
             gait=Mathf.Lerp(gait,grounded?Mathf.Clamp01(speed/7):0,Ease(13,dt));
@@ -79,6 +80,11 @@ namespace BrawlArcano.Player {
                 case StaffGesture.Leap: p+=new Vector3(.040f*drive,-.042f*drive-.037f*recoil,.044f*drive-.092f*recoil)*w;r+=new Vector3(10*drive-6*recoil,-5*drive,-15*drive)*w;break;
                 default: p+=new Vector3(.010f*drive,.024f*drive,.056f*drive-.123f*recoil)*w;r+=new Vector3(-12*drive+7*recoil,-2*drive,-5*drive+3*settle)*w;break;
             }
+            // Original short dip and recovery when an alternate virtual
+            // instrument appears. Presentation only; no equipment procedure.
+            float exchange=S(0,.055f,switchAge)*(1-S(.105f,.31f,switchAge));
+            p+=new Vector3(.023f,-.115f,-.049f)*exchange;
+            r+=new Vector3(16,5,-9)*exchange;
             p.x=Mathf.Clamp(p.x,-.073f,.11f);p.y=Mathf.Clamp(p.y,-.14f,.12f);p.z=Mathf.Clamp(p.z,-.21f,.09f);
             r.x=Mathf.Clamp(r.x,-24,23);r.y=Mathf.Clamp(r.y,-21,21);r.z=Mathf.Clamp(r.z,-25,18);
             var pend=new Vector2(Mathf.Clamp(lookImpulse.y*2+stride*gait*7+drive*16,-24,24),

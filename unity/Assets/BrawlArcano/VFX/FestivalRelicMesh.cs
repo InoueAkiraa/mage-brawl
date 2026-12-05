@@ -136,9 +136,40 @@ namespace BrawlArcano.VFX {
             void Facet(int mat,Vector3 a,Vector3 b,Vector3 c){
                 int first=vertices.Count;var n=Vector3.Cross(b-a,c-a).normalized;
                 foreach(var p in new[]{a,b,c}){
-                    exactNormals[vertices.Count]=n;vertices.Add(p);uv.Add(new Vector2(p.x*2+.5f,p.y));
+                    exactNormals[vertices.Count]=n;vertices.Add(p);
+                    // Dominant-axis projection avoids zero-area UVs on
+                    // perimeter/sidewall facets of the closed housing.
+                    var an=new Vector3(Mathf.Abs(n.x),Mathf.Abs(n.y),Mathf.Abs(n.z));
+                    uv.Add(an.z>=Mathf.Max(an.x,an.y)?new Vector2(p.x*2+.5f,p.y):
+                        an.y>=an.x?new Vector2(p.x*2+.5f,p.z*2+.5f):new Vector2(p.z*2+.5f,p.y));
                 }
                 triangles[mat].AddRange(new[]{first,first+1,first+2});
+            }
+            // Closed chamfered optical housings built as tapering octagonal
+            // cross sections. Separate planar face normals keep the broad
+            // anodized surfaces flat and only the chamfers catch highlights.
+            public void Chassis(int mat,float cy,params (float z,float rx,float ry,float bevel)[] layers){
+                var rings=new Vector3[layers.Length][];
+                for(int i=0;i<layers.Length;i++){
+                    var (z,x,y,c)=layers[i];c=Mathf.Clamp(c,.0001f,Mathf.Min(x,y)*.7f);
+                    rings[i]=new[]{
+                        new Vector3(-x+c,cy-y,z),new Vector3(x-c,cy-y,z),
+                        new Vector3(x,cy-y+c,z),new Vector3(x,cy+y-c,z),
+                        new Vector3(x-c,cy+y,z),new Vector3(-x+c,cy+y,z),
+                        new Vector3(-x,cy+y-c,z),new Vector3(-x,cy-y+c,z)
+                    };
+                }
+                for(int k=0;k<rings.Length-1;k++)for(int i=0;i<8;i++){
+                    int j=(i+1)%8;var a=rings[k][i];var b=rings[k][j];
+                    var c=rings[k+1][j];var d=rings[k+1][i];
+                    Facet(mat,a,b,c);Facet(mat,a,c,d);
+                }
+                var first=new Vector3(0,cy,layers[0].z);var last=new Vector3(0,cy,layers[layers.Length-1].z);
+                for(int i=0;i<8;i++){
+                    int j=(i+1)%8;
+                    Facet(mat,first,rings[0][j],rings[0][i]);
+                    Facet(mat,last,rings[rings.Length-1][i],rings[rings.Length-1][j]);
+                }
             }
             public void LightShard(int face,int highlight,int rim,Vector2[] border,float z,float thickness,float ridge){
                 // CCW convex contours; both faces have ridges and individually
@@ -476,89 +507,95 @@ namespace BrawlArcano.VFX {
             f.AxisProfile(Chrome,new Vector3(0,.690f,0),Vector3.up,28,(-.006f,.046f),(0,.051f),(.008f,.046f));
             return f.Finish(ChaosName(id));
         }
-        static void ApertureArc(Forge f,int mat,Vector3 center,float radius,float first,float degrees,float tube,float depth,int samples=18){
-            // An interrupted torus of impossible aether field. The opening
-            // is intentionally empty/open; no barrel or mechanical internals.
-            var path=new Vector3[samples+1];var radii=new Vector2[path.Length];
-            for(int i=0;i<path.Length;i++){
-                float a=(first+degrees*i/samples)*Mathf.Deg2Rad;
-                path[i]=center+new Vector3(Mathf.Cos(a)*radius,Mathf.Sin(a)*radius,depth);
-                radii[i]=Vector2.one*tube;
-            }
-            f.Loft(path,radii,mat,8);
-        }
+        // Model-local visual marker. Keep the decorative prism face and
+        // pulse origin together; never use this to change collision authority.
+        const float ChaosOpticalHeight=.433f,ChaosLensFace=.357f;
+        public static readonly Vector3 ChaosOpticalOutlet=new Vector3(0,ChaosOpticalHeight,ChaosLensFace+.008f);
         static void MakeChaosProjector(Forge f){
-            // Industrial, optical, arcane. Floating segmented aperture and
-            // unrelated gravity-defying geometry make a silhouette specific
-            // to this fictional universe rather than a real-life weapon.
-            f.Box(Polymer,new Vector3(0,.430f,-.039f),new Vector3(.324f,.294f,.257f),.033f,3);
-            f.Box(Machined,new Vector3(0,.585f,-.041f),new Vector3(.286f,.036f,.230f),.009f,2);
-            f.Box(Machined,new Vector3(0,.281f,-.024f),new Vector3(.272f,.038f,.214f),.010f,2);
-            f.Box(Orange,new Vector3(0,.620f,0),new Vector3(.228f,.042f,.150f),.008f,2);
-            Screen(f,new Vector3(0,.459f,-.176f),new Vector2(.223f,.126f),"VOID 07","MANA");
+            // Contemporary industrial optics rather than a colorful toy
+            // or alien tentacle. All surfaces are original, closed visual
+            // shells: no barrel, actual firing mechanism or copied design.
+            // The broad graphite housing reads matte; thin steel chamfers
+            // and the optical window supply controlled specular contrast.
+            f.Chassis(Polymer,.433f,(-.162f,.091f,.090f,.018f),(-.135f,.121f,.116f,.022f),
+                (.045f,.126f,.110f,.021f),(.214f,.116f,.101f,.019f),(.260f,.093f,.085f,.014f));
+            // Narrow protective rear plate and a small status display,
+            // readable from first person without turning it into a camera.
+            f.Chassis(Rubber,.433f,(-.182f,.084f,.083f,.015f),(-.160f,.105f,.098f,.018f),(-.145f,.112f,.103f,.020f));
+            f.Box(Machined,new Vector3(0,.495f,-.181f),new Vector3(.128f,.025f,.009f),.003f,1);
+            f.Box(Display,new Vector3(0,.435f,-.184f),new Vector3(.121f,.073f,.013f),.005f,2);
+            f.Type(Label,"ARC 07",new Vector3(0,.447f,-.191f),Vector3.left,Vector3.up,.0036f);
+            f.Quad(Label,new Vector3(0,.416f,-.191f),Vector3.left,Vector3.up,.064f,.003f);
+            f.Type(Polymer,"VOID",new Vector3(0,.495f,-.186f),Vector3.left,Vector3.up,.0036f);
+            // Silent industrial details: distinct inset side panels, fine
+            // edge trim, stamped numbers and restrained dull-gray ribbing.
             foreach(float side in new[]{-1f,1f}){
-                // Rounded suspended fins are purely a sculptural housing.
-                f.Box(Orange,new Vector3(side*.173f,.436f,.105f),new Vector3(.075f,.127f,.234f),.016f,
-                    Quaternion.Euler(0,side*13f,side*6f),2);
-                f.Box(Machined,new Vector3(side*.200f,.436f,.16f),new Vector3(.046f,.079f,.168f),.009f,
-                    Quaternion.Euler(0,side*13f,side*6f),2);
-                for(int i=0;i<4;i++){
-                    f.Box(Rubber,new Vector3(side*.167f,.342f+i*.047f,-.061f),new Vector3(.016f,.017f,.115f),.005f,1);
-                }
-                Fastener(f,new Vector3(side*.122f,.555f,-.171f),.009f);
+                f.Box(Rubber,new Vector3(side*.125f,.426f,.025f),new Vector3(.014f,.131f,.270f),.004f,2);
+                f.Box(Machined,new Vector3(side*.135f,.491f,.040f),new Vector3(.012f,.022f,.229f),.0035f,1);
+                f.Box(Machined,new Vector3(side*.134f,.359f,.046f),new Vector3(.012f,.015f,.208f),.003f,1);
+                f.Box(Polymer,new Vector3(side*.134f,.428f,.025f),new Vector3(.013f,.077f,.158f),.004f,2);
+                var right=side>0?Vector3.back:Vector3.forward;
+                f.Type(Label,"ARC 07",new Vector3(side*.141f,.447f,.018f),right,Vector3.up,.0046f);
+                f.Quad(Label,new Vector3(side*.141f,.408f,.018f),right,Vector3.up,.110f,.003f);
+                for(int i=0;i<3;i++)f.Box(Rubber,new Vector3(side*.133f,.429f,.121f+i*.028f),
+                    new Vector3(.013f,.057f,.013f),.003f,1);
             }
-            var aperture=new Vector3(0,.456f,.287f);
-            for(int i=0;i<3;i++){
-                float angle=i*120f+16f;
-                ApertureArc(f,Machined,aperture,.158f,angle,88f,.034f,0,18);
-                ApertureArc(f,Chrome,aperture,.173f,angle+6f,76f,.010f,.024f,15);
-                // Lacquer and glass inlays are separate surfaces catching
-                // the live arena reflection, not texture-baked illumination.
-                ApertureArc(f,Optic,aperture,.141f,angle+10f,66f,.008f,.024f,12);
-                ApertureArc(f,Label,aperture,.112f,angle+16f,53f,.005f,.018f,9);
-                float a=(angle+44)*Mathf.Deg2Rad;
-                var p=aperture+new Vector3(Mathf.Cos(a)*.088f,Mathf.Sin(a)*.088f,.050f);
-                // Three disconnected aether embers hang across the opening;
-                // leave the centre visibly empty for the magic silhouette.
-                f.AxisProfile(Label,p,Vector3.forward,12,(-.019f,.010f),(0,.019f),(.019f,.006f));
-            }
-            // Non-operating manufacturer mark, readable mainly on inspection.
-            f.Type(Label,"ARC 07",new Vector3(0,.573f,-.167f),Vector3.left,Vector3.up,.006f);
-            f.Quad(Orange,new Vector3(0,.337f,-.17f),Vector3.left,Vector3.up,.075f,.007f);
+            // A completely fictional optical prism at the nose: chamfered
+            // shoulder and an opaque glass face with a subtle light sigil.
+            // Its visual shape is independent from magic's collision/range.
+            f.Chassis(Polymer,.433f,(.200f,.124f,.107f,.018f),(.232f,.142f,.121f,.025f),
+                (.304f,.137f,.113f,.021f),(.326f,.119f,.096f,.019f));
+            f.Chassis(Machined,.433f,(.307f,.137f,.113f,.021f),(.316f,.138f,.114f,.022f),
+                (.328f,.122f,.099f,.018f),(.334f,.107f,.084f,.016f));
+            f.Chassis(Rubber,.433f,(.332f,.108f,.085f,.014f),(.340f,.104f,.081f,.013f));
+            f.Chassis(Optic,.433f,(.339f,.095f,.071f,.018f),(.347f,.091f,.067f,.018f),(.354f,.084f,.060f,.015f));
+            // Tiny abstract aether glyph, not sights or an imported logo.
+            f.Pipe(Label,.003f,new Vector3(-.048f,.433f,.356f),new Vector3(0,.468f,.356f),new Vector3(.048f,.433f,.356f));
+            f.Pipe(Label,.003f,new Vector3(.048f,.433f,.356f),new Vector3(0,.398f,.356f),new Vector3(-.048f,.433f,.356f));
+            f.Disc(Optic,new Vector3(0,ChaosOpticalHeight,ChaosLensFace),Vector3.forward,.018f,20);
+            // Continuous decorative mount reaches from the untouched fist
+            // to the actual character-owned crystal's existing axis.
+            f.Profile(Machined,(.238f,.046f),(.260f,.052f),(.296f,.048f),(.327f,.050f),(.348f,.043f));
+            f.Profile(Polymer,(.535f,.041f),(.564f,.054f),(.610f,.046f),(.640f,.043f));
+            f.AxisProfile(Machined,new Vector3(0,.579f,0),Vector3.up,24,(-.008f,.051f),(.004f,.054f),(.011f,.047f));
+            // Slender muted steel collars rather than reflective sheets;
+            // keep the original industrial material palette reusable.
         }
         static void MakeChaosLightBlade(Forge f){
-            // Broken light held by a compact industrial arcana casing. Three
-            // disconnected prisms describe a curved fantasy crescent, never
-            // an actual metal blade. The wide gap beside the real gem keeps
-            // elemental state legible, including during an inspect turn.
-            f.Box(Polymer,new Vector3(0,.269f,0),new Vector3(.173f,.063f,.124f),.016f,2);
-            f.Box(Machined,new Vector3(.077f,.308f,0),new Vector3(.185f,.065f,.095f),.012f,Quaternion.Euler(0,0,28),2);
-            f.Box(Orange,new Vector3(.137f,.340f,0),new Vector3(.099f,.064f,.075f),.013f,Quaternion.Euler(0,0,22),2);
-            // Small exposed enamel backplate and inactive diagnostic seal.
-            f.Box(Polymer,new Vector3(0,.420f,.012f),new Vector3(.106f,.245f,.100f),.014f,2);
-            f.Box(Machined,new Vector3(0,.552f,.01f),new Vector3(.119f,.027f,.111f),.005f,1);
-            f.Profile(Polymer,(.517f,.035f),(.568f,.039f),(.633f,.041f));
-            f.Type(Label,"LUX",new Vector3(0,.407f,-.043f),Vector3.left,Vector3.up,.007f);
-            f.Quad(Label,new Vector3(0,.372f,-.043f),Vector3.left,Vector3.up,.056f,.004f);
-            f.LightShard(Optic,Label,Chrome,new[]{
-                new Vector2(.091f,.386f),new Vector2(.229f,.377f),new Vector2(.301f,.525f),
-                new Vector2(.216f,.575f),new Vector2(.130f,.498f)
-            },.004f,.014f,.038f);
+            // A single short, broad, materialized-light prism. This is an
+            // optical fantasy shard with an asymmetric faceted silhouette,
+            // not a physical/reproduced knife; animation/gameplay stays
+            // entirely with the existing arcane system.
+            f.Box(Polymer,new Vector3(0,.274f,0),new Vector3(.142f,.075f,.111f),.013f,2);
+            f.Box(Machined,new Vector3(.058f,.309f,0),new Vector3(.153f,.055f,.089f),.008f,Quaternion.Euler(0,0,25f),2);
+            f.Box(Polymer,new Vector3(.114f,.347f,0),new Vector3(.118f,.076f,.087f),.014f,Quaternion.Euler(0,0,19f),2);
+            f.Box(Polymer,new Vector3(0,.418f,.009f),new Vector3(.101f,.222f,.104f),.014f,2);
+            f.Box(Machined,new Vector3(0,.529f,.011f),new Vector3(.116f,.023f,.109f),.0045f,1);
+            f.Profile(Polymer,(.523f,.039f),(.553f,.043f),(.604f,.040f),(.633f,.041f));
+            f.Box(Display,new Vector3(0,.414f,-.047f),new Vector3(.075f,.063f,.014f),.005f,2);
+            f.Type(Label,"LUX",new Vector3(0,.424f,-.0544f),Vector3.left,Vector3.up,.0051f);
+            f.Quad(Label,new Vector3(0,.395f,-.0544f),Vector3.left,Vector3.up,.039f,.003f);
+            // One convex solid light volume (both faces faceted); narrower
+            // top and a distinct pale outline keep the silhouette legible
+            // in the first-person inspection. Its outer edge is light, not
+            // a sharpened metal object. The real crystal stays at x=0,.747.
             f.LightShard(Optic,Label,Machined,new[]{
-                new Vector2(.178f,.602f),new Vector2(.310f,.566f),
-                new Vector2(.303f,.776f),new Vector2(.225f,.827f)
-            },.004f,.013f,.041f);
-            f.LightShard(Label,Optic,Chrome,new[]{
-                new Vector2(.220f,.850f),new Vector2(.293f,.807f),
-                new Vector2(.251f,.984f),new Vector2(.183f,.938f)
-            },.004f,.011f,.033f);
-            // Thin geometrical light rims stay separate from the body.
-            f.Pipe(Label,.0043f,new Vector3(.226f,.406f,.048f),new Vector3(.272f,.515f,.047f),
-                new Vector3(.268f,.545f,.048f));
-            f.Pipe(Label,.0043f,new Vector3(.281f,.598f,.048f),new Vector3(.275f,.747f,.052f),new Vector3(.242f,.784f,.042f));
-            // Detached mineral flake emphasizes the impossible crescent.
-            f.LightShard(Optic,Label,Machined,new[]{new Vector2(-.183f,.504f),new Vector2(-.125f,.482f),
-                new Vector2(-.113f,.594f),new Vector2(-.163f,.629f)},.013f,.010f,.024f);
+                new Vector2(.092f,.365f),new Vector2(.235f,.393f),
+                new Vector2(.292f,.560f),new Vector2(.224f,.815f),
+                new Vector2(.165f,.756f)
+            },.006f,.020f,.038f);
+            // Continuous outline on both faces, contrasting dark glass
+            // with a narrow pale emissive rim already in the shared shader.
+            foreach(float z in new[]{-.006f,.018f}){
+                f.Pipe(Label,.0048f,new Vector3(.235f,.393f,z),new Vector3(.292f,.560f,z),
+                    new Vector3(.224f,.815f,z),new Vector3(.165f,.756f,z),new Vector3(.092f,.365f,z));
+            }
+            // Small internal diagonal light highlight, separated from the
+            // rim to emphasize the optical facets rather than mirror glare.
+            f.Pipe(Label,.0035f,new Vector3(.172f,.432f,.026f),new Vector3(.214f,.566f,.047f),
+                new Vector3(.219f,.746f,.028f));
+            f.Pipe(Label,.0035f,new Vector3(.172f,.432f,-.014f),new Vector3(.214f,.566f,-.035f),
+                new Vector3(.219f,.746f,-.016f));
         }
         public static int Triangles(Mesh m){int count=0;for(int i=0;i<m.subMeshCount;i++)count+=(int)m.GetIndexCount(i)/3;return count;}
     }

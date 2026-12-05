@@ -89,7 +89,7 @@ namespace BrawlArcano.Magic {
         /// minigame. Uses the same actor/team/shield, cover, neutral damage,
         /// structural stages and terrain ownership as ordinary combat, but
         /// no spell energy, elemental reaction, residue, projectile or zone.</summary>
-        internal bool TryChaosContact(ArcaneActor actor,SpellAsset descriptor,Vector3 aim,float now,bool blade){
+        internal bool TryChaosContact(ArcaneActor actor,SpellAsset descriptor,Vector3 aim,float now,bool blade,ArcaneCamera presentationCamera=null){
             if(!SuppressPlayerMagic||!actor||actor.State==null||!actor.State.Alive||actor.State.Stun>0||!descriptor
                 ||descriptor.spec==null||descriptor.spec.element!=ChaosCombat.NeutralElement
                 ||descriptor.spec.id!=(blade?ChaosCombat.BladeId:ChaosCombat.PulseId))return false;
@@ -122,7 +122,9 @@ namespace BrawlArcano.Magic {
                 // Any actual solid scene contact terminates the projection.
                 touched=true;break;
             }
-            fx.ChaosAttack(origin,d,p,blade,touched);
+            // Actual visual equipment is sampled only AFTER contact is resolved.
+            // No authored pivot, camera pose or cosmetic geometry can change a hit.
+            fx.ChaosAttack(origin,d,p,blade,touched,actor.staffRelic,presentationCamera);
             if(touched)ImpactConfirmed?.Invoke(actor,p,s.id);
             return true;
         }

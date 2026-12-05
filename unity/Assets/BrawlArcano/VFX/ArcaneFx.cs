@@ -1,12 +1,15 @@
 using System.Collections.Generic;
 using BrawlArcano.Art;
 using BrawlArcano.Data;
+using BrawlArcano.Core;
+using BrawlArcano.Player;
 using BrawlArcano.World;
 using UnityEngine;
 using UnityEngine.Rendering;
 
 namespace BrawlArcano.VFX {
     /// <summary>Presentation driven by the confirmed cast/impact event, never owns damage.</summary>
+    [DefaultExecutionOrder(1000)] // follow the completed camera/hand pose
     public sealed class ArcaneFx : MonoBehaviour {
         ArtCatalog art;
         ElementalArt visuals;
@@ -175,8 +178,11 @@ namespace BrawlArcano.VFX {
         /// optical minigame. No smoke, bullets, real weapon audio, physics,
         /// recoil simulation, or elemental residue. Geometry is truncated
         /// at the authoritative contact rather than extending through walls.</summary>
-        public void ChaosAttack(Vector3 origin,Vector3 direction,Vector3 end,bool blade,bool touched){
-            PlayChaosCue(blade,origin);
+        public void ChaosAttack(Vector3 origin,Vector3 direction,Vector3 end,bool blade,bool touched,StaffRelic worldRelic=null,ArcaneCamera localCamera=null){
+            // A visually precise origin is separate from simulation origin.
+            var marker=!blade&&worldRelic?worldRelic.OpticalEmitterAnchor:null;
+            bool anchored=ValidOpticalMarker(marker);
+            PlayChaosCue(blade,anchored?marker.position:origin);
             chaosAttacks.RemoveAll(g=>!g);if(chaosAttacks.Count>=12)return;
             var g=new GameObject(blade?"Chaos optical crescent":"Chaos prismatic pulse");g.transform.SetParent(transform,false);
             Color light=blade?new Color(1.38f,.62f,1.48f,.92f):new Color(.22f,1.35f,1.56f,.90f);
@@ -185,6 +191,7 @@ namespace BrawlArcano.VFX {
             if(side.sqrMagnitude<.001f)side=Vector3.right;
             Vector3 up=Vector3.Cross(d,side).normalized;
             float length=Vector3.Distance(origin,end);
+            ResetChaosOpticalProof();
             if(blade){
                 float reach=Mathf.Clamp(length,.14f,ChaosCombatReach());
                 Vector3[] arc=new Vector3[19],edge=new Vector3[19];
@@ -198,19 +205,35 @@ namespace BrawlArcano.VFX {
                 ChaosLine(g.transform,arc,light,.072f,false);
                 ChaosLine(g.transform,edge,rim,.22f,false);
             }else{
-                Vector3 from=origin+d*Mathf.Min(.68f,length*.17f)+side*.12f;
-                ChaosLine(g.transform,new[]{from,end},light,.068f,false);
-                ChaosLine(g.transform,new[]{from,end},rim,.14f,false);
+                Vector3 from=anchored?marker.position:origin+d*Mathf.Min(.68f,length*.17f)+side*.12f;
+                var pulse=new ChaosPulseLink{Root=g,Marker=anchored?marker:null,Camera=localCamera,From=from,End=end,FallbackDirection=d,Created=Time.time};
+                pulse.Core=ChaosLine(g.transform,new[]{from,end},new Color(light.r,light.g,light.b,.68f),.052f,false,"Optical trajectory core");
+                pulse.Rim=ChaosLine(g.transform,new[]{from,end},rim,.105f,false,"Optical trajectory sheath");
+                pulse.Packet=ChaosLine(g.transform,new Vector3[4],new Color(.92f,1.65f,1.9f,.98f),.048f,true,"Travelling optical packet");
                 int loops=BrawlArcano.Gameplay.GraphicsQuality.CosmeticCount(3,2);
-                for(int n=0;n<loops;n++){
-                    Vector3 c=Vector3.Lerp(from,end,(n+1)/(float)(loops+2));
-                    Vector3[] ring=new Vector3[6];float r=.105f+.037f*n;
-                    for(int i=0;i<ring.Length;i++){
-                        float a=i*2*Mathf.PI/ring.Length+n*.23f;
-                        ring[i]=c+side*(r*Mathf.Cos(a))+up*(r*Mathf.Sin(a));
-                    }
-                    ChaosLine(g.transform,ring,light,.024f,true);
+                pulse.Rings=new LineRenderer[loops];
+                for(int n=0;n<loops;n++)pulse.Rings[n]=ChaosLine(g.transform,new Vector3[6],light,.024f,true,"Propagating optical contour");
+                if(anchored)pulse.WorldIris=ChaosLine(g.transform,new Vector3[8],light,.025f,true,"World aperture confirmation");
+                // The viewmodel has a separate FOV/near plane and is drawn
+                // in the optical overlay. Connect its exact aperture to a
+                // short, visible point on the real world trajectory, rather
+                // than projecting the emitter or the hit by changing aim.
+                var localMarker=localCamera&&localCamera.Relic?localCamera.Relic.OpticalEmitterAnchor:null;
+                if(ValidOpticalMarker(localMarker)){
+                    pulse.LocalMarker=localMarker;
+                    const int layer=ArcaneCamera.ViewmodelLayer;
+                    pulse.LocalCore=ChaosLine(g.transform,new[]{localMarker.position,localMarker.position},light,.026f,false,"FP aperture connector",layer);
+                    pulse.LocalRim=ChaosLine(g.transform,new[]{localMarker.position,localMarker.position},rim,.062f,false,"FP connector sheen",layer);
+                    pulse.LocalIris=ChaosLine(g.transform,new Vector3[8],light,.014f,true,"FP aperture confirmation",layer);
+                    // Keep the actual world path available for observers, but
+                    // do not draw a second branch from the hidden local body.
+                    pulse.TailCore=ChaosLine(g.transform,new[]{from,end},new Color(light.r,light.g,light.b,.68f),.052f,false,"FP clipped world continuation");
+                    pulse.TailRim=ChaosLine(g.transform,new[]{from,end},rim,.105f,false,"FP clipped world sheath");
+                    pulse.LocalPacket=ChaosLine(g.transform,new Vector3[4],new Color(.92f,1.65f,1.9f,.98f),.018f,true,"FP travelling optical packet",layer);
+                    pulse.LocalRings=new LineRenderer[loops];
+                    for(int n=0;n<loops;n++)pulse.LocalRings[n]=ChaosLine(g.transform,new Vector3[6],light,.012f,true,"FP propagating contour",layer);
                 }
+                chaosPulses.Add(pulse);lastChaosPulse=pulse;RefreshChaosOpticalPresentation();
             }
             if(touched){
                 // A simple six-sided contact annunciator, distinct from the
@@ -225,13 +248,193 @@ namespace BrawlArcano.VFX {
             var fade=g.AddComponent<FxEnvelope>();fade.life=blade?.36f:.28f;fade.startScale=fade.endScale=1;chaosAttacks.Add(g);
         }
         static float ChaosCombatReach()=>BrawlArcano.Magic.ChaosCombat.BladeReach;
-        void ChaosLine(Transform parent,Vector3[] points,Color color,float width,bool loop){
-            var node=new GameObject("Holographic contour");node.transform.SetParent(parent,false);
+        LineRenderer ChaosLine(Transform parent,Vector3[] points,Color color,float width,bool loop,string name="Holographic contour",int layer=0){
+            var node=new GameObject(name);node.layer=layer;node.transform.SetParent(parent,false);
             var l=node.AddComponent<LineRenderer>();l.sharedMaterial=rings;l.useWorldSpace=true;l.loop=loop;
             l.positionCount=points.Length;l.SetPositions(points);l.startColor=l.endColor=color;l.widthMultiplier=width;
-            l.numCapVertices=2;l.shadowCastingMode=ShadowCastingMode.Off;
+            l.numCapVertices=2;l.shadowCastingMode=ShadowCastingMode.Off;l.receiveShadows=false;return l;
         }
         readonly List<GameObject> chaosAttacks=new List<GameObject>();
+        sealed class ChaosPulseLink {
+            public GameObject Root;
+            public Transform Marker,LocalMarker;
+            public ArcaneCamera Camera;
+            public Vector3 From,End,FallbackDirection;
+            public float Created;
+            public LineRenderer Core,Rim,Packet,WorldIris,LocalCore,LocalRim,LocalIris,TailCore,TailRim,LocalPacket;
+            public LineRenderer[] Rings,LocalRings;
+        }
+        readonly List<ChaosPulseLink> chaosPulses=new List<ChaosPulseLink>();
+        ChaosPulseLink lastChaosPulse;
+        // Latest accepted optical presentation. These exact renderer positions
+        // are exposed for native review, never queried by combat/aiming.
+        public bool HasChaosEmission{get;private set;}
+        public bool HasChaosLocalConnector{get;private set;}
+        public bool HasChaosOpticalPacket{get;private set;}
+        public bool ChaosFullWorldLinkVisible{get;private set;}
+        public bool HasChaosLocalTail{get;private set;}
+        public bool HasChaosLocalPacket{get;private set;}
+        public Vector3 LastChaosWorldOrigin{get;private set;}
+        public Vector3 LastChaosWorldAnchor{get;private set;}
+        public Vector3 LastChaosLocalOrigin{get;private set;}
+        public Vector3 LastChaosLocalAnchor{get;private set;}
+        public Vector3 LastChaosContact{get;private set;}
+        public Vector3 LastChaosLocalConnectorEnd{get;private set;}
+        public Vector3 LastChaosPacketPosition{get;private set;}
+        public float LastChaosPacketProgress{get;private set;}
+        public float LastChaosWorldJoinProgress{get;private set;}
+        public Vector3 LastChaosWorldJoin{get;private set;}
+        public Vector3 LastChaosLocalTailOrigin{get;private set;}
+        public Vector3 LastChaosVisiblePacketPosition{get;private set;}
+        static bool FiniteOpticalPoint(Vector3 p)=>GameData.Finite(p.x)&&GameData.Finite(p.y)&&GameData.Finite(p.z);
+        static bool ValidOpticalMarker(Transform marker)=>marker&&marker.gameObject.activeInHierarchy&&FiniteOpticalPoint(marker.position);
+        static void OpticalIris(LineRenderer iris,Transform marker,float radius){
+            if(!iris||!ValidOpticalMarker(marker))return;
+            for(int i=0;i<iris.positionCount;i++){
+                float a=2*Mathf.PI*i/iris.positionCount;
+                iris.SetPosition(i,marker.position+marker.right*Mathf.Cos(a)*radius+marker.up*Mathf.Sin(a)*radius);
+            }
+        }
+        static void SetOpticalLine(LineRenderer line,Vector3 from,Vector3 end){line.SetPosition(0,from);line.SetPosition(1,end);}
+        void LateUpdate()=>RefreshChaosOpticalPresentation();
+        /// <summary>Re-anchor only presentation after both hand rigs move.
+        /// Also callable after the review camera's deterministic manual pose.</summary>
+        public void RefreshChaosOpticalPresentation(){
+            for(int j=chaosPulses.Count-1;j>=0;j--){
+                var e=chaosPulses[j];if(!e.Root||!e.Root.activeInHierarchy){chaosPulses.RemoveAt(j);continue;}
+                bool anchored=ValidOpticalMarker(e.Marker);
+                if(anchored)e.From=e.Marker.position;
+                var delta=e.End-e.From;float length=delta.magnitude;
+                var d=length>.001f?delta/length:e.FallbackDirection;
+                Vector3 side=Vector3.Cross(Vector3.up,d).normalized;
+                if(side.sqrMagnitude<.001f)side=Vector3.right;
+                Vector3 up=Vector3.Cross(d,side).normalized;
+                SetOpticalLine(e.Core,e.From,e.End);SetOpticalLine(e.Rim,e.From,e.End);
+                // Exactly one visible route: full actual world link for
+                // observers, or the local optical overlay plus a clipped
+                // continuation of that same world link. A close contact may
+                // join at the contact itself, with no zero-length world line.
+                bool local=TryLocalJoin(e,length,out var worldJoin,out var localJoin,out float joinProgress,out var aperture);
+                bool tail=local&&joinProgress<.999f;
+                e.Core.enabled=e.Rim.enabled=!local;
+                if(e.WorldIris){e.WorldIris.enabled=anchored&&!local;if(anchored)OpticalIris(e.WorldIris,e.Marker,.070f);}
+                if(e.LocalCore){
+                    e.LocalCore.enabled=e.LocalRim.enabled=e.LocalIris.enabled=local;
+                    e.TailCore.enabled=e.TailRim.enabled=tail;
+                    if(local){
+                        SetOpticalLine(e.LocalCore,aperture,localJoin);SetOpticalLine(e.LocalRim,aperture,localJoin);
+                        OpticalIris(e.LocalIris,e.LocalMarker,.043f);
+                        SetOpticalLine(e.TailCore,worldJoin,e.End);SetOpticalLine(e.TailRim,worldJoin,e.End);
+                    }
+                }
+
+                // A single cosmetic optical knot runs along the already
+                // confirmed link. Its FP representation travels along the
+                // connector until the join; then the world knot takes over.
+                // The full world packet geometry stays defined as proof, but
+                // its near part is not rendered into the local camera.
+                float packetProgress=Mathf.Lerp(.06f,.96f,Mathf.SmoothStep(0,1,Mathf.Clamp01((Time.time-e.Created)/.19f)));
+                bool localPacket=local&&packetProgress<joinProgress;
+                SetPacket(e.Packet,e.From,e.End,packetProgress,.115f,local&&tail?joinProgress:0);
+                e.Packet.enabled=!localPacket;
+                if(e.LocalPacket){
+                    e.LocalPacket.enabled=localPacket;
+                    if(localPacket)SetPacket(e.LocalPacket,aperture,localJoin,packetProgress/Mathf.Max(joinProgress,.0001f),.038f,0);
+                }
+                for(int n=0;n<e.Rings.Length;n++){
+                    float progress=(n+1)/(float)(e.Rings.Length+2);
+                    bool near=local&&progress<joinProgress;
+                    e.Rings[n].enabled=!near;
+                    float r=.105f+.037f*n;
+                    SetOpticalContour(e.Rings[n],Vector3.Lerp(e.From,e.End,progress),side,up,r,n*.23f);
+                    if(e.LocalRings!=null){
+                        var contour=e.LocalRings[n];contour.enabled=near;
+                        if(near){
+                            var localDirection=(localJoin-aperture).normalized;
+                            var localSide=Vector3.Cross(Vector3.up,localDirection).normalized;
+                            if(localSide.sqrMagnitude<.001f)localSide=Vector3.right;
+                            var localUp=Vector3.Cross(localDirection,localSide).normalized;
+                            // Smaller near-plane contours avoid the oversized
+                            // foreground hexagons of the hidden body link.
+                            SetOpticalContour(contour,Vector3.Lerp(aperture,localJoin,progress/Mathf.Max(joinProgress,.0001f)),
+                                localSide,localUp,.034f+.012f*n,n*.23f);
+                        }
+                    }
+                }
+                if(lastChaosPulse!=e)continue;
+                HasChaosEmission=anchored;HasChaosLocalConnector=local;
+                HasChaosLocalTail=tail;HasChaosLocalPacket=localPacket;
+                ChaosFullWorldLinkVisible=e.Core.enabled&&e.Rim.enabled;
+                HasChaosOpticalPacket=e.Packet.enabled||(e.LocalPacket&&e.LocalPacket.enabled);
+                // GetPosition proves the full actual geometry's endpoints,
+                // even when that geometry is hidden from the local camera.
+                LastChaosWorldOrigin=e.Core.GetPosition(0);
+                LastChaosWorldAnchor=anchored?e.Marker.position:Vector3.zero;
+                LastChaosContact=e.Core.GetPosition(1);
+                LastChaosPacketProgress=packetProgress;
+                LastChaosPacketPosition=PacketCenter(e.Packet);
+                LastChaosVisiblePacketPosition=localPacket?PacketCenter(e.LocalPacket):LastChaosPacketPosition;
+                LastChaosLocalOrigin=local?e.LocalCore.GetPosition(0):Vector3.zero;
+                LastChaosLocalAnchor=local?e.LocalMarker.position:Vector3.zero;
+                LastChaosLocalConnectorEnd=local?e.LocalCore.GetPosition(1):Vector3.zero;
+                LastChaosWorldJoin=local?worldJoin:Vector3.zero;
+                LastChaosWorldJoinProgress=local?joinProgress:0;
+                LastChaosLocalTailOrigin=tail?e.TailCore.GetPosition(0):Vector3.zero;
+            }
+        }
+        static void SetOpticalContour(LineRenderer line,Vector3 center,Vector3 side,Vector3 up,float radius,float spin){
+            for(int i=0;i<line.positionCount;i++){
+                float a=i*2*Mathf.PI/line.positionCount+spin;
+                line.SetPosition(i,center+side*(radius*Mathf.Cos(a))+up*(radius*Mathf.Sin(a)));
+            }
+        }
+        static void SetPacket(LineRenderer line,Vector3 from,Vector3 end,float progress,float maxRadius,float visibleBegin){
+            var delta=end-from;float length=delta.magnitude;var d=length>.001f?delta/length:Vector3.forward;
+            var side=Vector3.Cross(Vector3.up,d).normalized;if(side.sqrMagnitude<.001f)side=Vector3.right;
+            var center=Vector3.Lerp(from,end,progress);
+            float radius=Mathf.Min(maxRadius,length*.13f);
+            // A visible packet never extends back through the handoff or past
+            // the confirmed endpoint. The proof centroid remains exact.
+            float span=Mathf.Min(radius*1.72f,length*Mathf.Max(0,Mathf.Min(progress-visibleBegin,1-progress)));
+            line.SetPosition(0,center-d*span);line.SetPosition(1,center+side*radius);
+            line.SetPosition(2,center+d*span);line.SetPosition(3,center-side*radius);
+        }
+        static Vector3 PacketCenter(LineRenderer line)=>(line.GetPosition(0)+line.GetPosition(2))*.5f;
+        static bool TryLocalJoin(ChaosPulseLink e,float length,out Vector3 worldJoin,out Vector3 localJoin,out float progress,out Vector3 aperture){
+            worldJoin=localJoin=aperture=Vector3.zero;progress=0;
+            if(!e.LocalCore||!e.Camera||!e.Camera.WeaponCamera||!e.Camera.WeaponCamera.enabled||!e.Camera.view
+                ||!ValidOpticalMarker(e.LocalMarker))return false;
+            var overlay=e.Camera.WeaponCamera;var world=e.Camera.view;
+            aperture=e.LocalMarker.position;
+            var localViewport=overlay.WorldToViewportPoint(aperture);
+            var contactViewport=world.WorldToViewportPoint(e.End);
+            if(!FiniteOpticalPoint(localViewport)||!FiniteOpticalPoint(contactViewport)||localViewport.z<=overlay.nearClipPlane
+                ||contactViewport.z<=world.nearClipPlane)return false;
+            // For close contacts join at contact. For farther links preserve
+            // a genuine world-space continuation after the near layer; the
+            // projected near link meets that continuation at a single point.
+            progress=length<3.1f?1:Mathf.Min(1,Mathf.Max(.33f,2.25f/length));
+            worldJoin=Vector3.Lerp(e.From,e.End,progress);
+            var projected=world.WorldToViewportPoint(worldJoin);
+            if(FiniteOpticalPoint(projected)&&projected.z>world.nearClipPlane+.08f&&progress<1){
+                var incoming=new Vector2(projected.x-localViewport.x,projected.y-localViewport.y);
+                var outgoing=new Vector2(contactViewport.x-projected.x,contactViewport.y-projected.y);
+                // If parallax would produce a backwards elbow, go directly
+                // to confirmed contact, not a second intersecting branch.
+                if(incoming.sqrMagnitude>.00001f&&outgoing.sqrMagnitude>.00001f&&
+                   Vector2.Dot(incoming.normalized,outgoing.normalized)<.33f)progress=1;
+            }else progress=1;
+            if(progress>=1){worldJoin=e.End;projected=contactViewport;}
+            localJoin=overlay.ViewportToWorldPoint(new Vector3(projected.x,projected.y,Mathf.Clamp(localViewport.z+.48f,.20f,2.1f)));
+            return FiniteOpticalPoint(localJoin)&&FiniteOpticalPoint(worldJoin);
+        }
+        void ResetChaosOpticalProof(){
+            lastChaosPulse=null;HasChaosEmission=HasChaosLocalConnector=HasChaosOpticalPacket=false;
+            ChaosFullWorldLinkVisible=HasChaosLocalTail=HasChaosLocalPacket=false;
+            LastChaosWorldOrigin=LastChaosWorldAnchor=LastChaosLocalOrigin=LastChaosLocalAnchor=LastChaosContact=LastChaosLocalConnectorEnd=LastChaosPacketPosition=Vector3.zero;
+            LastChaosWorldJoin=LastChaosLocalTailOrigin=LastChaosVisiblePacketPosition=Vector3.zero;
+            LastChaosPacketProgress=LastChaosWorldJoinProgress=0;
+        }
         AudioClip chaosPulseCue,chaosCrescentCue;
         // Two short original electronic motifs, not weapon recordings.
         // Allocate once on active-event entry, reuse the existing spatial
@@ -271,6 +474,7 @@ namespace BrawlArcano.VFX {
         }
         public void ClearChaosAttacks(){
             foreach(var g in chaosAttacks)if(g){g.SetActive(false);Destroy(g);}chaosAttacks.Clear();
+            chaosPulses.Clear();ResetChaosOpticalProof();
             if(voices!=null)foreach(var voice in voices)
                 if(voice&&((chaosPulseCue&&voice.clip==chaosPulseCue)||(chaosCrescentCue&&voice.clip==chaosCrescentCue))){
                     voice.Stop();voice.clip=null;

@@ -1,5 +1,7 @@
 # Anomalias de Caos — Curto-circuito da Realidade
 
+> Registro histórico da primeira vertical; o catálogo e a seleção posteriores estão em [CHAOS_EXPANSION.md](CHAOS_EXPANSION.md).
+
 ## Uma surpresa dentro do duelo normal
 
 O seletor **ANOMALIAS DE CAOS** do grimório é uma opção do duelo existente, desativada por padrão. Não é uma fila, mapa, modo ou partida separados. Com a opção desligada, continuam elegíveis somente os três eventos próprios da arena; com ela ligada, a agenda determinística pode acrescentar uma anomalia global. O limite de tempo e uma ult aceita podem impedir o acontecimento: ele não é garantido em toda partida.

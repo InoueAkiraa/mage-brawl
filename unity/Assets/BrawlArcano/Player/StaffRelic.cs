@@ -19,7 +19,13 @@ namespace BrawlArcano.Player {
         public Transform CrystalPivot=>core;
         public string FestivalArtifact{get;private set;}="";
         public ArtifactPresentation Presentation{get;private set;}
-        public void SetFestivalArtifact(string name,ArtifactPresentation presentation=ArtifactPresentation.Classic){FestivalArtifact=name??"";Presentation=presentation;}
+        // Null for a regular sceptre, festival objects or a light shard.
+        // Visualization only; gameplay origin is still the actor authority.
+        public Transform OpticalEmitterAnchor{get;private set;}
+        public void SetFestivalArtifact(string name,ArtifactPresentation presentation=ArtifactPresentation.Classic,Transform opticalEmitterAnchor=null){
+            FestivalArtifact=name??"";Presentation=presentation;
+            OpticalEmitterAnchor=FestivalArtifact!=""&&presentation==ArtifactPresentation.Emitter?opticalEmitterAnchor:null;
+        }
         public float GripWeight=>grip;
         public Color ElementColor=>current;
         public bool HasMechanism=>core&&orbitA&&orbitB&&pendant;

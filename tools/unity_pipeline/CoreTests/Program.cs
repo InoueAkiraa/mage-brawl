@@ -137,74 +137,106 @@ static class Program
             }
         }
         Assert(allLive.Count==18,"all 18 live events are unique");
-        // Opt-in chaos adds a cosmetic wildcard to the same authority and
-        // leaves the original three-per-arena schedule unchanged by default.
-        var anomaly=LiveEventCatalog.Find("chaos_relics");
-        Assert(anomaly!=null&&anomaly.Arena=="*"&&anomaly.Duration==18f,"global chaos definition");
-        Assert(anomaly.ActiveText.Contains("I · Inspecionar")&&anomaly.ActiveText.Contains("Atacar"),"chaos rule disclosure");
+        // Pin the pre-chaos seed sequence including RNG draws and cooldown.
+        var legacy=new LiveEventSchedule("sky",401);
+        var legacyIds=new[]{"sky_tide","sky_leviathans","sky_windturn"};
+        var legacySeeds=new uint[]{184555057,3193234939,3106779158};
+        var legacyCooldowns=new[]{29f,33f,32f};
+        Near(legacy.NextTime,39,"normal initial delay unchanged");
+        for(int i=0;i<3;i++){
+            float t=legacy.NextTime;var e=legacy.Tick(t,1000-t,false,true);
+            Assert(e.Spec.Id==legacyIds[i]&&e.Seed==legacySeeds[i],"legacy event order and seed");
+            float end=t+e.Spec.Total+.1f;legacy.Tick(end,1000-end,false,true);
+            Near(legacy.NextTime-end,legacyCooldowns[i],"legacy cooldown");
+        }
+        Assert(legacy.EventsStarted==3&&!legacy.Tick(900,1000,false,true).IsActive,"normal rotation remains three");
+
+        var anomalyIds=new[]{"chaos_relics","chaos_shuffle","chaos_swap"};
+        var anomalies=anomalyIds.Select(LiveEventCatalog.Find).ToArray();
+        Assert(anomalies.All(s=>s!=null&&s.Arena=="*")&&anomalies[0].Duration==18f&&
+            anomalies[1].Duration==18f&&anomalies[2].Duration==16f,"three distinct global chaos definitions");
+        Assert(anomalies[0].ActiveText.Contains("I · Inspecionar")&&anomalies[0].ActiveText.Contains("Atacar"),"equipment anomaly rule disclosure");
+        Assert(anomalies[1].Title=="GRIMÓRIO EMBARALHADO"&&anomalies[1].ActiveText.Contains("recargas intactas"),"shuffle rule disclosure");
+        Assert(anomalies[2].Title=="TROCA DE DESTINOS"&&anomalies[2].ActiveText.Contains("seguras"),"swap rule disclosure");
         Assert(LiveEventCatalog.ForArena("*").Length==0&&LiveEventCatalog.ForArena("unknown",true).Length==0,"wildcard is not a standalone arena");
-        Assert(!new LiveEventSchedule("unknown",7,chaos:true).TryStart(anomaly.Id,0,180,false),"no unknown-map chaos");
+        Assert(!new LiveEventSchedule("unknown",7,chaos:true).TryStart(anomalyIds[0],0,180,false),"no unknown-map chaos");
         foreach(var arena in new[]{"island","sky","forest","glacier","volcano","traps"}){
             var defs=LiveEventCatalog.ForArena(arena);var extended=LiveEventCatalog.ForArena(arena,chaos:true);
-            Assert(defs.Length==3&&extended.Length==4&&extended.Take(3).SequenceEqual(defs)&&extended[3]==anomaly,
-                "opt-in append, default unaffected "+arena);
-            Assert(!new LiveEventSchedule(arena,401).TryStart(anomaly.Id,0,180,false),"chaos explicit gate off "+arena);
-            var direct=new LiveEventSchedule(arena,411,chaos:true);
-            Assert(!direct.TryStart(anomaly.Id,0,180,true),"ritual vetoes chaos "+arena);
-            Assert(!direct.TryStart(anomaly.Id,0,anomaly.Total+1.99f,false),"chaos cannot start near match end "+arena);
-            Assert(direct.TryStart(anomaly.Id,0,anomaly.Total+2,false),"chaos review on each real arena "+arena);
-            Assert(!direct.TryStart(defs[0].Id,1,180,false),"chaos excludes local event overlap "+arena);
-            var frame=direct.Current(0);Assert(frame.IsActive&&frame.Spec==anomaly&&frame.Phase==LiveEventPhase.Warning,"cosmetic chaos warning "+arena);
-            Near(frame.Gravity,1,"chaos warning gravity");Near(frame.Friction,1,"chaos warning friction");
-            frame=direct.Tick(anomaly.Warning+1,180,false,false);
-            Assert(frame.Phase==LiveEventPhase.Active&&frame.Intensity>.99f,"chaos active");
-            Near(frame.Gravity,1,"chaos active gravity");Near(frame.Friction,1,"chaos active friction");
-            frame=direct.Tick(anomaly.Warning+anomaly.Duration+anomaly.Recovery*.5f,180,false,false);
-            Assert(frame.Phase==LiveEventPhase.Recovery&&frame.Intensity>.4f&&frame.Intensity<.6f,"chaos smooth recovery");
-            Near(frame.Gravity,1,"chaos recovery gravity");Near(frame.Friction,1,"chaos recovery friction");
-            frame=direct.Tick(anomaly.Total+.01f,180,false,false);
-            Assert(!frame.IsActive&&frame.Phase==LiveEventPhase.Idle&&frame.Intensity==0,"chaos restoration");
-            Near(frame.Gravity,1,"chaos idle gravity");Near(frame.Friction,1,"chaos idle friction");
-
-            // Use a long synthetic clock to prove all four queue entries.
-            // A real short match can validly end before later entries fit.
+            Assert(defs.Length==3&&extended.Length==6&&extended.Take(3).SequenceEqual(defs)&&
+                extended.Skip(3).SequenceEqual(anomalies),"all three global anomalies eligible only when opt-in "+arena);
+            foreach(var anomaly in anomalies){
+                Assert(!new LiveEventSchedule(arena,401).TryStart(anomaly.Id,0,180,false),"chaos explicit gate off "+arena);
+                var direct=new LiveEventSchedule(arena,411,chaos:true);
+                Assert(!direct.TryStart(anomaly.Id,0,180,true),"ritual vetoes chaos "+arena);
+                Assert(!direct.TryStart(anomaly.Id,0,anomaly.Total+1.99f,false),"chaos cannot start near match end "+arena);
+                Assert(direct.TryStart(anomaly.Id,0,anomaly.Total+2,false),"any chaos review on each real arena "+arena);
+                Assert(!direct.TryStart(defs[0].Id,1,180,false),"chaos excludes local overlap "+arena);
+                Assert(!direct.TryStart(anomalies.First(v=>v!=anomaly).Id,1,180,false),"chaos excludes another global overlap");
+                var frame=direct.Current(0);Assert(frame.IsActive&&frame.Spec==anomaly&&frame.Phase==LiveEventPhase.Warning,"chaos warning "+arena);
+                Near(frame.Gravity,1,"chaos warning gravity");Near(frame.Friction,1,"chaos warning friction");
+                frame=direct.Tick(anomaly.Warning+1,180,false,false);
+                Assert(frame.Phase==LiveEventPhase.Active&&frame.Intensity>.99f,"chaos active");
+                Near(frame.Gravity,1,"chaos active gravity");Near(frame.Friction,1,"chaos active friction");
+                frame=direct.Tick(anomaly.Warning+anomaly.Duration+anomaly.Recovery*.5f,180,false,false);
+                Assert(frame.Phase==LiveEventPhase.Recovery&&frame.Intensity>.4f&&frame.Intensity<.6f,"chaos smooth recovery");
+                Near(frame.Gravity,1,"chaos recovery gravity");Near(frame.Friction,1,"chaos recovery friction");
+                frame=direct.Tick(anomaly.Total+.01f,180,false,false);
+                Assert(!frame.IsActive&&frame.Phase==LiveEventPhase.Idle&&frame.Intensity==0,"chaos restoration");
+                Near(frame.Gravity,1,"chaos idle gravity");Near(frame.Friction,1,"chaos idle friction");
+            }
+            // A long synthetic clock proves all four entries; actual short
+            // matches may end before later entries fit, by design.
             var a=new LiveEventSchedule(arena,793,chaos:true);var b=new LiveEventSchedule(arena,793,chaos:true);
-            var ids=new System.Collections.Generic.HashSet<string>();
+            var ids=new System.Collections.Generic.HashSet<string>();int globals=0;
             for(int k=0;k<4;k++){
                 Near(a.NextTime,b.NextTime,"chaos stable cooldown");
                 float t=a.NextTime;var e=a.Tick(t,1000-t,false,true);var f=b.Tick(t,1000-t,false,true);
                 Assert(e.IsActive&&e.Spec.Id==f.Spec.Id&&e.Seed==f.Seed&&e.Phase==LiveEventPhase.Warning,"stable chaos lottery and seed "+arena);
-                Assert((e.Spec.Arena==arena||e.Spec==anomaly)&&ids.Add(e.Spec.Id),"chaos queue contains only local and one wildcard");
-                Assert(!a.TryStart(anomaly.Id,t,1000-t,false),"queue cannot overlap chaos");
+                Assert((e.Spec.Arena==arena||anomalies.Contains(e.Spec))&&ids.Add(e.Spec.Id),"chaos queue contains only local and eligible wildcard");
+                if(e.Spec.Arena=="*")globals++;
+                Assert(!a.TryStart(anomalyIds[0],t,1000-t,false),"queue cannot overlap chaos");
                 float end=t+e.Spec.Total+.1f;
                 Assert(!a.Tick(end,1000-end,false,true).IsActive&&!b.Tick(end,1000-end,false,true).IsActive,"chaos queue expiration");
             }
-            Assert(ids.SetEquals(extended.Select(d=>d.Id))&&!a.Tick(900,1000,false,true).IsActive&&a.EventsStarted==4,
-                "exactly four different automatic events in an eligible match "+arena);
+            Assert(globals==1&&defs.All(d=>ids.Contains(d.Id))&&!a.Tick(900,1000,false,true).IsActive&&a.EventsStarted==4,
+                "exactly three local events plus one wildcard "+arena);
         }
-        // Find a deterministic seed that puts the wildcard first. A rejected
-        // time/ritual gate does not begin it, and interruption consumes that
-        // automatic choice rather than endlessly scheduling it again.
+        // Broad deterministic distribution gate, not forced alternation.
+        var distribution=anomalyIds.ToDictionary(id=>id,_=>0);
+        for(int seed=1;seed<=128;seed++){
+            var lottery=new LiveEventSchedule("sky",seed,chaos:true);int globals=0;
+            for(int k=0;k<4;k++){
+                float t=lottery.NextTime;var e=lottery.Tick(t,1000-t,false,true);
+                if(e.Spec.Arena=="*"){distribution[e.Spec.Id]++;globals++;}
+                lottery.Tick(t+e.Spec.Total+.1f,1000-t,false,true);
+            }
+            Assert(globals==1,"one wildcard per sampled seed");
+        }
+        Assert(distribution.Values.Sum()==128&&distribution.Values.All(n=>n>=20&&n<=70),"each wildcard represented across seeds");
+
+        // A rejected time/ritual gate does not begin the selected wildcard;
+        // interruption consumes that choice rather than endlessly retrying.
         int firstChaosSeed=Enumerable.Range(1,128).First(seed=>{
             var q=new LiveEventSchedule("sky",seed,chaos:true);
-            return q.Tick(q.NextTime,180,false,true).Spec==anomaly;
+            return q.Tick(q.NextTime,180,false,true).Spec.Arena=="*";
         });
+        var preview=new LiveEventSchedule("sky",firstChaosSeed,chaos:true);
+        var chosen=preview.Tick(preview.NextTime,180,false,true).Spec;
         var chaosQueue=new LiveEventSchedule("sky",firstChaosSeed,chaos:true);
         float nextChaos=chaosQueue.NextTime;
-        Assert(!chaosQueue.Tick(nextChaos,anomaly.Total+1.99f,false,true).IsActive&&chaosQueue.EventsStarted==0,
-            "automatic wildcard obeys match-time gate");
-        Assert(chaosQueue.Tick(nextChaos,anomaly.Total+2,false,true).Spec==anomaly,"automatic wildcard fits exactly");
-        float interruptAt=nextChaos+anomaly.Warning+1;
+        Assert(!chaosQueue.Tick(nextChaos,chosen.Total+1.99f,false,true).IsActive&&chaosQueue.EventsStarted==0,
+            "automatic wildcard obeys time gate");
+        Assert(chaosQueue.Tick(nextChaos,chosen.Total+2,false,true).Spec==chosen,"automatic wildcard fits exactly");
+        float interruptAt=nextChaos+chosen.Warning+1;
         Assert(!chaosQueue.Tick(interruptAt,180-interruptAt,true,true).IsActive,"ritual interrupts active wildcard");
         Assert(!chaosQueue.Current(interruptAt).IsActive&&!chaosQueue.Tick(100,80,true,true).IsActive,"no wildcard during ritual");
-        Assert(!chaosQueue.Tick(101,79,false,true).IsActive&&chaosQueue.NextTime>=109,"wildcard interruption preserves post-ritual buffer");
+        Assert(!chaosQueue.Tick(101,79,false,true).IsActive&&chaosQueue.NextTime>=109,"post-ritual buffer");
         for(int k=0;k<3;k++){
-            float t=chaosQueue.NextTime;
-            var e=chaosQueue.Tick(t,1000-t,false,true);
+            float t=chaosQueue.NextTime;var e=chaosQueue.Tick(t,1000-t,false,true);
             Assert(e.IsActive&&e.Spec.Arena=="sky","interrupted wildcard is not chosen again");
             chaosQueue.Tick(t+e.Spec.Total+.01f,1000-t,false,true);
         }
-        Assert(chaosQueue.EventsStarted==4&&!chaosQueue.Tick(900,1000,false,true).IsActive,"interrupted chaos consumes one queue entry");
+        Assert(chaosQueue.EventsStarted==4&&!chaosQueue.Tick(900,1000,false,true).IsActive,"interruption consumes one queue entry");
         Console.WriteLine("CORE TEST PASS: "+count+" assertions");
     }
 }
