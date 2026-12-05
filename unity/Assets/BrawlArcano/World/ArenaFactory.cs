@@ -35,13 +35,14 @@ namespace BrawlArcano.World {
             if(first)throw new InvalidOperationException("Model has no renderer: "+model.name);
             return bounds;
         }
-        public static GameObject Fit(ArtCatalog art,string modelKey,Transform parent,Vector3 size,bool fitY=true){
+        public static GameObject Fit(ArtCatalog art,string modelKey,Transform parent,Vector3 size,bool fitY=true,bool preserveOrigin=false){
             var model=Child(modelKey+" fitted",parent);
             art.InstantiateModel(modelKey,model.transform);
             var bounds=BoundsInRoot(model,parent);
             var baseSize=bounds.size;
             model.transform.localScale=new Vector3(size.x/Mathf.Max(.001f,baseSize.x),fitY?size.y/Mathf.Max(.001f,baseSize.y):1,size.z/Mathf.Max(.001f,baseSize.z));
-            var after=BoundsInRoot(model,parent);model.transform.localPosition-=new Vector3(after.center.x,after.min.y,after.center.z);
+            var after=BoundsInRoot(model,parent);// The authored oak pivot represents soil level; buried roots may extend below it.
+            if(!preserveOrigin)model.transform.localPosition-=new Vector3(after.center.x,after.min.y,after.center.z);
             return model;
         }
         public static StructureView CreateStructure(StructureSpec spec,ArtCatalog art,Transform parent,bool temporary=false,bool citadel=false,string biome="")
@@ -56,7 +57,9 @@ namespace BrawlArcano.World {
                 Fit(art,"fx_ice_wall",visual.transform,size);
             }else{
                 bool forestTree=biome=="forest"&&(spec.kind=="tree"||spec.kind=="bigtree");
-                string key=forestTree?"lib_forest_tree_"+((spec.id[spec.id.Length-1]%2)+1):
+                bool ancientForestTree=forestTree&&spec.id.StartsWith("forest_ancient_tree");
+                string key=ancientForestTree?"hero_forest_oak":forestTree?"forest_tree_medium_"+((spec.id[spec.id.Length-1]%2)+1):
+                    biome=="forest"&&spec.kind=="column"?"hero_forest_pier":
                     biome=="glacier"&&spec.kind=="glacier_portal"?"hero_glacier_gateway":
                     biome=="glacier"&&spec.kind=="glacier_buttress"?"hero_glacier_wing":
                     biome=="glacier"&&spec.kind=="icepillar"?"hero_glacier_pier":
@@ -68,10 +71,12 @@ namespace BrawlArcano.World {
                 if(forestTree){
                     // Root pivot is at the base of the actual trunk; retain the broader overhead crown.
                     float width=spec.kind=="bigtree"?spec.h*.88f:spec.h*.64f;
-                    var model=Fit(art,key,visual.transform,new Vector3(width,size.y,width));
+                    var model=Fit(art,key,visual.transform,ancientForestTree?new Vector3(26f*size.y/21.5f,size.y,22f*size.y/21.5f):new Vector3(width,size.y,width),preserveOrigin:ancientForestTree);
                     model.transform.localPosition=new Vector3(0,model.transform.localPosition.y,0);
-                    var stump=Child("RuinBase",visual.transform);
-                    Fit(art,"lib_tree_stump_02",stump.transform,new Vector3(size.x*.94f,.37f+spec.r*.18f,size.z*.94f));
+                    if(!ancientForestTree){
+                        var stump=Child("RuinBase",visual.transform);
+                        Fit(art,"lib_tree_stump_02",stump.transform,new Vector3(size.x*.94f,.37f+spec.r*.18f,size.z*.94f));
+                    }
                     // Hidden during the intact stage by the overlaid base; keep the natural cut after collapse.
                 }else{
                     var modelRoot=visual.transform;
@@ -102,7 +107,7 @@ namespace BrawlArcano.World {
                         foreach(var r in model.GetComponentsInChildren<Renderer>(true)){
                             var mats=r.sharedMaterials;
                             for(int i=0;i<mats.Length;i++)if(mats[i]&&
-                                (mats[i].name.Contains("Stone")||mats[i].name.Contains("Sandstone")||mats[i].name=="Slate"))
+                                (mats[i].name.StartsWith("Stone")||mats[i].name.Contains("Sandstone")||mats[i].name=="Slate"))
                                 mats[i]=art.Material(biome=="forest"?"ForestMasonry":biome=="sky"?"SkyMasonry":biome=="glacier"?"GlacierMasonry":biome=="volcano"?"VolcanicMasonry":"SanctuaryMasonry");
                             r.sharedMaterials=mats;
                         }

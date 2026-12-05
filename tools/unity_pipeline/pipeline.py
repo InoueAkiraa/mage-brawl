@@ -173,6 +173,35 @@ def prepare():
                 "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project with CC0 inputs",
                 "origin":"Original graded basalt, periodic flow field and ash panorama using audited CC0 maps and the original project's authored clouds",
                 "original_project_dependencies":[{"source":f.relative_to(ROOT).as_posix(),"sha256":sha(f)} for f in volcano_sources+([base/"textures/sky_citadel.png"] if key=="sky_volcanic_caldera" else [])]})
+        forest=ROOT/"tools/unity_pipeline/forest_production.py"
+        woodland_library=ROOT/"tools/unity_pipeline/third_party/biome-library/Models"
+        checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",forest,"--",stage/"Models",REVIEW/"forest-production.json",woodland_library],stdout=(REVIEW/"forest-production.log").open("w"),stderr=subprocess.STDOUT)
+        for row in read(REVIEW/"forest-production.json"):
+            dst="Models/"+row["output"]
+            f=woodland_library/row["library_input"] if row.get("library_input") else None
+            inputs=[f] if f else []
+            records.append({"source":forest.relative_to(ROOT).as_posix(),"source_sha256":sha(forest),
+                "output":dst,"output_sha256":sha(stage/dst),"license":"CC0-1.0" if f else "LicenseRef-Original-Project",
+                "origin":("Poly Haven CC0 source tree; preserved trunk, stage hierarchy, UV and sampled foliage; detail reduction and grouped grove" if f else "Original gnarled oak, sculpted leaves and ruined woodland temple; Blender roundtrip"),
+                "original_project_dependencies":[{"source":x.relative_to(ROOT).as_posix(),"sha256":sha(x)} for x in inputs],
+                "concept_sha256":sha(ROOT/"docs/reference/six-arena-mood-sheet.png"),**{k:v for k,v in row.items() if k!="output"}})
+        forest_material=ROOT/"tools/unity_pipeline/forest_material.py"
+        checkrun([sys.executable,forest_material,stage/"Textures"])
+        envtex=ROOT/"tools/unity_pipeline/third_party/environment-library/Textures"
+        forest_sources=[envtex/(key+".png") for key in ("library_rocksurface_albedo","library_mosswall_albedo","library_rocksurface_normal","library_rocksurface_occlusion")]+[base/"textures"/("moss_"+key+".png") for key in ("albedo","normal")]
+        for key in ("forest_weathered_paving","forest_leaf_litter","forest_leaf_vein"):
+            for suffix in (("albedo","occlusion") if key=="forest_leaf_vein" else ("albedo","normal","metallicsmooth","occlusion")):
+                dst="Textures/"+key+"_"+suffix+".png"
+                records.append({"source":forest_material.relative_to(ROOT).as_posix(),"source_sha256":sha(forest_material),
+                    "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project with CC0 inputs" if key!="forest_leaf_vein" else "LicenseRef-Original-Project",
+                    "origin":"Original weathered woodland PBR, leaf litter and botanical leaf UV maps",
+                    "original_project_dependencies":[{"source":x.relative_to(ROOT).as_posix(),"sha256":sha(x)} for x in (forest_sources if key!="forest_leaf_vein" else [])]})
+        forest_sky=ROOT/"tools/unity_pipeline/third_party/biome-library/Textures"
+        dst="Textures/sky_forest_canopy.png"
+        records.append({"source":forest_material.relative_to(ROOT).as_posix(),"source_sha256":sha(forest_material),
+            "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project with CC0 inputs",
+            "origin":"Blue-green woodland sky and golden haze derived from audited CC0 panoramas",
+            "original_project_dependencies":[{"source":f.relative_to(ROOT).as_posix(),"sha256":sha(f)} for f in (forest_sky/"sky_day.png",forest_sky/"sky_forest.png")]})
         spell_meshes=ROOT/"tools/unity_pipeline/spell_mesh_assets.py"
         checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",spell_meshes,"--",stage/"Models",REVIEW/"spell-meshes.json"],stdout=(REVIEW/"spell-meshes.log").open("w"),stderr=subprocess.STDOUT)
         for row in read(REVIEW/"spell-meshes.json"):

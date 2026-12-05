@@ -60,10 +60,18 @@ public sealed class CoreContracts {
     [Test] public void BiomePrefabContracts(){
         var c=Load();var forest=c.Arena("forest").prefab.GetComponent<ArenaRuntime>();var sky=c.Arena("sky").prefab.GetComponent<ArenaRuntime>();
         Assert.That(forest.structures.Count(s=>s.spec.id.StartsWith("s")),Is.EqualTo(88));
-        Assert.That(forest.structures.Length,Is.EqualTo(93));
+        Assert.That(forest.structures.Length,Is.EqualTo(96));
         Assert.That(forest.terrain.Length,Is.GreaterThan(150));
         Assert.That(forest.structures.Where(s=>s.spec.kind=="tree"||s.spec.kind=="bigtree").All(s=>s.HasStages&&s.ruin),Is.True);
-        Assert.That(forest.GetComponentsInChildren<LinkedArch>().Length,Is.EqualTo(1));
+        Assert.That(forest.GetComponentsInChildren<LinkedArch>().Length,Is.EqualTo(3));
+        Assert.That(forest.structures.Count(x=>x.spec.id.StartsWith("forest_ancient_tree")),Is.EqualTo(2));
+        var oak=forest.structures.Single(x=>x.spec.id=="forest_ancient_tree");
+        Assert.That(oak.top.GetComponentsInChildren<Renderer>(true).Length,Is.GreaterThanOrEqualTo(2),"Real wood and leaf crown share top stage");
+        Assert.That(forest.terrain.Sum(t=>(long)t.stages[0].GetIndexCount(4)),Is.GreaterThan(200),"Moss patches and leaf litter are part of the actual floor");
+        var groves=forest.GetComponentsInChildren<Transform>(true).Where(t=>t.name.StartsWith("Biome · forest_grove_")).ToArray();
+        Assert.That(groves.Length,Is.EqualTo(18));Assert.That(groves.All(g=>g.GetComponentsInChildren<Collider>(true).Length==0&&g.GetComponentsInChildren<MeshFilter>(true).Length==1),Is.True);
+        long tris=0;foreach(var f in forest.GetComponentsInChildren<MeshFilter>(true)){var mesh=f.sharedMesh;if(mesh)for(int k=0;k<mesh.subMeshCount;k++)tris+=(long)mesh.GetIndexCount(k)/3;}
+        Assert.That(tris,Is.LessThan(1350000),"Keep forest geometry below previous 1.96M triangle scene budget");
         Assert.That(sky.structures.Count(s=>s.spec.id.StartsWith("s")&&!s.spec.id.StartsWith("sky_")),Is.EqualTo(17));
         Assert.That(sky.platforms.Length,Is.EqualTo(4));
         Assert.That(sky.terrain.All(t=>t.localCoordinates),Is.True);

@@ -75,25 +75,41 @@ namespace BrawlArcano.World {
                 }
             }
         }
+        void ForestRelic(Transform backdrop){
+            var left=Cover("forest_gate_l");var right=Cover("forest_gate_r");
+            // The two broken arch arms retain their own real structural parent.
+            // The suspended relic requires BOTH supports to remain intact.
+            foreach(var st in new[]{left,right}){
+                float sign=st==left?1:-1;
+                var point=st.transform.position+Vector3.right*(sign*1.13f)+Vector3.up*(st.spec.h-.13f);
+                Place("forest_split_vault",st.top,point,new Vector3(3.18f,3.25f,1.45f),sign>0?0:180,true);
+                var foot=st.transform.position+Vector3.forward*1.14f;
+                Place("lib_kay_rubble_half",st.ruin,foot,new Vector3(1.7f,.34f,1.2f),sign*22,false,"ForestMasonry");
+                Place("lib_root_cluster_02_01",st.lower,foot+Vector3.right*.30f,new Vector3(1.9f,.42f,1.4f),sign*35);
+            }
+            var center=(left.transform.position+right.transform.position)*.5f+Vector3.up*7.2f;
+            var link=Group("The broken arcane reliquary",backdrop,center);
+            var crown=Place("forest_reliquary",link.transform,center,new Vector3(2.42f,3.05f,2.12f));
+            crown.AddComponent<IdleOrbit>().degreesPerSecond=10;
+            var support=link.AddComponent<LinkedArch>();support.first=left;support.second=right;support.crown=crown;
+            var light=Group("Verdant relic glimmer",crown.transform,center+Vector3.up*1.38f).AddComponent<Light>();
+            light.type=LightType.Point;light.color=new Color(.25f,1f,.86f);light.intensity=1.1f;light.range=7f;light.shadows=LightShadows.None;
+        }
         void ForestBuild(Transform backdrop){
             foreach(var st in arena.structures){
+                var physicalOwner=Owner(st.spec.x,st.spec.z);
+                st.transform.SetParent(physicalOwner.surface.transform,true);
                 if(st.spec.kind=="bigtree"||st.spec.kind=="tree"){
-                    var center=st.transform.position;float radius=st.spec.r;bool ancient=st.spec.id=="forest_ancient_tree";
-                    int amount=ancient?8:st.spec.kind=="bigtree"?3:1;
+                    var center=st.transform.position;float radius=st.spec.r;bool ancient=st.spec.id.StartsWith("forest_ancient_tree");
+                    // The hero oak already has continuous sculpted roots.
+                    if(ancient)continue;
+                    int amount=st.spec.kind=="bigtree"&&!st.spec.@fixed?2:1;
                     for(int i=0;i<amount;i++){
                         float a=(i+.4f)*Mathf.PI*2/amount+Rand(-.3f,.3f);
                         var pt=center+new Vector3(Mathf.Cos(a),0,Mathf.Sin(a))*radius*.68f;
                         pt.y=CitadelTerrain.HeightFor("forest",pt.x,pt.z)-.13f;
-                        float width=radius*(ancient?1.65f:1.25f);
+                        float width=radius*1.25f;
                         Place(Pick("lib_root_cluster_02_",8),st.lower?st.lower:st.visual,pt,new Vector3(width,.42f+radius*.22f,width*.8f),a*Mathf.Rad2Deg);
-                    }
-                    if(ancient){
-                        for(int i=0;i<5;i++){
-                            float a=i*Mathf.PI*2/5;
-                            var pt=center+new Vector3(Mathf.Cos(a),0,Mathf.Sin(a))*radius*1.18f;
-                            pt.y=CitadelTerrain.HeightFor("forest",pt.x,pt.z)-.07f;
-                            Place("lib_root_cluster_01",st.lower,pt,new Vector3(3.3f,1.05f,2.8f),a*Mathf.Rad2Deg);
-                        }
                     }
                 }else if(st.spec.id.StartsWith("forest_")||st.spec.kind=="boulder"){
                     var pos=st.transform.position;
@@ -103,16 +119,18 @@ namespace BrawlArcano.World {
                     Place(Pick("lib_fern_02_",4),root,pos+new Vector3(-radius*.57f,-.05f,radius*.51f),new Vector3(.85f,.74f,.86f),Rand(0,360));
                 }
             }
-            Link(backdrop,Cover("forest_gate_l"),Cover("forest_gate_r"),new Color(.4f,1,.8f));
+            ForestRelic(backdrop);
+            Link(backdrop,Cover("forest_outer_l"),Cover("forest_side_l"),new Color(.4f,1,.8f));
+            Link(backdrop,Cover("forest_side_r"),Cover("forest_outer_r"),new Color(.4f,1,.8f));
             var mushroomMesh=Fungi(save);
             // Glints of filtered sunlight on the open ceremonial court, not a screen overlay.
             var beam=CanopyBeam(save);
-            for(int i=0;i<5;i++){
-                var basePt=new Vector3(5.0f+i*2.2f,.16f,-11.3f+i*.72f);
-                var skyPt=basePt+new Vector3(-5.5f,14.5f,8.5f);
+            for(int i=0;i<6;i++){
+                var basePt=new Vector3(-6.6f+i*2.4f,.22f,-8.2f+i*.70f);
+                var skyPt=basePt+new Vector3(-8.5f,18.5f,8.0f);
                 var ray=Group("Filtered sunlight through canopy",backdrop,skyPt);
                 var dv=basePt-skyPt;ray.transform.rotation=Quaternion.FromToRotation(Vector3.down,dv.normalized);
-                ray.transform.localScale=new Vector3(1.3f+i*.18f,dv.magnitude,1.4f+i*.15f);
+                ray.transform.localScale=new Vector3(1.12f+i*.18f,dv.magnitude,1.30f+i*.16f);
                 ray.AddComponent<MeshFilter>().sharedMesh=beam;
                 var ren=ray.AddComponent<MeshRenderer>();ren.sharedMaterial=art.Material("CanopyShaft");ren.shadowCastingMode=ShadowCastingMode.Off;ren.receiveShadows=false;
             }
@@ -122,6 +140,21 @@ namespace BrawlArcano.World {
                 if(NearCover(p,.3f)||Mathf.Min(Mathf.Abs(p.x),Mathf.Abs(p.z))<2.2f)continue;
                 float w=Rand(.33f,.65f);
                 Place(i%8==0?Pick("lib_fern_02_",4):Pick("lib_grass_medium_02_",5),Owner(p.x,p.z).surface.transform,p,new Vector3(w,w*.66f,w),Rand(0,360));
+            }
+            // Art-directed pilgrim-path edges: mossy ledges, low root fingers,
+            // ferns and amber fungi create foreground depth but no fake walls.
+            for(int i=0;i<16;i++){
+                float angle=(i+.4f)*Mathf.PI*2/16;float radius=Rand(5.9f,9.9f);
+                var p=Ground(Mathf.Cos(angle)*radius,Mathf.Sin(angle)*radius,-.055f);
+                if(NearCover(p,.55f)||NearSpawn(p,2.0f)||Mathf.Min(Mathf.Abs(p.x),Mathf.Abs(p.z))<2.0f)continue;
+                var owner=Owner(p.x,p.z).surface.transform;
+                Place(Pick("lib_rock_moss_set_02_",7),owner,p,new Vector3(Rand(.68f,1.55f),.26f,Rand(.62f,.95f)),Rand(0,360));
+                Place(Pick("lib_fern_02_",4),owner,p+new Vector3(.35f,.10f,.22f),new Vector3(.84f,.68f,.73f),Rand(0,360));
+                if(i%3==0)Place(Pick("lib_root_cluster_02_",8),owner,p+new Vector3(.22f,-.02f,-.18f),new Vector3(2.10f,.28f,.84f),angle*Mathf.Rad2Deg);
+                var fungi=Group("Amber fungi at stone joints",owner,p+new Vector3(-.23f,.14f,.50f),Rand(0,360));
+                fungi.transform.localScale=Vector3.one*Rand(.88f,1.46f);
+                fungi.AddComponent<MeshFilter>().sharedMesh=mushroomMesh;
+                fungi.AddComponent<MeshRenderer>().sharedMaterials=new[]{art.Material("MushroomStem"),art.Material("MushroomCap"),art.Material("MushroomGills")};
             }
             // Ground cover follows the same terrain owners and collapses with its soil.
             for(int i=0;i<175;i++){
@@ -154,24 +187,18 @@ namespace BrawlArcano.World {
             land.AddComponent<MeshFilter>().sharedMesh=ForestLandscape(save);
             var lr=land.AddComponent<MeshRenderer>();lr.sharedMaterials=new[]{art.Material("ForestEarth"),art.Material("ForestSoil"),art.Material("ForestMoss")};
             lr.shadowCastingMode=ShadowCastingMode.Off;
-            for(int i=0;i<40;i++){
-                float a=i*Mathf.PI*2/40+Rand(-.10f,.10f),radius=Rand(58,105);
+            // A seven-tree CC0-derived grove is one imported mesh rather
+            // than seven isolated objects. Two depth rings preserve the
+            // silhouette while reducing distant geometry and renderer count.
+            for(int i=0;i<12;i++){
+                float a=(i+.22f)*Mathf.PI*2/12+Rand(-.08f,.08f);float radius=i%2==0?Rand(60,76):Rand(83,108);
                 var pos=new Vector3(Mathf.Cos(a)*radius,LandscapeHeight(radius,a),Mathf.Sin(a)*radius);
-                float h=Rand(12,20);
-                Place("lib_forest_tree_"+(i%2+1),backdrop,pos,new Vector3(h*.93f,h,h*.93f),Rand(0,360));
+                Place("forest_grove_"+(i%2+1),backdrop,pos,new Vector3(Rand(30,42),Rand(20,29),Rand(17,24)),90-a*Mathf.Rad2Deg);
             }
-            // Lower-triangle original woodland models make the distant canopy dense
-            // without duplicating the costly near-field library trees at every point.
-            for(int i=0;i<64;i++){
-                float a=i*2.399963f,radius=Rand(90,174);
-                var pos=new Vector3(Mathf.Cos(a)*radius,LandscapeHeight(radius,a),Mathf.Sin(a)*radius);
-                float h=Rand(11,19);
-                var distant=Place("bigtree",backdrop,pos,new Vector3(h*.76f,h,h*.76f),Rand(0,360));
-                foreach(var r in distant.GetComponentsInChildren<Renderer>()){
-                    var mats=r.sharedMaterials;
-                    for(int j=0;j<mats.Length;j++)if(mats[j]&&(mats[j].name=="Leaf"||mats[j].name=="LeafDark"))mats[j]=art.Material("BiomeLeaf1");
-                    r.sharedMaterials=mats;
-                }
+            for(int i=0;i<6;i++){
+                float a=(i+.53f)*Mathf.PI*2/6;float r=Rand(132,170);
+                var pos=new Vector3(Mathf.Cos(a)*r,LandscapeHeight(r,a),Mathf.Sin(a)*r);
+                Place("forest_grove_"+(i%2+1),backdrop,pos,new Vector3(Rand(39,52),Rand(22,32),Rand(22,31)),90-a*Mathf.Rad2Deg);
             }
             for(int i=0;i<10;i++){
                 float a=i*Mathf.PI*2/10+Rand(-.13f,.13f);

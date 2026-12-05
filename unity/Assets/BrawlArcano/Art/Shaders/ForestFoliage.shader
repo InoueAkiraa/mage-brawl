@@ -23,7 +23,10 @@ Shader "BrawlArcano/ForestFoliage" {
    CBUFFER_END
    struct In { float4 positionOS:POSITION; float3 normalOS:NORMAL; float2 uv:TEXCOORD0; };
    struct Out{float4 positionCS:SV_POSITION;float3 posWS:TEXCOORD0;half3 normal:TEXCOORD1;float2 uv:TEXCOORD2;half fog:TEXCOORD3;};
-   Out Vert(In v){Out o;VertexPositionInputs p=GetVertexPositionInputs(v.positionOS.xyz);o.positionCS=p.positionCS;o.posWS=p.positionWS;
+   Out Vert(In v){Out o;float3 world=TransformObjectToWorld(v.positionOS.xyz);
+     float drift=sin(_Time.y*.78+world.x*.29+world.z*.24)*.045+sin(_Time.y*1.36+world.y*.58)*.025;
+     VertexPositionInputs p=GetVertexPositionInputs(v.positionOS.xyz);
+     world.x+=drift;world.z+=drift*.74;p.positionWS=world;p.positionCS=TransformWorldToHClip(world);o.positionCS=p.positionCS;o.posWS=p.positionWS;
      o.normal=TransformObjectToWorldNormal(v.normalOS);o.uv=TRANSFORM_TEX(v.uv,_BaseMap);o.fog=ComputeFogFactor(p.positionCS.z);return o;}
    half4 Frag(Out i):SV_Target{
     half3 leaf=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,i.uv).rgb;
@@ -35,11 +38,11 @@ Shader "BrawlArcano/ForestFoliage" {
     Light sun=GetMainLight(TransformWorldToShadowCoord(i.posWS));
     half facing=abs(dot(n,sun.direction));
     half back=saturate(dot(-n,sun.direction));
-    half wrap=.56+.44*facing;
-    half shadow=.56+.44*sun.shadowAttenuation;
+    half wrap=.61+.39*facing;
+    half shadow=.60+.40*sun.shadowAttenuation;
     half variation=.84+.16*sin(dot(i.posWS,half3(.38,.32,.26)));
-    half3 transmitted=half3(.15,.23,.055)*(.35+back*.65);
-    half3 col=(leaf*(half3(.61,.77,.54)+sun.color*wrap*shadow*.51)+transmitted)*variation*(.78+ao*.22);
+    half3 transmitted=half3(.20,.24,.075)*(.25+back*.75);
+    half3 col=(leaf*(half3(.58,.73,.58)+sun.color*wrap*shadow*.63)+transmitted)*variation*(.78+ao*.22);
     return half4(MixFog(col,i.fog),1);
    }
    ENDHLSL

@@ -139,7 +139,7 @@ public sealed class TrainingSmoke {
         s.Magic.DamageStructure(hero,hero.Hp*.30f,s.catalog.Spell("fire"),s.Local,s.Clock);
         Assert.That(hero.DamageStage,Is.EqualTo(1));Assert.That(hero.top.gameObject.activeSelf,Is.False);
         hero.ApplyHp(hero.spec.hp,s.Clock,Color.clear);
-        var arch=s.Arena.GetComponentInChildren<LinkedArch>();Assert.That(arch.crown.activeSelf,Is.True);
+        var arch=s.Arena.GetComponentsInChildren<LinkedArch>().Single(x=>x.first.spec.id=="forest_gate_l");Assert.That(arch.crown.activeSelf,Is.True);
         s.Magic.DamageStructure(arch.first,arch.first.Hp*.40f,s.catalog.Spell("fire"),s.Local,s.Clock);
         yield return null;yield return null;
         Assert.That(arch.crown.activeSelf,Is.False);
@@ -434,6 +434,30 @@ public sealed class TrainingSmoke {
         Assert.That(cliff.GetComponentsInChildren<Collider>(true),Is.Empty);
         cliffTile.Damage(200,s.Clock);Assert.That(cliff.gameObject.activeInHierarchy,Is.False);
         cliffTile.Restore();Assert.That(cliff.gameObject.activeInHierarchy,Is.True);
+        s.BackToLobby();yield return null;
+    }
+
+    [UnityTest] public IEnumerator AncientOakAndBrokenArchesHaveIndependentPhysicalOwners(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;s.SelectArena("forest");
+        s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);yield return new WaitForFixedUpdate();
+        var hero=s.Arena.structures.Single(x=>x.spec.id=="forest_ancient_tree");var spell=s.catalog.Spell("fire");
+        Assert.That(hero.top.GetComponentsInChildren<Renderer>(true).Length,Is.GreaterThanOrEqualTo(2));
+        s.Magic.DamageStructure(hero,hero.spec.hp*.38f,spell,s.Local,s.Clock);
+        Assert.That(hero.top.gameObject.activeSelf,Is.False);Assert.That(hero.lower.gameObject.activeSelf&&hero.collision.enabled,Is.True);
+        s.Magic.DamageStructure(hero,hero.Hp+1,spell,s.Local,s.Clock);Assert.That(hero.collision.enabled,Is.False);Assert.That(hero.ruin.gameObject.activeSelf,Is.True);
+        hero.ApplyHp(hero.spec.hp,s.Clock,Color.clear);Assert.That(hero.top.gameObject.activeSelf&&hero.collision.enabled,Is.True);
+        var link=s.Arena.GetComponentsInChildren<LinkedArch>().Single(x=>x.first.spec.id=="forest_gate_l");
+        var a=link.first;var b=link.second;
+        var left=a.top.GetComponentsInChildren<Transform>().First(t=>t.name.StartsWith("Biome · forest_split_vault"));
+        var right=b.top.GetComponentsInChildren<Transform>().First(t=>t.name.StartsWith("Biome · forest_split_vault"));
+        s.Magic.DamageStructure(a,a.spec.hp*.34f,spell,s.Local,s.Clock);yield return null;
+        Assert.That(left.gameObject.activeInHierarchy,Is.False);Assert.That(right.gameObject.activeInHierarchy,Is.True);Assert.That(link.crown.activeSelf,Is.False);
+        a.ApplyHp(a.spec.hp,s.Clock,Color.clear);yield return null;Assert.That(link.crown.activeSelf&&left.gameObject.activeInHierarchy,Is.True);
+        foreach(var spawn in s.Arena.Spec.spawns)Assert.That(s.Arena.TryFloor(spawn.x,spawn.z,s.Clock,out _),Is.True);
+        var tree=s.Arena.structures.First(t=>t.spec.kind=="tree"&&!t.spec.@fixed&&t.GetComponentInParent<TerrainTile>()&&!t.GetComponentInParent<TerrainTile>().reinforced);
+        var tile=tree.GetComponentInParent<TerrainTile>();tile.Damage(200,s.Clock);Assert.That(tree.gameObject.activeInHierarchy,Is.False);Assert.That(tile.collision.enabled,Is.False);
+        tile.Restore();Assert.That(tree.gameObject.activeInHierarchy&&tile.collision.enabled,Is.True);
         s.BackToLobby();yield return null;
     }
 

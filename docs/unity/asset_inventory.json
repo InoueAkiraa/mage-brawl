@@ -3653,6 +3653,547 @@
       ]
     },
     {
+      "source": "tools/unity_pipeline/forest_production.py",
+      "source_sha256": "8092958a1cce63298acea389a6dc76fc39a3e483ef6af25afa5a397086ea0ed9",
+      "output": "Models/hero_forest_oak.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original gnarled oak, sculpted leaves and ruined woodland temple; Blender roundtrip",
+      "original_project_dependencies": [],
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 46352,
+      "pre_export_triangles": 46352,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "ForestBark",
+        "ForestBarkDark",
+        "ForestBarkMoss",
+        "ForestLeafDeep",
+        "ForestLeafGold",
+        "ForestLeafSun"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/forest_production.py",
+      "source_sha256": "8092958a1cce63298acea389a6dc76fc39a3e483ef6af25afa5a397086ea0ed9",
+      "output": "Models/hero_forest_pier.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original gnarled oak, sculpted leaves and ruined woodland temple; Blender roundtrip",
+      "original_project_dependencies": [],
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 3432,
+      "pre_export_triangles": 3432,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "ForestBronze",
+        "ForestCarvedStone",
+        "ForestMasonry",
+        "ForestMasonryMoss",
+        "ForestRuinRecess",
+        "ForestRune"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/forest_production.py",
+      "source_sha256": "8092958a1cce63298acea389a6dc76fc39a3e483ef6af25afa5a397086ea0ed9",
+      "output": "Models/forest_split_vault.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original gnarled oak, sculpted leaves and ruined woodland temple; Blender roundtrip",
+      "original_project_dependencies": [],
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 212,
+      "pre_export_triangles": 212,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "ForestCarvedStone",
+        "ForestMasonry",
+        "ForestMasonryMoss"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/forest_production.py",
+      "source_sha256": "8092958a1cce63298acea389a6dc76fc39a3e483ef6af25afa5a397086ea0ed9",
+      "output": "Models/forest_reliquary.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original gnarled oak, sculpted leaves and ruined woodland temple; Blender roundtrip",
+      "original_project_dependencies": [],
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 1020,
+      "pre_export_triangles": 1020,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "Crystal",
+        "ForestBronze",
+        "ForestMasonry",
+        "ForestRelicCrystal",
+        "ForestRune"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/forest_production.py",
+      "source_sha256": "8092958a1cce63298acea389a6dc76fc39a3e483ef6af25afa5a397086ea0ed9",
+      "output": "Models/forest_tree_medium_1.fbx",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven CC0 source tree; preserved trunk, stage hierarchy, UV and sampled foliage; detail reduction and grouped grove",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/biome-library/Models/lib_forest_tree_1.fbx",
+          "sha256": "21a72126785bab96068e33285413ba325af17df46f70098defa7de1cf9c0f653"
+        }
+      ],
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 5119,
+      "pre_export_triangles": 5120,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "BiomeBranches1",
+        "BiomeLeaf1",
+        "BiomeTrunk1"
+      ],
+      "roundtrip": "pass",
+      "library_input": "lib_forest_tree_1.fbx"
+    },
+    {
+      "source": "tools/unity_pipeline/forest_production.py",
+      "source_sha256": "8092958a1cce63298acea389a6dc76fc39a3e483ef6af25afa5a397086ea0ed9",
+      "output": "Models/forest_tree_low_1.fbx",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven CC0 source tree; preserved trunk, stage hierarchy, UV and sampled foliage; detail reduction and grouped grove",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/biome-library/Models/lib_forest_tree_1.fbx",
+          "sha256": "21a72126785bab96068e33285413ba325af17df46f70098defa7de1cf9c0f653"
+        }
+      ],
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 2000,
+      "pre_export_triangles": 2001,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "BiomeBranches1",
+        "BiomeLeaf1",
+        "BiomeTrunk1"
+      ],
+      "roundtrip": "pass",
+      "library_input": "lib_forest_tree_1.fbx"
+    },
+    {
+      "source": "tools/unity_pipeline/forest_production.py",
+      "source_sha256": "8092958a1cce63298acea389a6dc76fc39a3e483ef6af25afa5a397086ea0ed9",
+      "output": "Models/forest_grove_1.fbx",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven CC0 source tree; preserved trunk, stage hierarchy, UV and sampled foliage; detail reduction and grouped grove",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/biome-library/Models/lib_forest_tree_1.fbx",
+          "sha256": "21a72126785bab96068e33285413ba325af17df46f70098defa7de1cf9c0f653"
+        }
+      ],
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 14000,
+      "pre_export_triangles": 14000,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "BiomeBranches1",
+        "BiomeLeaf1",
+        "BiomeTrunk1"
+      ],
+      "roundtrip": "pass",
+      "library_input": "lib_forest_tree_1.fbx"
+    },
+    {
+      "source": "tools/unity_pipeline/forest_production.py",
+      "source_sha256": "8092958a1cce63298acea389a6dc76fc39a3e483ef6af25afa5a397086ea0ed9",
+      "output": "Models/forest_tree_medium_2.fbx",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven CC0 source tree; preserved trunk, stage hierarchy, UV and sampled foliage; detail reduction and grouped grove",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/biome-library/Models/lib_forest_tree_2.fbx",
+          "sha256": "9ac285fe8a69ae3c1438c173b2dcedcdced3ca628ec74f4c458bec733fb7af06"
+        }
+      ],
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 5441,
+      "pre_export_triangles": 5441,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "BiomeBranches2",
+        "BiomeLeaf2",
+        "BiomeTrunk2"
+      ],
+      "roundtrip": "pass",
+      "library_input": "lib_forest_tree_2.fbx"
+    },
+    {
+      "source": "tools/unity_pipeline/forest_production.py",
+      "source_sha256": "8092958a1cce63298acea389a6dc76fc39a3e483ef6af25afa5a397086ea0ed9",
+      "output": "Models/forest_tree_low_2.fbx",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven CC0 source tree; preserved trunk, stage hierarchy, UV and sampled foliage; detail reduction and grouped grove",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/biome-library/Models/lib_forest_tree_2.fbx",
+          "sha256": "9ac285fe8a69ae3c1438c173b2dcedcdced3ca628ec74f4c458bec733fb7af06"
+        }
+      ],
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 2321,
+      "pre_export_triangles": 2321,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "BiomeBranches2",
+        "BiomeLeaf2",
+        "BiomeTrunk2"
+      ],
+      "roundtrip": "pass",
+      "library_input": "lib_forest_tree_2.fbx"
+    },
+    {
+      "source": "tools/unity_pipeline/forest_production.py",
+      "source_sha256": "8092958a1cce63298acea389a6dc76fc39a3e483ef6af25afa5a397086ea0ed9",
+      "output": "Models/forest_grove_2.fbx",
+      "license": "CC0-1.0",
+      "origin": "Poly Haven CC0 source tree; preserved trunk, stage hierarchy, UV and sampled foliage; detail reduction and grouped grove",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/biome-library/Models/lib_forest_tree_2.fbx",
+          "sha256": "9ac285fe8a69ae3c1438c173b2dcedcdced3ca628ec74f4c458bec733fb7af06"
+        }
+      ],
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 16247,
+      "pre_export_triangles": 16247,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "BiomeBranches2",
+        "BiomeLeaf2",
+        "BiomeTrunk2"
+      ],
+      "roundtrip": "pass",
+      "library_input": "lib_forest_tree_2.fbx"
+    },
+    {
+      "source": "tools/unity_pipeline/forest_material.py",
+      "source_sha256": "a5dacfea4d67758580f9bef5994914472d3b51827b52a68777a2c2048a7412b4",
+      "output": "Textures/forest_weathered_paving_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Original weathered woodland PBR, leaf litter and botanical leaf UV maps",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_albedo.png",
+          "sha256": "c6438919866a641b415f67eb6199b2df53ca85e9099f23ec147cb80ae1249ed4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_mosswall_albedo.png",
+          "sha256": "a65903488451bd6b2ac1dff61309a7e0759c25015b055f7cf55dc75f6877e3a8"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_normal.png",
+          "sha256": "0d393eeb49b3f9fae92fa8e2d98d59d0d164536f994fcc3de333fd6fbedfd4de"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_occlusion.png",
+          "sha256": "cde6138aad730624d487be1bcf1dd9f47b69eea9b16f3d77aea5fc14cd6d4932"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/moss_albedo.png",
+          "sha256": "034b60fe425330d3661a9caa5ac41a9d117d09463be527f787cf709ecba7bb0c"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/moss_normal.png",
+          "sha256": "b8b09c58f754bf2b55eaf1ccbbe69f563e282167bf23adbfbfbd42f507779ffc"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/forest_material.py",
+      "source_sha256": "a5dacfea4d67758580f9bef5994914472d3b51827b52a68777a2c2048a7412b4",
+      "output": "Textures/forest_weathered_paving_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Original weathered woodland PBR, leaf litter and botanical leaf UV maps",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_albedo.png",
+          "sha256": "c6438919866a641b415f67eb6199b2df53ca85e9099f23ec147cb80ae1249ed4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_mosswall_albedo.png",
+          "sha256": "a65903488451bd6b2ac1dff61309a7e0759c25015b055f7cf55dc75f6877e3a8"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_normal.png",
+          "sha256": "0d393eeb49b3f9fae92fa8e2d98d59d0d164536f994fcc3de333fd6fbedfd4de"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_occlusion.png",
+          "sha256": "cde6138aad730624d487be1bcf1dd9f47b69eea9b16f3d77aea5fc14cd6d4932"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/moss_albedo.png",
+          "sha256": "034b60fe425330d3661a9caa5ac41a9d117d09463be527f787cf709ecba7bb0c"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/moss_normal.png",
+          "sha256": "b8b09c58f754bf2b55eaf1ccbbe69f563e282167bf23adbfbfbd42f507779ffc"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/forest_material.py",
+      "source_sha256": "a5dacfea4d67758580f9bef5994914472d3b51827b52a68777a2c2048a7412b4",
+      "output": "Textures/forest_weathered_paving_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Original weathered woodland PBR, leaf litter and botanical leaf UV maps",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_albedo.png",
+          "sha256": "c6438919866a641b415f67eb6199b2df53ca85e9099f23ec147cb80ae1249ed4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_mosswall_albedo.png",
+          "sha256": "a65903488451bd6b2ac1dff61309a7e0759c25015b055f7cf55dc75f6877e3a8"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_normal.png",
+          "sha256": "0d393eeb49b3f9fae92fa8e2d98d59d0d164536f994fcc3de333fd6fbedfd4de"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_occlusion.png",
+          "sha256": "cde6138aad730624d487be1bcf1dd9f47b69eea9b16f3d77aea5fc14cd6d4932"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/moss_albedo.png",
+          "sha256": "034b60fe425330d3661a9caa5ac41a9d117d09463be527f787cf709ecba7bb0c"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/moss_normal.png",
+          "sha256": "b8b09c58f754bf2b55eaf1ccbbe69f563e282167bf23adbfbfbd42f507779ffc"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/forest_material.py",
+      "source_sha256": "a5dacfea4d67758580f9bef5994914472d3b51827b52a68777a2c2048a7412b4",
+      "output": "Textures/forest_weathered_paving_occlusion.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Original weathered woodland PBR, leaf litter and botanical leaf UV maps",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_albedo.png",
+          "sha256": "c6438919866a641b415f67eb6199b2df53ca85e9099f23ec147cb80ae1249ed4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_mosswall_albedo.png",
+          "sha256": "a65903488451bd6b2ac1dff61309a7e0759c25015b055f7cf55dc75f6877e3a8"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_normal.png",
+          "sha256": "0d393eeb49b3f9fae92fa8e2d98d59d0d164536f994fcc3de333fd6fbedfd4de"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_occlusion.png",
+          "sha256": "cde6138aad730624d487be1bcf1dd9f47b69eea9b16f3d77aea5fc14cd6d4932"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/moss_albedo.png",
+          "sha256": "034b60fe425330d3661a9caa5ac41a9d117d09463be527f787cf709ecba7bb0c"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/moss_normal.png",
+          "sha256": "b8b09c58f754bf2b55eaf1ccbbe69f563e282167bf23adbfbfbd42f507779ffc"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/forest_material.py",
+      "source_sha256": "a5dacfea4d67758580f9bef5994914472d3b51827b52a68777a2c2048a7412b4",
+      "output": "Textures/forest_leaf_litter_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Original weathered woodland PBR, leaf litter and botanical leaf UV maps",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_albedo.png",
+          "sha256": "c6438919866a641b415f67eb6199b2df53ca85e9099f23ec147cb80ae1249ed4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_mosswall_albedo.png",
+          "sha256": "a65903488451bd6b2ac1dff61309a7e0759c25015b055f7cf55dc75f6877e3a8"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_normal.png",
+          "sha256": "0d393eeb49b3f9fae92fa8e2d98d59d0d164536f994fcc3de333fd6fbedfd4de"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_occlusion.png",
+          "sha256": "cde6138aad730624d487be1bcf1dd9f47b69eea9b16f3d77aea5fc14cd6d4932"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/moss_albedo.png",
+          "sha256": "034b60fe425330d3661a9caa5ac41a9d117d09463be527f787cf709ecba7bb0c"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/moss_normal.png",
+          "sha256": "b8b09c58f754bf2b55eaf1ccbbe69f563e282167bf23adbfbfbd42f507779ffc"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/forest_material.py",
+      "source_sha256": "a5dacfea4d67758580f9bef5994914472d3b51827b52a68777a2c2048a7412b4",
+      "output": "Textures/forest_leaf_litter_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Original weathered woodland PBR, leaf litter and botanical leaf UV maps",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_albedo.png",
+          "sha256": "c6438919866a641b415f67eb6199b2df53ca85e9099f23ec147cb80ae1249ed4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_mosswall_albedo.png",
+          "sha256": "a65903488451bd6b2ac1dff61309a7e0759c25015b055f7cf55dc75f6877e3a8"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_normal.png",
+          "sha256": "0d393eeb49b3f9fae92fa8e2d98d59d0d164536f994fcc3de333fd6fbedfd4de"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_occlusion.png",
+          "sha256": "cde6138aad730624d487be1bcf1dd9f47b69eea9b16f3d77aea5fc14cd6d4932"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/moss_albedo.png",
+          "sha256": "034b60fe425330d3661a9caa5ac41a9d117d09463be527f787cf709ecba7bb0c"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/moss_normal.png",
+          "sha256": "b8b09c58f754bf2b55eaf1ccbbe69f563e282167bf23adbfbfbd42f507779ffc"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/forest_material.py",
+      "source_sha256": "a5dacfea4d67758580f9bef5994914472d3b51827b52a68777a2c2048a7412b4",
+      "output": "Textures/forest_leaf_litter_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Original weathered woodland PBR, leaf litter and botanical leaf UV maps",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_albedo.png",
+          "sha256": "c6438919866a641b415f67eb6199b2df53ca85e9099f23ec147cb80ae1249ed4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_mosswall_albedo.png",
+          "sha256": "a65903488451bd6b2ac1dff61309a7e0759c25015b055f7cf55dc75f6877e3a8"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_normal.png",
+          "sha256": "0d393eeb49b3f9fae92fa8e2d98d59d0d164536f994fcc3de333fd6fbedfd4de"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_occlusion.png",
+          "sha256": "cde6138aad730624d487be1bcf1dd9f47b69eea9b16f3d77aea5fc14cd6d4932"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/moss_albedo.png",
+          "sha256": "034b60fe425330d3661a9caa5ac41a9d117d09463be527f787cf709ecba7bb0c"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/moss_normal.png",
+          "sha256": "b8b09c58f754bf2b55eaf1ccbbe69f563e282167bf23adbfbfbd42f507779ffc"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/forest_material.py",
+      "source_sha256": "a5dacfea4d67758580f9bef5994914472d3b51827b52a68777a2c2048a7412b4",
+      "output": "Textures/forest_leaf_litter_occlusion.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Original weathered woodland PBR, leaf litter and botanical leaf UV maps",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_albedo.png",
+          "sha256": "c6438919866a641b415f67eb6199b2df53ca85e9099f23ec147cb80ae1249ed4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_mosswall_albedo.png",
+          "sha256": "a65903488451bd6b2ac1dff61309a7e0759c25015b055f7cf55dc75f6877e3a8"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_normal.png",
+          "sha256": "0d393eeb49b3f9fae92fa8e2d98d59d0d164536f994fcc3de333fd6fbedfd4de"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/environment-library/Textures/library_rocksurface_occlusion.png",
+          "sha256": "cde6138aad730624d487be1bcf1dd9f47b69eea9b16f3d77aea5fc14cd6d4932"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/moss_albedo.png",
+          "sha256": "034b60fe425330d3661a9caa5ac41a9d117d09463be527f787cf709ecba7bb0c"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/moss_normal.png",
+          "sha256": "b8b09c58f754bf2b55eaf1ccbbe69f563e282167bf23adbfbfbd42f507779ffc"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/forest_material.py",
+      "source_sha256": "a5dacfea4d67758580f9bef5994914472d3b51827b52a68777a2c2048a7412b4",
+      "output": "Textures/forest_leaf_vein_albedo.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original weathered woodland PBR, leaf litter and botanical leaf UV maps",
+      "original_project_dependencies": []
+    },
+    {
+      "source": "tools/unity_pipeline/forest_material.py",
+      "source_sha256": "a5dacfea4d67758580f9bef5994914472d3b51827b52a68777a2c2048a7412b4",
+      "output": "Textures/forest_leaf_vein_occlusion.png",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original weathered woodland PBR, leaf litter and botanical leaf UV maps",
+      "original_project_dependencies": []
+    },
+    {
+      "source": "tools/unity_pipeline/forest_material.py",
+      "source_sha256": "a5dacfea4d67758580f9bef5994914472d3b51827b52a68777a2c2048a7412b4",
+      "output": "Textures/sky_forest_canopy.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Blue-green woodland sky and golden haze derived from audited CC0 panoramas",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/biome-library/Textures/sky_day.png",
+          "sha256": "ccd580a3bb1b80b77e54db881dc72085ac85ad92bd7b13c95bd46650a5609be7"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/biome-library/Textures/sky_forest.png",
+          "sha256": "e250687e339f89c70ea34ca7cf2b617953383c0af2da955a3e07c4f0ebbcd2b2"
+        }
+      ]
+    },
+    {
       "source": "tools/unity_pipeline/spell_mesh_assets.py",
       "source_sha256": "aafe8b9752f2ad11aaacda39aa7d7a1eff0b9a4efdb3364930301276037587fb",
       "output": "Models/fx_ice_wall.fbx",

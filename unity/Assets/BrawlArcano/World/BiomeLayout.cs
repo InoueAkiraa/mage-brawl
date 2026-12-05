@@ -11,10 +11,15 @@ namespace BrawlArcano.World {
                 id=id,kind="column",shape="cyl",x=position.x,z=position.z,h=height,r=radius,hp=155});
             if(spec.id=="forest"){
                 pieces.Add(new StructureSpec{id="forest_ancient_tree",kind="bigtree",shape="cyl",x=12.0f,z=2.0f,h=21.5f,r=3.55f,hp=360});
-                Pier("forest_gate_l",new Vector3(-3.6f,0,-13.8f),5.4f,1.12f);
-                Pier("forest_gate_r",new Vector3(3.6f,0,-13.8f),5.4f,1.12f);
-                Pier("forest_side_l",new Vector3(-9.3f,0,-15.2f),3.35f,.90f);
-                Pier("forest_side_r",new Vector3(9.3f,0,-15.2f),3.75f,.90f);
+                // A second old tree frames the court from the opposite side.
+                // Its real cover footprint stays clear of the canonical trees.
+                pieces.Add(new StructureSpec{id="forest_ancient_tree_r",kind="bigtree",shape="cyl",x=-15.0f,z=2.0f,h=18.6f,r=2.75f,ry=Mathf.PI,hp=300});
+                Pier("forest_gate_l",new Vector3(-3.6f,0,-13.8f),7.2f,1.18f);
+                Pier("forest_gate_r",new Vector3(3.6f,0,-13.8f),7.2f,1.18f);
+                Pier("forest_side_l",new Vector3(-9.3f,0,-15.2f),5.4f,1.04f);
+                Pier("forest_side_r",new Vector3(8.7f,0,-12.0f),5.4f,1.04f);
+                Pier("forest_outer_l",new Vector3(-14.4f,0,-13.8f),5.5f,1.04f);
+                Pier("forest_outer_r",new Vector3(14.5f,0,-11.9f),5.5f,1.04f);
             }else if(spec.id=="sky"){
                 for(int i=0;i<4;i++){
                     float a=i*Mathf.PI*.5f;
