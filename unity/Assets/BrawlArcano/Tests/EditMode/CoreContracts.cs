@@ -10,6 +10,37 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 public sealed class CoreContracts {
     GameCatalog Load()=>AssetDatabase.LoadAssetAtPath<GameCatalog>(ProjectBuilder.Baked+"Data/GameCatalog.asset");
+    [Test] public void CitadelCrownAndRuinedDistrictsAreScopedPresentation(){
+        var c=Load();var entry=c.Arena("island");var arena=entry.prefab.GetComponent<ArenaRuntime>();
+        var art=AssetDatabase.LoadAssetAtPath<BrawlArcano.Art.ArtCatalog>(ProjectBuilder.Baked+"Data/ArtCatalog.asset");
+        foreach(var key in new[]{"ObservatoryGold","ObservatoryPatina","ObservatoryDoor","ObservatoryTeal","ObservatoryRockStrata"})
+            Assert.That(art.Material(key),Is.Not.Null,key);
+        var hero=arena.structures.Single(t=>t.spec.kind=="tower");
+        var metals=hero.instrument.GetComponentsInChildren<MeshRenderer>(true).SelectMany(r=>r.sharedMaterials).ToArray();
+        Assert.That(metals.Any(m=>m&&m.name=="ObservatoryGold"),Is.True);
+        Assert.That(metals.Any(m=>m&&m.name=="AstralCrystal"),Is.True);
+        var lights=hero.instrument.GetComponentsInChildren<Light>(true);
+        Assert.That(lights.Length,Is.EqualTo(2));Assert.That(lights.All(l=>l.shadows==LightShadows.None),Is.True);
+        Assert.That(hero.instrument.GetComponentsInChildren<Collider>(true),Is.Empty);
+        foreach(string key in new[]{"Crystal","AstralCrystal","ForestRelicCrystal","SanctuaryPortalCrystal"})
+            Assert.That(art.Material(key).GetFloat("_ArcaneRadiance"),Is.EqualTo(0),key+" keeps its normal optics");
+        var galleries=arena.GetComponentsInChildren<Transform>(true).Where(t=>t.name.StartsWith("Perimeter gallery")).ToArray();
+        Assert.That(galleries.Length,Is.EqualTo(12));
+        Assert.That(galleries.Select(t=>t.name).Distinct().Count(),Is.EqualTo(3));
+        foreach(var gallery in galleries){
+            Assert.That(gallery.GetComponentInParent<TerrainTile>(true),Is.Not.Null,"Visible ruin must have a real sector owner");
+            Assert.That(gallery.GetComponentsInChildren<Collider>(true),Is.Empty);
+        }
+        var districts=arena.GetComponentsInChildren<Transform>(true).Where(t=>t.name.StartsWith("Distant monumental island")).ToArray();
+        foreach(var district in districts){
+            var renderers=district.GetComponentsInChildren<MeshRenderer>(true);
+            var bounds=renderers[0].bounds;
+            foreach(var renderer in renderers){bounds.Encapsulate(renderer.bounds);Assert.That(renderer.shadowCastingMode,Is.EqualTo(ShadowCastingMode.Off));}
+            var minX=Mathf.Max(0,Mathf.Abs(bounds.center.x)-bounds.extents.x);
+            var minZ=Mathf.Max(0,Mathf.Abs(bounds.center.z)-bounds.extents.z);
+            Assert.That(new Vector2(minX,minZ).magnitude,Is.GreaterThan(entry.spec.radius),district.name+" stays clearly beyond the arena");
+        }
+    }
     [Test] public void IntactTerrainShadowBatchContainsExactlyTheOriginalOpaqueCasterFaces(){
         var c=Load();
         var arena=c.Arena("island").prefab.GetComponent<ArenaRuntime>();

@@ -477,8 +477,27 @@ namespace BrawlArcano.EditorTools {
             LibraryLit("CitadelAshlar","citadel_relief_ashlar","#eadbcc",1.02f);LibraryLit("CitadelTrim","citadel_relief_ashlar","#ffecd1",1.08f);LibraryLit("CitadelRecess","citadel_relief_ashlar","#aeaabd",1.04f);
             Lit("Mortar","#92816e","sandstone");Lit("CitadelRock","#9290a0","slate");LibraryLit("CitadelMoss","citadel_relief_moss","#d0d1a1",.92f);
             LibraryLit("CitadelCliff","citadel_relief_ashlar","#b9adbf",1.20f);
+            LibraryLit("ObservatoryRockStrata","library_rocksurface","#ded3dc",.92f);
+            Lit("ObservatorySlate","#e4d9eb","slate",0,.42f);
+            LibraryLit("ObservatoryStone","citadel_relief_ashlar","#fff2db",1.02f);
             Lit("Slate","#c4c7d6","slate");Lit("Flagstone","#e5d8d0","flagstone");Lit("Bronze","#ffffff","bronze",.65f);
-            Lit("Patina","#85ccb8","bronze",.5f);Lit("ObservatoryPanel","#9a9888","bronze",.28f,.36f);Lit("Iron","#46505c","",.65f,.35f);Lit("Wood","#ffffff","wood");
+            Lit("Patina","#85ccb8","bronze",.5f);Lit("ObservatoryPanel","#9a9888","bronze",.28f,.36f);
+            // Hero-specific alloys: the same weathered bronze scan, with
+            // a diffuse brass fraction so the gold rim stays legible against
+            // the bright sunset instead of becoming a black silhouette.
+            foreach(var alloy in new[]{("ObservatoryGold","#fff0c8",.46f,.48f),("ObservatoryPatina","#81c5b8",.30f,.42f),
+                ("ObservatoryDoor","#b7a07e",.36f,.43f),("ObservatoryTeal","#67b6af",.25f,.39f)}){
+                Lit(alloy.Item1,alloy.Item2,"bronze");
+                var material=materials.Last().material;
+                material.SetTexture("_MetallicGlossMap",null);material.DisableKeyword("_METALLICSPECGLOSSMAP");
+                material.SetFloat("_Metallic",alloy.Item3);material.SetFloat("_Smoothness",alloy.Item4);
+                if(alloy.Item1=="ObservatoryGold"){
+                    material.SetColor("_BaseColor",new Color(1.28f,1.13f,.84f,1));
+                    material.SetFloat("_Metallic",.25f);
+                }
+                EditorUtility.SetDirty(material);
+            }
+            Lit("Iron","#46505c","",.65f,.35f);Lit("Wood","#ffffff","wood");
             Lit("Cloth","#ffffff","cloth");Lit("TeamCloth","#a097a2","robe");Lit("TeamTrim","#d3c09e","robe");
             Lit("Leather","#8a7a70","wood");Lit("Hair","#d6cabc");Lit("FamiliarSkin","#507972");Lit("FamiliarSkinLight","#76968b");Lit("FamiliarSkinDark","#375b5e");
             LibraryLit("StaffWood","staff_heartwood","#fff6e7",.95f);

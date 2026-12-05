@@ -24,10 +24,15 @@ namespace BrawlArcano.World {
                 if(!shadow)r.shadowCastingMode=ShadowCastingMode.Off;
                 if(key.StartsWith("citadel_cliff")||key.StartsWith("citadel_far_monument")){
                     var mats=r.sharedMaterials;
-                    for(int i=0;i<mats.Length;i++)if(mats[i]&&mats[i].name=="LibraryRockSurface")mats[i]=art.Material("CitadelCliff");
+                    for(int i=0;i<mats.Length;i++)if(mats[i]){
+                        if(mats[i].name=="LibraryRockSurface")
+                            mats[i]=art.Material(key.StartsWith("citadel_far_monument")?"ObservatoryRockStrata":"CitadelCliff");
+                        else if(key.StartsWith("citadel_far_monument")&&mats[i].name=="Slate")
+                            mats[i]=art.Material("ObservatorySlate");
+                    }
                     r.sharedMaterials=mats;
                 }
-                if(key.StartsWith("lib_kay_pillar")||key=="lib_kay_wall_broken"||key.StartsWith("lib_kay_floor_foundation")){
+                if(key.StartsWith("lib_kay_pillar")||key.StartsWith("lib_kay_wall_")||key.StartsWith("lib_kay_floor_foundation")){
                     var mats=r.sharedMaterials;
                     for(int i=0;i<mats.Length;i++)if(mats[i]&&(mats[i].name=="LibraryMasonry"||mats[i].name=="LibraryMossWall"))
                         mats[i]=art.Material(key.StartsWith("lib_kay_floor_foundation")?"CitadelCliff":"CitadelAshlar");
@@ -149,6 +154,25 @@ namespace BrawlArcano.World {
             ring.AddComponent<MeshFilter>().sharedMesh=crown;
             var r=ring.AddComponent<MeshRenderer>();r.sharedMaterials=new[]{art.Material("CitadelAshlar"),art.Material("CitadelTrim"),art.Material("Bronze"),art.Material("CitadelRecess")};r.shadowCastingMode=ShadowCastingMode.Off;
         }
+        void PerimeterGallery(Transform owner,Vector3 position,float degrees,int style,float height){
+            // A district of interrupted galleries, not the same arch 20
+            // times. Every piece is attached to the edge's physical sector;
+            // these outboard silhouettes are never additional cover.
+            var group=new GameObject("Perimeter gallery • "+(style==1?"sealed lancet":style==2?"collapsed curtain":"arched façade"));
+            group.transform.SetParent(owner,false);group.transform.position=position;
+            group.transform.rotation=Quaternion.Euler(0,degrees,0);
+            if(style==1){
+                Place("lib_kay_wall_archedwindow_gated",group.transform,Vector3.zero,new Vector3(7.65f,height,1.15f),0,true);
+                for(int sign=-1;sign<=1;sign+=2)
+                    Place("lib_kay_pillar",group.transform,new Vector3(sign*3.2f,0,0),new Vector3(.82f,height*.91f,1.23f),0,true);
+            }else if(style==2){
+                Place("lib_kay_wall_broken",group.transform,Vector3.zero,new Vector3(7.6f,height,1.05f),0,true);
+                Place("lib_kay_wall_pillar",group.transform,new Vector3(-2.85f,0,-.05f),new Vector3(1.1f,height*1.10f,1.32f),0,true);
+            }else{
+                Place("lib_kay_wall_arched",group.transform,Vector3.zero,new Vector3(7.72f,height,1.36f),0,true);
+                Place("lib_kay_pillar_decorated",group.transform,new Vector3(3.25f,0,0),new Vector3(1.06f,height*1.03f,1.30f),0,true);
+            }
+        }
         public void Exterior(Transform backdrop){
             // Outboard arches stand clearly beyond the playable disc. Their bases
             // are set into outcrops, not floating in space or fake walkable bridges.
@@ -157,7 +181,9 @@ namespace BrawlArcano.World {
                 var radial=new Vector3(Mathf.Sin(a),0,Mathf.Cos(a));
                 float r=35.15f;var p=radial*r;p.y=Floor(radial.x*32.0f,radial.z*32.0f);
                 var owner=Sector(radial.x*32.3f,radial.z*32.3f);
-                float wallHeight=i%5==2?4.0f:Random(7.0f,9.5f);
+                int style=i%5;
+                float wallHeight=style==2?Random(3.1f,4.35f):style==1?Random(5.7f,6.9f):
+                    style==4?Random(6.15f,7.6f):Random(7.0f,9.5f);
                 // Closed geological volumes with sediment courses, attached
                 // roots and occasional luminous cliff inscriptions. Replace
                 // the previous open scan shells and disconnected cones.
@@ -167,9 +193,8 @@ namespace BrawlArcano.World {
                 var ledge=p-radial*.60f;ledge.y=p.y-2.0f;
                 Place("lib_kay_floor_foundation_front_and_sides",owner,ledge,new Vector3(8.7f,1.15f,3.4f),deg);
                 var arch=p;arch.y=p.y-.85f;
-                if(i%5==2)
-                    Place("lib_kay_wall_broken",owner,arch,new Vector3(7.6f,wallHeight,1.05f),deg);
-                else Vault(owner,arch,deg,wallHeight,Random(6.8f,7.7f));
+                if(style==0||style==3)Vault(owner,arch,deg,wallHeight,Random(6.8f,7.7f));
+                else PerimeterGallery(owner,arch,deg,style,wallHeight);
                 if(i%3==0){
                     var hanging=arch-radial*.56f;hanging.y+=wallHeight*.34f;
                     var tangential=new Vector3(Mathf.Cos(a),0,-Mathf.Sin(a));
@@ -193,11 +218,20 @@ namespace BrawlArcano.World {
             // Their nearest extent is well beyond the playable arena.
             for(int i=0;i<10;i++){
                 float a=(i+.18f)*Mathf.PI*2/10+.22f;
-                float r=i%3==0?66:i%3==1?89:114;
-                float h=i%3==0?17:i%3==1?24:30;
-                float top=i%4==0?13.5f:i%4==1?3.8f:i%4==2?-1.8f:20.5f;
+                // Near/mid/far levels of a ruined astral city. Keep the
+                // nearest foundation outside the playable radius while
+                // making the existing architectural silhouettes legible.
+                int layer=i%3,kind=(i*2+i/3)%3;
+                float r=layer==0?57:layer==1?84:116;
+                float h=layer==0?23:layer==1?26:31;
+                float top=i%4==0?14.5f:i%4==1?5.5f:i%4==2?-3.5f:19.5f;
                 var p=new Vector3(Mathf.Sin(a)*r,top-h*.45f,Mathf.Cos(a)*r);
-                var g=Place("citadel_far_monument_"+(1+i%3),backdrop,p,new Vector3(h*.88f,h,h*.74f),a*Mathf.Rad2Deg+21);
+                // Preserve the geological aspect ratio of the aqueduct,
+                // observatory district and bastion rather than fitting all
+                // three to identical silhouettes.
+                float width=h*(kind==1?1.35f:kind==0?1.04f:.91f);
+                float depth=h*(kind==1?.64f:kind==0?.75f:.86f);
+                var g=Place("citadel_far_monument_"+(1+kind),backdrop,p,new Vector3(width,h,depth),a*Mathf.Rad2Deg+21);
                 g.name="Distant monumental island • no gameplay collision "+i;
             }
         }

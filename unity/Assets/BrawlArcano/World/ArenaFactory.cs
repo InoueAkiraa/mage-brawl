@@ -46,6 +46,18 @@ namespace BrawlArcano.World {
             if(!preserveOrigin)model.transform.localPosition-=new Vector3(after.center.x,after.min.y,after.center.z);
             return model;
         }
+        static void ObservatoryAlloys(ArtCatalog art,Transform root){
+            foreach(var renderer in root.GetComponentsInChildren<MeshRenderer>(true)){
+                var materials=renderer.sharedMaterials;bool changed=false;
+                for(int i=0;i<materials.Length;i++)if(materials[i]){
+                    string key=materials[i].name=="Bronze"?"ObservatoryGold":materials[i].name=="Patina"?"ObservatoryPatina":
+                        materials[i].name=="ObservatoryPanel"?"ObservatoryDoor":materials[i].name=="DarkTeal"?"ObservatoryTeal":
+                        materials[i].name=="CitadelAshlar"?"ObservatoryStone":null;
+                    if(key!=null){var replacement=art.Material(key);if(replacement){materials[i]=replacement;changed=true;}}
+                }
+                if(changed)renderer.sharedMaterials=materials;
+            }
+        }
         public static StructureView CreateStructure(StructureSpec spec,ArtCatalog art,Transform parent,bool temporary=false,bool citadel=false,string biome="")
         {
             var root=Child(spec.id+" · "+spec.kind,parent);root.transform.localPosition=new Vector3(spec.x,spec.y,spec.z);
@@ -97,6 +109,7 @@ namespace BrawlArcano.World {
                         facing.transform.localRotation=Quaternion.LookRotation(-dir);modelRoot=facing.transform;
                     }
                     var model=Fit(art,key,modelRoot,size);
+                    if(citadel&&spec.kind=="tower")ObservatoryAlloys(art,model.transform);
                     if((citadel||biome=="glacier")&&spec.kind=="crystal"){
                         foreach(var r in model.GetComponentsInChildren<Renderer>(true)){
                             var mats=r.sharedMaterials;
@@ -123,9 +136,9 @@ namespace BrawlArcano.World {
                 }
                 if(spec.kind=="tower"){
                     var instrument=Child("Celestial instrument",visual.transform);instrument.transform.localPosition=Vector3.up*spec.h;
-                    Fit(art,citadel?"hero_orrery":"tower_orrery",instrument.transform,citadel?new Vector3(6.0f,3.85f,6.0f):new Vector3(6.0f,3.05f,6.0f));
+                    Fit(art,citadel?"hero_orrery":"tower_orrery",instrument.transform,citadel?new Vector3(6.15f,4.65f,6.15f):new Vector3(6.0f,3.05f,6.0f));
                     instrument.AddComponent<IdleOrbit>().degreesPerSecond=citadel?4:7;
-                    if(citadel)CrownAmbience.Configure(instrument.transform,art);
+                    if(citadel){ObservatoryAlloys(art,instrument.transform);CrownAmbience.Configure(instrument.transform,art);}
                 }
             }
             Collider collider;

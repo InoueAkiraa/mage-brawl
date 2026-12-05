@@ -118,6 +118,51 @@ def refresh_volcano():
             {k:v for k,v in r.items() if k!="output_sha256"} for r in data["assets"]]})
     verify()
     print("VOLCANO REFRESH PASS",len(updated),"source-defined outputs")
+def prepare_citadel_hero(stage,records):
+    blender=blender_path()
+    if not blender:raise SystemExit("Blender is required.")
+    REVIEW.mkdir(parents=True,exist_ok=True);(stage/"Models").mkdir(parents=True,exist_ok=True)
+    helper=ROOT/"tools/art_pipeline/models.py";validator=ROOT/"tools/unity_pipeline/convert_models.py"
+    hero=ROOT/"tools/unity_pipeline/hero_observatory.py"
+    monuments=ROOT/"tools/unity_pipeline/citadel_monuments.py"
+    sources=[hero,monuments,helper,validator]
+    before={path:sha(path) for path in sources}
+    for script,report,concept,origin,deps in [
+        (hero,"hero-observatory","citadel-construction-sheet.png","Original concept-led hero architecture; Blender geometry",[helper,validator]),
+        (monuments,"citadel-monuments","citadel-concept.png","Original staged Citadel monuments and distant island geometry; Blender",[helper,validator,hero])]:
+        checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",script,"--",stage/"Models",REVIEW/(report+".json")],stdout=(REVIEW/(report+".log")).open("w"),stderr=subprocess.STDOUT)
+        for row in read(REVIEW/(report+".json")):
+            dst="Models/"+row["output"]
+            records.append({"source":script.relative_to(ROOT).as_posix(),"source_sha256":before[script],
+                "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project",
+                "origin":origin,"concept_sha256":sha(ROOT/"docs/reference"/concept),
+                "original_project_dependencies":[{"source":path.relative_to(ROOT).as_posix(),"sha256":before[path]} for path in deps],
+                **{k:v for k,v in row.items() if k!="output"}})
+    if any(sha(path)!=value for path,value in before.items()):
+        raise RuntimeError("Citadel sources changed during generation; rerun prepare.")
+
+def refresh_citadel_hero():
+    """Refresh only the existing hero/monument assets; never change catalog membership."""
+    catalog=GENERATED/"asset_catalog.json"
+    if not catalog.is_file():raise SystemExit("Run full prepare before refresh_citadel_hero.")
+    data=read(catalog);rows=data["assets"];updated=[]
+    with tempfile.TemporaryDirectory(prefix="citadel-hero-assets-") as tmp:
+        stage=Path(tmp);prepare_citadel_hero(stage,updated)
+        lookup={r["output"]:r for r in updated};scripts={r["source"] for r in updated}
+        prior={r["output"] for r in rows if r["source"] in scripts}
+        if len(lookup)!=len(updated) or prior!=set(lookup):
+            raise RuntimeError("Citadel catalog membership changed; use full prepare.")
+        for r in updated:
+            if sha(stage/r["output"])!=r["output_sha256"]:raise RuntimeError("Invalid scoped Citadel output.")
+        for r in updated:
+            shutil.copy2(stage/r["output"],GENERATED/r["output"])
+        data["assets"]=[lookup.get(r["output"],r) for r in rows]
+        write(catalog,data)
+        write(ROOT/"docs/unity/asset_inventory.json",{"schema_version":1,"assets":[
+            {k:v for k,v in r.items() if k!="output_sha256"} for r in data["assets"]]})
+    verify()
+    print("CITADEL HERO REFRESH PASS",len(updated),"source-defined outputs")
+
 def prepare():
     from PIL import Image,ImageOps
     blender=blender_path()
@@ -190,24 +235,8 @@ def prepare():
                 "origin":"Original Blender procedural architecture; citadel-construction-sheet.png",
                 "concept_sha256":sha(ROOT/"docs/reference/citadel-construction-sheet.png"),
                 **{k:v for k,v in row.items() if k!="output"}})
-        # Hero model and crown: directly drawn from the approved production sheet.
-        hero=ROOT/"tools/unity_pipeline/hero_observatory.py"
-        checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",hero,"--",stage/"Models",REVIEW/"hero-observatory.json"],stdout=(REVIEW/"hero-observatory.log").open("w"),stderr=subprocess.STDOUT)
-        for row in read(REVIEW/"hero-observatory.json"):
-            dst="Models/"+row["output"]
-            records.append({"source":hero.relative_to(ROOT).as_posix(),"source_sha256":sha(hero),
-                "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project",
-                "origin":"Original concept-led hero architecture; Blender geometry",
-                "concept_sha256":sha(ROOT/"docs/reference/citadel-construction-sheet.png"),
-                **{k:v for k,v in row.items() if k!="output"}})
-        monuments=ROOT/"tools/unity_pipeline/citadel_monuments.py"
-        checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",monuments,"--",stage/"Models",REVIEW/"citadel-monuments.json"],stdout=(REVIEW/"citadel-monuments.log").open("w"),stderr=subprocess.STDOUT)
-        for row in read(REVIEW/"citadel-monuments.json"):
-            dst="Models/"+row["output"]
-            records.append({"source":monuments.relative_to(ROOT).as_posix(),"source_sha256":sha(monuments),
-                "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project",
-                "origin":"Original staged Citadel monuments and distant island geometry; Blender",
-                "concept_sha256":sha(ROOT/"docs/reference/citadel-concept.png"),**{k:v for k,v in row.items() if k!="output"}})
+        # Hero model, crown and monuments: same recipe as scoped refresh.
+        prepare_citadel_hero(stage,records)
         staff=ROOT/"tools/unity_pipeline/staff_production.py"
         checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",staff,"--",stage/"Models",REVIEW/"staff-production.json"],stdout=(REVIEW/"staff-production.log").open("w"),stderr=subprocess.STDOUT)
         for row in read(REVIEW/"staff-production.json"):
@@ -603,10 +632,10 @@ def reference_compile():
     from compile_references import main
     main()
 def main():
-    p=argparse.ArgumentParser();p.add_argument("command",choices=["preflight","prepare","refresh_volcano","verify","build","inspect","editmode","playmode","player","coretest","syntax","schema","networktest","reference_compile","bootstrap"])
+    p=argparse.ArgumentParser();p.add_argument("command",choices=["preflight","prepare","refresh_volcano","refresh_citadel_hero","verify","build","inspect","editmode","playmode","player","coretest","syntax","schema","networktest","reference_compile","bootstrap"])
     p.add_argument("--update-schema",action="store_true");a=p.parse_args()
     if a.command=="bootstrap":prepare();verify();editor("build")
     elif a.command=="schema":schema(a.update_schema)
-    elif a.command in ("preflight","prepare","refresh_volcano","verify","coretest","syntax","networktest","reference_compile"):globals()[a.command]()
+    elif a.command in ("preflight","prepare","refresh_volcano","refresh_citadel_hero","verify","coretest","syntax","networktest","reference_compile"):globals()[a.command]()
     else:editor(a.command)
 if __name__=="__main__":main()

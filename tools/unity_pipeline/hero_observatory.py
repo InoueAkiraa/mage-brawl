@@ -31,6 +31,23 @@ def star(m,a,r,z,s):
         panel_prism(m,a,r+.052,pts,.035,"Bronze")
     m.circle(radial(r+.04,a,0,z),s*.19,.021,"Bronze",(cos(a),sin(a),0),16)
     m.gem(radial(r+.065,a,0,z-.12),.10,.24,"Rune",pi/4,4)
+def hero_star(m,a,r,z,s):
+    # Eight-pointed compass with fine smaller intermediate rays, a raised
+    # design engraved in bronze instead of an arbitrary decal.
+    m.circle(radial(r,a,0,z),s,.051,"Bronze",(cos(a),sin(a),0),32)
+    m.circle(radial(r+.012,a,0,z),s*.80,.035,"Patina",(cos(a),sin(a),0),28)
+    pts=[radial(r+.02,a,cos(i*pi/8)*s*(1.0 if i%2==0 else .35),z+sin(i*pi/8)*s*(1.0 if i%2==0 else .35)) for i in range(16)]
+    m.tube(pts,.039,"Bronze",6,True)
+    # Solid gold triangular facets on the cardinal compass needles.
+    for j in range(4):
+        b=j*pi*.5
+        pts=[(cos(b)*s*.85,z+sin(b)*s*.85),(cos(b+pi/2)*s*.10,z+sin(b+pi/2)*s*.10),(cos(b)*s*.22,z+sin(b)*s*.22),(cos(b-pi/2)*s*.10,z+sin(b-pi/2)*s*.10)]
+        panel_prism(m,a,r+.052,pts,.035,"Bronze")
+    m.circle(radial(r+.04,a,0,z),s*.19,.032,"Bronze",(cos(a),sin(a),0),20)
+    m.gem(radial(r+.075,a,0,z-.14),.13,.28,"Rune",pi/4,4)
+    for j in range(8):
+        q=j*tau/8+pi/8
+        m.block(radial(r+.035,a,cos(q)*s*.91,z+sin(q)*s*.91),(.082,.055,.082),"Bronze",.018,angle=a+pi/2)
 def arch(m,a,r,z,w,h,thick):
     top=z+h-w
     for i in range(13):
@@ -89,8 +106,8 @@ def observatory():
         for z,r in [(1.05,.36),(2.73,.31),(5.41,.38),(6.12,.47)]:
             group=low if z<2.85 else mid if z<5.85 else top
             group.profile((x,y,0),[(z,r+.01),(z+.045,r+.013)],"Bronze",8,a)
-        mid.block(radial(2.89,a,0,4.18),(.28,.09,1.43),"DarkTeal",.025,angle=a+pi/2)
-        mid.tube([radial(2.945,a,0,3.47),radial(2.945,a,.11,4.0),radial(2.945,a,0,4.79),radial(2.945,a,-.11,4.0),radial(2.945,a,0,3.47)],.022,"Bronze",5)
+        mid.block(radial(2.89,a,0,4.18),(.66,.12,2.28),"DarkTeal",.034,angle=a+pi/2)
+        mid.tube([radial(2.973,a,0,3.12),radial(2.973,a,.25,4.06),radial(2.973,a,0,5.24),radial(2.973,a,-.25,4.06),radial(2.973,a,0,3.12)],.043,"Bronze",6)
     # Four true sealed ritual doors. Their tall relief dominates the broad faces.
     # Large working field of bronze and dark patina reproduces the concept's
     # central compass panel, not merely a small generic circle.
@@ -98,11 +115,11 @@ def observatory():
     for side in range(4):
         a=ROT+side*pi/2;r=2.43
         arched_panel(mid,a,r+.06,z,w,h,"ObservatoryPanel")
-        arch(mid,a,r+.24,z,w,h,.245)
-        facade_arch(mid,a,r+.287,z+.10,w-.10,h-.20,"Bronze",.040)
-        facade_arch(mid,a,r+.295,z+.24,w-.26,h-.45,"Patina",.025)
+        arch(mid,a,r+.24,z,w,h,.30)
+        facade_arch(mid,a,r+.306,z+.10,w-.10,h-.20,"Bronze",.063)
+        facade_arch(mid,a,r+.312,z+.24,w-.26,h-.45,"Patina",.038)
         mid.block(radial(r+.19,a,0,2.45),(.055,.05,3.0),"Bronze",.012,angle=a+pi/2)
-        star(mid,a,r+.30,3.23,.99)
+        hero_star(mid,a,r+.32,3.23,1.02)
         # Lower crescent medallions + subtle gold leaf scrolls.
         for sign in (-1,1):
             mid.circle(radial(r+.285,a,sign*.53,1.63),.24,.023,"Bronze",(cos(a),sin(a),0),20)
@@ -137,42 +154,81 @@ def observatory():
     top.profile((0,0,0),[(7.01,1.10),(7.19,1.50),(7.38,1.36),(7.58,1.09)],"Patina",24)
     top.profile((0,0,0),[(7.54,1.09),(7.62,.97),(7.75,.86)],"Bronze",24)
     return gs
-def orrery_band(m,c,r,w,h,normal,material):
+def orrery_band(m,c,r,w,h,normal,material,ornament=True):
+    """Bevelled rectangular brass race with a broader readable face."""
     from mathutils import Vector
     p=Vector(c);n=Vector(normal).normalized()
     ref=Vector((0,0,1)) if abs(n.z)<.90 else Vector((0,1,0))
     u=n.cross(ref).normalized();v=n.cross(u).normalized();N=48
+    e=min(w*.18,h*.36);a,b=w*.5,h*.5
+    cross=[(-a+e,-b),(a-e,-b),(a,-b+e),(a,b-e),(a-e,b),(-a+e,b),(-a,b-e),(-a,-b+e)]
     verts=[]
     for i in range(N):
-        a=tau*i/N;d=u*cos(a)+v*sin(a)
-        for rw,dz in ((r-w*.5,-h*.5),(r+w*.5,-h*.5),(r+w*.5,h*.5),(r-w*.5,h*.5)):
-            verts.append(tuple(p+d*rw+n*dz))
+        t=tau*i/N;d=u*cos(t)+v*sin(t)
+        for dr,dz in cross:verts.append(tuple(p+d*(r+dr)+n*dz))
     faces=[]
     for i in range(N):
-        for k in range(4):faces.append((i*4+k,((i+1)%N)*4+k,((i+1)%N)*4+(k+1)%4,i*4+(k+1)%4))
-    m.add(verts,faces,material)
-    # Double gold rim and discrete rivets add real thickness and mechanical craft.
-    for rr in (r-w*.48,r+w*.48):
-        m.circle(c,rr,.023,"Bronze",normal,N)
-    for i in range(12):
-        a=i*tau/12;d=u*cos(a)+v*sin(a);q=p+d*r+n*h*.56
-        m.sphere(tuple(q),(.043,.043,.043),"Bronze",7,4)
+        for k in range(8):faces.append((i*8+k,((i+1)%N)*8+k,((i+1)%N)*8+(k+1)%8,i*8+(k+1)%8))
+    start=len(m.f);m.add(verts,faces,material)
+    # Polished bevels pick up sunlight while the broad patinated inset
+    # retains an oxidized copper body. This is geometry, not bloom.
+    for i in range(N):
+        for k in (1,2,3,5,6,7):m.m[start+i*8+k]="Bronze"
+    for rr in (r-w*.44,r+w*.44):
+        m.circle(c,rr,.038 if ornament else .027,"Bronze",normal,N)
+    if ornament:
+        for i in range(12):
+            t=i*tau/12;d=u*cos(t)+v*sin(t);q=p+d*r+n*h*.55
+            m.sphere(tuple(q),(.051,.051,.051),"Bronze",7,4)
+
+def compass_cap(m,c,h):
+    """Three-dimensional four-ray golden zenith finial."""
+    x,y,z=c;outline=[(0,h*.57),(.065,h*.13),(h*.34,0),(.065,-h*.13),(0,-h*.57),(-.065,-h*.13),(-h*.34,0),(-.065,h*.13)]
+    for a in (0,pi/2):
+        u=(cos(a),sin(a));v=(-u[1],u[0])
+        verts=[(x+u[0]*p,y+u[1]*p,z+q) for p,q in outline]
+        verts.extend([(x+v[0]*.05,y+v[1]*.05,z),(x-v[0]*.05,y-v[1]*.05,z)])
+        faces=[]
+        for i in range(8):faces.extend([(8,i,(i+1)%8),(9,(i+1)%8,i)])
+        m.add(verts,faces,"Bronze")
+
 def crown():
     m=Mesh("Astral crown")
-    m.profile((0,0,0),[(0,.70),(.16,.98),(.31,.91),(.39,.61),(.53,.54)],"Patina",16)
-    c=(0,0,1.91)
-    # Three rings at intentional angles: an astronomical instrument, not
-    # intersecting flat decorations. Crystal has its own material and remains visible.
-    for r,w,normal,material in [(1.83,.205,(0,1,.13),"Bronze"),(1.69,.185,(.65,.24,.65),"Patina"),(1.57,.16,(.94,0,.34),"Bronze")]:
-        orrery_band(m,c,r,w,.095,normal,material)
-    for i in range(12):
-        a=i*tau/12
-        m.gem((cos(a)*1.82,0,1.86+sin(a)*1.82),.068,.14,"Bronze",n=4)
-    m.gem((0,0,.80),.53,2.17,"AstralCrystal",pi/6,6)
-    m.circle((0,0,1.87),.56,.027,"Bronze",(0,0,1),28)
-    m.tube([(0,0,3.76),(0,0,4.05)],.032,"Bronze",6)
-    # Pointed star cap, aligned with the crystal axis.
-    m.gem((0,0,4.02),.14,.37,"Bronze",n=4)
+    m.profile((0,0,0),[(0,.78),(.12,1.08),(.24,1.10),(.33,.91),(.43,.86),(.56,.66)],"Patina",16)
+    m.profile((0,0,0),[(.12,1.10),(.18,1.13),(.22,1.11)],"Bronze",24)
+    m.profile((0,0,0),[(.42,.87),(.48,.89),(.52,.73)],"Bronze",24)
+    for i in range(4):
+        a=pi*.25+i*pi*.5
+        m.gem((cos(a)*.88,sin(a)*.88,.23),.105,.25,"Amber",n=4)
+    c=(0,0,2.04)
+    # Two dominant inclined races and one inset celestial band. Wider
+    # silhouettes and bevels remain readable from the arena floor.
+    for r,w,height,normal,material,ornament in [
+        (1.92,.31,.13,(.12,1,.12),"Bronze",True),
+        (1.78,.27,.12,(.68,.24,.65),"Patina",True),
+        (1.59,.21,.105,(.92,0,.39),"Patina",False)]:
+        orrery_band(m,c,r,w,height,normal,material,ornament)
+    # Sculpted crescent supports cradle the instrument above the plinth.
+    # Their taper and polished spine are visible, not tiny surface etchings.
+    for sign in (-1,1):
+        pts=[(sign*1.00,0,.30),(sign*1.44,0,.51),(sign*1.72,0,.92),
+             (sign*1.84,0,1.43),(sign*1.76,0,2.08),(sign*1.52,0,2.66),
+             (sign*1.18,0,3.16),(sign*.80,0,3.46)]
+        widths=[.20,.26,.27,.23,.19,.15,.12,.045]
+        m.tube(pts,widths,"Patina",9,False,False)
+        for side in (-1,1):
+            rim=[(x,side*r*.82,z) for (x,y,z),r in zip(pts,widths)]
+            m.tube(rim,[.057,.052,.051,.043,.035,.029,.023,.012],"Bronze",6)
+        m.gem((sign*1.69,-.05,1.38),.095,.22,"AstralCrystal",n=4)
+    # Large double-terminated, faceted aether mineral. Its central girdle
+    # takes nearly half of the primary ring diameter, like the concept.
+    rings=[]
+    for z,r,rot in [(.57,.055,pi/6),(1.08,.55,pi/6),(1.69,.82,pi/6),(2.18,.83,pi/6),(2.70,.52,pi/6),(3.38,.045,pi/6)]:
+        rings.append([(cos(rot+tau*i/6)*r,sin(rot+tau*i/6)*r,z) for i in range(6)])
+    m.rows(rings,"AstralCrystal")
+    m.circle((0,0,.75),.64,.048,"Bronze",(0,0,1),32)
+    m.tube([(0,0,3.92),(0,0,4.30)],.049,"Bronze",8)
+    compass_cap(m,(0,0,4.33),.64)
     return {"AstralCrown":m}
 def export(out,report):
     out=Path(out);out.mkdir(parents=True,exist_ok=True);rows=[]

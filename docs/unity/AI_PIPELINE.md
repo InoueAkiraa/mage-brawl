@@ -99,3 +99,7 @@ python tools/unity_pipeline/dev.py preview --fast-build --arena traps --quality 
 ```
 
 O modo stress não usa `Time.captureFramerate`: coleta tempos reais durante oito segundos de simulação por padrão (use `--stress-seconds` para ajustar entre 4–30). Os casts e impactos aceitos são registrados, assim como a duração em ticks; compare operações/tick quando a duração variar pela cadência de renderização. `--development` e `--fast-build` geram players separados em `Builds/Development` e `Builds/Iteration`, LZ4 por padrão, sem sobrescrever o player de release LZ4HC. O cache v2 conserva um relatório de todos os arquivos por configuração de build e hash, permitindo alternar entre as versões sem reconstruí-las. O build de desenvolvimento serve para diagnóstico e não deve ser distribuído como release ou comparado diretamente a ele.
+
+### Edição rápida do observatório e ilhas da Cidadela
+
+`pipeline.py refresh_citadel_hero` usa o mesmo gerador do preparo completo, mas reconstrói somente as onze entradas já existentes de `hero_observatory.py` / `citadel_monuments.py`. O catálogo continua com a mesma quantidade de assets; verifica todos os SHA-256 e dependências antes de considerar o grupo preparado. Em seguida, `dev.py build --reuse-prepared --fast-build` gera o player incremental LZ4. Os modos reais `citadel-crown` e `citadel-district` isolam os novos modelos no contexto do cenário; `review_citadel_districts.py` constrói as pranchas e relatório a partir de capturas verificadas.

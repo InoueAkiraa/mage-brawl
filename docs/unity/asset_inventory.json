@@ -2424,18 +2424,28 @@
     },
     {
       "source": "tools/unity_pipeline/hero_observatory.py",
-      "source_sha256": "f87761aaa3a4cfde569fa12f0d12dfec9ee2fe36a2c175f2caa7d3324d39a9b8",
+      "source_sha256": "800a525056ca9b9599e1e74511f3abafa1377d1b270a2ec385b8fe55659904b6",
       "output": "Models/hero_observatory.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original concept-led hero architecture; Blender geometry",
       "concept_sha256": "e5a71e63ac7375a3efa8d326e56e535df4103d0979278c20d7c025e2121e1fe1",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        },
+        {
+          "source": "tools/unity_pipeline/convert_models.py",
+          "sha256": "d783f2e0eb27803591e0c0cd0302cdd860e5d8164918695f40a17318970f32b3"
+        }
+      ],
       "groups": [
         "RuinBase",
         "DamageLower",
         "DamageMiddle",
         "DamageTop"
       ],
-      "triangles": 30932,
+      "triangles": 33596,
       "uv": true,
       "normals_finite": true,
       "degenerate_triangles": 0,
@@ -2456,19 +2466,30 @@
     },
     {
       "source": "tools/unity_pipeline/hero_observatory.py",
-      "source_sha256": "f87761aaa3a4cfde569fa12f0d12dfec9ee2fe36a2c175f2caa7d3324d39a9b8",
+      "source_sha256": "800a525056ca9b9599e1e74511f3abafa1377d1b270a2ec385b8fe55659904b6",
       "output": "Models/hero_orrery.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original concept-led hero architecture; Blender geometry",
       "concept_sha256": "e5a71e63ac7375a3efa8d326e56e535df4103d0979278c20d7c025e2121e1fe1",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        },
+        {
+          "source": "tools/unity_pipeline/convert_models.py",
+          "sha256": "d783f2e0eb27803591e0c0cd0302cdd860e5d8164918695f40a17318970f32b3"
+        }
+      ],
       "groups": [
         "AstralCrown"
       ],
-      "triangles": 7012,
+      "triangles": 8516,
       "uv": true,
       "normals_finite": true,
       "degenerate_triangles": 0,
       "materials": [
+        "Amber",
         "AstralCrystal",
         "Bronze",
         "Patina"
@@ -2477,11 +2498,25 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "43eb860da49700ed004890881366e9b8d0cfece3eb174f3bee7efe476273bd35",
+      "source_sha256": "5a44302921803cbba9d881d8a21ad619bf4c0eab457bf34dc6cab8a1cd980665",
       "output": "Models/hero_column.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
       "concept_sha256": "4e31c4f0ea11e812dd56469f556b7eed13a7221470335909ef1143bb71ed2a9b",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        },
+        {
+          "source": "tools/unity_pipeline/convert_models.py",
+          "sha256": "d783f2e0eb27803591e0c0cd0302cdd860e5d8164918695f40a17318970f32b3"
+        },
+        {
+          "source": "tools/unity_pipeline/hero_observatory.py",
+          "sha256": "800a525056ca9b9599e1e74511f3abafa1377d1b270a2ec385b8fe55659904b6"
+        }
+      ],
       "groups": [
         "RuinBase",
         "DamageLower",
@@ -2504,11 +2539,25 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "43eb860da49700ed004890881366e9b8d0cfece3eb174f3bee7efe476273bd35",
+      "source_sha256": "5a44302921803cbba9d881d8a21ad619bf4c0eab457bf34dc6cab8a1cd980665",
       "output": "Models/hero_buttress.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
       "concept_sha256": "4e31c4f0ea11e812dd56469f556b7eed13a7221470335909ef1143bb71ed2a9b",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        },
+        {
+          "source": "tools/unity_pipeline/convert_models.py",
+          "sha256": "d783f2e0eb27803591e0c0cd0302cdd860e5d8164918695f40a17318970f32b3"
+        },
+        {
+          "source": "tools/unity_pipeline/hero_observatory.py",
+          "sha256": "800a525056ca9b9599e1e74511f3abafa1377d1b270a2ec385b8fe55659904b6"
+        }
+      ],
       "groups": [
         "RuinBase",
         "DamageLower",
@@ -2535,11 +2584,25 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "43eb860da49700ed004890881366e9b8d0cfece3eb174f3bee7efe476273bd35",
+      "source_sha256": "5a44302921803cbba9d881d8a21ad619bf4c0eab457bf34dc6cab8a1cd980665",
       "output": "Models/hero_guardian_astrolabe.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
       "concept_sha256": "4e31c4f0ea11e812dd56469f556b7eed13a7221470335909ef1143bb71ed2a9b",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        },
+        {
+          "source": "tools/unity_pipeline/convert_models.py",
+          "sha256": "d783f2e0eb27803591e0c0cd0302cdd860e5d8164918695f40a17318970f32b3"
+        },
+        {
+          "source": "tools/unity_pipeline/hero_observatory.py",
+          "sha256": "800a525056ca9b9599e1e74511f3abafa1377d1b270a2ec385b8fe55659904b6"
+        }
+      ],
       "groups": [
         "RuinBase",
         "DamageLower",
@@ -2563,11 +2626,25 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "43eb860da49700ed004890881366e9b8d0cfece3eb174f3bee7efe476273bd35",
+      "source_sha256": "5a44302921803cbba9d881d8a21ad619bf4c0eab457bf34dc6cab8a1cd980665",
       "output": "Models/hero_guardian_crystal.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
       "concept_sha256": "4e31c4f0ea11e812dd56469f556b7eed13a7221470335909ef1143bb71ed2a9b",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        },
+        {
+          "source": "tools/unity_pipeline/convert_models.py",
+          "sha256": "d783f2e0eb27803591e0c0cd0302cdd860e5d8164918695f40a17318970f32b3"
+        },
+        {
+          "source": "tools/unity_pipeline/hero_observatory.py",
+          "sha256": "800a525056ca9b9599e1e74511f3abafa1377d1b270a2ec385b8fe55659904b6"
+        }
+      ],
       "groups": [
         "RuinBase",
         "DamageLower",
@@ -2591,11 +2668,25 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "43eb860da49700ed004890881366e9b8d0cfece3eb174f3bee7efe476273bd35",
+      "source_sha256": "5a44302921803cbba9d881d8a21ad619bf4c0eab457bf34dc6cab8a1cd980665",
       "output": "Models/citadel_cliff_strata.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
       "concept_sha256": "4e31c4f0ea11e812dd56469f556b7eed13a7221470335909ef1143bb71ed2a9b",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        },
+        {
+          "source": "tools/unity_pipeline/convert_models.py",
+          "sha256": "d783f2e0eb27803591e0c0cd0302cdd860e5d8164918695f40a17318970f32b3"
+        },
+        {
+          "source": "tools/unity_pipeline/hero_observatory.py",
+          "sha256": "800a525056ca9b9599e1e74511f3abafa1377d1b270a2ec385b8fe55659904b6"
+        }
+      ],
       "groups": [
         "Rock foundation and roots"
       ],
@@ -2613,11 +2704,25 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "43eb860da49700ed004890881366e9b8d0cfece3eb174f3bee7efe476273bd35",
+      "source_sha256": "5a44302921803cbba9d881d8a21ad619bf4c0eab457bf34dc6cab8a1cd980665",
       "output": "Models/citadel_cliff_glyph.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
       "concept_sha256": "4e31c4f0ea11e812dd56469f556b7eed13a7221470335909ef1143bb71ed2a9b",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        },
+        {
+          "source": "tools/unity_pipeline/convert_models.py",
+          "sha256": "d783f2e0eb27803591e0c0cd0302cdd860e5d8164918695f40a17318970f32b3"
+        },
+        {
+          "source": "tools/unity_pipeline/hero_observatory.py",
+          "sha256": "800a525056ca9b9599e1e74511f3abafa1377d1b270a2ec385b8fe55659904b6"
+        }
+      ],
       "groups": [
         "Rock foundation and roots"
       ],
@@ -2636,15 +2741,29 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "43eb860da49700ed004890881366e9b8d0cfece3eb174f3bee7efe476273bd35",
+      "source_sha256": "5a44302921803cbba9d881d8a21ad619bf4c0eab457bf34dc6cab8a1cd980665",
       "output": "Models/citadel_far_monument_1.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
       "concept_sha256": "4e31c4f0ea11e812dd56469f556b7eed13a7221470335909ef1143bb71ed2a9b",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        },
+        {
+          "source": "tools/unity_pipeline/convert_models.py",
+          "sha256": "d783f2e0eb27803591e0c0cd0302cdd860e5d8164918695f40a17318970f32b3"
+        },
+        {
+          "source": "tools/unity_pipeline/hero_observatory.py",
+          "sha256": "800a525056ca9b9599e1e74511f3abafa1377d1b270a2ec385b8fe55659904b6"
+        }
+      ],
       "groups": [
         "Rock and distant architecture"
       ],
-      "triangles": 3954,
+      "triangles": 5850,
       "uv": true,
       "normals_finite": true,
       "degenerate_triangles": 0,
@@ -2654,6 +2773,7 @@
         "CitadelAshlar",
         "CitadelRecess",
         "CitadelTrim",
+        "LibraryRockSurface",
         "Patina",
         "Slate",
         "Wood"
@@ -2662,24 +2782,37 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "43eb860da49700ed004890881366e9b8d0cfece3eb174f3bee7efe476273bd35",
+      "source_sha256": "5a44302921803cbba9d881d8a21ad619bf4c0eab457bf34dc6cab8a1cd980665",
       "output": "Models/citadel_far_monument_2.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
       "concept_sha256": "4e31c4f0ea11e812dd56469f556b7eed13a7221470335909ef1143bb71ed2a9b",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        },
+        {
+          "source": "tools/unity_pipeline/convert_models.py",
+          "sha256": "d783f2e0eb27803591e0c0cd0302cdd860e5d8164918695f40a17318970f32b3"
+        },
+        {
+          "source": "tools/unity_pipeline/hero_observatory.py",
+          "sha256": "800a525056ca9b9599e1e74511f3abafa1377d1b270a2ec385b8fe55659904b6"
+        }
+      ],
       "groups": [
         "Rock and distant architecture"
       ],
-      "triangles": 3568,
+      "triangles": 4760,
       "uv": true,
       "normals_finite": true,
       "degenerate_triangles": 0,
       "materials": [
-        "AstralCrystal",
-        "Bronze",
         "CitadelAshlar",
         "CitadelRecess",
         "CitadelTrim",
+        "LibraryRockSurface",
         "Slate",
         "Wood"
       ],
@@ -2687,25 +2820,38 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "43eb860da49700ed004890881366e9b8d0cfece3eb174f3bee7efe476273bd35",
+      "source_sha256": "5a44302921803cbba9d881d8a21ad619bf4c0eab457bf34dc6cab8a1cd980665",
       "output": "Models/citadel_far_monument_3.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
       "concept_sha256": "4e31c4f0ea11e812dd56469f556b7eed13a7221470335909ef1143bb71ed2a9b",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        },
+        {
+          "source": "tools/unity_pipeline/convert_models.py",
+          "sha256": "d783f2e0eb27803591e0c0cd0302cdd860e5d8164918695f40a17318970f32b3"
+        },
+        {
+          "source": "tools/unity_pipeline/hero_observatory.py",
+          "sha256": "800a525056ca9b9599e1e74511f3abafa1377d1b270a2ec385b8fe55659904b6"
+        }
+      ],
       "groups": [
         "Rock and distant architecture"
       ],
-      "triangles": 4098,
+      "triangles": 6700,
       "uv": true,
       "normals_finite": true,
       "degenerate_triangles": 0,
       "materials": [
         "AstralCrystal",
-        "Bronze",
         "CitadelAshlar",
         "CitadelRecess",
         "CitadelTrim",
-        "Patina",
+        "LibraryRockSurface",
         "Slate",
         "Wood"
       ],

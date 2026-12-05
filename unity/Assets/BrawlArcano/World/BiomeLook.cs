@@ -51,8 +51,8 @@ namespace BrawlArcano.World {
                     C(.44f,.38f,.52f),C(.76f,.79f,1),new Vector4(.021f,.24f,.15f,.38f),.55f,105,C(.95f,.90f,1),.42f,6,.24f,.2f);
             default:
                 // Ancient observatory: sunset key, blue-violet ambient fill.
-                return new BiomeLook("island",C(1,.77f,.49f),2.65f,A(31,-29),C(.65f,.77f,1),.64f,A(30,219),
-                    C(.55f,.55f,.67f),C(.43f,.40f,.51f),C(.32f,.27f,.36f),C(.55f,.43f,.58f),.0056f,
+                return new BiomeLook("island",C(1,.77f,.49f),2.65f,A(31,-29),C(.72f,.81f,1),.82f,A(30,219),
+                    C(.58f,.58f,.70f),C(.46f,.43f,.54f),C(.34f,.30f,.39f),C(.55f,.43f,.58f),.0067f,
                     C(.58f,.45f,.58f),C(1,.76f,.52f),new Vector4(.013f,.18f,-.3f,.30f),.65f,18,C(.98f,.91f,1),.61f,7,.12f,2);
             }
         }

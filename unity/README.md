@@ -90,3 +90,8 @@ python tools/unity_pipeline/dev.py profile --arena island --arena forest --arena
 ```
 
 [Dados de performance, capturas e critérios de validação](../docs/unity/PERFORMANCE.md) · [Cache incremental e automação](../docs/unity/AI_PIPELINE.md#iteração-incremental-e-perfil-nativo)
+
+
+### Cidadela — coroa e cidade exterior
+
+[Produção dos modelos, preservação física e comparações nativas com a concept](../docs/unity/CITADEL_DISTRICTS.md) · [Revisão de perto da coroa](../docs/unity/media/citadel-districts-citadel-crown.webp). Os dez distritos distantes têm três massas/arquiteturas distintas; as galerias exteriores pertencem aos seus setores destrutíveis. O acabamento artístico e o orçamento dos três perfis continuam ativos.

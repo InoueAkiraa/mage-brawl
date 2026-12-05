@@ -11,7 +11,19 @@ namespace BrawlArcano.World {
         MaterialPropertyBlock block;
         public static void Configure(Transform instrument,ArtCatalog art){
             instrument.gameObject.AddComponent<CrownAmbience>();
-            var root=new GameObject("Astral motes");root.transform.SetParent(instrument,false);root.transform.localPosition=Vector3.up*1.7f;
+            // A single, non-shadow casting local light belongs to the mineral
+            // and disappears with its actual damage-stage instrument.
+            var refracted=new GameObject("Crystal refracted light");
+            refracted.transform.SetParent(instrument,false);refracted.transform.localPosition=Vector3.up*2.05f;
+            var light=refracted.AddComponent<Light>();light.type=LightType.Point;
+            light.color=new Color(.31f,.89f,.79f);light.range=5.4f;light.intensity=1.85f;light.shadows=LightShadows.None;
+            // Tiny amber lamps on the sculpted plinth motivate a warm
+            // secondary reflection in the alloy, without changing the map.
+            var amber=new GameObject("Plinth amber bounce");
+            amber.transform.SetParent(instrument,false);amber.transform.localPosition=new Vector3(0,.95f,1.0f);
+            var bounce=amber.AddComponent<Light>();bounce.type=LightType.Point;bounce.color=new Color(1,.64f,.27f);
+            bounce.range=4.8f;bounce.intensity=1.35f;bounce.shadows=LightShadows.None;
+            var root=new GameObject("Astral motes");root.transform.SetParent(instrument,false);root.transform.localPosition=Vector3.up*2.0f;
             var p=root.AddComponent<ParticleSystem>();p.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
             var main=p.main;main.loop=true;main.playOnAwake=true;main.startLifetime=new ParticleSystem.MinMaxCurve(2.2f,3.8f);
             main.startSpeed=new ParticleSystem.MinMaxCurve(.12f,.42f);main.startSize=new ParticleSystem.MinMaxCurve(.034f,.085f);
@@ -37,7 +49,12 @@ namespace BrawlArcano.World {
             foreach(var slot in emissive){
                 if(!slot.renderer)continue;
                 slot.renderer.GetPropertyBlock(block,slot.index);
-                block.SetColor("_EmissionColor",new Color(.13f,.72f,.92f,1)*glow*(slot.astral?.075f:1f));slot.renderer.SetPropertyBlock(block,slot.index);
+                if(slot.astral){
+                    block.SetColor("_BaseColor",new Color(.24f,.91f,.83f,1));
+                    block.SetFloat("_InnerGlow",.96f);
+                    block.SetFloat("_ArcaneRadiance",.53f);
+                }
+                block.SetColor("_EmissionColor",new Color(.13f,.72f,.92f,1)*glow*(slot.astral?.13f:1f));slot.renderer.SetPropertyBlock(block,slot.index);
             }
         }
         void OnDisable(){foreach(var slot in emissive)if(slot.renderer)slot.renderer.SetPropertyBlock(null,slot.index);}

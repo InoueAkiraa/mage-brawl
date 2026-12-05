@@ -425,8 +425,9 @@ namespace BrawlArcano.Gameplay {
             if(volcanoReview&&s.ArenaId!="volcano"){Debug.LogError("Volcano review requires --arena=volcano");Application.Quit(6);yield break;}
             bool glacierReview=mode.StartsWith("glacier-",StringComparison.Ordinal);
             if(glacierReview&&s.ArenaId!="glacier"){Debug.LogError("Glacier review requires --arena=glacier");Application.Quit(6);yield break;}
-            if((composition||mode=="edge"||mode=="edge-glyph")&&s.ArenaId!="island"){Debug.LogError("Citadel composition review requires --arena=island");Application.Quit(6);yield break;}
-            bool arenaMode=mode=="overview"||mode=="destruction"||mode=="edge"||mode=="edge-glyph"||mode=="glacier-edge"||mode=="glacier-break"||mode=="glacier-dais"||mode=="glacier-alpine"||mode=="glacier-snow"||mode=="volcano-edge"||mode=="volcano-break"||mode=="volcano-lava"||mode=="volcano-eruption"||mode=="forest-break"||mode=="sky-edge"||mode=="sky-break"||mode=="sky-clouds"||mode=="sky-clouds-clear"||mode=="sky-horizon"||mode=="sky-winch"||mode=="sky-winch-break"||mode=="sky-approach"||mode=="traps-break"||mode=="traps-ground"||mode=="traps-edge";
+            bool citadelArt=mode=="citadel-crown"||mode=="citadel-district";
+            if((composition||citadelArt||mode=="edge"||mode=="edge-glyph")&&s.ArenaId!="island"){Debug.LogError("Citadel composition review requires --arena=island");Application.Quit(6);yield break;}
+            bool arenaMode=citadelArt||mode=="overview"||mode=="destruction"||mode=="edge"||mode=="edge-glyph"||mode=="glacier-edge"||mode=="glacier-break"||mode=="glacier-dais"||mode=="glacier-alpine"||mode=="glacier-snow"||mode=="volcano-edge"||mode=="volcano-break"||mode=="volcano-lava"||mode=="volcano-eruption"||mode=="forest-break"||mode=="sky-edge"||mode=="sky-break"||mode=="sky-clouds"||mode=="sky-clouds-clear"||mode=="sky-horizon"||mode=="sky-winch"||mode=="sky-winch-break"||mode=="sky-approach"||mode=="traps-break"||mode=="traps-ground"||mode=="traps-edge";
             if(mode=="combat"||mode=="reference"||composition||glacierReview||volcanoReview||forestReview||skyReview||sanctuaryReview||impactMode||mode=="destruction"||mode=="edge"||mode=="edge-glyph"){
                 s.ReviewControlled=true;s.Begin(s.catalog.presets[0].spells,s.catalog.presets[0].ultimate);
                 s.cameraRig.LookAt(new Vector3(0,1.9f,0));
@@ -508,6 +509,22 @@ namespace BrawlArcano.Gameplay {
                 s.enabled=false;s.hud.gameObject.SetActive(false);s.cameraRig.ClearActor();
                 s.cameraRig.transform.position=s.ArenaId=="island"?new Vector3(31,26,32):new Vector3(s.Arena.Spec.radius*1.16f,s.Arena.Spec.radius*1.15f,s.Arena.Spec.radius*1.2f);
                 s.cameraRig.transform.LookAt(new Vector3(0,-.5f,0));
+                if(mode=="citadel-crown"){
+                    var tower=s.Arena.structures.Single(t=>t.spec.kind=="tower");
+                    var target=tower.instrument.position+Vector3.up*2.08f;
+                    s.cameraRig.transform.position=target+new Vector3(6.6f,1.4f,6.6f);
+                    s.cameraRig.transform.LookAt(target);
+                }
+                if(mode=="citadel-district"){
+                    var district=s.Arena.GetComponentsInChildren<Transform>(true)
+                        .Where(t=>t.name.StartsWith("Distant monumental island")&&t.GetComponentsInChildren<Transform>(true).Any(x=>x.name.Contains("citadel_far_monument_2")))
+                        .OrderBy(t=>t.position.sqrMagnitude).First();
+                    var bounds=district.GetComponentsInChildren<Renderer>(true).First().bounds;
+                    foreach(var renderer in district.GetComponentsInChildren<Renderer>(true))bounds.Encapsulate(renderer.bounds);
+                    var inward=-new Vector3(bounds.center.x,0,bounds.center.z).normalized;
+                    s.cameraRig.transform.position=bounds.center+inward*(bounds.size.magnitude*1.05f)+Vector3.up*5f;
+                    s.cameraRig.transform.LookAt(bounds.center+Vector3.up*.5f);
+                }
                 if(mode=="edge"){
                     s.cameraRig.transform.position=new Vector3(43,5.1f,22);
                     s.cameraRig.transform.LookAt(new Vector3(25,-1.3f,10));

@@ -3,6 +3,9 @@ Shader "BrawlArcano/AstralGem" {
   _BaseColor("Mineral hue",Color)=(.24,.83,.77,1)
   _EmissionColor("Hit pulse",Color)=(0,0,0,0)
   _InnerGlow("Inclusion luminosity",Range(0,1))=.32
+  // Reserved for the monumental powered observatory crown. Other mineral
+  // assets keep their original optical response by default.
+  _ArcaneRadiance("Powered mineral radiance",Range(0,1))=0
   [HideInInspector]_Cull("Cull",Float)=2
   [HideInInspector]_Cutoff("Cutoff",Float)=.5
  }
@@ -19,7 +22,7 @@ Shader "BrawlArcano/AstralGem" {
    #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
    #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
    CBUFFER_START(UnityPerMaterial)
-    half4 _BaseColor,_EmissionColor;float _InnerGlow;
+    half4 _BaseColor,_EmissionColor;float _InnerGlow,_ArcaneRadiance;
    CBUFFER_END
    struct A{float4 pos:POSITION;float3 normal:NORMAL;float2 uv:TEXCOORD0;};
    struct V{float4 pos:SV_POSITION;float3 world:TEXCOORD0;half3 normal:TEXCOORD1;float3 local:TEXCOORD2;half fog:TEXCOORD3;};
@@ -57,7 +60,7 @@ Shader "BrawlArcano/AstralGem" {
     half3 rgb=lerp(body,lit,saturate(core*.65+fine*.56));
     half3 env=max(half3(.11,.13,.15),SampleSH(n));
     rgb*=env*.53+sun.color*(.42+nd*.48)*(.55+.45*sun.shadowAttenuation);
-    rgb+=hue*(fine*.26+pow(core,1.45)*_InnerGlow*.86);
+    rgb+=hue*(fine*.26+pow(core,1.45)*_InnerGlow*.86+_ArcaneRadiance*(.31+.69*core));
     rgb=lerp(rgb,half3(.52,.67,.78)*(.46+.54*nd)+hue*.28,saturate(fres*.50+spec*.92));
     rgb+=spec*half3(.78,.92,1.0)+_EmissionColor.rgb*(.23+.30*core);
     return half4(MixFog(rgb,i.fog),1);

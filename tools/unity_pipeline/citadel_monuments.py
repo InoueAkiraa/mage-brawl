@@ -215,63 +215,148 @@ def guardian(variant):
     append_part(top,wizard_hat_tip(),xf@Matrix.Translation(Vector((0,0,.49))),matmap)
     return gs
 
-def island(variant):
-    rng=random.Random(258+variant*93);m=Mesh("Distant monumental island")
-    n=31;rr=6.5+variant*1.3
-    # Three-dimensional cliff profile: broad cap, fractured stratum,
-    # tapering irregular hanging rock; closed, not a flat billboard.
-    angular=[rng.uniform(.82,1.15) for _ in range(n)]
-    rings=[]
-    for j,(z,r) in enumerate([(-13.1,.58),(-11.2,1.64),(-8.5,3.15),(-5.8,4.68),(-2.5,6.0),(-.6,rr*.97),(0,rr)]):
+def terrain_mass(m,rng,profile,n=28):
+    """Closed, faulted strata. Each level has independent horizontal
+    extent and center, so the result is a fractured piece of terrain,
+    rather than a radial cone with a castle stuck on its top."""
+    shape=[rng.uniform(.86,1.13) for _ in range(n)]
+    phase=rng.uniform(-.22,.22);rings=[]
+    for j,(z,rx,ry,cx,cy) in enumerate(profile):
         row=[]
         for k in range(n):
-            a=k*tau/n
-            radius=min(rr,r)*angular[k]*(1+.045*sin(k*1.7+j*.5))
-            row.append((cos(a)*radius,sin(a)*radius*.76,z+rng.uniform(-.40,.36)*(j!=6)))
+            a=k*tau/n+phase;h=shape[k]*(1+.065*sin(k*1.48+j*.51))
+            wobble=0 if j==len(profile)-1 else rng.uniform(-.30,.30)
+            row.append((cx+cos(a)*rx*h,cy+sin(a)*ry*h,z+wobble))
         rings.append(row)
-    start=len(m.f);m.rows(rings,"Slate")
-    for i in range(start,len(m.f)-2):
-        layer=(i-start)//n
-        m.m[i]="CitadelRecess" if layer>=4 else "Slate"
-    # Angular hanging buttresses and splintered strata interrupt the core
-    # silhouette: separate masses grow out of the rock, rather than a single cone.
-    for k in range(9):
-        a=(k+.24)*tau/9;d=rr*rng.uniform(.37,.68);x,y,_=radial(d,a,0,0);y*=.76
-        width=rng.uniform(.8,1.65);depth=rng.uniform(4.6,10.8)
-        m.profile((x,y,0),[(-depth,.07),(-depth*.78,width*.36),(-depth*.48,width*.81),(-2.3,width),(-.8,width*.82)],"Slate" if k%3 else "CitadelRecess",7,a,ridge=.18)
-    # Stone cap, paved terrace and rubble parapet. Different silhouettes
-    # alternate ruined towers, colonnades and orphaned arch.
-    m.profile((0,0,0),[(0,rr*.84),(.18,rr*.86),(.40,rr*.82)],"CitadelAshlar",20,ell=(1,.76),ridge=.055)
-    for k in range(18):
-        a=k*tau/18;pos=radial(rr*.72,a,0,.65)
-        if (k+variant)%4==1:continue
-        m.block((pos[0],pos[1]*.74,pos[2]),(rng.uniform(.78,1.50),.51,.70),rng.choice(ASH),.07,angle=a+pi/2)
-    for k in range(8):
-        a=k*tau/8+.17;x,y,_=radial(rr*.66,a,0,0)
-        if (k+2*variant)%5==2:continue
-        h=rng.uniform(2.5,5.5)
-        m.profile((x,y*.70,0),[(.42,.54),(.68,.62),(.91,.47),(h-.45,.39),(h-.32,.52),(h,.60)],"CitadelAshlar",8,pi/8)
-        m.profile((x,y*.70,0),[(h-.30,.57),(h-.19,.61)],"Bronze",8)
-        if k%3==0:m.gem((x,y*.70,h),.13,.37,"AstralCrystal",n=4)
-    if variant==0 or variant==2:
-        x=-.55 if variant==0 else rr*.23;d=1.45;h=5.6 if variant==0 else 4.6
-        for z,w,th,mat in [(.65,3.1,.45,"CitadelRecess"),(1.16,2.73,.30,"CitadelTrim"),(2.5,2.42,2.4,"CitadelAshlar"),(h-.46,2.9,.67,"CitadelTrim")]:
-            m.block((x,.4,z),(w,2.28,th),mat,.11)
-        m.profile((x,.4,0),[(h-.1,1.37),(h+.12,1.45),(h+.50,.99),(h+.88,.50),(h+1.1,.10)],"Patina",12)
-        m.circle((x,.4,h+1.60),1.10,.075,"Bronze",(0,1,.22),28)
-        m.gem((x,.4,h+.96),.26,1.1,"AstralCrystal",n=5)
+    start=len(m.f);m.rows(rings,"LibraryRockSurface")
+    for j in range(len(rings)-1):
+        for k in range(n):
+            # Two mineral beds and interspersed fracture faces, no stripes
+            # painted in screen space. The narrow ledges have real thickness.
+            m.m[start+j*n+k]="Slate" if j in (0,2) or (j+k)%8==0 else "LibraryRockSurface"
+
+def hanging_stratum(m,rng,x,y,w,d,depth,slant):
+    # Irregular vertical fracture slab, offset at its bottom. Some are broad
+    # enough to interrupt the underside silhouette; none have zero-area tips.
+    n=9;phase=rng.uniform(0,tau);rnd=[rng.uniform(.73,1.20) for _ in range(n)]
+    rings=[]
+    for z,scale,dx in [(-depth,.075,slant),(-depth*.84,.40,slant*.83),(-depth*.54,.68,slant*.56),
+                       (-2.4,1.0,0),(-.55,.86,0)]:
+        rings.append([(x+dx+cos(phase+tau*k/n)*w*scale*rnd[k],
+                       y+sin(phase+tau*k/n)*d*scale*rnd[k],z+rng.uniform(-.13,.13)) for k in range(n)])
+    m.rows(rings,"LibraryRockSurface" if rng.random()>.3 else "Slate")
+
+def ruined_pier(m,x,y,h,width=.55):
+    m.profile((x,y,0),[(.36,width*1.18),(.56,width*1.23),(.78,width*.92),
+        (.98,width*.80),(h-.46,width*.70),(h-.34,width*1.05),(h-.14,width*1.08),(h,width*.94)],
+        "CitadelAshlar",8,pi/8)
+    m.profile((x,y,0),[(h-.36,width*1.06),(h-.25,width*1.08)],"CitadelTrim",8,pi/8)
+
+def distant_arch(m,cx,y,spring,inner,thick,depth=.76,broken=False):
+    for k in range(13):
+        if broken and k in (5,6,7,8):continue
+        a0=k*pi/13+.012;a1=(k+1)*pi/13-.012;outer=inner+thick+(.08 if k==6 else 0)
+        pts=[(cx+cos(a0)*inner,spring+sin(a0)*inner),
+             (cx+cos(a0)*outer,spring+sin(a0)*outer),
+             (cx+cos(a1)*outer,spring+sin(a1)*outer),
+             (cx+cos(a1)*inner,spring+sin(a1)*inner)]
+        # Negative Y-facing carved voussoirs; the masonry has volume.
+        panel_prism(m,-pi/2,-y+depth*.5,pts,depth,"CitadelTrim" if k in (0,6,12) else "CitadelAshlar")
+
+def ruin_tower(m,rng,x,y,r,h):
+    m.profile((x,y,0),[(.32,r*1.16),(.58,r*1.23),(.78,r*1.02),(.98,r*.97),
+        (h-.64,r*.89),(h-.48,r*1.04),(h-.28,r*1.10),(h,r*.98)],"CitadelAshlar",12,pi/12)
+    m.profile((x,y,0),[(.57,r*1.22),(.69,r*1.16)],"CitadelTrim",12,pi/12)
+    m.profile((x,y,0),[(h-.46,r*1.07),(h-.28,r*1.12)],"CitadelTrim",12,pi/12)
+    for i in range(6):
+        a=tau*i/6;px=x+cos(a)*r*.87;py=y+sin(a)*r*.87
+        if rng.random()<.24:continue
+        m.block((px,py,h+.20),(.46,.47,.45),"CitadelTrim",.06,angle=a+pi/2)
+    # Recessed-looking mineral panels at the four principal faces.
+    for i in range(4):
+        a=pi*.5*i;px=x+cos(a)*r*.94;py=y+sin(a)*r*.94
+        m.block((px,py,h*.55),(.60,.11,h*.42),"CitadelRecess",.04,angle=a+pi/2)
+        m.block((px+cos(a)*.07,py+sin(a)*.07,h*.79),(.76,.20,.22),"CitadelTrim",.03,angle=a+pi/2)
+
+def island(variant):
+    rng=random.Random(258+variant*93);m=Mesh("Distant district • ruin and faulted terrain")
+    # Concept silhouettes: a broad observatory district, a fractured
+    # aqueduct shelf and a ruined bastion. Distinct profiles deliberately
+    # avoid the same downward-pointing cone.
+    if variant==0:
+        rx,ry=7.3,5.0
+        profile=[(-10.4,1.15,.77,-2.25,.33),(-8.1,2.4,1.75,-1.55,.24),(-6.6,4.4,3.1,-.85,.15),
+                 (-5.8,5.0,3.7,-.56,.08),(-3.4,6.1,4.4,-.40,0),(-2.85,7.1,4.8,-.20,0),
+                 (-1.55,7.0,4.73,0,0),(-.55,7.45,5.15,0,0),(0,rx,ry,0,0)]
+    elif variant==1:
+        rx,ry=10.05,4.25
+        profile=[(-7.95,1.45,.72,3.4,-.5),(-6.5,3.8,1.55,2.25,-.15),(-5.8,6.3,2.45,1.3,0),
+                 (-4.15,8.15,3.0,.44,0),(-3.6,8.9,3.55,.15,0),(-2.1,9.38,3.78,0,0),
+                 (-1.55,10.05,4.14,0,0),(-.48,10.2,4.33,0,0),(0,rx,ry,0,0)]
     else:
-        # Open vault: original geometry on a distant ruin, never a gameplay passage.
-        for x in (-2.60,2.60):
-            m.profile((x,-.3,0),[(.42,.66),(.70,.79),(.95,.62),(3.51,.55),(3.78,.78),(4,.76)],"CitadelTrim",10)
-        for k in range(13):
-            a0=k*pi/13+.015;a1=(k+1)*pi/13-.015
-            pts=[(cos(a0)*2.6,3.65+sin(a0)*2.6),(cos(a0)*3.2,3.65+sin(a0)*3.2),(cos(a1)*3.2,3.65+sin(a1)*3.2),(cos(a1)*2.6,3.65+sin(a1)*2.6)]
-            panel_prism(m,-pi/2,.92,pts,1.24,"CitadelAshlar")
-    for i in range(9):
-        a=i*tau/9+.13;x,y,_=radial(rr*.74,a,0,0)
-        h=rng.uniform(2.2,5.4)
-        m.tube([(x,y*.72,-.15),(x*.94,y*.69,-1.6),(x*.77,y*.55,-h*.80),(x*.59,y*.38,-h)],[.22,.16,.075,.025],"Wood",7)
+        rx,ry=6.85,5.75
+        profile=[(-12.0,1.25,.95,1.9,1.55),(-9.2,2.6,2.05,1.30,1.05),(-8.3,3.4,3.38,1.0,.7),
+                 (-6.0,4.45,4.2,.68,.48),(-4.9,5.8,4.5,.3,.16),(-2.65,6.5,5.0,.1,.1),
+                 (-1.6,6.7,5.4,0,0),(-.52,7.1,5.86,0,0),(0,rx,ry,0,0)]
+    terrain_mass(m,rng,profile)
+    # A shattered mass of sedimentary projections, not repeated round peaks.
+    for k in range(12):
+        a=(k+.20)*tau/12;rad=rng.uniform(.54,.82)
+        x=cos(a)*rx*rad;y=sin(a)*ry*rad
+        depth=rng.uniform(5.2,10.8) if variant!=1 else rng.uniform(4.2,8.8)
+        if k in (2+variant,7):depth+=1.55
+        hanging_stratum(m,rng,x,y,rng.uniform(.92,1.95),rng.uniform(.55,1.32),depth,rng.uniform(-1.4,1.2))
+    # The old city rests on a true masonry shelf, with a weathered retaining
+    # course, missing parapet blocks, and localized roots.
+    m.profile((0,0,0),[(0,rx*.85),(.15,rx*.88),(.36,rx*.86)],"CitadelAshlar",28,ell=(1,ry/rx),ridge=.04)
+    for k in range(20):
+        a=k*tau/20;pos=(cos(a)*rx*.77,sin(a)*ry*.77,.57)
+        if (k+variant)%5==1:continue
+        m.block(pos,(rng.uniform(.70,1.28),.62,rng.uniform(.36,.70)),rng.choice(ASH),.061,angle=a+pi/2)
+        if k%4==0:
+            x,y,z=pos
+            m.block((x*.99,y*.99,-.42),(.72,.82,1.24),"CitadelRecess",.075,angle=a+pi/2)
+    if variant==0:
+        # Circular astronomical district with two lower ruined galleries
+        # flanking its small surviving tower.
+        ruin_tower(m,rng,-.65,.35,1.60,5.05)
+        m.profile((-.65,.35,0),[(5.06,1.43),(5.28,1.58),(5.54,1.20),(5.92,.62),(6.02,.24)],"Patina",16)
+        m.circle((-.65,.35,6.46),.96,.087,"Bronze",(0,1,.19),24)
+        m.gem((-.65,.35,5.87),.25,1.00,"AstralCrystal",n=5)
+        for sign in (-1,1):
+            for x in (sign*2.65,sign*4.90):ruined_pier(m,x,-1.70,3.0,.44)
+            distant_arch(m,sign*3.77,-1.70,2.70,1.10,.34,.67,broken=sign==1)
+            m.block((sign*3.77,1.91,.68),(2.30,1.24,.60),"CitadelRecess",.075)
+    elif variant==1:
+        # A long, irregular aqueduct fragment with two intact bays and a
+        # missing center of a third, on the surviving stone retaining shelf.
+        for x in (-6.4,-2.1,2.2,6.5):
+            ruined_pier(m,x,-.35,3.85,.62)
+        for j,cx in enumerate((-4.25,.05,4.35)):
+            distant_arch(m,cx,-.35,3.57,1.86,.43,.86,broken=j==2)
+        for x in (-4.25,.05):
+            m.block((x,-.35,6.00),(4.0,.96,.39),"CitadelTrim",.057)
+            m.block((x,-.35,6.43),(3.85,.66,.45),"CitadelRecess",.065)
+        for x in (-7.35,7.62):
+            m.block((x,1.15,1.15),(1.18,1.3,1.8),"CitadelAshlar",.08)
+        # Paved channels terminate abruptly at the fractured edge.
+        m.block((0,1.80,.48),(14.9,1.48,.35),"CitadelTrim",.047)
+    else:
+        # Bastion silhouette: stepped curtain wall, open gate and one
+        # higher surviving turret. The broken outer wall reveals its core.
+        ruin_tower(m,rng,-3.75,1.1,1.26,5.85)
+        ruin_tower(m,rng,3.6,1.4,1.12,3.56)
+        for x,h in [(-4.45,3.1),(-2.9,2.8),(-1.4,2.35),(1.4,2.5),(3.05,3.12),(4.75,2.15)]:
+            m.block((x,2.9,.48+h*.5),(1.53,1.09,h),"CitadelAshlar",.07)
+            m.block((x,2.9,.5+h),(1.57,1.19,.24),"CitadelTrim",.04)
+        for x in (-2.32,2.32):ruined_pier(m,x,-2.1,3.62,.57)
+        distant_arch(m,0,-2.1,3.28,2.0,.47,.97)
+        m.gem((0,-2.61,5.6),.17,.43,"AstralCrystal",n=4)
+    # Sparse, rock-embedded roots and small displaced masonry.
+    for i in range(8):
+        a=i*tau/8+.13;x=cos(a)*rx*.78;y=sin(a)*ry*.78;h=rng.uniform(2.1,4.65)
+        m.tube([(x,y,-.12),(x*.97,y*.95,-1.34),(x*.85,y*.79,-h*.72),(x*.64,y*.60,-h)],
+            [.19,.13,.065,.022],"Wood",7,False,False)
     return {"Rock and distant architecture":m}
 
 def cliff_strata(glyph=False):

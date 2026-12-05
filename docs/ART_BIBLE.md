@@ -56,3 +56,8 @@ A versão expandida organiza os 37 objetos jogáveis em observatório, anel de g
 
 ## Rituais e identidade das magias
 As três catástrofes de partida alteram temporariamente a atmosfera do mapa: tempestade meteórica, eclipse astral e inverno súbito. O perfil visual original é restaurado exatamente depois. Avisos geométricos sobre o chão indicam impactos reais na posição/radius sincronizados pelo servidor; clima, detritos e céu são apresentação, não hitboxes escondidas. Muralhas de gelo são exceção explícita: têm colisão e HP sincronizados. As 24 escolhas têm papel e contrajogo no grimório; nova geometria de projéteis, pulsos e som identifica as variantes sem poluir a mira. Consulte [COMBAT_DESIGN.md](COMBAT_DESIGN.md).
+
+
+### Refinamento Unity da cidade suspensa
+
+O observatório é o centro astronômico da Cidadela: bronze dourado de liga polida, pátina verde mineral, cristal turquesa facetado e pedra de cantaria aquecida. A radiância pertence à gema monumental e à sua estrutura de dano, não a uma emissão generalizada do cenário. A borda alterna arcos altos, galerias de lanceta, cortinas quebradas e fachadas; a cidade cenográfica externa alterna um distrito astronômico, uma ponte-aqueduto partida e um bastião. Geologia em camadas e falhas sustenta as ruínas e evita repetir a mesma forma cônica. As ilhas permanecem fora do alcance jogável; as galerias da borda acompanham os setores físicos. Detalhes de produção e revisão nativa em [CIDADELA — coroa e distritos](unity/CITADEL_DISTRICTS.md).
