@@ -6,11 +6,12 @@ namespace BrawlArcano.VFX {
     /// <summary>Visualizes the actual replicated/local combat status. Never writes
     /// damage or controls the status duration; small local cues avoid the first-person view.</summary>
     public sealed class ActorStatusVfx:MonoBehaviour {
-        ArcaneActor actor;ElementalArt visuals;ParticleSystem burn,wet,stun;
+        ArcaneActor actor;ElementalArt visuals;ParticleSystem burn,wet,stun,smoke;
         GameObject frost,shield;bool configured;
         public void Configure(ArcaneActor actor,ElementalArt visuals,Func<string,Material> material){
             this.actor=actor;this.visuals=visuals;
             burn=MakeParticles("Burning embers",material("fire"),new Color(1,.45f,.09f,.95f),actor.Local?.24f:.78f,.25f,.55f,actor.Local?9:29);
+            if(!actor.Local)smoke=MakeParticles("Burn smoke",visuals.SmokeMaterial,new Color(.24f,.17f,.16f,.54f),1.02f,.22f,.38f,14);
             wet=MakeParticles("Visible water droplets",material("water"),new Color(.48f,.84f,1,.75f),actor.Local?.23f:.68f,.09f,.20f,actor.Local?6:22);
             stun=MakeParticles("Electrical status sparks",material("thunder"),new Color(1,.86f,.28f,.82f),actor.Local?.20f:1.35f,.10f,.25f,actor.Local?5:21);
             var g=new GameObject("Frozen familiar presentation");g.transform.SetParent(transform,false);frost=g;
@@ -18,7 +19,7 @@ namespace BrawlArcano.VFX {
             if(!actor.Local){
                 for(int i=0;i<5;i++){
                     float a=i*Mathf.PI*2/5;var v=new Vector3(Mathf.Cos(a),0,Mathf.Sin(a));
-                    visuals.Solid(g.transform,"Ice at familiar ankles",visuals.Meshes.Shard,v*.49f,new Vector3(.44f,.50f+(i%2)*.27f,.44f),Quaternion.FromToRotation(Vector3.up,Vector3.up+v*.38f),"GlacialIce");
+                    visuals.Solid(g.transform,"Ice at familiar ankles",visuals.Meshes.Shard,v*.49f,new Vector3(.44f,.50f+(i%2)*.27f,.44f),Quaternion.FromToRotation(Vector3.up,Vector3.up+v*.38f),"ConjuredIce");
                 }
                 visuals.Surface(g.transform,"Thin frozen shell",visuals.Meshes.Dome,Vector3.up*.02f,new Vector3(.76f,1.86f,.76f),Quaternion.identity,5,new Color(.58f,.86f,1),0,.32f);
             }
@@ -48,7 +49,7 @@ namespace BrawlArcano.VFX {
         void LateUpdate(){
             if(!configured||!actor||actor.State==null)return;
             var s=actor.State;bool alive=s.Alive;
-            Switch(burn,alive&&s.Burn>0);Switch(wet,alive&&s.Wet>0);Switch(stun,alive&&s.Stun>0&&s.Frozen<=0);
+            Switch(burn,alive&&s.Burn>0);if(smoke)Switch(smoke,alive&&s.Burn>0);Switch(wet,alive&&s.Wet>0);Switch(stun,alive&&s.Stun>0&&s.Frozen<=0);
             bool icy=alive&&(s.Frozen>0||s.SlowKind=="ice"&&s.Slow>0);if(frost.activeSelf!=icy)frost.SetActive(icy);
             bool ward=alive&&s.Shield>0;if(shield.activeSelf!=ward)shield.SetActive(ward);
         }

@@ -9,7 +9,9 @@ namespace BrawlArcano.Gameplay {
     /// <summary>Desktop-player review harness. Never claims a headless rendering as a screenshot.</summary>
     public sealed class ReviewCapture:MonoBehaviour {
         [Serializable] sealed class Report{public string mode,arena,renderer,device;public int width,height,frames;public float medianMs,p90Ms,p99Ms;public string screenshot;public int rootStage=-1,winchStage=-1;public string rootTile;public bool cloudVolume;}
-        [Serializable] sealed class ElementReview{public string renderer;public string[] confirmed;public string[] screenshots;}
+        [Serializable] sealed class ElementReview{public string renderer;public string[] confirmed;public string[] screenshots;public SpellPhase[] phases;}
+        [Serializable] sealed class SpellPhase{public string id,flight,impact,aftermath;public int marks,vertices,draws,structureStage;public float flightVisibility;public bool accepted,confirmed;}
+
         [Serializable] sealed class TrapReview{public string arena,renderer,spell,trapId;public bool charged,neutralImpact;public string[] screenshots;}
         IEnumerator CaptureTrap(TrainingSession s,string path,string trapId){
             s.ReviewControlled=true;s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);s.hud.gameObject.SetActive(false);
@@ -90,23 +92,80 @@ namespace BrawlArcano.Gameplay {
             }
             s.cameraRig.transform.position=chosen;s.cameraRig.transform.LookAt(center);
         }
-        IEnumerator CaptureSpellbook(TrainingSession s,string path){
+        Vector3 ClearProjectileApproach(TrainingSession s,BrawlArcano.Data.SpellAsset spell,Vector3 target,Vector3 fallback){
+            // Find a real clear approach to the column, not an exhibition mesh
+            // or a shot frozen at its tiny first-person muzzle scale.
+            float best=-1;Vector3 result=fallback;
+            for(int k=0;k<24;k++){
+                var side=Quaternion.Euler(0,k*15,0)*Vector3.forward;
+                var probe=target+side*9.8f;
+                if(!s.Arena.TryFloor(probe.x,probe.z,s.Clock,out var y))continue;
+                probe.y=y+.10f;
+                if(Physics.OverlapCapsule(probe+Vector3.up*.45f,probe+Vector3.up*1.38f,.36f).Any(c=>c.GetComponentInParent<BrawlArcano.World.StructureView>()))continue;
+                var flat=target-probe;flat.y=0;flat.Normalize();
+                var origin=probe+Vector3.up*Mathf.Max(1.3f,spell.spec.radius+.09f)+flat*.8f;
+                var delta=target-origin;float max=delta.magnitude;
+                var hits=Physics.SphereCastAll(origin,Mathf.Max(.03f,spell.spec.radius),delta.normalized,max,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore);
+                float clear=max;
+                foreach(var h in hits)if(!h.collider.GetComponentInParent<BrawlArcano.Player.ArcaneActor>())clear=Mathf.Min(clear,h.distance);
+                if(clear>best){best=clear;result=probe;}
+            }
+            return result;
+        }
+        float FrameProjectile(TrainingSession s,Transform shot,float radius){
+            var center=shot.position;var forward=shot.forward;var horizontal=Vector3.ProjectOnPlane(forward,Vector3.up).normalized;
+            if(horizontal.sqrMagnitude<.01f)horizontal=Vector3.forward;
+            float size=Mathf.Max(.88f,radius*1.9f)*Mathf.Max(.72f,shot.localScale.x);
+            var target=center-forward*size*.35f;
+            var candidates=s.Arena.GetComponentsInChildren<MeshRenderer>();
+            float best=-1,visibility=0;Vector3 chosen=center+Vector3.Cross(Vector3.up,horizontal)*size*2.6f+Vector3.up*size;
+            // Test the actual visible arena bounds as well as physical proxies.
+            // The camera must not sit inside a non-colliding crystal, foliage,
+            // trim or a partially destroyed decorative renderer.
+            var angles=new[]{85f,-85f,110f,-110f,60f,-60f,135f,-135f,35f,-35f,155f,-155f,180f,0f};
+            foreach(float angle in angles)for(int height=0;height<3;height++){
+                var offset=Quaternion.Euler(0,angle,0)*horizontal;
+                var pos=center+offset*size*(2.65f+height*.20f)+Vector3.up*size*(.60f+height*.55f);
+                if(Physics.CheckSphere(pos,.28f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore))continue;
+                var delta=target-pos;float len=delta.magnitude;var ray=new Ray(pos,delta.normalized);
+                float clear=Physics.Raycast(ray,out var obstruction,len,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)?obstruction.distance/len:1;
+                bool inside=false;
+                foreach(var renderer in candidates){
+                    if(!renderer||!renderer.enabled||!renderer.gameObject.activeInHierarchy)continue;
+                    var b=renderer.bounds;
+                    if(b.size.sqrMagnitude>2500)continue;
+                    b.Expand(.13f);
+                    if(b.Contains(pos)){inside=true;break;}
+                    if(b.IntersectRay(ray,out var dist)&&dist<len*.90f)clear=Mathf.Min(clear,dist/len);
+                }
+                if(inside)continue;
+                float side=Mathf.Abs(Mathf.Sin(angle*Mathf.Deg2Rad));
+                float score=clear+.06f*side-.01f*height;
+                if(score>best){best=score;chosen=pos;visibility=clear;}
+            }
+            s.cameraRig.transform.position=chosen;s.cameraRig.transform.LookAt(target);
+            return visibility;
+        }
+        IEnumerator CaptureSpellbook(TrainingSession s,string path,bool refined=false,bool flightOnly=false){
             // Fixed presentation clock lets CPU rasterizers capture an equivalent
             // animation phase rather than skipping effects on slow machines.
             Time.captureFramerate=15;s.ReviewControlled=true;
-            var names=new List<string>();var impacts=new List<string>();
+            var names=new List<string>();var impacts=new List<string>();var phases=new List<SpellPhase>();
             foreach(var spell in s.catalog.spells){
-                string id=spell.spec.id;s.BackToLobby();yield return null;
+                string id=spell.spec.id;
+                if(flightOnly&&spell.spec.type!="projectile"&&spell.spec.type!="lob")continue;
+                s.BackToLobby();yield return null;
                 s.Begin(new[]{id},s.catalog.presets[0].ultimate);s.hud.gameObject.SetActive(false);
                 s.cameraRig.ClearActor();yield return new WaitForFixedUpdate();
+                var target=s.Arena.structures[1].transform.position+Vector3.up*Mathf.Max(1.3f,spell.spec.radius+.22f);
                 var feet=new Vector3(18,0,0);
+                if(refined&&(spell.spec.type=="projectile"||spell.spec.type=="lob"))feet=ClearProjectileApproach(s,spell,target,feet);
                 if(!s.Arena.TryFloor(feet.x,feet.z,s.Clock,out var y)){Application.Quit(4);yield break;}
                 feet.y=y+.10f;s.Local.Respawn(feet);Physics.SyncTransforms();
                 for(int i=0;i<14&&!s.Local.Controller.isGrounded;i++)yield return new WaitForFixedUpdate();
-                var target=s.Arena.structures[1].transform.position+Vector3.up*Mathf.Max(1.3f,spell.spec.radius+.22f);
                 bool confirmed=false;Vector3 point=target;
                 s.Magic.ImpactConfirmed+=(actor,where,spellId)=>{if(actor==s.Local&&spellId==id&&!confirmed){confirmed=true;point=where;}};
-                bool accepted=false;
+                var phase=new SpellPhase{id=id};bool accepted=false;
                 if(spell.spec.type=="wall"){
                     for(int i=0;i<16&&!accepted;i++){
                         var aim=feet+Quaternion.Euler(0,i*22.5f,0)*Vector3.forward*5.5f;
@@ -114,6 +173,26 @@ namespace BrawlArcano.Gameplay {
                     }
                 }else accepted=s.Magic.TryCast(s.Local,spell,target,s.Clock);
                 if(!accepted){Debug.LogError("Spellbook cast rejected "+id);Application.Quit(4);yield break;}
+                phase.accepted=accepted;
+                if(refined&&(spell.spec.type=="projectile"||spell.spec.type=="lob")){
+                    // Real shot from the simulation, after one physics tick.
+                    Transform shot=null;
+                    for(int tick=0;tick<20;tick++){
+                        yield return new WaitForFixedUpdate();
+                        shot=s.Magic.ActiveFlightVisual(id);
+                        if(shot&&(shot.localScale.x>=.70f||confirmed))break;
+                        if(!shot&&confirmed)break;
+                    }
+                    if(shot){
+                        Time.timeScale=0;phase.flightVisibility=FrameProjectile(s,shot,spell.spec.radius);
+                        phase.flight=ReviewFile(path,id+"-flight");yield return SaveFrame(phase.flight);
+                        if(File.Exists(phase.flight))names.Add(phase.flight);Time.timeScale=1;
+                    }
+                }
+                if(flightOnly){
+                    if(string.IsNullOrEmpty(phase.flight)||!File.Exists(phase.flight)){Debug.LogError("Actual flight missing "+id);Application.Quit(4);yield break;}
+                    phases.Add(phase);Debug.Log("BRAWL FLIGHT CONFIRMED "+id+" visibility "+phase.flightVisibility);continue;
+                }
                 float deadline=Time.realtimeSinceStartup+45;
                 while(!confirmed&&Time.realtimeSinceStartup<deadline)yield return null;
                 if(!confirmed){Debug.LogError("Spellbook impact missing "+id);Application.Quit(5);yield break;}
@@ -122,10 +201,18 @@ namespace BrawlArcano.Gameplay {
                 yield return null;yield return null;yield return null;
                 string file=ReviewFile(path,id);yield return SaveFrame(file);
                 if(!File.Exists(file)){Application.Quit(3);yield break;}
-                names.Add(file);impacts.Add(id);
+                names.Add(file);impacts.Add(id);phase.impact=file;phase.confirmed=true;
+                if(refined){
+                    yield return new WaitForSeconds(1.43f);
+                    phase.aftermath=ReviewFile(path,id+"-aftermath");yield return SaveFrame(phase.aftermath);
+                    if(!File.Exists(phase.aftermath)){Application.Quit(3);yield break;}
+                    names.Add(phase.aftermath);phase.marks=s.effects.Residue.Count;phase.vertices=s.effects.Residue.VertexBudget;phase.draws=s.effects.Residue.DrawBudget;
+                    phase.structureStage=s.Arena.structures[1].DamageStage;
+                }
+                phases.Add(phase);
                 Debug.Log("BRAWL SPELLBOOK CONFIRMED "+id+" point "+point);
             }
-            var report=new ElementReview{renderer=SystemInfo.graphicsDeviceName,confirmed=impacts.ToArray(),screenshots=names.ToArray()};
+            var report=new ElementReview{renderer=SystemInfo.graphicsDeviceName,confirmed=impacts.ToArray(),screenshots=names.ToArray(),phases=phases.ToArray()};
             File.WriteAllText(Path.ChangeExtension(path,"json"),JsonUtility.ToJson(report,true));Application.Quit(0);
         }
         [Serializable] sealed class RitualReview {public string renderer,arena;public string[] confirmed,screenshots;public bool restored;}
@@ -192,7 +279,7 @@ namespace BrawlArcano.Gameplay {
             if(mode=="familiar"){yield return FamiliarReviewCapture.Run(s,path);yield break;}
             if(mode=="first-person"||mode=="first-person-hud"){yield return FirstPersonReviewCapture.Run(s,path,mode=="first-person-hud");yield break;}
 
-            if(mode=="spellbook"){yield return CaptureSpellbook(s,path);yield break;}
+            if(mode=="spellbook"||mode=="spellbook-refined"||mode=="spell-flights"){yield return CaptureSpellbook(s,path,mode!="spellbook",mode=="spell-flights");yield break;}
             if(mode=="rituals"){yield return CaptureRituals(s,path);yield break;}
             if(mode=="elements"){yield return CaptureElements(s,path);yield break;}
             bool impactMode=mode.StartsWith("impact-",StringComparison.Ordinal);int rootStage=-1,winchStage=-1;string rootTile="";

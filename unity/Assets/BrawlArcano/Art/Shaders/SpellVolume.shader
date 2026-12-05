@@ -19,7 +19,16 @@ Shader "BrawlArcano/SpellVolume"{
    CBUFFER_END
    struct In{float4 positionOS:POSITION;float3 normalOS:NORMAL;float2 uv:TEXCOORD0;};
    struct Out{float4 positionCS:SV_POSITION;float3 world:TEXCOORD0;half3 normal:TEXCOORD1;float2 uv:TEXCOORD2;float3 local:TEXCOORD3;half fog:TEXCOORD4;};
-   Out Vert(In v){Out o;VertexPositionInputs p=GetVertexPositionInputs(v.positionOS.xyz);o.positionCS=p.positionCS;o.world=p.positionWS;
+   Out Vert(In v){Out o;
+     if(_Mode>3.5){
+       float phase=_Time.y*7;float3 p=v.positionOS.xyz;v.positionOS.xyz*=1+.09*sin(dot(p,float3(9,6,8))+phase)+.06*cos(dot(p,float3(4,-9,5))-phase*1.3);
+     }else if(_Mode>2.5){
+       float tail=v.uv.y;float phase=_Time.y*12-tail*9;
+       float flutter=sin(phase+v.uv.x*12.56)*.10+sin(phase*.69-v.uv.x*18.85)*.06;
+       v.positionOS.xy*=1+flutter*(.25+tail);
+       v.positionOS.x+=sin(phase*.76)*tail*.13;v.positionOS.y+=cos(phase*.54)*tail*.12;
+     }
+     VertexPositionInputs p=GetVertexPositionInputs(v.positionOS.xyz);o.positionCS=p.positionCS;o.world=p.positionWS;
      o.normal=TransformObjectToWorldNormal(v.normalOS);o.uv=v.uv;o.local=v.positionOS.xyz;o.fog=ComputeFogFactor(p.positionCS.z);return o;}
    float H(float3 p){return frac(sin(dot(p,float3(127.1,311.7,74.7)))*43758.5453);}
    float N(float3 p){float3 i=floor(p),f=frac(p);f=f*f*(3-2*f);
@@ -39,13 +48,40 @@ Shader "BrawlArcano/SpellVolume"{
       rgb=lerp(rgb,half3(3.3,2.42,.70),pow(billow,5)*(.80-fres*.48));
       float breakUp=smoothstep(.23,.64,q+.11*flame);
       alpha=lerp(.17,.80,breakUp)*(.68+fres*.32);
-      if(_Mode>1.5){float tip=1-smoothstep(.64,1,i.uv.y);alpha*=tip*.88;rgb*=1.0+.30*(1-i.uv.y);}
+      if(_Mode>3.5){
+        float turbulent=N(i.local*6+float3(t*.17,-t*2.7,t*.4));
+        float burning=saturate(q*.68+turbulent*.52);
+        float filament=pow(saturate(1-abs(sin(i.local.y*9+q*8-t*12))),5);
+        rgb=lerp(half3(.34,.013,.004),half3(2.6,.41,.038),smoothstep(.26,.78,burning));
+        rgb=lerp(rgb,half3(4.0,2.6,.61),pow(burning,5)*.8+filament*.18);
+        alpha=smoothstep(.22,.70,burning)*pow(saturate(1-fres),.65)*.72;
+      }else if(_Mode>2.5){
+        float wake=(1-smoothstep(.44,1,i.uv.y))*smoothstep(0,.12,i.uv.y);
+        float streak=pow(saturate(.5+.5*sin(i.uv.x*37+q*5+i.uv.y*3)),3);
+        float heatEdge=saturate(q*.87+streak*.36+(1-i.uv.y)*.24);
+        rgb=lerp(half3(.65,.035,.012),half3(3.3,1.02,.13),heatEdge);
+        rgb=lerp(rgb,half3(4.7,3.65,1.65),pow(heatEdge,6)*(1-i.uv.y));
+        alpha=wake*smoothstep(.29,.74,q+streak*.17)*(.52+.45*fres);
+      }else if(_Mode>1.5){float tip=1-smoothstep(.64,1,i.uv.y);alpha*=tip*.88;rgb*=1.0+.30*(1-i.uv.y);}
     }else if(_Style<2.5){ // translucent moving water, cream-white foaming crest
-      Light sun=GetMainLight();float spec=pow(saturate(abs(dot(normalize(sun.direction+view),n))),14);
-      float ripples=pow(.5+.5*sin(i.local.z*13+i.local.y*7+q*5-t*8),5);
-      float foam=saturate(fres*.70+ripples*.50+(_Mode>.5?smoothstep(.64,.99,i.uv.y)*.62:0));
-      rgb=lerp(half3(.025,.31,.63),half3(.68,2.35,3.4),foam)+spec*.65;
-      alpha=.29+foam*.58+q*.11;
+      Light sun=GetMainLight();float spec=pow(saturate(abs(dot(normalize(sun.direction+view),n))),28);
+      float ripples=pow(.5+.5*sin(i.local.z*18+i.local.y*10+q*6-t*9),7);
+      float foam=saturate(ripples*.60+fres*.14);
+      rgb=lerp(half3(.018,.13,.21),half3(.46,1.12,1.25),foam)+spec*half3(.68,.84,.89);
+      alpha=.10+foam*.26+q*.10;
+      if(_Mode>2.5){
+        float flow=pow(.5+.5*sin(i.uv.x*43+q*8+i.uv.y*11),5);float wake=(1-smoothstep(.63,1,i.uv.y))*smoothstep(0,.14,i.uv.y);
+        rgb=lerp(rgb,half3(.79,1.48,1.57),flow*.72);alpha=(.09+foam*.28+flow*.25)*wake;
+      }else if(_Mode>.5){
+        // Transparent sheet; only the torn moving crest is creamy foam.
+        float top=smoothstep(.53,.97,i.uv.y);
+        float torn=N(float3(i.uv.x*12,i.uv.y*7-t*2,1.3));
+        float crest=top*smoothstep(.18,.75,torn);
+        float sides=pow(saturate(sin(i.uv.x*PI)),.45);
+        float veil=(.12+.12*foam+.35*crest)*sides;
+        rgb=lerp(rgb,half3(.86,1.22,1.25),crest*.91);
+        alpha=veil*(.63+.37*smoothstep(.18,.70,torn));
+      }
     }else if(_Style<3.5){ // electric sheath
       float sparks=pow(saturate(.5+.5*sin(i.local.z*24+q*6-t*25)),7);
       rgb=lerp(_BaseColor.rgb*.8,half3(5.3,4.6,2.2),saturate(fres+sparks));
@@ -68,7 +104,7 @@ Shader "BrawlArcano/SpellVolume"{
       }
     }else if(_Style<7.5){ // broad translucent moving wind ribbons
       float stream=pow(.5+.5*sin(i.uv.y*32-q*5-t*8),3);
-      float soft=_Mode>.5?pow(saturate(1-abs(i.uv.x*2-1)),1.1):1;
+      float soft=_Mode>2.5?(1-smoothstep(.52,1,i.uv.y))*smoothstep(0,.16,i.uv.y):_Mode>.5?pow(saturate(1-abs(i.uv.x*2-1)),1.1):1;
       rgb=lerp(half3(.21,.71,.54),half3(1.7,2.8,2.3),saturate(stream+fres*.4));
       alpha=(.16+stream*.38+fres*.13)*soft;
     }else{ // auric healing light, or articulated barrier surface

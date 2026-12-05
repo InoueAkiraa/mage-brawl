@@ -443,9 +443,16 @@ namespace BrawlArcano.EditorTools {
             foreach(var key in new[]{"FxUnlit","FxParticle"}){
                 var m=MaterialAsset(key,key=="FxParticle"?"BrawlArcano/ArcaneParticle":"BrawlArcano/ArcaneVfx");m.SetColor("_BaseColor",Color.white);m.enableInstancing=true;materials.Add(new MaterialEntry{key=key,material=m});
             }
+            var droplet=MaterialAsset("FxWaterParticle","BrawlArcano/WaterDroplet");droplet.SetColor("_BaseColor",Color.white);EditorUtility.SetDirty(droplet);materials.Add(new MaterialEntry{key="FxWaterParticle",material=droplet});
             var flame=MaterialAsset("BiomeFlame","BrawlArcano/ArcaneParticle");flame.SetColor("_BaseColor",Color.white);flame.SetFloat("_Style",1);EditorUtility.SetDirty(flame);materials.Add(new MaterialEntry{key="BiomeFlame",material=flame});
-            foreach(var pair in new[]{("FxField","BrawlArcano/SpellField"),("FxVolume","BrawlArcano/SpellVolume")}){
+            foreach(var pair in new[]{("FxField","BrawlArcano/SpellField"),("FxVolume","BrawlArcano/SpellVolume"),("FxResidue","BrawlArcano/ElementalResidue"),("FxTrail","BrawlArcano/SpellTrail")}){
                 var m=MaterialAsset(pair.Item1,pair.Item2);m.SetColor("_BaseColor",Color.white);m.SetFloat("_Opacity",1);m.enableInstancing=true;EditorUtility.SetDirty(m);materials.Add(new MaterialEntry{key=pair.Item1,material=m});
+            }
+            foreach(var key in new[]{"ConjuredIce","ConjuredIceFrost","ConjuredIceDeep"}){
+                var m=MaterialAsset(key,"BrawlArcano/ConjuredIce");
+                m.SetColor("_BaseColor",key=="ConjuredIceFrost"?new Color(.88f,.98f,1):key=="ConjuredIceDeep"?new Color(.42f,.70f,.84f):new Color(.69f,.92f,1));
+                m.SetFloat("_Frost",key=="ConjuredIceFrost"?.54f:key=="ConjuredIceDeep"?.04f:.16f);m.SetFloat("_Integrity",1);
+                m.SetColor("_EmissionColor",Color.clear);EditorUtility.SetDirty(m);materials.Add(new MaterialEntry{key=key,material=m});
             }
             var ritualSky=MaterialAsset("FxRitualSky","BrawlArcano/RitualSky");EditorUtility.SetDirty(ritualSky);materials.Add(new MaterialEntry{key="FxRitualSky",material=ritualSky});
             var solid=MaterialAsset("FxSolid","Universal Render Pipeline/Unlit");solid.SetColor("_BaseColor",Color.white);materials.Add(new MaterialEntry{key="FxSolid",material=solid});

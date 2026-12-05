@@ -5,12 +5,12 @@ namespace BrawlArcano.VFX {
     /// <summary>Reusable native meshes. No collider, no per-cast mesh allocation and
     /// no dependency on a proprietary effect pack. Radius-one fields retain real UVs.</summary>
     public sealed class FxMeshLibrary:IDisposable {
-        public readonly Mesh Disk,Sphere,Dome,Shard,Rock,Torus,Wave,WaveRing,Spiral,Ray;
+        public readonly Mesh Disk,Sphere,Dome,Shard,Rock,Torus,Wave,WaveRing,Spiral,Ray,Flow,Billow;
         readonly List<Mesh> all=new List<Mesh>();
         public FxMeshLibrary(){
             Disk=Own(MakeDisk());Sphere=Own(MakeSphere(false));Dome=Own(MakeSphere(true));
             Shard=Own(Faceted(false));Rock=Own(Faceted(true));Torus=Own(MakeTorus());
-            Wave=Own(MakeWave());WaveRing=Own(MakeWaveRing());Spiral=Own(MakeSpiral());Ray=Own(MakeRay());
+            Wave=Own(MakeWave());WaveRing=Own(MakeWaveRing());Spiral=Own(MakeSpiral());Ray=Own(MakeRay());Flow=Own(MakeFlow());Billow=Own(MakeBillow());
         }
         Mesh Own(Mesh m){m.hideFlags=HideFlags.DontSave;all.Add(m);return m;}
         public int MeshCount=>all.Count;
@@ -97,6 +97,39 @@ namespace BrawlArcano.VFX {
                 if(i>0){int j=(i-1)*2;b.Quad(j,j+1,j+3,j+2);}
             }
             return b.Finish("VFX • spiralling pressure ribbon");
+        }
+        static Mesh MakeBillow(){
+            const int n=32,m=20;var b=new B();
+            for(int j=0;j<=m;j++){
+                float v=j/(float)m,phi=(v-.5f)*Mathf.PI;
+                for(int i=0;i<=n;i++){
+                    float u=i/(float)n,a=u*Mathf.PI*2;
+                    var p=new Vector3(Mathf.Cos(a)*Mathf.Cos(phi),Mathf.Sin(phi),Mathf.Sin(a)*Mathf.Cos(phi));
+                    // Lobes share one silhouette but are not recognisable smooth spheres.
+                    float wobble=1+.17f*Mathf.Sin(p.x*5.4f+p.y*2.7f+p.z*4.8f)+.11f*Mathf.Cos(p.x*9.5f-p.y*6.2f+p.z*4.1f)+.08f*Mathf.Sin(p.x*13.5f+p.y*11.2f);
+                    p*=wobble;p.x+=.13f*v*v;p.z-=.12f*v;
+                    b.Add(p,new Vector2(u,v));
+                }
+            }
+            for(int j=0;j<m;j++)for(int i=0;i<n;i++){int a=j*(n+1)+i,d=a+n+1;b.Quad(a,d,d+1,a+1);}
+            return b.Finish("VFX • irregular rolling billow");
+        }
+        // +Z nose, -Z wake. Curved, unequal rings avoid the straight-sided
+        // cone silhouette; shaders advect the material from nose to tail.
+        static Mesh MakeFlow(){
+            const int n=24,m=22;var b=new B();
+            for(int j=0;j<=m;j++){
+                float v=j/(float)m,z=.82f-v*3.65f;
+                float radius=(.055f+.84f*Mathf.Pow(Mathf.Max(0,Mathf.Sin(v*Mathf.PI)),.63f))*Mathf.Lerp(1.18f,.33f,v);
+                for(int i=0;i<=n;i++){
+                    float u=i/(float)n,a=u*Mathf.PI*2;
+                    float w=1+.15f*Mathf.Sin(a*3+v*9)+.11f*Mathf.Cos(a*5-v*12);
+                    var p=new Vector3(Mathf.Cos(a)*radius*w+.13f*Mathf.Sin(v*13)*v,Mathf.Sin(a)*radius*w+.12f*Mathf.Sin(v*8)*v,z);
+                    b.Add(p,new Vector2(u,v));
+                }
+            }
+            for(int j=0;j<m;j++)for(int i=0;i<n;i++){int a=j*(n+1)+i,d=a+n+1;b.Quad(a,a+1,d+1,d);}
+            return b.Finish("VFX • advected tapered fluid");
         }
         static Mesh MakeRay(){
             var b=new B();const int n=24;float[] y={0,.12f,.67f,.98f,1};float[] r={.05f,.25f,.19f,.055f,.008f};

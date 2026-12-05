@@ -19,6 +19,7 @@ namespace BrawlArcano.World {
         public float Hp{get;private set;}=160;
         public float DownAt{get;private set;}
         public int DamageStage{get;private set;}
+        public int SurfaceRevision{get;private set;}
         public bool Alive=>Hp>0;
         public const float MaxHp=160;
         static float EdgeDistance(Vector2 p,Vector2 a,Vector2 b){
@@ -54,9 +55,10 @@ namespace BrawlArcano.World {
             DamageStage=Hp<=0?3:Hp<MaxHp*.34f?2:Hp<MaxHp*.72f?1:0;
             if(DamageStage==3){DownAt=now;collision.enabled=false;surface.gameObject.SetActive(false);}
             else surface.sharedMesh=stages[DamageStage];
+            if(previous!=DamageStage)SurfaceRevision++;
             return previous!=DamageStage;
         }
-        public void Restore(){Hp=MaxHp;DamageStage=0;surface.sharedMesh=stages[0];surface.gameObject.SetActive(true);collision.enabled=true;}
+        public void Restore(){SurfaceRevision++;Hp=MaxHp;DamageStage=0;surface.sharedMesh=stages[0];surface.gameObject.SetActive(true);collision.enabled=true;}
     }
 
 }

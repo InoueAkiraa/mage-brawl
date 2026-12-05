@@ -1,5 +1,5 @@
 # Engineering diagnosis — Godot → Unity
-**Reference commit:** `403b3dc` (PR #1 merged). **Migration branch:** `migration/unity6-foundation`. Original Godot client, TypeScript server and content remain intact.
+**Reference commit:** `403b3dc` (PR #1 merged). **Working branch:** `migration/unity6-foundation`; validated checkpoints published to `main` by explicit maintainer authorization via non-force fast-forward (first publication: `12fb248`). Original Godot client, TypeScript server and content remain intact.
 
 ## 1. Decision and risk
 The existing game is not a blank prototype: 24 spells, 6 arenas, 3 rituals, 3 presets, rigged nonhuman familiar, four player FFA/2v2, reactive destructible scenery and a documented art pipeline. Godot's current tests pass. The case for Unity is a broader commercial ecosystem (URP, mature importers, editor automation, prefab/ScriptableObject workflows, C# tooling, profiling and integrations); it is **not** a claim that Unity alone improves FPS or graphics. Godot already has a healthy deterministic art pipeline. A full engine replacement has high porting/test cost, game-feel regressions and target-GPU uncertainty. Proceed with a reversible vertical slice, compare both engines at the same camera, arena, package budget and real target GPU before promoting Unity to production. No destructive structural change to the existing build.

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using BrawlArcano.Art;
 using BrawlArcano.Data;
+using BrawlArcano.World;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -9,6 +10,8 @@ namespace BrawlArcano.VFX {
     public sealed class ArcaneFx : MonoBehaviour {
         ArtCatalog art;
         ElementalArt visuals;
+        SurfaceResidue residue;
+        public SurfaceResidue Residue=>residue;
         public ElementalArt Visuals=>visuals;
         public int ParticlePoolCount=>pool.Count;
         public int ActiveImpactCount=>signatures.FindAll(x=>x).Count;
@@ -17,7 +20,7 @@ namespace BrawlArcano.VFX {
         AudioSource[] voices;AudioSource ambience;int nextVoice;
         Material rings,particles;
         public void Initialize(ArtCatalog a){
-            art=a;rings=art.Material("FxUnlit");particles=art.Material("FxParticle");visuals=new ElementalArt(a,transform);
+            art=a;rings=art.Material("FxUnlit");particles=art.Material("FxParticle");visuals=new ElementalArt(a,transform);residue=new SurfaceResidue(a.Material("FxResidue"));residue.ThermalReaction+=SurfaceSteam;
             var loop=new GameObject("Ancient wind");loop.transform.SetParent(transform,false);ambience=loop.AddComponent<AudioSource>();
             ambience.clip=art.Audio("wind");ambience.loop=true;ambience.playOnAwake=false;ambience.spatialBlend=0;ambience.volume=.13f;
             if(ambience.clip)ambience.Play();
@@ -85,7 +88,7 @@ namespace BrawlArcano.VFX {
             var r=g.GetComponent<ParticleSystemRenderer>();r.sharedMaterial=particles;r.shadowCastingMode=ShadowCastingMode.Off;
             pool.Add(ps);return ps;
         }
-        public void Impact(SpellAsset spell,Vector3 p,float radius=0,bool sound=true,Vector3? ground=null){
+        public void Impact(SpellAsset spell,Vector3 p,float radius=0,bool sound=true,Vector3? ground=null,ArenaRuntime arena=null,float now=0,Vector3? incoming=null){
             string e=spell.spec.element;var color=spell.Color;
             if(sound)Play("hit_"+e,p,.73f);
             float r=Mathf.Clamp(Mathf.Max(radius,Mathf.Max(.76f,spell.spec.radius)),.76f,9f);
@@ -99,16 +102,42 @@ namespace BrawlArcano.VFX {
                 EmitBurst(art.Material("VolcanicSmoke"),ground??p,smoke,e,scale,e=="fire"||e=="rock"?25:20,true);
             }
             signatures.RemoveAll(g=>!g);
-            if(signatures.Count<22)signatures.Add(visuals.BuildImpact(spell,p,radius,ground,signatures.Count<4));
+            if(signatures.Count<22)signatures.Add(visuals.BuildImpact(spell,p,radius,ground,signatures.Count<4,arena,now,incoming));
+        }
+        void SurfaceSteam(Vector3 point){
+            EmitBurst(art.Material("VolcanicSmoke"),point+Vector3.up*.14f,new Color(.75f,.80f,.82f,.68f),"water",.66f,16,true);
+        }
+        public void ReactionAt(BrawlArcano.Core.Reaction reaction,Vector3 center,Vector3 feet){
+            if(reaction==BrawlArcano.Core.Reaction.None)return;
+            signatures.RemoveAll(g=>!g);
+            switch(reaction){
+                case BrawlArcano.Core.Reaction.Steam:
+                    EmitBurst(art.Material("VolcanicSmoke"),center,new Color(.64f,.77f,.80f,.78f),"water",.72f,22,true);
+                    EmitBurst(ParticleMaterial("water"),center,new Color(.60f,.82f,.90f,.68f),"water",.48f,16,false);
+                    break;
+                case BrawlArcano.Core.Reaction.Conduct:
+                    EmitBurst(ParticleMaterial("thunder"),center,new Color(1,.82f,.30f,.85f),"thunder",.58f,24,false);
+                    if(signatures.Count<22){
+                        var bolt=visuals.Bolt(transform,center+Vector3.up*.74f,feet+Vector3.right*.62f,new Color(1,.85f,.31f),.055f,4,.32f,12);
+                        signatures.Add(bolt.gameObject);
+                    }
+                    break;
+                case BrawlArcano.Core.Reaction.Freeze:
+                    EmitBurst(ParticleMaterial("ice"),feet+Vector3.up*.25f,new Color(.52f,.85f,1,.88f),"ice",.62f,27,false);
+                    EmitBurst(art.Material("VolcanicSmoke"),feet,new Color(.73f,.88f,.92f,.72f),"ice",.52f,16,true);
+                    break;
+            }
         }
         void EmitBurst(Material material,Vector3 p,Color color,string element,float scale,int count,bool cloud){
             var ps=Borrow();if(!ps)return;ps.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);ps.transform.position=p;
             var m=ps.main;m.startLifetime=cloud?new ParticleSystem.MinMaxCurve(.48f,1.25f):new ParticleSystem.MinMaxCurve(.33f,1.06f);
             m.gravityModifier=cloud?.08f:element=="rock"||element=="ice"?1.15f:element=="water"?.5f:0;
             m.startSize=cloud?new ParticleSystem.MinMaxCurve(.42f*scale,1.1f*scale):
-                new ParticleSystem.MinMaxCurve(.12f*scale,(element=="fire"?.90f:element=="ice"?.58f:.72f)*scale);
+                new ParticleSystem.MinMaxCurve(.075f*scale,(element=="fire"?.46f:element=="water"?.31f:element=="ice"?.43f:.55f)*scale);
             m.startColor=color;m.startRotation=new ParticleSystem.MinMaxCurve(-Mathf.PI,Mathf.PI);
-            ps.GetComponent<ParticleSystemRenderer>().sharedMaterial=material;
+            var draw=ps.GetComponent<ParticleSystemRenderer>();draw.sharedMaterial=material;
+            draw.renderMode=!cloud&&element=="water"?ParticleSystemRenderMode.Stretch:ParticleSystemRenderMode.Billboard;
+            draw.lengthScale=1.4f;draw.velocityScale=.04f;
             var size=ps.sizeOverLifetime;size.enabled=true;
             size.size=new ParticleSystem.MinMaxCurve(1,cloud?new AnimationCurve(new Keyframe(0,.43f),new Keyframe(.42f,1.25f),new Keyframe(1,1.65f)):
                 new AnimationCurve(new Keyframe(0,.52f),new Keyframe(.14f,1),new Keyframe(.63f,.78f),new Keyframe(1,0)));
@@ -135,12 +164,32 @@ namespace BrawlArcano.VFX {
             return g;
         }
         readonly List<GameObject> signatures=new List<GameObject>(),casts=new List<GameObject>();
-        readonly List<GameObject> debris=new List<GameObject>();
-        public void Fracture(Vector3 p,Color color,int count=9){
+        readonly List<GameObject> debris=new List<GameObject>(),retiredShots=new List<GameObject>();
+        public void RetireProjectile(GameObject g){
+            if(!g)return;
+            retiredShots.RemoveAll(x=>!x);
+            if(retiredShots.Count>=32){Destroy(g);return;}
+            // The authoritative shot is gone. Only its already emitted trail and
+            // particles live for a short dissipating tail, with no collider.
+            foreach(var r in g.GetComponentsInChildren<Renderer>()){
+                if(r is TrailRenderer trail)trail.emitting=false;
+                else if(!(r is ParticleSystemRenderer))r.enabled=false;
+            }
+            foreach(var arc in g.GetComponentsInChildren<LightningArc>())arc.enabled=false;
+            foreach(var ps in g.GetComponentsInChildren<ParticleSystem>())ps.Stop(false,ParticleSystemStopBehavior.StopEmitting);
+            retiredShots.Add(g);Destroy(g,.85f);
+        }
+        public void Fracture(Vector3 p,Color color,int count=9,string surface="stone"){
             Play("fracture",p,.75f);
             debris.RemoveAll(x=>!x);
             for(int i=0;i<count&&debris.Count<96;i++){
-                var g=art.InstantiateModel("fracture_chunk",transform);g.transform.position=p+Random.insideUnitSphere*.5f;g.transform.localScale=Vector3.one*Random.Range(.15f,.32f);
+                GameObject g;
+                if(surface=="ice")g=visuals.Solid(transform,"Fractured conjured ice",visuals.Meshes.Shard,Vector3.zero,Vector3.one,Quaternion.identity,"ConjuredIce");
+                else if(surface=="wood")g=visuals.Solid(transform,"Broken bark splinter",visuals.Meshes.Rock,Vector3.zero,Vector3.one,Quaternion.identity,"Bark");
+                else if(surface=="basalt")g=visuals.Solid(transform,"Basalt fragments",visuals.Meshes.Rock,Vector3.zero,Vector3.one,Quaternion.identity,"VolcanicRock");
+                else g=art.InstantiateModel("fracture_chunk",transform);
+                g.transform.position=p+Random.insideUnitSphere*.38f;g.transform.localScale=Vector3.one*Random.Range(.12f,.28f);
+                if(surface=="wood")g.transform.localScale=Vector3.Scale(g.transform.localScale,new Vector3(.44f,1.7f,.55f));
                 foreach(var mr in g.GetComponentsInChildren<Renderer>())mr.shadowCastingMode=ShadowCastingMode.Off;
                 var body=g.AddComponent<Rigidbody>();body.mass=.35f;body.AddForce((Random.onUnitSphere+Vector3.up*.65f)*4,ForceMode.Impulse);
                 body.AddTorque(Random.onUnitSphere*2,ForceMode.Impulse);
@@ -148,14 +197,18 @@ namespace BrawlArcano.VFX {
                 foreach(var c in g.GetComponentsInChildren<Collider>())c.enabled=false;
                 debris.Add(g);Destroy(g,2.6f);
             }
-            RingAt(transform,p,1.1f,color,.4f,.07f);
+            var dust=surface=="ice"?new Color(.57f,.75f,.84f,.68f):surface=="wood"?new Color(.35f,.28f,.16f,.75f):new Color(.46f,.35f,.27f,.73f);
+            EmitBurst(art.Material("VolcanicSmoke"),p,dust,surface=="ice"?"ice":"rock",.58f,Mathf.Min(16,count+4),true);
         }
+        void Update()=>residue?.Tick(Time.deltaTime);
         public void ResetEffects(){
+            residue?.Clear();
+            foreach(var g in retiredShots)if(g)Destroy(g);retiredShots.Clear();
             foreach(var p in pool)p.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
             foreach(var d in debris)if(d)Destroy(d);debris.Clear();
             foreach(var g in signatures)if(g)Destroy(g);signatures.Clear();foreach(var g in casts)if(g)Destroy(g);casts.Clear();
             if(voices!=null)foreach(var v in voices)v.Stop();
         }
-        void OnDestroy(){visuals?.Dispose();foreach(var m in elementParticles.Values)Destroy(m);}
+        void OnDestroy(){residue?.Clear();visuals?.Dispose();foreach(var m in elementParticles.Values)Destroy(m);}
     }
 }

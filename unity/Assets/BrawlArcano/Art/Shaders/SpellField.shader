@@ -45,8 +45,8 @@ Shader "BrawlArcano/SpellField" {
     }else if(_Style<2.5){ // fluid wavelets with foam
       float wave=pow(.5+.5*sin(r*25-t*6+n*5),5);
       float foam=wave*pow(saturate(n*1.6-.16),1.25);
-      rgb=lerp(half3(.018,.25,.52),half3(.76,2.25,3.05),saturate(foam*.85+pulse));
-      alpha=max(.27*(1-r),max(foam*.56,pulse*.82));
+      rgb=lerp(half3(.025,.14,.22),half3(.54,1.35,1.52),saturate(foam*.85+pulse));
+      alpha=max(.23*(1-r),max(foam*.48,pulse*.69));
     }else if(_Style<3.5){ // branching charge creeping through the stone
       float branch=pow(saturate(1-abs(sin(a*7+n*4+r*5-t*3))),14);
       float ring=Band(r,.83+.045*sin(a*11+t*7),.035);

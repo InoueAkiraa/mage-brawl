@@ -2,6 +2,7 @@ using System;
 using BrawlArcano.Art;
 using BrawlArcano.Core;
 using BrawlArcano.Data;
+using BrawlArcano.World;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Random=UnityEngine.Random;
@@ -14,6 +15,7 @@ namespace BrawlArcano.VFX {
         readonly Transform parent;
         readonly Material volume,field,rings;
         public FxMeshLibrary Meshes{get;}
+        public Material SmokeMaterial=>art.Material("VolcanicSmoke");
         public ElementalArt(ArtCatalog art,Transform parent){
             this.art=art;this.parent=parent;Meshes=new FxMeshLibrary();
             volume=art.Material("FxVolume");field=art.Material("FxField");rings=art.Material("FxUnlit");
@@ -66,41 +68,54 @@ namespace BrawlArcano.VFX {
             Quaternion forward=Quaternion.Euler(90,0,0);
             switch(e){
                 case "fire":{
-                    if(id=="fire_meteor"){
-                        var chunk=Solid(g.transform,"Meteor mineral nucleus",Meshes.Rock,Vector3.zero,Vector3.one*r*1.35f,Quaternion.Euler(12,25,0),"VolcanicRock");
+                    bool meteor=id=="fire_meteor",fan=id=="fire_fan";
+                    if(meteor){
+                        var chunk=Solid(g.transform,"Meteor mineral nucleus",Meshes.Rock,Vector3.zero,Vector3.one*r*1.72f,Quaternion.Euler(12,25,0),"VolcanicRock");
                         Spin(chunk,new Vector3(115,85,32));
                     }
-                    var plasma=Surface(g.transform,"Turbulent plasma envelope",Meshes.Sphere,Vector3.zero,new Vector3(r*.79f,r*.79f,r*(id=="fire_meteor"?1.13f:1.31f)),Quaternion.identity,style,color);
-                    Spin(plasma,new Vector3(23,38,118));
-                    Surface(g.transform,"Incandescent flame tip",Meshes.Sphere,Vector3.forward*r*.42f,new Vector3(r*.47f,r*.47f,r*.65f),Quaternion.identity,style,color,0,.90f);
-                    for(int k=0;k<(id=="fire_meteor"?4:2);k++){
-                        var side=Quaternion.Euler(0,0,k*90)*Vector3.up*r*.35f;
-                        Surface(g.transform,"Trailing liquid flame",Meshes.Ray,side-Vector3.forward*r*.22f,new Vector3(r*1.45f,r*(id=="fire_meteor"?2.8f:1.7f),r*1.45f),Quaternion.Euler(-90,0,k*90),style,color,0,.75f);
-                    }break;
+                    var plasma=Surface(g.transform,"Turbulent plasma leading shell",Meshes.Sphere,Vector3.forward*r*.15f,new Vector3(r*(meteor?.79f:.59f),r*(meteor?.79f:.59f),r*.83f),Quaternion.identity,style,color,0,meteor?.66f:.86f);
+                    Spin(plasma,new Vector3(43,68,32));
+                    int streams=meteor?3:fan?1:2;
+                    for(int k=0;k<streams;k++){
+                        float angle=k*360f/streams+22;
+                        var side=Quaternion.Euler(0,0,angle)*Vector3.up*r*.18f;
+                        var flame=Surface(g.transform,"Turbulent swept fire wake",Meshes.Flow,side,new Vector3(r*(meteor?1.25f:.85f),r*(meteor?1.18f:.85f),r*(meteor?1.4f:fan?.62f:.95f)),Quaternion.Euler(0,0,angle),style,color,3,.88f);
+                        Spin(flame,new Vector3(0,0,25+k*14));
+                    }
+                    if(meteor)SmokeWake(g.transform,r);
+                    break;
                 }
                 case "water":{
                     if(id=="water_wave"){
-                        var wave=Surface(g.transform,"Rolled wave crest",Meshes.Wave,Vector3.down*r*.40f,new Vector3(r*.92f,r*.91f,r*.83f),Quaternion.identity,style,color,1,.88f);
-                        Surface(g.transform,"Foaming second crest",Meshes.Wave,Vector3.down*r*.42f-Vector3.forward*r*.32f,new Vector3(r*.94f,r*.57f,r*.79f),Quaternion.identity,style,color,1,.56f);
+                        var wave=Surface(g.transform,"Rolled wave crest",Meshes.Wave,Vector3.down*r*.55f,new Vector3(r*.94f,r*.92f,r*.84f),Quaternion.identity,style,color,1,.85f);
+                        Surface(g.transform,"Foaming second crest",Meshes.Wave,Vector3.down*r*.52f-Vector3.forward*r*.40f,new Vector3(r*.96f,r*.57f,r*.93f),Quaternion.identity,style,color,1,.54f);
+                    }else if(id=="water_tide"){
+                        var water=Surface(g.transform,"Pressurised tide vessel",Meshes.Sphere,Vector3.zero,new Vector3(r*.72f,r*.71f,r*.82f),Quaternion.identity,style,color,0,.76f);
+                        Spin(water,new Vector3(55,66,110));
+                        for(int k=0;k<2;k++){
+                            var orbit=Surface(g.transform,"Orbital liquid belt",Meshes.Torus,Vector3.zero,Vector3.one*r*.93f,Quaternion.Euler(38+k*75,0,32+k*43),style,color,1,.75f);Spin(orbit,new Vector3(25,95,70));
+                        }
                     }else{
-                        var water=Surface(g.transform,id=="water_tide"?"Pressurised tide vessel":"Liquid water jet",Meshes.Sphere,Vector3.zero,new Vector3(r*.68f,r*.68f,r*(id=="water_tide"?.83f:1.72f)),Quaternion.identity,style,color);
-                        if(id=="water_tide"){var orbit=Surface(g.transform,"Tide seal",Meshes.Torus,Vector3.zero,Vector3.one*r*.84f,Quaternion.Euler(60,0,32),style,color,1,.85f);Spin(orbit,new Vector3(0,120,70));}
-                    }break;
+                        Surface(g.transform,"Fast jet core",Meshes.Flow,Vector3.forward*r*.1f,new Vector3(r*.61f,r*.61f,r*1.19f),Quaternion.identity,style,color,3,.95f);
+                        var stream=Surface(g.transform,"Threaded water jet",Meshes.Flow,Vector3.back*r*.52f,new Vector3(r*.76f,r*.76f,r*.91f),Quaternion.Euler(0,0,105),style,color,3,.72f);
+                        Spin(stream,new Vector3(0,0,96));
+                    }
+                    break;
                 }
                 case "thunder":{
                     Surface(g.transform,"Electric leading corona",Meshes.Sphere,Vector3.forward*r*.44f,new Vector3(r*.86f,r*.86f,r*1.25f),Quaternion.identity,style,color,0,.77f);
                     Bolt(g.transform,Vector3.forward*r*1.9f,-Vector3.forward*r*2.35f,color,Mathf.Max(.035f,r*.19f),id=="thunder_chain"?2:4,0,12);break;
                 }
                 case "rock":{
-                    var chunk=Solid(g.transform,"Flying stone",Meshes.Rock,Vector3.zero,Vector3.one*r*(id=="rock_shards"?1.25f:1.6f),Quaternion.Euler(16,20,42),"CitadelAshlar");
+                    var chunk=Solid(g.transform,"Flying stone",Meshes.Rock,Vector3.zero,Vector3.one*r*(id=="rock_shards"?1.02f:1.28f),Quaternion.Euler(16,20,42),"CitadelAshlar");
                     Spin(chunk,new Vector3(215,145,85));
                     Surface(g.transform,"Mineral grit mantle",Meshes.Sphere,Vector3.zero,Vector3.one*r*.96f,Quaternion.identity,style,color,0,.43f);break;
                 }
                 case "ice":{
-                    Solid(g.transform,"Faceted glacial lance",Meshes.Shard,Vector3.back*r*.83f,new Vector3(r*1.9f,r*3.7f,r*1.9f),forward,"GlacialIce");
+                    Solid(g.transform,"Faceted glacial lance",Meshes.Shard,Vector3.back*r*.83f,new Vector3(r*1.9f,r*3.7f,r*1.9f),forward,"ConjuredIce");
                     for(int k=0;k<3;k++){
                         var p=Quaternion.Euler(0,0,k*120)*Vector3.up*r*.24f;
-                        Solid(g.transform,"Small ice prismatic splinter",Meshes.Shard,p-Vector3.forward*r*.78f,new Vector3(r*.76f,r*1.93f,r*.76f),forward*Quaternion.Euler(0,k*40,12),"GlacierTrim");
+                        Solid(g.transform,"Small ice prismatic splinter",Meshes.Shard,p-Vector3.forward*r*.78f,new Vector3(r*.76f,r*1.93f,r*.76f),forward*Quaternion.Euler(0,k*40,12),"ConjuredIceFrost");
                     }
                     Surface(g.transform,"Frost mantle",Meshes.Sphere,Vector3.zero,new Vector3(r*.73f,r*.73f,r*1.65f),Quaternion.identity,style,color,0,.50f);break;
                 }
@@ -129,17 +144,32 @@ namespace BrawlArcano.VFX {
                     Spin(halo,new Vector3(0,0,120));break;
                 }
             }
-            var trail=g.AddComponent<TrailRenderer>();trail.sharedMaterial=rings;trail.startColor=new Color(color.r*1.65f,color.g*1.65f,color.b*1.65f,.72f);trail.endColor=new Color(color.r,color.g,color.b,0);
-            trail.startWidth=r*(e=="water"?.78f:e=="wind"?.62f:.63f);trail.endWidth=0;trail.time=e=="thunder"?.13f:e=="fire"?.40f:.28f;trail.minVertexDistance=.085f;trail.shadowCastingMode=ShadowCastingMode.Off;
+            var trail=g.AddComponent<TrailRenderer>();trail.sharedMaterial=art.Material("FxTrail");
+            var trailBlock=new MaterialPropertyBlock();trailBlock.SetFloat("_Style",style);trail.SetPropertyBlock(trailBlock);trail.startColor=new Color(color.r*1.65f,color.g*1.65f,color.b*1.65f,.72f);trail.endColor=new Color(color.r,color.g,color.b,0);
+            trail.startWidth=r*(e=="water"?.36f:e=="wind"?.56f:e=="fire"?.65f:e=="thunder"?.28f:.42f);trail.endWidth=0;trail.time=e=="thunder"?.17f:e=="fire"?.46f:e=="water"?.32f:.27f;trail.minVertexDistance=.085f;trail.shadowCastingMode=ShadowCastingMode.Off;
             WispEmitter(g.transform,particles,spell,r);
             return g;
+        }
+        void SmokeWake(Transform root,float radius){
+            var g=Child(root,"Meteor ash wake",Vector3.back*radius*.68f,Vector3.one,Quaternion.identity);
+            var ps=g.AddComponent<ParticleSystem>();ps.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
+            var m=ps.main;m.loop=true;m.playOnAwake=false;m.simulationSpace=ParticleSystemSimulationSpace.World;m.maxParticles=38;
+            m.startLifetime=new ParticleSystem.MinMaxCurve(.4f,.79f);m.startSize=new ParticleSystem.MinMaxCurve(radius*.43f,radius*.84f);
+            m.startColor=new Color(.19f,.13f,.12f,.63f);m.startRotation=new ParticleSystem.MinMaxCurve(-Mathf.PI,Mathf.PI);
+            m.startSpeed=.35f;var shape=ps.shape;shape.shapeType=ParticleSystemShapeType.Sphere;shape.radius=radius*.29f;
+            var em=ps.emission;em.rateOverTime=32;
+            var size=ps.sizeOverLifetime;size.enabled=true;size.size=new ParticleSystem.MinMaxCurve(1,new AnimationCurve(new Keyframe(0,.55f),new Keyframe(1,1.4f)));
+            var fade=ps.colorOverLifetime;fade.enabled=true;var grad=new Gradient();
+            grad.SetKeys(new[]{new GradientColorKey(Color.white,0),new GradientColorKey(Color.white,1)},new[]{new GradientAlphaKey(.2f,0),new GradientAlphaKey(.63f,.2f),new GradientAlphaKey(0,1)});fade.color=grad;
+            var renderer=ps.GetComponent<ParticleSystemRenderer>();renderer.sharedMaterial=art.Material("VolcanicSmoke");renderer.shadowCastingMode=ShadowCastingMode.Off;
+            ps.Play();
         }
         void WispEmitter(Transform root,Material material,SpellAsset spell,float radius){
             var g=Child(root,"Local projectile embers and wisps",-Vector3.forward*radius*.36f,Vector3.one,Quaternion.identity);
             var p=g.AddComponent<ParticleSystem>();p.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
             var main=p.main;main.loop=true;main.playOnAwake=false;main.simulationSpace=ParticleSystemSimulationSpace.World;main.maxParticles=42;
             main.startLifetime=new ParticleSystem.MinMaxCurve(.19f,.42f);main.startSpeed=new ParticleSystem.MinMaxCurve(.10f,.48f);
-            main.startSize=new ParticleSystem.MinMaxCurve(radius*.13f,Mathf.Max(.15f,radius*.49f));main.startColor=spell.Color;
+            main.startSize=spell.spec.element=="water"?new ParticleSystem.MinMaxCurve(radius*.07f,Mathf.Max(.07f,radius*.24f)):new ParticleSystem.MinMaxCurve(radius*.10f,Mathf.Max(.12f,radius*.35f));main.startColor=spell.Color;
             var shape=p.shape;shape.shapeType=ParticleSystemShapeType.Sphere;shape.radius=radius*.34f;
             var em=p.emission;em.rateOverTime=spell.spec.id=="fire_meteor"?65:spell.spec.multi!=null?20:37;
             var color=p.colorOverLifetime;color.enabled=true;var gradient=new Gradient();
@@ -147,16 +177,24 @@ namespace BrawlArcano.VFX {
             var r=p.GetComponent<ParticleSystemRenderer>();r.sharedMaterial=material;r.shadowCastingMode=ShadowCastingMode.Off;
             p.Play();
         }
-        public GameObject BuildImpact(SpellAsset spell,Vector3 point,float radius,Vector3? floor,bool flash){
+        public GameObject BuildImpact(SpellAsset spell,Vector3 point,float radius,Vector3? floor,bool flash,ArenaRuntime arena=null,float now=0,Vector3? incoming=null){
             string id=spell.spec.id,e=spell.spec.element;int style=Style(e);var color=spell.Color;
             float r=Mathf.Clamp(Mathf.Max(radius,Mathf.Max(.76f,spell.spec.radius*1.07f)),.76f,9f);
             var g=Child(parent,"Impact sigil • "+id,point,Vector3.one,Quaternion.identity);
             var envelope=g.AddComponent<FxEnvelope>();float life=e=="thunder"?.86f:e=="fire"?1.02f:e=="gravity"?1.28f:1.12f;
             if(id=="light_barrier")life=.85f;
-            envelope.life=life;envelope.startScale=.69f;envelope.endScale=1.025f;
+            envelope.life=life;envelope.startScale=id=="rock_quake"||e=="ice"?1:.69f;envelope.endScale=id=="rock_quake"||e=="ice"?1:1.025f;
             // A field is painted only on a real surface near the actual impact.
             var ground=floor.HasValue?floor.Value-point:Vector3.zero;
-            if(floor.HasValue)Field(g.transform,"Textured elemental impact field",ground+Vector3.up*.065f,r,style,color,0,.92f);
+            Vector3 flat=incoming??Vector3.forward;flat.y=0;if(flat.sqrMagnitude<.001f)flat=Vector3.forward;flat.Normalize();
+            bool GroundAt(Vector3 offset,out Vector3 local){
+                local=ground+offset;
+                if(!arena)return floor.HasValue;
+                var world=point+local;
+                if(!arena.TryFloor(world.x,world.z,now,out var y)||Mathf.Abs(y-world.y)>2.0f)return false;
+                local.y=y-point.y;return true;
+            }
+            // Persistent marks are projected by SurfaceResidue onto actual geometry, not a floating disk.
             float small=spell.spec.multi!=null?.72f:1;
             if(flash&&e!="wind"){
                 var light=g.AddComponent<Light>();light.type=LightType.Point;light.shadows=LightShadows.None;light.color=e=="fire"?new Color(1,.46f,.12f):color;
@@ -165,75 +203,99 @@ namespace BrawlArcano.VFX {
             }
             switch(e){
                 case "fire":{
-                    int count=id=="fire_meteor"?5:spell.spec.multi!=null?2:3;
+                    bool meteor=id=="fire_meteor",fan=spell.spec.multi!=null;
+                    int count=meteor?5:fan?2:3;
                     for(int k=0;k<count;k++){
-                        float a=k*2.39996f;float extent=r*(k==0?0:.24f);
-                        var pos=new Vector3(Mathf.Cos(a)*extent,r*(.25f+.10f*(k%3)),Mathf.Sin(a)*extent);
-                        float size=r*(k==0?.36f:.19f+Random.value*.15f);
-                        var fire=Surface(g.transform,"Rolling fire billow",Meshes.Sphere,pos,new Vector3(size,size*(1.38f+k%3*.18f),size),Quaternion.Euler(k*31,0,0),style,color,0,.77f);
-                        Throw(fire,life,new Vector3(Mathf.Cos(a)*r*.30f,r*.65f,Mathf.Sin(a)*r*.30f),.10f,new Vector3(35,55,28));
+                        float a=k*2.39996f;float extent=r*(k==0?0:.28f);
+                        var dir=new Vector3(Mathf.Cos(a),0,Mathf.Sin(a));
+                        var pos=(k==0?Vector3.zero:floor.HasValue?ground*.54f:Vector3.zero)+dir*extent+Vector3.up*r*(.18f+.11f*(k%3));
+                        float size=r*(k==0?.27f:.13f+Random.value*.10f);
+                        var fire=Surface(g.transform,"Irregular rolling combustion billow",Meshes.Billow,pos,new Vector3(size*1.16f,size*(1.18f+k%3*.14f),size),Quaternion.Euler(k*31,k*53,0),style,color,4,.88f);
+                        Throw(fire,life,dir*r*.42f+Vector3.up*r*.73f,.13f,new Vector3(35,55,28));
                     }
-                    int tongues=id=="fire_meteor"?11:spell.spec.multi!=null?4:8;
+                    int tongues=meteor?10:fan?3:6;
                     for(int k=0;k<tongues;k++){
                         float a=k*2.39996f;var dir=new Vector3(Mathf.Cos(a),0,Mathf.Sin(a));
-                        float h=r*(.48f+.42f*Random.value),w=r*(.42f+.35f*Random.value);
-                        var tongue=Surface(g.transform,"Turbulent upward tongues of flame",Meshes.Ray,ground+dir*r*(.15f+.27f*Random.value)+Vector3.up*.10f,new Vector3(w,h,w),Quaternion.FromToRotation(Vector3.up,(Vector3.up+dir*.52f).normalized),style,color,2,.93f);
-                        Throw(tongue,life,dir*r*.34f+Vector3.up*r*.65f,0,new Vector3(15,75,20));
+                        float h=r*(.43f+.26f*Random.value),w=r*(.28f+.19f*Random.value);
+                        var axis=(Vector3.up+dir*(.34f+.51f*Random.value)).normalized;
+                        var pos=ground+dir*r*(.09f+.32f*Random.value)+Vector3.up*r*.13f;
+                        var tongue=Surface(g.transform,"Swept tongues of flame",Meshes.Flow,pos,new Vector3(w,w,h),Quaternion.FromToRotation(Vector3.back,axis),style,color,3,.86f);
+                        Throw(tongue,life,dir*r*.40f+Vector3.up*r*.32f,.04f,new Vector3(6,25,7));
                     }
-                    var front=Surface(g.transform,"Heat blast front",Meshes.WaveRing,ground+Vector3.up*.08f,new Vector3(r,r*.56f,r),Quaternion.identity,style,color,0,.64f);
-                    Grow(front,life,.22f);
-                    if(id=="fire_meteor")EjectMinerals(g.transform,8,r,life,"VolcanicRock");
+                    var front=Surface(g.transform,"Shattered heat wavefront",Meshes.WaveRing,ground+Vector3.up*.07f,new Vector3(r,r*.23f,r),Quaternion.identity,style,color,4,.50f);
+                    Grow(front,life,.14f);
+                    if(meteor)EjectMinerals(g.transform,10,r,life,"VolcanicRock");
                     break;
                 }
                 case "water":{
-                    var wave=Surface(g.transform,"Breaking circular sheet of water",Meshes.WaveRing,ground+Vector3.up*.08f,new Vector3(r,r*1.12f,r),Quaternion.identity,style,color,1,.87f);
-                    Grow(wave,life,.22f);
-                    if(id=="water_wave"){
-                        var breaker=Surface(g.transform,"Tall folded hydraulic breaker",Meshes.Wave,ground+Vector3.up*.08f,new Vector3(r*1.1f,r*.84f,r*.94f),Quaternion.Euler(0,35,0),style,color,1,.92f);
-                        Grow(breaker,life,.14f);
-                    }
-                    int count=id=="water_wave"?6:4;
+                    bool wave=id=="water_wave",tide=id=="water_tide";
+                    var ripple=Surface(g.transform,"Low breaking circular sheet",Meshes.WaveRing,ground+Vector3.up*.055f,new Vector3(r,r*.38f,r),Quaternion.identity,style,color,1,.74f);
+                    Grow(ripple,life,.19f);
+                    int count=wave?4:tide?3:2;
                     for(int k=0;k<count;k++){
-                        float a=k*Mathf.PI*2/count;var direction=new Vector3(Mathf.Cos(a),0,Mathf.Sin(a));
-                        var splash=Surface(g.transform,"Raised splash crest",Meshes.Wave,ground+direction*r*.32f,new Vector3(r*.46f,r*.53f,r*.52f),Quaternion.LookRotation(direction),style,color,1,.87f);
-                        Throw(splash,life,direction*r*.46f+Vector3.up*r*.31f,r*.75f,new Vector3(12,0,0));
-                    }break;
+                        float a=k*Mathf.PI*2/count+.47f;var direction=new Vector3(Mathf.Cos(a),0,Mathf.Sin(a));
+                        float extent=r*(wave?.54f:.35f);
+                        var splash=Surface(g.transform,"Thin outward splash crest",Meshes.Wave,(wave?ground:ground*.40f)+direction*extent+Vector3.up*.04f,
+                            new Vector3(r*(wave?.71f:.38f),r*(wave?.69f:.48f),r*.38f),Quaternion.LookRotation(direction),style,color,1,.83f);
+                        Throw(splash,life,direction*r*.73f+Vector3.up*r*.35f,r*.91f,new Vector3(-24,0,0));
+                    }
+                    if(wave){
+                        // Secondary water ribbon: transparent sheets and wake, not a solid crystal-shaped blob.
+                        var breaker=Surface(g.transform,"Forward hydraulic breaker",Meshes.Wave,ground+Vector3.up*.10f,
+                            new Vector3(r*1.12f,r*.74f,r*.43f),Quaternion.LookRotation(flat),style,color,1,.78f);
+                        Throw(breaker,life,flat*r*.45f+Vector3.up*r*.18f,r*.72f,new Vector3(-8,0,0));
+                    }
+                    break;
                 }
                 case "thunder":{
-                    int branches=id=="thunder_chain"?2:4;
-                    float h=id=="thunder_storm"?Mathf.Max(7,r*2.8f):Mathf.Clamp(r*2.5f,2.9f,8);
-                    Bolt(g.transform,new Vector3(r*.22f,h,-r*.12f),Vector3.up*.06f,color,Mathf.Clamp(r*.061f,.055f,.18f),branches,.56f,16);
-                    for(int k=0;k<4;k++){
+                    bool storm=id=="thunder_storm",chain=id=="thunder_chain";
+                    int branches=chain?4:storm?5:3;
+                    Vector3 origin=storm?new Vector3(r*.22f,Mathf.Max(7,r*2.8f),-r*.12f):-flat*Mathf.Max(1.55f,r*1.7f)+Vector3.up*(chain?.75f:1.25f);
+                    Bolt(g.transform,origin,Vector3.up*.06f,color,Mathf.Clamp(r*.064f,.045f,.17f),branches,storm?.56f:.39f,storm?17:12);
+                    for(int k=0;k<(chain?5:4);k++){
                         float a=k*Mathf.PI*.5f+.34f;var d=new Vector3(Mathf.Cos(a),0,Mathf.Sin(a));
-                        Bolt(g.transform,Vector3.up*.20f,ground+d*r*.88f+Vector3.up*.13f,color,Mathf.Clamp(r*.034f,.027f,.11f),1,.43f,8);
+                        if(!GroundAt(d*r*.88f,out var local))local=Vector3.up*.09f+d*r*.73f;
+                        Bolt(g.transform,Vector3.up*.20f,local+Vector3.up*.11f,color,Mathf.Clamp(r*.036f,.026f,.11f),1,.38f,8);
                     }
-                    var pulse=Surface(g.transform,"Electric shock plasma",Meshes.Sphere,Vector3.up*r*.17f,Vector3.one*r*.46f,Quaternion.identity,style,color,0,.75f);
-                    Grow(pulse,life,.10f);
+                    var pulse=Surface(g.transform,"Electric shock plasma",Meshes.Billow,Vector3.up*r*.10f,Vector3.one*r*.25f,Quaternion.identity,style,color,0,.59f);
+                    Grow(pulse,life,.085f);
                     break;
                 }
                 case "rock":{
-                    int count=id=="rock_quake"?15:id=="rock_shards"?4:9;
+                    bool quake=id=="rock_quake";
+                    int count=quake?14:id=="rock_shards"?4:8;
                     for(int k=0;k<count;k++){
-                        float a=k*2.39996f;var d=new Vector3(Mathf.Cos(a),0,Mathf.Sin(a));float distance=r*(.19f+.61f*(k%4)/3f);
-                        float h=r*(id=="rock_quake"?.25f+Random.value*.24f:.32f+Random.value*.20f);
-                        var rock=Solid(g.transform,"Erupting jagged rock",Meshes.Rock,ground+d*distance+Vector3.up*h*.11f,new Vector3(h*.76f,h,h*.76f),Quaternion.Euler(Random.Range(-37,37),a*Mathf.Rad2Deg,Random.Range(-25,25)),"CitadelAshlar");
-                        Throw(rock,life,d*r*.47f+Vector3.up*r*.72f,r*1.10f,Random.onUnitSphere*170);
+                        float a=k*2.39996f;var d=new Vector3(Mathf.Cos(a),0,Mathf.Sin(a));float distance=r*(.18f+.66f*(k%5)/4f);
+                        float h=r*(quake?.16f+Random.value*.16f:.18f+Random.value*.14f);
+                        var pos=ground+d*distance;
+                        if(quake&&!GroundAt(d*distance,out pos))continue;
+                        var rot=Quaternion.Euler(Random.Range(-42,42),a*Mathf.Rad2Deg,Random.Range(-34,34));
+                        if(quake){
+                            var wedge=Solid(g.transform,"Fractured ground thrust",Meshes.Rock,pos+Vector3.up*h*.12f,new Vector3(h*.70f,h*1.32f,h*.47f),rot,"CitadelAshlar");
+                            Grow(wedge,life,.13f+(k%4)*.045f,(k%5)*.042f,true);
+                            var loose=Solid(g.transform,"Dislodged small mineral",Meshes.Rock,pos+Vector3.up*h*.38f,Vector3.one*h*.34f,rot,"CitadelAshlar");
+                            Throw(loose,life,d*r*.31f+Vector3.up*r*.54f,r*1.22f,Random.onUnitSphere*165);
+                        }else{
+                            var rock=Solid(g.transform,"Ejected jagged rock",Meshes.Rock,pos+Vector3.up*h*.11f,new Vector3(h*.73f,h,h*.67f),rot,"CitadelAshlar");
+                            Throw(rock,life,d*r*.64f+Vector3.up*r*.50f,r*1.12f,Random.onUnitSphere*170);
+                        }
                     }
-                    var dust=Surface(g.transform,"Expanding stone dust",Meshes.WaveRing,ground+Vector3.up*.09f,new Vector3(r,r*.74f,r),Quaternion.identity,style,color,0,.58f);Grow(dust,life,.24f);
+                    var dust=Surface(g.transform,"Expanding stone dust",Meshes.WaveRing,ground+Vector3.up*.07f,new Vector3(r,r*.43f,r),Quaternion.identity,style,color,0,.48f);Grow(dust,life,.26f);
                     break;
                 }
                 case "ice":{
-                    int count=id=="ice_nova"?17:id=="ice_freeze"?8:9;
+                    bool wall=id=="ice_freeze";int count=id=="ice_nova"?17:wall?6:7;
                     for(int k=0;k<count;k++){
                         float a=k*Mathf.PI*2/count+.11f*(k%2);var dir=new Vector3(Mathf.Cos(a),0,Mathf.Sin(a));
-                        float rr=r*(k%3==0?.42f:.62f+.12f*(k%2)),h=r*(.32f+.28f*Random.value);
-                        h=Mathf.Clamp(h,.42f,2.8f);
-                        var crystal=Solid(g.transform,"Growing glacial crystal",Meshes.Shard,ground+dir*rr+Vector3.up*.025f,new Vector3(h*.65f,h,h*.65f),Quaternion.FromToRotation(Vector3.up,(Vector3.up+dir*.48f).normalized),"GlacialIce");
+                        float rr=r*(k%3==0?.42f:.62f+.12f*(k%2)),h=r*(wall?.15f+.12f*Random.value:.26f+.28f*Random.value);
+                        h=Mathf.Clamp(h,.28f,2.5f);
+                        if(!GroundAt(dir*rr,out var basePoint))continue;
+                        var crystal=Solid(g.transform,"Growing glacial crystal",Meshes.Shard,basePoint+Vector3.up*.025f,new Vector3(h*.65f,h,h*.65f),Quaternion.FromToRotation(Vector3.up,(Vector3.up+dir*.48f).normalized),"ConjuredIce");
                         Grow(crystal,life,.15f+(k%3)*.025f,k%4*.018f,true);
-                        var splinter=Solid(g.transform,"Glacial flying splinter",Meshes.Shard,ground+dir*r*.22f+Vector3.up*.1f,new Vector3(h*.25f,h*.47f,h*.25f),Quaternion.FromToRotation(Vector3.up,Vector3.up+dir),"GlacierTrim");
+                        var splinter=Solid(g.transform,"Glacial flying splinter",Meshes.Shard,ground+dir*r*.22f+Vector3.up*.1f,new Vector3(h*.25f,h*.47f,h*.25f),Quaternion.FromToRotation(Vector3.up,Vector3.up+dir),"ConjuredIceFrost");
                         Throw(splinter,life,dir*r*.73f+Vector3.up*r*.52f,r*1.10f,new Vector3(95,160,110));
                     }
-                    var shock=Surface(g.transform,"Cold expanding dome",Meshes.Dome,ground+Vector3.up*.08f,new Vector3(r,r*.54f,r),Quaternion.identity,style,color,0,.40f);Grow(shock,life,.26f);
+                    var shock=Surface(g.transform,"Low expanding frost front",Meshes.WaveRing,ground+Vector3.up*.065f,new Vector3(r,r*.24f,r),Quaternion.identity,style,color,0,.38f);Grow(shock,life,.25f);
                     break;
                 }
                 case "gravity":{

@@ -8,24 +8,38 @@ from models import Mesh,make_materials
 from convert_models import stats
 from math import sin,cos,pi
 def ice_wall():
- m=Mesh("Ice wall crystal masonry");rng=random.Random(408)
- # Full solid core remains in the canonical rectangular cover envelope.
- m.block((0,0,1.35),(4.72,.61,2.70),"GlacialIce",.085)
- for i in range(7):
-  x=(i-3)*.634;h=2.72+rng.uniform(-.08,.18)
-  m.profile((x,0,0),[(0,.32),(.10,.37),(.69,.34),(h*.74,.30),(h-.18,.28),(h,.13)],"GlacialIce",6,pi/6,ell=(1,.91),ridge=.13)
-  for sign in (-1,1):
-   y=sign*.29
-   m.gem((x+.05,y,.08),.095,1.38+rng.random()*.53,"GlacierTrim",pi/5,5)
-   m.gem((x-.13,y,1.00),.077,.95+rng.random()*.45,"TempleRuneIce",pi/4,4)
-   # Narrow mineral veins through the faceted ice, not a painted cube grid.
-   pts=[(x-.18,y, .18),(x+.06,y*1.05,.85),(x-.04,y*1.02,1.56),(x+.16,y,2.13)]
-   m.tube(pts,.018,"GlacierTrim",5)
+ m=Mesh("Avalanche glacial bulwark");rng=random.Random(408)
+ # Three overlapping ranks of facets create a continuous defensive silhouette;
+ # no horizontal rectangular back plate, no luminous ornamental strips.
+ # The canonical solid gameplay envelope remains fitted by ArenaFactory.
+ for row in range(3):
+  n=8 if row==1 else 9
+  for i in range(n):
+   x=-2.10+i*4.20/(n-1);y=(row-1)*.14
+   h=(2.78 if row==1 else 2.38)+rng.uniform(-.18,.12)
+   if row==1 and i in (3,5):h=2.9
+   width=(.40 if row==1 else .33)*rng.uniform(.97,1.12)
+   # Turn upper crystal facets toward unequal tilted peaks.
+   angle=rng.uniform(-.30,.30);rings=[]
+   profiles=[(0,.80),(.13,1.0),(.50,.98),(h*.62,.94),(h*.86,.91),(h*.96,.51),(h,.07)]
+   for z,rr in profiles:
+    ring=[]
+    for j in range(6):
+     a=j*pi/3+angle
+     r=width*rr*(1+.08*sin(j*2.9+i*.81+row))
+     ring.append((x+r*cos(a)+rng.uniform(-.021,.021)*z/h,y+r*sin(a)*.53+.035*sin(z*2+i),z))
+    rings.append(ring)
+   m.rows(rings,("ConjuredIce","ConjuredIceDeep","ConjuredIceFrost")[(i+row*2)%3])
+ # Thin overlapping crystalline toes give weight at the junction with masonry.
+ for i in range(12):
+  x=-2.18+i*.395;y=(-1 if i%2 else 1)*.23
+  m.profile((x,y,0),[(0,.19),(.09,.25),(.35+rng.uniform(0,.16),.13),(.61+rng.uniform(0,.32),.015)],
+            "ConjuredIceFrost",5,rng.uniform(0,pi),ell=(1,.55),ridge=.12)
  return m
 def main(out,report):
  out=Path(out);out.mkdir(parents=True,exist_ok=True);bpy.ops.wm.read_factory_settings(use_empty=True)
  mats=make_materials()
- for k,source in [("GlacialIce","Ice"),("GlacierTrim","IceLight"),("TempleRuneIce","Crystal")]:
+ for k,source in [("ConjuredIce","Ice"),("ConjuredIceFrost","IceLight"),("ConjuredIceDeep","Ice")]:
   mats[k]=mats[source].copy();mats[k].name=k
  ice_wall().obj(mats);before=stats();dest=out/"fx_ice_wall.fbx"
  bpy.ops.export_scene.fbx(filepath=str(dest),object_types={"MESH"},axis_forward="-Z",axis_up="Y",apply_unit_scale=True,add_leaf_bones=False,bake_anim=False)

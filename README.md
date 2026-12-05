@@ -8,6 +8,7 @@
 
 Um jogo de combate mágico em primeira pessoa, para até quatro jogadores, ambientado em santuários flutuantes que reagem às suas magias.
 
+![Unity 6.3 LTS](https://img.shields.io/badge/Unity-6.3%20LTS-222222?style=flat-square&logo=unity&logoColor=white)
 ![Godot 4.7.2](https://img.shields.io/badge/Godot-4.7.2-478cbf?style=flat-square&logo=godotengine&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-servidor-3178c6?style=flat-square&logo=typescript&logoColor=white)
 ![Colyseus 0.18](https://img.shields.io/badge/Colyseus-0.18-7055b7?style=flat-square)
@@ -20,7 +21,15 @@ Um jogo de combate mágico em primeira pessoa, para até quatro jogadores, ambie
 
 ---
 
-> **Branch experimental Unity 6.3 LTS:** o jogo Godot e servidor originais permanecem preservados. Veja a [nova fundação em Unity](unity/README.md), a [comparação real das seis arenas](docs/unity/media/six-arena-current-comparison.webp), a [iluminação integrada — antes/depois](docs/unity/INTEGRATED_LIGHTING.md), a [Cidadela monumental e o cajado autoral](docs/unity/CITADEL_MONUMENTS.md), a [Geleira Partida com relevo alpino real, neve e gelo](docs/unity/GLACIER_ALPINE.md), o [Templo Vulcânico monumental](docs/unity/VOLCANO_PRODUCTION.md), a [Floresta Arcana e seu caminho orgânico](docs/unity/FOREST_ORGANIC.md), as [Ruínas no Céu com mar de nuvens tridimensional](docs/unity/SKY_VOLUMETRIC.md), o [Santuário das Armadilhas](docs/unity/SANCTUARY_PRODUCTION.md), a [biblioteca CC0 adaptada](docs/unity/ENVIRONMENT_LIBRARY.md), o [familiar CC0 adaptado](docs/unity/FAMILIAR_PRODUCTION.md), o [Relicário do Guardião, movimento e HUD](docs/unity/FIRST_PERSON_PRODUCTION.md), os [24 feitiços e três rituais em execução](docs/unity/SPELL_VFX.md) e o [relatório de validação real](docs/unity/VALIDATION.md). As capturas e instruções abaixo referem-se ao jogo Godot.
+> **Fundação Unity 6.3 LTS (em desenvolvimento):** integrada à `main` por solicitação explícita do colaborador, no diretório independente `unity/`. O jogo Godot e servidor originais permanecem preservados. Veja a [nova fundação em Unity](unity/README.md), a [comparação real das seis arenas](docs/unity/media/six-arena-current-comparison.webp), a [iluminação integrada — antes/depois](docs/unity/INTEGRATED_LIGHTING.md), a [Cidadela monumental e o cajado autoral](docs/unity/CITADEL_MONUMENTS.md), a [Geleira Partida com relevo alpino real, neve e gelo](docs/unity/GLACIER_ALPINE.md), o [Templo Vulcânico monumental](docs/unity/VOLCANO_PRODUCTION.md), a [Floresta Arcana e seu caminho orgânico](docs/unity/FOREST_ORGANIC.md), as [Ruínas no Céu com mar de nuvens tridimensional](docs/unity/SKY_VOLUMETRIC.md), o [Santuário das Armadilhas](docs/unity/SANCTUARY_PRODUCTION.md), a [biblioteca CC0 adaptada](docs/unity/ENVIRONMENT_LIBRARY.md), o [familiar CC0 adaptado](docs/unity/FAMILIAR_PRODUCTION.md), o [Relicário do Guardião, movimento e HUD](docs/unity/FIRST_PERSON_PRODUCTION.md), os [24 feitiços e três rituais em execução](docs/unity/SPELL_VFX.md), a [produção de trajetórias e impactos nas superfícies reais](docs/unity/ELEMENTAL_SURFACES.md) e o [relatório de validação real](docs/unity/VALIDATION.md). As capturas e instruções abaixo referem-se ao jogo Godot.
+
+### Fundação Unity — prévia no executável
+
+Modo de treino offline jogável, quatro familiares e seis arenas. A integração multiplayer do cliente Unity ainda está em desenvolvimento; o servidor Godot/Colyseus original continua disponível. As imagens seguintes são capturas da Unity, não concepts.
+
+<table><tr><td width="50%"><img src="docs/unity/media/keeper-keeper-idle.webp" alt="Cidadela, cajado e HUD reais da Unity"></td><td width="50%"><img src="docs/unity/media/six-arena-current-comparison.webp" alt="Seis arenas reais da Unity"></td></tr></table>
+
+[**Executar a versão Unity →**](unity/README.md) · [Validação e pendências](docs/unity/VALIDATION.md)
 
 ## A batalha
 

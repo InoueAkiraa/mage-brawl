@@ -7897,18 +7897,18 @@
     },
     {
       "source": "tools/unity_pipeline/spell_mesh_assets.py",
-      "source_sha256": "aafe8b9752f2ad11aaacda39aa7d7a1eff0b9a4efdb3364930301276037587fb",
+      "source_sha256": "e85db68ac844848a72f8026b17b725ab7c21eef0db343fa59638d7b788fa3c62",
       "output": "Models/fx_ice_wall.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original solid glacial spell mesh; canonical wall envelope",
-      "triangles": 2188,
+      "triangles": 2512,
       "uv": true,
       "normals_finite": true,
       "degenerate_triangles": 0,
       "materials": [
-        "GlacialIce",
-        "GlacierTrim",
-        "TempleRuneIce"
+        "ConjuredIce",
+        "ConjuredIceDeep",
+        "ConjuredIceFrost"
       ],
       "roundtrip": "pass"
     },

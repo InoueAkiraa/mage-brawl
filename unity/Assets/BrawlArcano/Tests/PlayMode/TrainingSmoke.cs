@@ -255,10 +255,10 @@ public sealed class TrainingSmoke {
             Object.Destroy(projectile);
             s.effects.Impact(spell,position,3,false,feet);
         }
-        Assert.That(s.effects.Visuals.Meshes.MeshCount,Is.EqualTo(10));
+        Assert.That(s.effects.Visuals.Meshes.MeshCount,Is.EqualTo(12));
         var m=s.effects.Visuals.Meshes;
         bool Finite(float f)=>!float.IsNaN(f)&&!float.IsInfinity(f);
-        foreach(var mesh in new[]{m.Disk,m.Sphere,m.Dome,m.Shard,m.Rock,m.Torus,m.Wave,m.WaveRing,m.Spiral,m.Ray}){
+        foreach(var mesh in new[]{m.Disk,m.Sphere,m.Dome,m.Shard,m.Rock,m.Torus,m.Wave,m.WaveRing,m.Spiral,m.Ray,m.Flow,m.Billow}){
             Assert.That(mesh.vertexCount,Is.GreaterThan(0));
             Assert.That(mesh.vertices.All(v=>Finite(v.x)&&Finite(v.y)&&Finite(v.z)),Is.True,mesh.name+" vertices");
             Assert.That(mesh.normals.All(v=>Finite(v.x)&&Finite(v.y)&&Finite(v.z)),Is.True,mesh.name+" normals");
@@ -268,6 +268,60 @@ public sealed class TrainingSmoke {
         Assert.That(s.effects.ActiveImpactCount,Is.LessThanOrEqualTo(22));
         Assert.That(s.effects.GetComponentsInChildren<BrawlArcano.VFX.FxEnvelope>().All(x=>x.GetComponentsInChildren<Collider>().Length==0),Is.True);
         s.BackToLobby();yield return null;
+    }
+    [UnityTest] public IEnumerator ElementalContactsFollowRealSurfacesAndNeverBridgeCollapse(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;
+        Assert.That(s.SelectArena("island"),Is.True);s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);
+        yield return new WaitForFixedUpdate();
+        var marks=s.effects.Residue;var fire=s.catalog.Spell("fire");
+        var tile=s.Arena.terrain.First(t=>!t.reinforced&&t.Contains(t.WorldCenter.x,t.WorldCenter.y)&&t.TryHeight(t.WorldCenter.x,t.WorldCenter.y,out _));
+        Vector2 c=tile.WorldCenter;Assert.That(tile.TryHeight(c.x,c.y,out var y),Is.True);
+        var hit=new Vector3(c.x,y,c.y);
+        Assert.That(marks.OnGround(fire,s.Arena,hit,1.2f),Is.GreaterThan(0));
+        var mark=tile.surface.transform.GetComponentsInChildren<MeshFilter>().FirstOrDefault(f=>f.name.StartsWith("Elemental residue"));
+        Assert.That(mark,Is.Not.Null);Assert.That(mark.sharedMesh,Is.SameAs(tile.surface.sharedMesh));
+        Assert.That(mark.GetComponent<Collider>(),Is.Null);
+        var block=new MaterialPropertyBlock();mark.GetComponent<MeshRenderer>().GetPropertyBlock(block);
+        Assert.That(block.GetFloat("_Style"),Is.EqualTo(1));
+        bool steam=false;marks.ThermalReaction+=_=>steam=true;
+        marks.OnGround(s.catalog.Spell("water"),s.Arena,hit,1.2f);
+        Assert.That(steam,Is.True,"Water replaces overlapping hot residue");
+        Assert.That(mark.gameObject.activeSelf,Is.False);
+        mark=tile.surface.transform.GetComponentsInChildren<MeshFilter>().First(f=>f.name.StartsWith("Elemental residue")&&f.gameObject.activeSelf);
+        var old=mark;
+        tile.Damage(200,s.Clock);tile.Restore();marks.Tick(0);
+        Assert.That(old.gameObject.activeSelf,Is.False,"Restoration in the same frame must not revive a mark");
+        marks.Clear();
+        var st=s.Arena.structures.First(x=>x.spec.kind=="column"&&x.HasStages&&!x.spec.@fixed);
+        Vector3 contact=st.collision.ClosestPoint(st.collision.bounds.center+Vector3.right*10);
+        s.Magic.DamageStructure(st,1,fire,s.Local,s.Clock,contact,Vector3.right);
+        Assert.That(marks.Count,Is.GreaterThan(0),"Actual structure damage paints surviving mesh");
+        var surfaces=st.visual.GetComponentsInChildren<MeshFilter>().Where(f=>f.name.StartsWith("Elemental residue")).ToArray();
+        Assert.That(surfaces.Length,Is.GreaterThan(0));
+        Assert.That(surfaces.All(f=>f.sharedMesh==f.transform.parent.GetComponent<MeshFilter>().sharedMesh),Is.True);
+        s.Magic.DamageStructure(st,st.Hp+1,fire,s.Local,s.Clock);
+        marks.Tick(0);Assert.That(marks.Count,Is.Zero);
+        marks.Clear();
+        for(int i=0;i<100;i++){
+            var t=s.Arena.terrain[i%s.Arena.terrain.Length];var q=t.WorldCenter;
+            if(t.TryHeight(q.x,q.y,out var h))marks.OnGround(s.catalog.spells[i%s.catalog.spells.Length],s.Arena,new Vector3(q.x,h,q.y),3.5f);
+        }
+        Assert.That(marks.Count,Is.LessThanOrEqualTo(BrawlArcano.VFX.SurfaceResidue.MaxMarks));
+        Assert.That(marks.VertexBudget,Is.LessThanOrEqualTo(BrawlArcano.VFX.SurfaceResidue.MaxVertices));
+        Assert.That(marks.DrawBudget,Is.LessThanOrEqualTo(BrawlArcano.VFX.SurfaceResidue.MaxDraws));
+        marks.Tick(11);Assert.That(marks.Count,Is.Zero);
+        s.BackToLobby();yield return null;
+        Assert.That(s.SelectArena("sky"),Is.True);s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);yield return new WaitForFixedUpdate();
+        var mover=s.Arena.platforms[0];
+        tile=mover.GetComponentsInChildren<TerrainTile>().First(t=>t.Contains(t.WorldCenter.x,t.WorldCenter.y));
+        c=tile.WorldCenter;Assert.That(tile.TryHeight(c.x,c.y,out y),Is.True);
+        marks.OnTerrainContact(fire,tile,new Vector3(c.x,y,c.y),Vector3.up,1);
+        mark=tile.surface.transform.GetComponentsInChildren<MeshFilter>().First(f=>f.name.StartsWith("Elemental residue"));
+        var before=mark.transform.position;var surfaceBefore=tile.surface.transform.position;
+        mover.Sample(s.Clock+mover.floor.move.period*.26f);Physics.SyncTransforms();
+        Assert.That(Vector3.Distance(mark.transform.position-before,tile.surface.transform.position-surfaceBefore),Is.LessThan(.001f));
+        s.BackToLobby();yield return null;Assert.That(marks.Count,Is.Zero);
     }
     [UnityTest] public IEnumerator RitualWeatherUsesAuthorityAndRestoresAllMaps(){
         yield return SceneManager.LoadSceneAsync("Training");yield return null;
