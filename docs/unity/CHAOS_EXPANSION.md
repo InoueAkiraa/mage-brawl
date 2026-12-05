@@ -12,7 +12,7 @@ O primeiro protótipo de equipamento tinha atribuição fixa. Esta versão permi
 - A apresentação de energia nasce no **marcador óptico da peça 3D realmente empunhada**, tanto no mundo quanto no modelo de primeira pessoa. O pulso luminoso percorre a linha visual do contato virtual confirmado, com uma conexão curta no overlay da mão. O ponto do contato, dano, cobertura e autoridade do jogo não dependem do modelo, câmera, animação ou trajetória cosmética. Não há operação física de arma real. A camada de efeitos e seus marcadores são descartados na restauração.
 - A seleção, inspeção e ação têm gestos originais diferentes. No retorno, o grimório e todos os estados originais reaparecem; dano que aconteceu durante o evento continua real.
 
-O [levantamento de assets](CHAOS_ANOMALY.md) encontrou opções CC0 e CC-BY de modelos fictícios. Nenhum candidato contemporâneo gratuito comprovou conjuntamente aparência superior, origem e licença de redistribuição; o modelo alienígena encontrado fica reservado a uma possível anomalia separada. Nesta passagem, o acabamento principal é autoral, reutilizando materiais licenciados já inventariados.
+O [levantamento de assets](CHAOS_ANOMALY.md) encontrou opções CC0 e CC-BY de modelos fictícios. A [prospecção adicional de modelos prontos com acabamento realista](FICTIONAL_EQUIPMENT_ASSETS.md) registra as licenças, os candidatos, os downloads indisponíveis e os motivos de não integração. Nenhum candidato contemporâneo gratuito comprovou conjuntamente aparência superior, origem e licença de redistribuição; o modelo alienígena encontrado fica reservado a uma possível anomalia separada. Nesta passagem, o acabamento principal é autoral, reutilizando materiais licenciados já inventariados.
 
 ## Grimório Embaralhado
 
