@@ -32,6 +32,8 @@ def main(model,output,texture_dir=None):
     for key in ("MineralTeamWool","MineralBurgundy","MineralWoolShadow","MineralBinding"):mapping[key]="familiar_wool"
     for key in ("MineralLeather","MineralLeatherDark"):mapping[key]="familiar_leather"
     for key in ("MineralSkin","MineralSkinLight","MineralSkinDark"):mapping[key]="familiar_mineral"
+    mapping.update({"StaffWood":"staff_heartwood","StaffBronze":"staff_bronze","StaffGoldEdge":"staff_goldedge","StaffPatina":"staff_patina",
+                    "StaffLeather":"familiar_leather","StaffDarkLeather":"familiar_leather","StaffCloth":"familiar_wool"})
     for mat in bpy.data.materials:
         folder=Path(texture_dir) if texture_dir else None
         if mat.name in ("TempleRuneVoid","SanctuaryPortalCrystal","TrapRune","TrapCore","SanctuaryEmber"):
@@ -78,7 +80,7 @@ def main(model,output,texture_dir=None):
             n=nodes.new("ShaderNodeTexImage");n.image=bpy.data.images.load(str(p.resolve()),check_existing=True)
             if suffix=="albedo":
                 mix=nodes.new("ShaderNodeMixRGB");mix.blend_type="MULTIPLY";mix.inputs[0].default_value=1
-                tint={"MineralTeamWool":(.13,.22,.31,1),"MineralBurgundy":(.33,.13,.12,1),"MineralWoolShadow":(.22,.24,.27,1),"MineralBinding":(.66,.44,.22,1),"MineralLeather":(.44,.29,.17,1),"MineralLeatherDark":(.25,.16,.10,1),"MineralSkin":(.87,.94,.85,1),"MineralSkinLight":(1.07,1.08,.98,1),"MineralSkinDark":(.59,.73,.64,1),"TeamCloth":(.34,.23,.36,1),"TeamTrim":(.63,.49,.33,1),"StoneDark":(.67,.68,.72,1),
+                tint={"StaffLeather":(.32,.15,.12,1),"StaffDarkLeather":(.16,.10,.08,1),"MineralTeamWool":(.13,.22,.31,1),"MineralBurgundy":(.33,.13,.12,1),"MineralWoolShadow":(.22,.24,.27,1),"MineralBinding":(.66,.44,.22,1),"MineralLeather":(.44,.29,.17,1),"MineralLeatherDark":(.25,.16,.10,1),"MineralSkin":(.87,.94,.85,1),"MineralSkinLight":(1.07,1.08,.98,1),"MineralSkinDark":(.59,.73,.64,1),"TeamCloth":(.34,.23,.36,1),"TeamTrim":(.63,.49,.33,1),"StoneDark":(.67,.68,.72,1),
                       "SanctuaryRecess":(.49,.46,.57,1),"SanctuaryBronze":(.90,.62,.33,1),"SanctuaryBanner":(.48,.15,.27,1),
                       "SkyCliffDeep":(.59,.60,.72,1),"SkyBronze":(.88,.69,.39,1),"SkyBanner":(.78,.23,.13,1),
                       "ForestBarkDark":(.55,.43,.26,1),"ForestBarkMoss":(.58,.76,.30,1),"ForestLeafDeep":(.65,.81,.50,1),"ForestLeafGold":(.90,.74,.29,1),
@@ -89,6 +91,12 @@ def main(model,output,texture_dir=None):
             else:
                 n.image.colorspace_settings.name="Non-Color";nn=nodes.new("ShaderNodeNormalMap");nn.inputs["Strength"].default_value=.35
                 links.new(n.outputs["Color"],nn.inputs["Color"]);links.new(nn.outputs["Normal"],bs.inputs["Normal"])
+        if mat.name.startswith("Staff") and (folder/f"{key}_metallicsmooth.png").exists():
+            packed=nodes.new("ShaderNodeTexImage");packed.image=bpy.data.images.load(str((folder/f"{key}_metallicsmooth.png").resolve()),check_existing=True)
+            packed.image.colorspace_settings.name="Non-Color"
+            split=nodes.new("ShaderNodeSeparateColor");links.new(packed.outputs["Color"],split.inputs[0]);links.new(split.outputs["Red"],bs.inputs["Metallic"])
+            invert=nodes.new("ShaderNodeMath");invert.operation="SUBTRACT";invert.inputs[0].default_value=1
+            links.new(packed.outputs["Alpha"],invert.inputs[1]);links.new(invert.outputs[0],bs.inputs["Roughness"])
     bpy.ops.mesh.primitive_plane_add(size=size*200,location=(center.x,center.y,low.z-.008))
     floor=bpy.context.object;floor.name="Review background"
     material=bpy.data.materials.new("Studio slate");material.diffuse_color=(.085,.075,.105,1);material.use_nodes=True

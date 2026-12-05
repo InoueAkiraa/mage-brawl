@@ -72,3 +72,6 @@ Run the generated desktop player with `--review=lobby --capture=/absolute/path/l
 
 ### Familiar e cajado astrolábio
 [Adaptação do Wizard Creation CC0, cabeça não humana, 22 ossos e física de ragdoll](../docs/unity/FAMILIAR_PRODUCTION.md). O Goblin CC0 está guardado como fonte futura para inimigos, não como avatar jogável.
+
+### Primeira pessoa e HUD
+[Relicário do Guardião — cajado artesanal, mão articulada, câmera e instrumentos](../docs/unity/FIRST_PERSON_PRODUCTION.md). A nova peça usa dois scans CC0, uma ótica de cristal própria, gestos confirmados por autoridade. O HUD reflete estado real, e o acabamento pictórico permanente é aplicado uma vez à composição final.

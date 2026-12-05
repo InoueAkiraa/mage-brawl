@@ -20,6 +20,14 @@ namespace BrawlArcano.VFX {
             if(!volume||!field||!rings)throw new InvalidOperationException("Regenerate Unity Foundation: missing spell VFX materials");
         }
         public static int Style(string e)=>Mathf.Max(1,Array.IndexOf(GameData.Elements,e)+1);
+        // The local actor is not required to look through the interior of a
+        // large meteor or wave at its authoritative spawn. The physical
+        // radius, position and contacts are completely unchanged.
+        public static float ProjectilePresentationScale(float radius,float travelled){
+            float distance=2.05f+Mathf.Clamp(radius,.2f,2.2f)*1.35f;
+            return Mathf.Lerp(.11f,1,Mathf.SmoothStep(0,1,Mathf.Clamp01(travelled/distance)));
+        }
+
         static Color Pigment(Color c){c.a=1;return c;}
         GameObject Child(Transform root,string name,Vector3 pos,Vector3 scale,Quaternion rotation){
             var g=new GameObject(name);g.transform.SetParent(root,false);g.transform.localPosition=pos;g.transform.localScale=scale;g.transform.localRotation=rotation;return g;

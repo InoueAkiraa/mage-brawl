@@ -190,6 +190,8 @@ namespace BrawlArcano.Gameplay {
                 yield return CaptureTrap(s,path,trapArg==null?"s4":trapArg.Substring(10));yield break;
             }
             if(mode=="familiar"){yield return FamiliarReviewCapture.Run(s,path);yield break;}
+            if(mode=="first-person"||mode=="first-person-hud"){yield return FirstPersonReviewCapture.Run(s,path,mode=="first-person-hud");yield break;}
+
             if(mode=="spellbook"){yield return CaptureSpellbook(s,path);yield break;}
             if(mode=="rituals"){yield return CaptureRituals(s,path);yield break;}
             if(mode=="elements"){yield return CaptureElements(s,path);yield break;}

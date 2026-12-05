@@ -36,6 +36,9 @@ namespace BrawlArcano.VFX {
         }
         public GameObject Projectile(SpellAsset spell)=>visuals.CreateProjectile(spell,ParticleMaterial(spell.spec.element));
         public void Cast(SpellAsset spell,Vector3 origin,Vector3 direction,bool local){
+            // First-person conjuration now originates at the actual crystal.
+            // Keep the remote/trap glyph, avoid a duplicate screen-sized halo.
+            if(local)return;
             casts.RemoveAll(x=>!x);if(casts.Count>=18)return;
             var g=new GameObject("Cast glyph • "+spell.spec.id);g.transform.SetParent(transform,false);g.transform.position=origin+direction.normalized*(local?.86f:.70f)+Vector3.up*(local?.11f:.35f);
             g.transform.rotation=Quaternion.LookRotation(direction.sqrMagnitude>.01f?direction:Vector3.forward);

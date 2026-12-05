@@ -586,15 +586,18 @@ public sealed class TrainingSmoke {
         var s=Object.FindAnyObjectByType<TrainingSession>();
         s.SelectArena("sky");s.ReviewControlled=true;s.Begin(s.catalog.presets[0].spells,s.catalog.presets[0].ultimate);
         yield return null;
-        var battle=s.hud.GetComponentsInChildren<RectTransform>(true).Single(t=>t.name=="HUD");
+        var battle=s.hud.GetComponentsInChildren<RectTransform>(true).Single(t=>t.name=="HUD • keeper instruments");
         var labels=battle.GetComponentsInChildren<UnityEngine.UI.Text>(true);
-        Assert.That(labels.Length,Is.EqualTo(15));
+        Assert.That(labels.Length,Is.EqualTo(27));
         foreach(var label in labels){
             var edge=label.GetComponent<UnityEngine.UI.Outline>();
             Assert.That(edge,Is.Not.Null,label.name);
-            Assert.That(edge.effectColor.a,Is.GreaterThan(.85f));Assert.That(edge.effectDistance.x,Is.GreaterThan(1));
+            Assert.That(edge.effectColor.a,Is.GreaterThan(.85f));Assert.That(edge.effectDistance.x,Is.GreaterThan(.7f));
         }
-        Assert.That(battle.Find("Aim").GetComponent<UnityEngine.UI.Outline>(),Is.Not.Null);
+        var aim=battle.Find("Arcane aim reticle").GetComponent<BrawlArcano.UI.ArcaneDialGraphic>();
+        Assert.That(aim.kind,Is.EqualTo(BrawlArcano.UI.ArcaneDialKind.Reticle));
+        Assert.That(aim.rectTransform.anchoredPosition,Is.EqualTo(Vector2.zero));
+        Assert.That(aim.rectTransform.rect.width,Is.LessThanOrEqualTo(18));
         s.BackToLobby();yield return null;
     }
     [UnityTest] public IEnumerator WoodlandRootStairsAndCrystalUsePhysicalDamageOwners(){
@@ -666,6 +669,61 @@ public sealed class TrainingSmoke {
         s.enabled=true;s.BackToLobby();yield return null;
     }
 
+    [UnityTest] public IEnumerator KeeperHudReflectsRealCooldownVitalsAndRitual(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;
+        s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);yield return new WaitForFixedUpdate();
+        var dials=s.hud.GetComponentsInChildren<BrawlArcano.UI.ArcaneDialGraphic>(true);
+        var health=dials.Single(x=>x.name=="Vitality • engraved dial");var mana=dials.Single(x=>x.name=="Essence • engraved dial");
+        Assert.That(dials.Count(x=>x.kind==BrawlArcano.UI.ArcaneDialKind.SlotMask),Is.EqualTo(8));
+        Assert.That(s.hud.GetComponentsInChildren<UnityEngine.UI.Mask>(true).Length,Is.GreaterThanOrEqualTo(8));
+        Assert.That(s.SelectSpellSlot(1),Is.True);var spell=s.SelectedSpell;
+        Assert.That(s.Magic.TryCast(s.Local,spell,s.Local.transform.position+s.cameraRig.FlatForward*9,s.Clock),Is.True);
+        s.Local.State.Hit(s.catalog.Spell("fire").spec,21,"review",s.Clock);s.Local.State.CreditKill(false);
+        s.hud.Refresh(false);
+        Assert.That(health.Value,Is.EqualTo(s.Local.State.Hp/s.catalog.player.maxHp).Within(.002f));
+        Assert.That(mana.Value,Is.EqualTo(s.Local.State.Mana/s.catalog.player.maxMana).Within(.002f));
+        Assert.That(dials.Count(x=>x.kind==BrawlArcano.UI.ArcaneDialKind.SlotRim&&x.Focused),Is.EqualTo(1));
+        Assert.That(dials.Count(x=>x.kind==BrawlArcano.UI.ArcaneDialKind.RitualMark&&x.Focused),Is.EqualTo(1));
+        var status=s.hud.GetComponentsInChildren<UnityEngine.UI.Text>(true).Single(t=>t.name=="Physical and elemental status");
+        Assert.That(status.gameObject.activeSelf&&status.text.Contains("QUEIMANDO"),Is.True);
+        Assert.That(s.hud.GetComponentsInChildren<UnityEngine.UI.Text>(true).Any(t=>t.name=="Cooldown seconds"&&t.gameObject.activeSelf),Is.True);
+        s.BackToLobby();yield return null;
+    }
+    [UnityTest] public IEnumerator LocalViewmodelLayerMouseAndConfirmedGrip(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;
+        s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);yield return new WaitForFixedUpdate();
+        var cam=s.cameraRig;var overlay=cam.WeaponCamera;var relic=cam.Relic;var view=cam.view;
+        Assert.That(overlay,Is.Not.Null);Assert.That(overlay.GetUniversalAdditionalCameraData().renderType,Is.EqualTo(CameraRenderType.Overlay));
+        Assert.That(overlay.GetUniversalAdditionalCameraData().clearDepth,Is.True);
+        Assert.That(overlay.GetUniversalAdditionalCameraData().renderPostProcessing,Is.True);
+        Assert.That(view.GetUniversalAdditionalCameraData().renderPostProcessing,Is.False);
+        Assert.That(view.GetUniversalAdditionalCameraData().cameraStack.Count,Is.EqualTo(1));
+        Assert.That(view.cullingMask&(1<<BrawlArcano.Player.ArcaneCamera.ViewmodelLayer),Is.Zero);
+        Assert.That(overlay.cullingMask,Is.EqualTo(1<<BrawlArcano.Player.ArcaneCamera.ViewmodelLayer));
+        Assert.That(cam.StaffMount.GetComponentsInChildren<Renderer>(true).All(r=>r.gameObject.layer==BrawlArcano.Player.ArcaneCamera.ViewmodelLayer),Is.True);
+        Assert.That(cam.StaffMount.GetComponentsInChildren<Collider>(true),Is.Empty);
+        Assert.That(relic.HasGrip&&relic.HasMechanism,Is.True);
+        cam.LookState.Reset(359,0);cam.Look(new Vector2(20,10));cam.Present(.016f);
+        Assert.That(cam.LookState.TargetYaw,Is.EqualTo(1.4f).Within(.03f));
+        Assert.That(Mathf.Abs(LookDynamics.Delta(cam.LookState.Yaw,cam.LookState.TargetYaw)),Is.LessThan(2));
+        Assert.That(Vector3.Dot(cam.FlatForward,new Vector3(view.transform.forward.x,0,view.transform.forward.z).normalized),Is.GreaterThan(.998f));
+        var digit=cam.StaffMount.GetComponentsInChildren<Transform>(true).Single(t=>t.name=="StaffFinger1");var before=digit.localRotation;
+        var spell=s.catalog.Spell("fire");
+        Assert.That(s.Magic.TryCast(s.Local,spell,s.Local.transform.position+cam.FlatForward*9,s.Clock),Is.True);
+        cam.Present(.055f);relic.Sample(.055f);
+        Assert.That(cam.Focus.Active&&cam.Focus.LastSpell=="fire",Is.True);
+        Assert.That(cam.Focus.ParticleCount,Is.GreaterThan(0));
+        Assert.That(cam.Focus.GetComponentsInChildren<Collider>(true),Is.Empty);
+        Assert.That(cam.Pose.CastPulse,Is.GreaterThan(.6f));Assert.That(relic.Pulse,Is.GreaterThan(.6f));Assert.That(relic.GripWeight,Is.GreaterThan(.35f));
+        Assert.That(Quaternion.Angle(before,digit.localRotation),Is.GreaterThan(.5f));
+        Assert.That(Vector2.Distance(new Vector2(view.transform.position.x,view.transform.position.z),new Vector2(s.Local.transform.position.x,s.Local.transform.position.z)),Is.LessThan(.14f));
+        cam.ResetLook();Assert.That(cam.Focus.Active,Is.False);Assert.That(cam.Focus.ParticleCount,Is.Zero);Assert.That(cam.Pose.CastPulse,Is.Zero);Assert.That(relic.GripWeight,Is.Zero);
+        s.BackToLobby();yield return null;
+        Assert.That(view.GetUniversalAdditionalCameraData().cameraStack,Is.Empty);
+        Assert.That(view.GetUniversalAdditionalCameraData().renderPostProcessing,Is.True);
+    }
     [UnityTest] public IEnumerator AdaptedFamiliarGaitCastStaffAndConnectedRagdoll(){
         yield return SceneManager.LoadSceneAsync("Training");yield return null;
         var s=Object.FindAnyObjectByType<TrainingSession>();

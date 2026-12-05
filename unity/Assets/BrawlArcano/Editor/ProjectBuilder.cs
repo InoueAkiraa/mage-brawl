@@ -50,13 +50,16 @@ namespace BrawlArcano.EditorTools {
             renderer.postProcessData=Load<PostProcessData>("Packages/com.unity.render-pipelines.universal/Runtime/Data/PostProcessData.asset");
             ResourceReloader.ReloadAllNullIn(renderer,"Packages/com.unity.render-pipelines.universal");
             var grain=MaterialAsset("PigmentFinish","Hidden/BrawlArcano/PigmentFinish");
-            var feature=renderer.rendererFeatures.OfType<FullScreenPassRendererFeature>().FirstOrDefault(x=>x.name=="Permanent pigment finish");
-            if(!feature){
-                feature=ScriptableObject.CreateInstance<FullScreenPassRendererFeature>();feature.name="Permanent pigment finish";
-                AssetDatabase.AddObjectToAsset(feature,renderer);renderer.rendererFeatures.Add(feature);
+            FinalPigmentFeature Finish(UniversalRendererData target){
+                var stale=target.rendererFeatures.Where(x=>x.name=="Permanent pigment finish"&&!(x is FinalPigmentFeature)).ToArray();
+                foreach(var old in stale){target.rendererFeatures.Remove(old);Object.DestroyImmediate(old,true);}
+                var f=target.rendererFeatures.OfType<FinalPigmentFeature>().FirstOrDefault(x=>x.name=="Permanent pigment finish");
+                if(!f){f=ScriptableObject.CreateInstance<FinalPigmentFeature>();f.name="Permanent pigment finish";AssetDatabase.AddObjectToAsset(f,target);target.rendererFeatures.Add(f);}
+                f.passMaterial=grain;f.injectionPoint=FullScreenPassRendererFeature.InjectionPoint.AfterRenderingPostProcessing;
+                f.fetchColorBuffer=true;f.requirements=ScriptableRenderPassInput.None;f.SetActive(true);EditorUtility.SetDirty(f);
+                return f;
             }
-            feature.passMaterial=grain;feature.injectionPoint=FullScreenPassRendererFeature.InjectionPoint.AfterRenderingPostProcessing;
-            feature.fetchColorBuffer=true;feature.requirements=ScriptableRenderPassInput.None;feature.SetActive(true);
+            var feature=Finish(renderer);
             // Native URP SSAO, reconstructed from depth rather than requiring
             // every original VFX/foliage shader to have a DepthNormals pass.
             var ao=renderer.rendererFeatures.OfType<ScreenSpaceAmbientOcclusion>().FirstOrDefault();
@@ -84,19 +87,32 @@ namespace BrawlArcano.EditorTools {
             veil.injectionPoint=FullScreenPassRendererFeature.InjectionPoint.BeforeRenderingTransparents;
             veil.fetchColorBuffer=true;veil.requirements=ScriptableRenderPassInput.Depth;veil.SetActive(true);EditorUtility.SetDirty(veil);
             // URP needs the sub-asset local ID table when reloading a renderer asset.
-            var serialized=new SerializedObject(renderer);
-            var map=serialized.FindProperty("m_RendererFeatureMap");
-            if(map!=null){
-                map.arraySize=renderer.rendererFeatures.Count;
-                for(int i=0;i<renderer.rendererFeatures.Count;i++){
-                    AssetDatabase.TryGetGUIDAndLocalFileIdentifier(renderer.rendererFeatures[i],out string _,out long id);
-                    map.GetArrayElementAtIndex(i).longValue=id;
+            void FeatureIds(UniversalRendererData target){
+                var serialized=new SerializedObject(target);var map=serialized.FindProperty("m_RendererFeatureMap");
+                if(map!=null){
+                    map.arraySize=target.rendererFeatures.Count;
+                    for(int i=0;i<target.rendererFeatures.Count;i++){
+                        AssetDatabase.TryGetGUIDAndLocalFileIdentifier(target.rendererFeatures[i],out string _,out long id);
+                        map.GetArrayElementAtIndex(i).longValue=id;
+                    }
+                    serialized.ApplyModifiedPropertiesWithoutUndo();
                 }
-                serialized.ApplyModifiedPropertiesWithoutUndo();
+                target.SetDirty();EditorUtility.SetDirty(target);
             }
-            renderer.SetDirty();EditorUtility.SetDirty(renderer);EditorUtility.SetDirty(feature);
+            FeatureIds(renderer);
             string path=Baked+"Settings/ArcaneURP.asset";var urp=AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(path);
             if(!urp){urp=UniversalRenderPipelineAsset.Create(renderer);urp.name="ArcaneURP";AssetDatabase.CreateAsset(urp,path);}
+            var viewRenderer=Asset<UniversalRendererData>(Baked+"Settings/ArcaneViewmodelRenderer.asset");
+            viewRenderer.renderingMode=RenderingMode.Forward;
+            viewRenderer.postProcessData=Load<PostProcessData>("Packages/com.unity.render-pipelines.universal/Runtime/Data/PostProcessData.asset");
+            ResourceReloader.ReloadAllNullIn(viewRenderer,"Packages/com.unity.render-pipelines.universal");
+            // Only the resolving camera applies color, SMAA and the pigment
+            // finish to the complete composited scene. World SSAO/haze remain base-only.
+            Finish(viewRenderer);FeatureIds(viewRenderer);
+            var cameraRenderers=new SerializedObject(urp);var rendererList=cameraRenderers.FindProperty("m_RendererDataList");
+            rendererList.arraySize=2;rendererList.GetArrayElementAtIndex(0).objectReferenceValue=renderer;
+            rendererList.GetArrayElementAtIndex(1).objectReferenceValue=viewRenderer;
+            cameraRenderers.FindProperty("m_DefaultRendererIndex").intValue=0;cameraRenderers.ApplyModifiedPropertiesWithoutUndo();
             urp.msaaSampleCount=2;urp.shadowDistance=64;urp.shadowCascadeCount=3;urp.cascade3Split=new Vector2(.16f,.43f);
             urp.mainLightShadowmapResolution=2048;urp.shadowDepthBias=.55f;urp.shadowNormalBias=.55f;urp.cascadeBorder=.16f;
             urp.supportsCameraDepthTexture=true;urp.maxAdditionalLightsCount=8;urp.renderScale=1;urp.supportsHDR=true;
@@ -391,6 +407,12 @@ namespace BrawlArcano.EditorTools {
             Lit("Patina","#85ccb8","bronze",.5f);Lit("ObservatoryPanel","#9a9888","bronze",.28f,.36f);Lit("Iron","#46505c","",.65f,.35f);Lit("Wood","#ffffff","wood");
             Lit("Cloth","#ffffff","cloth");Lit("TeamCloth","#a097a2","robe");Lit("TeamTrim","#d3c09e","robe");
             Lit("Leather","#8a7a70","wood");Lit("Hair","#d6cabc");Lit("FamiliarSkin","#507972");Lit("FamiliarSkinLight","#76968b");Lit("FamiliarSkinDark","#375b5e");
+            LibraryLit("StaffWood","staff_heartwood","#fff6e7",.95f);
+            LibraryLit("StaffBronze","staff_bronze","#fff6e9",.72f);
+            LibraryLit("StaffGoldEdge","staff_goldedge","#fff3d2",.63f);
+            LibraryLit("StaffPatina","staff_patina","#e3fff2",.78f);
+            LibraryLit("StaffLeather","familiar_leather","#63433e",.85f);
+            LibraryLit("StaffDarkLeather","familiar_leather","#392823",.74f);
             LibraryLit("MineralTeamWool","familiar_wool","#495f71",.66f);
             LibraryLit("MineralBurgundy","familiar_wool","#855553",.64f);
             LibraryLit("MineralWoolShadow","familiar_wool","#45464c",.57f);
@@ -413,6 +435,9 @@ namespace BrawlArcano.EditorTools {
             var staffGem=MaterialAsset("StaffCrystal","BrawlArcano/StaffGem");
             staffGem.SetColor("_BaseColor",new Color(.36f,.8f,.73f));staffGem.SetColor("_EmissionColor",Color.black);
             EditorUtility.SetDirty(staffGem);materials.Add(new MaterialEntry{key="StaffCrystal",material=staffGem});
+            var focus=MaterialAsset("StaffFocus","BrawlArcano/StaffFocusFx");focus.SetFloat("_Age",1);EditorUtility.SetDirty(focus);
+            materials.Add(new MaterialEntry{key="StaffFocus",material=focus});
+
             Lit("Crystal","#55c9c2","",.13f,.72f,.65f);Lit("Rune","#55c9c2","",0,.55f,.45f);Lit("Amber","#ffbd6c","",0,.55f,.45f);
             // Persistent positive emission property also allows local hit pulses via property blocks.
             foreach(var key in new[]{"FxUnlit","FxParticle"}){

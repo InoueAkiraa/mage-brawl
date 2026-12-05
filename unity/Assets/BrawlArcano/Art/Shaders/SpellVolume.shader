@@ -82,7 +82,13 @@ Shader "BrawlArcano/SpellVolume"{
         alpha=.24+q*.43+fres*.27;
       }
     }
-    return half4(MixFog(rgb,i.fog),saturate(alpha*_Opacity*_BaseColor.a));
+    // A shield/pressure wave can enclose a player without turning
+    // the entire first-person view into an opaque sphere. Fade from inside
+    // the actual mesh volume, preserving the outer silhouette and collision.
+    float3 cameraOS=TransformWorldToObject(GetCameraPositionWS());
+    float insideFade=lerp(.18,1,smoothstep(.55,1.38,length(cameraOS)));
+    float nearFade=lerp(.35,1,smoothstep(.38,1.45,distance(i.world,GetCameraPositionWS())));
+    return half4(MixFog(rgb,i.fog),saturate(alpha*_Opacity*_BaseColor.a*insideFade*nearFade));
    }
    ENDHLSL
   }

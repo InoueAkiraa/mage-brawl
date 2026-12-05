@@ -216,6 +216,43 @@ public sealed class CoreContracts {
         Assert.That(art.Material("MineralTeamWool").GetTexture("_BumpMap"),Is.Not.Null);
         Assert.That(art.Material("MineralSkin").GetTexture("_BaseMap"),Is.Not.Null);
     }
+    [Test] public void KeeperStaffMaterialsPivotsAndSixGestures(){
+        var art=AssetDatabase.LoadAssetAtPath<BrawlArcano.Art.ArtCatalog>(ProjectBuilder.Baked+"Data/ArtCatalog.asset");
+        var fp=art.Model("hero_staff_fp");var world=art.Model("hero_staff_world");
+        foreach(var n in new[]{"StaffCore","StaffOrbitA","StaffOrbitB","StaffPendant","StaffGripPalm","StaffFinger0","StaffFinger1","StaffFinger2","StaffThumb","StaffSleeve"})
+            Assert.That(fp.GetComponentsInChildren<Transform>(true).Count(t=>t.name==n),Is.EqualTo(1),n);
+        Assert.That(world.GetComponentsInChildren<Transform>(true).Any(t=>t.name=="StaffGripPalm"),Is.False);
+        foreach(var key in new[]{"StaffWood","StaffBronze","StaffGoldEdge","StaffPatina","StaffLeather"}){
+            var m=art.Material(key);Assert.That(m,Is.Not.Null,key);
+            Assert.That(m.GetTexture("_BaseMap"),Is.Not.Null);Assert.That(m.GetTexture("_BumpMap"),Is.Not.Null);Assert.That(m.GetTexture("_MetallicGlossMap"),Is.Not.Null);
+        }
+        Assert.That(art.Material("StaffCrystal").HasProperty("_Pulse"),Is.True);
+        var urp=AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(ProjectBuilder.Baked+"Settings/ArcaneURP.asset");
+        Assert.That(urp.rendererDataList.Length,Is.EqualTo(2));
+        var overlay=AssetDatabase.LoadAssetAtPath<UniversalRendererData>(ProjectBuilder.Baked+"Settings/ArcaneViewmodelRenderer.asset");
+        Assert.That(overlay.rendererFeatures.Count,Is.EqualTo(1));
+        Assert.That(overlay.rendererFeatures[0],Is.TypeOf<BrawlArcano.Art.FinalPigmentFeature>(),"Only resolving camera applies the pigment; no duplicate atmosphere or SSAO");
+        Assert.That(BrawlArcano.VFX.ElementalArt.ProjectilePresentationScale(1.5f,0),Is.LessThan(.15f));
+        Assert.That(BrawlArcano.VFX.ElementalArt.ProjectilePresentationScale(1.5f,10),Is.EqualTo(1));
+        var gestures=new System.Collections.Generic.HashSet<BrawlArcano.Player.StaffGesture>();
+        foreach(var s in Load().spells){
+            var m=new BrawlArcano.Player.ViewmodelMotion();m.Cast(s.spec);m.Input(new Vector2(1000,-800));
+            gestures.Add(m.Gesture);float pulse=0;
+            for(int i=0;i<52;i++){
+                var f=m.Step(1f/120,new Vector3(7,-5,4),i<10||i>20,i>32);
+                pulse=Mathf.Max(pulse,f.CastPulse);
+                Assert.That(f.Offset.x,Is.InRange(-.074f,.111f));Assert.That(f.Offset.y,Is.InRange(-.141f,.121f));Assert.That(f.Offset.z,Is.InRange(-.211f,.091f));
+                Assert.That(f.Euler.x,Is.InRange(-24.1f,23.1f));Assert.That(f.Grip,Is.InRange(0f,1f));
+            }
+            Assert.That(pulse,Is.GreaterThan(.5f));
+        }
+        Assert.That(gestures.Count,Is.EqualTo(6));
+        var a=new BrawlArcano.Player.ViewmodelMotion();var b=new BrawlArcano.Player.ViewmodelMotion();
+        a.Input(new Vector2(20,10));b.Input(new Vector2(20,10));
+        for(int i=0;i<30;i++)a.Step(1f/60,Vector3.zero,true,false);
+        for(int i=0;i<60;i++)b.Step(1f/120,Vector3.zero,true,false);
+        Assert.That(Vector3.Distance(a.Current.Offset,b.Current.Offset),Is.LessThan(.001f));
+    }
     [Test] public void BiomeLookHasOnePermanentFinishAndSixPrefilteredEnvironments(){
         var renderer=AssetDatabase.LoadAssetAtPath<UniversalRendererData>(ProjectBuilder.Baked+"Settings/ArcaneRenderer.asset");
         Assert.That(renderer.rendererFeatures.Count(x=>x is ScreenSpaceAmbientOcclusion&&x.isActive),Is.EqualTo(1));

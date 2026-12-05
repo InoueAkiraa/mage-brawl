@@ -15,11 +15,15 @@ namespace BrawlArcano.UI {
         readonly Color gold=new Color(.90f,.71f,.38f),paper=new Color(.91f,.87f,.78f),ink=new Color(.06f,.047f,.10f,.94f);
         TrainingSession session;GameCatalog data;ArtCatalog art;Canvas canvas;RectTransform root,lobby,battle,pause,result;
         string[] loadout;string selectedRitual;SpellAsset inspection;
-        Image[] slotPaint=new Image[8],slotFrame=new Image[8],cooldown=new Image[8];
-        Text[] slotKeys=new Text[8];
+        Image[] slotPaint=new Image[8],cooldown=new Image[8];
+        ArcaneDialGraphic[] slotFrame=new ArcaneDialGraphic[8],ritualMarks;
+        RectTransform[] slotRoots=new RectTransform[8];
+        Text[] slotKeys=new Text[8],slotCooldown=new Text[8];
         Image[] choices=new Image[24],ritualFrames=new Image[3];
         Text arenaName,itemName,itemDescription,itemMetrics,itemCounter,healthText,manaText,spellText,ritualText,clockText,scoreText,resultText;
-        Image largeArt,hpFill,manaFill,crossHair;
+        Image largeArt;ArcaneDialGraphic healthDial,manaDial,crossHair;
+        Text spellMeta,statusText;float hpTrail=1;
+        readonly Color vitality=new Color(.80f,.24f,.23f),essence=new Color(.24f,.70f,.90f);
         Sprite plainSprite;
         public bool Paused=>pause&&pause.gameObject.activeSelf;
         public void Initialize(TrainingSession s,GameCatalog d,ArtCatalog a){
@@ -52,7 +56,7 @@ namespace BrawlArcano.UI {
             t.raycastTarget=false;
             // Diegetic ornaments remain unobstructed; only the combat glyphs
             // get a thin ink edge so pale skies, snow and lava cannot erase text.
-            if(parent==battle)InkEdge(t,1.65f);
+            if(battle&&(parent==battle||parent.IsChildOf(battle)))InkEdge(t,1.12f);
             return t;
         }
         void InkEdge(Graphic graphic,float size){
@@ -130,30 +134,47 @@ namespace BrawlArcano.UI {
             }
             for(int i=0;i<ritualFrames.Length;i++)ritualFrames[i].color=data.ultimates[i].id==selectedRitual?new Color(.35f,.21f,.38f):ink;
         }
+        ArcaneDialGraphic Dial(Transform parent,string name,ArcaneDialKind kind,Vector2 dim,Vector2 pos,Vector2 anchor){
+            var r=Rect(parent,name,dim,pos,anchor);var g=r.gameObject.AddComponent<ArcaneDialGraphic>();
+            g.kind=kind;g.raycastTarget=false;return g;
+        }
         void BuildBattle(){
-            battle=Full(root,"HUD");var low=new Vector2(.5f,0);
-            var hpBack=ImageAt(battle,"Life • base",new Vector2(224,18),new Vector2(-530,52),ink,null,low);
-            hpFill=ImageAt(hpBack.transform,"Life • fill",new Vector2(214,12),Vector2.zero,new Color(.78f,.22f,.26f));hpFill.type=Image.Type.Filled;hpFill.fillMethod=Image.FillMethod.Horizontal;
-            ImageAt(battle,"Life relic",new Vector2(112,94),new Vector2(-659,55),Color.white,art.lifeRelic,low);
-            healthText=Label(battle,"Life value","100",24,gold,new Vector2(100,40),new Vector2(-659,55),title:true,anchor:low);
-            var mpBack=ImageAt(battle,"Mana • base",new Vector2(18,100),new Vector2(669,63),ink,null,low);
-            manaFill=ImageAt(mpBack.transform,"Mana • fill",new Vector2(12,94),Vector2.zero,new Color(.31f,.65f,.90f));manaFill.type=Image.Type.Filled;manaFill.fillMethod=Image.FillMethod.Vertical;
-            ImageAt(battle,"Mana relic",new Vector2(112,94),new Vector2(581,55),Color.white,art.manaRelic,low);
-            manaText=Label(battle,"Mana value","100",24,gold,new Vector2(100,40),new Vector2(581,55),title:true,anchor:low);
+            battle=Full(root,"HUD • keeper instruments");var low=new Vector2(.5f,0);var left=Vector2.zero;var top=new Vector2(.5f,1);
+            healthDial=Dial(battle,"Vitality • engraved dial",ArcaneDialKind.Vital,new Vector2(85,85),new Vector2(69,65),left);
+            manaDial=Dial(battle,"Essence • engraved dial",ArcaneDialKind.Vital,new Vector2(85,85),new Vector2(163,65),left);
+            healthText=Label(battle,"Vitality value","100",25,paper,new Vector2(69,40),new Vector2(69,67),title:true,anchor:left);
+            manaText=Label(battle,"Essence value","100",25,paper,new Vector2(69,40),new Vector2(163,67),title:true,anchor:left);
+            Label(battle,"Vitality label","VIDA",12,new Color(.88f,.73f,.57f),new Vector2(72,19),new Vector2(69,43),anchor:left);
+            Label(battle,"Essence label","MANA",12,new Color(.88f,.73f,.57f),new Vector2(72,19),new Vector2(163,43),anchor:left);
+            statusText=Label(battle,"Physical and elemental status","",16,paper,new Vector2(530,55),new Vector2(276,135),TextAnchor.LowerLeft,anchor:left);
+            statusText.supportRichText=true;statusText.gameObject.SetActive(false);
             for(int i=0;i<8;i++){
-                float x=(i-3.5f)*69;
-                slotPaint[i]=ImageAt(battle,"Slot painting "+i,new Vector2(55,55),new Vector2(x,58),Color.white,null,low);
-                cooldown[i]=ImageAt(slotPaint[i].transform,"Cooldown",new Vector2(55,55),Vector2.zero,new Color(.015f,.01f,.03f,.80f));cooldown[i].type=Image.Type.Filled;cooldown[i].fillMethod=Image.FillMethod.Radial360;
-                slotFrame[i]=ImageAt(battle,"Arcane seal "+i,new Vector2(68,71),new Vector2(x,58),Color.white,art.spellSeal,low);
-                slotKeys[i]=Label(battle,"Key "+i,(i+1).ToString(),16,gold,new Vector2(60,23),new Vector2(x,20),title:true,anchor:low);
+                float x=(i-3.5f)*61f-33f;
+                var slot=Rect(battle,"Grimoire seal "+(i+1),new Vector2(59,59),new Vector2(x,59),low);slotRoots[i]=slot;
+                var mask=Dial(slot,"Octagonal painted well",ArcaneDialKind.SlotMask,new Vector2(59,59),Vector2.zero,new Vector2(.5f,.5f));
+                mask.gameObject.AddComponent<Mask>().showMaskGraphic=false;
+                slotPaint[i]=ImageAt(mask.transform,"Original spell painting",new Vector2(53,53),Vector2.zero,Color.white);
+                cooldown[i]=ImageAt(mask.transform,"Time left • radial ink",new Vector2(53,53),Vector2.zero,new Color(.018f,.013f,.021f,.82f));
+                cooldown[i].type=Image.Type.Filled;cooldown[i].fillMethod=Image.FillMethod.Radial360;cooldown[i].fillOrigin=(int)Image.Origin360.Top;
+                slotFrame[i]=Dial(slot,"Forged seal rim",ArcaneDialKind.SlotRim,new Vector2(61,61),Vector2.zero,new Vector2(.5f,.5f));
+                slotKeys[i]=Label(slot,"Key "+i,(i+1).ToString(),13,paper,new Vector2(48,18),new Vector2(0,-37),title:true);
+                slotCooldown[i]=Label(slot,"Cooldown seconds","",20,paper,new Vector2(48,30),Vector2.zero,title:true);
+                slotCooldown[i].gameObject.SetActive(false);
             }
-            spellText=Label(battle,"Selected spell","",25,new Color(.98f,.85f,.57f),new Vector2(590,39),new Vector2(0,111),title:true,anchor:low);
-            crossHair=ImageAt(battle,"Aim",new Vector2(4,4),Vector2.zero,Color.white);InkEdge(crossHair,1.15f);
-            ImageAt(battle,"Astral crest",new Vector2(250,125),new Vector2(0,-58),Color.white,art.astralCrest,new Vector2(.5f,1));
-            clockText=Label(battle,"Clock","03:00",28,new Color(.99f,.88f,.64f),new Vector2(300,50),new Vector2(0,-27),title:true,anchor:new Vector2(.5f,1));
-            ritualText=Label(battle,"Ritual charge","",21,paper,new Vector2(580,48),new Vector2(0,-103),anchor:new Vector2(.5f,1));
-            scoreText=Label(battle,"Scores","",19,paper,new Vector2(270,190),new Vector2(-650,-140),TextAnchor.UpperLeft,anchor:new Vector2(.5f,1));
-            Label(battle,"Mode","TREINO OFFLINE  ·  G GRIMÓRIO",14,paper,new Vector2(350,20),new Vector2(605,-22),anchor:new Vector2(.5f,1));
+            Dial(battle,"Tonal ground for selected spell",ArcaneDialKind.CaptionGround,new Vector2(300,67),new Vector2(-33,113),low);
+            spellText=Label(battle,"Selected spell","",22,new Color(.98f,.87f,.66f),new Vector2(520,34),new Vector2(-33,123),title:true,anchor:low);
+            spellMeta=Label(battle,"Selected spell state","",15,paper,new Vector2(460,24),new Vector2(-33,101),anchor:low);
+            crossHair=Dial(battle,"Arcane aim reticle",ArcaneDialKind.Reticle,new Vector2(18,18),Vector2.zero,new Vector2(.5f,.5f));
+            Dial(battle,"Tonal ground for clock",ArcaneDialKind.CaptionGround,new Vector2(152,49),new Vector2(0,-27),top);
+            Dial(battle,"Etched time compass",ArcaneDialKind.ClockFiligree,new Vector2(224,19),new Vector2(0,-27),top);
+            clockText=Label(battle,"Clock","03:00",27,paper,new Vector2(110,39),new Vector2(0,-26),title:true,anchor:top);
+            Dial(battle,"Tonal ground for ritual",ArcaneDialKind.CaptionGround,new Vector2(200,39),new Vector2(0,-78),top);
+            ritualText=Label(battle,"Ritual charge","",16,new Color(.94f,.85f,.72f),new Vector2(540,27),new Vector2(0,-78),anchor:top);
+            ritualMarks=new ArcaneDialGraphic[Mathf.Max(1,data.combat.ultimateKills)];
+            for(int i=0;i<ritualMarks.Length;i++)
+                ritualMarks[i]=Dial(battle,"Ritual engraving "+i,ArcaneDialKind.RitualMark,new Vector2(20,16),new Vector2((i-(ritualMarks.Length-1)*.5f)*23,-54),top);
+            scoreText=Label(battle,"Scores","",18,paper,new Vector2(310,210),new Vector2(171,-148),TextAnchor.UpperLeft,anchor:new Vector2(0,1));
+            Label(battle,"Mode","TREINO OFFLINE  ·  G  GRIMÓRIO",13,new Color(.93f,.86f,.74f,.88f),new Vector2(270,25),new Vector2(-149,-21),TextAnchor.MiddleRight,anchor:new Vector2(1,1));
         }
         void BuildPause(){
             pause=Full(root,"Pause");var i=pause.gameObject.AddComponent<Image>();i.color=new Color(.03f,.02f,.05f,.72f);
@@ -173,24 +194,53 @@ namespace BrawlArcano.UI {
         void OnDestroy(){if(plainSprite)Destroy(plainSprite);}
         public void ShowLobby(){RefreshArena();lobby.gameObject.SetActive(true);battle.gameObject.SetActive(false);pause.gameObject.SetActive(false);result.gameObject.SetActive(false);}
         public void ShowGame(){lobby.gameObject.SetActive(false);battle.gameObject.SetActive(true);pause.gameObject.SetActive(false);result.gameObject.SetActive(false);
-            for(int i=0;i<8;i++)slotPaint[i].sprite=data.Spell(session.Local.Loadout[i]).illustration;}
+            hpTrail=1;for(int i=0;i<8;i++)slotPaint[i].sprite=data.Spell(session.Local.Loadout[i]).illustration;Refresh(false);}
         public void ShowPause(bool show)=>pause.gameObject.SetActive(show);
         public void ShowResult(string winner){pause.gameObject.SetActive(false);resultText.text=winner=="Empate"?"Empate":"Vitória: "+winner;result.gameObject.SetActive(true);}
         public void Refresh(bool score){
             if(!session.Local||!battle.gameObject.activeSelf)return;
-            var a=session.Local;var st=a.State;hpFill.fillAmount=st.Hp/data.player.maxHp;manaFill.fillAmount=st.Mana/data.player.maxMana;
+            var a=session.Local;var st=a.State;
+            float hp=Mathf.Clamp01(st.Hp/data.player.maxHp),mana=Mathf.Clamp01(st.Mana/data.player.maxMana);
+            hpTrail=Mathf.Max(hp,Mathf.MoveTowards(hpTrail,hp,Time.unscaledDeltaTime*.40f));
+            healthDial.State(hp,hpTrail,vitality);manaDial.State(mana,mana,essence);
             healthText.text=Mathf.CeilToInt(st.Hp).ToString();manaText.text=Mathf.FloorToInt(st.Mana).ToString();
             int sec=Mathf.CeilToInt(session.Remaining);clockText.text=$"{sec/60:00}:{sec%60:00}";
-            var s=session.SelectedSpell;spellText.text=st.Alive?s.spec.name+"  ·  "+s.spec.cost.ToString("0")+" mana":"RESPAWN EM BREVE";
-            crossHair.color=s.Color;crossHair.gameObject.SetActive(st.Alive);
+            var s=session.SelectedSpell;float rem=st.Remaining(s.spec.id,session.Clock);
+            var rejection=st.CanCast(s.spec,session.Clock);
+            spellText.text=st.Alive?s.spec.name:"RESPAWN EM BREVE";
+            spellText.color=st.Alive?Color.Lerp(new Color(.98f,.90f,.73f),s.Color,.21f):paper;
+            spellMeta.text=!st.Alive?"":rejection==CastRejection.Mana?$"{s.spec.cost:0} MANA  ·  INSUFICIENTE":
+                rem>.06f?$"{s.spec.cost:0} MANA  ·  {rem:0.0}s":rejection==CastRejection.Stunned?"CONJURAÇÃO INTERROMPIDA":
+                rejection==CastRejection.Recovery?$"{s.spec.cost:0} MANA  ·  RECUPERAÇÃO":$"{s.spec.cost:0} MANA  ·  PRONTO";
+            crossHair.State(1,1,s.Color,rejection==CastRejection.None);crossHair.gameObject.SetActive(st.Alive);
             for(int i=0;i<8;i++){
-                var equipped=data.Spell(a.Loadout[i]);
-                cooldown[i].fillAmount=Mathf.Clamp01(st.Remaining(equipped.spec.id,session.Clock)/equipped.spec.cooldown);
-                slotFrame[i].color=i==session.Selected?Color.Lerp(equipped.Color,Color.white,.55f):new Color(.75f,.65f,.57f,.85f);
-                slotPaint[i].color=st.Mana>=equipped.spec.cost?Color.white:new Color(.48f,.48f,.48f);
+                var equipped=data.Spell(a.Loadout[i]);float until=st.Remaining(equipped.spec.id,session.Clock);
+                cooldown[i].fillAmount=Mathf.Clamp01(until/equipped.spec.cooldown);
+                bool active=i==session.Selected;
+                slotFrame[i].State(1,1,equipped.Color,active);
+                slotPaint[i].color=st.Mana>=equipped.spec.cost?Color.white:new Color(.44f,.43f,.42f);
+                slotRoots[i].anchoredPosition=new Vector2((i-3.5f)*61f-33f,active?64:59);
+                slotRoots[i].localScale=Vector3.one*(active?1.09f:1);
+                slotKeys[i].color=active?Color.Lerp(gold,equipped.Color,.27f):new Color(.82f,.76f,.65f);
+                slotCooldown[i].gameObject.SetActive(until>.12f);
+                if(until>.12f)slotCooldown[i].text=until>=1?Mathf.CeilToInt(until).ToString():until.ToString("0.0");
             }
-            string active=session.ActiveRitual;
-            ritualText.text=!string.IsNullOrEmpty(active)?data.Ritual(active).name:st.RitualUsed?"RITUAL ESGOTADO":st.RitualCharge>=data.combat.ultimateKills?"R   ·   RITUAL PRONTO":$"{data.Ritual(a.RitualId).name}  {st.RitualCharge}/{data.combat.ultimateKills}";
+            string activeRitual=session.ActiveRitual;bool ready=st.RitualCharge>=data.combat.ultimateKills&&!st.RitualUsed;
+            string ritualId=!string.IsNullOrEmpty(activeRitual)?activeRitual:a.RitualId;
+            var ritualSpec=data.Ritual(ritualId);
+            ritualText.text=!string.IsNullOrEmpty(activeRitual)?ritualSpec.name:
+                st.RitualUsed?"RITUAL ESGOTADO":ready?"R  ·  RITUAL PRONTO":ritualSpec.name;
+            Color ritualColor=ColorUtility.TryParseHtmlString(ritualSpec.color,out var rc)?rc:gold;
+            for(int i=0;i<ritualMarks.Length;i++)ritualMarks[i].State(1,1,ritualColor,!st.RitualUsed&&i<st.RitualCharge||!string.IsNullOrEmpty(activeRitual));
+            ritualText.color=ready?Color.Lerp(ritualColor,Color.white,.35f):paper;
+            var flags=new System.Text.StringBuilder();
+            void Status(float value,string name,string color){
+                if(value<=.05f)return;if(flags.Length>0)flags.Append("  ·  ");
+                flags.Append($"<color={color}>{name} {value:0.0}s</color>");
+            }
+            Status(st.Burn,"QUEIMANDO","#ffb46e");Status(st.Wet,"MOLHADO","#9dd8f6");Status(st.Frozen,"CONGELADO","#b3eeff");
+            Status(st.Stun,"ATORDOADO","#e2d196");if(st.Frozen<=.05f)Status(st.Slow,"LENTO","#a6c7de");Status(st.Shield,"ESCUDO","#fff0a8");
+            statusText.text=flags.ToString();statusText.gameObject.SetActive(st.Alive&&flags.Length>0);
             if(score||!st.Alive){
                 var sb=new System.Text.StringBuilder("PLACAR\n");
                 foreach(var p in session.Actors)sb.AppendLine(p.DisplayName+"  "+p.State.Kills+" / "+p.State.Deaths);

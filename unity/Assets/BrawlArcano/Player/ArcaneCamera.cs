@@ -1,76 +1,121 @@
 using BrawlArcano.Art;
+using BrawlArcano.Core;
+using BrawlArcano.Data;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 namespace BrawlArcano.Player {
     public sealed class ArcaneCamera:MonoBehaviour {
+        public const int ViewmodelLayer=10;
         public Camera view;
-        Transform staff;StaffRelic relic;ArcaneActor actor;
-        float yaw,pitch,phase,trauma,kick,gait,eyeY,lastGround,groundBlend;
-        Vector3 staffRest,lastFeet,lookSway;
+        Camera weaponView;Transform staff;StaffRelic relic;StaffFocusFx focus;ArcaneActor actor;
+        readonly LookDynamics look=new LookDynamics();
+        readonly ViewmodelMotion motion=new ViewmodelMotion();
+        float phase,trauma,kick,gait,eyeY,lastGround,groundBlend,airLanding;
+        Vector3 staffRest,lastFeet,eyeXZ;
         bool eyeInitialized;
         public StaffRelic Relic=>relic;
+        public StaffFocusFx Focus=>focus;
+        public Camera WeaponCamera=>weaponView;
+        public LookDynamics LookState=>look;
+        public ViewmodelFrame Pose=>motion.Current;
+        public StaffGesture Gesture=>motion.Gesture;
+        public Transform StaffMount=>staff;
         public void Initialize(ArcaneActor a,ArtCatalog art){
-            if(staff)Destroy(staff.gameObject);
+            ClearActor();
             actor=a;view=GetComponent<Camera>();view.fieldOfView=78;view.nearClipPlane=.07f;view.farClipPlane=400;
-            var g=new GameObject("First person staff mount");g.transform.SetParent(transform,false);
+            var overlay=new GameObject("First person optical layer",typeof(Camera));
+            overlay.transform.SetParent(transform,false);
+            weaponView=overlay.GetComponent<Camera>();weaponView.clearFlags=CameraClearFlags.Depth;weaponView.cullingMask=1<<ViewmodelLayer;
+            weaponView.nearClipPlane=.025f;weaponView.farClipPlane=5;weaponView.fieldOfView=73;weaponView.allowHDR=true;weaponView.allowMSAA=true;
+            var data=weaponView.GetUniversalAdditionalCameraData();data.renderType=CameraRenderType.Overlay;
+            data.SetRenderer(1);data.renderShadows=false;data.renderPostProcessing=true;data.antialiasing=AntialiasingMode.SubpixelMorphologicalAntiAliasing;data.requiresColorOption=CameraOverrideOption.Off;data.requiresDepthOption=CameraOverrideOption.Off;
+            view.cullingMask&=~(1<<ViewmodelLayer);
+            var baseData=view.GetUniversalAdditionalCameraData();baseData.cameraStack.Add(weaponView);baseData.renderPostProcessing=false;
+            var g=new GameObject("First person staff mount");g.transform.SetParent(overlay.transform,false);
             var model=art.InstantiateModel("hero_staff_fp",g.transform);
-            StaffRelic.UseElementalMaterial(model,art.Material("StaffCrystal"));staff=g.transform;relic=g.AddComponent<StaffRelic>();
-            staffRest=new Vector3(.49f,-.53f,.84f);
-            staff.localPosition=staffRest;staff.localRotation=Quaternion.Euler(12,-10,-19);
-            staff.localScale=Vector3.one*.68f;ResetLook();
+            foreach(var t in g.GetComponentsInChildren<Transform>(true))t.gameObject.layer=ViewmodelLayer;
+            foreach(var r in model.GetComponentsInChildren<Renderer>(true))r.shadowCastingMode=ShadowCastingMode.Off;
+            StaffRelic.UseElementalMaterial(model,art.Material("StaffCrystal"));staff=g.transform;relic=g.AddComponent<StaffRelic>();relic.SetViewModel(ViewmodelLayer);
+            staffRest=new Vector3(.51f,-.51f,.92f);
+            staff.localPosition=staffRest;staff.localRotation=Quaternion.Euler(12,-10,-19);staff.localScale=Vector3.one*.68f;
+            focus=new GameObject("Crystal • confirmed local conjuration").AddComponent<StaffFocusFx>();
+            focus.Initialize(art,weaponView,staff);
+            ResetLook();
         }
-        public void ClearActor(){actor=null;relic=null;if(staff){Destroy(staff.gameObject);staff=null;}}
+        public void ClearActor(){
+            actor=null;relic=null;focus=null;
+            if(weaponView){
+                if(view){
+                    var data=view.GetUniversalAdditionalCameraData();data.cameraStack.Remove(weaponView);data.renderPostProcessing=true;
+                }
+                weaponView.enabled=false;Destroy(weaponView.gameObject);
+            }else if(staff)Destroy(staff.gameObject);
+            weaponView=null;staff=null;
+        }
         public void ResetLook(){
-            if(!actor)return;yaw=actor.transform.eulerAngles.y;pitch=0;lastGround=actor.transform.position.y;
-            lastFeet=actor.transform.position;eyeY=lastFeet.y;eyeInitialized=false;phase=trauma=kick=gait=groundBlend=0;lookSway=Vector3.zero;
-            if(view)view.fieldOfView=78;
+            if(!actor)return;look.Reset(actor.transform.eulerAngles.y);lastGround=actor.transform.position.y;
+            lastFeet=eyeXZ=actor.transform.position;eyeY=lastFeet.y;eyeInitialized=false;phase=trauma=kick=gait=groundBlend=airLanding=0;
+            motion.Reset();if(staff){staff.localPosition=staffRest;staff.localRotation=Quaternion.Euler(12,-10,-19);}
+            if(relic)relic.ResetGrip();if(focus)focus.ResetFocus();
+            if(view)view.fieldOfView=78;if(weaponView){weaponView.enabled=true;view.GetUniversalAdditionalCameraData().renderPostProcessing=false;}
         }
         public void LookAt(Vector3 target){
             if(!actor)return;
             var direction=target-(actor.transform.position+Vector3.up*1.62f);
-            var angles=Quaternion.LookRotation(direction).eulerAngles;yaw=angles.y;pitch=angles.x>180?angles.x-360:angles.x;
+            if(direction.sqrMagnitude<.0001f)return;
+            var angles=Quaternion.LookRotation(direction).eulerAngles;look.Reset(angles.y,angles.x>180?angles.x-360:angles.x);
         }
-        public void Look(Vector2 delta){
-            yaw+=delta.x*.12f;pitch=Mathf.Clamp(pitch-delta.y*.12f,-86,86);
-            lookSway.x=Mathf.Clamp(lookSway.x+delta.x*.0008f,-.035f,.035f);
-            lookSway.y=Mathf.Clamp(lookSway.y-delta.y*.00065f,-.025f,.025f);
-        }
-        public Vector3 FlatForward=>Quaternion.Euler(0,yaw,0)*Vector3.forward;
-        public Vector3 FlatRight=>Quaternion.Euler(0,yaw,0)*Vector3.right;
+        public void Look(Vector2 delta){look.Add(delta.x,delta.y);motion.Input(delta);}
+        public Vector3 FlatForward=>Quaternion.Euler(0,look.Yaw,0)*Vector3.forward;
+        public Vector3 FlatRight=>Quaternion.Euler(0,look.Yaw,0)*Vector3.right;
         public void SelectStaff(Color color)=>relic?.Select(color);
-        public void Kick(Color color,float amount=.13f){kick=1;trauma=Mathf.Clamp01(trauma+amount);relic?.Cast(color);}
+        public void ConfirmCast(SpellAsset spell){
+            if(!spell)return;
+            motion.Cast(spell.spec);kick=Mathf.Clamp(.58f+spell.spec.cost*.013f,.65f,1);
+            trauma=Mathf.Clamp01(trauma+.10f+Mathf.Min(.12f,spell.spec.cost*.003f));relic?.Cast(spell.Color);focus?.Confirm(spell);
+        }
         public void Shake(float amount)=>trauma=Mathf.Clamp01(trauma+amount);
         public void Present(float dt){
             if(!actor||dt<=0)return;
+            look.Step(dt);float yaw=look.Yaw,pitch=look.Pitch;
             var pos=actor.transform.position;var speed=new Vector2(actor.Velocity.x,actor.Velocity.z).magnitude;
             bool grounded=actor.Controller.enabled&&actor.Controller.isGrounded;
             if(grounded){phase=Mathf.Repeat(phase+speed*dt*Mathf.PI*2/2.12f,Mathf.PI*2);lastGround=pos.y;}
-            gait=Mathf.Lerp(gait,grounded?Mathf.Clamp01(speed/7):0,1-Mathf.Exp(-11*dt));
-            groundBlend=Mathf.Lerp(groundBlend,grounded?1:0,1-Mathf.Exp(-14*dt));
-            // Only the vertical floor offset is smoothed, with a tight bound.
-            // Mouse yaw/pitch and planar location are immediate, not an inertial camera.
-            if(!eyeInitialized||(pos-lastFeet).sqrMagnitude>4){eyeY=pos.y;eyeInitialized=true;}
-            else eyeY=Mathf.Lerp(eyeY,pos.y,1-Mathf.Exp(-(grounded?18:36)*dt));
-            eyeY=Mathf.Clamp(eyeY,pos.y-.18f,pos.y+.18f);lastFeet=pos;
-            trauma=Mathf.Max(0,trauma-dt*1.65f);kick=Mathf.MoveTowards(kick,0,dt*4.8f);
-            lookSway=Vector3.Lerp(lookSway,Vector3.zero,1-Mathf.Exp(-11*dt));
+            gait=Mathf.Lerp(gait,grounded?Mathf.Clamp01(speed/7):0,1-Mathf.Exp(-12*dt));
+            groundBlend=Mathf.Lerp(groundBlend,grounded?1:0,1-Mathf.Exp(-16*dt));
+            // The camera stays strictly inside the actor envelope. A tiny
+            // positional filter removes FixedUpdate stair-step jitter from
+            // presentation; teleport and respawn snap immediately.
+            if(!eyeInitialized||(pos-lastFeet).sqrMagnitude>4){eyeY=pos.y;eyeXZ=pos;eyeInitialized=true;}
+            else {
+                eyeY=Mathf.Lerp(eyeY,pos.y,1-Mathf.Exp(-(grounded?22:40)*dt));
+                eyeXZ=Vector3.Lerp(eyeXZ,pos,1-Mathf.Exp(-48*dt));
+            }
+            eyeY=Mathf.Clamp(eyeY,pos.y-.16f,pos.y+.16f);
+            var planar=eyeXZ-pos;planar.y=0;planar=Vector3.ClampMagnitude(planar,.105f);eyeXZ=pos+planar;lastFeet=pos;
+            trauma=Mathf.Max(0,trauma-dt*1.65f);kick*=Mathf.Exp(-8.5f*dt);
+            var relative=Quaternion.Inverse(Quaternion.Euler(0,yaw,0))*actor.Velocity;
+            var frame=motion.Step(dt,relative,grounded,actor.Dashing);
+            airLanding=Mathf.Lerp(airLanding,frame.Land,1-Mathf.Exp(-19*dt));
             if(actor.State.Alive){
-                float bob=Mathf.Sin(phase*2)*.022f*gait*groundBlend;
-                transform.position=new Vector3(pos.x,eyeY+1.62f+bob,pos.z)+FlatRight*Mathf.Cos(phase)*.015f*gait;
-                float shake=trauma*trauma*1.20f;
-                float sample=Time.time*29;
-                // Zero-centred noise, no positive angular bias after impacts.
+                float bob=(Mathf.Sin(phase*2)*.018f*gait*groundBlend)-airLanding*.035f;
+                transform.position=new Vector3(eyeXZ.x,eyeY+1.62f+bob,eyeXZ.z)+FlatRight*Mathf.Cos(phase)*.012f*gait;
+                float shake=trauma*trauma*1.20f,sample=Time.time*29;
                 float sx=(Mathf.PerlinNoise(sample,.31f)-.5f)*2*shake;
                 float sy=(Mathf.PerlinNoise(.56f,sample)-.5f)*2*shake;
-                float roll=(Mathf.PerlinNoise(sample,1.43f)-.5f)*shake+Mathf.Sin(phase)*.24f*gait;
-                transform.rotation=Quaternion.Euler(pitch+sx-kick*.48f,yaw+sy,roll);
+                float roll=(Mathf.PerlinNoise(sample,1.43f)-.5f)*shake+Mathf.Sin(phase)*.20f*gait-Mathf.Clamp(relative.x/7,-1,1)*.65f;
+                transform.rotation=Quaternion.Euler(pitch+sx-kick*.31f,yaw+sy,roll);
                 view.fieldOfView=Mathf.Lerp(view.fieldOfView,actor.Dashing?81:78,1-Mathf.Exp(-9*dt));
+                if(weaponView&&!weaponView.enabled){weaponView.enabled=true;view.GetUniversalAdditionalCameraData().renderPostProcessing=false;}
                 if(staff){
                     staff.gameObject.SetActive(true);
-                    var offset=new Vector3(Mathf.Cos(phase)*gait*.017f,-Mathf.Sin(phase*2)*gait*.018f,-kick*.13f)+lookSway;
-                    staff.localPosition=Vector3.Lerp(staff.localPosition,staffRest+offset,1-Mathf.Exp(-17*dt));
-                    staff.localRotation=Quaternion.Slerp(staff.localRotation,Quaternion.Euler(12-kick*15,-10-lookSway.x*95,-19+gait*Mathf.Cos(phase)*1.6f),1-Mathf.Exp(-18*dt));
+                    staff.localPosition=Vector3.Lerp(staff.localPosition,staffRest+frame.Offset,1-Mathf.Exp(-24*dt));
+                    staff.localRotation=Quaternion.Slerp(staff.localRotation,Quaternion.Euler(new Vector3(12,-10,-19)+frame.Euler),1-Mathf.Exp(-25*dt));
+                    relic?.PresentGrip(frame.Grip,frame.Pendant,dt);focus?.Present(dt);
                 }
             }else{
+                if(weaponView&&weaponView.enabled){weaponView.enabled=false;view.GetUniversalAdditionalCameraData().renderPostProcessing=true;}
                 if(staff)staff.gameObject.SetActive(false);
                 var target=new Vector3(pos.x,Mathf.Max(-.3f,lastGround),pos.z)+Vector3.up*.6f;
                 transform.position=Vector3.Lerp(transform.position,target-FlatForward*6+Vector3.up*3.75f,1-Mathf.Exp(-3.5f*dt));

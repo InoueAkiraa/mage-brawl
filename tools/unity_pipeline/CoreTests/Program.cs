@@ -56,6 +56,21 @@ static class Program
         Assert(!a1.TryRitual(),"ritual gated");a1.CreditKill(true);Assert(a1.RitualCharge==0,"no ritual kill charge");
         for(int i=0;i<book.combat.ultimateKills;i++)a1.CreditKill(false);
         Assert(a1.TryRitual()&&!a1.TryRitual(),"one ritual per match");
+        var look30=new LookDynamics();var look120=new LookDynamics();
+        look30.Reset(359,0);look120.Reset(359,0);
+        look30.Add(20,15);look120.Add(20,15);
+        look30.Step(1f/30);for(int i=0;i<4;i++)look120.Step(1f/120);
+        Near(LookDynamics.Delta(look30.Yaw,look120.Yaw),0,"mouse at 30/120 Hz",.002f);
+        Near(look30.Pitch,look120.Pitch,"pitch at 30/120 Hz",.002f);
+        Near(look30.TargetYaw,1.4f,"yaw wraps without losing mouse delta");
+        var flick=new LookDynamics();flick.Reset(12,0);flick.Add(1250,1200);flick.Step(.004f);
+        Assert(Math.Abs(LookDynamics.Delta(flick.Yaw,flick.TargetYaw))<=LookDynamics.MaxYawLag+.001f,"bounded flick lag");
+        Assert(Math.Abs(flick.Pitch-flick.TargetPitch)<=LookDynamics.MaxPitchLag+.001f,"bounded pitch lag");
+        Near(flick.TargetPitch,-86,"pitch safety limit");
+        for(int i=0;i<20;i++)flick.Step(1f/120);
+        Near(LookDynamics.Delta(flick.Yaw,flick.TargetYaw),0,"flick settles",.002f);
+        flick.Reset(54,17);flick.Add(float.NaN,0);Near(flick.TargetYaw,54,"invalid input ignored");
+        Near(flick.Pitch,17,"respawn/review reset immediate");
         Console.WriteLine("CORE TEST PASS: "+count+" assertions");
     }
 }

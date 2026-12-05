@@ -1,0 +1,82 @@
+[
+  {
+    "asset": "dark_wood",
+    "source": "https://polyhaven.com/a/dark_wood",
+    "authors": {
+      "Dario Barresi": "Baking",
+      "Dimitrios Savva": "Photography",
+      "Rico Cilliers": "Tiling"
+    },
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "files": [
+      {
+        "file": "albedo.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_wood/dark_wood_diff_1k.jpg",
+        "bytes": 754754,
+        "md5": "47fa883f1bb33acc5711245f64b75975",
+        "sha256": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5"
+      },
+      {
+        "file": "normal.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_wood/dark_wood_nor_gl_1k.jpg",
+        "bytes": 344338,
+        "md5": "ca74ffa4c1b7ff5afe7316bbfa87f9a0",
+        "sha256": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf"
+      },
+      {
+        "file": "roughness.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_wood/dark_wood_rough_1k.jpg",
+        "bytes": 574415,
+        "md5": "b1acb7bf90785d3945a85eca408dbc6c",
+        "sha256": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835"
+      },
+      {
+        "file": "occlusion.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_wood/dark_wood_ao_1k.jpg",
+        "bytes": 429293,
+        "md5": "4639e0b8453ec1159723754b131bc3b8",
+        "sha256": "f4fc614d45f7413f3ea8d4c35c08f3fe573a882dfea6e13b5425023305cc1d02"
+      }
+    ]
+  },
+  {
+    "asset": "metal_plate_02",
+    "source": "https://polyhaven.com/a/metal_plate_02",
+    "authors": {
+      "Rob Tuytel": "All"
+    },
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "files": [
+      {
+        "file": "albedo.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate_02/metal_plate_02_diff_1k.jpg",
+        "bytes": 625917,
+        "md5": "531b7e067dc537e0b3c7962175e04ffd",
+        "sha256": "6e80877d0e9d5973d96298c6091df7ace906b0a6760afc4f3592e4855f3f1d4c"
+      },
+      {
+        "file": "normal.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate_02/metal_plate_02_nor_gl_1k.jpg",
+        "bytes": 183264,
+        "md5": "ce8198004fd9409f592a7f024be0c01e",
+        "sha256": "58736fbb8aa4fc6690cf8152b174db65caf22a766375b625fb0087e1bc955bc7"
+      },
+      {
+        "file": "roughness.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate_02/metal_plate_02_rough_1k.jpg",
+        "bytes": 911772,
+        "md5": "1fa97d5031aa575656a316bfd404ca4d",
+        "sha256": "73a6bd6393f6de7be42058584c2d382f2a3e9148ceabc2d02e748e2c860e74d1"
+      },
+      {
+        "file": "occlusion.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate_02/metal_plate_02_ao_1k.jpg",
+        "bytes": 208277,
+        "md5": "c44c71fadf644d3dfad82e9a8b4c1c37",
+        "sha256": "031142984b8deb259203d1998e737de37ee571833ae80e5c05e0add3c5b2b86e"
+      }
+    ]
+  }
+]

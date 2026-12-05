@@ -2477,7 +2477,7 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "e6d2d011817d1c62bf8d8fea85e7da319aac702cd51f515a3361186ad5d7cc28",
+      "source_sha256": "7b34c597b1d3d8671d801d6a63955a3b676d889f3388434916fd5056229bb7b5",
       "output": "Models/hero_buttress.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
@@ -2508,7 +2508,7 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "e6d2d011817d1c62bf8d8fea85e7da319aac702cd51f515a3361186ad5d7cc28",
+      "source_sha256": "7b34c597b1d3d8671d801d6a63955a3b676d889f3388434916fd5056229bb7b5",
       "output": "Models/hero_guardian_astrolabe.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
@@ -2536,7 +2536,7 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "e6d2d011817d1c62bf8d8fea85e7da319aac702cd51f515a3361186ad5d7cc28",
+      "source_sha256": "7b34c597b1d3d8671d801d6a63955a3b676d889f3388434916fd5056229bb7b5",
       "output": "Models/hero_guardian_crystal.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
@@ -2564,66 +2564,7 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "e6d2d011817d1c62bf8d8fea85e7da319aac702cd51f515a3361186ad5d7cc28",
-      "output": "Models/hero_staff_fp.fbx",
-      "license": "LicenseRef-Original-Project",
-      "origin": "Original staged Citadel monuments and distant island geometry; Blender",
-      "concept_sha256": "4e31c4f0ea11e812dd56469f556b7eed13a7221470335909ef1143bb71ed2a9b",
-      "groups": [
-        "Sceptre and hand",
-        "StaffCore",
-        "StaffOrbitA",
-        "StaffOrbitB"
-      ],
-      "triangles": 8496,
-      "uv": true,
-      "normals_finite": true,
-      "degenerate_triangles": 0,
-      "materials": [
-        "AstralCrystal",
-        "Bronze",
-        "Cloth",
-        "Leather",
-        "MineralBinding",
-        "MineralIvory",
-        "MineralSkin",
-        "MineralSkinLight",
-        "MineralTeamWool",
-        "Patina",
-        "Wood"
-      ],
-      "roundtrip": "pass"
-    },
-    {
-      "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "e6d2d011817d1c62bf8d8fea85e7da319aac702cd51f515a3361186ad5d7cc28",
-      "output": "Models/hero_staff_world.fbx",
-      "license": "LicenseRef-Original-Project",
-      "origin": "Original staged Citadel monuments and distant island geometry; Blender",
-      "concept_sha256": "4e31c4f0ea11e812dd56469f556b7eed13a7221470335909ef1143bb71ed2a9b",
-      "groups": [
-        "World sceptre",
-        "StaffCore",
-        "StaffOrbitA",
-        "StaffOrbitB"
-      ],
-      "triangles": 7580,
-      "uv": true,
-      "normals_finite": true,
-      "degenerate_triangles": 0,
-      "materials": [
-        "AstralCrystal",
-        "Bronze",
-        "Cloth",
-        "Leather",
-        "Patina",
-        "Wood"
-      ],
-      "roundtrip": "pass"
-    },
-    {
-      "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "e6d2d011817d1c62bf8d8fea85e7da319aac702cd51f515a3361186ad5d7cc28",
+      "source_sha256": "7b34c597b1d3d8671d801d6a63955a3b676d889f3388434916fd5056229bb7b5",
       "output": "Models/citadel_cliff_strata.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
@@ -2645,7 +2586,7 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "e6d2d011817d1c62bf8d8fea85e7da319aac702cd51f515a3361186ad5d7cc28",
+      "source_sha256": "7b34c597b1d3d8671d801d6a63955a3b676d889f3388434916fd5056229bb7b5",
       "output": "Models/citadel_cliff_glyph.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
@@ -2668,7 +2609,7 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "e6d2d011817d1c62bf8d8fea85e7da319aac702cd51f515a3361186ad5d7cc28",
+      "source_sha256": "7b34c597b1d3d8671d801d6a63955a3b676d889f3388434916fd5056229bb7b5",
       "output": "Models/citadel_far_monument_1.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
@@ -2694,7 +2635,7 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "e6d2d011817d1c62bf8d8fea85e7da319aac702cd51f515a3361186ad5d7cc28",
+      "source_sha256": "7b34c597b1d3d8671d801d6a63955a3b676d889f3388434916fd5056229bb7b5",
       "output": "Models/citadel_far_monument_2.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
@@ -2719,7 +2660,7 @@
     },
     {
       "source": "tools/unity_pipeline/citadel_monuments.py",
-      "source_sha256": "e6d2d011817d1c62bf8d8fea85e7da319aac702cd51f515a3361186ad5d7cc28",
+      "source_sha256": "7b34c597b1d3d8671d801d6a63955a3b676d889f3388434916fd5056229bb7b5",
       "output": "Models/citadel_far_monument_3.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original staged Citadel monuments and distant island geometry; Blender",
@@ -2742,6 +2683,574 @@
         "Wood"
       ],
       "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/staff_production.py",
+      "source_sha256": "0897145e23c9555fe9721a7a5defb384a59306ca018e7d90a04f3868b0cf74a9",
+      "output": "Models/hero_staff_fp.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original keeper's sceptre, forged blades, articulated grip, pendant and floating crystal; Blender FBX roundtrip",
+      "concept_sha256": "4607a8f5c4574cb019b38de335953ef61d84b73004dfe2e5b25f8df7b187aace",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        }
+      ],
+      "triangles": 16566,
+      "mesh_parts": 11,
+      "groups": [
+        "KeeperSceptre",
+        "StaffCore",
+        "StaffOrbitA",
+        "StaffOrbitB",
+        "StaffPendant",
+        "StaffGripPalm",
+        "StaffFinger0",
+        "StaffFinger1",
+        "StaffFinger2",
+        "StaffThumb",
+        "StaffSleeve"
+      ],
+      "materials": [
+        "AstralCrystal",
+        "MineralBinding",
+        "MineralIvory",
+        "MineralSkin",
+        "MineralSkinDark",
+        "MineralSkinLight",
+        "MineralTeamWool",
+        "MineralWoolShadow",
+        "StaffBronze",
+        "StaffDarkLeather",
+        "StaffGoldEdge",
+        "StaffLeather",
+        "StaffPatina",
+        "StaffWood"
+      ],
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "roundtrip": "pass",
+      "pivot_names": [
+        "StaffCore",
+        "StaffFinger0",
+        "StaffFinger1",
+        "StaffFinger2",
+        "StaffGripPalm",
+        "StaffOrbitA",
+        "StaffOrbitB",
+        "StaffPendant",
+        "StaffSleeve",
+        "StaffThumb"
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/staff_production.py",
+      "source_sha256": "0897145e23c9555fe9721a7a5defb384a59306ca018e7d90a04f3868b0cf74a9",
+      "output": "Models/hero_staff_world.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original keeper's sceptre, forged blades, articulated grip, pendant and floating crystal; Blender FBX roundtrip",
+      "concept_sha256": "4607a8f5c4574cb019b38de335953ef61d84b73004dfe2e5b25f8df7b187aace",
+      "original_project_dependencies": [
+        {
+          "source": "tools/art_pipeline/models.py",
+          "sha256": "7f3187f8ab5a922daeb13093db00363418e5d24a38ec06a16690580d124804df"
+        }
+      ],
+      "triangles": 13026,
+      "mesh_parts": 5,
+      "groups": [
+        "KeeperSceptre",
+        "StaffCore",
+        "StaffOrbitA",
+        "StaffOrbitB",
+        "StaffPendant"
+      ],
+      "materials": [
+        "AstralCrystal",
+        "MineralBinding",
+        "StaffBronze",
+        "StaffDarkLeather",
+        "StaffGoldEdge",
+        "StaffLeather",
+        "StaffPatina",
+        "StaffWood"
+      ],
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "roundtrip": "pass",
+      "pivot_names": [
+        "StaffCore",
+        "StaffOrbitA",
+        "StaffOrbitB",
+        "StaffPendant"
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/staff_surface_material.py",
+      "source_sha256": "24307642ab8c1c9ea8d860e06a1a4727099e2cd83ea17ac3f077d634bbbbdb30",
+      "output": "Textures/staff_heartwood_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Official CC0 dark wood and metal plate scans, artist-graded bronze/gold/patina and real PBR properties",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/source-lock.json",
+          "sha256": "2207b75218dadb8f5534244027325561f0576e1f3e339fd98f4fe9daf70be5f4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/dark_wood/albedo.jpg",
+          "sha256": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/dark_wood/normal.jpg",
+          "sha256": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/dark_wood/occlusion.jpg",
+          "sha256": "f4fc614d45f7413f3ea8d4c35c08f3fe573a882dfea6e13b5425023305cc1d02"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/dark_wood/roughness.jpg",
+          "sha256": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/staff_surface_material.py",
+      "source_sha256": "24307642ab8c1c9ea8d860e06a1a4727099e2cd83ea17ac3f077d634bbbbdb30",
+      "output": "Textures/staff_heartwood_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Official CC0 dark wood and metal plate scans, artist-graded bronze/gold/patina and real PBR properties",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/source-lock.json",
+          "sha256": "2207b75218dadb8f5534244027325561f0576e1f3e339fd98f4fe9daf70be5f4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/dark_wood/albedo.jpg",
+          "sha256": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/dark_wood/normal.jpg",
+          "sha256": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/dark_wood/occlusion.jpg",
+          "sha256": "f4fc614d45f7413f3ea8d4c35c08f3fe573a882dfea6e13b5425023305cc1d02"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/dark_wood/roughness.jpg",
+          "sha256": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/staff_surface_material.py",
+      "source_sha256": "24307642ab8c1c9ea8d860e06a1a4727099e2cd83ea17ac3f077d634bbbbdb30",
+      "output": "Textures/staff_heartwood_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Official CC0 dark wood and metal plate scans, artist-graded bronze/gold/patina and real PBR properties",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/source-lock.json",
+          "sha256": "2207b75218dadb8f5534244027325561f0576e1f3e339fd98f4fe9daf70be5f4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/dark_wood/albedo.jpg",
+          "sha256": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/dark_wood/normal.jpg",
+          "sha256": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/dark_wood/occlusion.jpg",
+          "sha256": "f4fc614d45f7413f3ea8d4c35c08f3fe573a882dfea6e13b5425023305cc1d02"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/dark_wood/roughness.jpg",
+          "sha256": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/staff_surface_material.py",
+      "source_sha256": "24307642ab8c1c9ea8d860e06a1a4727099e2cd83ea17ac3f077d634bbbbdb30",
+      "output": "Textures/staff_heartwood_occlusion.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Official CC0 dark wood and metal plate scans, artist-graded bronze/gold/patina and real PBR properties",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/source-lock.json",
+          "sha256": "2207b75218dadb8f5534244027325561f0576e1f3e339fd98f4fe9daf70be5f4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/dark_wood/albedo.jpg",
+          "sha256": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/dark_wood/normal.jpg",
+          "sha256": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/dark_wood/occlusion.jpg",
+          "sha256": "f4fc614d45f7413f3ea8d4c35c08f3fe573a882dfea6e13b5425023305cc1d02"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/dark_wood/roughness.jpg",
+          "sha256": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/staff_surface_material.py",
+      "source_sha256": "24307642ab8c1c9ea8d860e06a1a4727099e2cd83ea17ac3f077d634bbbbdb30",
+      "output": "Textures/staff_bronze_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Official CC0 dark wood and metal plate scans, artist-graded bronze/gold/patina and real PBR properties",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/source-lock.json",
+          "sha256": "2207b75218dadb8f5534244027325561f0576e1f3e339fd98f4fe9daf70be5f4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/albedo.jpg",
+          "sha256": "6e80877d0e9d5973d96298c6091df7ace906b0a6760afc4f3592e4855f3f1d4c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/normal.jpg",
+          "sha256": "58736fbb8aa4fc6690cf8152b174db65caf22a766375b625fb0087e1bc955bc7"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/occlusion.jpg",
+          "sha256": "031142984b8deb259203d1998e737de37ee571833ae80e5c05e0add3c5b2b86e"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/roughness.jpg",
+          "sha256": "73a6bd6393f6de7be42058584c2d382f2a3e9148ceabc2d02e748e2c860e74d1"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/staff_surface_material.py",
+      "source_sha256": "24307642ab8c1c9ea8d860e06a1a4727099e2cd83ea17ac3f077d634bbbbdb30",
+      "output": "Textures/staff_bronze_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Official CC0 dark wood and metal plate scans, artist-graded bronze/gold/patina and real PBR properties",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/source-lock.json",
+          "sha256": "2207b75218dadb8f5534244027325561f0576e1f3e339fd98f4fe9daf70be5f4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/albedo.jpg",
+          "sha256": "6e80877d0e9d5973d96298c6091df7ace906b0a6760afc4f3592e4855f3f1d4c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/normal.jpg",
+          "sha256": "58736fbb8aa4fc6690cf8152b174db65caf22a766375b625fb0087e1bc955bc7"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/occlusion.jpg",
+          "sha256": "031142984b8deb259203d1998e737de37ee571833ae80e5c05e0add3c5b2b86e"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/roughness.jpg",
+          "sha256": "73a6bd6393f6de7be42058584c2d382f2a3e9148ceabc2d02e748e2c860e74d1"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/staff_surface_material.py",
+      "source_sha256": "24307642ab8c1c9ea8d860e06a1a4727099e2cd83ea17ac3f077d634bbbbdb30",
+      "output": "Textures/staff_bronze_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Official CC0 dark wood and metal plate scans, artist-graded bronze/gold/patina and real PBR properties",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/source-lock.json",
+          "sha256": "2207b75218dadb8f5534244027325561f0576e1f3e339fd98f4fe9daf70be5f4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/albedo.jpg",
+          "sha256": "6e80877d0e9d5973d96298c6091df7ace906b0a6760afc4f3592e4855f3f1d4c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/normal.jpg",
+          "sha256": "58736fbb8aa4fc6690cf8152b174db65caf22a766375b625fb0087e1bc955bc7"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/occlusion.jpg",
+          "sha256": "031142984b8deb259203d1998e737de37ee571833ae80e5c05e0add3c5b2b86e"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/roughness.jpg",
+          "sha256": "73a6bd6393f6de7be42058584c2d382f2a3e9148ceabc2d02e748e2c860e74d1"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/staff_surface_material.py",
+      "source_sha256": "24307642ab8c1c9ea8d860e06a1a4727099e2cd83ea17ac3f077d634bbbbdb30",
+      "output": "Textures/staff_bronze_occlusion.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Official CC0 dark wood and metal plate scans, artist-graded bronze/gold/patina and real PBR properties",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/source-lock.json",
+          "sha256": "2207b75218dadb8f5534244027325561f0576e1f3e339fd98f4fe9daf70be5f4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/albedo.jpg",
+          "sha256": "6e80877d0e9d5973d96298c6091df7ace906b0a6760afc4f3592e4855f3f1d4c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/normal.jpg",
+          "sha256": "58736fbb8aa4fc6690cf8152b174db65caf22a766375b625fb0087e1bc955bc7"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/occlusion.jpg",
+          "sha256": "031142984b8deb259203d1998e737de37ee571833ae80e5c05e0add3c5b2b86e"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/roughness.jpg",
+          "sha256": "73a6bd6393f6de7be42058584c2d382f2a3e9148ceabc2d02e748e2c860e74d1"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/staff_surface_material.py",
+      "source_sha256": "24307642ab8c1c9ea8d860e06a1a4727099e2cd83ea17ac3f077d634bbbbdb30",
+      "output": "Textures/staff_goldedge_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Official CC0 dark wood and metal plate scans, artist-graded bronze/gold/patina and real PBR properties",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/source-lock.json",
+          "sha256": "2207b75218dadb8f5534244027325561f0576e1f3e339fd98f4fe9daf70be5f4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/albedo.jpg",
+          "sha256": "6e80877d0e9d5973d96298c6091df7ace906b0a6760afc4f3592e4855f3f1d4c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/normal.jpg",
+          "sha256": "58736fbb8aa4fc6690cf8152b174db65caf22a766375b625fb0087e1bc955bc7"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/occlusion.jpg",
+          "sha256": "031142984b8deb259203d1998e737de37ee571833ae80e5c05e0add3c5b2b86e"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/roughness.jpg",
+          "sha256": "73a6bd6393f6de7be42058584c2d382f2a3e9148ceabc2d02e748e2c860e74d1"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/staff_surface_material.py",
+      "source_sha256": "24307642ab8c1c9ea8d860e06a1a4727099e2cd83ea17ac3f077d634bbbbdb30",
+      "output": "Textures/staff_goldedge_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Official CC0 dark wood and metal plate scans, artist-graded bronze/gold/patina and real PBR properties",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/source-lock.json",
+          "sha256": "2207b75218dadb8f5534244027325561f0576e1f3e339fd98f4fe9daf70be5f4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/albedo.jpg",
+          "sha256": "6e80877d0e9d5973d96298c6091df7ace906b0a6760afc4f3592e4855f3f1d4c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/normal.jpg",
+          "sha256": "58736fbb8aa4fc6690cf8152b174db65caf22a766375b625fb0087e1bc955bc7"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/occlusion.jpg",
+          "sha256": "031142984b8deb259203d1998e737de37ee571833ae80e5c05e0add3c5b2b86e"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/roughness.jpg",
+          "sha256": "73a6bd6393f6de7be42058584c2d382f2a3e9148ceabc2d02e748e2c860e74d1"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/staff_surface_material.py",
+      "source_sha256": "24307642ab8c1c9ea8d860e06a1a4727099e2cd83ea17ac3f077d634bbbbdb30",
+      "output": "Textures/staff_goldedge_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Official CC0 dark wood and metal plate scans, artist-graded bronze/gold/patina and real PBR properties",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/source-lock.json",
+          "sha256": "2207b75218dadb8f5534244027325561f0576e1f3e339fd98f4fe9daf70be5f4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/albedo.jpg",
+          "sha256": "6e80877d0e9d5973d96298c6091df7ace906b0a6760afc4f3592e4855f3f1d4c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/normal.jpg",
+          "sha256": "58736fbb8aa4fc6690cf8152b174db65caf22a766375b625fb0087e1bc955bc7"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/occlusion.jpg",
+          "sha256": "031142984b8deb259203d1998e737de37ee571833ae80e5c05e0add3c5b2b86e"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/roughness.jpg",
+          "sha256": "73a6bd6393f6de7be42058584c2d382f2a3e9148ceabc2d02e748e2c860e74d1"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/staff_surface_material.py",
+      "source_sha256": "24307642ab8c1c9ea8d860e06a1a4727099e2cd83ea17ac3f077d634bbbbdb30",
+      "output": "Textures/staff_goldedge_occlusion.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Official CC0 dark wood and metal plate scans, artist-graded bronze/gold/patina and real PBR properties",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/source-lock.json",
+          "sha256": "2207b75218dadb8f5534244027325561f0576e1f3e339fd98f4fe9daf70be5f4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/albedo.jpg",
+          "sha256": "6e80877d0e9d5973d96298c6091df7ace906b0a6760afc4f3592e4855f3f1d4c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/normal.jpg",
+          "sha256": "58736fbb8aa4fc6690cf8152b174db65caf22a766375b625fb0087e1bc955bc7"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/occlusion.jpg",
+          "sha256": "031142984b8deb259203d1998e737de37ee571833ae80e5c05e0add3c5b2b86e"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/roughness.jpg",
+          "sha256": "73a6bd6393f6de7be42058584c2d382f2a3e9148ceabc2d02e748e2c860e74d1"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/staff_surface_material.py",
+      "source_sha256": "24307642ab8c1c9ea8d860e06a1a4727099e2cd83ea17ac3f077d634bbbbdb30",
+      "output": "Textures/staff_patina_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Official CC0 dark wood and metal plate scans, artist-graded bronze/gold/patina and real PBR properties",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/source-lock.json",
+          "sha256": "2207b75218dadb8f5534244027325561f0576e1f3e339fd98f4fe9daf70be5f4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/albedo.jpg",
+          "sha256": "6e80877d0e9d5973d96298c6091df7ace906b0a6760afc4f3592e4855f3f1d4c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/normal.jpg",
+          "sha256": "58736fbb8aa4fc6690cf8152b174db65caf22a766375b625fb0087e1bc955bc7"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/occlusion.jpg",
+          "sha256": "031142984b8deb259203d1998e737de37ee571833ae80e5c05e0add3c5b2b86e"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/roughness.jpg",
+          "sha256": "73a6bd6393f6de7be42058584c2d382f2a3e9148ceabc2d02e748e2c860e74d1"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/staff_surface_material.py",
+      "source_sha256": "24307642ab8c1c9ea8d860e06a1a4727099e2cd83ea17ac3f077d634bbbbdb30",
+      "output": "Textures/staff_patina_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Official CC0 dark wood and metal plate scans, artist-graded bronze/gold/patina and real PBR properties",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/source-lock.json",
+          "sha256": "2207b75218dadb8f5534244027325561f0576e1f3e339fd98f4fe9daf70be5f4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/albedo.jpg",
+          "sha256": "6e80877d0e9d5973d96298c6091df7ace906b0a6760afc4f3592e4855f3f1d4c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/normal.jpg",
+          "sha256": "58736fbb8aa4fc6690cf8152b174db65caf22a766375b625fb0087e1bc955bc7"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/occlusion.jpg",
+          "sha256": "031142984b8deb259203d1998e737de37ee571833ae80e5c05e0add3c5b2b86e"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/roughness.jpg",
+          "sha256": "73a6bd6393f6de7be42058584c2d382f2a3e9148ceabc2d02e748e2c860e74d1"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/staff_surface_material.py",
+      "source_sha256": "24307642ab8c1c9ea8d860e06a1a4727099e2cd83ea17ac3f077d634bbbbdb30",
+      "output": "Textures/staff_patina_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Official CC0 dark wood and metal plate scans, artist-graded bronze/gold/patina and real PBR properties",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/source-lock.json",
+          "sha256": "2207b75218dadb8f5534244027325561f0576e1f3e339fd98f4fe9daf70be5f4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/albedo.jpg",
+          "sha256": "6e80877d0e9d5973d96298c6091df7ace906b0a6760afc4f3592e4855f3f1d4c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/normal.jpg",
+          "sha256": "58736fbb8aa4fc6690cf8152b174db65caf22a766375b625fb0087e1bc955bc7"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/occlusion.jpg",
+          "sha256": "031142984b8deb259203d1998e737de37ee571833ae80e5c05e0add3c5b2b86e"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/roughness.jpg",
+          "sha256": "73a6bd6393f6de7be42058584c2d382f2a3e9148ceabc2d02e748e2c860e74d1"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/staff_surface_material.py",
+      "source_sha256": "24307642ab8c1c9ea8d860e06a1a4727099e2cd83ea17ac3f077d634bbbbdb30",
+      "output": "Textures/staff_patina_occlusion.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Official CC0 dark wood and metal plate scans, artist-graded bronze/gold/patina and real PBR properties",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/source-lock.json",
+          "sha256": "2207b75218dadb8f5534244027325561f0576e1f3e339fd98f4fe9daf70be5f4"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/albedo.jpg",
+          "sha256": "6e80877d0e9d5973d96298c6091df7ace906b0a6760afc4f3592e4855f3f1d4c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/normal.jpg",
+          "sha256": "58736fbb8aa4fc6690cf8152b174db65caf22a766375b625fb0087e1bc955bc7"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/occlusion.jpg",
+          "sha256": "031142984b8deb259203d1998e737de37ee571833ae80e5c05e0add3c5b2b86e"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/staff-surfaces/metal_plate_02/roughness.jpg",
+          "sha256": "73a6bd6393f6de7be42058584c2d382f2a3e9148ceabc2d02e748e2c860e74d1"
+        }
+      ]
     },
     {
       "source": "tools/unity_pipeline/extreme_hero_models.py",

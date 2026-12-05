@@ -33,6 +33,11 @@ namespace BrawlArcano.Gameplay {
         public float Clock=>clock;
         public float Remaining=>remaining;
         public int Selected=>selected;
+        public bool SelectSpellSlot(int slot){
+            if(!Playing||local==null||slot<0||slot>=local.Loadout.Length)return false;
+            selected=slot;return true;
+        }
+
         public ArcaneActor Local=>local;
         public IReadOnlyList<ArcaneActor> Actors=>actors;
         public ArenaRuntime Arena=>arena;
@@ -96,7 +101,7 @@ namespace BrawlArcano.Gameplay {
             }
             local=actors[0];stepDistance=0;localWasGrounded=false;cameraRig.Initialize(local,art);
             magic=new SpellCombat(catalog,art,arena,effects,actors);ritual=new RitualController(arena,effects,magic,catalog,atmosphere,actors);mapMechanics=new MapMechanics(arena,catalog,magic,effects,actors);
-            magic.CastConfirmed+=(a,s)=>{if(a==local)cameraRig.Kick(s.Color);};
+            magic.CastConfirmed+=(a,s)=>{if(a==local)cameraRig.ConfirmCast(s);};
             magic.ImpactConfirmed+=(a,p,id)=>{
                 if(!local||!local.State.Alive)return;
                 var spell=catalog.Spell(id);float radius=spell?Mathf.Max(spell.spec.aoe,spell.spec.radius):4f;
@@ -131,7 +136,7 @@ namespace BrawlArcano.Gameplay {
             if(Cursor.lockState!=CursorLockMode.Locked){if(input.CastPressed){Pointer(true);}castHeld=false;movement=Vector2.zero;return;}
             if(!local.State.Alive){movement=Vector2.zero;castHeld=false;return;}
             cameraRig.Look(input.Look);
-            selected=input.Select(selected);movement=input.Move;
+            SelectSpellSlot(input.Select(selected));movement=input.Move;
             jumpQueued|=input.Jump;dashQueued|=input.Dash;ritualQueued|=input.Ritual;castHeld=input.Cast;
         }
         void LateUpdate(){if(Playing||Finished){if(SelectedSpell)cameraRig.SelectStaff(SelectedSpell.Color);cameraRig.Present(Time.deltaTime);}if(local)hud.Refresh(input!=null&&input.Score);}

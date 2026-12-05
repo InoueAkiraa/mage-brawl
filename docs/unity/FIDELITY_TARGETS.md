@@ -116,3 +116,9 @@ Após a passagem alpina, priorizar a lapidação do que permanece constantemente
 4. **HUD:** reduzir aparência de barras e cartões genéricos. Integrar informação, tipografia, seleção, vitalidade, mana, cooldown e ritual a uma linguagem gráfica original de instrumento arcano, com hierarquia, contraste e legibilidade. Validar na câmera de combate e em múltiplas resoluções, não apenas em mockups.
 
 Esses são critérios de execução e avaliação subsequentes, não declaração de que a revisão já foi concluída.
+
+## Atualização — Relicário do Guardião
+
+A [primeira pessoa refinada](FIRST_PERSON_PRODUCTION.md) substitui o cajado por uma peça de madeira e bronze baseada na concept aprovada, com mão de três dedos articulada, cristal elemental ótico, pingente, seis gestos de conjuração, resposta de mouse curta e limitada, e instrumentos vetoriais de vida/mana/feitiços. A composição URP preserva o pigmento permanente em cenário e cajado; a camada de mão nunca é cortada pelas paredes. A concentração local tem oito padrões, e os projéteis próprios não encobrem inteiramente a visão no instante de lançamento. O Wizard e os goblins reservados foram preservados.
+
+O próximo gate solicitado é **refinamento crítico dos efeitos de todos os feitiços no mundo**: materiais/forma e trajetória de fogo, água, eletricidade, pedra, gelo, gravidade, vento e luz, antecipação, impacto e dissipação, marcas elementais que pertencem ao solo e à estrutura atingida, partículas e áudio sincronizados, escalas distintas e impacto sem bloquear a leitura do combate. Rever efeitos dos rituais no céu e no terreno. Validar os 24 impactos individuais e as três catástrofes no executável; não mudar contrajogo, dano ou hitbox apenas por estética. A fidelidade de ambientes e assets à pintura e o perfil de GPU continuam abertos.

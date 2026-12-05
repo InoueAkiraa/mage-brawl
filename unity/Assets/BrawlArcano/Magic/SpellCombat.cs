@@ -88,6 +88,7 @@ namespace BrawlArcano.Magic {
                 vel=d*(range/flight)+Vector3.up*((Mathf.Clamp(aim.y,0,6)-origin.y+.5f*s.gravity*flight*flight)/flight);age=flight+.35f;
             }else vel=d*speed+Vector3.up*(len>.5f&&Mathf.Abs(aim.y-feet.y)>.65f?(aim.y-origin.y)/len*speed:0);
             var visual=fx.Projectile(spell);visual.transform.position=origin;
+            if(a&&a.Local)visual.transform.localScale=Vector3.one*ElementalArt.ProjectilePresentationScale(s.radius,0);
             shots.Add(new Shot{caster=a,spell=spell,pos=origin,vel=vel,visual=visual,fan=fan,source=source,maxAge=age>0?age:4});
         }
         /// <summary>Team zero: an arena obelisk uses the same projectile, reaction,
@@ -264,7 +265,9 @@ namespace BrawlArcano.Magic {
                 shot.pos+=displacement;shot.travelled+=s.type=="lob"?Flat(displacement).magnitude:len;
                 if(!stop&&(shot.travelled>s.range||shot.age>=shot.maxAge||shot.pos.y<arena.Spec.killY)){Explosion(shot.caster,shot.spell,shot.pos,s.aoe,now,null,null);stop=true;}
                 if(stop){UnityEngine.Object.Destroy(shot.visual);shots.RemoveAt(i);continue;}
-                shot.visual.transform.position=shot.pos;if(shot.vel.sqrMagnitude>.001f)shot.visual.transform.rotation=Quaternion.LookRotation(shot.vel);
+                shot.visual.transform.position=shot.pos;
+                if(shot.caster&&shot.caster.Local)shot.visual.transform.localScale=Vector3.one*ElementalArt.ProjectilePresentationScale(s.radius,shot.travelled);
+                if(shot.vel.sqrMagnitude>.001f)shot.visual.transform.rotation=Quaternion.LookRotation(shot.vel);
             }
             for(int i=zones.Count-1;i>=0;i--){
                 var z=zones[i];z.remaining-=dt;z.tick+=dt;

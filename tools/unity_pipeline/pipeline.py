@@ -133,6 +133,26 @@ def prepare():
                 "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project",
                 "origin":"Original staged Citadel monuments and distant island geometry; Blender",
                 "concept_sha256":sha(ROOT/"docs/reference/citadel-concept.png"),**{k:v for k,v in row.items() if k!="output"}})
+        staff=ROOT/"tools/unity_pipeline/staff_production.py"
+        checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",staff,"--",stage/"Models",REVIEW/"staff-production.json"],stdout=(REVIEW/"staff-production.log").open("w"),stderr=subprocess.STDOUT)
+        for row in read(REVIEW/"staff-production.json"):
+            dst="Models/"+row["output"]
+            records.append({"source":staff.relative_to(ROOT).as_posix(),"source_sha256":sha(staff),
+                "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project",
+                "origin":"Original keeper's sceptre, forged blades, articulated grip, pendant and floating crystal; Blender FBX roundtrip",
+                "concept_sha256":sha(ROOT/"docs/reference/mineral-familiar-concept.png"),
+                "original_project_dependencies":[{"source":p.relative_to(ROOT).as_posix(),"sha256":sha(p)} for p in [ROOT/"tools/art_pipeline/models.py"]],
+                **{k:v for k,v in row.items() if k!="output"}})
+        staff_material=ROOT/"tools/unity_pipeline/staff_surface_material.py"
+        checkrun([sys.executable,staff_material,stage/"Textures"])
+        from staff_surface_material import SETS as STAFF_SURFACES,inputs as staff_inputs
+        for key in STAFF_SURFACES:
+            for suffix in ("albedo","normal","metallicsmooth","occlusion"):
+                dst="Textures/"+key+"_"+suffix+".png"
+                records.append({"source":staff_material.relative_to(ROOT).as_posix(),"source_sha256":sha(staff_material),
+                    "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project with CC0 inputs",
+                    "origin":"Official CC0 dark wood and metal plate scans, artist-graded bronze/gold/patina and real PBR properties",
+                    "original_project_dependencies":[{"source":f.relative_to(ROOT).as_posix(),"sha256":sha(f)} for f in staff_inputs(key)]})
         extremes=ROOT/"tools/unity_pipeline/extreme_hero_models.py"
         checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",extremes,"--",stage/"Models",REVIEW/"extreme-heroes.json"],stdout=(REVIEW/"extreme-heroes.log").open("w"),stderr=subprocess.STDOUT)
         for row in read(REVIEW/"extreme-heroes.json"):
