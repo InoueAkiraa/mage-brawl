@@ -43,7 +43,13 @@ namespace BrawlArcano.VFX {
         GameObject MeshObject(Transform root,string name,Mesh mesh,Vector3 pos,Vector3 scale,Quaternion rotation,Material mat,int style,Color color,float mode,float opacity){
             var g=Child(root,name,pos,scale,rotation);g.AddComponent<MeshFilter>().sharedMesh=mesh;
             var r=g.AddComponent<MeshRenderer>();r.sharedMaterial=mat;r.shadowCastingMode=ShadowCastingMode.Off;r.receiveShadows=false;
-            if(style>0){var block=new MaterialPropertyBlock();block.SetColor("_BaseColor",Pigment(color));block.SetFloat("_Style",style);block.SetFloat("_Mode",mode);block.SetFloat("_Phase",0);block.SetFloat("_Opacity",opacity);r.SetPropertyBlock(block);}
+            if(style>0){
+                var block=new MaterialPropertyBlock();block.SetColor("_BaseColor",Pigment(color));block.SetFloat("_Style",style);block.SetFloat("_Mode",mode);block.SetFloat("_Phase",0);block.SetFloat("_Opacity",opacity);
+                // Actual authored mesh bounds, including the off-centre long
+                // wake. A unit-sphere approximation failed on tapered flames.
+                if(mat==volume){block.SetVector("_FxBoundsCenter",mesh.bounds.center);block.SetVector("_FxBoundsExtent",mesh.bounds.extents);}
+                r.SetPropertyBlock(block);
+            }
             return g;
         }
         public GameObject Solid(Transform root,string name,Mesh mesh,Vector3 pos,Vector3 scale,Quaternion rotation,string material){
@@ -219,7 +225,12 @@ namespace BrawlArcano.VFX {
                         float h=r*(.43f+.26f*Random.value),w=r*(.28f+.19f*Random.value);
                         var axis=(Vector3.up+dir*(.34f+.51f*Random.value)).normalized;
                         var pos=ground+dir*r*(.09f+.32f*Random.value)+Vector3.up*r*.13f;
-                        var tongue=Surface(g.transform,"Swept tongues of flame",Meshes.Flow,pos,new Vector3(w,w,h),Quaternion.FromToRotation(Vector3.back,axis),style,color,3,.86f);
+                        // The fluid mesh has a 3.65-unit wake. Here h is a
+                        // requested METRIC flame height, not a unit-mesh scale.
+                        // Position the nose on the contact and let the plume
+                        // flow away from it; do not stretch it through the eye.
+                        float longitudinal=h/Mathf.Max(.001f,Meshes.Flow.bounds.size.z);
+                        var tongue=Surface(g.transform,"Swept tongues of flame",Meshes.Flow,pos,new Vector3(w,w,longitudinal),Quaternion.FromToRotation(Vector3.back,axis),style,color,3,.82f);
                         Throw(tongue,life,dir*r*.40f+Vector3.up*r*.32f,.04f,new Vector3(6,25,7));
                     }
                     var front=Surface(g.transform,"Shattered heat wavefront",Meshes.WaveRing,ground+Vector3.up*.07f,new Vector3(r,r*.23f,r),Quaternion.identity,style,color,4,.50f);

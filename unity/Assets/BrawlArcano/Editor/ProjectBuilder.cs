@@ -386,12 +386,20 @@ namespace BrawlArcano.EditorTools {
                 lava.SetTexture("_RockSurface",Load<Texture2D>(Generated+"Textures/citadel_relief_ashlar_metallicsmooth.png"));
                 lava.SetFloat("_Scale",v.Item2);lava.SetFloat("_Rim",v.Item3);lava.SetFloat("_Cooling",v.Item4);lava.SetFloat("_Basin",v.Item1=="MoltenCaldera"?1:0);EditorUtility.SetDirty(lava);materials.Add(new MaterialEntry{key=v.Item1,material=lava});
             }
-            LibraryLit("SanctuaryPaving","sanctuary_weathered","#d9d2e5",.88f);
-            LibraryLit("SanctuaryPavingWarm","sanctuary_weathered","#ebd5c9",.81f);
-            LibraryLit("SanctuaryMasonry","sanctuary_weathered","#c7c1d7",.86f);
-            LibraryLit("SanctuaryTrim","sanctuary_weathered","#ecd3b8",.78f);
-            LibraryLit("SanctuaryRecess","sanctuary_weathered","#858294",.85f);
-            LibraryLit("SanctuaryRock","sanctuary_weathered","#9291ad",.93f);
+            // Real slate scans and a sheltered mineral/lichen layer. The
+            // previously global mosaic texture no longer repeats inside each block.
+            foreach(var pair in new[]{("SanctuaryPaving","#dad3eb"),("SanctuaryPavingWarm","#e8d7ce")}){
+                var m=MaterialAsset(pair.Item1,"BrawlArcano/CitadelPaving");m.SetColor("_BaseColor",C(pair.Item2));m.SetFloat("_BumpScale",1.12f);
+                foreach(var map in new[]{("BaseMap","sanctuary_flagstone_albedo"),("BumpMap","sanctuary_flagstone_normal"),("StoneSurface","sanctuary_flagstone_metallicsmooth"),("MossMap","sanctuary_lichen_albedo"),("MossNormal","sanctuary_lichen_normal"),("MossSurface","sanctuary_lichen_metallicsmooth")})
+                    m.SetTexture("_"+map.Item1,Load<Texture2D>(Generated+"Textures/"+map.Item2+".png"));
+                m.SetColor("_EmissionColor",Color.black);EditorUtility.SetDirty(m);materials.Add(new MaterialEntry{key=pair.Item1,material=m});
+            }
+            LibraryLit("SanctuaryMasonry","sanctuary_flagstone","#c4becf",1.02f);
+            LibraryLit("SanctuaryTrim","sanctuary_flagstone","#ead3b9",1.08f);
+            LibraryLit("SanctuaryRecess","sanctuary_lichen","#9b95ad",.88f);
+            LibraryLit("SanctuaryRock","sanctuary_flagstone","#9291ad",1.12f);
+            LibraryLit("SanctuaryBedrockScan","volcanic_cliffscan","#aaa4bd",.98f);
+            LibraryLit("SanctuaryStairTread","sanctuary_flagstone","#dfcbd4",1.02f);
             Lit("SanctuaryBronze","#d7aa6a","bronze",.62f,.43f);
             Lit("SanctuaryBanner","#88354d","robe",0,.26f);materials.Last().material.SetFloat("_Cull",0);materials.Last().material.doubleSidedGI=true;EditorUtility.SetDirty(materials.Last().material);
 
@@ -561,9 +569,25 @@ namespace BrawlArcano.EditorTools {
             AssetDatabase.SaveAssets();AssetDatabase.Refresh();
             Inspect();Debug.Log("BRAWL UNITY FOUNDATION GENERATED — 24 spells / 6 arena prefabs / original familiar / Training scene");
         }
-        [Serializable] sealed class ArenaInspection{public string id;public int renderers,meshFilters,structures,terrainSectors,stagedStructures,libraryPlacements;public long triangles;}
+        [Serializable] sealed class ArenaInspection{public string id;public int renderers,meshFilters,structures,terrainSectors,stagedStructures,libraryPlacements,visualSlabs;public long triangles;public string terrainFingerprint;}
         [Serializable] sealed class Inspection{public ArenaInspection[] byArena;public int spells,arenas,models,structures,rigBones,terrainSectors,reinforcedSectors,stagedStructures,libraryModels,libraryPlacements,terraceColliders,citadelRenderers;public long citadelTriangles;public string scene;}
         [MenuItem("Brawl Arcano/Inspect Foundation")]
+        // Hash exact baked floor/terrace collision buffers, independent of art.
+        // This is a regression fingerprint, not a multiplayer/network hash.
+        static string TerrainFingerprint(ArenaRuntime arena){
+            ulong hash=14695981039346656037UL;
+            void Add(int n){unchecked{hash^=(uint)n;hash*=1099511628211UL;}}
+            void MeshData(MeshCollider c){
+                var m=c.sharedMesh;var v=m.vertices;var t=m.triangles;Add(v.Length);Add(t.Length);
+                foreach(var p in v){Add(BitConverter.SingleToInt32Bits(p.x));Add(BitConverter.SingleToInt32Bits(p.y));Add(BitConverter.SingleToInt32Bits(p.z));}
+                foreach(var n in t)Add(n);
+            }
+            foreach(var t in arena.terrain.OrderBy(x=>x.name,StringComparer.Ordinal)){
+                Add(t.reinforced?1:0);MeshData(t.collision);
+            }
+            foreach(var c in arena.terraces.OfType<MeshCollider>().OrderBy(x=>x.name,StringComparer.Ordinal))MeshData(c);
+            return hash.ToString("x16");
+        }
         public static void Inspect(){
             var data=Load<GameCatalog>(Baked+"Data/GameCatalog.asset");var art=Load<ArtCatalog>(Baked+"Data/ArtCatalog.asset");
             GameData.Validate(data.Book);
@@ -580,6 +604,7 @@ namespace BrawlArcano.EditorTools {
                 long tri=0;foreach(var mf in filters)if(mf.sharedMesh)for(int i=0;i<mf.sharedMesh.subMeshCount;i++)tri+=(long)mf.sharedMesh.GetIndexCount(i)/3;
                 var metrics=new ArenaInspection{id=a.spec.id,renderers=ar.GetComponentsInChildren<Renderer>(true).Length,meshFilters=filters.Length,
                     structures=ar.structures.Length,stagedStructures=ar.structures.Count(st=>st.HasStages),terrainSectors=ar.terrain.Length,libraryPlacements=ar.libraryPlacements,triangles=tri};
+                metrics.visualSlabs=ar.terrain.Sum(t=>t.visualSlabCount);metrics.terrainFingerprint=TerrainFingerprint(ar);
                 arenaStats.Add(metrics);
                 if(a.spec.id=="island"){
                     libraryPlacements=ar.libraryPlacements;terraceColliders=ar.terraces.Length;

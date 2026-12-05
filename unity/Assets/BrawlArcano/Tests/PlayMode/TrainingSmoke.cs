@@ -284,6 +284,8 @@ public sealed class TrainingSmoke {
         Assert.That(paving.shader.name,Is.EqualTo("BrawlArcano/CitadelPaving"));
         foreach(var key in new[]{"_BaseMap","_BumpMap","_StoneSurface","_MossMap","_MossNormal","_MossSurface"})
             Assert.That(paving.GetTexture(key),Is.Not.Null,key);
+        var middle=s.Arena.terrain.Where(t=>t.WorldCenter.magnitude>9&&t.WorldCenter.magnitude<25).ToArray();
+        Assert.That(middle.Average(t=>t.visualSlabCount),Is.GreaterThan(11),"Smaller stones in the active interior, not smaller colliders");
         var tile=s.Arena.terrain.First(t=>!t.reinforced&&t.stages[0].GetIndexCount(10)>0);
         var mesh=tile.stages[0];var colors=mesh.colors;
         Assert.That(colors.Length,Is.EqualTo(mesh.vertexCount));
@@ -306,6 +308,27 @@ public sealed class TrainingSmoke {
         }
         Assert.That(s.art.Material("ForestRelicCrystal").GetColor("_BaseColor"),Is.Not.EqualTo(s.art.Material("SanctuaryPortalCrystal").GetColor("_BaseColor")));
         s.BackToLobby();yield return null;
+    }
+    [UnityTest] public IEnumerator ImpactFlameHeightUsesMeshMetricsAndCameraBounds(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;s.SelectArena("traps");
+        s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);yield return new WaitForFixedUpdate();
+        var point=s.Local.Center;var fire=s.catalog.Spell("fire");const float radius=2.8f;
+        var g=s.effects.Visuals.BuildImpact(fire,point,radius,point-Vector3.up,false,s.Arena,s.Clock);
+        var tongues=g.GetComponentsInChildren<MeshFilter>().Where(m=>m.name.StartsWith("Swept tongues")).ToArray();
+        Assert.That(tongues.Length,Is.EqualTo(fire.spec.multi!=null?3:6));
+        var block=new MaterialPropertyBlock();
+        foreach(var f in tongues){
+            float height=f.sharedMesh.bounds.size.z*f.transform.localScale.z;
+            Assert.That(height,Is.InRange(radius*.42f,radius*.71f),"A requested metric flame height must not multiply a 3.65-unit tail");
+            var renderer=f.GetComponent<MeshRenderer>();renderer.GetPropertyBlock(block);
+            var b=f.sharedMesh.bounds;
+            Assert.That((Vector3)block.GetVector("_FxBoundsCenter"),Is.EqualTo(b.center));
+            Assert.That((Vector3)block.GetVector("_FxBoundsExtent"),Is.EqualTo(b.extents));
+            Assert.That(renderer.sharedMaterial.HasProperty("_FxBoundsExtent"),Is.True);
+        }
+        Assert.That(g.GetComponentsInChildren<Collider>(),Is.Empty);
+        Object.Destroy(g);s.BackToLobby();yield return null;
     }
     [UnityTest] public IEnumerator ElementalContactsFollowRealSurfacesAndNeverBridgeCollapse(){
         yield return SceneManager.LoadSceneAsync("Training");yield return null;

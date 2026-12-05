@@ -61,26 +61,38 @@ def gate():
         for sign in (-1,1):
             low.block(radial(1.08,a,sign*1.80,2.03),(.24,.25,2.27),TRIM,.041,angle=a+pi/2)
             low.tube([radial(1.20,a,sign*.28,1.15),radial(1.22,a,sign*.12,2.04),radial(1.23,a,0,2.95)],.035,VOID,6)
-        cz=5.51
-        disk=[(cos(k*tau/48)*1.69,cz+sin(k*tau/48)*1.69) for k in range(48)]
+        cz=5.21
+        disk=[(cos(k*tau/48)*1.86,cz+sin(k*tau/48)*1.86) for k in range(48)]
         panel_prism(mid,a,1.08,disk,.11,DARK)
-        for r,th,key in ((1.74,.095,GOLD),(1.48,.055,TRIM),(1.11,.045,GOLD)):
+        for r,th,key in ((1.91,.095,GOLD),(1.68,.075,TRIM),(1.22,.055,GOLD)):
             mid.tube([radial(1.22,a,cos(k*tau/48)*r,cz+sin(k*tau/48)*r) for k in range(48)],th,key,8,True)
         for k in range(12):
             q=k*tau/12
-            mid.tube([radial(1.27,a,cos(q)*1.48,cz+sin(q)*1.48),radial(1.29,a,cos(q)*1.65,cz+sin(q)*1.65)],.046,GOLD,6)
-        diamond=[(0,cz-1.02),(.75,cz),(0,cz+1.02),(-.75,cz)]
+            mid.tube([radial(1.27,a,cos(q)*1.68,cz+sin(q)*1.68),radial(1.29,a,cos(q)*1.83,cz+sin(q)*1.83)],.046,GOLD,6)
+        diamond=[(0,cz-1.10),(.84,cz),(0,cz+1.10),(-.84,cz)]
         panel_prism(mid,a,1.31,diamond,.15,GOLD)
-        inner=[(0,cz-.77),(.55,cz),(0,cz+.77),(-.55,cz)]
+        inner=[(0,cz-.84),(.64,cz),(0,cz+.84),(-.64,cz)]
         panel_prism(mid,a,1.41,inner,.09,"SanctuaryPortalCrystal")
-        mid.tube([radial(1.47,a,t,z) for t,z in inner],.035,VOID,6,True)
+        mid.tube([radial(1.47,a,t,z) for t,z in inner],.051,VOID,6,True)
         mid.gem(radial(1.49,a,0,cz-.57),.22,1.13,"SanctuaryPortalCrystal",a,n=6)
         # Delicate radial rays and tall downward channel connect the sigil to
         # the stair approach; visual glyphs are decorative, not new damage.
         for k in range(4):
             q=k*pi/2+pi/4
             mid.tube([radial(1.30,a,cos(q)*1.19,cz+sin(q)*1.19),radial(1.33,a,cos(q)*1.40,cz+sin(q)*1.40)],.028,VOID,5)
-        mid.tube([radial(1.24,a,0,3.15),radial(1.26,a,0,4.38)],.044,GOLD,6)
+        mid.tube([radial(1.24,a,0,3.18),radial(1.26,a,0,4.12)],.060,VOID,6)
+        # Grounded outer pilasters and carved bronze attachments are
+        # supported by each actual damage band. Two miniature tracery arches
+        # frame the focal relic rather than leaving blank flat brickwork.
+        for side in (-1,1):
+            x=side*2.83
+            for m,z0,z1 in ((low,1.04,3.18),(mid,3.18,7.24),(top,7.24,8.16)):
+                m.block(radial(1.10,a,x,(z0+z1)*.5),(.40,.40,z1-z0-.07),TRIM,.052,angle=a+pi/2)
+                m.tube([radial(1.34,a,x,z0+.11),radial(1.34,a,x,z1-.11)],.047,GOLD,6)
+                m.block(radial(1.20,a,x,z0+.13),(.60,.37,.24),STONE,.043,angle=a+pi/2)
+            for z in (3.48,6.65):
+                mid.gem(radial(1.34,a,x,z),.14,.33,VOID,a,n=4)
+            mid.tube([radial(1.28,a,side*2.55,3.55),radial(1.30,a,side*2.35,4.12),radial(1.30,a,side*2.58,4.63)],.036,GOLD,5)
         top.tube([radial(1.00,a,0,7.26),radial(1.02,a,.43,7.72),radial(.96,a,0,8.24),radial(1.02,a,-.43,7.72)],.037,GOLD,6,True)
     # Curved monumental crown with a thick ring of real radial voussoirs.
     # A solid relief plate seals the shape, but the outline is gothic/arched
@@ -89,13 +101,13 @@ def gate():
     arc=[(cos(pi-k*pi/40)*2.98,zc+sin(pi-k*pi/40)*2.98) for k in range(41)]
     for a in (-pi/2,pi/2):panel_prism(top,a,.72,arc,.18,DARK)
     for j in range(17):
-        a=(j+.025)*pi/17;b=(j+.975)*pi/17;r0=2.98;r1=3.36
+        a=(j+.021)*pi/17;b=(j+.979)*pi/17;r0=2.88;r1=3.51
         def q(r,t,y):return (cos(t)*r,y,zc+sin(t)*r)
         top.rows([[q(r0,a,-.83),q(r0,b,-.83),q(r1,b,-.83),q(r1,a,-.83)],
                   [q(r0,a,.83),q(r0,b,.83),q(r1,b,.83),q(r1,a,.83)]],TRIM if j%4==0 else STONE)
     for side in (-1,1):
         top.tube([(cos(k*pi/48)*3.09,side*.90,zc+sin(k*pi/48)*3.09) for k in range(49)],.063,GOLD,7)
-        top.tube([(cos(k*pi/48)*3.30,side*.91,zc+sin(k*pi/48)*3.30) for k in range(49)],.030,GOLD,6)
+        top.tube([(cos(k*pi/48)*3.42,side*.91,zc+sin(k*pi/48)*3.42) for k in range(49)],.045,GOLD,6)
         top.gem((0,side*.95,10.35),.27,.82,TRIM,pi/4,n=4)
     top.gem((0,0,10.42),.38,1.22,STONE,pi/4,n=4)
     return g
@@ -132,11 +144,18 @@ def obelisk(index):
     for z,r,h,key in [(.10,.86,.20,DARK),(.29,.84,.18,TRIM),(.47,.68,.18,STONE),(.61,.58,.12,GOLD)]:
         m.profile((0,0,0),[(z-h*.5,r*.97),(z+h*.5,r)],key,8,pi/8)
     m.profile((0,0,0),[(.65,.54),(.83,.58),(1.05,.54),(1.67,.40),(2.28,.23),(2.72,.022)],DARK,4,pi/4)
+    # Carved bronze fragments and inset corner lozenges on the actual foot.
+    for k in range(4):
+        a=k*pi/2
+        plate=[(0,.22),(.24,.36),(0,.52),(-.24,.36)]
+        panel_prism(m,a,.69,plate,.045,GOLD)
+        insert=[(0,.28),(.14,.36),(0,.44),(-.14,.36)]
+        panel_prism(m,a,.73,insert,.022,DARK)
     # Four faces have continuous gilded metal edge rails.
     for k in range(4):
         a=k*pi/2+pi/4
         pts=[radial(.55,a,0,.80),radial(.52,a,0,1.05),radial(.38,a,0,1.66),radial(.215,a,0,2.28),radial(.04,a,0,2.69)]
-        m.tube(pts,.033,GOLD,6)
+        m.tube(pts,.041,GOLD,6)
     cz=1.46
     for k in range(4):
         a=k*pi/2

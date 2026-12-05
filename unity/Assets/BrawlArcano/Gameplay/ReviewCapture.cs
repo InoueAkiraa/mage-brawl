@@ -13,6 +13,57 @@ namespace BrawlArcano.Gameplay {
         [Serializable] sealed class SpellPhase{public string id,flight,impact,aftermath;public int marks,vertices,draws,structureStage;public float flightVisibility;public bool accepted,confirmed;}
 
         [Serializable] sealed class TrapReview{public string arena,renderer,spell,trapId;public bool charged,neutralImpact;public string[] screenshots;}
+        [Serializable] sealed class CameraThreat{public string name,shader;public float distance,extent,overlap;public bool cameraInside;}
+        [Serializable] sealed class CameraThreatFrame{public string phase,screenshot;public float clock;public int threatCount;public CameraThreat[] nearest;}
+        [Serializable] sealed class CameraTrapReport{public string arena,renderer;public bool neutralFire;public float contactDistance;public CameraThreatFrame[] frames;}
+        static CameraThreatFrame CameraThreats(Camera cam,string phase,string path,float clock){
+            var threats=new List<CameraThreat>();
+            foreach(var r in FindObjectsByType<Renderer>(FindObjectsSortMode.None)){
+                if(!r.enabled||!r.gameObject.activeInHierarchy||!r.sharedMaterial||r.sharedMaterial.renderQueue<3000)continue;
+                var b=r.bounds;float extent=b.extents.magnitude,dist=Vector3.Distance(b.center,cam.transform.position);
+                if(dist>extent+5.5f)continue;
+                float minX=1,minY=1,maxX=0,maxY=0;bool ahead=false;
+                for(int i=0;i<8;i++){
+                    var v=cam.WorldToViewportPoint(b.center+Vector3.Scale(b.extents,new Vector3((i&1)==0?-1:1,(i&2)==0?-1:1,(i&4)==0?-1:1)));
+                    if(v.z<=cam.nearClipPlane)continue;
+                    ahead=true;minX=Mathf.Min(minX,v.x);minY=Mathf.Min(minY,v.y);maxX=Mathf.Max(maxX,v.x);maxY=Mathf.Max(maxY,v.y);
+                }
+                float overlap=b.Contains(cam.transform.position)?1:ahead?Mathf.Max(0,Mathf.Clamp01(maxX)-Mathf.Clamp01(minX))*Mathf.Max(0,Mathf.Clamp01(maxY)-Mathf.Clamp01(minY)):0;
+                if(overlap<.005f)continue;
+                threats.Add(new CameraThreat{name=r.name,shader=r.sharedMaterial.shader.name,distance=dist,extent=extent,overlap=overlap,cameraInside=b.Contains(cam.transform.position)});
+            }
+            return new CameraThreatFrame{phase=phase,screenshot=Path.GetFileName(path),clock=clock,threatCount=threats.Count,nearest=threats.OrderByDescending(t=>t.overlap).ThenBy(t=>t.distance).Take(14).ToArray()};
+        }
+        IEnumerator CaptureTrapCamera(TrainingSession s,string path){
+            s.ReviewControlled=true;s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);s.hud.gameObject.SetActive(false);
+            var feet=new Vector3(0,0,-4f);
+            if(!s.Arena.TryFloor(feet.x,feet.z,s.Clock,out var y)){Application.Quit(4);yield break;}
+            feet.y=y+.16f;s.Local.Respawn(feet);s.cameraRig.LookAt(new Vector3(0,5,-23));
+            Physics.SyncTransforms();bool hit=false;float distance=0;var frames=new List<CameraThreatFrame>();var cam=s.cameraRig.view;
+            s.Magic.ImpactConfirmed+=(actor,point,id)=>{if(!actor&&id=="fire"&&Vector3.Distance(s.Local.Center,point)<3.2f){hit=true;distance=Vector3.Distance(cam.transform.position,point);}};
+            float deadline=Time.realtimeSinceStartup+40;
+            bool flight=false;
+            while(!hit&&Time.realtimeSinceStartup<deadline){
+                var projectile=s.Magic.ActiveFlightVisual("fire");
+                if(!flight&&projectile&&Vector3.Distance(cam.transform.position,projectile.position)<5.5f){
+                    var file=Path.Combine(Path.GetDirectoryName(path),"flight.png");
+                    yield return new WaitForEndOfFrame();frames.Add(CameraThreats(cam,"flight",file,s.Clock));ScreenCapture.CaptureScreenshot(file);flight=true;
+                }
+                yield return null;
+            }
+            if(!hit){Debug.LogError("Camera review: no confirmed neutral fire impact near the player");Application.Quit(6);yield break;}
+            for(int i=0;i<3;i++){
+                var file=i==0?path:Path.Combine(Path.GetDirectoryName(path),"after-"+i+".png");
+                yield return new WaitForEndOfFrame();frames.Add(CameraThreats(cam,i==0?"impact":"aftermath-"+i,file,s.Clock));ScreenCapture.CaptureScreenshot(file);
+                // Capture the same physical contact over successive real frames,
+                // including the wavefront rather than selecting a flattering shot.
+                yield return null;
+            }
+            yield return new WaitForSecondsRealtime(.35f);
+            var report=new CameraTrapReport{arena=s.ArenaId,renderer=SystemInfo.graphicsDeviceName,neutralFire=hit,contactDistance=distance,frames=frames.ToArray()};
+            File.WriteAllText(Path.ChangeExtension(path,"json"),JsonUtility.ToJson(report,true));Debug.Log("BRAWL CAMERA TRAP "+JsonUtility.ToJson(report));
+            Application.Quit(frames.All(f=>File.Exists(Path.Combine(Path.GetDirectoryName(path),f.screenshot)))?0:3);
+        }
         IEnumerator CaptureTrap(TrainingSession s,string path,string trapId){
             s.ReviewControlled=true;s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);s.hud.gameObject.SetActive(false);
             s.cameraRig.ClearActor();yield return new WaitForFixedUpdate();
@@ -295,6 +346,10 @@ namespace BrawlArcano.Gameplay {
                 var trapArg=args.FirstOrDefault(a=>a.StartsWith("--trap-id=",StringComparison.Ordinal));
                 yield return CaptureTrap(s,path,trapArg==null?"s4":trapArg.Substring(10));yield break;
             }
+            if(mode=="traps-camera"){
+                if(s.ArenaId!="traps"){Application.Quit(6);yield break;}
+                yield return CaptureTrapCamera(s,path);yield break;
+            }
             if(mode=="mineral-study"){yield return CaptureMineral(s,path);yield break;}
             if(mode=="familiar"){yield return FamiliarReviewCapture.Run(s,path);yield break;}
             if(mode=="first-person"||mode=="first-person-hud"){yield return FirstPersonReviewCapture.Run(s,path,mode=="first-person-hud");yield break;}
@@ -304,7 +359,7 @@ namespace BrawlArcano.Gameplay {
             if(mode=="elements"){yield return CaptureElements(s,path);yield break;}
             bool impactMode=mode.StartsWith("impact-",StringComparison.Ordinal);int rootStage=-1,winchStage=-1;string rootTile="";
             bool composition=mode=="composition"||mode=="ground-detail";
-            bool sanctuaryReview=mode=="traps-approach"||mode=="traps-obelisk"||mode=="traps-break";
+            bool sanctuaryReview=mode.StartsWith("traps-",StringComparison.Ordinal);
             if(sanctuaryReview&&s.ArenaId!="traps"){Debug.LogError("Sanctuary review requires --arena=traps");Application.Quit(6);yield break;}
             bool skyReview=mode=="sky-crossing"||mode=="sky-edge"||mode=="sky-break"||mode=="sky-clouds"||mode=="sky-clouds-clear"||mode=="sky-horizon"||mode=="sky-winch"||mode=="sky-winch-break"||mode=="sky-approach";
             if(skyReview&&s.ArenaId!="sky"){Debug.LogError("Sky review requires --arena=sky");Application.Quit(6);yield break;}
@@ -315,7 +370,7 @@ namespace BrawlArcano.Gameplay {
             bool glacierReview=mode.StartsWith("glacier-",StringComparison.Ordinal);
             if(glacierReview&&s.ArenaId!="glacier"){Debug.LogError("Glacier review requires --arena=glacier");Application.Quit(6);yield break;}
             if((composition||mode=="edge"||mode=="edge-glyph")&&s.ArenaId!="island"){Debug.LogError("Citadel composition review requires --arena=island");Application.Quit(6);yield break;}
-            bool arenaMode=mode=="overview"||mode=="destruction"||mode=="edge"||mode=="edge-glyph"||mode=="glacier-edge"||mode=="glacier-break"||mode=="glacier-dais"||mode=="glacier-alpine"||mode=="glacier-snow"||mode=="volcano-edge"||mode=="volcano-break"||mode=="volcano-lava"||mode=="volcano-eruption"||mode=="forest-break"||mode=="sky-edge"||mode=="sky-break"||mode=="sky-clouds"||mode=="sky-clouds-clear"||mode=="sky-horizon"||mode=="sky-winch"||mode=="sky-winch-break"||mode=="sky-approach"||mode=="traps-break";
+            bool arenaMode=mode=="overview"||mode=="destruction"||mode=="edge"||mode=="edge-glyph"||mode=="glacier-edge"||mode=="glacier-break"||mode=="glacier-dais"||mode=="glacier-alpine"||mode=="glacier-snow"||mode=="volcano-edge"||mode=="volcano-break"||mode=="volcano-lava"||mode=="volcano-eruption"||mode=="forest-break"||mode=="sky-edge"||mode=="sky-break"||mode=="sky-clouds"||mode=="sky-clouds-clear"||mode=="sky-horizon"||mode=="sky-winch"||mode=="sky-winch-break"||mode=="sky-approach"||mode=="traps-break"||mode=="traps-ground"||mode=="traps-edge";
             if(mode=="combat"||mode=="reference"||composition||glacierReview||volcanoReview||forestReview||skyReview||sanctuaryReview||impactMode||mode=="destruction"||mode=="edge"||mode=="edge-glyph"){
                 s.ReviewControlled=true;s.Begin(s.catalog.presets[0].spells,s.catalog.presets[0].ultimate);
                 s.cameraRig.LookAt(new Vector3(0,1.9f,0));
@@ -400,6 +455,14 @@ namespace BrawlArcano.Gameplay {
                 if(mode=="edge"){
                     s.cameraRig.transform.position=new Vector3(43,5.1f,22);
                     s.cameraRig.transform.LookAt(new Vector3(25,-1.3f,10));
+                }
+                if(mode=="traps-ground"){
+                    s.cameraRig.transform.position=new Vector3(4.4f,2.6f,-11.2f);
+                    s.cameraRig.transform.LookAt(new Vector3(.5f,.4f,-17.5f));
+                }
+                if(mode=="traps-edge"){
+                    s.cameraRig.transform.position=new Vector3(42.8f,5.5f,14.8f);
+                    s.cameraRig.transform.LookAt(new Vector3(26.1f,-2.5f,9.0f));
                 }
                 if(mode=="traps-break"){
                     s.cameraRig.transform.position=new Vector3(21,16,-1);

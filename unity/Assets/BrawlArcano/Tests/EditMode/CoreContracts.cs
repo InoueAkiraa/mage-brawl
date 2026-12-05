@@ -10,6 +10,39 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 public sealed class CoreContracts {
     GameCatalog Load()=>AssetDatabase.LoadAssetAtPath<GameCatalog>(ProjectBuilder.Baked+"Data/GameCatalog.asset");
+    [Test] public void SanctuaryCoursesAndScannedFootingsBelongToSectors(){
+        var c=Load();var a=c.Arena("traps").prefab.GetComponent<ArenaRuntime>();
+        var art=AssetDatabase.LoadAssetAtPath<BrawlArcano.Art.ArtCatalog>(ProjectBuilder.Baked+"Data/ArtCatalog.asset");
+        var middle=a.terrain.Where(t=>t.WorldCenter.magnitude<21).ToArray();
+        Assert.That(middle.Average(t=>t.visualSlabCount),Is.GreaterThan(20),"Staggered stone courses preserve the full-sized physical sector");
+        var tile=middle.First(t=>!t.reinforced&&t.visualSlabCount>20);
+        var mesh=tile.stages[0];
+        Assert.That(mesh.colors.Length,Is.EqualTo(mesh.vertexCount));
+        Assert.That(mesh.colors.Any(x=>x.r>.9f),Is.True);
+        Assert.That(a.terrain.Sum(t=>(long)t.stages[0].GetIndexCount(5)),Is.GreaterThan(200)); // real gold engravings remain owner mesh
+        Assert.That(tile.collision.sharedMesh,Is.Not.SameAs(mesh));
+        Assert.That(art.Material("SanctuaryPaving").shader.name,Is.EqualTo("BrawlArcano/CitadelPaving"));
+        foreach(var key in new[]{"_BaseMap","_BumpMap","_StoneSurface","_MossMap","_MossNormal","_MossSurface"})Assert.That(art.Material("SanctuaryPaving").GetTexture(key),Is.Not.Null);
+        var cuts=a.GetComponentsInChildren<Transform>(true).Where(t=>t.name.StartsWith("Biome · lib_volcanic_cliff_cut_")).ToArray();
+        Assert.That(cuts.Length,Is.EqualTo(12));
+        foreach(var cut in cuts){
+            var mf=cut.GetComponentInChildren<MeshFilter>(true);var mean=Vector3.zero;var normals=mf.sharedMesh.normals;
+            foreach(var normal in normals)mean+=mf.transform.TransformDirection(normal);
+            var radial=new Vector3(cut.position.x,0,cut.position.z).normalized;
+            Assert.That(Vector3.Dot(radial,mean/normals.Length),Is.GreaterThan(0));
+            Assert.That(mf.GetComponent<MeshRenderer>().sharedMaterial.name,Is.EqualTo("SanctuaryBedrockScan"));
+            Assert.That(cut.GetComponentInParent<TerrainTile>(true),Is.Not.Null);
+            Assert.That(cut.GetComponentsInChildren<Collider>(true),Is.Empty);
+        }
+        var lanterns=a.GetComponentsInChildren<MeshRenderer>(true).Where(r=>r.name=="Pier wall lantern"||r.name=="Ritual wall brazier").ToArray();
+        Assert.That(lanterns.Length,Is.EqualTo(6));
+        foreach(var lantern in lanterns){
+            Assert.That(lantern.bounds.size.magnitude,Is.LessThan(1.3f),"Wall-mounted bowl must be metric even under FBX stage scale");
+            Assert.That(lantern.GetComponentInParent<StructureView>(true),Is.Not.Null);
+            Assert.That(lantern.GetComponent<Collider>(),Is.Null);
+        }
+        Assert.That(a.terrain.Length,Is.EqualTo(87));Assert.That(a.structures.Length,Is.EqualTo(27));
+    }
     [Test] public void VolcanicMatterHasActualReliefAndClearHazardMaterials(){
         var c=Load();
         var art=AssetDatabase.LoadAssetAtPath<BrawlArcano.Art.ArtCatalog>(ProjectBuilder.Baked+"Data/ArtCatalog.asset");

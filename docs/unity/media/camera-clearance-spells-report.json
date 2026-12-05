@@ -1,0 +1,112 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "confirmed": [
+    "fire",
+    "fire_meteor",
+    "water_wave",
+    "thunder_storm",
+    "gravity_mass",
+    "light_barrier"
+  ],
+  "screenshots": [
+    "spells-fire-flight.png",
+    "spells-fire.png",
+    "spells-fire-aftermath.png",
+    "spells-fire_meteor-flight.png",
+    "spells-fire_meteor.png",
+    "spells-fire_meteor-aftermath.png",
+    "spells-water_wave-flight.png",
+    "spells-water_wave.png",
+    "spells-water_wave-aftermath.png",
+    "spells-thunder_storm-flight.png",
+    "spells-thunder_storm.png",
+    "spells-thunder_storm-aftermath.png",
+    "spells-gravity_mass-flight.png",
+    "spells-gravity_mass.png",
+    "spells-gravity_mass-aftermath.png",
+    "spells-light_barrier.png",
+    "spells-light_barrier-aftermath.png"
+  ],
+  "phases": [
+    {
+      "id": "fire",
+      "flight": "spells-fire-flight.png",
+      "impact": "spells-fire.png",
+      "aftermath": "spells-fire-aftermath.png",
+      "marks": 12,
+      "vertices": 32540,
+      "draws": 73,
+      "structureStage": 1,
+      "flightVisibility": 1.0,
+      "accepted": true,
+      "confirmed": true
+    },
+    {
+      "id": "fire_meteor",
+      "flight": "spells-fire_meteor-flight.png",
+      "impact": "spells-fire_meteor.png",
+      "aftermath": "spells-fire_meteor-aftermath.png",
+      "marks": 12,
+      "vertices": 29242,
+      "draws": 66,
+      "structureStage": 2,
+      "flightVisibility": 1.0,
+      "accepted": true,
+      "confirmed": true
+    },
+    {
+      "id": "water_wave",
+      "flight": "spells-water_wave-flight.png",
+      "impact": "spells-water_wave.png",
+      "aftermath": "spells-water_wave-aftermath.png",
+      "marks": 8,
+      "vertices": 25133,
+      "draws": 64,
+      "structureStage": 0,
+      "flightVisibility": 1.0,
+      "accepted": true,
+      "confirmed": true
+    },
+    {
+      "id": "thunder_storm",
+      "flight": "spells-thunder_storm-flight.png",
+      "impact": "spells-thunder_storm.png",
+      "aftermath": "spells-thunder_storm-aftermath.png",
+      "marks": 14,
+      "vertices": 23567,
+      "draws": 47,
+      "structureStage": 1,
+      "flightVisibility": 1.0,
+      "accepted": true,
+      "confirmed": true
+    },
+    {
+      "id": "gravity_mass",
+      "flight": "spells-gravity_mass-flight.png",
+      "impact": "spells-gravity_mass.png",
+      "aftermath": "spells-gravity_mass-aftermath.png",
+      "marks": 11,
+      "vertices": 31980,
+      "draws": 72,
+      "structureStage": 1,
+      "flightVisibility": 1.0,
+      "accepted": true,
+      "confirmed": true
+    },
+    {
+      "id": "light_barrier",
+      "flight": "",
+      "impact": "spells-light_barrier.png",
+      "aftermath": "spells-light_barrier-aftermath.png",
+      "marks": 4,
+      "vertices": 17853,
+      "draws": 44,
+      "structureStage": 0,
+      "flightVisibility": 0.0,
+      "accepted": true,
+      "confirmed": true
+    }
+  ],
+  "native": true,
+  "imageCount": 17
+}

@@ -1,5 +1,5 @@
 Shader "BrawlArcano/ArcaneParticle" {
- Properties { _BaseColor("Tint", Color)=(1,1,1,1) _Style("Element",Float)=0 }
+ Properties { _BaseColor("Tint", Color)=(1,1,1,1) _Style("Element",Float)=0 [HideInInspector]_NearFade("World eye clearance",Range(0,1))=1 }
  SubShader {
   Tags { "RenderPipeline"="UniversalPipeline" "RenderType"="Transparent" "Queue"="Transparent" }
   Pass {
@@ -11,13 +11,13 @@ Shader "BrawlArcano/ArcaneParticle" {
    #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
    CBUFFER_START(UnityPerMaterial)
     half4 _BaseColor;
-    float _Style;
+    float _Style,_NearFade;
    CBUFFER_END
    struct Attributes { float4 positionOS:POSITION; half4 color:COLOR; float2 uv:TEXCOORD0; };
-   struct Varyings { float4 positionCS:SV_POSITION; half4 color:COLOR; float2 uv:TEXCOORD0; };
+   struct Varyings { float4 positionCS:SV_POSITION; half4 color:COLOR; float2 uv:TEXCOORD0; float3 world:TEXCOORD1; };
    Varyings Vert(Attributes v) {
      Varyings o; o.positionCS=TransformObjectToHClip(v.positionOS.xyz);
-     o.color=v.color*_BaseColor; o.uv=v.uv; return o;
+     o.color=v.color*_BaseColor; o.uv=v.uv; o.world=TransformObjectToWorld(v.positionOS.xyz); return o;
    }
    float hash(float2 p){return frac(sin(dot(p,float2(127.1,311.7)))*43758.5453);}
    float noise(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(hash(i),hash(i+float2(1,0)),f.x),lerp(hash(i+float2(0,1)),hash(i+1),f.x),f.y);}
@@ -53,7 +53,8 @@ Shader "BrawlArcano/ArcaneParticle" {
        mask=max(mask*.7,rays);rgb=lerp(i.color.rgb*1.6,half3(4,3.4,2.3),mask);
      }
      mask*=saturate((1-max(abs(i.uv.x*2-1),abs(i.uv.y*2-1)))*4);
-     return half4(rgb,i.color.a*mask);
+     float clearance=lerp(1,smoothstep(.12,.94,distance(i.world,GetCameraPositionWS())),_NearFade);
+     return half4(rgb,i.color.a*mask*clearance);
    }
    ENDHLSL
   }

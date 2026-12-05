@@ -28,7 +28,7 @@ namespace BrawlArcano.World {
             foreach(var r in model.GetComponentsInChildren<Renderer>(true)){
                 if(!shadows)r.shadowCastingMode=ShadowCastingMode.Off;
                 if(replacement!=null){var mats=r.sharedMaterials;
-                    for(int i=0;i<mats.Length;i++)if(mats[i]&&(mats[i].name.StartsWith("Library")||mats[i].name.StartsWith("Extreme")||mats[i].name.StartsWith("Stone")||mats[i].name=="Sandstone"||mats[i].name=="Slate"||mats[i].name=="Ice"||mats[i].name=="IceLight"))mats[i]=art.Material(replacement);
+                    for(int i=0;i<mats.Length;i++)if(mats[i]&&(mats[i].name.StartsWith("Library")||mats[i].name.StartsWith("Extreme")||mats[i].name.StartsWith("Stone")||mats[i].name=="Sandstone"||mats[i].name=="Slate"||mats[i].name=="Ice"||mats[i].name=="IceLight"||mats[i].name=="VolcanicCliffScan"))mats[i]=art.Material(replacement);
                     r.sharedMaterials=mats;}
             }
             if(key.StartsWith("lib_"))arena.libraryPlacements++;return g;
@@ -440,15 +440,41 @@ namespace BrawlArcano.World {
                     Flame(top,q,1.00f);Light(top,q+Vector3.up*.34f,new Color(1,.49f,.15f),7.6f,4.0f);
                 }
             }
+            // Small exposed brick fragments sit against physical foundations,
+            // not in the middle of a movement lane. Structure ruin and terrain
+            // both own them, so the masonry goes away with its platform.
+            foreach(var st in arena.structures.Where(x=>!x.spec.@fixed&&x.spec.kind!="sanctuary_portal"&&x.spec.kind!="sanctuary_brazier")){
+                var p=st.transform.position;
+                for(int i=0;i<2;i++){
+                    float angle=(i*2.7f+st.spec.x*.31f+st.spec.z*.19f);
+                    var d=new Vector3(Mathf.Cos(angle),0,Mathf.Sin(angle));
+                    float reach=st.spec.shape=="cyl"?st.spec.r:Mathf.Sqrt(st.spec.w*st.spec.w+st.spec.d*st.spec.d)*.5f;
+                    var q=Ground(p.x+d.x*(reach+.15f),p.z+d.z*(reach+.15f),-.065f);
+                    if(NearSpawn(q,1.8f)||Owner(q.x,q.z).Distance(q.x,q.z)>.05f||NearCover(q,.035f))continue;
+                    var owner=Owner(q.x,q.z).surface.transform;
+                    Place(i==0?"lib_kay_floor_tile_small_broken_A":"lib_kay_rubble_half",owner,q,
+                        new Vector3(Rand(.36f,.61f),Rand(.075f,.12f),Rand(.28f,.48f)),Rand(0,360),"SanctuaryMasonry");
+                }
+            }
             SanctuaryArch(Cover("traps_outer_l"),Cover("traps_wing_l"),backdrop);
             SanctuaryArch(Cover("traps_wing_r"),Cover("traps_outer_r"),backdrop);
             var gate=Cover("traps_sanctuary");
             for(int sign=-1;sign<=1;sign+=2){
                 var p=gate.transform.position+new Vector3(sign*3.70f,1.80f,1.31f);
-                Light(gate.middle,p,new Color(1,.52f,.20f),7.2f,4.1f);
-                Flame(gate.middle,p+Vector3.up*.25f,.90f);
+                var bowl=MeshObject("Ritual wall brazier",gate.middle,p+Vector3.down*.35f,BrazierMesh(save),
+                    new[]{"SanctuaryMasonry","SanctuaryBronze","SanctuaryEmber"});
+                bowl.transform.localScale*=.48f; // keep parent FBX unit compensation
+                Light(gate.middle,p+Vector3.up*.42f,new Color(1,.50f,.17f),7.2f,3.8f);
+                Flame(gate.middle,p+Vector3.up*.25f,.79f);
                 var q=Ground(gate.spec.x+sign*5.82f,gate.spec.z+2.20f,-.06f);
                 Place("lib_kay_rubble_half",gate.ruin,q,new Vector3(1.50f,.32f,1.1f),Rand(0,360),Masonry);
+            }
+            foreach(var id in new[]{"traps_wing_l","traps_wing_r","traps_outer_l","traps_outer_r"}){
+                var pier=Cover(id);var p=pier.transform.position+new Vector3(0,2.45f,pier.spec.r*.85f);
+                var bowl=MeshObject("Pier wall lantern",pier.middle,p-Vector3.up*.46f,BrazierMesh(save),
+                    new[]{"SanctuaryMasonry","SanctuaryBronze","SanctuaryEmber"});
+                bowl.transform.localScale*=.37f; // keep parent FBX unit compensation
+                Flame(pier.middle,p+.12f*Vector3.up,.60f);Light(pier.middle,p+Vector3.up*.36f,new Color(1,.52f,.19f),5.7f,2.7f);
             }
             for(int sign=-1;sign<=1;sign+=2){
                 var mist=Ground(sign*8.25f,-20.1f,.15f);
@@ -466,6 +492,19 @@ namespace BrawlArcano.World {
                 float depth=Rand(7.9f,10.3f);var p=basePt+rad*.8f-Vector3.up*depth;
                 Place("sanctuary_escarpment_"+(i%2+1),owner,p,new Vector3(Rand(7.2f,9.2f),depth-.10f,4.1f),270-a*Mathf.Rad2Deg);
                 var edge=Ground(rad.x*30.1f,rad.z*30.1f,-2.35f);
+                // The outer masonry now rests on a connected thick buttress,
+                // not a plate floating below an isolated tower. This volume
+                // is entirely below/outside the original ring-out boundary.
+                float supportDepth=depth-.75f;
+                Place("sanctuary_escarpment_"+(1+i%2),owner,edge+rad*.06f-Vector3.up*supportDepth,
+                    new Vector3(9.6f,supportDepth-.08f,7.25f),270-a*Mathf.Rad2Deg,null,true);
+                if(i%4!=1){
+                    // Reuse the already audited open CC0 cliff cuts on the
+                    // visible outer face of that SOLID scenic footing.
+                    Place("lib_volcanic_cliff_cut_"+(i%3+1),owner,edge+rad*2.0f-Vector3.up*supportDepth,
+                        new Vector3(Rand(7.3f,9.6f),supportDepth-.85f,3.3f),270-a*Mathf.Rad2Deg,"SanctuaryBedrockScan",true);
+                }
+                Place("lib_kay_floor_foundation_front",owner,edge-Vector3.up*.72f,new Vector3(8.1f,.82f,2.6f),90-a*Mathf.Rad2Deg,Masonry);
                 float yaw=90-a*Mathf.Rad2Deg;
                 if(i%3==0){
                     float h=Rand(6.3f,8.0f);

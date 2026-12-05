@@ -44,10 +44,11 @@ namespace BrawlArcano.World {
                     C(.55f,.54f,.64f),C(.42f,.39f,.47f),C(.33f,.25f,.25f),C(.42f,.34f,.41f),.0068f,
                     C(.43f,.32f,.34f),C(.96f,.54f,.28f),new Vector4(.020f,.19f,.1f,.39f),.46f,173,C(.92f,.93f,1),.46f,8,.12f,1);
             case "traps":
-                // Moonlight shapes the masonry. Warmth belongs to torches.
-                return new BiomeLook(id,C(.68f,.80f,1),1.65f,A(27,18),C(.72f,.79f,1),.59f,A(34,210),
-                    C(.54f,.55f,.68f),C(.43f,.43f,.56f),C(.33f,.29f,.39f),C(.36f,.33f,.47f),.0082f,
-                    C(.42f,.37f,.51f),C(.71f,.77f,1),new Vector4(.019f,.25f,.15f,.36f),.60f,105,Color.white,.38f,6,.24f,1);
+                // Violet moonlight on the front ribs; amber is reserved for
+                // ritual torches. Lift stone detail without turning night into day.
+                return new BiomeLook(id,C(.80f,.83f,1),2.03f,A(38,147),C(.67f,.76f,1),.66f,A(30,242),
+                    C(.58f,.59f,.70f),C(.46f,.43f,.57f),C(.35f,.30f,.41f),C(.39f,.35f,.51f),.0073f,
+                    C(.44f,.38f,.52f),C(.76f,.79f,1),new Vector4(.021f,.24f,.15f,.38f),.55f,105,C(.95f,.90f,1),.42f,6,.24f,.2f);
             default:
                 // Ancient observatory: sunset key, blue-violet ambient fill.
                 return new BiomeLook("island",C(1,.77f,.49f),2.65f,A(31,-29),C(.65f,.77f,1),.64f,A(30,219),

@@ -384,9 +384,14 @@ def prepare():
         sanctuary_material=ROOT/"tools/unity_pipeline/sanctuary_material.py"
         checkrun([sys.executable,sanctuary_material,stage/"Textures"])
         sanctuary_sources=[glacier_lib/(key+".png") for key in ("sanctuary_paving_albedo","sanctuary_ashlar_albedo","extreme_face_albedo","sanctuary_paving_normal","extreme_face_normal","sanctuary_paving_occlusion")]
-        for key in ("sanctuary_weathered_albedo","sanctuary_weathered_normal","sanctuary_weathered_metallicsmooth","sanctuary_weathered_occlusion","sanctuary_moon","sky_sanctuary_moonlight"):
+        for key in ("sanctuary_weathered_albedo","sanctuary_weathered_normal","sanctuary_weathered_metallicsmooth","sanctuary_weathered_occlusion","sanctuary_moon","sky_sanctuary_moonlight",
+                    *("sanctuary_"+kind+"_"+suffix for kind in ("flagstone","lichen") for suffix in ("albedo","normal","metallicsmooth","occlusion"))):
             dst="Textures/"+key+".png"
             inputs=sanctuary_sources if key.startswith("sanctuary_weathered") else [glacier_lib/"extreme_crust_albedo.png"] if key=="sanctuary_moon" else [glacier_lib/"sky_extreme_sanctuary.png",base/"textures/sky_citadel.png"]
+            if key.startswith(("sanctuary_flagstone","sanctuary_lichen")):
+                raw=ROOT/"tools/unity_pipeline/third_party/citadel-surfaces"
+                scan_name="rock_boulder_cracked" if key.startswith("sanctuary_flagstone") else "rock_pitted_mossy"
+                inputs=[raw/"source-lock.json",*sorted((raw/scan_name).glob("*.jpg")),ROOT/"tools/unity_pipeline/citadel_surface_material.py"]
             records.append({"source":sanctuary_material.relative_to(ROOT).as_posix(),"source_sha256":sha(sanctuary_material),
                 "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project with CC0 inputs",
                 "origin":"Original twilight slate PBR, crater lunar texture and moonlit cloud panorama",

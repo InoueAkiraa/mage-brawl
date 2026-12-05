@@ -1,0 +1,183 @@
+{
+  "samePhysicalFloor": true,
+  "before": {
+    "byArena": [
+      {
+        "id": "island",
+        "renderers": 761,
+        "meshFilters": 760,
+        "structures": 53,
+        "terrainSectors": 120,
+        "stagedStructures": 43,
+        "libraryPlacements": 250,
+        "visualSlabs": 0,
+        "triangles": 697628,
+        "terrainFingerprint": "789b4bff4b3783f8"
+      },
+      {
+        "id": "glacier",
+        "renderers": 346,
+        "meshFilters": 344,
+        "structures": 15,
+        "terrainSectors": 76,
+        "stagedStructures": 12,
+        "libraryPlacements": 33,
+        "visualSlabs": 0,
+        "triangles": 417773,
+        "terrainFingerprint": "add5c2037d0e691b"
+      },
+      {
+        "id": "volcano",
+        "renderers": 375,
+        "meshFilters": 333,
+        "structures": 23,
+        "terrainSectors": 60,
+        "stagedStructures": 21,
+        "libraryPlacements": 118,
+        "visualSlabs": 0,
+        "triangles": 470766,
+        "terrainFingerprint": "0e476c22cda76886"
+      },
+      {
+        "id": "sky",
+        "renderers": 512,
+        "meshFilters": 508,
+        "structures": 29,
+        "terrainSectors": 76,
+        "stagedStructures": 29,
+        "libraryPlacements": 120,
+        "visualSlabs": 0,
+        "triangles": 490446,
+        "terrainFingerprint": "f2407a1346412d81"
+      },
+      {
+        "id": "forest",
+        "renderers": 1092,
+        "meshFilters": 1092,
+        "structures": 98,
+        "terrainSectors": 170,
+        "stagedStructures": 89,
+        "libraryPlacements": 387,
+        "visualSlabs": 0,
+        "triangles": 1298166,
+        "terrainFingerprint": "5153f69e54d708ca"
+      },
+      {
+        "id": "traps",
+        "renderers": 341,
+        "meshFilters": 285,
+        "structures": 27,
+        "terrainSectors": 87,
+        "stagedStructures": 17,
+        "libraryPlacements": 2,
+        "visualSlabs": 0,
+        "triangles": 208322,
+        "terrainFingerprint": "4db22a4fd96a297a"
+      }
+    ],
+    "spells": 24,
+    "arenas": 6,
+    "models": 228,
+    "structures": 245,
+    "rigBones": 22,
+    "terrainSectors": 589,
+    "reinforcedSectors": 223,
+    "stagedStructures": 211,
+    "libraryModels": 91,
+    "libraryPlacements": 250,
+    "terraceColliders": 4,
+    "citadelRenderers": 761,
+    "citadelTriangles": 697628,
+    "scene": "Assets/BrawlArcano/Baked/Scenes/Training.unity"
+  },
+  "after": {
+    "byArena": [
+      {
+        "id": "island",
+        "renderers": 761,
+        "meshFilters": 760,
+        "structures": 53,
+        "terrainSectors": 120,
+        "stagedStructures": 43,
+        "libraryPlacements": 250,
+        "visualSlabs": 1255,
+        "triangles": 731243,
+        "terrainFingerprint": "789b4bff4b3783f8"
+      },
+      {
+        "id": "glacier",
+        "renderers": 346,
+        "meshFilters": 344,
+        "structures": 15,
+        "terrainSectors": 76,
+        "stagedStructures": 12,
+        "libraryPlacements": 33,
+        "visualSlabs": 377,
+        "triangles": 417773,
+        "terrainFingerprint": "add5c2037d0e691b"
+      },
+      {
+        "id": "volcano",
+        "renderers": 375,
+        "meshFilters": 333,
+        "structures": 23,
+        "terrainSectors": 60,
+        "stagedStructures": 21,
+        "libraryPlacements": 118,
+        "visualSlabs": 1028,
+        "triangles": 470766,
+        "terrainFingerprint": "0e476c22cda76886"
+      },
+      {
+        "id": "sky",
+        "renderers": 512,
+        "meshFilters": 508,
+        "structures": 29,
+        "terrainSectors": 76,
+        "stagedStructures": 29,
+        "libraryPlacements": 120,
+        "visualSlabs": 262,
+        "triangles": 490446,
+        "terrainFingerprint": "f2407a1346412d81"
+      },
+      {
+        "id": "forest",
+        "renderers": 1092,
+        "meshFilters": 1092,
+        "structures": 98,
+        "terrainSectors": 170,
+        "stagedStructures": 89,
+        "libraryPlacements": 387,
+        "visualSlabs": 2217,
+        "triangles": 1298166,
+        "terrainFingerprint": "5153f69e54d708ca"
+      },
+      {
+        "id": "traps",
+        "renderers": 422,
+        "meshFilters": 362,
+        "structures": 27,
+        "terrainSectors": 87,
+        "stagedStructures": 17,
+        "libraryPlacements": 57,
+        "visualSlabs": 1928,
+        "triangles": 353478,
+        "terrainFingerprint": "4db22a4fd96a297a"
+      }
+    ],
+    "spells": 24,
+    "arenas": 6,
+    "models": 228,
+    "structures": 245,
+    "rigBones": 22,
+    "terrainSectors": 589,
+    "reinforcedSectors": 223,
+    "stagedStructures": 211,
+    "libraryModels": 91,
+    "libraryPlacements": 250,
+    "terraceColliders": 4,
+    "citadelRenderers": 761,
+    "citadelTriangles": 731243,
+    "scene": "Assets/BrawlArcano/Baked/Scenes/Training.unity"
+  }
+}

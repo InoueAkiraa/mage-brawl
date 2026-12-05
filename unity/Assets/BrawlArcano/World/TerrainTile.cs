@@ -15,6 +15,7 @@ namespace BrawlArcano.World {
         public Vector2[] boundary;
         public float radius;
         public bool reinforced,localCoordinates;
+        public int visualSlabCount; // visual paving cells (forest can be soil), never authoritative sector count
         public Vector2 WorldCenter{get {var c=(min+max)*.5f;if(!localCoordinates)return c;var p=transform.TransformPoint(new Vector3(c.x,0,c.y));return new Vector2(p.x,p.z);}}
         public float Hp{get;private set;}=160;
         public float DownAt{get;private set;}

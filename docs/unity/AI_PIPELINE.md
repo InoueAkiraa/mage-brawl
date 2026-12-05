@@ -49,3 +49,7 @@ Use the original [Art Bible](../ART_BIBLE.md): warm weathered sandstone, cold sl
 
 ### Regeneração localizada de um biome
 Depois de `prepare` completo, `python tools/unity_pipeline/pipeline.py refresh_volcano` executa a mesma receita de modelagem e materiais do Vulcão em staging separado (21 saídas). Verifica o lock das fontes CC0 e os hashes dos scripts antes/depois; a associação de arquivos ao catálogo não pode mudar nesta operação. Regenera somente o grupo e os dois catálogos, verifica toda a biblioteca e preserva a configuração de importação/GUI. Use `prepare` completo ao introduzir/remover recursos. Em seguida, `build` atualiza os prefabs reais e `player` gera o executável. O ganho é reduzir iterações artísticas sem editar caches ou prefabs ignorados à mão.
+
+### Validação física independente da arte
+
+O comando `inspect` agora registra `terrainFingerprint` por arena: hash determinístico dos buffers de posições e índices dos MeshColliders de terreno/terraços, com a flag de reforço dos setores. Capture a inspeção do prefab anterior antes de regenerar e compare as seis impressões depois do build; mudanças deliberadas de física exigem revisão própria, enquanto uma alteração de cantaria/vegetação deve deixá-las iguais. `visualSlabs` registra células da tesselação visual (na Floresta algumas são solo, não pedras). O modo `traps-camera` executa o disparo neutro real e registra três frames de contato em primeira pessoa; não use um quadro sem combate como prova de legibilidade de impacto.

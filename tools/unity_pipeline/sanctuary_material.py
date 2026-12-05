@@ -5,6 +5,7 @@ import sys,math
 import numpy as np
 from PIL import Image
 from hero_materials import fine_noise,cracks,luma
+from citadel_surface_material import scan,write,grade
 ROOT=Path(__file__).resolve().parents[2]
 SRC=ROOT/"tools/unity_pipeline/third_party/extreme-biomes/Textures"
 CITADEL=ROOT/"client/assets/art/citadel/textures/sky_citadel.png"
@@ -30,6 +31,19 @@ def main(out):
     save(np.stack([zero,zero,zero,sm],axis=2),out/"sanctuary_weathered_metallicsmooth.png")
     ao=np.clip(load("sanctuary_paving_occlusion").mean(axis=2)*.75+57-fracture*39,45,255)
     save(np.repeat(ao[...,None],3,axis=2),out/"sanctuary_weathered_occlusion.png")
+    # Real tileable mineral scans chosen by the art direction, instead of
+    # multiplying a photograph of an entire mosaic into each physical tile.
+    c,no,rough,occ=scan('rock_boulder_cracked')
+    rgb=grade(c,(132,130,149),1.47,6171)
+    fine=fine_noise(561,38);grain=fine_noise(562,111)
+    swirls=(fine-.5)*15+(grain-.5)*5
+    rgb+=swirls[...,None]*np.array([1,.94,1.02])
+    write(out,'sanctuary_flagstone',rgb,no,np.clip(rough*.86+.08,.64,.99),np.clip(occ*.85+20,0,255))
+    c,no,rough,occ=scan('rock_pitted_mossy')
+    # Muted cold lichen on sheltered joints, not lush forest-green carpet.
+    rgb=grade(c,(103,101,96),1.26,8172)
+    rgb+=(fine_noise(8173,11)-.5)[...,None]*np.array([8,11,-4])
+    write(out,'sanctuary_lichen',rgb,no,np.clip(rough*.92+.06,.72,.99),occ)
     # Equirectangular mineral/crater albedo for the actual moon sphere.
     w,h=1024,512;lon=np.arange(w,dtype=np.float32)[None,:]/w*math.tau;lat=(np.arange(h,dtype=np.float32)[:,None]/h-.5)*math.pi
     xx=np.cos(lat)*np.cos(lon);yy=np.cos(lat)*np.sin(lon);zz=np.broadcast_to(np.sin(lat),(h,w))

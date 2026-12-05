@@ -137,19 +137,21 @@ namespace BrawlArcano.World {
         }
         // A hand-dressed irregular Voronoi pattern, inspired by the ground production sheet.
         // Sector/collision meshes remain separate so each sector can be removed atomically.
-        static List<List<Vector2>> Slabs(List<Vector2> sector,int ix,int iz,bool citadel,bool forest=false){
+        static List<List<Vector2>> Slabs(List<Vector2> sector,int ix,int iz,bool citadel,bool forest=false,bool dense=false){
             var seeds=new List<Vector2>();
-            int count=forest?4:3;float cell=Sector/count;
+            int count=(forest||dense)?4:3;float cell=Sector/count;
             for(int j=0;j<count;j++)for(int i=0;i<count;i++){
                 int u=ix*count+i,v=iz*count+j;
                 // Keep the original deterministic seed layout for other maps.
                 // The Citadel alternates seven/eight/nine stones per sector,
                 // eliminating the repetitive nine-identical-slabs rhythm.
                 if(forest&&Hash(u,v,19)>.91f)continue;
-                if(!forest&&citadel&&((i+j*3==(int)(Hash(ix,iz,19)*9)%9)||(Hash(ix,iz,20)>.43f&&i+j*3==(int)(Hash(ix,iz,21)*9)%9)))continue;
-                float jitter=forest?1.15f:citadel?1.60f:1.26f;
-                seeds.Add(new Vector2((u+.5f)*cell+(Hash(u,v,61)-.5f)*jitter,(v+.5f)*cell+(Hash(u,v,62)-.5f)*(forest?1.25f:citadel?1.66f:1.22f)));
+                if(dense&&Hash(u,v,19)>.87f)continue;
+                if(!forest&&!dense&&citadel&&((i+j*3==(int)(Hash(ix,iz,19)*9)%9)||(Hash(ix,iz,20)>.43f&&i+j*3==(int)(Hash(ix,iz,21)*9)%9)))continue;
+                float jitter=forest||dense?1.15f:citadel?1.60f:1.26f;
+                seeds.Add(new Vector2((u+.5f)*cell+(Hash(u,v,61)-.5f)*jitter,(v+.5f)*cell+(Hash(u,v,62)-.5f)*(forest||dense?1.25f:citadel?1.66f:1.22f)));
             }
+            if(seeds.Count==0)seeds.Add(Center(sector));
             var output=new List<List<Vector2>>();
             for(int i=0;i<seeds.Count;i++){
                 var p=new List<Vector2>(sector);
@@ -158,6 +160,26 @@ namespace BrawlArcano.World {
                     p=HalfPlane(p,n,Vector2.Dot((seeds[i]+seeds[j])*.5f,n));
                 }
                 if(p.Count>=3)output.Add(p);
+            }
+            return output;
+        }
+        // Global staggered ashlar courses for the ancient sanctuary.
+        // Each row and joint uses world coordinates, so courses continue
+        // through sector seams; clipping assigns every stone to its owner.
+        static List<List<Vector2>> SanctuaryCourses(List<Vector2> sector){
+            const float rowHeight=1.27f,stoneWidth=1.48f;
+            float minX=sector.Min(v=>v.x),maxX=sector.Max(v=>v.x);
+            float minZ=sector.Min(v=>v.y),maxZ=sector.Max(v=>v.y);
+            float Row(int j)=>j*rowHeight+(Hash(j,129,612)-.5f)*.16f;
+            float Joint(int col,int row)=>((float)col+(row%2==0?0:.52f))*stoneWidth+(Hash(col,row,619)-.5f)*.48f;
+            var output=new List<List<Vector2>>();
+            for(int j=Mathf.FloorToInt(minZ/rowHeight)-1;j<=Mathf.CeilToInt(maxZ/rowHeight)+1;j++){
+                var strip=HalfPlane(HalfPlane(new List<Vector2>(sector),Vector2.down,-Row(j)),Vector2.up,Row(j+1));
+                if(strip.Count<3||Area(strip)<.02f)continue;
+                for(int i=Mathf.FloorToInt(minX/stoneWidth)-2;i<=Mathf.CeilToInt(maxX/stoneWidth)+2;i++){
+                    var slab=HalfPlane(HalfPlane(strip,Vector2.left,-Joint(i,j)),Vector2.right,Joint(i+1,j));
+                    if(slab.Count>=3&&Area(slab)>.032f)output.Add(slab);
+                }
             }
             return output;
         }
@@ -411,7 +433,7 @@ namespace BrawlArcano.World {
             bool local=sky||glacier,bridge=glacier&&definition.shape=="box"&&Mathf.Min(definition.w,definition.d)<4f;
             Func<float,float,float> height=(x,z)=>{if(!glacier)return SurfaceHeight(spec,x,z);var p=parent.TransformPoint(new Vector3(x,0,z));return SurfaceHeight(spec,p.x,p.z);};
             int materialCount=citadel?11:forest?9:glacier||volcano||sky||traps?9:7;
-            float bed=citadel?-.082f:forest||sky||traps?-.045f:glacier?-.065f:volcano?-.075f:Bed;
+            float bed=citadel?-.082f:traps?-.073f:forest||sky?-.045f:glacier?-.065f:volcano?-.075f:Bed;
             int count=Mathf.CeilToInt(radius/Sector);
             for(int iz=-count;iz<count;iz++)for(int ix=-count;ix<count;ix++){
                 var rim=new List<Vector2>();
@@ -432,7 +454,7 @@ namespace BrawlArcano.World {
                     var world=parent.TransformPoint(new Vector3(p.x,0,p.z));
                     return GlacierSnowLayout.Weights(new Vector2(p.x,p.z),new Vector2(world.x,world.z),definition,bridge);
                 }):null;
-                var shape=new Builder(height);var stages=new[]{new Builder(height,materialCount,forest,snowSampler,citadel),new Builder(height,materialCount,forest,snowSampler,citadel),new Builder(height,materialCount,forest,snowSampler,citadel)};
+                var shape=new Builder(height);var stages=new[]{new Builder(height,materialCount,forest,snowSampler,citadel||traps),new Builder(height,materialCount,forest,snowSampler,citadel||traps),new Builder(height,materialCount,forest,snowSampler,citadel||traps)};
                 for(int j=0;j<3;j++)for(int i=0;i<3;i++){
                     int u=ix*3+i,v=iz*3+j;
                     var p=ClipFloor(new List<Vector2>{Corner(u,v),Corner(u+1,v),Corner(u+1,v+1),Corner(u,v+1)},radius,definition);if(p.Count<3||(glacier||volcano||traps)&&Area(p)<.003f)continue;
@@ -450,7 +472,9 @@ namespace BrawlArcano.World {
                     }
                 }
                 int slabIndex=0;
-                var slabs=Slabs(polygon,ix,iz,citadel||forest||sky||traps,forest);
+                float distanceFromCourt=Center(polygon).magnitude;
+                bool dense=citadel&&distanceFromCourt>6.3f&&distanceFromCourt<29.3f;
+                var slabs=traps?SanctuaryCourses(polygon):Slabs(polygon,ix,iz,citadel||forest||sky,forest,dense);
                 foreach(var p in volcano&&spec.hazards!=null?VolcanicSlabs(slabs,spec.hazards):slabs){
                     int salt=slabIndex++;
                     var mid=Center(p);float variation=Hash(ix*11+salt,iz*13,2);
@@ -466,6 +490,16 @@ namespace BrawlArcano.World {
                         foreach(var cover in spec.structures){
                             float distance=ArenaMath.SurfaceDistance(cover,mid.x,mid.y);
                             if(distance<2.45f)shelter=Mathf.Max(shelter,1-Mathf.Clamp01(distance/2.45f));
+                        }
+                    }
+                    if(traps){
+                        float tone=Mathf.PerlinNoise(mid.x*.17f+36.1f,mid.y*.16f+61.5f)*.76f+variation*.24f;
+                        material=tone>.57f?1:0;
+                        growth=Mathf.PerlinNoise(mid.x*.31f+19,mid.y*.26f+71)*.45f;
+                        shelter=Mathf.SmoothStep(0,1,(mid.magnitude-20)/7f)*.42f;
+                        foreach(var cover in spec.structures){
+                            float distance=ArenaMath.SurfaceDistance(cover,mid.x,mid.y);
+                            if(distance<1.8f)shelter=Mathf.Max(shelter,(1-Mathf.Clamp01(distance/1.8f))*.70f);
                         }
                     }
                     // Forest: central tiled ritual court and broken pilgrim paths gradually blend
@@ -526,7 +560,7 @@ namespace BrawlArcano.World {
                             }
                             continue;
                         }
-                        if(citadel)CitadelSlabTop(b,inner,mid,top,material,growth,shelter,variation,ix*11+salt,iz*13);else b.PolygonTop(inner,top,material);
+                        if(citadel||traps)CitadelSlabTop(b,inner,mid,top,material,growth,shelter,variation,ix*11+salt,iz*13);else b.PolygonTop(inner,top,material);
                         if(glacier){
                             // Compacted snow grows in irregular shoulders along
                             // slab and floe edges, not all-white random tiles.
@@ -580,7 +614,7 @@ namespace BrawlArcano.World {
                             }
                         }
                         if(!(glacier&&floorIndex==0))DrawSeal(b,inner,mid,top,seals);
-                        if(citadel)CitadelSeamLife(b,edge,mid,bed,top,growth,shelter,ix*11+salt,iz*13,stage);
+                        if(citadel&&(!dense||chance>.27f))CitadelSeamLife(b,edge,mid,bed,top,growth,shelter,ix*11+salt,iz*13,stage);
                         if(!citadel&&!traps&&(forest||sky?(chance>.36f&&growth*.66f+shelter*.34f>.43f):chance>.46f)){
                             // Small patches of moss physically follow the bevel seam, not a flat decal sheet.
                             int k=(int)(variation*edge.Count)%edge.Count;int n=(k+1)%edge.Count;
@@ -617,15 +651,16 @@ namespace BrawlArcano.World {
                         }
                         for(int k=0;k<edge.Count;k++){
                             int n=(k+1)%edge.Count;
-                            float bevel=citadel?.043f+.017f*Hash(ix*11+salt,iz*13,k+1110):.065f;
+                            float bevel=citadel?.043f+.017f*Hash(ix*11+salt,iz*13,k+1110):traps?.033f+.014f*Hash(ix*11+salt,iz*13,k+1110):.065f;
                             b.Quad(b.V(edge[n],bed),b.V(edge[k],bed),b.V(edge[k],top-bevel),b.V(edge[n],top-bevel),2);
-                            if(citadel){
+                            if(citadel||traps){
                                 float m=Mathf.Clamp01((growth*.55f+shelter*.45f-.18f)*1.45f);
                                 b.WeatheredQuad(b.V(edge[n],top-bevel),b.V(edge[k],top-bevel),b.V(inner[k],top-.007f),b.V(inner[n],top-.007f),material,new Color(1,m*.83f,variation,1),new Color(1,m,variation,1));
                             }else b.Quad(b.V(edge[n],top-bevel),b.V(edge[k],top-bevel),b.V(inner[k],top),b.V(inner[n],top),material);
                         }
                     }
                 }
+                tile.visualSlabCount=slabIndex;
                 var center=Center(polygon);
                 for(int k=0;k<polygon.Count;k++){
                     var a=polygon[k];var b=polygon[(k+1)%polygon.Count];

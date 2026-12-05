@@ -37,7 +37,7 @@ namespace BrawlArcano.World {
             m.RecalculateNormals();m.RecalculateTangents();m.RecalculateBounds();return save(name,m);
         }
         public static Collider[] Create(ArtCatalog art,TerrainTile[] tiles,Func<string,Mesh,Mesh> save){
-            return Courses(art,tiles,save,"Sanctuary","SanctuaryPavingWarm","SanctuaryTrim",
+            return Courses(art,tiles,save,"Sanctuary","SanctuaryStairTread","SanctuaryTrim",
                 new[]{-21.50f,-22.34f,-23.18f,-26.42f},new[]{.26f,.43f,Top},new[]{7.8f,6.6f,5.35f},-.24f);
         }
         // Shared physically clipped stone courses; each fragment belongs

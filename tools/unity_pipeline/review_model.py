@@ -29,7 +29,8 @@ def main(model,output,texture_dir=None):
     mapping.update({"GlacierSnow":"glacier_powder","GlacierStratifiedIce":"glacier_clear_ice","GlacierDeepIce":"glacier_clear_ice","GlacierFrostEdge":"glacier_glazed_ice"})
     mapping.update({"SkyMasonryMoss":"sky_masonry_moss","SkyIvySun":"forest_leaf_vein","SkyIvyShade":"forest_leaf_vein"})
     mapping.update({"SkyMoss":"moss","SkyRoot":"wood","SkyBronze":"bronze","SkyBanner":"robe"})
-    for key in ("SanctuaryMasonry","SanctuaryTrim","SanctuaryRecess","SanctuaryRock"):mapping[key]="sanctuary_weathered"
+    for key in ("SanctuaryMasonry","SanctuaryTrim","SanctuaryRock"):mapping[key]="sanctuary_flagstone"
+    mapping["SanctuaryRecess"]="sanctuary_lichen"
     mapping.update({"SanctuaryBronze":"bronze","SanctuaryBanner":"robe"})
     for key in ("MineralTeamWool","MineralBurgundy","MineralWoolShadow","MineralBinding"):mapping[key]="familiar_wool"
     for key in ("MineralLeather","MineralLeatherDark"):mapping[key]="familiar_leather"

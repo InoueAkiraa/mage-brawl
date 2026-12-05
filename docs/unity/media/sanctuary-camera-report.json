@@ -1,0 +1,382 @@
+{
+  "warmProxyROI": [
+    0,
+    0,
+    735,
+    620
+  ],
+  "reviews": [
+    {
+      "arena": "traps",
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "neutralFire": true,
+      "contactDistance": 0.6709021329879761,
+      "frames": [
+        {
+          "phase": "flight",
+          "screenshot": "sanctuary-camera-flight-before.webp",
+          "clock": 4.033330917358398,
+          "threatCount": 1,
+          "nearest": [
+            {
+              "name": "Local biome climate \u2022 traps",
+              "shader": "BrawlArcano/ArcaneParticle",
+              "distance": 5.12860107421875,
+              "extent": 29.486047744750977,
+              "overlap": 1.0,
+              "cameraInside": true
+            }
+          ],
+          "warmCoverageProxy": 0.0009721307877989905
+        },
+        {
+          "phase": "impact",
+          "screenshot": "sanctuary-camera-impact-before.webp",
+          "clock": 4.366663932800293,
+          "threatCount": 6,
+          "nearest": [
+            {
+              "name": "Impact particles",
+              "shader": "BrawlArcano/ArcaneParticle",
+              "distance": 1.108579158782959,
+              "extent": 3.329486131668091,
+              "overlap": 1.0,
+              "cameraInside": true
+            },
+            {
+              "name": "Swept tongues of flame",
+              "shader": "BrawlArcano/SpellVolume",
+              "distance": 1.2986356019973755,
+              "extent": 3.8730859756469727,
+              "overlap": 1.0,
+              "cameraInside": true
+            },
+            {
+              "name": "Irregular rolling combustion billow",
+              "shader": "BrawlArcano/SpellVolume",
+              "distance": 1.313422679901123,
+              "extent": 2.0337982177734375,
+              "overlap": 1.0,
+              "cameraInside": true
+            },
+            {
+              "name": "Impact particles",
+              "shader": "BrawlArcano/VolcanicSmoke",
+              "distance": 1.6333578824996948,
+              "extent": 3.2238545417785645,
+              "overlap": 1.0,
+              "cameraInside": true
+            },
+            {
+              "name": "Local biome climate \u2022 traps",
+              "shader": "BrawlArcano/ArcaneParticle",
+              "distance": 5.123820781707764,
+              "extent": 29.4161434173584,
+              "overlap": 1.0,
+              "cameraInside": true
+            },
+            {
+              "name": "Swept tongues of flame",
+              "shader": "BrawlArcano/SpellVolume",
+              "distance": 2.375011682510376,
+              "extent": 3.411212682723999,
+              "overlap": 0.32186728715896606,
+              "cameraInside": false
+            }
+          ],
+          "warmCoverageProxy": 0.5855540926047839
+        },
+        {
+          "phase": "aftermath-1",
+          "screenshot": "sanctuary-camera-aftermath-1-before.webp",
+          "clock": 4.633330345153809,
+          "threatCount": 6,
+          "nearest": [
+            {
+              "name": "Swept tongues of flame",
+              "shader": "BrawlArcano/SpellVolume",
+              "distance": 1.5958853960037231,
+              "extent": 4.323854923248291,
+              "overlap": 1.0,
+              "cameraInside": true
+            },
+            {
+              "name": "Impact particles",
+              "shader": "BrawlArcano/VolcanicSmoke",
+              "distance": 1.7182111740112305,
+              "extent": 3.8747494220733643,
+              "overlap": 1.0,
+              "cameraInside": true
+            },
+            {
+              "name": "Impact particles",
+              "shader": "BrawlArcano/ArcaneParticle",
+              "distance": 1.8943488597869873,
+              "extent": 5.486319065093994,
+              "overlap": 1.0,
+              "cameraInside": true
+            },
+            {
+              "name": "Local biome climate \u2022 traps",
+              "shader": "BrawlArcano/ArcaneParticle",
+              "distance": 5.224788188934326,
+              "extent": 29.50627326965332,
+              "overlap": 1.0,
+              "cameraInside": true
+            },
+            {
+              "name": "Irregular rolling combustion billow",
+              "shader": "BrawlArcano/SpellVolume",
+              "distance": 2.048499584197998,
+              "extent": 2.4615840911865234,
+              "overlap": 0.3666773736476898,
+              "cameraInside": false
+            },
+            {
+              "name": "Swept tongues of flame",
+              "shader": "BrawlArcano/SpellVolume",
+              "distance": 2.88376522064209,
+              "extent": 3.5893375873565674,
+              "overlap": 0.18361040949821472,
+              "cameraInside": false
+            }
+          ],
+          "warmCoverageProxy": 0.5348277375466316
+        },
+        {
+          "phase": "aftermath-2",
+          "screenshot": "sanctuary-camera-aftermath-2-before.webp",
+          "clock": 4.866663455963135,
+          "threatCount": 5,
+          "nearest": [
+            {
+              "name": "Swept tongues of flame",
+              "shader": "BrawlArcano/SpellVolume",
+              "distance": 1.5779513120651245,
+              "extent": 3.1950833797454834,
+              "overlap": 1.0,
+              "cameraInside": false
+            },
+            {
+              "name": "Impact particles",
+              "shader": "BrawlArcano/VolcanicSmoke",
+              "distance": 1.750400185585022,
+              "extent": 4.448735237121582,
+              "overlap": 1.0,
+              "cameraInside": true
+            },
+            {
+              "name": "Local biome climate \u2022 traps",
+              "shader": "BrawlArcano/ArcaneParticle",
+              "distance": 5.213136672973633,
+              "extent": 28.9291934967041,
+              "overlap": 1.0,
+              "cameraInside": true
+            },
+            {
+              "name": "Impact particles",
+              "shader": "BrawlArcano/ArcaneParticle",
+              "distance": 2.906776189804077,
+              "extent": 5.952587127685547,
+              "overlap": 0.13282421231269836,
+              "cameraInside": false
+            },
+            {
+              "name": "Irregular rolling combustion billow",
+              "shader": "BrawlArcano/SpellVolume",
+              "distance": 2.5597434043884277,
+              "extent": 1.868462085723877,
+              "overlap": 0.007147576659917831,
+              "cameraInside": false
+            }
+          ],
+          "warmCoverageProxy": 0.14349791529515032
+        }
+      ],
+      "peakWarmCoverageProxy": 0.5855540926047839,
+      "phase": "before"
+    },
+    {
+      "arena": "traps",
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "neutralFire": true,
+      "contactDistance": 0.6709021329879761,
+      "frames": [
+        {
+          "phase": "flight",
+          "screenshot": "sanctuary-camera-flight-after.webp",
+          "clock": 4.066664218902588,
+          "threatCount": 1,
+          "nearest": [
+            {
+              "name": "Local biome climate \u2022 traps",
+              "shader": "BrawlArcano/ArcaneParticle",
+              "distance": 4.122017860412598,
+              "extent": 30.223051071166992,
+              "overlap": 1.0,
+              "cameraInside": true
+            }
+          ],
+          "warmCoverageProxy": 0.004083827079218784
+        },
+        {
+          "phase": "impact",
+          "screenshot": "sanctuary-camera-impact-after.webp",
+          "clock": 4.399997234344482,
+          "threatCount": 6,
+          "nearest": [
+            {
+              "name": "Impact particles",
+              "shader": "BrawlArcano/ArcaneParticle",
+              "distance": 1.2527949810028076,
+              "extent": 2.9716262817382812,
+              "overlap": 1.0,
+              "cameraInside": true
+            },
+            {
+              "name": "Impact particles",
+              "shader": "BrawlArcano/VolcanicSmoke",
+              "distance": 1.692976474761963,
+              "extent": 3.2608323097229004,
+              "overlap": 1.0,
+              "cameraInside": true
+            },
+            {
+              "name": "Local biome climate \u2022 traps",
+              "shader": "BrawlArcano/ArcaneParticle",
+              "distance": 4.144928455352783,
+              "extent": 29.760128021240234,
+              "overlap": 1.0,
+              "cameraInside": true
+            },
+            {
+              "name": "Irregular rolling combustion billow",
+              "shader": "BrawlArcano/SpellVolume",
+              "distance": 1.3694922924041748,
+              "extent": 2.0337982177734375,
+              "overlap": 0.49374818801879883,
+              "cameraInside": false
+            },
+            {
+              "name": "Swept tongues of flame",
+              "shader": "BrawlArcano/SpellVolume",
+              "distance": 1.812910795211792,
+              "extent": 1.9868009090423584,
+              "overlap": 0.2628772556781769,
+              "cameraInside": false
+            },
+            {
+              "name": "Swept tongues of flame",
+              "shader": "BrawlArcano/SpellVolume",
+              "distance": 1.3580827713012695,
+              "extent": 1.5776225328445435,
+              "overlap": 0.20837968587875366,
+              "cameraInside": false
+            }
+          ],
+          "warmCoverageProxy": 0.0034935264428351985
+        },
+        {
+          "phase": "aftermath-1",
+          "screenshot": "sanctuary-camera-aftermath-1-after.webp",
+          "clock": 4.733330249786377,
+          "threatCount": 6,
+          "nearest": [
+            {
+              "name": "Impact particles",
+              "shader": "BrawlArcano/VolcanicSmoke",
+              "distance": 1.8342039585113525,
+              "extent": 4.228053569793701,
+              "overlap": 1.0,
+              "cameraInside": true
+            },
+            {
+              "name": "Impact particles",
+              "shader": "BrawlArcano/ArcaneParticle",
+              "distance": 2.1884560585021973,
+              "extent": 4.399306297302246,
+              "overlap": 1.0,
+              "cameraInside": true
+            },
+            {
+              "name": "Local biome climate \u2022 traps",
+              "shader": "BrawlArcano/ArcaneParticle",
+              "distance": 4.201910972595215,
+              "extent": 29.84227752685547,
+              "overlap": 1.0,
+              "cameraInside": true
+            },
+            {
+              "name": "Swept tongues of flame",
+              "shader": "BrawlArcano/SpellVolume",
+              "distance": 1.577699899673462,
+              "extent": 1.8361411094665527,
+              "overlap": 0.49518710374832153,
+              "cameraInside": false
+            },
+            {
+              "name": "Irregular rolling combustion billow",
+              "shader": "BrawlArcano/SpellVolume",
+              "distance": 2.1962242126464844,
+              "extent": 2.525345802307129,
+              "overlap": 0.3130439221858978,
+              "cameraInside": false
+            },
+            {
+              "name": "Swept tongues of flame",
+              "shader": "BrawlArcano/SpellVolume",
+              "distance": 2.2614312171936035,
+              "extent": 2.1029245853424072,
+              "overlap": 0.05709245800971985,
+              "cameraInside": false
+            }
+          ],
+          "warmCoverageProxy": 0.08746104893570332
+        },
+        {
+          "phase": "aftermath-2",
+          "screenshot": "sanctuary-camera-aftermath-2-after.webp",
+          "clock": 5.0666632652282715,
+          "threatCount": 4,
+          "nearest": [
+            {
+              "name": "Impact particles",
+              "shader": "BrawlArcano/VolcanicSmoke",
+              "distance": 1.7996351718902588,
+              "extent": 5.183025360107422,
+              "overlap": 1.0,
+              "cameraInside": true
+            },
+            {
+              "name": "Impact particles",
+              "shader": "BrawlArcano/ArcaneParticle",
+              "distance": 2.849184036254883,
+              "extent": 3.735558271408081,
+              "overlap": 1.0,
+              "cameraInside": false
+            },
+            {
+              "name": "Local biome climate \u2022 traps",
+              "shader": "BrawlArcano/ArcaneParticle",
+              "distance": 4.150495529174805,
+              "extent": 29.937271118164062,
+              "overlap": 1.0,
+              "cameraInside": true
+            },
+            {
+              "name": "Swept tongues of flame",
+              "shader": "BrawlArcano/SpellVolume",
+              "distance": 1.8525290489196777,
+              "extent": 0.09677371382713318,
+              "overlap": 0.0051979622803628445,
+              "cameraInside": false
+            }
+          ],
+          "warmCoverageProxy": 0.0031204739960500327
+        }
+      ],
+      "peakWarmCoverageProxy": 0.08746104893570332,
+      "phase": "after"
+    }
+  ]
+}

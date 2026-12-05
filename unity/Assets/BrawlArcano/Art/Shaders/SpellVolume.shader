@@ -3,6 +3,8 @@ Shader "BrawlArcano/SpellVolume"{
   [HDR]_BaseColor("Element pigment",Color)=(1,1,1,1)
   _Style("Element",Float)=1 _Mode("Shape variant",Float)=0
   _Phase("Animation",Range(0,1))=0 _Opacity("Envelope",Range(0,1))=1
+  [HideInInspector]_FxBoundsCenter("Visual mesh centre",Vector)=(0,0,0,0)
+  [HideInInspector]_FxBoundsExtent("Visual mesh extents",Vector)=(1,1,1,0)
  }
  SubShader{
   Tags{"RenderPipeline"="UniversalPipeline" "RenderType"="Transparent" "Queue"="Transparent+4"}
@@ -15,7 +17,7 @@ Shader "BrawlArcano/SpellVolume"{
    #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
    #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
    CBUFFER_START(UnityPerMaterial)
-    half4 _BaseColor;float _Style,_Mode,_Phase,_Opacity;
+    half4 _BaseColor;float _Style,_Mode,_Phase,_Opacity;float4 _FxBoundsCenter,_FxBoundsExtent;
    CBUFFER_END
    struct In{float4 positionOS:POSITION;float3 normalOS:NORMAL;float2 uv:TEXCOORD0;};
    struct Out{float4 positionCS:SV_POSITION;float3 world:TEXCOORD0;half3 normal:TEXCOORD1;float2 uv:TEXCOORD2;float3 local:TEXCOORD3;half fog:TEXCOORD4;};
@@ -118,13 +120,23 @@ Shader "BrawlArcano/SpellVolume"{
         alpha=.24+q*.43+fres*.27;
       }
     }
-    // A shield/pressure wave can enclose a player without turning
-    // the entire first-person view into an opaque sphere. Fade from inside
-    // the actual mesh volume, preserving the outer silhouette and collision.
-    float3 cameraOS=TransformWorldToObject(GetCameraPositionWS());
-    float insideFade=lerp(.18,1,smoothstep(.55,1.38,length(cameraOS)));
-    float nearFade=lerp(.35,1,smoothstep(.38,1.45,distance(i.world,GetCameraPositionWS())));
-    return half4(MixFog(rgb,i.fog),saturate(alpha*_Opacity*_BaseColor.a*insideFade*nearFade));
+    // Preserve the outline and distant impact; attenuate a large visual
+    // mesh near the actual eye using its authored local-space bounds.
+    // Long offset wakes are not unit spheres. Ground warnings and physical
+    // cover use separate shaders and are never hidden by this clearance.
+    float3 cam=GetCameraPositionWS(),cameraOS=TransformWorldToObject(cam);
+    float3 e=max(_FxBoundsExtent.xyz,float3(.09,.09,.09));
+    float3 relative=abs(cameraOS-_FxBoundsCenter.xyz)/e;
+    float boxDistance=max(relative.x,max(relative.y,relative.z));
+    float insideFade=lerp(.055,1,smoothstep(.83,1.72,boxDistance));
+    float3 centre=TransformObjectToWorld(_FxBoundsCenter.xyz);
+    float3 wx=TransformObjectToWorldDir(float3(1,0,0),false)*e.x;
+    float3 wy=TransformObjectToWorldDir(float3(0,1,0),false)*e.y;
+    float3 wz=TransformObjectToWorldDir(float3(0,0,1),false)*e.z;
+    float extent=max(.12,max(length(wx),max(length(wy),length(wz))));
+    float angularFade=lerp(.27,1,smoothstep(.75,2.65,distance(centre,cam)/extent));
+    float nearFade=smoothstep(.12,1.05,distance(i.world,cam));
+    return half4(MixFog(rgb,i.fog),saturate(alpha*_Opacity*_BaseColor.a*insideFade*angularFade*nearFade));
    }
    ENDHLSL
   }

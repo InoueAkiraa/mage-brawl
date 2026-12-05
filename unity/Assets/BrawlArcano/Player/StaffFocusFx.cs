@@ -32,6 +32,7 @@ namespace BrawlArcano.Player {
             grad.SetKeys(new[]{new GradientColorKey(Color.white,0),new GradientColorKey(Color.white,1)},new[]{new GradientAlphaKey(0,0),new GradientAlphaKey(1,.13f),new GradientAlphaKey(0,1)});
             col.color=new ParticleSystem.MinMaxGradient(grad);
             var ren=particles.GetComponent<ParticleSystemRenderer>();particleMaterial=new Material(art.Material("FxParticle")){name="Local crystal spark material"};
+            particleMaterial.SetFloat("_NearFade",0); // tiny intentional viewmodel sparks, not world impact sheets
             ren.sharedMaterial=particleMaterial;ren.shadowCastingMode=ShadowCastingMode.Off;ren.receiveShadows=false;
             ren.renderMode=ParticleSystemRenderMode.Billboard;
         }
