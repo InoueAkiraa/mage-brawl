@@ -1,0 +1,80 @@
+[
+  {
+    "mode": "reference",
+    "arena": "island",
+    "renderer": "OpenGLCore",
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "width": 1280,
+    "height": 720,
+    "frames": 20,
+    "medianMs": 223.29396057128906,
+    "p90Ms": 256.2203369140625,
+    "p99Ms": 356.229248046875,
+    "screenshot": "island-reference.png"
+  },
+  {
+    "mode": "reference",
+    "arena": "glacier",
+    "renderer": "OpenGLCore",
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "width": 1280,
+    "height": 720,
+    "frames": 20,
+    "medianMs": 145.9708251953125,
+    "p90Ms": 168.6923065185547,
+    "p99Ms": 177.9171600341797,
+    "screenshot": "glacier-reference.png"
+  },
+  {
+    "mode": "reference",
+    "arena": "volcano",
+    "renderer": "OpenGLCore",
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "width": 1280,
+    "height": 720,
+    "frames": 20,
+    "medianMs": 151.4178924560547,
+    "p90Ms": 161.84226989746094,
+    "p99Ms": 164.42074584960938,
+    "screenshot": "volcano-reference.png"
+  },
+  {
+    "mode": "reference",
+    "arena": "sky",
+    "renderer": "OpenGLCore",
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "width": 1280,
+    "height": 720,
+    "frames": 20,
+    "medianMs": 115.27008819580078,
+    "p90Ms": 135.90611267089844,
+    "p99Ms": 142.09088134765625,
+    "screenshot": "sky-reference.png"
+  },
+  {
+    "mode": "reference",
+    "arena": "forest",
+    "renderer": "OpenGLCore",
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "width": 1280,
+    "height": 720,
+    "frames": 20,
+    "medianMs": 283.28363037109375,
+    "p90Ms": 300.1538391113281,
+    "p99Ms": 311.6741638183594,
+    "screenshot": "forest-reference.png"
+  },
+  {
+    "mode": "reference",
+    "arena": "traps",
+    "renderer": "OpenGLCore",
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "width": 1280,
+    "height": 720,
+    "frames": 20,
+    "medianMs": 141.05746459960938,
+    "p90Ms": 157.4102783203125,
+    "p99Ms": 207.0176239013672,
+    "screenshot": "traps-reference.png"
+  }
+]

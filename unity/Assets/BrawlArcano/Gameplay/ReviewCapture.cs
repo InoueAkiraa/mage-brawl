@@ -184,8 +184,10 @@ namespace BrawlArcano.Gameplay {
             if(mode=="rituals"){yield return CaptureRituals(s,path);yield break;}
             if(mode=="elements"){yield return CaptureElements(s,path);yield break;}
             bool impactMode=mode.StartsWith("impact-",StringComparison.Ordinal);
-            bool arenaMode=mode=="overview"||mode=="destruction";
-            if(mode=="combat"||mode=="reference"||impactMode||mode=="destruction"){
+            bool composition=mode=="composition"||mode=="ground-detail";
+            if((composition||mode=="edge"||mode=="edge-glyph")&&s.ArenaId!="island"){Debug.LogError("Citadel composition review requires --arena=island");Application.Quit(6);yield break;}
+            bool arenaMode=mode=="overview"||mode=="destruction"||mode=="edge"||mode=="edge-glyph";
+            if(mode=="combat"||mode=="reference"||composition||impactMode||mode=="destruction"||mode=="edge"||mode=="edge-glyph"){
                 s.ReviewControlled=true;s.Begin(s.catalog.presets[0].spells,s.catalog.presets[0].ultimate);
                 s.cameraRig.LookAt(new Vector3(0,1.9f,0));
                 if(mode=="reference"){
@@ -199,11 +201,28 @@ namespace BrawlArcano.Gameplay {
                         s.ArenaId=="traps"?new Vector3(0,4.1f,-23.0f):new Vector3(0,s.ArenaId=="island"?4.2f:2.5f,0));
                     s.hud.gameObject.SetActive(false);
                 }
+                if(composition){
+                    var feet=mode=="composition"?new Vector3(16.9f,0,8.9f):new Vector3(11.2f,0,7.4f);
+                    if(!s.Arena.TryFloor(feet.x,feet.z,s.Clock,out var y)){Application.Quit(4);yield break;}
+                    feet.y=y+.16f;s.Local.Respawn(feet);
+                    s.cameraRig.LookAt(mode=="composition"?new Vector3(0,4.0f,0):new Vector3(2.4f,1.45f,1.8f));
+                    s.hud.gameObject.SetActive(false);
+                }
             }
             if(arenaMode){
                 s.enabled=false;s.hud.gameObject.SetActive(false);s.cameraRig.ClearActor();
                 s.cameraRig.transform.position=s.ArenaId=="island"?new Vector3(31,26,32):new Vector3(s.Arena.Spec.radius*1.16f,s.Arena.Spec.radius*1.15f,s.Arena.Spec.radius*1.2f);
                 s.cameraRig.transform.LookAt(new Vector3(0,-.5f,0));
+                if(mode=="edge"){
+                    s.cameraRig.transform.position=new Vector3(43,5.1f,22);
+                    s.cameraRig.transform.LookAt(new Vector3(25,-1.3f,10));
+                }
+                if(mode=="edge-glyph"){
+                    float a=(1+.28f)*Mathf.PI*2/20;
+                    var radial=new Vector3(Mathf.Sin(a),0,Mathf.Cos(a));
+                    s.cameraRig.transform.position=radial*43+Vector3.up*2.4f;
+                    s.cameraRig.transform.LookAt(radial*34.8f+Vector3.down*2.7f);
+                }
             }
             yield return new WaitForSecondsRealtime(3);
             var frameArg=args.FirstOrDefault(a=>a.StartsWith("--review-frames=",StringComparison.Ordinal));

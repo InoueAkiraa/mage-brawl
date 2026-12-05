@@ -12,7 +12,7 @@ def main():
  p.add_argument("--player",type=Path,default=ROOT/"unity/Builds/BrawlArcano.x86_64")
  p.add_argument("--out",type=Path,default=ROOT/"art-review/arena-review")
  p.add_argument("--arena",choices=ARENAS,action="append")
- p.add_argument("--mode",choices=("reference","overview","lobby","combat"),action="append")
+ p.add_argument("--mode",choices=("reference","overview","lobby","combat","composition","ground-detail","edge","edge-glyph","destruction"),action="append")
  p.add_argument("--frames",type=int,default=60)
  p.add_argument("--width",type=int,default=1280)
  p.add_argument("--height",type=int,default=720)
@@ -20,8 +20,12 @@ def main():
  a=p.parse_args()
  if not a.player.is_file():p.error("Build the native Unity player first, or set --player")
  out=a.out.resolve();out.mkdir(parents=True,exist_ok=True);reports=[]
- for id in a.arena or ARENAS:
-  for mode in a.mode or ["reference","overview"]:
+ modes=a.mode or ["reference","overview"]
+ restricted=any(mode in ("composition","ground-detail","edge","edge-glyph","destruction") for mode in modes)
+ arenas=a.arena or (("island",) if restricted else ARENAS)
+ if restricted and any(id!="island" for id in arenas):p.error("composition, ground-detail, edge and destruction reviews require island")
+ for id in arenas:
+  for mode in modes:
    dest=out/f"{id}-{mode}.png";report=dest.with_suffix(".json");log=dest.with_suffix(".log")
    for path in (dest,report):path.unlink(missing_ok=True)
    cmd=[str(a.player.resolve()),f"--arena={id}",f"--review={mode}",f"--review-frames={a.frames}",f"--capture={dest}","-screen-width",str(a.width),"-screen-height",str(a.height),"-screen-fullscreen","0","-logFile",str(log)]

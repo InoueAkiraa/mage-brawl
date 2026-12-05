@@ -4,6 +4,7 @@ using UnityEngine;
 namespace BrawlArcano.EditorTools {
     public sealed class ArcaneImporter:AssetPostprocessor {
         const string Prefix="Assets/BrawlArcano/Generated/";
+        public override uint GetVersion()=>2;
         bool Relevant=>assetPath.StartsWith(Prefix,System.StringComparison.Ordinal);
         void OnPreprocessTexture(){
             if(!Relevant)return;
@@ -14,7 +15,13 @@ namespace BrawlArcano.EditorTools {
                 t.textureType=assetPath.EndsWith("_normal.png")?TextureImporterType.NormalMap:TextureImporterType.Default;
                 t.sRGBTexture=!assetPath.EndsWith("_normal.png")&&!assetPath.EndsWith("_roughness.png")&&!assetPath.EndsWith("_metallicsmooth.png")&&!assetPath.EndsWith("_occlusion.png");
                 bool panorama=assetPath.Contains("/Textures/sky_");
-                t.mipmapEnabled=true;t.maxTextureSize=panorama?2048:1024;t.wrapMode=panorama?TextureWrapMode.Clamp:TextureWrapMode.Repeat;
+                t.mipmapEnabled=!panorama;t.maxTextureSize=panorama?2048:1024;t.wrapMode=TextureWrapMode.Repeat;
+                if(panorama){
+                    // Longitude is periodic; latitude must clamp at the poles.
+                    // Equirectangular mip derivatives across U=0/1 otherwise
+                    // produce a thin vertical discontinuity on the visible sky.
+                    t.wrapModeU=TextureWrapMode.Repeat;t.wrapModeV=TextureWrapMode.Clamp;
+                }
             }
             t.filterMode=FilterMode.Trilinear;t.textureCompression=TextureImporterCompression.Compressed;
         }

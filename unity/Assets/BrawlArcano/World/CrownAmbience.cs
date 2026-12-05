@@ -6,7 +6,7 @@ namespace BrawlArcano.World {
     /// <summary>Small ambient presentation for the live observatory crystal.
     /// It shares the instrument's damage-stage root; no gameplay colliders or light shadows.</summary>
     public sealed class CrownAmbience:MonoBehaviour {
-        sealed class Slot {public Renderer renderer;public int index;}
+        sealed class Slot {public Renderer renderer;public int index;public bool astral;}
         readonly List<Slot> emissive=new List<Slot>();
         MaterialPropertyBlock block;
         public static void Configure(Transform instrument,ArtCatalog art){
@@ -29,7 +29,7 @@ namespace BrawlArcano.World {
             block??=new MaterialPropertyBlock();emissive.Clear();
             foreach(var r in GetComponentsInChildren<Renderer>(true)){
                 var mats=r.sharedMaterials;
-                for(int i=0;i<mats.Length;i++)if(mats[i]&&(mats[i].name=="Crystal"||mats[i].name=="Rune"))emissive.Add(new Slot{renderer=r,index=i});
+                for(int i=0;i<mats.Length;i++)if(mats[i]&&(mats[i].name=="Crystal"||mats[i].name=="Rune"||mats[i].name=="AstralCrystal"))emissive.Add(new Slot{renderer=r,index=i,astral=mats[i].name=="AstralCrystal"});
             }
         }
         void Update(){
@@ -37,7 +37,7 @@ namespace BrawlArcano.World {
             foreach(var slot in emissive){
                 if(!slot.renderer)continue;
                 slot.renderer.GetPropertyBlock(block,slot.index);
-                block.SetColor("_EmissionColor",new Color(.13f,.72f,.92f,1)*glow);slot.renderer.SetPropertyBlock(block,slot.index);
+                block.SetColor("_EmissionColor",new Color(.13f,.72f,.92f,1)*glow*(slot.astral?.075f:1f));slot.renderer.SetPropertyBlock(block,slot.index);
             }
         }
         void OnDisable(){foreach(var slot in emissive)if(slot.renderer)slot.renderer.SetPropertyBlock(null,slot.index);}

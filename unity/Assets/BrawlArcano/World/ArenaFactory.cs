@@ -57,7 +57,7 @@ namespace BrawlArcano.World {
             }else{
                 bool forestTree=biome=="forest"&&(spec.kind=="tree"||spec.kind=="bigtree");
                 string key=forestTree?"lib_forest_tree_"+((spec.id[spec.id.Length-1]%2)+1):
-                    biome=="traps"&&spec.kind=="obelisk"?"hero_obelisk":citadel&&spec.kind=="tower"?"hero_observatory":art.Model("damage_"+spec.kind)?"damage_"+spec.kind:
+                    biome=="traps"&&spec.kind=="obelisk"?"hero_obelisk":citadel&&spec.kind=="tower"?"hero_observatory":citadel&&spec.kind=="astral_buttress"?"hero_buttress":citadel&&spec.kind=="statue"?(Mathf.Abs(spec.x)>1?"hero_guardian_astrolabe":"hero_guardian_crystal"):art.Model("damage_"+spec.kind)?"damage_"+spec.kind:
                     biome!=""&&biome!="island"&&spec.kind=="wall"?"damage_wing_wall":spec.kind;
                 if(forestTree){
                     // Root pivot is at the base of the actual trunk; retain the broader overhead crown.
@@ -68,7 +68,23 @@ namespace BrawlArcano.World {
                     Fit(art,"lib_tree_stump_02",stump.transform,new Vector3(size.x*.94f,.37f+spec.r*.18f,size.z*.94f));
                     // Hidden during the intact stage by the overlaid base; keep the natural cut after collapse.
                 }else{
-                    var model=Fit(art,key,visual.transform,size);
+                    var modelRoot=visual.transform;
+                    if(citadel&&spec.kind=="statue"){
+                        // The imported FBX front faces local -Z.
+                        // Two complementary figures turn across the diagonal
+                        // approach; the cylindrical collision remains unchanged.
+                        var facing=Child("Sculpture facing the causeway",visual.transform);
+                        Vector3 dir=Mathf.Abs(spec.x)>1?new Vector3(spec.x*.25f,0,spec.x):new Vector3(spec.z,0,spec.z*.25f);
+                        facing.transform.localRotation=Quaternion.LookRotation(-dir);modelRoot=facing.transform;
+                    }
+                    var model=Fit(art,key,modelRoot,size);
+                    if(citadel&&spec.kind=="crystal"){
+                        foreach(var r in model.GetComponentsInChildren<Renderer>(true)){
+                            var mats=r.sharedMaterials;
+                            for(int i=0;i<mats.Length;i++)if(mats[i]&&mats[i].name=="Crystal")mats[i]=art.Material("AstralCrystal");
+                            r.sharedMaterials=mats;
+                        }
+                    }
                     if(biome!=""&&biome!="island"&&spec.kind!="crystal"){
                         foreach(var r in model.GetComponentsInChildren<Renderer>(true)){
                             var mats=r.sharedMaterials;
@@ -139,7 +155,7 @@ namespace BrawlArcano.World {
                 var placed=s;
                 if(spec.id=="island"){
                     placed=JsonUtility.FromJson<StructureSpec>(JsonUtility.ToJson(s));
-                    placed.y+=(s.kind=="tower"?CitadelTerrace.Top:CitadelTerrain.Height(s.x,s.z))-.04f;
+                    placed.y+=(s.kind=="tower"?CitadelTerrace.Top:s.kind=="astral_buttress"?CitadelTerrace.Base+CitadelTerrace.Step*2:CitadelTerrain.Height(s.x,s.z))-.04f;
                 }
                 if(forest||sky||glacier||volcano||traps){
                     placed=JsonUtility.FromJson<StructureSpec>(JsonUtility.ToJson(s));
@@ -184,7 +200,6 @@ namespace BrawlArcano.World {
                 var seal=Child("Arcane spawn seal",parent);seal.transform.localPosition=new Vector3(spawn.x,CitadelTerrain.Height(spawn.x,spawn.z)+.09f,spawn.z);
                 art.InstantiateModel("spawn_marker",seal.transform);
             }
-            var rng=new System.Random(867);
             for(int i=0;i<24;i++){
                 float a=i*Mathf.PI*2/24;
                 var p=Child("Rim marker "+i,parent);p.transform.localPosition=new Vector3(Mathf.Sin(a)*31.8f,CitadelTerrain.Height(Mathf.Sin(a)*31.8f,Mathf.Cos(a)*31.8f),Mathf.Cos(a)*31.8f);p.transform.localRotation=Quaternion.Euler(0,a*Mathf.Rad2Deg,0);
@@ -192,13 +207,7 @@ namespace BrawlArcano.World {
                 foreach(var t in terrain)if(t.Contains(p.transform.position.x,p.transform.position.z)){p.transform.SetParent(t.surface.transform,true);break;}
 
             }
-            for(int i=0;i<12;i++){
-                float a=i*Mathf.PI*2/12+.16f;float rad=55+(float)rng.NextDouble()*38;
-                var p=Child("Far island "+i,parent);p.transform.localPosition=new Vector3(Mathf.Cos(a)*rad,-15+(float)rng.NextDouble()*18,Mathf.Sin(a)*rad);
-                float s=6+(float)rng.NextDouble()*7;
-                var g=Fit(art,i%3==0?"sky_ruin":"sky_rock",p.transform,new Vector3(s,s*.85f,s));
-                foreach(var r in g.GetComponentsInChildren<Renderer>())r.shadowCastingMode=ShadowCastingMode.Off;
-            }
+
         }
     }
 }

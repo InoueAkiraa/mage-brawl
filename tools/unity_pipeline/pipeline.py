@@ -123,6 +123,14 @@ def prepare():
                 "origin":"Original concept-led hero architecture; Blender geometry",
                 "concept_sha256":sha(ROOT/"docs/reference/citadel-construction-sheet.png"),
                 **{k:v for k,v in row.items() if k!="output"}})
+        monuments=ROOT/"tools/unity_pipeline/citadel_monuments.py"
+        checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",monuments,"--",stage/"Models",REVIEW/"citadel-monuments.json"],stdout=(REVIEW/"citadel-monuments.log").open("w"),stderr=subprocess.STDOUT)
+        for row in read(REVIEW/"citadel-monuments.json"):
+            dst="Models/"+row["output"]
+            records.append({"source":monuments.relative_to(ROOT).as_posix(),"source_sha256":sha(monuments),
+                "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project",
+                "origin":"Original staged Citadel monuments and distant island geometry; Blender",
+                "concept_sha256":sha(ROOT/"docs/reference/citadel-concept.png"),**{k:v for k,v in row.items() if k!="output"}})
         extremes=ROOT/"tools/unity_pipeline/extreme_hero_models.py"
         checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",extremes,"--",stage/"Models",REVIEW/"extreme-heroes.json"],stdout=(REVIEW/"extreme-heroes.log").open("w"),stderr=subprocess.STDOUT)
         for row in read(REVIEW/"extreme-heroes.json"):

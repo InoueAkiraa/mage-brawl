@@ -1,0 +1,96 @@
+{
+  "native": true,
+  "review_modes": [
+    {
+      "mode": "reference",
+      "arena": "island",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 20,
+      "medianMs": 223.29396057128906,
+      "p90Ms": 256.2203369140625,
+      "p99Ms": 356.229248046875,
+      "screenshot": "citadel-monument-reference.webp"
+    },
+    {
+      "mode": "composition",
+      "arena": "island",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 20,
+      "medianMs": 263.0879821777344,
+      "p90Ms": 383.7430725097656,
+      "p99Ms": 479.0234069824219,
+      "screenshot": "citadel-monument-composition.webp"
+    },
+    {
+      "mode": "ground-detail",
+      "arena": "island",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 20,
+      "medianMs": 243.85678100585938,
+      "p90Ms": 264.4288635253906,
+      "p99Ms": 287.1363830566406,
+      "screenshot": "citadel-monument-ground-detail.webp"
+    },
+    {
+      "mode": "edge",
+      "arena": "island",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 20,
+      "medianMs": 213.0296173095703,
+      "p90Ms": 267.64892578125,
+      "p99Ms": 275.0891418457031,
+      "screenshot": "citadel-monument-edge.webp"
+    },
+    {
+      "mode": "edge-glyph",
+      "arena": "island",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 20,
+      "medianMs": 209.3917694091797,
+      "p90Ms": 219.806884765625,
+      "p99Ms": 267.7960205078125,
+      "screenshot": "citadel-monument-edge-glyph.webp"
+    },
+    {
+      "mode": "overview",
+      "arena": "island",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 20,
+      "medianMs": 199.12265014648438,
+      "p90Ms": 214.20941162109375,
+      "p99Ms": 216.8856201171875,
+      "screenshot": "citadel-monument-overview.webp"
+    },
+    {
+      "mode": "destruction",
+      "arena": "island",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 20,
+      "medianMs": 205.008544921875,
+      "p90Ms": 224.1115264892578,
+      "p99Ms": 231.09466552734375,
+      "screenshot": "citadel-monument-destruction.webp"
+    }
+  ]
+}

@@ -42,27 +42,33 @@ def make(out,key,stone,normal,seed,target,veins,detail):
     original=load(ORIG/"sandstone_albedo.png");slate=load(ORIG/"slate_albedo.png")
     scan=load(LIB/(stone+"_albedo.png"))
     # Preserve author-painted macro color + photogrammetric mineral breakup.
-    source=original*.29+slate*.24+scan*.47
+    source=original*.23+slate*.18+scan*.59
     lum=luma(source);noise=fine_noise(seed,6)*.65+fine_noise(seed+1,21)*.35
-    grain=fine_noise(seed+7,140);grain=(grain-.5)*7
-    fissure=cracks(seed+13,veins,2)
-    color=(lum-lum.mean())*detail+(noise-.5)*24+grain-fissure*54
+    grain=fine_noise(seed+7,140);grain=(grain-.5)*12
+    fissure=cracks(seed+13,veins,3 if key=="hero_paving" else 2)
+    color=(lum-lum.mean())*detail+(noise-.5)*32+grain-fissure*70
     # A little warmer in the high spots and cooler towards the crevices.
     rgb=np.asarray(target,dtype=np.float32)[None,None,:]+color[:,:,None]*np.array([1.02,.92,.87])[None,None,:]
-    rgb+=((noise-.5)*10)[:,:,None]*np.array([.5,.05,-.65])[None,None,:]
+    rgb+=((noise-.5)*14)[:,:,None]*np.array([.55,.08,-.65])[None,None,:]
+    # Sparse pigment deposits, restrained warm green/grey rather than a
+    # uniform photo scan. Detail remains tileable and derives from the
+    # existing CC0 and original input maps.
+    mottling=np.maximum(0,fine_noise(seed+23,30)-.50)
+    mineral=mottling*fine_noise(seed+25,9)*25
+    rgb-=mineral[:,:,None]*np.array([.95,.56,1.12])[None,None,:]
     Image.fromarray(np.uint8(np.clip(rgb,0,255)),"RGB").save(out/(key+"_albedo.png"),optimize=True)
     norm=load(LIB/(normal+"_normal.png"))/127.5-1
     # Blend fine fissure relief and large scan normal; normalized tangent vectors.
-    h=-fissure*.12+(noise-.5)*.026
+    h=-fissure*.18+(noise-.5)*.038
     dx=np.roll(h,-1,axis=1)-np.roll(h,1,axis=1);dy=np.roll(h,-1,axis=0)-np.roll(h,1,axis=0)
-    v=np.zeros_like(norm);v[:,:,0]=norm[:,:,0]*.65-dx*4;v[:,:,1]=norm[:,:,1]*.65+dy*4;v[:,:,2]=np.maximum(.2,norm[:,:,2])
+    v=np.zeros_like(norm);v[:,:,0]=norm[:,:,0]*.88-dx*5;v[:,:,1]=norm[:,:,1]*.88+dy*5;v[:,:,2]=np.maximum(.2,norm[:,:,2])
     v/=np.maximum(np.linalg.norm(v,axis=2,keepdims=True),.01)
     Image.fromarray(np.uint8(np.clip((v+1)*127.5,0,255)),"RGB").save(out/(key+"_normal.png"),optimize=True)
     sm=np.clip((.19+noise*.12-fissure*.09)*255,10,97).astype(np.uint8)
     zeros=np.zeros_like(sm);Image.fromarray(np.stack((zeros,zeros,zeros,sm),axis=2),"RGBA").save(out/(key+"_metallicsmooth.png"),optimize=True)
 def main(out):
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
-    make(out,"hero_paving","library_rocksurface","library_rocksurface",765,[161,140,142],8,.78)
-    make(out,"hero_ashlar","library_masonry","library_rocksurface",945,[166,149,143],4,.65)
+    make(out,"hero_paving","library_rocksurface","library_rocksurface",765,[163,146,148],11,1.28)
+    make(out,"hero_ashlar","library_masonry","library_rocksurface",945,[174,154,136],5,1.17)
     print("HERO MATERIALS PASS: 6 seamless 1024px maps")
 if __name__=="__main__": main(sys.argv[1])

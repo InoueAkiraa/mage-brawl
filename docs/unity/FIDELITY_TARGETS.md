@@ -17,7 +17,7 @@
 
 | Arena | Elementos da referência indispensáveis | Estado |
 |---|---|---|
-| Cidadela | Observatório astronômico com fachada monumental dourada, coroa com cristal turquesa, estátuas e arcadas; piso de pedra roxa/âmbar, juntas naturais, inlay astral, degradação real, escarpas e raízes, pôr do sol. | Iterações reais de terreno, kitbash e hero; refinar estatuária, vegetação/grandes patamares, escala da arquitetura e silhueta. |
+| Cidadela | Observatório astronômico com fachada monumental dourada, coroa com cristal turquesa, estátuas e arcadas; piso de pedra roxa/âmbar, juntas naturais, inlay astral, degradação real, escarpas e raízes, pôr do sol. | Quarta passagem: composição central alargada com contrafortes físicos, dois guardiões esculpidos, cristal e cajado próprios, PBR e juntas melhorados, estratos e fundo monumental. Continuar vegetação/detalhe e aceite em jogo humano. |
 | Geleira Partida | Montanhas nevadas, gelo estratificado, fendas reais entre plataformas, arcos partidos com cristal azul, neve sobre pedra e luz fria solar. | Primeira passagem real: placas setorizadas, fendas, montanhas, portais partidos e gelo estratificado. Refinar detalhe das escarpas e realismo de neve. |
 | Templo Vulcânico | Rocha basáltica irregular, falhas incandescentes e lava, templo/portal monumental em bronze escuro, tochas/brasas, montanhas e cinzas. | Primeira passagem real: basalto setorizado, lava recortada e funcional, portal, braziers, caldeira e monte ativo. Refinar narrativa das ruínas e magma. |
 | Ruínas no Céu | Plataformas antigas separadas, rampas/escadas onde a física permite, pontes móveis, pilares e arcos em terraço solar, gramíneas, nuvens embaixo. | Primeira passagem real com plataformas móveis setorizadas, arcos sustentados e fundações; continuar ornamentos, nuvens, material e escala. |
@@ -49,3 +49,10 @@ A releitura da comparação das seis arenas deixou claras as diferenças que um 
 - **Santuário:** mono-violeta e silhueta de fachada rasa. Precisam aparecer grandes molduras de cantaria, chama âmbar, gradação de penumbra e piso com canaletas/símbolos que orientem as armadilhas. Não adicionar espinhos que pareçam perigosos mas não funcionem; se forem introduzidos futuramente devem ter aviso, dano e integração canônica explícitos.
 
 **Ordem de fechamento:** silhueta e escala do ponto focal → materiais do solo/escala de juntas → profundidade atmosférica → enquadramento de combate com magias → capturas e teste de dano. A mesma comparação deve documentar cada correção e qualquer compromisso de jogabilidade. A imagem conceitual é pintura; a arte final precisa traduzir suas formas, materiais, composição e clima em geometria/materiais de verdade.
+
+
+## Atualização — quarta passagem da Cidadela
+
+A [produção monumental](CITADEL_MONUMENTS.md) corrige as principais lacunas da Cidadela identificadas na revisão: o marco deixa de ser uma torre isolada; quatro contrafortes novos têm collider e dano; dois guardiões autorais substituem os quatro modelos anteriores sem mudar suas posições/HP; o cajado de primeira pessoa tem cristal físico; a superfície recebe novos pigmentos e juntas; a escarpa e as ilhas distantes ganham geometria cerrada e arquitetura contextual. Os 37 objetos canônicos, os spawns, os dados Godot e o servidor foram preservados. Os 16 objetos adicionais formam a expansão local Unity (12 periféricos anteriores e quatro centrais novos).
+
+[Concept, antes e depois da Cidadela](media/citadel-monument-comparison.webp) · [Revisão atual real das seis arenas com o novo cajado](media/six-arena-current-comparison.webp). Nenhum mapa foi considerado final: o próximo maior ganho está na geologia e neve da Geleira, no templo e magma do Vulcão, no contraste do Santuário, no volume da Floresta e na profundidade das Ruínas do Céu.

@@ -14,7 +14,7 @@ public sealed class CoreContracts {
         var citadel=c.Arena("island").prefab.GetComponent<ArenaRuntime>();
         Assert.That(citadel.structures.Count(st=>st.spec.id.StartsWith("s")),Is.EqualTo(37),"Keep the canonical cover set");
         Assert.That(citadel.structures.Count(st=>st.spec.id.StartsWith("observatory_")),Is.EqualTo(12),"Unity-specific architectural expansion");
-        Assert.That(citadel.structures.Length,Is.EqualTo(49));
+        Assert.That(citadel.structures.Length,Is.EqualTo(53));
         Assert.That(citadel.terrain.Length,Is.GreaterThan(100));
         Assert.That(citadel.terraces.Length,Is.EqualTo(4));
         Assert.That(citadel.libraryPlacements,Is.GreaterThan(100));
@@ -22,10 +22,35 @@ public sealed class CoreContracts {
         Assert.That(art.models.Count(m=>m.key.StartsWith("lib_")),Is.EqualTo(88));
         Assert.That(art.Model("hero_observatory"),Is.Not.Null);
         Assert.That(art.Model("hero_orrery"),Is.Not.Null);
+        Assert.That(art.Model("hero_buttress"),Is.Not.Null);
+        Assert.That(art.Model("hero_guardian_astrolabe"),Is.Not.Null);
+        Assert.That(art.Model("hero_guardian_crystal"),Is.Not.Null);
+        Assert.That(art.Model("hero_staff_fp"),Is.Not.Null);
+        Assert.That(art.Model("citadel_cliff_strata"),Is.Not.Null);
+        Assert.That(art.Model("citadel_cliff_glyph"),Is.Not.Null);
+        var strata=citadel.GetComponentsInChildren<Transform>(true).Where(x=>x.name.StartsWith("Geology · citadel_cliff_")).ToArray();
+        Assert.That(strata.Length,Is.EqualTo(20));
+        foreach(var stratum in strata){
+            Assert.That(stratum.GetComponentInParent<TerrainTile>(true),Is.Not.Null,stratum.name+" must follow a physical sector");
+            Assert.That(stratum.GetComponentsInChildren<Collider>(true).Length,Is.Zero,stratum.name+" is visual only");
+        }
+        Assert.That(art.Material("AstralCrystal").shader.name,Is.EqualTo("BrawlArcano/AstralGem"));
+        Assert.That(art.skyPanorama.wrapModeU,Is.EqualTo(TextureWrapMode.Repeat));
+        Assert.That(art.skyPanorama.wrapModeV,Is.EqualTo(TextureWrapMode.Clamp));
+        Assert.That(art.skyPanorama.mipmapCount,Is.EqualTo(1));
+        Assert.That(citadel.structures.Count(st=>st.spec.id.StartsWith("citadel_buttress_")),Is.EqualTo(4));
+        var distant=citadel.GetComponentsInChildren<Transform>(true).Where(x=>x.name.StartsWith("Distant monumental island")).ToArray();
+        Assert.That(distant.Length,Is.EqualTo(10));
+        foreach(var island in distant){
+            Assert.That(island.GetComponentsInChildren<Collider>(true).Length,Is.Zero);
+            Assert.That(new Vector2(island.position.x,island.position.z).magnitude,Is.GreaterThan(55));
+        }
+        Assert.That(citadel.terrain.Sum(t=>(long)t.stages[0].GetIndexCount(10)),Is.GreaterThan(150),"Actual clustered grass geometry");
+
         var hero=citadel.structures.First(s=>s.spec.kind=="tower");
         Assert.That(hero.instrument.GetComponent<CrownAmbience>(),Is.Not.Null);
         Assert.That(hero.HasStages,Is.True);
-        Assert.That(citadel.terrain.Count(t=>t.stages[0].subMeshCount==7&&t.stages[0].GetIndexCount(5)>0),Is.GreaterThanOrEqualTo(4),"Brass inlays are actual sector geometry");
+        Assert.That(citadel.terrain.Count(t=>t.stages[0].subMeshCount==11&&t.stages[0].GetIndexCount(5)>0),Is.GreaterThanOrEqualTo(4),"Brass inlays are actual sector geometry");
         foreach(var obj in citadel.GetComponentsInChildren<Transform>(true).Where(t=>t.name.StartsWith("Library · ")))
             Assert.That(obj.GetComponentsInChildren<Collider>(true).Length,Is.EqualTo(0),"Dressing must not hide collision");
         Assert.That(citadel.terrain.Count(t=>t.reinforced),Is.GreaterThanOrEqualTo(16));

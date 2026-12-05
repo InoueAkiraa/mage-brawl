@@ -16,7 +16,7 @@ def main(model,output,texture_dir=None):
     # Reconnect named, shared source PBR maps for review in Blender.
     mapping={"Sandstone":"sandstone","StoneLight":"sandstone","StoneDark":"sandstone","Slate":"slate",
              "Bronze":"bronze","Patina":"bronze","Wood":"wood","Leather":"wood","TeamCloth":"robe","TeamTrim":"robe",
-             "CitadelAshlar":"hero_ashlar","CitadelTrim":"hero_ashlar","CitadelRecess":"hero_ashlar","Cloth":"cloth","Basalt":"slate","Bark":"wood","Moss":"moss","Leaf":"moss","LeafDark":"moss"}
+             "CitadelAshlar":"hero_ashlar","CitadelTrim":"hero_ashlar","CitadelRecess":"hero_ashlar","ObservatoryPanel":"bronze","LibraryRockSurface":"library_rocksurface","Cloth":"cloth","Basalt":"slate","Bark":"wood","Moss":"moss","Leaf":"moss","LeafDark":"moss"}
     for mat in bpy.data.materials:
         folder=Path(texture_dir) if texture_dir else None
         key=mapping.get(mat.name)

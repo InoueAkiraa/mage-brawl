@@ -21,6 +21,7 @@ namespace BrawlArcano.World {
             density=theme.fogDensity>0?theme.fogDensity:(island?.008f:.0055f);
             bool forest=arena.id=="forest",day=arena.id=="sky",glacier=arena.id=="glacier",traps=arena.id=="traps",volcano=arena.id=="volcano";
             Texture2D panorama=island?art.skyPanorama:forest?art.skyForest:day||glacier?art.skyDay:traps?art.skySanctuary:volcano?art.skyVolcano:null;
+            if(island){fog=new Color(.52f,.43f,.59f);ambient=new Color(.61f,.52f,.64f);sunIntensity=2.05f;density=.0067f;}
             if(forest){fog=new Color(.21f,.34f,.265f);ambient=new Color(.50f,.56f,.43f);sunColor=new Color(1f,.93f,.73f);sunIntensity=2.35f;density=.0125f;}
             if(day){fog=new Color(.57f,.69f,.86f);ambient=new Color(.63f,.72f,.84f);sunColor=new Color(1f,.98f,.91f);sunIntensity=2.3f;density=.0036f;}
             if(glacier){ambient=new Color(.48f,.65f,.80f);sunColor=new Color(.92f,.96f,1f);sunIntensity=2.05f;density=.007f;}
@@ -42,9 +43,9 @@ namespace BrawlArcano.World {
                 var go=new GameObject("Atmospheric bounce");go.transform.SetParent(transform,false);
                 fill=go.AddComponent<Light>();fill.type=LightType.Directional;fill.shadows=LightShadows.None;
             }
-            fill.transform.rotation=Quaternion.Euler(56,forest||volcano||traps?-45:146,0);
-            fill.color=island?new Color(.72f,.79f,1f):forest?new Color(.67f,.90f,.74f):volcano?new Color(.72f,.66f,.82f):traps?new Color(.89f,.71f,.60f):Color.Lerp(fog,Color.white,.6f);
-            fill.intensity=island?.64f:forest?.75f:day?.78f:volcano?.90f:traps?.80f:.56f;
+            fill.transform.rotation=island?Quaternion.Euler(30,219,0):Quaternion.Euler(56,forest||volcano||traps?-45:146,0);
+            fill.color=island?new Color(.98f,.83f,.72f):forest?new Color(.67f,.90f,.74f):volcano?new Color(.72f,.66f,.82f):traps?new Color(.89f,.71f,.60f):Color.Lerp(fog,Color.white,.6f);
+            fill.intensity=island?1.28f:forest?.75f:day?.78f:volcano?.90f:traps?.80f:.56f;
             SetAmbient(arena.id);
         }
         void SetAmbient(string id){

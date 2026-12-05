@@ -20,6 +20,17 @@ namespace BrawlArcano.World {
                     });
                 }
             }
+            // Local Unity-only centre: four engaged, destructible buttresses
+            // enlarge the observatory silhouette. These stay on the already
+            // reinforced pedestal, preserve every canonical cover/spawn and
+            // leave a continuous outer circuit and four radial approaches.
+            for(int direction=0;direction<4;direction++){
+                float a=direction*Mathf.PI*.5f,r=4.29f;
+                pieces.Add(new StructureSpec{
+                    id=$"citadel_buttress_{direction}",kind="astral_buttress",shape="box",
+                    x=Mathf.Sin(a)*r,z=Mathf.Cos(a)*r,ry=a,w=2.62f,d=2.04f,h=7.05f,hp=185
+                });
+            }
             spec.structures=pieces.ToArray();
         }
     }

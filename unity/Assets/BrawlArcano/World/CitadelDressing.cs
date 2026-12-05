@@ -54,6 +54,16 @@ namespace BrawlArcano.World {
                     q.transform.SetParent(baseRoot,true);
                 }
             }
+            if(s.kind=="statue"||s.kind=="column"||s.kind=="astral_buttress"){
+                for(int sign=-1;sign<=1;sign+=2){
+                    var weed=Place("moss_cluster",root,new Vector3(sign*w*.41f,-.035f,d*.40f),new Vector3(.65f,.28f,.52f),Random(0,360),true);
+                    weed.transform.SetParent(baseRoot,true);
+                    if(s.kind!="astral_buttress"){
+                        var chips=Place("rubble_cluster",root,new Vector3(sign*w*.48f,-.015f,-d*.42f),new Vector3(.72f,.18f,.65f),Random(0,360),true);
+                        chips.transform.SetParent(baseRoot,true);
+                    }
+                }
+            }
             if(s.kind=="observatory_gate"){
                 for(int sign=-1;sign<=1;sign+=2){
                     var banner=Place(sign<0?"lib_kay_banner_patternA_blue":"lib_kay_banner_patternC_blue",root,new Vector3(sign*1.92f,2.28f,-d*.5f-.04f),new Vector3(.92f,1.75f,.18f),0,true);
@@ -68,11 +78,11 @@ namespace BrawlArcano.World {
                 // The hero mesh includes carved pilasters and real bronze lantern
                 // cages. No duplicate imported ornaments covering its silhouette.
                 // Two shadowless warm accents illuminate the nearest portal faces.
-                for(int i=0;i<2;i++){
-                    float a=(i==0?Mathf.PI*.25f:Mathf.PI*1.25f);
+                for(int i=0;i<4;i++){
+                    float a=Mathf.PI*.25f+i*Mathf.PI*.5f;
                     var g=new GameObject("Observatory lantern bounce");g.transform.SetParent(root,false);
                     g.transform.localPosition=new Vector3(Mathf.Sin(a)*3.45f,3.65f,Mathf.Cos(a)*3.45f);
-                    var l=g.AddComponent<Light>();l.type=LightType.Point;l.color=new Color(1f,.59f,.23f);l.range=4.1f;l.intensity=2.05f;l.shadows=LightShadows.None;
+                    var l=g.AddComponent<Light>();l.type=LightType.Point;l.color=new Color(1f,.59f,.23f);l.range=5.0f;l.intensity=2.35f;l.shadows=LightShadows.None;
                     g.transform.SetParent(cover.middle?cover.middle:root,true);
                 }
             }else if(s.kind=="shrine"||s.kind=="reliquary"){
@@ -101,13 +111,12 @@ namespace BrawlArcano.World {
                 float r=35.15f;var p=radial*r;p.y=Floor(radial.x*32.0f,radial.z*32.0f);
                 var owner=Sector(radial.x*32.3f,radial.z*32.3f);
                 float wallHeight=i%5==2?4.0f:Random(7.0f,9.5f);
-                // Scan faces are open shells, not solid islands. A closed original
-                // rock volume joins every outcrop to the skirt of the existing sector.
-                // This eliminates isolated floating "cards" visible from the overview.
-                var body=p-radial*1.25f;body.y=p.y-Random(8.0f,10.2f);
-                Place("sky_rock",owner,body,new Vector3(Random(9.1f,10.5f),p.y-body.y-.48f,6.25f),deg+Random(-8,8));
-                var cliff=p+radial*1.8f;cliff.y=p.y-7.1f;
-                Place("lib_rock_face_02",owner,cliff,new Vector3(7.3f,6.55f,1.7f),deg+Random(-7,7));
+                // Closed geological volumes with sediment courses, attached
+                // roots and occasional luminous cliff inscriptions. Replace
+                // the previous open scan shells and disconnected cones.
+                var body=p-radial*.70f;body.y=p.y-Random(8.4f,10.0f);
+                Place(i%4==1?"citadel_cliff_glyph":"citadel_cliff_strata",owner,body,
+                    new Vector3(Random(9.25f,10.65f),p.y-body.y-1.03f,6.1f),deg+180+Random(-4,4));
                 var ledge=p-radial*.60f;ledge.y=p.y-2.0f;
                 Place("lib_kay_floor_foundation_front_and_sides",owner,ledge,new Vector3(8.7f,1.15f,3.4f),deg);
                 var arch=p;arch.y=p.y-.85f;
@@ -120,27 +129,22 @@ namespace BrawlArcano.World {
                     hanging+=tangential*2.8f;
                     Place("lib_kay_banner_thin_blue",owner,hanging,new Vector3(.90f,2.75f,.18f),deg+180);
                 }
-                // Hanging weathered roots follow the underside of the stone escarpment.
-                if(i%2==0){
-                    var root=p+radial*.16f;root.y=p.y-3.8f;
-                    Place(Pick("lib_root_cluster_02_",8),owner,root,new Vector3(2.1f,3.7f,.95f),deg+10);
-                }
                 if(i%4==0){
                     var fern=p-radial*1.7f;fern.y=Floor(fern.x,fern.z)-.05f;
                     Place(Pick("lib_fern_02_",4),Sector(fern.x,fern.z),fern,new Vector3(.75f,.63f,.75f),deg);
                 }
             }
-            // Secondary islands: distant ruin silhouettes add architectural context,
-            // richness without new collision and without relying on one duplicate disc.
-            for(int i=0;i<5;i++){
-                float a=(i*1.27f+.35f),r=56+i*6;
-                var p=new Vector3(Mathf.Sin(a)*r,-8+i%3*3,Mathf.Cos(a)*r);
-                Place("sky_rock",backdrop,p-Vector3.up*12,new Vector3(10.5f,12,9),a*Mathf.Rad2Deg);
-                var face=p+new Vector3(Mathf.Sin(a)*4, -9.6f,Mathf.Cos(a)*4);
-                Place("lib_rock_face_02",backdrop,face,new Vector3(8.1f,9.2f,1.55f),a*Mathf.Rad2Deg);
-                if(i%2==0)Vault(backdrop,p,a*Mathf.Rad2Deg+25,7.5f,6.35f);
-                else Place("lib_kay_wall_cracked",backdrop,p,new Vector3(6.5f,6.2f,1.6f),a*Mathf.Rad2Deg+25);
-                Place("lib_kay_pillar_decorated",backdrop,p+new Vector3(2.1f,0,1.2f),new Vector3(1.5f,7.0f,1.4f),a*Mathf.Rad2Deg);
+            // Distant monumental silhouettes at deliberate levels above and
+            // below the horizon, not the previous repetition of empty cones.
+            // Their nearest extent is well beyond the playable arena.
+            for(int i=0;i<10;i++){
+                float a=(i+.18f)*Mathf.PI*2/10+.22f;
+                float r=i%3==0?66:i%3==1?89:114;
+                float h=i%3==0?17:i%3==1?24:30;
+                float top=i%4==0?13.5f:i%4==1?3.8f:i%4==2?-1.8f:20.5f;
+                var p=new Vector3(Mathf.Sin(a)*r,top-h*.45f,Mathf.Cos(a)*r);
+                var g=Place("citadel_far_monument_"+(1+i%3),backdrop,p,new Vector3(h*.88f,h,h*.74f),a*Mathf.Rad2Deg+21);
+                g.name="Distant monumental island • no gameplay collision "+i;
             }
         }
     }

@@ -9,8 +9,8 @@ namespace BrawlArcano.Player {
             if(staff)Destroy(staff.gameObject);
             actor=a;view=GetComponent<Camera>();view.fieldOfView=78;view.nearClipPlane=.07f;view.farClipPlane=400;
             var g=new GameObject("First person staff mount");g.transform.SetParent(transform,false);
-            art.InstantiateModel("familiar_staff_fp",g.transform);staff=g.transform;
-            staffRest=new Vector3(.40f,-.47f,.75f);staff.localPosition=staffRest;staff.localRotation=Quaternion.Euler(12,-10,-16);
+            art.InstantiateModel("hero_staff_fp",g.transform);staff=g.transform;
+            staffRest=new Vector3(.43f,-.49f,.75f);staff.localPosition=staffRest;staff.localRotation=Quaternion.Euler(12,-10,-16);
             staff.localScale=Vector3.one*.65f;ResetLook();
         }
         public void ClearActor(){actor=null;if(staff){Destroy(staff.gameObject);staff=null;}}

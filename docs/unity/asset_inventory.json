@@ -2424,7 +2424,7 @@
     },
     {
       "source": "tools/unity_pipeline/hero_observatory.py",
-      "source_sha256": "6ddb3f95f8632de1c0f4b8b18ad4ef1a92d50f950e5e4452f5edd444ad8131ca",
+      "source_sha256": "f87761aaa3a4cfde569fa12f0d12dfec9ee2fe36a2c175f2caa7d3324d39a9b8",
       "output": "Models/hero_observatory.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original concept-led hero architecture; Blender geometry",
@@ -2435,18 +2435,20 @@
         "DamageMiddle",
         "DamageTop"
       ],
-      "triangles": 29332,
+      "triangles": 30932,
       "uv": true,
       "normals_finite": true,
       "degenerate_triangles": 0,
       "materials": [
         "Amber",
+        "AstralCrystal",
         "Bronze",
         "CitadelAshlar",
         "CitadelRecess",
         "CitadelTrim",
         "DarkTeal",
         "Iron",
+        "ObservatoryPanel",
         "Patina",
         "Rune"
       ],
@@ -2454,7 +2456,7 @@
     },
     {
       "source": "tools/unity_pipeline/hero_observatory.py",
-      "source_sha256": "6ddb3f95f8632de1c0f4b8b18ad4ef1a92d50f950e5e4452f5edd444ad8131ca",
+      "source_sha256": "f87761aaa3a4cfde569fa12f0d12dfec9ee2fe36a2c175f2caa7d3324d39a9b8",
       "output": "Models/hero_orrery.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original concept-led hero architecture; Blender geometry",
@@ -2462,14 +2464,252 @@
       "groups": [
         "AstralCrown"
       ],
-      "triangles": 2476,
+      "triangles": 7012,
       "uv": true,
       "normals_finite": true,
       "degenerate_triangles": 0,
       "materials": [
+        "AstralCrystal",
         "Bronze",
-        "Crystal",
         "Patina"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/citadel_monuments.py",
+      "source_sha256": "55513e8eedfb0f69f5bf86622b746b5f128d6e14dbb7606888a0504626572e87",
+      "output": "Models/hero_buttress.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original staged Citadel monuments and distant island geometry; Blender",
+      "concept_sha256": "4e31c4f0ea11e812dd56469f556b7eed13a7221470335909ef1143bb71ed2a9b",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "triangles": 14260,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "AstralCrystal",
+        "Bronze",
+        "CitadelAshlar",
+        "CitadelRecess",
+        "CitadelTrim",
+        "ObservatoryPanel",
+        "Patina",
+        "Rune",
+        "Sandstone",
+        "StoneLight"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/citadel_monuments.py",
+      "source_sha256": "55513e8eedfb0f69f5bf86622b746b5f128d6e14dbb7606888a0504626572e87",
+      "output": "Models/hero_guardian_astrolabe.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original staged Citadel monuments and distant island geometry; Blender",
+      "concept_sha256": "4e31c4f0ea11e812dd56469f556b7eed13a7221470335909ef1143bb71ed2a9b",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "triangles": 12626,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "AstralCrystal",
+        "Bronze",
+        "CitadelAshlar",
+        "CitadelRecess",
+        "CitadelTrim",
+        "Patina",
+        "Rune"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/citadel_monuments.py",
+      "source_sha256": "55513e8eedfb0f69f5bf86622b746b5f128d6e14dbb7606888a0504626572e87",
+      "output": "Models/hero_guardian_crystal.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original staged Citadel monuments and distant island geometry; Blender",
+      "concept_sha256": "4e31c4f0ea11e812dd56469f556b7eed13a7221470335909ef1143bb71ed2a9b",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "triangles": 11898,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "AstralCrystal",
+        "Bronze",
+        "CitadelAshlar",
+        "CitadelRecess",
+        "CitadelTrim",
+        "Patina",
+        "Rune"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/citadel_monuments.py",
+      "source_sha256": "55513e8eedfb0f69f5bf86622b746b5f128d6e14dbb7606888a0504626572e87",
+      "output": "Models/hero_staff_fp.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original staged Citadel monuments and distant island geometry; Blender",
+      "concept_sha256": "4e31c4f0ea11e812dd56469f556b7eed13a7221470335909ef1143bb71ed2a9b",
+      "groups": [
+        "Sceptre and hand"
+      ],
+      "triangles": 6702,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "AstralCrystal",
+        "Bronze",
+        "Cloth",
+        "FamiliarIvory",
+        "FamiliarSkin",
+        "FamiliarSkinLight",
+        "Leather",
+        "Patina",
+        "TeamCloth",
+        "TeamTrim",
+        "Wood"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/citadel_monuments.py",
+      "source_sha256": "55513e8eedfb0f69f5bf86622b746b5f128d6e14dbb7606888a0504626572e87",
+      "output": "Models/citadel_cliff_strata.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original staged Citadel monuments and distant island geometry; Blender",
+      "concept_sha256": "4e31c4f0ea11e812dd56469f556b7eed13a7221470335909ef1143bb71ed2a9b",
+      "groups": [
+        "Rock foundation and roots"
+      ],
+      "triangles": 2084,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "CitadelAshlar",
+        "CitadelRecess",
+        "LibraryRockSurface",
+        "Wood"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/citadel_monuments.py",
+      "source_sha256": "55513e8eedfb0f69f5bf86622b746b5f128d6e14dbb7606888a0504626572e87",
+      "output": "Models/citadel_cliff_glyph.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original staged Citadel monuments and distant island geometry; Blender",
+      "concept_sha256": "4e31c4f0ea11e812dd56469f556b7eed13a7221470335909ef1143bb71ed2a9b",
+      "groups": [
+        "Rock foundation and roots"
+      ],
+      "triangles": 2232,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "CitadelAshlar",
+        "CitadelInlayRune",
+        "CitadelRecess",
+        "LibraryRockSurface",
+        "Wood"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/citadel_monuments.py",
+      "source_sha256": "55513e8eedfb0f69f5bf86622b746b5f128d6e14dbb7606888a0504626572e87",
+      "output": "Models/citadel_far_monument_1.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original staged Citadel monuments and distant island geometry; Blender",
+      "concept_sha256": "4e31c4f0ea11e812dd56469f556b7eed13a7221470335909ef1143bb71ed2a9b",
+      "groups": [
+        "Rock and distant architecture"
+      ],
+      "triangles": 3954,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "AstralCrystal",
+        "Bronze",
+        "CitadelAshlar",
+        "CitadelRecess",
+        "CitadelTrim",
+        "Patina",
+        "Slate",
+        "Wood"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/citadel_monuments.py",
+      "source_sha256": "55513e8eedfb0f69f5bf86622b746b5f128d6e14dbb7606888a0504626572e87",
+      "output": "Models/citadel_far_monument_2.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original staged Citadel monuments and distant island geometry; Blender",
+      "concept_sha256": "4e31c4f0ea11e812dd56469f556b7eed13a7221470335909ef1143bb71ed2a9b",
+      "groups": [
+        "Rock and distant architecture"
+      ],
+      "triangles": 3568,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "AstralCrystal",
+        "Bronze",
+        "CitadelAshlar",
+        "CitadelRecess",
+        "CitadelTrim",
+        "Slate",
+        "Wood"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/citadel_monuments.py",
+      "source_sha256": "55513e8eedfb0f69f5bf86622b746b5f128d6e14dbb7606888a0504626572e87",
+      "output": "Models/citadel_far_monument_3.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original staged Citadel monuments and distant island geometry; Blender",
+      "concept_sha256": "4e31c4f0ea11e812dd56469f556b7eed13a7221470335909ef1143bb71ed2a9b",
+      "groups": [
+        "Rock and distant architecture"
+      ],
+      "triangles": 4098,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "AstralCrystal",
+        "Bronze",
+        "CitadelAshlar",
+        "CitadelRecess",
+        "CitadelTrim",
+        "Patina",
+        "Slate",
+        "Wood"
       ],
       "roundtrip": "pass"
     },
@@ -2645,7 +2885,7 @@
     },
     {
       "source": "tools/unity_pipeline/hero_materials.py",
-      "source_sha256": "e1ceed395a10bf24cd3010f1bc7ba863b6a2742cf05501e42aa055bfbd09dd24",
+      "source_sha256": "227ee343b59b7a9d622afd9f890fca102408da1427e4beec035dd04889de764e",
       "output": "Textures/hero_paving_albedo.png",
       "license": "LicenseRef-Original-Project with CC0 inputs",
       "origin": "Generated weathered tileable mineral material, original sandstone/slate and Poly Haven CC0 scan details",
@@ -2670,7 +2910,7 @@
     },
     {
       "source": "tools/unity_pipeline/hero_materials.py",
-      "source_sha256": "e1ceed395a10bf24cd3010f1bc7ba863b6a2742cf05501e42aa055bfbd09dd24",
+      "source_sha256": "227ee343b59b7a9d622afd9f890fca102408da1427e4beec035dd04889de764e",
       "output": "Textures/hero_paving_normal.png",
       "license": "LicenseRef-Original-Project with CC0 inputs",
       "origin": "Generated weathered tileable mineral material, original sandstone/slate and Poly Haven CC0 scan details",
@@ -2695,7 +2935,7 @@
     },
     {
       "source": "tools/unity_pipeline/hero_materials.py",
-      "source_sha256": "e1ceed395a10bf24cd3010f1bc7ba863b6a2742cf05501e42aa055bfbd09dd24",
+      "source_sha256": "227ee343b59b7a9d622afd9f890fca102408da1427e4beec035dd04889de764e",
       "output": "Textures/hero_paving_metallicsmooth.png",
       "license": "LicenseRef-Original-Project with CC0 inputs",
       "origin": "Generated weathered tileable mineral material, original sandstone/slate and Poly Haven CC0 scan details",
@@ -2720,7 +2960,7 @@
     },
     {
       "source": "tools/unity_pipeline/hero_materials.py",
-      "source_sha256": "e1ceed395a10bf24cd3010f1bc7ba863b6a2742cf05501e42aa055bfbd09dd24",
+      "source_sha256": "227ee343b59b7a9d622afd9f890fca102408da1427e4beec035dd04889de764e",
       "output": "Textures/hero_ashlar_albedo.png",
       "license": "LicenseRef-Original-Project with CC0 inputs",
       "origin": "Generated weathered tileable mineral material, original sandstone/slate and Poly Haven CC0 scan details",
@@ -2745,7 +2985,7 @@
     },
     {
       "source": "tools/unity_pipeline/hero_materials.py",
-      "source_sha256": "e1ceed395a10bf24cd3010f1bc7ba863b6a2742cf05501e42aa055bfbd09dd24",
+      "source_sha256": "227ee343b59b7a9d622afd9f890fca102408da1427e4beec035dd04889de764e",
       "output": "Textures/hero_ashlar_normal.png",
       "license": "LicenseRef-Original-Project with CC0 inputs",
       "origin": "Generated weathered tileable mineral material, original sandstone/slate and Poly Haven CC0 scan details",
@@ -2770,7 +3010,7 @@
     },
     {
       "source": "tools/unity_pipeline/hero_materials.py",
-      "source_sha256": "e1ceed395a10bf24cd3010f1bc7ba863b6a2742cf05501e42aa055bfbd09dd24",
+      "source_sha256": "227ee343b59b7a9d622afd9f890fca102408da1427e4beec035dd04889de764e",
       "output": "Textures/hero_ashlar_metallicsmooth.png",
       "license": "LicenseRef-Original-Project with CC0 inputs",
       "origin": "Generated weathered tileable mineral material, original sandstone/slate and Poly Haven CC0 scan details",

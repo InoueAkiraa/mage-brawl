@@ -57,10 +57,10 @@ def observatory():
     gs={n:Mesh(n) for n in NAMES};base,low,mid,top=(gs[n] for n in NAMES)
     # Substantial layered foundation. The core behind the stone blocks keeps
     # all of the closed portal's surfaces solid in the existing collider.
-    band(base,[(0,2.40,1.55),(.13,2.65,1.58),(.31,2.65,1.58),(.42,2.49,1.52),(.63,2.49,1.52),(.77,2.38,1.42)],"CitadelRecess")
-    band(base,[(.35,2.62,1.56),(.42,2.62,1.56),(.45,2.49,1.52)],"CitadelTrim")
+    band(base,[(0,2.40,1.75),(.13,2.65,1.82),(.31,2.65,1.82),(.42,2.49,1.77),(.63,2.49,1.77),(.77,2.38,1.69)],"CitadelRecess")
+    band(base,[(.35,2.62,1.80),(.42,2.62,1.80),(.45,2.49,1.77)],"CitadelTrim")
     for n,m,z0,z1 in [(0,low,.72,2.85),(1,mid,2.85,5.85),(2,top,5.85,6.75)]:
-        band(m,[(z0,2.20,1.37),(z1,2.20,1.37)],"CitadelRecess")
+        band(m,[(z0,2.20,1.68),(z1,2.20,1.68)],"CitadelRecess")
     # Ashlar courses on the four broad faces and short chamfered corners.
     for j in range(11):
         z=.78+j*.54;g=low if z<2.85 else mid if z<5.85 else top
@@ -68,7 +68,7 @@ def observatory():
             a=ROT+side*pi/2
             count=4 if j%2==0 else 5
             widths=[rng.uniform(.88,1.12) for i in range(count)]
-            total=sum(widths);widths=[w/total*2.85 for w in widths];t=-1.425
+            total=sum(widths);widths=[w/total*3.42 for w in widths];t=-1.71
             for k,w in enumerate(widths):
                 # A large, deliberate architectural stone course.
                 ashlar_block(g,radial(2.26+rng.uniform(-.014,.025),a,t+w*.5,z+.255),(w-.025,.31,.505-rng.uniform(0,.045)),rng.choice(ASH),rng.uniform(.037,.064),a+pi/2,rng)
@@ -76,11 +76,11 @@ def observatory():
             # Corner facets are masonry, not empty space or a thin fake facade.
             ca=a+pi/4
             for k in range(2):
-                ashlar_block(g,radial(2.63,ca,(k-.5)*.55,z+.25),(.52,.27,.49),rng.choice(ASH),.047,ca+pi/2,rng)
+                ashlar_block(g,radial(2.73,ca,(k-.5)*.38,z+.25),(.35,.27,.49),rng.choice(ASH),.047,ca+pi/2,rng)
     # Full-height engaged pilasters at the corners, with separate damage stages.
     for i in range(4):
         a=ROT+pi/4+i*pi/2
-        x,y,_=radial(2.58,a,0,0)
+        x,y,_=radial(2.70,a,0,0)
         base.profile((x,y,0),[(.13,.32),(.25,.43),(.43,.43),(.62,.35),(.82,.29)],"CitadelTrim",8,a)
         low.profile((x,y,0),[(.75,.30),(1.02,.37),(1.14,.31),(2.75,.28),(2.88,.31)],"CitadelAshlar",8,a)
         mid.profile((x,y,0),[(2.82,.31),(3.0,.27),(5.32,.27),(5.49,.40),(5.66,.40),(5.82,.32)],"CitadelTrim",8,a)
@@ -94,37 +94,41 @@ def observatory():
     # Four true sealed ritual doors. Their tall relief dominates the broad faces.
     # Large working field of bronze and dark patina reproduces the concept's
     # central compass panel, not merely a small generic circle.
-    z=.89;w=1.12;h=4.72
+    z=.89;w=1.36;h=4.65
     for side in range(4):
         a=ROT+side*pi/2;r=2.43
-        arched_panel(mid,a,r+.06,z,w,h,"DarkTeal")
+        arched_panel(mid,a,r+.06,z,w,h,"ObservatoryPanel")
         arch(mid,a,r+.24,z,w,h,.245)
         facade_arch(mid,a,r+.287,z+.10,w-.10,h-.20,"Bronze",.040)
         facade_arch(mid,a,r+.295,z+.24,w-.26,h-.45,"Patina",.025)
         mid.block(radial(r+.19,a,0,2.45),(.055,.05,3.0),"Bronze",.012,angle=a+pi/2)
-        star(mid,a,r+.30,3.23,.76)
+        star(mid,a,r+.30,3.23,.99)
         # Lower crescent medallions + subtle gold leaf scrolls.
         for sign in (-1,1):
-            mid.circle(radial(r+.285,a,sign*.48,1.63),.21,.023,"Bronze",(cos(a),sin(a),0),20)
-            pts=[radial(r+.29,a,sign*(.35+.20*sin(j*pi/14)),1.05+j*.047) for j in range(15)]
+            mid.circle(radial(r+.285,a,sign*.53,1.63),.24,.023,"Bronze",(cos(a),sin(a),0),20)
+            pts=[radial(r+.29,a,sign*(.41+.25*sin(j*pi/14)),1.05+j*.047) for j in range(15)]
             mid.tube(pts,.022,"Patina",5)
-            mid.gem(radial(r+.32,a,sign*.79,4.34),.067,.16,"Rune",n=4)
+            mid.gem(radial(r+.32,a,sign*.92,4.34),.067,.16,"Rune",n=4)
             # Lancet sconces, visible emissive amber but real bronze cages.
-            lantern(mid,a+sign*.49,2.90,3.43)
-        mid.gem(radial(r+.35,a,0,5.69),.16,.37,"Rune",n=4)
-        low.block(radial(2.48,a,0,.85),(2.45,.23,.23),"CitadelTrim",.055,angle=a+pi/2)
+            lantern(mid,a+sign*.51,2.88,3.43)
+        # Crescent and branching celestial engraving in the aged copper panel.
+        for sign in (-1,1):
+            points=[radial(r+.305,a,sign*(.35+.26*cos(k*pi/16)),1.64+.27*sin(k*pi/16)) for k in range(17)]
+            mid.tube(points,.025,"Bronze",6)
+        mid.gem(radial(r+.35,a,0,5.69),.16,.37,"AstralCrystal",n=4)
+        low.block(radial(2.48,a,0,.85),(2.85,.23,.23),"CitadelTrim",.055,angle=a+pi/2)
     # Detailed entablature: broad overhang, carved corbels and metal bands.
-    band(top,[(6.35,2.37,1.50),(6.47,2.57,1.53),(6.62,2.62,1.55),(6.75,2.62,1.55),(6.89,2.49,1.46),(7.04,2.39,1.42)],"CitadelTrim")
-    band(top,[(6.71,2.61,1.55),(6.76,2.62,1.55),(6.81,2.55,1.51)],"Bronze")
+    band(top,[(6.35,2.37,1.72),(6.47,2.57,1.78),(6.62,2.62,1.82),(6.75,2.62,1.82),(6.89,2.49,1.75),(7.04,2.39,1.72)],"CitadelTrim")
+    band(top,[(6.71,2.61,1.81),(6.76,2.62,1.82),(6.81,2.55,1.78)],"Bronze")
     for side in range(4):
         a=ROT+side*pi/2
         for j in range(4):
-            t=(j-1.5)*.69
+            t=(j-1.5)*.83
             top.block(radial(2.43,a,t,6.22),(.39,.51,.34),"CitadelAshlar",.045,angle=a+pi/2)
         # Low roof crenels and central sculpted console.
         for j in (-1,0,1):
-            top.block(radial(2.28,a,j*.92,7.18),(.54,.42,.35),"CitadelAshlar",.048,angle=a+pi/2)
-            top.block(radial(2.28,a,j*.92,7.39),(.59,.47,.14),"CitadelTrim",.031,angle=a+pi/2)
+            top.block(radial(2.28,a,j*1.08,7.18),(.54,.42,.35),"CitadelAshlar",.048,angle=a+pi/2)
+            top.block(radial(2.28,a,j*1.08,7.39),(.59,.47,.14),"CitadelTrim",.031,angle=a+pi/2)
         top.gem(radial(2.47,a,0,6.55),.12,.30,"Patina",n=4)
     for i in range(4):
         a=ROT+pi/4+i*pi/2;x,y,_=radial(2.38,a,0,0)
@@ -133,18 +137,38 @@ def observatory():
     top.profile((0,0,0),[(7.01,1.10),(7.19,1.50),(7.38,1.36),(7.58,1.09)],"Patina",24)
     top.profile((0,0,0),[(7.54,1.09),(7.62,.97),(7.75,.86)],"Bronze",24)
     return gs
+def orrery_band(m,c,r,w,h,normal,material):
+    from mathutils import Vector
+    p=Vector(c);n=Vector(normal).normalized()
+    ref=Vector((0,0,1)) if abs(n.z)<.90 else Vector((0,1,0))
+    u=n.cross(ref).normalized();v=n.cross(u).normalized();N=48
+    verts=[]
+    for i in range(N):
+        a=tau*i/N;d=u*cos(a)+v*sin(a)
+        for rw,dz in ((r-w*.5,-h*.5),(r+w*.5,-h*.5),(r+w*.5,h*.5),(r-w*.5,h*.5)):
+            verts.append(tuple(p+d*rw+n*dz))
+    faces=[]
+    for i in range(N):
+        for k in range(4):faces.append((i*4+k,((i+1)%N)*4+k,((i+1)%N)*4+(k+1)%4,i*4+(k+1)%4))
+    m.add(verts,faces,material)
+    # Double gold rim and discrete rivets add real thickness and mechanical craft.
+    for rr in (r-w*.48,r+w*.48):
+        m.circle(c,rr,.023,"Bronze",normal,N)
+    for i in range(12):
+        a=i*tau/12;d=u*cos(a)+v*sin(a);q=p+d*r+n*h*.56
+        m.sphere(tuple(q),(.043,.043,.043),"Bronze",7,4)
 def crown():
     m=Mesh("Astral crown")
     m.profile((0,0,0),[(0,.70),(.16,.98),(.31,.91),(.39,.61),(.53,.54)],"Patina",16)
     c=(0,0,1.91)
     # Three rings at intentional angles: an astronomical instrument, not
     # intersecting flat decorations. Crystal has its own material and remains visible.
-    for r,t,normal,material in [(1.83,.060,(0,1,.13),"Bronze"),(1.69,.044,(.65,.24,.65),"Patina"),(1.57,.045,(.94,0,.34),"Bronze")]:
-        m.circle(c,r,t,material,normal,40)
+    for r,w,normal,material in [(1.83,.205,(0,1,.13),"Bronze"),(1.69,.185,(.65,.24,.65),"Patina"),(1.57,.16,(.94,0,.34),"Bronze")]:
+        orrery_band(m,c,r,w,.095,normal,material)
     for i in range(12):
         a=i*tau/12
         m.gem((cos(a)*1.82,0,1.86+sin(a)*1.82),.068,.14,"Bronze",n=4)
-    m.gem((0,0,.82),.47,2.1,"Crystal",pi/6,6)
+    m.gem((0,0,.80),.53,2.17,"AstralCrystal",pi/6,6)
     m.circle((0,0,1.87),.56,.027,"Bronze",(0,0,1),28)
     m.tube([(0,0,3.76),(0,0,4.05)],.032,"Bronze",6)
     # Pointed star cap, aligned with the crystal axis.
@@ -152,10 +176,10 @@ def crown():
     return {"AstralCrown":m}
 def export(out,report):
     out=Path(out);out.mkdir(parents=True,exist_ok=True);rows=[]
-    for name,fn,budget in [("hero_observatory",observatory,30000),("hero_orrery",crown,5200)]:
+    for name,fn,budget in [("hero_observatory",observatory,34000),("hero_orrery",crown,12000)]:
         bpy.ops.wm.read_factory_settings(use_empty=True)
         mats=make_materials()
-        for key,src in [("CitadelAshlar","Sandstone"),("CitadelTrim","StoneLight"),("CitadelRecess","StoneDark")]:
+        for key,src in [("CitadelAshlar","Sandstone"),("CitadelTrim","StoneLight"),("CitadelRecess","StoneDark"),("ObservatoryPanel","Bronze"),("AstralCrystal","Crystal")]:
             mats[key]=mats[src].copy();mats[key].name=key
         groups=fn()
         for mesh in groups.values():mesh.obj(mats)

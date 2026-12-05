@@ -195,11 +195,15 @@ namespace BrawlArcano.EditorTools {
             Lit("TempleRuneIce","#67d9ff","",.07f,.58f,2.6f);Lit("TempleRuneFire","#ff8b37","",.06f,.63f,2.8f);Lit("TempleRuneVoid","#bf6bff","",.08f,.63f,2.6f);
             Lit("TrapRune","#d19cff","",.13f,.62f,.85f);Lit("TrapCore","#d19cff","",.11f,.73f,1.15f);
             Lit("Sandstone","#dcd4d4","sandstone");Lit("StoneLight","#faefe3","sandstone");Lit("StoneDark","#abadb8","sandstone");
-            Lit("CitadelPaving","#e4d0df","hero_paving");Lit("CitadelPavingWarm","#eddbc7","hero_paving");
+            Lit("CitadelPaving","#e7d4e3","hero_paving");Lit("CitadelPavingWarm","#f4ddc9","hero_paving");
+            Lit("CitadelPavingCool","#cdd4e0","hero_paving");Lit("CitadelPavingPale","#fff0df","hero_paving");
+            Lit("CitadelPavingWeathered","#bcb4b1","hero_paving");
+            Lit("CitadelMortar","#c5ad90","hero_ashlar");Lit("CitadelGrass","#d4da88","moss");
+            Lit("CitadelInlayRune","#54d8c9","",.05f,.42f,1.18f);
             Lit("CitadelAshlar","#e8dabf","hero_ashlar");Lit("CitadelTrim","#fff0d6","hero_ashlar");Lit("CitadelRecess","#ada9b5","hero_ashlar");
-            foreach(var entry in materials.Where(x=>x.key=="CitadelPaving"||x.key=="CitadelPavingWarm"||x.key=="CitadelAshlar"||x.key=="CitadelTrim"||x.key=="CitadelRecess")){entry.material.SetFloat("_BumpScale",.77f);EditorUtility.SetDirty(entry.material);}Lit("Mortar","#92816e","sandstone");Lit("CitadelRock","#9290a0","slate");Lit("CitadelMoss","#a8ad75","moss");
+            foreach(var entry in materials.Where(x=>x.key.StartsWith("CitadelPaving")||x.key=="CitadelAshlar"||x.key=="CitadelTrim"||x.key=="CitadelRecess"||x.key=="CitadelMortar")){entry.material.SetFloat("_BumpScale",.95f);EditorUtility.SetDirty(entry.material);}Lit("Mortar","#92816e","sandstone");Lit("CitadelRock","#9290a0","slate");Lit("CitadelMoss","#bec387","moss");
             Lit("Slate","#c4c7d6","slate");Lit("Flagstone","#e5d8d0","flagstone");Lit("Bronze","#ffffff","bronze",.65f);
-            Lit("Patina","#85ccb8","bronze",.5f);Lit("Iron","#46505c","",.65f,.35f);Lit("Wood","#ffffff","wood");
+            Lit("Patina","#85ccb8","bronze",.5f);Lit("ObservatoryPanel","#9a9888","bronze",.28f,.36f);Lit("Iron","#46505c","",.65f,.35f);Lit("Wood","#ffffff","wood");
             Lit("Cloth","#ffffff","cloth");Lit("TeamCloth","#a097a2","robe");Lit("TeamTrim","#d3c09e","robe");
             Lit("Leather","#8a7a70","wood");Lit("Hair","#d6cabc");Lit("FamiliarSkin","#507972");Lit("FamiliarSkinLight","#76968b");Lit("FamiliarSkinDark","#375b5e");
             Lit("FamiliarLip","#26383e");Lit("FamiliarPupil","#17252d");Lit("FamiliarIris","#dba052","",0,.7f,.1f);
@@ -207,6 +211,7 @@ namespace BrawlArcano.EditorTools {
             Lit("DarkTeal","#4d8f8c","bronze",.36f);Lit("Bark","#ab9e8c","wood");Lit("Leaf","#8cffaa","moss");Lit("LeafDark","#61ba7d","moss");
             Lit("Basalt","#877d78","slate");Lit("Ice","#98c4db","",.16f,.75f);Lit("IceLight","#d5eaf0","",.16f,.75f);
             Lit("LavaRune","#f58b42","",0,.5f,.75f);Lit("Moss","#ffffdb","moss");Lit("Skin","#b98c74");
+            var astralGem=MaterialAsset("AstralCrystal","BrawlArcano/AstralGem");astralGem.SetColor("_BaseColor",new Color(.24f,.83f,.77f));astralGem.SetColor("_EmissionColor",Color.black);EditorUtility.SetDirty(astralGem);materials.Add(new MaterialEntry{key="AstralCrystal",material=astralGem});
             Lit("Crystal","#55c9c2","",.13f,.72f,.65f);Lit("Rune","#55c9c2","",0,.55f,.45f);Lit("Amber","#ffbd6c","",0,.55f,.45f);
             // Persistent positive emission property also allows local hit pulses via property blocks.
             foreach(var key in new[]{"FxUnlit","FxParticle"}){

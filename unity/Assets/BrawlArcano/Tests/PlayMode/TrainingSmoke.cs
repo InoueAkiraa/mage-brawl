@@ -17,7 +17,7 @@ public sealed class TrainingSmoke {
         yield return new WaitForFixedUpdate();
         Assert.That(session.Local,Is.Not.Null);
         Assert.That(session.Actors.Count,Is.EqualTo(4));
-        Assert.That(session.Arena.structures.Length,Is.EqualTo(49));
+        Assert.That(session.Arena.structures.Length,Is.EqualTo(53));
         var target=session.Arena.structures[1];float hp=target.Hp;
         session.Magic.DamageStructure(target,hp+1,session.catalog.Spell("fire"),session.Local,session.Clock);
         Assert.That(target.IsAlive,Is.False);Assert.That(target.collision.enabled,Is.False);
@@ -217,6 +217,11 @@ public sealed class TrainingSmoke {
         var hero=session.Arena.structures.First(s=>s.spec.kind=="tower");
         Assert.That(hero.instrument.gameObject.activeInHierarchy,Is.True);
         Assert.That(hero.instrument.GetComponent<CrownAmbience>(),Is.Not.Null);
+        yield return null;
+        var gem=hero.instrument.GetComponentsInChildren<Renderer>().First(r=>r.sharedMaterials.Any(m=>m&&m.name=="AstralCrystal"));
+        var index=System.Array.FindIndex(gem.sharedMaterials,m=>m&&m.name=="AstralCrystal");
+        var pulse=new MaterialPropertyBlock();gem.GetPropertyBlock(pulse,index);
+        Assert.That(pulse.GetColor("_EmissionColor").b,Is.GreaterThan(.02f),"New gemstone keeps the live crown pulse");
         session.Magic.DamageStructure(hero,hero.Hp*.65f,session.catalog.Spell("fire"),session.Local,session.Clock);
         Assert.That(hero.instrument.gameObject.activeSelf,Is.False);
         hero.ApplyHp(hero.spec.hp,session.Clock,Color.clear);
@@ -322,6 +327,50 @@ public sealed class TrainingSmoke {
         Assert.That(state.Burn,Is.Zero);Assert.That(burn.isPlaying,Is.False);Assert.That(wet.isPlaying,Is.True);
         state.ApplySlow(.65f,2,"ice");yield return null;yield return null;Assert.That(frost.activeSelf,Is.True);
         state.ApplyShield(s.catalog.Spell("light_barrier").spec.shield);yield return null;yield return null;Assert.That(shield.activeSelf,Is.True);
+        s.BackToLobby();yield return null;
+    }
+    [UnityTest] public IEnumerator CitadelMonumentsAreDestructibleAndApproachesStayOpen(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;
+        s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);yield return new WaitForFixedUpdate();
+        var wings=s.Arena.structures.Where(st=>st.spec.kind=="astral_buttress").ToArray();
+        Assert.That(wings.Length,Is.EqualTo(4));
+        foreach(var st in wings){
+            Assert.That(st.HasStages&&st.top&&st.middle&&st.lower&&st.ruin,Is.True);
+            var box=st.collision as BoxCollider;Assert.That(box,Is.Not.Null);
+            Assert.That(box.size.x,Is.EqualTo(st.spec.w).Within(.01f));
+            Assert.That(box.size.y,Is.EqualTo(st.spec.h).Within(.01f));
+            Assert.That(box.size.z,Is.EqualTo(st.spec.d).Within(.01f));
+        }
+        Physics.SyncTransforms();
+        // The continuous walkable circumference lies outside the four
+        // engaged volumes. Test with a real character-sized physics capsule,
+        // not simply a floor-height query that ignores structures.
+        for(int i=0;i<32;i++){
+            float a=i*Mathf.PI*2/32;
+            var p=new Vector3(Mathf.Cos(a)*6.70f,0,Mathf.Sin(a)*6.70f);
+            Assert.That(s.Arena.TryFloor(p.x,p.z,s.Clock,out var y),Is.True);
+            p.y=y;
+            var obstacles=Physics.OverlapCapsule(p+Vector3.up*.46f,p+Vector3.up*1.34f,.42f).Where(c=>c.GetComponentInParent<StructureView>());
+            Assert.That(obstacles,Is.Empty,"Outer circuit "+i);
+        }
+        for(int i=0;i<4;i++){
+            float a=(i+.5f)*Mathf.PI*.5f;
+            var p=new Vector3(Mathf.Cos(a)*4.72f,0,Mathf.Sin(a)*4.72f);
+            Assert.That(s.Arena.TryFloor(p.x,p.z,s.Clock,out var y),Is.True);p.y=y;
+            var obstacles=Physics.OverlapCapsule(p+Vector3.up*.46f,p+Vector3.up*1.34f,.42f).Where(c=>c.GetComponentInParent<StructureView>());
+            Assert.That(obstacles,Is.Empty,"Diagonal terrace approach "+i);
+        }
+        foreach(var st in wings.Concat(s.Arena.structures.Where(st=>st.spec.kind=="statue"))){
+            Assert.That(st.HasStages,Is.True);
+            s.Magic.DamageStructure(st,st.spec.hp*.30f,s.catalog.Spell("fire"),s.Local,s.Clock);
+            Assert.That(st.DamageStage,Is.EqualTo(1));Assert.That(st.top.gameObject.activeSelf,Is.False);Assert.That(st.collision.enabled,Is.True);
+            s.Magic.DamageStructure(st,st.spec.hp*.37f,s.catalog.Spell("fire"),s.Local,s.Clock);
+            Assert.That(st.DamageStage,Is.EqualTo(2));Assert.That(st.middle.gameObject.activeSelf,Is.False);
+            s.Magic.DamageStructure(st,st.spec.hp,s.catalog.Spell("fire"),s.Local,s.Clock);
+            Assert.That(st.DamageStage,Is.EqualTo(3));Assert.That(st.collision.enabled,Is.False);
+            st.ApplyHp(st.spec.hp,s.Clock,Color.clear);Assert.That(st.top.gameObject.activeSelf&&st.collision.enabled,Is.True);
+        }
         s.BackToLobby();yield return null;
     }
 }
