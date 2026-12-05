@@ -20,6 +20,11 @@ namespace BrawlArcano.World {
                 Pier("forest_side_r",new Vector3(8.7f,0,-12.0f),5.4f,1.04f);
                 Pier("forest_outer_l",new Vector3(-14.4f,0,-13.8f),5.5f,1.04f);
                 Pier("forest_outer_r",new Vector3(14.5f,0,-11.9f),5.5f,1.04f);
+                // Two real, fragile crystal pedestals frame the ritual circle.
+                // They use the existing crystal hit/burst/respawn behavior.
+                for(int side=-1;side<=1;side+=2)pieces.Add(new StructureSpec{
+                    id=side<0?"forest_ward_l":"forest_ward_r",kind="crystal",shape="cyl",x=side*6.9f,z=-4.0f,h=2.6f,r=.8f,hp=40
+                });
             }else if(spec.id=="sky"){
                 for(int i=0;i<4;i++){
                     float a=i*Mathf.PI*.5f;

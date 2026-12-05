@@ -1,0 +1,160 @@
+[
+  {
+    "asset": "forest_ground_04",
+    "source": "https://polyhaven.com/a/forest_ground_04",
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "authors": {
+      "Rob Tuytel": "Photography, Processing",
+      "Rico Cilliers": "Minor adjustment"
+    },
+    "files": [
+      {
+        "file": "albedo.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_ground_04/forest_ground_04_diff_1k.jpg",
+        "bytes": 1113899,
+        "md5": "6ad9df4d731a238299806f739a26af83",
+        "sha256": "50a4dda30875020c64385261aa7e00e2155b592302fa6794165f58fae73cbd2c"
+      },
+      {
+        "file": "normal.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_ground_04/forest_ground_04_nor_gl_1k.jpg",
+        "bytes": 1326812,
+        "md5": "a010a0802c2d9a930c6f00d3b1f196d2",
+        "sha256": "9c3a0200e02ce40edffbbf9f5f623ef08ea9b1b7812b556182ec978f88887151"
+      },
+      {
+        "file": "roughness.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_ground_04/forest_ground_04_rough_1k.jpg",
+        "bytes": 627507,
+        "md5": "b5c7ba5c16f00261e9a765d52cf7e0ac",
+        "sha256": "89d4d50395eb92824a64132c4bc8a5a09009071e0b325ab66dc3104c7a3090ed"
+      },
+      {
+        "file": "occlusion.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_ground_04/forest_ground_04_ao_1k.jpg",
+        "bytes": 831864,
+        "md5": "289bfcedb4676de2632c678a35eeea63",
+        "sha256": "d948c7578a122fdb592d9fda5de01746a9f567e0f2981bc7f89d3358422d0ad1"
+      }
+    ]
+  },
+  {
+    "asset": "forest_ground_06",
+    "source": "https://polyhaven.com/a/forest_ground_06",
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "authors": {
+      "Charlotte Baglioni": "All"
+    },
+    "files": [
+      {
+        "file": "albedo.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_ground_06/forest_ground_06_diff_1k.jpg",
+        "bytes": 851532,
+        "md5": "a91ecaf924f680905dd8be50b32bf3cb",
+        "sha256": "2bcfe6e3de263e50c236b1e7db09b674a4385e79f8906c94dce4c9d10afa7e18"
+      },
+      {
+        "file": "normal.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_ground_06/forest_ground_06_nor_gl_1k.jpg",
+        "bytes": 1392106,
+        "md5": "67ce2b9c31cee76eda36947c0cf9b5b5",
+        "sha256": "73d28252b149b46c9274b3da84d2ffb6b7749ad9e2cf1c73906811dd90643822"
+      },
+      {
+        "file": "roughness.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_ground_06/forest_ground_06_rough_1k.jpg",
+        "bytes": 745145,
+        "md5": "8122a312bc6ecb99d5ddaab8a54bc458",
+        "sha256": "7eae1a43d6aaf62d5cfa421588348da44deffcbe7bdfe61ed758aef7a57a036e"
+      },
+      {
+        "file": "occlusion.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_ground_06/forest_ground_06_ao_1k.jpg",
+        "bytes": 1049375,
+        "md5": "b9d40b4f51d8c28711d9ac0181b4685b",
+        "sha256": "8c0b015c87950ec3f5020319172fccd95195831c1ebe603a98685bbd9711780a"
+      }
+    ]
+  },
+  {
+    "asset": "leaves_forest_ground",
+    "source": "https://polyhaven.com/a/leaves_forest_ground",
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "authors": {
+      "Dario Barresi": "Processing",
+      "Dimitrios Savva": "Photography"
+    },
+    "files": [
+      {
+        "file": "albedo.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leaves_forest_ground/leaves_forest_ground_diff_1k.jpg",
+        "bytes": 1135712,
+        "md5": "6e9cd579b50046182663e3ab33681fc8",
+        "sha256": "e4aa2be8f80192378bc8aca363fc01b1f01639ebea5a87a3973c549861a01b7a"
+      },
+      {
+        "file": "normal.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leaves_forest_ground/leaves_forest_ground_nor_gl_1k.jpg",
+        "bytes": 1380468,
+        "md5": "68622609f38cc517f66c91288a009e71",
+        "sha256": "78b24836c2a1ddcfbd81a493de89ee0722319187b39016022a21e63d710c9284"
+      },
+      {
+        "file": "roughness.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leaves_forest_ground/leaves_forest_ground_rough_1k.jpg",
+        "bytes": 514888,
+        "md5": "26fb788bdf3f082313a09e80305af458",
+        "sha256": "e035404a2e16ac23782145b4aa29fb1b923569b2bbb8f6c6c01e194ade37f505"
+      },
+      {
+        "file": "occlusion.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leaves_forest_ground/leaves_forest_ground_ao_1k.jpg",
+        "bytes": 944668,
+        "md5": "a34bc8b0b3a4921aad01bea07f29bd93",
+        "sha256": "6fb25b448bac443f716a0bf5f84f499bddd2d7cbb3afc32f6e99f472a685c335"
+      }
+    ]
+  },
+  {
+    "asset": "bark_brown_02",
+    "source": "https://polyhaven.com/a/bark_brown_02",
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "authors": {
+      "Rob Tuytel": "All"
+    },
+    "files": [
+      {
+        "file": "albedo.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_diff_1k.jpg",
+        "bytes": 659592,
+        "md5": "6669cca520594bdca19f94084984ab72",
+        "sha256": "920fa0bed0c9d78c1d530e99795113afd532d7db746de440f4a85d7c83ed0f1a"
+      },
+      {
+        "file": "normal.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_nor_gl_1k.jpg",
+        "bytes": 1015623,
+        "md5": "1cad3fe0349a44df2d4d1c2859c79920",
+        "sha256": "0d5e691e8ad8bcd093a3587887fda2a6b4a948b5708a4f256f7919584c6eb857"
+      },
+      {
+        "file": "roughness.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_rough_1k.jpg",
+        "bytes": 337946,
+        "md5": "bbcde696e5b9418cdcb2abe638965417",
+        "sha256": "68125592de36e15bae7aa6db85c4d135aeb7e5653199ba226483a70f6d69837d"
+      },
+      {
+        "file": "occlusion.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_ao_1k.jpg",
+        "bytes": 514586,
+        "md5": "6034e9a388be7d4774da4671993ebb61",
+        "sha256": "f3572613f143ca84885f4b4e03332d9a8723420c740a12750ab538fad7f39552"
+      }
+    ]
+  }
+]

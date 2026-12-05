@@ -12,7 +12,7 @@ def main():
  p.add_argument("--player",type=Path,default=ROOT/"unity/Builds/BrawlArcano.x86_64")
  p.add_argument("--out",type=Path,default=ROOT/"art-review/arena-review")
  p.add_argument("--arena",choices=ARENAS,action="append")
- p.add_argument("--mode",choices=("reference","overview","lobby","combat","composition","ground-detail","edge","edge-glyph","destruction","glacier-edge","glacier-bridge","glacier-break","volcano-approach","volcano-edge","volcano-break","forest-court","forest-oak","forest-break","sky-crossing","sky-edge","sky-break","traps-approach","traps-obelisk","traps-break"),action="append")
+ p.add_argument("--mode",choices=("reference","overview","lobby","combat","composition","ground-detail","edge","edge-glyph","destruction","glacier-edge","glacier-bridge","glacier-break","volcano-approach","volcano-edge","volcano-break","forest-court","forest-oak","forest-break","forest-path","forest-roots","forest-root-break","forest-approach","sky-crossing","sky-edge","sky-break","traps-approach","traps-obelisk","traps-break"),action="append")
  p.add_argument("--frames",type=int,default=60)
  p.add_argument("--width",type=int,default=1280)
  p.add_argument("--height",type=int,default=720)

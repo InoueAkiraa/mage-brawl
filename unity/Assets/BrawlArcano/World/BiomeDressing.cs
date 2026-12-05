@@ -137,7 +137,7 @@ namespace BrawlArcano.World {
             for(int i=0;i<48;i++){
                 float a=i*Mathf.PI*2/48+Rand(-.08f,.08f);float r=Rand(7.0f,12.5f);
                 var p=Ground(Mathf.Cos(a)*r,Mathf.Sin(a)*r,.025f);
-                if(NearCover(p,.3f)||Mathf.Min(Mathf.Abs(p.x),Mathf.Abs(p.z))<2.2f)continue;
+                if(NearCover(p,.3f)||ForestGroundLayout.PathDistance(new Vector2(p.x,p.z))<1.35f)continue;
                 float w=Rand(.33f,.65f);
                 Place(i%8==0?Pick("lib_fern_02_",4):Pick("lib_grass_medium_02_",5),Owner(p.x,p.z).surface.transform,p,new Vector3(w,w*.66f,w),Rand(0,360));
             }
@@ -146,21 +146,36 @@ namespace BrawlArcano.World {
             for(int i=0;i<16;i++){
                 float angle=(i+.4f)*Mathf.PI*2/16;float radius=Rand(5.9f,9.9f);
                 var p=Ground(Mathf.Cos(angle)*radius,Mathf.Sin(angle)*radius,-.055f);
-                if(NearCover(p,.55f)||NearSpawn(p,2.0f)||Mathf.Min(Mathf.Abs(p.x),Mathf.Abs(p.z))<2.0f)continue;
+                if(NearCover(p,.55f)||NearSpawn(p,2.0f)||ForestGroundLayout.PathDistance(new Vector2(p.x,p.z))<1.35f)continue;
                 var owner=Owner(p.x,p.z).surface.transform;
                 Place(Pick("lib_rock_moss_set_02_",7),owner,p,new Vector3(Rand(.68f,1.55f),.26f,Rand(.62f,.95f)),Rand(0,360));
                 Place(Pick("lib_fern_02_",4),owner,p+new Vector3(.35f,.10f,.22f),new Vector3(.84f,.68f,.73f),Rand(0,360));
                 if(i%3==0)Place(Pick("lib_root_cluster_02_",8),owner,p+new Vector3(.22f,-.02f,-.18f),new Vector3(2.10f,.28f,.84f),angle*Mathf.Rad2Deg);
                 var fungi=Group("Amber fungi at stone joints",owner,p+new Vector3(-.23f,.14f,.50f),Rand(0,360));
-                fungi.transform.localScale=Vector3.one*Rand(.88f,1.46f);
+                fungi.transform.localScale=Vector3.one*Rand(.70f,1.14f);
                 fungi.AddComponent<MeshFilter>().sharedMesh=mushroomMesh;
                 fungi.AddComponent<MeshRenderer>().sharedMaterials=new[]{art.Material("MushroomStem"),art.Material("MushroomCap"),art.Material("MushroomGills")};
+            }
+            // Foreground planting groups follow the curved approach instead
+            // of evenly scattering a ring of identical props. Keep low rocks
+            // and flowers below the capsule step height.
+            for(int sign=-1;sign<=1;sign+=2)for(int i=0;i<5;i++){
+                float z=5.8f+i*1.43f;
+                float center=ForestGroundLayout.NorthCenter(z);
+                var p=Ground(center+sign*(2.25f+Rand(.1f,.85f)),z,-.04f);
+                if(NearCover(p,.35f)||NearSpawn(p,2.0f))continue;
+                var owner=Owner(p.x,p.z).surface.transform;
+                Place(Pick("lib_rock_moss_set_02_",7),owner,p,new Vector3(Rand(.72f,1.32f),Rand(.16f,.23f),Rand(.58f,1.01f)),Rand(0,360));
+                Place(Pick("lib_fern_02_",4),owner,p+new Vector3(sign*.45f,.06f,.27f),new Vector3(.86f,.64f,.90f),Rand(0,360));
+                var fungi=Group("Golden caps by the woodland path",owner,p+new Vector3(-sign*.24f,.09f,-.38f),Rand(0,360));
+                fungi.transform.localScale=Vector3.one*Rand(.50f,.82f);
+                fungi.AddComponent<MeshFilter>().sharedMesh=mushroomMesh;fungi.AddComponent<MeshRenderer>().sharedMaterials=new[]{art.Material("MushroomStem"),art.Material("MushroomCap"),art.Material("MushroomGills")};
             }
             // Ground cover follows the same terrain owners and collapses with its soil.
             for(int i=0;i<175;i++){
                 float a=Rand(0,Mathf.PI*2);float r=Rand(11,39);
                 var p=Ground(Mathf.Cos(a)*r,Mathf.Sin(a)*r,-.032f);
-                if(NearSpawn(p,2.9f)||NearCover(p,.22f))continue;
+                if(NearSpawn(p,2.9f)||NearCover(p,.22f)||ForestGroundLayout.PathDistance(new Vector2(p.x,p.z))<.85f)continue;
                 var owner=Owner(p.x,p.z).surface.transform;float scale=Rand(.66f,1.45f);
                 string key=i%5==0?Pick("lib_fern_02_",4):i%3==0?Pick("lib_grass_medium_02_",5):Pick("lib_grass_medium_01_",17);
                 Place(key,owner,p,new Vector3(scale,scale*Rand(.45f,.76f),scale),Rand(0,360));

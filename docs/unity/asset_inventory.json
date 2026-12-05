@@ -3654,14 +3654,14 @@
     },
     {
       "source": "tools/unity_pipeline/forest_production.py",
-      "source_sha256": "8092958a1cce63298acea389a6dc76fc39a3e483ef6af25afa5a397086ea0ed9",
+      "source_sha256": "b0b04321457d7badb46a0a3b085638bda11af85daf990a93ea98fe68cbc23b28",
       "output": "Models/hero_forest_oak.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original gnarled oak, sculpted leaves and ruined woodland temple; Blender roundtrip",
       "original_project_dependencies": [],
       "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
-      "triangles": 46352,
-      "pre_export_triangles": 46352,
+      "triangles": 54294,
+      "pre_export_triangles": 54294,
       "uv": true,
       "normals_finite": true,
       "degenerate_triangles": 0,
@@ -3677,7 +3677,7 @@
     },
     {
       "source": "tools/unity_pipeline/forest_production.py",
-      "source_sha256": "8092958a1cce63298acea389a6dc76fc39a3e483ef6af25afa5a397086ea0ed9",
+      "source_sha256": "b0b04321457d7badb46a0a3b085638bda11af85daf990a93ea98fe68cbc23b28",
       "output": "Models/hero_forest_pier.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original gnarled oak, sculpted leaves and ruined woodland temple; Blender roundtrip",
@@ -3700,18 +3700,43 @@
     },
     {
       "source": "tools/unity_pipeline/forest_production.py",
-      "source_sha256": "8092958a1cce63298acea389a6dc76fc39a3e483ef6af25afa5a397086ea0ed9",
+      "source_sha256": "b0b04321457d7badb46a0a3b085638bda11af85daf990a93ea98fe68cbc23b28",
+      "output": "Models/hero_forest_crystal.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original gnarled oak, sculpted leaves and ruined woodland temple; Blender roundtrip",
+      "original_project_dependencies": [],
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "triangles": 1206,
+      "pre_export_triangles": 1206,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "ForestBronze",
+        "ForestCarvedStone",
+        "ForestMasonry",
+        "ForestMasonryMoss",
+        "ForestRelicCrystal",
+        "ForestRuinRecess",
+        "ForestRune"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/forest_production.py",
+      "source_sha256": "b0b04321457d7badb46a0a3b085638bda11af85daf990a93ea98fe68cbc23b28",
       "output": "Models/forest_split_vault.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original gnarled oak, sculpted leaves and ruined woodland temple; Blender roundtrip",
       "original_project_dependencies": [],
       "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
-      "triangles": 212,
-      "pre_export_triangles": 212,
+      "triangles": 576,
+      "pre_export_triangles": 576,
       "uv": true,
       "normals_finite": true,
       "degenerate_triangles": 0,
       "materials": [
+        "ForestBronze",
         "ForestCarvedStone",
         "ForestMasonry",
         "ForestMasonryMoss"
@@ -3720,7 +3745,7 @@
     },
     {
       "source": "tools/unity_pipeline/forest_production.py",
-      "source_sha256": "8092958a1cce63298acea389a6dc76fc39a3e483ef6af25afa5a397086ea0ed9",
+      "source_sha256": "b0b04321457d7badb46a0a3b085638bda11af85daf990a93ea98fe68cbc23b28",
       "output": "Models/forest_reliquary.fbx",
       "license": "LicenseRef-Original-Project",
       "origin": "Original gnarled oak, sculpted leaves and ruined woodland temple; Blender roundtrip",
@@ -3742,7 +3767,7 @@
     },
     {
       "source": "tools/unity_pipeline/forest_production.py",
-      "source_sha256": "8092958a1cce63298acea389a6dc76fc39a3e483ef6af25afa5a397086ea0ed9",
+      "source_sha256": "b0b04321457d7badb46a0a3b085638bda11af85daf990a93ea98fe68cbc23b28",
       "output": "Models/forest_tree_medium_1.fbx",
       "license": "CC0-1.0",
       "origin": "Poly Haven CC0 source tree; preserved trunk, stage hierarchy, UV and sampled foliage; detail reduction and grouped grove",
@@ -3768,7 +3793,7 @@
     },
     {
       "source": "tools/unity_pipeline/forest_production.py",
-      "source_sha256": "8092958a1cce63298acea389a6dc76fc39a3e483ef6af25afa5a397086ea0ed9",
+      "source_sha256": "b0b04321457d7badb46a0a3b085638bda11af85daf990a93ea98fe68cbc23b28",
       "output": "Models/forest_tree_low_1.fbx",
       "license": "CC0-1.0",
       "origin": "Poly Haven CC0 source tree; preserved trunk, stage hierarchy, UV and sampled foliage; detail reduction and grouped grove",
@@ -3794,7 +3819,7 @@
     },
     {
       "source": "tools/unity_pipeline/forest_production.py",
-      "source_sha256": "8092958a1cce63298acea389a6dc76fc39a3e483ef6af25afa5a397086ea0ed9",
+      "source_sha256": "b0b04321457d7badb46a0a3b085638bda11af85daf990a93ea98fe68cbc23b28",
       "output": "Models/forest_grove_1.fbx",
       "license": "CC0-1.0",
       "origin": "Poly Haven CC0 source tree; preserved trunk, stage hierarchy, UV and sampled foliage; detail reduction and grouped grove",
@@ -3820,7 +3845,7 @@
     },
     {
       "source": "tools/unity_pipeline/forest_production.py",
-      "source_sha256": "8092958a1cce63298acea389a6dc76fc39a3e483ef6af25afa5a397086ea0ed9",
+      "source_sha256": "b0b04321457d7badb46a0a3b085638bda11af85daf990a93ea98fe68cbc23b28",
       "output": "Models/forest_tree_medium_2.fbx",
       "license": "CC0-1.0",
       "origin": "Poly Haven CC0 source tree; preserved trunk, stage hierarchy, UV and sampled foliage; detail reduction and grouped grove",
@@ -3846,7 +3871,7 @@
     },
     {
       "source": "tools/unity_pipeline/forest_production.py",
-      "source_sha256": "8092958a1cce63298acea389a6dc76fc39a3e483ef6af25afa5a397086ea0ed9",
+      "source_sha256": "b0b04321457d7badb46a0a3b085638bda11af85daf990a93ea98fe68cbc23b28",
       "output": "Models/forest_tree_low_2.fbx",
       "license": "CC0-1.0",
       "origin": "Poly Haven CC0 source tree; preserved trunk, stage hierarchy, UV and sampled foliage; detail reduction and grouped grove",
@@ -3872,7 +3897,7 @@
     },
     {
       "source": "tools/unity_pipeline/forest_production.py",
-      "source_sha256": "8092958a1cce63298acea389a6dc76fc39a3e483ef6af25afa5a397086ea0ed9",
+      "source_sha256": "b0b04321457d7badb46a0a3b085638bda11af85daf990a93ea98fe68cbc23b28",
       "output": "Models/forest_grove_2.fbx",
       "license": "CC0-1.0",
       "origin": "Poly Haven CC0 source tree; preserved trunk, stage hierarchy, UV and sampled foliage; detail reduction and grouped grove",
@@ -4190,6 +4215,682 @@
         {
           "source": "tools/unity_pipeline/third_party/biome-library/Textures/sky_forest.png",
           "sha256": "e250687e339f89c70ea34ca7cf2b617953383c0af2da955a3e07c4f0ebbcd2b2"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/forest_surface_material.py",
+      "source_sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4",
+      "output": "Textures/forest_compacted_earth_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 woodland surface, tangent normal/AO and packed roughness; verified source lock",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/source-lock.json",
+          "sha256": "61fe540270ea83ce575a019d6a25a30397535ffd68167d3c68e5ee8515a306a3"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_06/albedo.jpg",
+          "sha256": "2bcfe6e3de263e50c236b1e7db09b674a4385e79f8906c94dce4c9d10afa7e18"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_06/normal.jpg",
+          "sha256": "73d28252b149b46c9274b3da84d2ffb6b7749ad9e2cf1c73906811dd90643822"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_06/occlusion.jpg",
+          "sha256": "8c0b015c87950ec3f5020319172fccd95195831c1ebe603a98685bbd9711780a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_06/roughness.jpg",
+          "sha256": "7eae1a43d6aaf62d5cfa421588348da44deffcbe7bdfe61ed758aef7a57a036e"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/forest_surface_material.py",
+      "source_sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4",
+      "output": "Textures/forest_compacted_earth_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 woodland surface, tangent normal/AO and packed roughness; verified source lock",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/source-lock.json",
+          "sha256": "61fe540270ea83ce575a019d6a25a30397535ffd68167d3c68e5ee8515a306a3"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_06/albedo.jpg",
+          "sha256": "2bcfe6e3de263e50c236b1e7db09b674a4385e79f8906c94dce4c9d10afa7e18"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_06/normal.jpg",
+          "sha256": "73d28252b149b46c9274b3da84d2ffb6b7749ad9e2cf1c73906811dd90643822"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_06/occlusion.jpg",
+          "sha256": "8c0b015c87950ec3f5020319172fccd95195831c1ebe603a98685bbd9711780a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_06/roughness.jpg",
+          "sha256": "7eae1a43d6aaf62d5cfa421588348da44deffcbe7bdfe61ed758aef7a57a036e"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/forest_surface_material.py",
+      "source_sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4",
+      "output": "Textures/forest_compacted_earth_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 woodland surface, tangent normal/AO and packed roughness; verified source lock",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/source-lock.json",
+          "sha256": "61fe540270ea83ce575a019d6a25a30397535ffd68167d3c68e5ee8515a306a3"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_06/albedo.jpg",
+          "sha256": "2bcfe6e3de263e50c236b1e7db09b674a4385e79f8906c94dce4c9d10afa7e18"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_06/normal.jpg",
+          "sha256": "73d28252b149b46c9274b3da84d2ffb6b7749ad9e2cf1c73906811dd90643822"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_06/occlusion.jpg",
+          "sha256": "8c0b015c87950ec3f5020319172fccd95195831c1ebe603a98685bbd9711780a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_06/roughness.jpg",
+          "sha256": "7eae1a43d6aaf62d5cfa421588348da44deffcbe7bdfe61ed758aef7a57a036e"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/forest_surface_material.py",
+      "source_sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4",
+      "output": "Textures/forest_compacted_earth_occlusion.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 woodland surface, tangent normal/AO and packed roughness; verified source lock",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/source-lock.json",
+          "sha256": "61fe540270ea83ce575a019d6a25a30397535ffd68167d3c68e5ee8515a306a3"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_06/albedo.jpg",
+          "sha256": "2bcfe6e3de263e50c236b1e7db09b674a4385e79f8906c94dce4c9d10afa7e18"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_06/normal.jpg",
+          "sha256": "73d28252b149b46c9274b3da84d2ffb6b7749ad9e2cf1c73906811dd90643822"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_06/occlusion.jpg",
+          "sha256": "8c0b015c87950ec3f5020319172fccd95195831c1ebe603a98685bbd9711780a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_06/roughness.jpg",
+          "sha256": "7eae1a43d6aaf62d5cfa421588348da44deffcbe7bdfe61ed758aef7a57a036e"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/forest_surface_material.py",
+      "source_sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4",
+      "output": "Textures/forest_rocky_track_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 woodland surface, tangent normal/AO and packed roughness; verified source lock",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/source-lock.json",
+          "sha256": "61fe540270ea83ce575a019d6a25a30397535ffd68167d3c68e5ee8515a306a3"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/albedo.jpg",
+          "sha256": "50a4dda30875020c64385261aa7e00e2155b592302fa6794165f58fae73cbd2c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/normal.jpg",
+          "sha256": "9c3a0200e02ce40edffbbf9f5f623ef08ea9b1b7812b556182ec978f88887151"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/occlusion.jpg",
+          "sha256": "d948c7578a122fdb592d9fda5de01746a9f567e0f2981bc7f89d3358422d0ad1"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/roughness.jpg",
+          "sha256": "89d4d50395eb92824a64132c4bc8a5a09009071e0b325ab66dc3104c7a3090ed"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/forest_surface_material.py",
+      "source_sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4",
+      "output": "Textures/forest_rocky_track_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 woodland surface, tangent normal/AO and packed roughness; verified source lock",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/source-lock.json",
+          "sha256": "61fe540270ea83ce575a019d6a25a30397535ffd68167d3c68e5ee8515a306a3"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/albedo.jpg",
+          "sha256": "50a4dda30875020c64385261aa7e00e2155b592302fa6794165f58fae73cbd2c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/normal.jpg",
+          "sha256": "9c3a0200e02ce40edffbbf9f5f623ef08ea9b1b7812b556182ec978f88887151"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/occlusion.jpg",
+          "sha256": "d948c7578a122fdb592d9fda5de01746a9f567e0f2981bc7f89d3358422d0ad1"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/roughness.jpg",
+          "sha256": "89d4d50395eb92824a64132c4bc8a5a09009071e0b325ab66dc3104c7a3090ed"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/forest_surface_material.py",
+      "source_sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4",
+      "output": "Textures/forest_rocky_track_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 woodland surface, tangent normal/AO and packed roughness; verified source lock",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/source-lock.json",
+          "sha256": "61fe540270ea83ce575a019d6a25a30397535ffd68167d3c68e5ee8515a306a3"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/albedo.jpg",
+          "sha256": "50a4dda30875020c64385261aa7e00e2155b592302fa6794165f58fae73cbd2c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/normal.jpg",
+          "sha256": "9c3a0200e02ce40edffbbf9f5f623ef08ea9b1b7812b556182ec978f88887151"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/occlusion.jpg",
+          "sha256": "d948c7578a122fdb592d9fda5de01746a9f567e0f2981bc7f89d3358422d0ad1"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/roughness.jpg",
+          "sha256": "89d4d50395eb92824a64132c4bc8a5a09009071e0b325ab66dc3104c7a3090ed"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/forest_surface_material.py",
+      "source_sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4",
+      "output": "Textures/forest_rocky_track_occlusion.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 woodland surface, tangent normal/AO and packed roughness; verified source lock",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/source-lock.json",
+          "sha256": "61fe540270ea83ce575a019d6a25a30397535ffd68167d3c68e5ee8515a306a3"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/albedo.jpg",
+          "sha256": "50a4dda30875020c64385261aa7e00e2155b592302fa6794165f58fae73cbd2c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/normal.jpg",
+          "sha256": "9c3a0200e02ce40edffbbf9f5f623ef08ea9b1b7812b556182ec978f88887151"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/occlusion.jpg",
+          "sha256": "d948c7578a122fdb592d9fda5de01746a9f567e0f2981bc7f89d3358422d0ad1"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/roughness.jpg",
+          "sha256": "89d4d50395eb92824a64132c4bc8a5a09009071e0b325ab66dc3104c7a3090ed"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/forest_surface_material.py",
+      "source_sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4",
+      "output": "Textures/forest_leaf_bank_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 woodland surface, tangent normal/AO and packed roughness; verified source lock",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/source-lock.json",
+          "sha256": "61fe540270ea83ce575a019d6a25a30397535ffd68167d3c68e5ee8515a306a3"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/albedo.jpg",
+          "sha256": "e4aa2be8f80192378bc8aca363fc01b1f01639ebea5a87a3973c549861a01b7a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/normal.jpg",
+          "sha256": "78b24836c2a1ddcfbd81a493de89ee0722319187b39016022a21e63d710c9284"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/occlusion.jpg",
+          "sha256": "6fb25b448bac443f716a0bf5f84f499bddd2d7cbb3afc32f6e99f472a685c335"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/roughness.jpg",
+          "sha256": "e035404a2e16ac23782145b4aa29fb1b923569b2bbb8f6c6c01e194ade37f505"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/forest_surface_material.py",
+      "source_sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4",
+      "output": "Textures/forest_leaf_bank_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 woodland surface, tangent normal/AO and packed roughness; verified source lock",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/source-lock.json",
+          "sha256": "61fe540270ea83ce575a019d6a25a30397535ffd68167d3c68e5ee8515a306a3"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/albedo.jpg",
+          "sha256": "e4aa2be8f80192378bc8aca363fc01b1f01639ebea5a87a3973c549861a01b7a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/normal.jpg",
+          "sha256": "78b24836c2a1ddcfbd81a493de89ee0722319187b39016022a21e63d710c9284"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/occlusion.jpg",
+          "sha256": "6fb25b448bac443f716a0bf5f84f499bddd2d7cbb3afc32f6e99f472a685c335"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/roughness.jpg",
+          "sha256": "e035404a2e16ac23782145b4aa29fb1b923569b2bbb8f6c6c01e194ade37f505"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/forest_surface_material.py",
+      "source_sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4",
+      "output": "Textures/forest_leaf_bank_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 woodland surface, tangent normal/AO and packed roughness; verified source lock",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/source-lock.json",
+          "sha256": "61fe540270ea83ce575a019d6a25a30397535ffd68167d3c68e5ee8515a306a3"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/albedo.jpg",
+          "sha256": "e4aa2be8f80192378bc8aca363fc01b1f01639ebea5a87a3973c549861a01b7a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/normal.jpg",
+          "sha256": "78b24836c2a1ddcfbd81a493de89ee0722319187b39016022a21e63d710c9284"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/occlusion.jpg",
+          "sha256": "6fb25b448bac443f716a0bf5f84f499bddd2d7cbb3afc32f6e99f472a685c335"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/roughness.jpg",
+          "sha256": "e035404a2e16ac23782145b4aa29fb1b923569b2bbb8f6c6c01e194ade37f505"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/forest_surface_material.py",
+      "source_sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4",
+      "output": "Textures/forest_leaf_bank_occlusion.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 woodland surface, tangent normal/AO and packed roughness; verified source lock",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/source-lock.json",
+          "sha256": "61fe540270ea83ce575a019d6a25a30397535ffd68167d3c68e5ee8515a306a3"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/albedo.jpg",
+          "sha256": "e4aa2be8f80192378bc8aca363fc01b1f01639ebea5a87a3973c549861a01b7a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/normal.jpg",
+          "sha256": "78b24836c2a1ddcfbd81a493de89ee0722319187b39016022a21e63d710c9284"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/occlusion.jpg",
+          "sha256": "6fb25b448bac443f716a0bf5f84f499bddd2d7cbb3afc32f6e99f472a685c335"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/roughness.jpg",
+          "sha256": "e035404a2e16ac23782145b4aa29fb1b923569b2bbb8f6c6c01e194ade37f505"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/forest_surface_material.py",
+      "source_sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4",
+      "output": "Textures/forest_moss_carpet_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 woodland surface, tangent normal/AO and packed roughness; verified source lock",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/source-lock.json",
+          "sha256": "61fe540270ea83ce575a019d6a25a30397535ffd68167d3c68e5ee8515a306a3"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/albedo.jpg",
+          "sha256": "50a4dda30875020c64385261aa7e00e2155b592302fa6794165f58fae73cbd2c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/normal.jpg",
+          "sha256": "9c3a0200e02ce40edffbbf9f5f623ef08ea9b1b7812b556182ec978f88887151"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/occlusion.jpg",
+          "sha256": "d948c7578a122fdb592d9fda5de01746a9f567e0f2981bc7f89d3358422d0ad1"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/roughness.jpg",
+          "sha256": "89d4d50395eb92824a64132c4bc8a5a09009071e0b325ab66dc3104c7a3090ed"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/albedo.jpg",
+          "sha256": "e4aa2be8f80192378bc8aca363fc01b1f01639ebea5a87a3973c549861a01b7a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/normal.jpg",
+          "sha256": "78b24836c2a1ddcfbd81a493de89ee0722319187b39016022a21e63d710c9284"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/occlusion.jpg",
+          "sha256": "6fb25b448bac443f716a0bf5f84f499bddd2d7cbb3afc32f6e99f472a685c335"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/roughness.jpg",
+          "sha256": "e035404a2e16ac23782145b4aa29fb1b923569b2bbb8f6c6c01e194ade37f505"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/moss_albedo.png",
+          "sha256": "034b60fe425330d3661a9caa5ac41a9d117d09463be527f787cf709ecba7bb0c"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/moss_normal.png",
+          "sha256": "b8b09c58f754bf2b55eaf1ccbbe69f563e282167bf23adbfbfbd42f507779ffc"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/forest_surface_material.py",
+      "source_sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4",
+      "output": "Textures/forest_moss_carpet_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 woodland surface, tangent normal/AO and packed roughness; verified source lock",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/source-lock.json",
+          "sha256": "61fe540270ea83ce575a019d6a25a30397535ffd68167d3c68e5ee8515a306a3"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/albedo.jpg",
+          "sha256": "50a4dda30875020c64385261aa7e00e2155b592302fa6794165f58fae73cbd2c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/normal.jpg",
+          "sha256": "9c3a0200e02ce40edffbbf9f5f623ef08ea9b1b7812b556182ec978f88887151"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/occlusion.jpg",
+          "sha256": "d948c7578a122fdb592d9fda5de01746a9f567e0f2981bc7f89d3358422d0ad1"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/roughness.jpg",
+          "sha256": "89d4d50395eb92824a64132c4bc8a5a09009071e0b325ab66dc3104c7a3090ed"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/albedo.jpg",
+          "sha256": "e4aa2be8f80192378bc8aca363fc01b1f01639ebea5a87a3973c549861a01b7a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/normal.jpg",
+          "sha256": "78b24836c2a1ddcfbd81a493de89ee0722319187b39016022a21e63d710c9284"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/occlusion.jpg",
+          "sha256": "6fb25b448bac443f716a0bf5f84f499bddd2d7cbb3afc32f6e99f472a685c335"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/roughness.jpg",
+          "sha256": "e035404a2e16ac23782145b4aa29fb1b923569b2bbb8f6c6c01e194ade37f505"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/moss_albedo.png",
+          "sha256": "034b60fe425330d3661a9caa5ac41a9d117d09463be527f787cf709ecba7bb0c"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/moss_normal.png",
+          "sha256": "b8b09c58f754bf2b55eaf1ccbbe69f563e282167bf23adbfbfbd42f507779ffc"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/forest_surface_material.py",
+      "source_sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4",
+      "output": "Textures/forest_moss_carpet_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 woodland surface, tangent normal/AO and packed roughness; verified source lock",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/source-lock.json",
+          "sha256": "61fe540270ea83ce575a019d6a25a30397535ffd68167d3c68e5ee8515a306a3"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/albedo.jpg",
+          "sha256": "50a4dda30875020c64385261aa7e00e2155b592302fa6794165f58fae73cbd2c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/normal.jpg",
+          "sha256": "9c3a0200e02ce40edffbbf9f5f623ef08ea9b1b7812b556182ec978f88887151"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/occlusion.jpg",
+          "sha256": "d948c7578a122fdb592d9fda5de01746a9f567e0f2981bc7f89d3358422d0ad1"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/roughness.jpg",
+          "sha256": "89d4d50395eb92824a64132c4bc8a5a09009071e0b325ab66dc3104c7a3090ed"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/albedo.jpg",
+          "sha256": "e4aa2be8f80192378bc8aca363fc01b1f01639ebea5a87a3973c549861a01b7a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/normal.jpg",
+          "sha256": "78b24836c2a1ddcfbd81a493de89ee0722319187b39016022a21e63d710c9284"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/occlusion.jpg",
+          "sha256": "6fb25b448bac443f716a0bf5f84f499bddd2d7cbb3afc32f6e99f472a685c335"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/roughness.jpg",
+          "sha256": "e035404a2e16ac23782145b4aa29fb1b923569b2bbb8f6c6c01e194ade37f505"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/moss_albedo.png",
+          "sha256": "034b60fe425330d3661a9caa5ac41a9d117d09463be527f787cf709ecba7bb0c"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/moss_normal.png",
+          "sha256": "b8b09c58f754bf2b55eaf1ccbbe69f563e282167bf23adbfbfbd42f507779ffc"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/forest_surface_material.py",
+      "source_sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4",
+      "output": "Textures/forest_moss_carpet_occlusion.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 woodland surface, tangent normal/AO and packed roughness; verified source lock",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/source-lock.json",
+          "sha256": "61fe540270ea83ce575a019d6a25a30397535ffd68167d3c68e5ee8515a306a3"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/albedo.jpg",
+          "sha256": "50a4dda30875020c64385261aa7e00e2155b592302fa6794165f58fae73cbd2c"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/normal.jpg",
+          "sha256": "9c3a0200e02ce40edffbbf9f5f623ef08ea9b1b7812b556182ec978f88887151"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/occlusion.jpg",
+          "sha256": "d948c7578a122fdb592d9fda5de01746a9f567e0f2981bc7f89d3358422d0ad1"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/forest_ground_04/roughness.jpg",
+          "sha256": "89d4d50395eb92824a64132c4bc8a5a09009071e0b325ab66dc3104c7a3090ed"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/albedo.jpg",
+          "sha256": "e4aa2be8f80192378bc8aca363fc01b1f01639ebea5a87a3973c549861a01b7a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/normal.jpg",
+          "sha256": "78b24836c2a1ddcfbd81a493de89ee0722319187b39016022a21e63d710c9284"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/occlusion.jpg",
+          "sha256": "6fb25b448bac443f716a0bf5f84f499bddd2d7cbb3afc32f6e99f472a685c335"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/leaves_forest_ground/roughness.jpg",
+          "sha256": "e035404a2e16ac23782145b4aa29fb1b923569b2bbb8f6c6c01e194ade37f505"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/moss_albedo.png",
+          "sha256": "034b60fe425330d3661a9caa5ac41a9d117d09463be527f787cf709ecba7bb0c"
+        },
+        {
+          "source": "client/assets/art/citadel/textures/moss_normal.png",
+          "sha256": "b8b09c58f754bf2b55eaf1ccbbe69f563e282167bf23adbfbfbd42f507779ffc"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/forest_surface_material.py",
+      "source_sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4",
+      "output": "Textures/forest_ancient_bark_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 woodland surface, tangent normal/AO and packed roughness; verified source lock",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/source-lock.json",
+          "sha256": "61fe540270ea83ce575a019d6a25a30397535ffd68167d3c68e5ee8515a306a3"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/bark_brown_02/albedo.jpg",
+          "sha256": "920fa0bed0c9d78c1d530e99795113afd532d7db746de440f4a85d7c83ed0f1a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/bark_brown_02/normal.jpg",
+          "sha256": "0d5e691e8ad8bcd093a3587887fda2a6b4a948b5708a4f256f7919584c6eb857"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/bark_brown_02/occlusion.jpg",
+          "sha256": "f3572613f143ca84885f4b4e03332d9a8723420c740a12750ab538fad7f39552"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/bark_brown_02/roughness.jpg",
+          "sha256": "68125592de36e15bae7aa6db85c4d135aeb7e5653199ba226483a70f6d69837d"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/forest_surface_material.py",
+      "source_sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4",
+      "output": "Textures/forest_ancient_bark_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 woodland surface, tangent normal/AO and packed roughness; verified source lock",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/source-lock.json",
+          "sha256": "61fe540270ea83ce575a019d6a25a30397535ffd68167d3c68e5ee8515a306a3"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/bark_brown_02/albedo.jpg",
+          "sha256": "920fa0bed0c9d78c1d530e99795113afd532d7db746de440f4a85d7c83ed0f1a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/bark_brown_02/normal.jpg",
+          "sha256": "0d5e691e8ad8bcd093a3587887fda2a6b4a948b5708a4f256f7919584c6eb857"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/bark_brown_02/occlusion.jpg",
+          "sha256": "f3572613f143ca84885f4b4e03332d9a8723420c740a12750ab538fad7f39552"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/bark_brown_02/roughness.jpg",
+          "sha256": "68125592de36e15bae7aa6db85c4d135aeb7e5653199ba226483a70f6d69837d"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/forest_surface_material.py",
+      "source_sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4",
+      "output": "Textures/forest_ancient_bark_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 woodland surface, tangent normal/AO and packed roughness; verified source lock",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/source-lock.json",
+          "sha256": "61fe540270ea83ce575a019d6a25a30397535ffd68167d3c68e5ee8515a306a3"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/bark_brown_02/albedo.jpg",
+          "sha256": "920fa0bed0c9d78c1d530e99795113afd532d7db746de440f4a85d7c83ed0f1a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/bark_brown_02/normal.jpg",
+          "sha256": "0d5e691e8ad8bcd093a3587887fda2a6b4a948b5708a4f256f7919584c6eb857"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/bark_brown_02/occlusion.jpg",
+          "sha256": "f3572613f143ca84885f4b4e03332d9a8723420c740a12750ab538fad7f39552"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/bark_brown_02/roughness.jpg",
+          "sha256": "68125592de36e15bae7aa6db85c4d135aeb7e5653199ba226483a70f6d69837d"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/forest_surface_material.py",
+      "source_sha256": "e10b19ad0d3768a12ab1ca246d4d2c4cf766598249969f34db903ab3b6f702f4",
+      "output": "Textures/forest_ancient_bark_occlusion.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Graded Poly Haven CC0 woodland surface, tangent normal/AO and packed roughness; verified source lock",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/source-lock.json",
+          "sha256": "61fe540270ea83ce575a019d6a25a30397535ffd68167d3c68e5ee8515a306a3"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/bark_brown_02/albedo.jpg",
+          "sha256": "920fa0bed0c9d78c1d530e99795113afd532d7db746de440f4a85d7c83ed0f1a"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/bark_brown_02/normal.jpg",
+          "sha256": "0d5e691e8ad8bcd093a3587887fda2a6b4a948b5708a4f256f7919584c6eb857"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/bark_brown_02/occlusion.jpg",
+          "sha256": "f3572613f143ca84885f4b4e03332d9a8723420c740a12750ab538fad7f39552"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/forest-surfaces/bark_brown_02/roughness.jpg",
+          "sha256": "68125592de36e15bae7aa6db85c4d135aeb7e5653199ba226483a70f6d69837d"
         }
       ]
     },

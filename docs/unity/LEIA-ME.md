@@ -29,6 +29,7 @@
 - [Geleira Partida: segunda produção de geologia, neve, arquitetura e maciços](GLACIER_PRODUCTION.md)
 - [Templo Vulcânico: segunda produção de cantaria, magma, colunatas e caldeira](VOLCANO_PRODUCTION.md)
 - [Floresta Arcana: carvalhos, ruínas e vegetação otimizada](FOREST_PRODUCTION.md)
+- [Floresta Arcana orgânica: caminho de pedras, raízes físicas e dossel](FOREST_ORGANIC.md)
 - [Ruínas no Céu: calcário, degraus, cascatas e nuvens](SKY_PRODUCTION.md)
 - [Santuário das Armadilhas: arquitetura e avisos dos oito elementos](SANCTUARY_PRODUCTION.md)
 - [Iluminação integrada: seis perfis, sombras, reflexos e atmosfera](INTEGRATED_LIGHTING.md)

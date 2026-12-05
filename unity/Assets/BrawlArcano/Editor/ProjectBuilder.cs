@@ -244,12 +244,26 @@ namespace BrawlArcano.EditorTools {
             LibraryLit("ForestMasonry","library_mosswall","#e8d8b8",.75f);
             LibraryLit("ForestCarvedStone","forest_weathered_paving","#ddd2b9",.90f);
             LibraryLit("ForestRuinRecess","library_mosswall","#9eaa89",.80f);
-            LibraryLit("ForestMasonryMoss","forest_leaf_litter","#a5c178",.82f);
-            LibraryLit("ForestEarth","forest_leaf_litter","#a09379",.85f);LibraryLit("ForestSoil","forest_leaf_litter","#c6bd96",.87f);
-            LibraryLit("ForestMoss","forest_leaf_litter","#b2bd85",.70f);
-            LibraryLit("ForestBark","biome_trunk01","#e8c8a2",.88f);
-            LibraryLit("ForestBarkDark","biome_trunk01","#8d7758",.85f);
-            LibraryLit("ForestBarkMoss","biome_trunk01","#a5bb74",.83f);
+            LibraryLit("ForestMasonryMoss","forest_moss_carpet","#c5ce9b",.89f);
+            LibraryLit("ForestEarth","forest_compacted_earth","#d0b99d",.86f);LibraryLit("ForestSoil","forest_rocky_track","#d9cbb0",.91f);
+            LibraryLit("ForestLeafBed","forest_leaf_bank","#d5c5a3",.82f);
+            LibraryLit("ForestMoss","forest_moss_carpet","#d4d5a4",.82f);
+            var blend=MaterialAsset("ForestGroundBlend","BrawlArcano/ForestGroundBlend");
+            foreach(var layer in new[]{("Base","Earth","forest_compacted_earth"),("Rock","Rock","forest_rocky_track"),("Moss","Moss","forest_moss_carpet"),("Leaf","Leaf","forest_leaf_bank")}){
+                blend.SetTexture("_"+layer.Item1+"Map",Load<Texture2D>(Generated+"Textures/"+layer.Item3+"_albedo.png"));
+                blend.SetTexture(layer.Item1=="Base"?"_BumpMap":"_"+layer.Item1+"Normal",Load<Texture2D>(Generated+"Textures/"+layer.Item3+"_normal.png"));
+                blend.SetTexture("_"+layer.Item2+"Surface",Load<Texture2D>(Generated+"Textures/"+layer.Item3+"_metallicsmooth.png"));
+            }
+            blend.SetColor("_BaseColor",new Color(1.04f,1.04f,1.04f));EditorUtility.SetDirty(blend);materials.Add(new MaterialEntry{key="ForestGroundBlend",material=blend});
+            Lit("ForestGrassTuft","#b9d083","moss",0,.22f);
+            var grass=materials.Last().material;grass.SetFloat("_Cull",0);grass.doubleSidedGI=true;
+            grass.SetShaderPassEnabled("ShadowCaster",false);EditorUtility.SetDirty(grass);
+            Lit("ForestBlossom","#f3e4bd","",0,.28f,.08f);
+            var petals=materials.Last().material;petals.SetFloat("_Cull",0);petals.doubleSidedGI=true;
+            petals.SetShaderPassEnabled("ShadowCaster",false);EditorUtility.SetDirty(petals);
+            LibraryLit("ForestBark","forest_ancient_bark","#e3c8af",1.04f);
+            LibraryLit("ForestBarkDark","forest_ancient_bark","#aa9279",1.06f);
+            LibraryLit("ForestBarkMoss","forest_ancient_bark","#b2c386",.86f);
             Lit("ForestBronze","#d0b279","bronze",.58f,.44f);
             Lit("ForestRune","#38c9d8","",.03f,.55f,1.2f);
             Lit("ForestRelicCrystal","#26bce8","",.06f,.68f,1.55f);
@@ -260,7 +274,7 @@ namespace BrawlArcano.EditorTools {
                 m.doubleSidedGI=true;EditorUtility.SetDirty(m);materials.Add(new MaterialEntry{key=leaf.Item1,material=m});
             }
             Lit("MushroomStem","#e3d1aa","wood");Lit("MushroomCap","#df9844","bronze",0,.39f,.18f);Lit("MushroomGills","#c18b50","wood");
-            LibraryLit("ForestPaving","forest_weathered_paving","#e0d6bd",.90f);LibraryLit("ForestPavingWarm","forest_weathered_paving","#eac9a6",.82f);
+            LibraryLit("ForestPaving","forest_weathered_paving","#d8d1c8",.96f);LibraryLit("ForestPavingWarm","forest_weathered_paving","#e5c7ae",.86f);
             LibraryLit("SkyPaving","sky_limestone","#e0d6d1",.86f);LibraryLit("SkyPavingWarm","sky_limestone","#f3dfbd",.80f);
             LibraryLit("SkyMasonry","sky_limestone","#e6d6c5",.85f);
             LibraryLit("SkyCarvedStone","sky_limestone","#edd9ae",.84f);

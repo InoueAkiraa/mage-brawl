@@ -37,23 +37,25 @@ namespace BrawlArcano.World {
             m.RecalculateNormals();m.RecalculateTangents();m.RecalculateBounds();return save(name,m);
         }
         public static Collider[] Create(ArtCatalog art,TerrainTile[] tiles,Func<string,Mesh,Mesh> save){
+            return Courses(art,tiles,save,"Sanctuary","SanctuaryPavingWarm","SanctuaryTrim",
+                new[]{-21.50f,-22.34f,-23.18f,-26.42f},new[]{.26f,.43f,Top},new[]{7.8f,6.6f,5.35f},-.24f);
+        }
+        // Shared physically clipped stone courses; each fragment belongs
+        // exclusively to the terrain sector that owns its footprint.
+        public static Collider[] Courses(ArtCatalog art,TerrainTile[] tiles,Func<string,Mesh,Mesh> save,
+                         string prefix,string paving,string trim,float[] edges,float[] levels,float[] widths,float bed){
             var result=new List<Collider>();
-            // Front tread at z=-21.5, next at -22.34 and raised dais under sealed gate.
-            float[] edges={-21.50f,-22.34f,-23.18f,-26.42f};float[] levels={.26f,.43f,Top};
-            for(int tier=0;tier<3;tier++){
+            for(int tier=0;tier<levels.Length;tier++){
                 foreach(var tile in tiles){
-                    var p=new List<Vector2>(tile.boundary);
-                    // Flared approach: the central spawn sectors stay protected, while
-                    // the outer lower courses extend across destructible side sectors.
-                    float w=tier==0?7.8f:tier==1?6.6f:5.35f;
+                    var p=new List<Vector2>(tile.boundary);float w=widths[tier];
                     p=Clip(p,Vector2.right,w);p=Clip(p,Vector2.left,w);
                     p=Clip(p,Vector2.up,edges[tier]);p=Clip(p,Vector2.down,-edges[tier+1]);
                     if(p.Count<3||Area(p)<.003f)continue;
-                    var name="Sanctuary stair "+tier+" • "+tile.name;
+                    var name=prefix+" stair "+tier+" • "+tile.name;
                     var piece=new GameObject(name);piece.transform.SetParent(tile.surface.transform,false);
-                    var mesh=Make("sanctuary_stair_"+tier+"_"+tile.name,p,levels[tier],tier==0?-.24f:levels[tier-1]-.035f,save);
+                    var mesh=Make(prefix.ToLowerInvariant()+"_stair_"+tier+"_"+tile.name,p,levels[tier],tier==0?bed:levels[tier-1]-.035f,save);
                     piece.AddComponent<MeshFilter>().sharedMesh=mesh;
-                    piece.AddComponent<MeshRenderer>().sharedMaterials=new[]{art.Material("SanctuaryPavingWarm"),art.Material("SanctuaryTrim")};
+                    piece.AddComponent<MeshRenderer>().sharedMaterials=new[]{art.Material(paving),art.Material(trim)};
                     var c=piece.AddComponent<MeshCollider>();c.sharedMesh=mesh;result.Add(c);
                 }
             }

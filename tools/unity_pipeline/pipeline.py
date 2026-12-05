@@ -202,6 +202,17 @@ def prepare():
             "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project with CC0 inputs",
             "origin":"Blue-green woodland sky and golden haze derived from audited CC0 panoramas",
             "original_project_dependencies":[{"source":f.relative_to(ROOT).as_posix(),"sha256":sha(f)} for f in (forest_sky/"sky_day.png",forest_sky/"sky_forest.png")]})
+        forest_surface=ROOT/"tools/unity_pipeline/forest_surface_material.py"
+        checkrun([sys.executable,forest_surface,stage/"Textures"])
+        sys.path.insert(0,str(forest_surface.parent))
+        from forest_surface_material import SOURCES as FOREST_SURFACES,inputs as forest_inputs
+        for key in FOREST_SURFACES:
+            for suffix in ("albedo","normal","metallicsmooth","occlusion"):
+                dst="Textures/"+key+"_"+suffix+".png"
+                records.append({"source":forest_surface.relative_to(ROOT).as_posix(),"source_sha256":sha(forest_surface),
+                    "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project with CC0 inputs",
+                    "origin":"Graded Poly Haven CC0 woodland surface, tangent normal/AO and packed roughness; verified source lock",
+                    "original_project_dependencies":[{"source":f.relative_to(ROOT).as_posix(),"sha256":sha(f)} for f in forest_inputs(key)]})
         sky_production=ROOT/"tools/unity_pipeline/sky_production.py"
         checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",sky_production,"--",stage/"Models",REVIEW/"sky-production.json"],stdout=(REVIEW/"sky-production.log").open("w"),stderr=subprocess.STDOUT)
         for row in read(REVIEW/"sky-production.json"):

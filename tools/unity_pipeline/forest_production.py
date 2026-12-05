@@ -43,6 +43,33 @@ def sweep(m,points,radii,mat,seed,sides=14,samples=3):
             if (k+j//4)%sides in (1,2) and j<6:m.m[f]=MOSS
             elif (k*3+j//4)%11==0:m.m[f]=DARK
 
+class BarkMesh(Mesh):
+    """Cylindrical UVs follow the actual curved sweep, so bark grain flows
+    around roots and elbows instead of projecting as disconnected squares."""
+    def __init__(self,name):
+        super().__init__(name);self.bark_uv={}
+    def rows(self,rings,mat,caps=True,smooth=False,repeats=None,offset=None):
+        first_v=len(self.v);first_f=len(self.f);n=len(rings[0])
+        super().rows(rings,mat,caps,smooth)
+        if mat not in (BARK,DARK,MOSS):return
+        centers=[sum((Vector(p) for p in ring),Vector())/n for ring in rings]
+        radius=sum((Vector(p)-centers[0]).length for p in rings[0])/n
+        repeat=max(1,round(tau*radius*.62)) if repeats is None else repeats
+        distance=[centers[0].z*.65 if offset is None else offset]
+        for j in range(1,len(rings)):distance.append(distance[-1]+(centers[j]-centers[j-1]).length*.65)
+        for j in range(len(rings)-1):
+            for k in range(n):
+                face=first_f+j*n+k
+                for row,col,u in ((j,k,k),(j,(k+1)%n,k+1),(j+1,(k+1)%n,k+1),(j+1,k,k)):
+                    self.bark_uv[(face,first_v+row*n+col)]=(u/n*repeat,distance[row])
+    def obj(self,materials):
+        ob=super().obj(materials);uv=ob.data.uv_layers.active
+        for face in ob.data.polygons:
+            for li in face.loop_indices:
+                q=self.bark_uv.get((face.index,ob.data.loops[li].vertex_index))
+                if q is not None:uv.data[li].uv=q
+        return ob
+
 class LeafMesh(Mesh):
     def __init__(self,name):super().__init__(name);self.leaf_uv={}
     def leaf(self,center,axis,width,length,mat,rng):
@@ -64,15 +91,18 @@ class LeafMesh(Mesh):
         return ob
 
 def tree():
-    rng=random.Random(8181);g=groups();base,low,mid,top=g.values()
+    rng=random.Random(8181);g={n:BarkMesh(n) for n in groups()};base,low,mid,top=g.values()
     # Basal roots emerge at ground, then settle to low, navigable tips. The
     # canonical local physical trunk remains the gameplay cover.
     # One sweep, shared cross sections at the cuts. All four damage
     # pieces meet without discontinuous rings or horizontal exterior gaps.
     trunk=[(0,0,0),(0,.06,.36),(.04,.09,.76),(-.21,.20,2.2),(-.83,.30,4.4),(-1.38,.38,6.8),(-2.16,.17,9.6),(-2.78,.37,12.5),(-3.11,.76,15.0),(-3.63,1.0,18),(-3.25,1.4,20.6),(-3.0,1.9,22.6)]
     rings=sweep(None,trunk,[3.12,2.85,2.57,2.24,1.87,1.47,1.28,1.00,.74,.47,.28,.045],BARK,81,24,4)
+    ring_centers=[sum((Vector(p) for p in ring),Vector())/len(ring) for ring in rings]
+    distance=[0]
+    for j in range(1,len(rings)):distance.append(distance[-1]+(ring_centers[j]-ring_centers[j-1]).length*.65)
     for group,a,b in ((base,0,8),(low,8,20),(mid,20,32),(top,32,len(rings)-1)):
-        group.rows(rings[a:b+1],BARK,smooth=True)
+        group.rows(rings[a:b+1],BARK,smooth=True,repeats=10,offset=distance[a])
     # Additional bark buttress lends the centuries-old trunk a twisting,
     # knotted silhouette. It tapers into the main lower trunk.
     sweep(low,[(1.62,-.75,.56),(1.04,-.88,2.6),(-.12,-.70,4.8),(-1.22,-.40,6.0)],[.68,.61,.37,.035],DARK,665,12,4)
@@ -83,6 +113,13 @@ def tree():
         # Fine secondary root fingers and moss-covered basal seams.
         if k%2==0:
             sweep(base,[d*2.40+s*.28+Vector((0,0,.23)),d*3.35-s*.24+Vector((0,0,.14)),d*(ext-.35)-s*.85+Vector((0,0,.06))],[.29,.20,.025],MOSS,440+k,8,3)
+    # Braided woody ridges and branch knots form the sculptural basal trunk.
+    for k in range(4):
+        angle=k*tau/4+.31;d=Vector((cos(angle),sin(angle),0));side=Vector((-sin(angle),cos(angle),0))
+        pts=[d*3.09+Vector((0,0,.12)),d*2.2+side*.42+Vector((-.20,0,1.9)),
+             d*1.72+side*.68+Vector((-.72,.1,3.75)),d*1.30+side*.45+Vector((-1.10,.16,5.25))]
+        sweep(low,pts,[.53,.65,.39,.035],BARK,609+k,12,4)
+        sweep(base,[d*3.04+Vector((0,0,.3)),d*3.75+side*.48+Vector((0,0,.16)),d*5.12+side*.88+Vector((0,0,.055))],[.39,.27,.025],MOSS,640+k,10,3)
     # Crooked elbows continue into real, branching overhead arms. Their
     # horizontal sweep is deliberately asymmetrical, toward the ritual court.
     clusters=[]
@@ -112,17 +149,38 @@ def tree():
         sweep(top,[p,tuple(Vector(p).lerp(Vector(q),.64)+Vector((0,0,.40))),q],[.30,.17,.035],BARK,401+j,11,3)
         clusters.append((Vector(q),2.4))
     clusters.extend([(Vector((-12.3,2.6,14.0)),2.75),(Vector((-3.2,1.7,22.3)),2.75),(Vector((-1.4,1.1,20.6)),2.45)])
+    # Low canopy arches frame the courtyard, not just high twigs at the
+    # extremities. The branch stays above the real combat route.
+    for k,(start,knee,end) in enumerate([
+        ((-3.3,.15,7.3),(-6.5,-1.6,9.0),(-10.8,-2.8,10.8)),
+        ((-4.9,.31,8.2),(-7.8,2.0,10.1),(-10.1,4.5,11.9)),
+        ((-3.0,.9,9.1),(-5.1,3.7,10.5),(-7.6,6.3,12.1))
+    ]):
+        sweep(top,[start,knee,end],[.54,.34,.062],BARK,501+k,12,4)
+        end=Vector(end);knee=Vector(knee)
+        for j in range(3):
+            pt=knee.lerp(end,.30+j*.30);tip=pt+Vector((-.3,(-1 if j%2 else 1)*1.25,.65+rng.random()*.6))
+            sweep(top,[pt,pt.lerp(tip,.55),tip],[.13,.073,.018],DARK,530+k*5+j,8,3)
+            clusters.append((tip,rng.uniform(1.55,2.05)))
     # Broad, sculpted leaves with real silhouettes. Dense volumes, not a
     # naked distribution of a few oversized quads.
     leaves=LeafMesh("Ancient oak crown leaves")
     for idx,(c,r) in enumerate(clusters):
-        for j in range(102):
+        for j in range(96):
             z=rng.uniform(-1,1);a=rng.uniform(0,tau);d=rng.random()**(1/3);h=sqrt(max(0,1-z*z))
             p=c+Vector((cos(a)*h,sin(a)*h,z*.65))*r*d
             tilt=rng.uniform(-.45,.55);axis=Vector((cos(a),sin(a),tilt))
-            size=rng.uniform(.45,.78)
+            size=rng.uniform(.38,.68)
             mat=LEAVES[0] if p.z<c.z-.3 else LEAVES[1] if rng.random()<.43 else LEAVES[2]
             leaves.leaf(p,axis,size*.73,size*1.25,mat,rng)
+    # Dangling woody lianas ending above the character capsule, part of
+    # the same damage stage as the canopy that supports them.
+    for k,(x,y,z) in enumerate([(-8.4,-2.2,10.3),(-9.5,2.6,11.5),(-5.8,3.5,10.1),(-11.0,1.0,12.4),(-6.7,-1.9,9.6)]):
+        depth=1.4+.23*k;points=[(x+.15*sin(j*1.3+k),y+.16*cos(j*.9+k),z-j*depth/7) for j in range(8)]
+        sweep(top,points,[.072-.006*j for j in range(8)],MOSS,712+k,7,2)
+        for j in range(1,7):
+            c=Vector(points[j]);direction=Vector(((-1)**j,.3*cos(j),-.30))
+            leaves.leaf(c+direction*.20,direction,.21,.44,LEAVES[j%3],rng)
     # Export crown as a proper nested object under the DamageTop group.
     return g,leaves
 
@@ -151,6 +209,24 @@ def pier():
         top.profile(radial(r,a,0,0),[(5.55,.10),(5.69,.20),(5.90,.16),(6.02,.06)],"ForestMasonryMoss",6,pi/6)
     return g
 
+def altar_crystal():
+    rng=random.Random(483);g=groups();base,low,mid,top=g.values()
+    for z,r,h,mat in [(.13,.80,.24,RECESS),(.30,.76,.14,STONE),(.43,.63,.13,TRIM)]:
+        base.profile((0,0,0),[(z-h/2,r*.96),(z+h/2,r)],mat,8,pi/8)
+    low.profile((0,0,0),[(.49,.57),(.56,.54),(.89,.50),(1.04,.59)],STONE,8,pi/8)
+    for k in range(4):
+        a=k*pi*.5
+        low.block(radial(.51,a,0,.76),(.25,.14,.43),TRIM,.035,a+pi/2)
+        low.gem(radial(.59,a,0,.78),.075,.20,"ForestRune",a,n=5)
+    mid.profile((0,0,0),[(1.02,.66),(1.14,.72),(1.24,.69),(1.29,.54)],TRIM,8,pi/8)
+    mid.circle((0,0,1.25),.43,.035,GOLD,n=24)
+    top.gem((0,0,1.89),.37,1.28,"ForestRelicCrystal",pi/6,6)
+    for k in range(3):
+        a=k*tau/3+.21
+        top.gem(radial(.35,a,0,1.50),.18,.57,"ForestRelicCrystal",a,n=5)
+        base.profile(radial(.68,a,0,0),[(.21,.14),(.34,.19),(.40,.08)],"ForestMasonryMoss",6,a)
+    return g
+
 def split_vault():
     m=Mesh("Fractured arch voussoirs")
     # One half: a real opening, from outer spring to broken upper tip.
@@ -161,6 +237,9 @@ def split_vault():
         ring0=[p(r0,a0,-.50),p(r0,a1,-.50),p(r1,a1,-.50),p(r1,a0,-.50)]
         ring1=[p(r0,a0,.50),p(r0,a1,.50),p(r1,a1,.50),p(r1,a0,.50)]
         m.rows([ring0,ring1],TRIM if j%3==0 else STONE)
+        for side in (-1,1):
+            # Carved concentric bronze trim follows each solid voussoir.
+            m.tube([p(2.78,a0,side*.515),p(2.81,(a0+a1)*.5,side*.535),p(2.78,a1,side*.515)],.031,GOLD,5)
         if j%2==0:
             m.tube([p(r1+.018,a0,-.52),p(r1+.05,(a0+a1)*.5,-.52),p(r1+.018,a1,-.52)],.07,"ForestMasonryMoss",6)
     return {m.name:m}
@@ -251,7 +330,7 @@ def export(out,report,library):
         row={"output":path.name,"triangles":after["triangles"],"pre_export_triangles":before["triangles"],"uv":True,"normals_finite":True,"degenerate_triangles":0,"materials":after["materials"],"roundtrip":"pass"}
         if dependency:row["library_input"]=dependency
         rows.append(row);print("FOREST PRODUCTION PASS",name,after["triangles"],flush=True)
-    for name,fn,budget in [("hero_forest_oak",tree,57000),("hero_forest_pier",pier,7000),("forest_split_vault",split_vault,1500),("forest_reliquary",relic,2000)]:
+    for name,fn,budget in [("hero_forest_oak",tree,57000),("hero_forest_pier",pier,7000),("hero_forest_crystal",altar_crystal,2200),("forest_split_vault",split_vault,1500),("forest_reliquary",relic,2000)]:
         fresh();mats=make_materials()
         for key,src in [(BARK,"Bark"),(DARK,"Wood"),(MOSS,"Moss"),(STONE,"Sandstone"),(TRIM,"StoneLight"),(RECESS,"Slate"),(GOLD,"Bronze"),("ForestMasonryMoss","Moss"),("ForestRune","Crystal"),("ForestRelicCrystal","Crystal"),(LEAVES[0],"LeafDark"),(LEAVES[1],"Leaf"),(LEAVES[2],"Moss")]:
             mats[key]=mats[src].copy();mats[key].name=key

@@ -60,6 +60,7 @@ namespace BrawlArcano.World {
                 bool ancientForestTree=forestTree&&spec.id.StartsWith("forest_ancient_tree");
                 string key=ancientForestTree?"hero_forest_oak":forestTree?"forest_tree_medium_"+((spec.id[spec.id.Length-1]%2)+1):
                     biome=="forest"&&spec.kind=="column"?"hero_forest_pier":
+                    biome=="forest"&&spec.kind=="crystal"?"hero_forest_crystal":
                     biome=="sky"&&spec.kind=="column"?"hero_sky_pier":
                     biome=="sky"&&spec.kind=="crystal"?"hero_sky_relic":
                     biome=="glacier"&&spec.kind=="glacier_portal"?"hero_glacier_gateway":
@@ -176,6 +177,7 @@ namespace BrawlArcano.World {
             if(sky||glacier)arena.terrain=platformTiles.ToArray();
             if(sky)arena.terraces=SkyTerrace.Create(art,floorRoot.transform,saveTerrain);
             if(traps)arena.terraces=SanctuaryStairs.Create(art,arena.terrain,saveTerrain);
+            if(forest)arena.terraces=ForestRootLayout.Create(spec,art,arena.terrain,saveTerrain);
             foreach(var s in spec.structures){
                 var placed=s;
                 if(spec.id=="island"){
@@ -184,7 +186,8 @@ namespace BrawlArcano.World {
                 }
                 if(forest||sky||glacier||volcano||traps){
                     placed=JsonUtility.FromJson<StructureSpec>(JsonUtility.ToJson(s));
-                    if(!sky){placed.y+=CitadelTerrain.SurfaceHeight(spec,s.x,s.z)-.04f;if(traps&&s.id=="traps_sanctuary")placed.y=SanctuaryStairs.Top-.035f;}
+                    if(!sky){placed.y+=CitadelTerrain.SurfaceHeight(spec,s.x,s.z)-.04f;if(traps&&s.id=="traps_sanctuary")placed.y=SanctuaryStairs.Top-.035f;
+                        if(forest&&(s.id=="forest_gate_l"||s.id=="forest_gate_r"))placed.y=ForestRootLayout.ApproachTop-.035f;}
                     else{
                         // The canonical sky layout has some cover on overhanging ledges.
                         // Fit its foundation height to the closest static platform, not a moving bridge.

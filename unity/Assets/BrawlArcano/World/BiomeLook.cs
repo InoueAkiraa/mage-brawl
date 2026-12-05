@@ -25,9 +25,9 @@ namespace BrawlArcano.World {
             switch(id){
             case "forest":
                 // Warm shafts across cool canopy shadow; soil stays olive/brown.
-                return new BiomeLook(id,C(1,.88f,.57f),3.1f,A(38,145),C(.57f,.79f,.89f),.47f,A(40,225),
-                    C(.53f,.63f,.48f),C(.40f,.46f,.36f),C(.31f,.30f,.20f),C(.37f,.49f,.42f),.0075f,
-                    C(.45f,.56f,.43f),C(.98f,.82f,.47f),new Vector4(.018f,.20f,.2f,.34f),.59f,132,Color.white,.44f,7,.20f,2);
+                return new BiomeLook(id,C(1,.91f,.65f),2.84f,A(38,145),C(.58f,.81f,.94f),.58f,A(40,225),
+                    C(.55f,.65f,.53f),C(.43f,.49f,.41f),C(.34f,.32f,.24f),C(.34f,.49f,.53f),.0075f,
+                    C(.39f,.54f,.51f),C(.98f,.85f,.52f),new Vector4(.018f,.20f,.2f,.34f),.59f,132,Color.white,.44f,7,.20f,2);
             case "sky":
                 // Sun-washed limestone above blue shadow and a humid cloud sea.
                 return new BiomeLook(id,C(1,.94f,.80f),2.65f,A(48,218),C(.69f,.82f,1),.48f,A(35,135),

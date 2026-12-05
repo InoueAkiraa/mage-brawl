@@ -62,7 +62,7 @@ public sealed class CoreContracts {
     [Test] public void BiomePrefabContracts(){
         var c=Load();var forest=c.Arena("forest").prefab.GetComponent<ArenaRuntime>();var sky=c.Arena("sky").prefab.GetComponent<ArenaRuntime>();
         Assert.That(forest.structures.Count(s=>s.spec.id.StartsWith("s")),Is.EqualTo(88));
-        Assert.That(forest.structures.Length,Is.EqualTo(96));
+        Assert.That(forest.structures.Length,Is.EqualTo(98));
         Assert.That(forest.terrain.Length,Is.GreaterThan(150));
         Assert.That(forest.structures.Where(s=>s.spec.kind=="tree"||s.spec.kind=="bigtree").All(s=>s.HasStages&&s.ruin),Is.True);
         Assert.That(forest.GetComponentsInChildren<LinkedArch>().Length,Is.EqualTo(3));
@@ -187,5 +187,40 @@ public sealed class CoreContracts {
             var settings=new TextureImporterSettings();importer.ReadTextureSettings(settings);
             Assert.That(settings.cubemapConvolution,Is.EqualTo(TextureImporterCubemapConvolution.Specular));
         }
+    }
+    [Test] public void ForestSurfaceContainsRealCurvedPathsRootCollidersAndFourTextureWeights(){
+        var forest=Load().Arena("forest").prefab.GetComponent<ArenaRuntime>();
+        Assert.That(forest.structures.Count(s=>s.spec.id.StartsWith("forest_ward_")),Is.EqualTo(2));
+        Assert.That(forest.structures.Where(s=>s.spec.id.StartsWith("forest_ward_")).All(s=>s.spec.kind=="crystal"&&s.HasStages&&s.collision),Is.True);
+        var art=AssetDatabase.LoadAssetAtPath<BrawlArcano.Art.ArtCatalog>(ProjectBuilder.Baked+"Data/ArtCatalog.asset");
+        Assert.That(art.Material("ForestGroundBlend").shader.name,Is.EqualTo("BrawlArcano/ForestGroundBlend"));
+        Assert.That(art.Model("hero_forest_crystal"),Is.Not.Null);
+        var roots=forest.GetComponentsInChildren<ForestRootSurface>(true);
+        Assert.That(roots.Length,Is.GreaterThanOrEqualTo(7));
+        Assert.That(roots.Any(r=>!r.owner.reinforced),Is.True);
+        foreach(var root in roots){
+            Assert.That(root.GetComponentInParent<TerrainTile>(true),Is.SameAs(root.owner));
+            Assert.That(root.surface.sharedMesh,Is.SameAs(root.intact));
+            Assert.That(root.collision.sharedMesh,Is.SameAs(root.intact));
+            Assert.That(root.fractured.GetIndexCount(0),Is.LessThan(root.intact.GetIndexCount(0)));
+            Assert.That(forest.terraces.Contains(root.collision),Is.True);
+        }
+        double Area(Mesh mesh,int index,float min,float max){
+            var v=mesh.vertices;var ids=mesh.GetTriangles(index);double sum=0;
+            for(int i=0;i<ids.Length;i+=3){
+                var a=v[ids[i]];var b=v[ids[i+1]];var c=v[ids[i+2]];var mid=(a+b+c)/3;
+                float r=new Vector2(mid.x,mid.z).magnitude;
+                if(r>=min&&r<max)sum+=Mathf.Abs(Vector3.Cross(b-a,c-a).y)*.5;
+            }
+            return sum;
+        }
+        var meshes=forest.terrain.Select(t=>t.stages[0]).ToArray();
+        Assert.That(meshes.All(m=>m.subMeshCount==9&&m.colors.Length==m.vertexCount),Is.True);
+        double inside=meshes.Sum(m=>Area(m,0,0,4.5f)+Area(m,1,0,4.5f))/meshes.Sum(m=>Area(m,2,0,4.5f));
+        double outside=meshes.Sum(m=>Area(m,0,7,12)+Area(m,1,7,12))/meshes.Sum(m=>Area(m,2,7,12));
+        Assert.That(inside,Is.GreaterThan(.70),"Retain engraved ritual court");
+        Assert.That(outside,Is.LessThan(.48),"No wall-to-wall paving in woodland banks");
+        Assert.That(meshes.Sum(m=>(long)m.GetIndexCount(7)),Is.GreaterThan(3000),"Stage-owned grass");
+        Assert.That(meshes.Sum(m=>(long)m.GetIndexCount(8)),Is.GreaterThan(100),"Actual low flowers");
     }
 }

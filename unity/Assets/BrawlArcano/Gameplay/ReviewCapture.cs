@@ -8,7 +8,7 @@ using BrawlArcano.Core;
 namespace BrawlArcano.Gameplay {
     /// <summary>Desktop-player review harness. Never claims a headless rendering as a screenshot.</summary>
     public sealed class ReviewCapture:MonoBehaviour {
-        [Serializable] sealed class Report{public string mode,arena,renderer,device;public int width,height,frames;public float medianMs,p90Ms,p99Ms;public string screenshot;}
+        [Serializable] sealed class Report{public string mode,arena,renderer,device;public int width,height,frames;public float medianMs,p90Ms,p99Ms;public string screenshot;public int rootStage=-1;public string rootTile;}
         [Serializable] sealed class ElementReview{public string renderer;public string[] confirmed;public string[] screenshots;}
         [Serializable] sealed class TrapReview{public string arena,renderer,spell,trapId;public bool charged,neutralImpact;public string[] screenshots;}
         IEnumerator CaptureTrap(TrainingSession s,string path,string trapId){
@@ -186,13 +186,13 @@ namespace BrawlArcano.Gameplay {
             if(mode=="spellbook"){yield return CaptureSpellbook(s,path);yield break;}
             if(mode=="rituals"){yield return CaptureRituals(s,path);yield break;}
             if(mode=="elements"){yield return CaptureElements(s,path);yield break;}
-            bool impactMode=mode.StartsWith("impact-",StringComparison.Ordinal);
+            bool impactMode=mode.StartsWith("impact-",StringComparison.Ordinal);int rootStage=-1;string rootTile="";
             bool composition=mode=="composition"||mode=="ground-detail";
             bool sanctuaryReview=mode=="traps-approach"||mode=="traps-obelisk"||mode=="traps-break";
             if(sanctuaryReview&&s.ArenaId!="traps"){Debug.LogError("Sanctuary review requires --arena=traps");Application.Quit(6);yield break;}
             bool skyReview=mode=="sky-crossing"||mode=="sky-edge"||mode=="sky-break";
             if(skyReview&&s.ArenaId!="sky"){Debug.LogError("Sky review requires --arena=sky");Application.Quit(6);yield break;}
-            bool forestReview=mode=="forest-court"||mode=="forest-oak"||mode=="forest-break";
+            bool forestReview=mode=="forest-court"||mode=="forest-oak"||mode=="forest-break"||mode=="forest-path"||mode=="forest-roots"||mode=="forest-root-break"||mode=="forest-approach";
             if(forestReview&&s.ArenaId!="forest"){Debug.LogError("Forest review requires --arena=forest");Application.Quit(6);yield break;}
             bool volcanoReview=mode=="volcano-approach"||mode=="volcano-edge"||mode=="volcano-break";
             if(volcanoReview&&s.ArenaId!="volcano"){Debug.LogError("Volcano review requires --arena=volcano");Application.Quit(6);yield break;}
@@ -230,6 +230,32 @@ namespace BrawlArcano.Gameplay {
                     if(!s.Arena.TryFloor(feet.x,feet.z,s.Clock,out var y)){Application.Quit(4);yield break;}
                     feet.y=y+.15f;s.Local.Respawn(feet);
                     s.cameraRig.LookAt(mode=="forest-court"?new Vector3(0,2.3f,-13):new Vector3(12,6.8f,2));
+                    s.hud.gameObject.SetActive(false);
+                }
+                if(mode=="forest-path"||mode=="forest-roots"||mode=="forest-root-break"||mode=="forest-approach"){
+                    bool rootMode=mode=="forest-roots"||mode=="forest-root-break";
+                    var feet=mode=="forest-path"?new Vector3(3.55f,0,13.8f):new Vector3(.2f,0,-8.0f);
+                    var look=mode=="forest-path"?new Vector3(0,2.9f,-10):new Vector3(0,3.35f,-13.8f);
+                    if(rootMode){
+                        var root=s.Arena.GetComponentsInChildren<BrawlArcano.World.ForestRootSurface>().Where(r=>!r.owner.reinforced)
+                            .OrderBy(r=>Vector2.Distance(r.owner.WorldCenter,new Vector2(5.9f,7.8f))).FirstOrDefault();
+                        if(!root){Application.Quit(4);yield break;}
+                        var center=root.intact.bounds.center;
+                        feet=center+new Vector3(-1.25f,0,2.8f);look=center+Vector3.up*.12f;
+                        if(mode=="forest-root-break"){
+                            s.Magic.DamageTerrain(root.owner,60,s.catalog.Spell("fire"),s.Local,s.Clock,center);yield return null;
+                            if(root.owner.DamageStage!=1||root.collision.sharedMesh!=root.fractured){Application.Quit(6);yield break;}
+                        }
+                        rootStage=root.owner.DamageStage;rootTile=root.owner.name;
+                        // Asset inspection in live terrain: same camera for
+                        // intact and fractured root, not a Blender substitute.
+                        s.enabled=false;s.cameraRig.ClearActor();
+                        s.cameraRig.transform.position=center+new Vector3(-1.35f,2.45f,2.55f);
+                        s.cameraRig.transform.LookAt(center);
+                    }else{
+                        if(!s.Arena.TryFloor(feet.x,feet.z,s.Clock,out var h)){Application.Quit(4);yield break;}
+                        feet.y=h+.16f;s.Local.Respawn(feet);s.cameraRig.LookAt(look);
+                    }
                     s.hud.gameObject.SetActive(false);
                 }
                 if(mode=="volcano-approach"){
@@ -364,7 +390,7 @@ namespace BrawlArcano.Gameplay {
             ScreenCapture.CaptureScreenshot(path);
             for(int i=0;i<120&&!File.Exists(path);i++)yield return null;
             frames.Sort();float Percentile(float p)=>frames[Mathf.Clamp(Mathf.CeilToInt(frames.Count*p)-1,0,frames.Count-1)];
-            var report=new Report{mode=mode,arena=s.ArenaId,renderer=SystemInfo.graphicsDeviceType.ToString(),device=SystemInfo.graphicsDeviceName,width=Screen.width,height=Screen.height,frames=frames.Count,medianMs=Percentile(.5f),p90Ms=Percentile(.9f),p99Ms=Percentile(.99f),screenshot=File.Exists(path)?path:"MISSING"};
+            var report=new Report{mode=mode,arena=s.ArenaId,renderer=SystemInfo.graphicsDeviceType.ToString(),device=SystemInfo.graphicsDeviceName,width=Screen.width,height=Screen.height,frames=frames.Count,medianMs=Percentile(.5f),p90Ms=Percentile(.9f),p99Ms=Percentile(.99f),screenshot=File.Exists(path)?path:"MISSING",rootStage=rootStage,rootTile=rootTile};
             File.WriteAllText(Path.ChangeExtension(path,"json"),JsonUtility.ToJson(report,true));
             Debug.Log("BRAWL REVIEW "+JsonUtility.ToJson(report));
             Application.Quit(File.Exists(path)?0:3);

@@ -63,3 +63,6 @@ Run the generated desktop player with `--review=lobby --capture=/absolute/path/l
 
 ### Iluminação integrada
 [Perfis por arena, reflexos, SSAO, perspectiva aérea e comparação nativa](../docs/unity/INTEGRATED_LIGHTING.md). O acabamento pigmentado permanece permanente; a iluminação segue a arena e o clima ritual.
+
+### Floresta orgânica
+[Trilhas, materiais CC0, raízes físicas, degraus e dossel](../docs/unity/FOREST_ORGANIC.md). As fontes de material 1k, gerador, shader e revisão real estão no repositório.

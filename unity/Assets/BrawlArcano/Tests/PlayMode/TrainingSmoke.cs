@@ -573,4 +573,37 @@ public sealed class TrainingSmoke {
         Assert.That(battle.Find("Aim").GetComponent<UnityEngine.UI.Outline>(),Is.Not.Null);
         s.BackToLobby();yield return null;
     }
+    [UnityTest] public IEnumerator WoodlandRootStairsAndCrystalUsePhysicalDamageOwners(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;s.SelectArena("forest");
+        s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);yield return new WaitForFixedUpdate();
+        float[] z={-11.17f,-12.03f,-13.65f};float[] y={.55f,.72f,ForestRootLayout.ApproachTop};
+        for(int i=0;i<3;i++){
+            Assert.That(s.Arena.TryFloor(.12f,z[i],s.Clock,out var h),Is.True);
+            Assert.That(h,Is.EqualTo(y[i]).Within(.028f),$"Woodland tread {i}");
+        }
+        var gate=s.Arena.structures.Single(t=>t.spec.id=="forest_gate_l");
+        Assert.That(gate.transform.position.y,Is.EqualTo(ForestRootLayout.ApproachTop-.035f).Within(.02f));
+        var root=s.Arena.GetComponentsInChildren<ForestRootSurface>().First(r=>!r.owner.reinforced);
+        var highest=root.intact.vertices.OrderByDescending(v=>v.y-(root.owner.TryHeight(v.x,v.z,out var floor)?floor:v.y)).First();
+        Assert.That(root.owner.TryHeight(highest.x,highest.z,out var baseY),Is.True);
+        Assert.That(s.Arena.TryFloor(highest.x,highest.z,s.Clock,out var rootY),Is.True);
+        Assert.That(rootY-baseY,Is.GreaterThan(.10f),"Root is actual walkable geometry");
+        var fire=s.catalog.Spell("fire");var owner=root.owner;
+        s.Magic.DamageTerrain(owner,60,fire,s.Local,s.Clock,highest);yield return null;
+        Assert.That(owner.DamageStage,Is.EqualTo(1));Assert.That(root.collision.sharedMesh,Is.SameAs(root.fractured));
+        s.Magic.DamageTerrain(owner,70,fire,s.Local,s.Clock,highest);yield return null;
+        Assert.That(owner.DamageStage,Is.EqualTo(2));Assert.That(root.collision.enabled||root.appearance.enabled,Is.False);
+        s.Magic.DamageTerrain(owner,60,fire,s.Local,s.Clock,highest);yield return null;
+        Assert.That(root.gameObject.activeInHierarchy,Is.False);
+        Assert.That(s.Arena.TryFloor(highest.x,highest.z,s.Clock,out _),Is.False);
+        owner.Restore();Physics.SyncTransforms();yield return null;
+        Assert.That(root.collision.enabled&&root.appearance.enabled,Is.True);
+        Assert.That(root.collision.sharedMesh,Is.SameAs(root.intact));
+        var ward=s.Arena.structures.First(t=>t.spec.id=="forest_ward_l");Assert.That(ward.Hp,Is.EqualTo(40));
+        s.Magic.DamageStructure(ward,ward.Hp+1,fire,s.Local,s.Clock);
+        Assert.That(ward.IsAlive,Is.False);Assert.That(ward.collision.enabled,Is.False);
+        ward.ApplyHp(ward.spec.hp,s.Clock,Color.clear);Assert.That(ward.collision.enabled,Is.True);
+        s.BackToLobby();yield return null;
+    }
 }

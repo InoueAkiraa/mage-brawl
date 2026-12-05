@@ -20,9 +20,9 @@ def main(model,output,texture_dir=None):
     for name in ("VolcanicRock","VolcanicMasonry","VolcanicTrim","VolcanicRecess","VolcanicAsh"):
         mapping[name]="volcanic_weathered"
     mapping.update({"VolcanicBronze":"bronze","VolcanicBanner":"robe"})
-    mapping.update({"ForestBark":"biome_trunk01","ForestBarkDark":"biome_trunk01","ForestBarkMoss":"biome_trunk01",
+    mapping.update({"ForestBark":"forest_ancient_bark","ForestBarkDark":"forest_ancient_bark","ForestBarkMoss":"forest_ancient_bark",
                     "ForestMasonry":"library_mosswall","ForestCarvedStone":"forest_weathered_paving","ForestRuinRecess":"library_mosswall",
-                    "ForestMasonryMoss":"forest_leaf_litter","ForestBronze":"bronze","ForestLeafDeep":"forest_leaf_vein","ForestLeafGold":"forest_leaf_vein","ForestLeafSun":"forest_leaf_vein"})
+                    "ForestMasonryMoss":"forest_moss_carpet","ForestBronze":"bronze","ForestLeafDeep":"forest_leaf_vein","ForestLeafGold":"forest_leaf_vein","ForestLeafSun":"forest_leaf_vein"})
     for key in ("SkyMasonry","SkyCarvedStone","SkyCliff","SkyCliffDeep"):mapping[key]="sky_limestone"
     mapping.update({"SkyMoss":"moss","SkyRoot":"wood","SkyBronze":"bronze","SkyBanner":"robe"})
     for key in ("SanctuaryMasonry","SanctuaryTrim","SanctuaryRecess","SanctuaryRock"):mapping[key]="sanctuary_weathered"
