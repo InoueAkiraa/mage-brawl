@@ -11,6 +11,66 @@ using GraphicsTier=BrawlArcano.Gameplay.GraphicsTier;
 using BrawlArcano.Core;
 using BrawlArcano.World;
 public sealed class TrainingSmoke {
+    [UnityTest] public IEnumerator TerrainShadowBatchFollowsTheExactDamageStageAndRestoration(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var session=Object.FindAnyObjectByType<TrainingSession>();var arena=session.Arena;
+        var tile=arena.terrain.First(t=>t.shadowBatch&&!t.reinforced);
+        var batch=tile.shadowBatch;var collision=tile.collision.sharedMesh;
+        Assert.That(batch.Active,Is.True);
+        Assert.That(batch.source.shadowCastingMode,Is.EqualTo(ShadowCastingMode.Off));
+        tile.Damage(TerrainTile.MaxHp*.30f,1);
+        Assert.That(tile.DamageStage,Is.EqualTo(1));Assert.That(batch.Active,Is.False);
+        Assert.That(batch.source.shadowCastingMode,Is.EqualTo(ShadowCastingMode.On));
+        tile.Damage(TerrainTile.MaxHp,2);
+        Assert.That(tile.Alive,Is.False);Assert.That(batch.Active,Is.False);Assert.That(tile.collision.enabled,Is.False);
+        tile.Restore();
+        Assert.That(batch.Active,Is.True);Assert.That(tile.collision.sharedMesh,Is.SameAs(collision));Assert.That(tile.collision.enabled,Is.True);
+        tile.UseShadowBatch=false;tile.Restore();
+        Assert.That(batch.Active,Is.False);Assert.That(batch.source.shadowCastingMode,Is.EqualTo(ShadowCastingMode.On));
+        tile.UseShadowBatch=true;tile.Restore();
+        Assert.That(batch.Active,Is.True);
+    }
+    [UnityTest] public IEnumerator SpatialFloorAndAreaQueriesMatchOrderedLinearAuthority(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var session=Object.FindAnyObjectByType<TrainingSession>();session.ReviewControlled=true;
+        var candidates=new System.Collections.Generic.List<TerrainTile>();
+        long indexedChecks=0,linearChecks=0;
+        foreach(var entry in session.catalog.arenas){
+            Assert.That(session.SelectArena(entry.spec.id),Is.True);
+            yield return null;
+            var arena=session.Arena;
+            Assert.That(arena.SpatialCells,Is.GreaterThan(0),entry.spec.id);
+            var points=new System.Collections.Generic.List<Vector2>();
+            float r=entry.spec.radius+18;
+            for(float x=-r;x<=r;x+=3.2f)for(float z=-r;z<=r;z+=3.2f)points.Add(new Vector2(x,z));
+            foreach(var tile in arena.terrain)points.Add(tile.WorldCenter);
+            foreach(float moment in new[]{0f,4.5f,11.2f}){
+                arena.Sample(moment);Physics.SyncTransforms();
+                foreach(var point in points){
+                    arena.UseSpatialQueries=true;long before=arena.FloorCandidateChecks;
+                    bool fast=arena.TryFloor(point.x,point.y,moment,out var a);indexedChecks+=arena.FloorCandidateChecks-before;
+                    arena.UseSpatialQueries=false;before=arena.FloorCandidateChecks;
+                    bool slow=arena.TryFloor(point.x,point.y,moment,out var b);linearChecks+=arena.FloorCandidateChecks-before;
+                    if(fast!=slow||fast&&Mathf.Abs(a-b)>.0001f)Assert.Fail($"{entry.spec.id} {moment} {point}: {fast}/{a} vs {slow}/{b}");
+                }
+                for(int i=0;i<points.Count;i+=67)foreach(float radius in new[]{1f,4.5f,15f}){
+                    var p=points[i];arena.UseSpatialQueries=true;
+                    arena.CollectTerrain(p.x,p.y,radius,candidates);
+                    var got=candidates.Where(t=>t.Distance(p.x,p.y)<=radius).ToArray();
+                    var expected=arena.terrain.Where(t=>t.Distance(p.x,p.y)<=radius).ToArray();
+                    Assert.That(got,Is.EqualTo(expected),entry.spec.id+" range query preserves all candidates and order");
+                }
+            }
+            var destroyed=arena.terrain.First(t=>!t.reinforced);var center=destroyed.WorldCenter;
+            destroyed.Damage(TerrainTile.MaxHp,12);Physics.SyncTransforms();
+            arena.UseSpatialQueries=true;bool indexed=arena.TryFloor(center.x,center.y,12,out var iy);
+            arena.UseSpatialQueries=false;bool reference=arena.TryFloor(center.x,center.y,12,out var ry);
+            Assert.That(indexed,Is.EqualTo(reference));Assert.That(iy,Is.EqualTo(ry).Within(.0001));
+            destroyed.Restore();arena.UseSpatialQueries=true;
+        }
+        Assert.That(indexedChecks,Is.LessThan(linearChecks/3));
+        Debug.Log($"BRAWL SPATIAL PARITY {indexedChecks} indexed vs {linearChecks} linear candidate checks");
+    }
     [UnityTest] public IEnumerator RealSceneryLodRestoresFullMeshWithoutAuthorityChanges(){
         yield return SceneManager.LoadSceneAsync("Training");yield return null;
         var session=Object.FindAnyObjectByType<TrainingSession>();

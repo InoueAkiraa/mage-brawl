@@ -22,6 +22,9 @@ namespace BrawlArcano.Gameplay {
             public float renderScale;
             public int msaa,shadowResolution,shadowCascades,additionalLights,mipLimit,eligibleDetails,culledDetails,ambientEmitters,lodCandidates,activeLods;
             public float shadowDistance;
+            public bool spatialQueries,shadowBatchesEnabled,releaseVisualCpu;
+            public int spatialCells,movingSectors,shadowBatches,shadowSlotsAvoided,readableActiveVisualMeshes,releasedVisualStageMeshes;
+            public long floorQueries,floorCandidateChecks,rangeQueries,rangeCandidates;
             public double lobbyReadyMs,arenaSetupMs,matchSetupMs,visualBudgetSetupMs;
             public long totalAllocatedBytes,totalReservedBytes,monoUsedBytes,monoHeapBytes;
             public Counter[] counters;
@@ -35,7 +38,12 @@ namespace BrawlArcano.Gameplay {
         readonly List<string> unavailable=new List<string>();
         readonly List<double> cpu=new List<double>(),gpu=new List<double>();
         readonly FrameTiming[] timings=new FrameTiming[1];
-        public NativeProfile(){
+        readonly long floorBefore,floorChecksBefore,rangeBefore,rangeCandidatesBefore;
+        public NativeProfile(TrainingSession session=null){
+            if(session&&session.Arena){
+                floorBefore=session.Arena.FloorQueries;floorChecksBefore=session.Arena.FloorCandidateChecks;
+                rangeBefore=session.Arena.RangeQueries;rangeCandidatesBefore=session.Arena.RangeCandidates;
+            }
             var handles=new List<ProfilerRecorderHandle>();ProfilerRecorderHandle.GetAvailable(handles);
             var wanted=new[]{"Main Thread","Render Thread","Draw Calls Count","SetPass Calls Count","Batches Count","Triangles Count","Vertices Count","Shadow Casters Count","GC Allocated In Frame","Total Used Memory","Total Reserved Memory","Gfx Used Memory","Texture Memory","Mesh Memory","Render Textures Bytes"};
             foreach(var name in wanted){
@@ -71,7 +79,16 @@ namespace BrawlArcano.Gameplay {
             if(cpu.Count>0)result.Add(Summarize("FrameTiming CPU","Milliseconds",cpu));else unavailable.Add("FrameTiming CPU");
             if(gpu.Count>0)result.Add(Summarize("FrameTiming GPU","Milliseconds",gpu));else unavailable.Add("FrameTiming GPU");
             var urp=GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
-            return new Report{quality=quality,renderScale=urp?urp.renderScale:1,msaa=urp?urp.msaaSampleCount:0,shadowResolution=urp?urp.mainLightShadowmapResolution:0,
+            var arena=session.Arena;
+            return new Report{quality=quality,spatialQueries=arena.UseSpatialQueries,shadowBatchesEnabled=arena.UseShadowBatches,releaseVisualCpu=arena.ReleaseVisualCpuCopies,
+                spatialCells=arena.SpatialCells,movingSectors=arena.MovingSectors,
+                floorQueries=arena.FloorQueries-floorBefore,floorCandidateChecks=arena.FloorCandidateChecks-floorChecksBefore,
+                rangeQueries=arena.RangeQueries-rangeBefore,rangeCandidates=arena.RangeCandidates-rangeCandidatesBefore,
+                shadowBatches=arena.terrain.Count(t=>t.shadowBatch&&t.shadowBatch.Active),
+                shadowSlotsAvoided=arena.terrain.Where(t=>t.shadowBatch&&t.shadowBatch.Active).Sum(t=>t.shadowBatch.mergedSlots-1),
+                readableActiveVisualMeshes=arena.terrain.Count(t=>t.Alive&&t.surface.sharedMesh.isReadable),
+                releasedVisualStageMeshes=arena.terrain.Sum(t=>t.stages.Count(m=>!m.isReadable)),
+                renderScale=urp?urp.renderScale:1,msaa=urp?urp.msaaSampleCount:0,shadowResolution=urp?urp.mainLightShadowmapResolution:0,
                 shadowCascades=urp?urp.shadowCascadeCount:0,additionalLights=urp?urp.maxAdditionalLightsCount:0,shadowDistance=urp?urp.shadowDistance:0,
                 mipLimit=QualitySettings.globalTextureMipmapLimit,eligibleDetails=session.VisualBudget?session.VisualBudget.EligibleDetails:0,culledDetails=session.VisualBudget?session.VisualBudget.CulledDetails:0,ambientEmitters=session.VisualBudget?session.VisualBudget.AmbientEmitters:0,lodCandidates=session.VisualBudget?session.VisualBudget.LodCandidates:0,activeLods=session.VisualBudget?session.VisualBudget.ActiveLods:0,visualBudgetSetupMs=session.LastVisualBudgetSetupMs,lobbyReadyMs=session.LobbyReadyMs,arenaSetupMs=session.LastArenaSetupMs,matchSetupMs=session.LastMatchSetupMs,
                 totalAllocatedBytes=Profiler.GetTotalAllocatedMemoryLong(),totalReservedBytes=Profiler.GetTotalReservedMemoryLong(),monoUsedBytes=Profiler.GetMonoUsedSizeLong(),monoHeapBytes=Profiler.GetMonoHeapSizeLong(),

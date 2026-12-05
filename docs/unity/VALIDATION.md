@@ -274,3 +274,7 @@ A [Geleira, o Vulcão e o Santuário](EXTREME_BIOMES.md) recebem terreno desnív
 ### Refinamento de performance
 
 **PASS:** 624 assets, 254 asserções Core, 15 EditMode + 34 PlayMode (49 testes); player 345.058.421 bytes LZ4HC, inspeções das seis arenas idênticas ao checkpoint anterior. Nove novas capturas de Floresta/Ruínas Celestes/Geleira (três perfis). Pares de LOD de relevo da Geleira selecionados na câmera real (0/3/5), cache serializado de orçamento, custo direto inferior a 0,06 ms em todos os casos. A [comparação detalhada](PERFORMANCE.md#segunda-passagem--setup-lod-real-e-hud) registra também os casos sem melhoria de tempo de frame e os limites de software GL.
+
+### Terceira passagem de performance
+
+**PASS:** 16 EditMode + 36 PlayMode (52 testes nativos), 254 asserções Core, 624 assets, 88 scripts analisados. A consulta espacial reproduziu todos os resultados físicos do caminho linear nas seis arenas, incluindo movimento e destruição; 82.966 vs 1.779.904 checagens. O proxy de sombras possui as posições/normais e índices dos mesmos casters opacos, retorna ao material original durante dano e desaparece com o setor. Seis inspeções anteriores idênticas, proxies inventariados separadamente. O player Linux real, 355.260.804 bytes LZ4HC, mediu menos calls e memória sem alteração perceptível da arte em Alto; no stress indexado/linear os casts/impactos confirmados foram 26/34 nos dois casos. [Relatório e capturas](PERFORMANCE.md#terceira-passagem--física-indexada-sombras-reunidas-e-cópias-cpu).

@@ -10,6 +10,30 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 public sealed class CoreContracts {
     GameCatalog Load()=>AssetDatabase.LoadAssetAtPath<GameCatalog>(ProjectBuilder.Baked+"Data/GameCatalog.asset");
+    [Test] public void IntactTerrainShadowBatchContainsExactlyTheOriginalOpaqueCasterFaces(){
+        var c=Load();
+        var arena=c.Arena("island").prefab.GetComponent<ArenaRuntime>();
+        var tiles=arena.terrain.Where(t=>t.shadowBatch).ToArray();
+        Assert.That(tiles.Length,Is.GreaterThan(70));
+        foreach(var t in tiles){
+            var source=t.stages[0];var srcPositions=source.vertices;var srcNormals=source.normals;
+            var material=t.shadowBatch.source.sharedMaterials;
+            var proxy=t.shadowBatch.proxy.sharedMesh;var p=proxy.vertices;var n=proxy.normals;var ix=proxy.GetTriangles(0);
+            int cursor=0;
+            for(int slot=0;slot<material.Length;slot++){
+                if(!material[slot].GetShaderPassEnabled("ShadowCaster")||material[slot].FindPass("ShadowCaster")<0)continue;
+                foreach(int original in source.GetTriangles(slot)){
+                    if(cursor>=ix.Length||!p[ix[cursor]].Equals(srcPositions[original])||!n[ix[cursor]].Equals(srcNormals[original]))
+                        Assert.Fail(t.name+" shadow face differs from the original caster");
+                    cursor++;
+                }
+            }
+            Assert.That(cursor,Is.EqualTo(ix.Length));
+            Assert.That(t.shadowBatch.shadow.shadowCastingMode,Is.EqualTo(ShadowCastingMode.ShadowsOnly));
+            Assert.That(t.shadowBatch.source.shadowCastingMode,Is.EqualTo(ShadowCastingMode.Off));
+            Assert.That(t.collision.sharedMesh,Is.Not.SameAs(proxy));
+        }
+    }
     [Test] public void ArenaVisualBudgetIsPrebakedAndContainsRealGlacialLods(){
         var c=Load();
         foreach(var entry in c.arenas){

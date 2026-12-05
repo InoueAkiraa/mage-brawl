@@ -28,6 +28,7 @@ namespace BrawlArcano.Magic {
         readonly List<Shot> shots=new List<Shot>();
         readonly List<Zone> zones=new List<Zone>();
         readonly List<Wall> walls=new List<Wall>();
+        readonly List<TerrainTile> impactTiles=new List<TerrainTile>();
         readonly RaycastHit[] hits=new RaycastHit[128], projectileHits=new RaycastHit[128];
         static readonly IComparer<RaycastHit> HitOrder=Comparer<RaycastHit>.Create((x,y)=>x.distance.CompareTo(y.distance));
         public event Action<ArcaneActor,SpellAsset> CastConfirmed;
@@ -199,7 +200,8 @@ namespace BrawlArcano.Magic {
             float reach=Mathf.Max(1,radius);
             float surface=arena.TryFloor(p.x,p.z,now,out var h)?h:0;
             if(p.y>surface+1.4f+reach*.30f)return;
-            foreach(var tile in arena.terrain){
+            arena.CollectTerrain(p.x,p.z,reach,impactTiles);
+            foreach(var tile in impactTiles){
                 if(tile==direct||!tile.Alive||tile.reinforced)continue;
                 float d=tile.Distance(p.x,p.z);if(d>reach)continue;
                 DamageTerrain(tile,spell.spec.structure*.55f*(1-d/reach*.65f),spell,owner,now,p);
@@ -337,8 +339,12 @@ namespace BrawlArcano.Magic {
                 if(!occupied)tile.Restore();
             }
             foreach(var st in arena.structures){
+                // The support raycast matters only when a destroyed structure
+                // is eligible to return. The linear review switch preserves
+                // the former query ordering for a same-player A/B.
+                if(arena.UseSpatialQueries&&(st.IsAlive||now-st.DownAt<data.structureRespawn))continue;
                 if(arena.terrain.Length>0&&!arena.TryFloor(st.spec.x,st.spec.z,now,out _))continue;
-                if(st.IsAlive||now-st.DownAt<data.structureRespawn)continue;
+                if(!arena.UseSpatialQueries&&(st.IsAlive||now-st.DownAt<data.structureRespawn))continue;
                 bool occupied=false;foreach(var a in actors)if(a.State.Alive&&ArenaMath.SurfaceDistance(st.spec,a.transform.position.x,a.transform.position.z)<.8f){occupied=true;break;}
                 if(!occupied)st.ApplyHp(st.spec.hp,now,Color.clear);
             }

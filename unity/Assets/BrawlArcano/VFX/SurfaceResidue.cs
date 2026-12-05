@@ -20,6 +20,7 @@ namespace BrawlArcano.VFX {
         }
         readonly List<Mark> active=new List<Mark>();
         readonly List<MeshFilter> candidates=new List<MeshFilter>();
+        readonly List<TerrainTile> terrainCandidates=new List<TerrainTile>();
         public event System.Action<Vector3> ThermalReaction;
         bool thermal;
         readonly Material material; readonly MaterialPropertyBlock block=new MaterialPropertyBlock();
@@ -46,7 +47,8 @@ namespace BrawlArcano.VFX {
             // passes across edges; an empty gap has nothing to draw onto.
             float r=Mathf.Clamp(radius,.46f,5.4f);int count=0;thermal=false;
             candidates.Clear();
-            foreach(var tile in arena.terrain){
+            arena.CollectTerrain(center.x,center.z,r,terrainCandidates);
+            foreach(var tile in terrainCandidates){
                 if(!tile||!tile.Alive||!tile.surface||tile.Distance(center.x,center.z)>r)continue;
                 AddCandidate(tile.surface,center,r);
             }

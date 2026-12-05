@@ -34,6 +34,7 @@ namespace BrawlArcano.Gameplay {
         public double LastMatchSetupMs{get;private set;}
         public bool Playing{get;private set;}
         public bool ReviewControlled{get;set;}
+        public System.Action<float> ReviewFixedStep;
         public bool Finished{get;private set;}
         public float Clock=>clock;
         public float Remaining=>remaining;
@@ -70,7 +71,12 @@ namespace BrawlArcano.Gameplay {
             var timer=System.Diagnostics.Stopwatch.StartNew();
             StopMatch();Finished=false;
             if(arena){arena.gameObject.SetActive(false);Destroy(arena.gameObject);}
-            arena=Instantiate(level.prefab).GetComponent<ArenaRuntime>();arena.Initialize(level.spec);
+            arena=Instantiate(level.prefab).GetComponent<ArenaRuntime>();
+            var args=System.Environment.GetCommandLineArgs();
+            arena.UseSpatialQueries=!System.Array.Exists(args,a=>a=="--physics-queries=linear");
+            arena.UseShadowBatches=!System.Array.Exists(args,a=>a=="--terrain-shadows=original");
+            arena.ReleaseVisualCpuCopies=!Application.isEditor&&!System.Array.Exists(args,a=>a=="--retain-visual-mesh-cpu");
+            arena.Initialize(level.spec);
             arena.Sample(0);Physics.SyncTransforms();atmosphere.Apply(level.spec,art);
             previewAngle=.18f;PreviewCamera();
             double beforeBudget=timer.Elapsed.TotalMilliseconds;
@@ -193,7 +199,7 @@ namespace BrawlArcano.Gameplay {
                 if(a.transform.position.y<arena.Spec.killY)a.State.Eliminate();
             }
             jumpQueued=dashQueued=ritualQueued=false;
-            Physics.SyncTransforms();mapMechanics?.Tick(clock);magic.Tick(clock,dt);
+            Physics.SyncTransforms();if(ReviewControlled)ReviewFixedStep?.Invoke(clock);mapMechanics?.Tick(clock);magic.Tick(clock,dt);
             foreach(var a in actors)if(!a.State.Alive&&!a.DeathPresented)Death(a);
             foreach(var a in actors)if(a.State.Kills>=10){Finish(a.DisplayName);return;}
             if(remaining<=0){

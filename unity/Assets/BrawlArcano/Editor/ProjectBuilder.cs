@@ -552,10 +552,17 @@ namespace BrawlArcano.EditorTools {
                 var a=Asset<SpellAsset>(Baked+"Data/Spells/"+s.id+".asset");a.spec=s;a.illustration=Load<Sprite>(Generated+"SpellArt/"+s.id+".png");EditorUtility.SetDirty(a);return a;
             }).ToArray();
             var arenas=new List<ArenaAsset>();
+            var shadowMaterial=MaterialAsset("TerrainShadowOnly","Universal Render Pipeline/Lit");
+            shadowMaterial.SetColor("_BaseColor",Color.white);shadowMaterial.SetFloat("_Cull",(float)CullMode.Back);
+            shadowMaterial.SetFloat("_AlphaClip",0);shadowMaterial.SetFloat("_Surface",0);
+            shadowMaterial.DisableKeyword("_ALPHATEST_ON");shadowMaterial.SetShaderPassEnabled("ShadowCaster",true);
+            EditorUtility.SetDirty(shadowMaterial);
             foreach(var file in Directory.GetFiles(Generated+"Data/arenas","*.json").OrderBy(x=>x)){
                 var a=JsonUtility.FromJson<ArenaSpec>(File.ReadAllText(file));GameData.Validate(a);CitadelLayout.AddObservatoryWings(a);BiomeLayout.Add(a);GameData.Validate(a);
                 var catalog=Asset<ArenaAsset>(Baked+"Data/Arenas/"+a.id+".asset");catalog.spec=a;
                 var instance=ArenaFactory.Create(a,art,SaveTerrainMesh);
+                int shadowBatches=TerrainShadowPacking.Bake(instance,shadowMaterial,SaveTerrainMesh);
+                Debug.Log("BRAWL SHADOW BATCH "+a.id+" "+shadowBatches);
                 instance.gameObject.AddComponent<ArenaVisualBudget>().Bake(art);
                 catalog.prefab=PrefabUtility.SaveAsPrefabAsset(instance.gameObject,Baked+"Prefabs/Arena_"+a.id+".prefab");
                 Object.DestroyImmediate(instance.gameObject);EditorUtility.SetDirty(catalog);arenas.Add(catalog);
@@ -635,7 +642,7 @@ namespace BrawlArcano.EditorTools {
             AssetDatabase.SaveAssets();AssetDatabase.Refresh();
             Inspect();Debug.Log("BRAWL UNITY FOUNDATION GENERATED — 24 spells / 6 arena prefabs / original familiar / Training scene");
         }
-        [Serializable] sealed class ArenaInspection{public string id;public int renderers,meshFilters,structures,terrainSectors,stagedStructures,libraryPlacements,visualSlabs;public long triangles,meshVertices,stageVertices,nonEmptySubmeshes;public string terrainFingerprint;}
+        [Serializable] sealed class ArenaInspection{public string id;public int renderers,meshFilters,structures,terrainSectors,stagedStructures,libraryPlacements,visualSlabs;public long triangles,meshVertices,stageVertices,nonEmptySubmeshes,shadowProxyVertices,shadowProxyTriangles;public int shadowBatches,shadowSlotsAvoided;public string terrainFingerprint;}
         [Serializable] sealed class Inspection{public ArenaInspection[] byArena;public int spells,arenas,models,structures,rigBones,terrainSectors,reinforcedSectors,stagedStructures,libraryModels,libraryPlacements,terraceColliders,citadelRenderers;public long citadelTriangles;public string scene;}
         [MenuItem("Brawl Arcano/Inspect Foundation")]
         // Hash exact baked floor/terrace collision buffers, independent of art.
@@ -666,10 +673,15 @@ namespace BrawlArcano.EditorTools {
                 structures+=ar.structures.Length;
                 stagedStructures+=ar.structures.Count(st=>st.HasStages);
                 terrainSectors+=ar.terrain.Length;reinforcedSectors+=ar.terrain.Count(t=>t.reinforced);
-                var filters=ar.GetComponentsInChildren<MeshFilter>(true);
+                var proxies=ar.terrain.Where(t=>t.shadowBatch).Select(t=>t.shadowBatch.proxy).ToArray();
+                var proxySet=new HashSet<MeshFilter>(proxies);
+                var filters=ar.GetComponentsInChildren<MeshFilter>(true).Where(f=>!proxySet.Contains(f)).ToArray();
                 long tri=0;foreach(var mf in filters)if(mf.sharedMesh)for(int i=0;i<mf.sharedMesh.subMeshCount;i++)tri+=(long)mf.sharedMesh.GetIndexCount(i)/3;
-                var metrics=new ArenaInspection{id=a.spec.id,renderers=ar.GetComponentsInChildren<Renderer>(true).Length,meshFilters=filters.Length,
+                var metrics=new ArenaInspection{id=a.spec.id,renderers=ar.GetComponentsInChildren<Renderer>(true).Length-proxies.Length,meshFilters=filters.Length,
                     structures=ar.structures.Length,stagedStructures=ar.structures.Count(st=>st.HasStages),terrainSectors=ar.terrain.Length,libraryPlacements=ar.libraryPlacements,triangles=tri};
+                metrics.shadowBatches=proxies.Length;metrics.shadowSlotsAvoided=ar.terrain.Where(t=>t.shadowBatch).Sum(t=>t.shadowBatch.mergedSlots-1);
+                metrics.shadowProxyVertices=proxies.Sum(f=>(long)f.sharedMesh.vertexCount);
+                metrics.shadowProxyTriangles=proxies.Sum(f=>(long)f.sharedMesh.GetIndexCount(0)/3);
                 metrics.visualSlabs=ar.terrain.Sum(t=>t.visualSlabCount);metrics.terrainFingerprint=TerrainFingerprint(ar);
                 metrics.meshVertices=filters.Where(x=>x.sharedMesh).Sum(x=>(long)x.sharedMesh.vertexCount);
                 metrics.stageVertices=ar.terrain.Sum(t=>t.stages.Sum(m=>(long)m.vertexCount));
@@ -700,7 +712,7 @@ namespace BrawlArcano.EditorTools {
             Debug.Log("BRAWL INSPECT "+JsonUtility.ToJson(results));
         }
         [Serializable] sealed class BuildFileRow{public string path,role;public long size;}
-        [Serializable] sealed class NativeBuildSummary{public long bytes;public string compression;public double seconds;public BuildFileRow[] files;}
+        [Serializable] sealed class NativeBuildSummary{public long bytes;public string compression;public bool development;public double seconds;public BuildFileRow[] files;}
         public static void BuildPlayer(){
             Inspect();var target=EditorUserBuildSettings.activeBuildTarget;
             var dir=Path.GetFullPath("Builds");Directory.CreateDirectory(dir);
@@ -708,11 +720,15 @@ namespace BrawlArcano.EditorTools {
             if(target!=BuildTarget.StandaloneOSX&&target!=BuildTarget.StandaloneWindows64&&target!=BuildTarget.StandaloneLinux64)throw new InvalidOperationException("Select an installed desktop target in Build Profiles");
             PlayerSettings.enableFrameTimingStats=true;
             var compression=Environment.GetEnvironmentVariable("BRAWL_BUILD_COMPRESSION")??"lz4hc";
+            if(compression!="lz4hc"&&compression!="lz4"&&compression!="none")throw new InvalidOperationException("BRAWL_BUILD_COMPRESSION must be lz4hc, lz4 or none");
+            bool development=Environment.GetEnvironmentVariable("BRAWL_DEVELOPMENT_BUILD")=="1";
+            Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path)));
             var options=compression=="lz4hc"?BuildOptions.CompressWithLz4HC:compression=="lz4"?BuildOptions.CompressWithLz4:BuildOptions.None;
+            if(development)options|=BuildOptions.Development;
             var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=new[]{ScenePath},locationPathName=path,target=target,options=options|BuildOptions.DetailedBuildReport});
             if(report.summary.result!=BuildResult.Succeeded)throw new Exception("Build failed: "+report.summary.result);
             var files=report.GetFiles().Select(f=>new BuildFileRow{path=f.path,size=(long)f.size,role=f.role}).OrderByDescending(f=>f.size).ToArray();
-            var summary=new NativeBuildSummary{bytes=(long)report.summary.totalSize,compression=compression,seconds=report.summary.totalTime.TotalSeconds,files=files};
+            var summary=new NativeBuildSummary{bytes=(long)report.summary.totalSize,compression=compression,development=development,seconds=report.summary.totalTime.TotalSeconds,files=files};
             File.WriteAllText(Path.Combine(Directory.GetParent(Application.dataPath).Parent.FullName,"art-review/unity-migration/native-build-report.json"),JsonUtility.ToJson(summary,true));
             Debug.Log("BRAWL BUILD "+path+" / "+report.summary.totalSize+" bytes");
         }

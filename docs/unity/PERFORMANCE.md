@@ -130,4 +130,81 @@ A montagem de Alto nas Ruínas Celestes caiu de 155,7 para 23,5 ms nesta compara
 
 ![Comparativo após otimização de setup e LOD](media/performance-refinement.webp)
 
-O seletor com contraste e o HUD após cache foram também inspecionados no executável: [grimório Alto](media/performance-quality-menu.webp) · [combate Alto / preview 960×540](media/performance-combat-hud.webp). 
+O seletor com contraste e o HUD após cache foram também inspecionados no executável: [grimório Alto](media/performance-quality-menu.webp) · [combate Alto / preview 960×540](media/performance-combat-hud.webp).
+
+## Terceira passagem — física indexada, sombras reunidas e cópias CPU
+
+Esta é uma otimização estrutural de Alto, não um perfil que oculta arte.
+
+- **Broad phase de terreno:** células planares conservadoras de 8 m, com folga de borda, índices dos setores na ordem original e fallback para plataformas móveis/transformações não convencionais. A consulta final ainda usa o polígono exato, collider real e terraços existentes. Consultas de área continuam avaliando distância, vida e reforço de cada candidato; a ordem de dano não muda.
+- **Loop de respawn:** a consulta de apoio de uma estrutura é necessária apenas quando ela está destruída e seu tempo de reaparecimento terminou. Antes, o jogo fazia o raycast de apoio até para estruturas intactas a cada tick. A checagem foi movida para depois desse filtro, sem alterar o momento ou as regras de reaparecimento.
+- **Shadow batching:** nos estágios intactos com pelo menos três submeshes opacos compatíveis com o mesmo URP Lit ShadowCaster, um mesh exclusivamente para sombras concatena os índices e deduplica tuplas exatas de posição/normal. Sem quantização, mudança de winding, bias, recorte, materiais visíveis ou colisão. Materiais sem pass ShadowCaster não entram, e estados incompatíveis são rejeitados. Quando o setor perde material, volta ao ShadowCaster original do estágio de dano; quando o setor cai, ambos desaparecem; ao restaurar, volta ao proxy intacto.
+- **Cópias CPU:** no player nativo, ao usar uma malha visual de estágio, a cópia CPU é descartada via `UploadMeshData(true)`. A malha de colisão separada permanece intacta. Os resíduos usam o mesh e seus metadados, não os arrays CPU. O editor conserva as cópias para geração e testes. Proxies de sombra também liberam a cópia CPU quando usados.
+- **A/B real:** `--physics-queries=linear`, `--terrain-shadows=original` e `--retain-visual-mesh-cpu` são flags de diagnóstico, não opções de estética. Elas permitem desligar cada otimização isoladamente no mesmo executável, preservando o comportamento e o acabamento. Um novo cenário `stress` executa casts reais de quatro atores no tick fixo, com mana, recarga, projéteis e impactos reais, sem relógio fixo de captura. Registra duração simulada, ticks, casts aceitos, impactos confirmados e consultas do terreno.
+
+### Resultado de Alto no executável (antes: 43c5388)
+
+| Arena / câmera | Frames ms (antes → agora) | Draw calls (antes → agora) | Memória Unity usada (MiB, antes → agora) |
+|---|---:|---:|---:|
+| Cidadela / referência | 413.3 → 395.3 | 8.462 → 5.942 | 332.6 → 321.0 |
+| Cidadela / partida com HUD | 496.1 → 458.1 | 10.178 → 7.226 | 334.4 → 323.6 |
+| Floresta / referência | 475.5 → 483.0 | 6.075 → 5.613 | 334.4 → 308.7 |
+| Floresta / partida com HUD | 557.0 → 560.7 | 8.655 → 8.187 | 338.4 → 311.9 |
+| Santuário / referência | 331.1 → 314.1 | 2.878 → 2.118 | 332.4 → 292.4 |
+| Santuário / partida com HUD | 384.2 → 377.2 | 4.957 → 3.609 | 334.3 → 294.3 |
+| Ruínas Celestes / referência | 287.3 → 270.2 | 2.957 → 2.268 | 331.1 → 312.9 |
+| Ruínas Celestes / partida com HUD | 320.5 → 312.7 | 6.303 → 5.087 | 334.2 → 315.5 |
+
+Em Alto, a Cidadela perdeu 2.520 draws (−29,8%) na referência e 2.952 (−29,0%) na partida. O Santuário e as Ruínas Celestes também reduziram chamadas de desenho; a Floresta reduziu cerca de 5–8%, mas ficou ligeiramente mais lenta nesta amostra de software. Nos casos isolados do mesmo player, trocar os ShadowCasters originais pelo proxy reduziu os draws de 8.462 para 5.942 na Cidadela e 2.958 para 2.268 nas Ruínas Celestes; as contagens de Shadow Casters foram 4.145 → 1.625 e 1.301 → 613. As sombras desenhadas, texturas e silhuetas permanecem visíveis. Em quatro capturas de referência, a diferença média RGB antes/depois ficou entre 0,41 e 1,84 níveis de 255 (95,69–98,39% dos pixels a até oito níveis em todos os canais; animação do cajado/nuvens/partículas varia).
+
+![Alto antes e depois](media/performance-third-high.webp)
+
+### Custo de memória e tamanho
+
+O BuildReport real subiu de **345.058.421 para 355.260.804 bytes** (+2,96%) devido aos buffers extras de sombra; ainda é 39,1% menor que os 583,42 MB do baseline original sem compressão. Os seis fingerprints, vértices/triângulos da geometria visível, estruturas, setores e demais métricas anteriores de inspeção são idênticos. Os 379 proxies novos (120 Cidadela, 36 Floresta, 76 Ruínas Celestes, 87 Santuário, 60 Vulcão) aparecem separadamente no inventário; a Geleira usa seus ShadowCasters originais porque seus materiais não passaram o filtro conservador.
+
+No A/B de **cópia CPU na Cidadela**, em player idêntico com o proxy ativo, conservar as cópias manteve 120 meshes visuais ativos legíveis e 356,6 MiB de memória Unity usada mediana. Liberá-las resultou em **0 meshes ativos legíveis e 321,0 MiB** (−35,6 MiB). A geometria de colisão não entra nessa operação. Em comparação com o checkpoint anterior, as quatro arenas reduziram uso mediano entre 10 e 40 MiB mesmo com os proxies. A montagem de arena cresceu de 18,7 para 27,3 ms na Cidadela e de 19,1 para 31,0 ms na Floresta; nas Ruínas Celestes/Santuário foi semelhante ou menor. Não atribuir um ganho universal de carregamento ao upload: este é o trade-off medido.
+
+### Simulação sob carga (A/B no mesmo player)
+
+O teste automatizado de paridade percorreu as seis arenas, coordenadas dentro/fora, centros, três instantes de movimento e setores destruídos, comparando a altura física e a lista de candidatos efetivamente dentro de cada raio na ordem original. **82.966 checagens indexadas contra 1.779.904 lineares (−95,34%)**, sem divergência.
+
+A captura `stress` usa o ciclo real de quatro familiares com mana/recarga/impulso e não toca no estado para inventar acertos. Na Cidadela, ambas as execuções confirmaram **26 conjurações e 34 impactos**. A duração medida foi 240 ticks para linear e 247 para indexada (8,00 e 8,23 s de simulação); normalizamos a contagem por tick.
+
+| Métrica | Linear (ordem anterior) | Indexada + filtro de respawn |
+|---|---:|---:|
+| Consultas de piso por tick | 57,73 | **4,71** |
+| Checagens de candidatos de piso por tick | 3.461,68 | **16,45** |
+| Consultas de área | 49 | 49 |
+| Candidatos de área acumulados | 5.880 | **380** |
+| Mediana de frame em software | 322,6 ms | 314,5 ms |
+
+A carga de rasterização ainda domina nesta máquina virtual; as 99,52% menos checagens de candidatos não devem ser convertidas diretamente em um percentual de FPS. São operações reais do código de jogo e não alteram autoridade, colisão, condições de respawn, mana, danos ou sinais elementais.
+
+![Carga real de conjuração e HUD](media/performance-third-stress.webp)
+
+Os três perfis também foram capturados na Cidadela e Ruínas Celestes, e a destruição de terreno/restauração foi retestada. Nenhuma opção remove o pigmento ou sinais de magia. [Buraco físico no player nativo](media/performance-third-destruction.webp).
+
+![Três perfis com as novas otimizações](media/performance-third-tiers.webp)
+
+**Evidências:** [JSON completo do A/B](performance-third-pass-report.json), 624 assets SHA-256, Core 254 asserções, 88 scripts de análise sintática, 16 EditMode + 36 PlayMode (**52 testes nativos**), zero falhas. Parte das métricas de GPU e GC permanece ausente no release por software; não certificar FPS em GPU física.
+
+### Diagnóstico com player de desenvolvimento
+
+A variante `dev.py --development` foi realmente compilada (LZ4, 471.273.230 bytes) e executada com a carga de combate. Obteve 27 conjurações, 35 impactos e 247 ticks; agora o backend expôs `GC Allocated In Frame` (17.952 bytes de mediana, 32.884 p90), `Gfx Used Memory`, `Texture Memory` e `Mesh Memory`. O player de desenvolvimento carrega instrumentação adicional e a resolução por software afeta quantos ticks cabem por frame. As categorias de memória podem se sobrepor, portanto não somá-las nem compará-las diretamente ao release. `Render Thread` e `FrameTiming GPU` continuam indisponíveis. [Relatório real do Development](performance-development-stress.json).
+
+O diagnóstico permite localizar os próximos alvos: a biblioteca ainda mantém referências globais a modelos/materiais e todas as arenas, e o Mesh Memory reportado no desenvolvimento é elevado. Antes de adotar Addressables ou outro pacote, avaliar carregamento sob demanda das arenas e descarregamento controlado, com transição de lobby e evidência de memória/tempo. Rever pools de objetos/transientes para minimizar GC durante magias, preservando suas assinaturas visuais.
+
+### Automação: não rebuildar para cada preview
+
+O cache incremental v2 conserva os relatórios de arquivos por fingerprint e variante. Foram realmente compilados três players da mesma base, em saídas separadas:
+
+| Variante | BuildReport (bytes) | Tempo de build informado (s) |
+|---|---:|---:|
+| Release LZ4HC final | 355.260.926 | 44,74 |
+| Iteração LZ4 | 389.000.906 | **16,27** |
+| Development LZ4 | 471.273.230 | 45,72 |
+
+O build LZ4 de iteração é maior, mas levou cerca de 36% do tempo de compressão/build do release nesta amostra. Ideal para criar a primeira prévia após mudanças de código; nas revisões seguintes, o player já compilado é reutilizado. O preview real Batata do Santuário foi capturado em 960×540 com o player de iteração. As três variantes retornaram `recipe MATCH / foundation MATCH / player MATCH` depois de construídas, comprovando que uma não invalidou a outra. O release final difere por 122 bytes do candidato medido, devido ao rebuild após a ferramenta de variantes; a implementação de runtime é a mesma.
+
+A revisão cruzada após os três builds realmente reutilizou o Development e o Release sem rebuild. No Development sem conjurações (câmera de referência, HUD oculto), o GC mediano foi 3.148 bytes/frame contra 17.952 no stress; são cargas distintas, úteis para investigar objetos transientes. O release final repetiu exatamente 5.942 draws / 1.625 Shadow Casters / zero meshes visuais ativos legíveis da Cidadela; a mediana de tempo oscilou para 414,1 ms, reforçando por que os tempos em software precisam de várias amostras e GPU física. Os dois relatórios finais estão no JSON Development.

@@ -11,6 +11,9 @@ namespace BrawlArcano.World {
         public MeshFilter surface;
         public MeshCollider collision;
         public Mesh[] stages;
+        public TerrainShadowBatch shadowBatch;
+        [NonSerialized] public bool UseShadowBatch=true;
+        [NonSerialized] public bool ReleaseVisualCpuCopy;
         public Vector2 min,max;
         public Vector2[] boundary;
         public float radius;
@@ -54,12 +57,19 @@ namespace BrawlArcano.World {
             if(reinforced||!Alive||amount<=0)return false;
             int previous=DamageStage;Hp=Mathf.Max(0,Hp-amount);
             DamageStage=Hp<=0?3:Hp<MaxHp*.34f?2:Hp<MaxHp*.72f?1:0;
-            if(DamageStage==3){DownAt=now;collision.enabled=false;surface.gameObject.SetActive(false);}
-            else surface.sharedMesh=stages[DamageStage];
+            if(DamageStage==3){DownAt=now;collision.enabled=false;surface.gameObject.SetActive(false);if(shadowBatch)shadowBatch.Present(3,UseShadowBatch,ReleaseVisualCpuCopy);}
+            else PresentVisualStage(DamageStage);
             if(previous!=DamageStage)SurfaceRevision++;
             return previous!=DamageStage;
         }
-        public void Restore(){SurfaceRevision++;Hp=MaxHp;DamageStage=0;surface.sharedMesh=stages[0];surface.gameObject.SetActive(true);collision.enabled=true;}
+        void PresentVisualStage(int stage){
+            var mesh=stages[stage];surface.sharedMesh=mesh;
+            // Render-only generated stage meshes, never collision meshes.
+            // Residue rendering uses mesh metadata, not CPU vertex arrays.
+            if(ReleaseVisualCpuCopy&&mesh!=collision.sharedMesh&&mesh.isReadable)mesh.UploadMeshData(true);
+            if(shadowBatch)shadowBatch.Present(stage,UseShadowBatch,ReleaseVisualCpuCopy);
+        }
+        public void Restore(){SurfaceRevision++;Hp=MaxHp;DamageStage=0;PresentVisualStage(0);surface.gameObject.SetActive(true);collision.enabled=true;}
     }
 
 }

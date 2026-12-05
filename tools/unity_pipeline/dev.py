@@ -56,9 +56,18 @@ def runtime_input(n):
 def load_cache():
     try:
         state = json.loads(CACHE.read_text())
-        return state if state.get("version") == 1 else {"version": 1}
+        if state.get("version") == 2:
+            return state
+        if state.get("version") == 1:
+            # Keep verified asset/foundation stamps, rebuild old-format
+            # player artifacts once so each has an independent file report.
+            state["version"] = 2
+            state.pop("player", None)
+            state["players"] = []
+            return state
     except (FileNotFoundError, ValueError):
-        return {"version": 1}
+        pass
+    return {"version": 2, "players": []}
 
 
 def save_cache(state):
@@ -68,12 +77,18 @@ def save_cache(state):
     tmp.replace(CACHE)
 
 
+def desktop_name():
+    suffix = {"Darwin": ".app", "Windows": ".exe"}.get(platform.system(), ".x86_64")
+    return "BrawlArcano" + suffix
+
+
 def player_path():
     path = os.environ.get("BRAWL_BUILD_PATH")
-    if path:
-        return Path(path).resolve()
-    suffix = {"Darwin": ".app", "Windows": ".exe"}.get(platform.system(), ".x86_64")
-    return ROOT / "unity/Builds" / ("BrawlArcano" + suffix)
+    return Path(path).resolve() if path else ROOT / "unity/Builds" / desktop_name()
+
+
+def player_report(key):
+    return ROOT / "art-review/dev-build-reports" / (key + ".json")
 
 
 def executable(path):
@@ -95,7 +110,7 @@ def stage_status(state, args):
     baked = ROOT / "unity/Assets/BrawlArcano/Baked"
     scene = baked / "Scenes/Training.unity"
     player = player_path()
-    player_key = hashlib.sha256((foundation + str(player) + os.environ.get("BRAWL_BUILD_COMPRESSION", "lz4hc")).encode()).hexdigest()
+    player_key = hashlib.sha256((foundation + str(player) + os.environ.get("BRAWL_BUILD_COMPRESSION", "lz4hc") + ":development=" + os.environ.get("BRAWL_DEVELOPMENT_BUILD", "0")).encode()).hexdigest()
     return recipe, foundation, player_key, scene, player
 
 
@@ -106,12 +121,12 @@ def foundation_ready(scene):
     return scene.is_file() and all((baked / n).is_file() for n in required)
 
 
-def player_ready(output):
+def player_ready(output, report_path):
     """Check every reported build artifact for presence and size, not only the launcher."""
     if not output.exists():
         return False
     try:
-        report = json.loads((pipeline.REVIEW / "native-build-report.json").read_text())
+        report = json.loads(report_path.read_text())
         files = [(Path(row["path"]), row["size"]) for row in report["files"]]
         # The generated report contains absolute file paths on this machine.
         # An unrelated manual build invalidates the player cache safely.
@@ -138,7 +153,7 @@ def ensure(args, *, player=False):
         command(HERE / "pipeline.py", "prepare")
         command(HERE / "pipeline.py", "verify")
         state.pop("foundation", None)
-        state.pop("player", None)
+        state.pop("players", None)
     else:
         print("SKIP prepare — verified inputs and outputs", flush=True)
     state["recipe"] = recipe
@@ -152,19 +167,25 @@ def ensure(args, *, player=False):
         if not foundation_ready(scene):
             raise RuntimeError("Foundation built but Training scene is absent: " + str(scene))
         state["foundation"] = foundation
-        state.pop("player", None)
+        state.pop("players", None)
         save_cache(state)
     else:
         print("SKIP foundation — source hash matches", flush=True)
     if player:
-        if args.force_player or state.get("player") != key or not player_ready(output):
+        if args.force_player or key not in state.get("players", []) or not player_ready(output, player_report(key)):
             print("RUN native player", flush=True)
             command(HERE / "pipeline.py", "player")
             recipe, foundation, key, scene, output = stage_status(state, args)
-            if not player_ready(output):
+            report = pipeline.REVIEW / "native-build-report.json"
+            if not player_ready(output, report):
                 raise RuntimeError("Player build returned without expected output: " + str(output))
+            dest = player_report(key)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(report, dest)
             state["foundation"] = foundation
-            state["player"] = key
+            players = state.setdefault("players", [])
+            if key not in players:
+                players.append(key)
             save_cache(state)
         else:
             print("SKIP player — source hash and artifact match", flush=True)
@@ -221,6 +242,9 @@ def review(args, output, *, tiers, arenas, profile=False):
                 cmd.append("--glcore")
             if profile:
                 cmd.append("--profile")
+            for flag, enabled in (("--legacy-physics",args.legacy_physics),("--original-shadows",args.original_shadows),("--retain-visual-cpu",args.retain_visual_cpu)):
+                if enabled:cmd.append(flag)
+            if args.mode=="stress":cmd.extend(("--stress-seconds",str(args.stress_seconds)))
             command(*cmd, env=env)
 
 
@@ -231,6 +255,9 @@ def main():
     p.add_argument("--force-prepare", action="store_true")
     p.add_argument("--force-foundation", action="store_true")
     p.add_argument("--force-player", action="store_true")
+    variants=p.add_mutually_exclusive_group()
+    variants.add_argument("--development",action="store_true",help="Development player with additional native profiler counters, separate output.")
+    variants.add_argument("--fast-build",action="store_true",help="Separate LZ4 iteration player, faster compression than release.")
     p.add_argument("--arena", choices=ARENAS, action="append")
     p.add_argument("--quality", choices=TIERS, action="append")
     p.add_argument("--mode", default="reference")
@@ -238,13 +265,23 @@ def main():
     p.add_argument("--height", type=int)
     p.add_argument("--frames", type=int)
     p.add_argument("--glcore", action="store_true")
+    p.add_argument("--legacy-physics",action="store_true")
+    p.add_argument("--original-shadows",action="store_true")
+    p.add_argument("--retain-visual-cpu",action="store_true")
+    p.add_argument("--stress-seconds",type=float,default=8)
     p.add_argument("--out", type=Path, default=ROOT / "art-review/dev-preview")
     a = p.parse_args()
+    if a.development or a.fast_build:
+        subdir="Development" if a.development else "Iteration"
+        os.environ.setdefault("BRAWL_BUILD_PATH",str(ROOT/"unity/Builds"/subdir/desktop_name()))
+        os.environ.setdefault("BRAWL_BUILD_COMPRESSION","lz4")
+        os.environ["BRAWL_DEVELOPMENT_BUILD"]="1" if a.development else "0"
     if a.action == "status":
         state = load_cache()
         recipe, foundation, key, scene, output = stage_status(state, a)
-        for label, current in (("recipe", recipe), ("foundation", foundation), ("player", key)):
+        for label, current in (("recipe", recipe), ("foundation", foundation)):
             print(label, "MATCH" if state.get(label) == current else "STALE")
+        print("player", "MATCH" if key in state.get("players",[]) and player_ready(output,player_report(key)) else "STALE")
         print("scene:", scene, scene.exists(), "\nplayer:", output, output.exists())
         return
     output = ensure(a, player=a.action in ("build", "preview", "profile"))

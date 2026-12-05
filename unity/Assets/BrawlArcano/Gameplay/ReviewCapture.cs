@@ -8,7 +8,7 @@ using BrawlArcano.Core;
 namespace BrawlArcano.Gameplay {
     /// <summary>Desktop-player review harness. Never claims a headless rendering as a screenshot.</summary>
     public sealed class ReviewCapture:MonoBehaviour {
-        [Serializable] sealed class Report{public string mode,arena,renderer,device;public int width,height,frames;public float medianMs,p90Ms,p99Ms;public string screenshot;public int rootStage=-1,winchStage=-1;public string rootTile;public bool cloudVolume;public NativeProfile.Report performance;}
+        [Serializable] sealed class Report{public string mode,arena,renderer,device;public int width,height,frames;public float medianMs,p90Ms,p99Ms;public string screenshot;public int rootStage=-1,winchStage=-1;public string rootTile;public bool cloudVolume;public NativeProfile.Report performance;public int stressCasts,stressImpacts,stressTicks,stressDamagedSectors;public float simulationSeconds;}
         [Serializable] sealed class ElementReview{public string renderer;public string[] confirmed;public string[] screenshots;public SpellPhase[] phases;}
         [Serializable] sealed class SpellPhase{public string id,flight,impact,aftermath;public int marks,vertices,draws,structureStage;public float flightVisibility;public bool accepted,confirmed;}
 
@@ -327,6 +327,61 @@ namespace BrawlArcano.Gameplay {
             var report=new MineralReview{arena=s.ArenaId,renderer=SystemInfo.graphicsDeviceName,material=material.name,shader=material.shader.name,screenshot=Path.GetFileName(path),owner=st.spec.id};
             File.WriteAllText(Path.ChangeExtension(path,"json"),JsonUtility.ToJson(report,true));Application.Quit(File.Exists(path)?0:3);
         }
+        IEnumerator CaptureStress(TrainingSession s,string path,string[] args){
+            // Actual fixed-tick authority, real mana/cooldowns/projectiles,
+            // native wall clock. No fixed presentation clock or forced impacts.
+            s.ReviewControlled=true;s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);
+            var feet=s.ArenaId=="island"?new Vector3(18,0,0):s.Arena.Spawn(0);
+            if(s.Arena.TryFloor(feet.x,feet.z,s.Clock,out var floor))feet.y=floor+.16f;
+            s.Local.Respawn(feet);Physics.SyncTransforms();
+            var target=s.Arena.structures.OrderBy(t=>Mathf.Abs(Vector3.Distance(t.transform.position,feet)-13)).First();
+            var targetPoint=target.transform.position+Vector3.up*1.4f;s.cameraRig.LookAt(targetPoint);
+            int count=s.Actors.Count,casts=0,impacts=0,ticks=0;
+            var next=new float[count];var slot=new int[count];
+            for(int i=0;i<count;i++)next[i]=.45f+i*.19f;
+            s.Magic.CastConfirmed+=(actor,spell)=>casts++;
+            s.Magic.ImpactConfirmed+=(actor,point,id)=>impacts++;
+            s.ReviewFixedStep=now=>{
+                ticks++;
+                for(int i=0;i<count;i++){
+                    if(now+.001f<next[i])continue;
+                    next[i]+=.92f+i*.07f;
+                    var actor=s.Actors[i];if(!actor.State.Alive)continue;
+                    // Traverse the real equipped grimoire; rejection is not
+                    // bypassed and no mana, health or cooldown is fabricated.
+                    var spell=s.catalog.Spell(actor.Loadout[slot[i]++%actor.Loadout.Length]);
+                    var point=i==0?targetPoint:s.Local.Center;
+                    s.Magic.TryCast(actor,spell,point,now);
+                }
+            };
+            float duration=8;
+            var arg=args.FirstOrDefault(x=>x.StartsWith("--stress-seconds=",StringComparison.Ordinal));
+            if(arg!=null&&float.TryParse(arg.Substring(17),System.Globalization.NumberStyles.Float,System.Globalization.CultureInfo.InvariantCulture,out var parsed))duration=Mathf.Clamp(parsed,4,30);
+            float deadline=Time.realtimeSinceStartup+180;
+            while(s.Clock<2&&Time.realtimeSinceStartup<deadline)yield return null;
+            float start=s.Clock;int startCasts=casts,startImpacts=impacts,startTicks=ticks;
+            var frames=new List<float>(600);var profiler=new NativeProfile(s);
+            while(s.Clock<start+duration&&Time.realtimeSinceStartup<deadline&&s.Playing){
+                yield return null;frames.Add(Time.unscaledDeltaTime*1000);profiler.Sample();
+            }
+            s.ReviewFixedStep=null;
+            int sampledCasts=casts-startCasts,sampledImpacts=impacts-startImpacts,sampledTicks=ticks-startTicks;
+            float sampledSeconds=s.Clock-start;
+            var performance=profiler.Finish(s,GraphicsQuality.Key(s.graphics.Current));profiler.Dispose();
+            if(frames.Count<10||casts-startCasts<3||impacts-startImpacts<1||s.Clock-start<duration-.08f){
+                Debug.LogError($"Stress workload incomplete: {frames.Count} frames / {casts-startCasts} casts / {impacts-startImpacts} impacts");Application.Quit(7);yield break;
+            }
+            yield return new WaitForEndOfFrame();ScreenCapture.CaptureScreenshot(path);
+            for(int i=0;i<120&&!File.Exists(path);i++)yield return null;
+            frames.Sort();float P(float p)=>frames[Mathf.Clamp(Mathf.CeilToInt(frames.Count*p)-1,0,frames.Count-1)];
+            var report=new Report{mode="stress",arena=s.ArenaId,renderer=SystemInfo.graphicsDeviceType.ToString(),device=SystemInfo.graphicsDeviceName,width=Screen.width,height=Screen.height,
+                frames=frames.Count,medianMs=P(.5f),p90Ms=P(.9f),p99Ms=P(.99f),screenshot=File.Exists(path)?path:"MISSING",performance=performance,
+                stressCasts=sampledCasts,stressImpacts=sampledImpacts,stressTicks=sampledTicks,simulationSeconds=sampledSeconds,
+                stressDamagedSectors=s.Arena.terrain.Count(t=>t.DamageStage>0)};
+            File.WriteAllText(Path.ChangeExtension(path,"json"),JsonUtility.ToJson(report,true));
+            Debug.Log("BRAWL STRESS "+JsonUtility.ToJson(report));Application.Quit(File.Exists(path)?0:3);
+        }
+
         IEnumerator Start(){
             var args=Environment.GetCommandLineArgs();
             var capture=args.FirstOrDefault(a=>a.StartsWith("--capture=",StringComparison.Ordinal));
@@ -338,6 +393,7 @@ namespace BrawlArcano.Gameplay {
             var s=GetComponent<TrainingSession>();
             var arenaArg=args.FirstOrDefault(a=>a.StartsWith("--arena=",StringComparison.Ordinal));
             if(arenaArg!=null&&!s.SelectArena(arenaArg.Substring(8))){Debug.LogError("Unknown review arena: "+arenaArg);Application.Quit(6);yield break;}
+            if(mode=="stress"){yield return CaptureStress(s,path,args);yield break;}
             if(mode=="lobby")s.hud.ShowLobby();
             // Element and destruction technical captures use the established Citadel target geometry.
             if(s.ArenaId!="island"&&(mode=="elements"||mode=="spellbook"||mode=="destruction"||mode.StartsWith("impact-",StringComparison.Ordinal))){Debug.LogError("This review requires --arena=island");Application.Quit(6);yield break;}
@@ -554,7 +610,7 @@ namespace BrawlArcano.Gameplay {
             yield return new WaitForSecondsRealtime(3);
             var frameArg=args.FirstOrDefault(a=>a.StartsWith("--review-frames=",StringComparison.Ordinal));
             int frameCount=90;if(frameArg!=null&&int.TryParse(frameArg.Substring(16),out int samples))frameCount=Mathf.Clamp(samples,20,300);
-            var frames=new List<float>(frameCount);var profiler=args.Contains("--profile")?new NativeProfile():null;
+            var frames=new List<float>(frameCount);var profiler=args.Contains("--profile")?new NativeProfile(s):null;
             for(int i=0;i<frameCount;i++){yield return null;frames.Add(Time.unscaledDeltaTime*1000);profiler?.Sample();}
             NativeProfile.Report performance=null;
             if(profiler!=null){performance=profiler.Finish(s,GraphicsQuality.Key(s.graphics.Current));profiler.Dispose();}

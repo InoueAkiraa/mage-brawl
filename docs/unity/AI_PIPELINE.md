@@ -83,3 +83,19 @@ python tools/unity_pipeline/review_comparison.py \
 ```
 
 O relatório só compara contadores comuns e casos equivalentes (dispositivo, resolução, câmera, modo e número de frames); novos casos mantêm a indicação de ausência de baseline.
+
+### Profiling de carga real e variantes de build
+
+```bash
+# Comparar o caminho antigo e novo, mesmo executável e workload de combate
+python tools/unity_pipeline/dev.py profile --mode stress --arena island --quality high --out art-review/stress-indexed
+python tools/unity_pipeline/dev.py profile --mode stress --arena island --quality high --legacy-physics --out art-review/stress-linear
+# Isolar batching de sombra e retenção de CPU (não são opções de estética)
+python tools/unity_pipeline/dev.py profile --arena island --quality high --original-shadows --out art-review/original-shadows
+python tools/unity_pipeline/dev.py profile --arena island --quality high --retain-visual-cpu --out art-review/retain-cpu
+# Player com instrumentação de desenvolvimento ou player de iteração LZ4
+python tools/unity_pipeline/dev.py profile --development --mode stress --arena island --quality high
+python tools/unity_pipeline/dev.py preview --fast-build --arena traps --quality potato
+```
+
+O modo stress não usa `Time.captureFramerate`: coleta tempos reais durante oito segundos de simulação por padrão (use `--stress-seconds` para ajustar entre 4–30). Os casts e impactos aceitos são registrados, assim como a duração em ticks; compare operações/tick quando a duração variar pela cadência de renderização. `--development` e `--fast-build` geram players separados em `Builds/Development` e `Builds/Iteration`, LZ4 por padrão, sem sobrescrever o player de release LZ4HC. O cache v2 conserva um relatório de todos os arquivos por configuração de build e hash, permitindo alternar entre as versões sem reconstruí-las. O build de desenvolvimento serve para diagnóstico e não deve ser distribuído como release ou comparado diretamente a ele.
