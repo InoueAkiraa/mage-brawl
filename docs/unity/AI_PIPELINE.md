@@ -71,3 +71,15 @@ O ponto de entrada para a rotina de desenvolvimento é `tools/unity_pipeline/dev
 Use `--force-prepare`, `--force-foundation` ou `--force-player` para invalidar a etapa correspondente. `--reuse-prepared` adota explicitamente uma biblioteca já existente, após verificação SHA-256 dos originais/derivados, quando o cache foi perdido; por padrão uma receita nova passa pela preparação completa. Mudanças de scripts, shaders, settings ou catálogo invalidam a fundação conservadoramente; a próxima repetição sem mudanças reutiliza o player. Os perfis aceitam `--frames`, `--width`, `--height`, `--mode`, `--quality` e `--glcore`. Em Linux sem desktop, o script usa Xvfb se estiver disponível (ou `XVFB=/caminho/para/Xvfb`), nunca simula a renderização. Verifique o dispositivo registrado no JSON, pois um contexto GL de software não mede uma GPU de jogo.
 
 `BRAWL_BUILD_PATH` altera a saída; `BRAWL_BUILD_COMPRESSION=none|lz4|lz4hc` altera a compressão (LZ4HC é o padrão). Cada build gera `art-review/unity-migration/native-build-report.json`. A captura `--profile` inclui contadores nativos disponíveis, tempos de inicialização, orçamento de apresentação e frame timing; contadores não suportados são explicitamente listados, não preenchidos com zeros. Consulte [PERFORMANCE.md](PERFORMANCE.md) e a ferramenta `performance_report.py` para a comparação auditável.
+
+A comparação incremental de dois checkpoints de profiling pode ser gerada sem montar planilhas manualmente:
+
+```bash
+python tools/unity_pipeline/review_comparison.py \
+  --before art-review/performance-pass \
+  --after art-review/performance-pass-2 \
+  --out art-review/performance-diff.json \
+  --gallery art-review/performance-diff.webp
+```
+
+O relatório só compara contadores comuns e casos equivalentes (dispositivo, resolução, câmera, modo e número de frames); novos casos mantêm a indicação de ausência de baseline.

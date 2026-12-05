@@ -11,6 +11,25 @@ using GraphicsTier=BrawlArcano.Gameplay.GraphicsTier;
 using BrawlArcano.Core;
 using BrawlArcano.World;
 public sealed class TrainingSmoke {
+    [UnityTest] public IEnumerator RealSceneryLodRestoresFullMeshWithoutAuthorityChanges(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var session=Object.FindAnyObjectByType<TrainingSession>();
+        session.graphics.Apply(GraphicsTier.High,false);
+        Assert.That(session.SelectArena("glacier"),Is.True);
+        var budget=session.VisualBudget;
+        Assert.That(budget.Baked,Is.True);Assert.That(budget.LodCandidates,Is.EqualTo(5));
+        var roots=session.Arena.GetComponentsInChildren<Transform>(true).Where(t=>t.name.StartsWith("Biome · glacier_massif_")&&!t.name.StartsWith("Biome · glacier_massif_low_")).ToArray();
+        var filters=roots.Select(t=>t.GetComponentInChildren<MeshFilter>(true)).ToArray();
+        var originals=filters.Select(f=>f.sharedMesh).ToArray();
+        session.graphics.Apply(GraphicsTier.Potato,false);
+        Assert.That(budget.ActiveLods,Is.GreaterThan(0));
+        Assert.That(filters.Where((f,i)=>f.sharedMesh!=originals[i]).All(f=>f.sharedMesh.vertexCount<5000),Is.True);
+        session.graphics.Apply(GraphicsTier.High,false);
+        Assert.That(budget.ActiveLods,Is.EqualTo(0));
+        for(int i=0;i<filters.Length;i++)Assert.That(filters[i].sharedMesh,Is.SameAs(originals[i]));
+        Assert.That(session.Arena.terrain.Length,Is.EqualTo(76));
+        yield return null;
+    }
     [UnityTest] public IEnumerator GraphicsSelectionPersistsWithoutChangingTheMatch(){
         bool saved=PlayerPrefs.HasKey(GraphicsQuality.PreferenceKey);
         int old=PlayerPrefs.GetInt(GraphicsQuality.PreferenceKey,2);

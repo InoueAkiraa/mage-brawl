@@ -103,3 +103,31 @@ São frames reais, não uma prova de equivalência pixel-a-pixel ou de fidelidad
 - Aprofundar batching/instancing seguro por região ou setor destrutível, LOD real para decoração orgânica distante, liberação seletiva de cópias CPU de meshes e descarregamento por arena. Não reduzir cegamente normal maps, substituir objetos interativos por impostores nem combinar objetos de donos físicos diferentes.
 - Investigar custo de CPU do HUD (strings/atualização de Canvas) e do setup de mapa, com profiling antes/depois.
 - Otimizar Android/macOS/Windows em builds e drivers reais quando houver os módulos do target; esta comparação é Linux.
+
+## Segunda passagem — setup, LOD real e HUD
+
+A descoberta de partículas/decorações e dos pares de LOD agora ocorre durante o Build Foundation e é serializada no prefab de cada arena. A abertura de uma arena usa as referências já preparadas, sem percorrer toda a hierarquia; Alto não executa varreduras periódicas de distância. A troca de perfil ainda restaura os valores originais.
+
+A Geleira reaproveita cinco pares de maciços derivados do mesmo relevo SRTM (18.432 → 4.608 triângulos por maciço). Em Médio e Batata, o próprio `MeshFilter.sharedMesh` troca para a variante de menor resolução a distância (75/45 m, histerese ±5 m), sem acrescentar objetos, colisores, material novo ou fontes ao pacote. Alto restaura exatamente a malha original. Na câmera medida, Médio ativou três LODs (41.472 triângulos a menos na geometria ativa) e Batata cinco (69.120); Alto ativou zero. Isso é LOD real, além do culling de decorações, não apenas um multiplicador de qualidade. Ainda não se aplica a toda a biblioteca.
+
+O HUD mantém a mesma atualização de barras, retículo, animação e feedback. A formatação de números e temporizadores só ocorre quando o valor exibido muda, buffers de texto de estados/placar são reutilizados e o HUD oculto não executa refresh. Não atribuir uma redução de GC medida a essa mudança: o contador de GC continua indisponível no player release de software. O seletor ganhou placa de contraste e seleção dourada legível, sem desligar o acabamento artístico.
+
+| Arena / perfil | Setup anterior (ms) | Setup após cache (ms) | Custo direto de inicializar orçamento (ms) |
+|---|---:|---:|---:|
+| Floresta / Alto | 169.18 | 82.32 | 0.0023 |
+| Geleira / Alto | sem amostra | 40.39 | 0.0040 |
+| Ruínas Celestes / Alto | 156.29 | 23.54 | 0.0026 |
+| Floresta / Médio | 55.36 | 24.92 | 0.0361 |
+| Geleira / Médio | sem amostra | 11.38 | 0.0136 |
+| Ruínas Celestes / Médio | 61.22 | 10.57 | 0.0236 |
+| Floresta / Batata | 20.62 | 28.47 | 0.0550 |
+| Geleira / Batata | sem amostra | 10.77 | 0.0137 |
+| Ruínas Celestes / Batata | 16.88 | 9.32 | 0.0246 |
+
+A montagem de Alto nas Ruínas Celestes caiu de 155,7 para 23,5 ms nesta comparação e a Floresta de 169,0 para 82,3 ms. O custo direto do orçamento pré-calculado ficou abaixo de 0,06 ms nos nove casos. A renderização em Alto nas duas arenas manteve tempos similares (480/270 ms versus 476/269 ms), Médio melhorou na amostra e Batata oscilou; não prometer melhora universal de FPS. Na Geleira, os três perfis mediram 298,2 / 226,3 / 120,3 ms, sem amostra anterior equivalente a comparar. O pacote final desta passagem tem 345.058.421 bytes LZ4HC; as seis inspeções completas de geometria e colisão são **idênticas** ao checkpoint anterior.
+
+**Validação:** 15 EditMode + 34 PlayMode = 49 testes nativos, zero falhas, 254 asserções Core e 624 assets verificados. Testes adicionais conferem os cinco pares LOD no prefab, a troca real por mesh reduzido e a recuperação do mesh original em Alto. A [segunda galeria](media/performance-refinement.webp) cobre Floresta, Ruínas Celestes e Geleira nos três perfis; [dados completos](performance-refinement-report.json) incluem comparações apenas quando dispositivo, resolução, modos e amostragem coincidem. O script genérico `review_comparison.py` automatiza comparações futuras entre duas pastas de profiling.
+
+![Comparativo após otimização de setup e LOD](media/performance-refinement.webp)
+
+O seletor com contraste e o HUD após cache foram também inspecionados no executável: [grimório Alto](media/performance-quality-menu.webp) · [combate Alto / preview 960×540](media/performance-combat-hud.webp). 

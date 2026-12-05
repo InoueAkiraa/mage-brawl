@@ -556,6 +556,7 @@ namespace BrawlArcano.EditorTools {
                 var a=JsonUtility.FromJson<ArenaSpec>(File.ReadAllText(file));GameData.Validate(a);CitadelLayout.AddObservatoryWings(a);BiomeLayout.Add(a);GameData.Validate(a);
                 var catalog=Asset<ArenaAsset>(Baked+"Data/Arenas/"+a.id+".asset");catalog.spec=a;
                 var instance=ArenaFactory.Create(a,art,SaveTerrainMesh);
+                instance.gameObject.AddComponent<ArenaVisualBudget>().Bake(art);
                 catalog.prefab=PrefabUtility.SaveAsPrefabAsset(instance.gameObject,Baked+"Prefabs/Arena_"+a.id+".prefab");
                 Object.DestroyImmediate(instance.gameObject);EditorUtility.SetDirty(catalog);arenas.Add(catalog);
             }

@@ -10,6 +10,15 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 public sealed class CoreContracts {
     GameCatalog Load()=>AssetDatabase.LoadAssetAtPath<GameCatalog>(ProjectBuilder.Baked+"Data/GameCatalog.asset");
+    [Test] public void ArenaVisualBudgetIsPrebakedAndContainsRealGlacialLods(){
+        var c=Load();
+        foreach(var entry in c.arenas){
+            var budget=entry.prefab.GetComponent<BrawlArcano.Gameplay.ArenaVisualBudget>();
+            Assert.That(budget,Is.Not.Null,entry.spec.id);Assert.That(budget.Baked,Is.True);
+        }
+        Assert.That(c.Arena("forest").prefab.GetComponent<BrawlArcano.Gameplay.ArenaVisualBudget>().EligibleDetails,Is.GreaterThan(200));
+        Assert.That(c.Arena("glacier").prefab.GetComponent<BrawlArcano.Gameplay.ArenaVisualBudget>().LodCandidates,Is.EqualTo(5));
+    }
     [Test] public void GraphicsPresetsRetainIdentityAndUseIndependentBudgets(){
         var names=new[]{"ArcaneURPPotato","ArcaneURPMedium","ArcaneURP"};
         UniversalRendererData overlay=null;

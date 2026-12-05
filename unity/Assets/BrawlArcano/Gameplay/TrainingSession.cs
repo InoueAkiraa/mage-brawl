@@ -30,6 +30,7 @@ namespace BrawlArcano.Gameplay {
         Vector2 movement;
         public double LobbyReadyMs{get;private set;}
         public double LastArenaSetupMs{get;private set;}
+        public double LastVisualBudgetSetupMs{get;private set;}
         public double LastMatchSetupMs{get;private set;}
         public bool Playing{get;private set;}
         public bool ReviewControlled{get;set;}
@@ -71,9 +72,13 @@ namespace BrawlArcano.Gameplay {
             if(arena){arena.gameObject.SetActive(false);Destroy(arena.gameObject);}
             arena=Instantiate(level.prefab).GetComponent<ArenaRuntime>();arena.Initialize(level.spec);
             arena.Sample(0);Physics.SyncTransforms();atmosphere.Apply(level.spec,art);
-            visualBudget=arena.gameObject.AddComponent<ArenaVisualBudget>();visualBudget.Initialize(cameraRig.view);
-            previewAngle=.18f;
-            PreviewCamera();LastArenaSetupMs=timer.Elapsed.TotalMilliseconds;
+            previewAngle=.18f;PreviewCamera();
+            double beforeBudget=timer.Elapsed.TotalMilliseconds;
+            visualBudget=arena.GetComponent<ArenaVisualBudget>();
+            if(!visualBudget)throw new InvalidOperationException("Run Build Foundation: arena visual budget missing");
+            visualBudget.Initialize(cameraRig.view);
+            LastVisualBudgetSetupMs=timer.Elapsed.TotalMilliseconds-beforeBudget;
+            LastArenaSetupMs=timer.Elapsed.TotalMilliseconds;
             return true;
         }
         void OnGraphicsChanged(GraphicsTier tier){visualBudget?.Apply();atmosphere.ApplyVisualBudget();}

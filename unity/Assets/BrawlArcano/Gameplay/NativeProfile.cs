@@ -20,9 +20,9 @@ namespace BrawlArcano.Gameplay {
         [Serializable] public sealed class Report {
             public string quality;
             public float renderScale;
-            public int msaa,shadowResolution,shadowCascades,additionalLights,mipLimit,eligibleDetails,culledDetails,ambientEmitters;
+            public int msaa,shadowResolution,shadowCascades,additionalLights,mipLimit,eligibleDetails,culledDetails,ambientEmitters,lodCandidates,activeLods;
             public float shadowDistance;
-            public double lobbyReadyMs,arenaSetupMs,matchSetupMs;
+            public double lobbyReadyMs,arenaSetupMs,matchSetupMs,visualBudgetSetupMs;
             public long totalAllocatedBytes,totalReservedBytes,monoUsedBytes,monoHeapBytes;
             public Counter[] counters;
             public string[] unavailable;
@@ -73,7 +73,7 @@ namespace BrawlArcano.Gameplay {
             var urp=GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
             return new Report{quality=quality,renderScale=urp?urp.renderScale:1,msaa=urp?urp.msaaSampleCount:0,shadowResolution=urp?urp.mainLightShadowmapResolution:0,
                 shadowCascades=urp?urp.shadowCascadeCount:0,additionalLights=urp?urp.maxAdditionalLightsCount:0,shadowDistance=urp?urp.shadowDistance:0,
-                mipLimit=QualitySettings.globalTextureMipmapLimit,eligibleDetails=session.VisualBudget?session.VisualBudget.EligibleDetails:0,culledDetails=session.VisualBudget?session.VisualBudget.CulledDetails:0,ambientEmitters=session.VisualBudget?session.VisualBudget.AmbientEmitters:0,lobbyReadyMs=session.LobbyReadyMs,arenaSetupMs=session.LastArenaSetupMs,matchSetupMs=session.LastMatchSetupMs,
+                mipLimit=QualitySettings.globalTextureMipmapLimit,eligibleDetails=session.VisualBudget?session.VisualBudget.EligibleDetails:0,culledDetails=session.VisualBudget?session.VisualBudget.CulledDetails:0,ambientEmitters=session.VisualBudget?session.VisualBudget.AmbientEmitters:0,lodCandidates=session.VisualBudget?session.VisualBudget.LodCandidates:0,activeLods=session.VisualBudget?session.VisualBudget.ActiveLods:0,visualBudgetSetupMs=session.LastVisualBudgetSetupMs,lobbyReadyMs=session.LobbyReadyMs,arenaSetupMs=session.LastArenaSetupMs,matchSetupMs=session.LastMatchSetupMs,
                 totalAllocatedBytes=Profiler.GetTotalAllocatedMemoryLong(),totalReservedBytes=Profiler.GetTotalReservedMemoryLong(),monoUsedBytes=Profiler.GetMonoUsedSizeLong(),monoHeapBytes=Profiler.GetMonoHeapSizeLong(),
                 counters=result.ToArray(),unavailable=unavailable.ToArray()};
         }

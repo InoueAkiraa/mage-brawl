@@ -23,6 +23,11 @@ namespace BrawlArcano.UI {
         Text arenaName,itemName,itemDescription,itemMetrics,itemCounter,healthText,manaText,spellText,ritualText,clockText,scoreText,resultText;
         Image largeArt;ArcaneDialGraphic healthDial,manaDial,crossHair;
         Text spellMeta,statusText;float hpTrail=1;
+        int shownHp=int.MinValue,shownMana=int.MinValue,shownSecond=int.MinValue,shownMetaTime=int.MinValue;
+        readonly int[] shownCooldown=new int[8],shownStatus=new int[6];
+        readonly System.Text.StringBuilder statusBuilder=new System.Text.StringBuilder(180),scoreBuilder=new System.Text.StringBuilder(120);
+        SpellAsset shownMetaSpell;CastRejection shownRejection;bool shownAlive;
+        int shownScoreHash;bool hasScoreHash;
         readonly Color vitality=new Color(.80f,.24f,.23f),essence=new Color(.24f,.70f,.90f);
         Sprite plainSprite;
         readonly List<Image[]> qualitySelectors=new List<Image[]>();
@@ -74,6 +79,9 @@ namespace BrawlArcano.UI {
             return i;
         }
         void GraphicsSelector(Transform parent,Vector2 center,float width){
+            // Engraved dark backing keeps the selector readable on sunny skies.
+            ImageAt(parent,"Quality plate bevel",new Vector2(width+22,108),center+Vector2.up*3,new Color(.40f,.28f,.14f,.89f));
+            ImageAt(parent,"Quality plate ink",new Vector2(width+18,104),center+Vector2.up*3,new Color(.035f,.025f,.055f,.96f));
             Label(parent,"Graphics caption","QUALIDADE GRÁFICA",14,gold,new Vector2(width,23),center+Vector2.up*38,title:true);
             var buttons=new Image[3];float buttonWidth=(width-12)/3;
             for(int i=0;i<3;i++){
@@ -86,7 +94,8 @@ namespace BrawlArcano.UI {
         void RefreshGraphics(GraphicsTier tier){
             foreach(var row in qualitySelectors)for(int i=0;i<row.Length;i++){
                 row[i].color=i==(int)tier?new Color(.47f,.31f,.13f,.98f):ink;
-                row[i].GetComponent<Button>().interactable=i!=(int)tier;
+                var button=row[i].GetComponent<Button>();var colors=button.colors;
+                colors.disabledColor=Color.white;button.colors=colors;button.interactable=i!=(int)tier;
             }
             string detail=tier==GraphicsTier.Potato?"Leve · resolução e sombras reduzidas":tier==GraphicsTier.Medium?"Equilíbrio · iluminação e fluidez":"Detalhe completo · resolução nativa";
             foreach(var label in qualityDescriptions)label.text=detail;
@@ -217,24 +226,34 @@ namespace BrawlArcano.UI {
         }
         public void ShowLobby(){RefreshArena();lobby.gameObject.SetActive(true);battle.gameObject.SetActive(false);pause.gameObject.SetActive(false);result.gameObject.SetActive(false);}
         public void ShowGame(){lobby.gameObject.SetActive(false);battle.gameObject.SetActive(true);pause.gameObject.SetActive(false);result.gameObject.SetActive(false);
-            hpTrail=1;for(int i=0;i<8;i++)slotPaint[i].sprite=data.Spell(session.Local.Loadout[i]).illustration;Refresh(false);}
+            hpTrail=1;shownHp=shownMana=shownSecond=shownMetaTime=int.MinValue;shownMetaSpell=null;hasScoreHash=false;
+            for(int i=0;i<8;i++){shownCooldown[i]=int.MinValue;slotPaint[i].sprite=data.Spell(session.Local.Loadout[i]).illustration;}
+            for(int i=0;i<shownStatus.Length;i++)shownStatus[i]=int.MinValue;
+            Refresh(false);}
         public void ShowPause(bool show)=>pause.gameObject.SetActive(show);
         public void ShowResult(string winner){pause.gameObject.SetActive(false);resultText.text=winner=="Empate"?"Empate":"Vitória: "+winner;result.gameObject.SetActive(true);}
         public void Refresh(bool score){
-            if(!session.Local||!battle.gameObject.activeSelf)return;
+            if(!isActiveAndEnabled||!session.Local||!battle.gameObject.activeSelf)return;
             var a=session.Local;var st=a.State;
             float hp=Mathf.Clamp01(st.Hp/data.player.maxHp),mana=Mathf.Clamp01(st.Mana/data.player.maxMana);
             hpTrail=Mathf.Max(hp,Mathf.MoveTowards(hpTrail,hp,Time.unscaledDeltaTime*.40f));
             healthDial.State(hp,hpTrail,vitality);manaDial.State(mana,mana,essence);
-            healthText.text=Mathf.CeilToInt(st.Hp).ToString();manaText.text=Mathf.FloorToInt(st.Mana).ToString();
-            int sec=Mathf.CeilToInt(session.Remaining);clockText.text=$"{sec/60:00}:{sec%60:00}";
+            int displayHp=Mathf.CeilToInt(st.Hp),displayMana=Mathf.FloorToInt(st.Mana);
+            if(shownHp!=displayHp){shownHp=displayHp;healthText.text=displayHp.ToString();}
+            if(shownMana!=displayMana){shownMana=displayMana;manaText.text=displayMana.ToString();}
+            int sec=Mathf.CeilToInt(session.Remaining);
+            if(shownSecond!=sec){shownSecond=sec;clockText.text=$"{sec/60:00}:{sec%60:00}";}
             var s=session.SelectedSpell;float rem=st.Remaining(s.spec.id,session.Clock);
             var rejection=st.CanCast(s.spec,session.Clock);
             spellText.text=st.Alive?s.spec.name:"RESPAWN EM BREVE";
             spellText.color=st.Alive?Color.Lerp(new Color(.98f,.90f,.73f),s.Color,.21f):paper;
-            spellMeta.text=!st.Alive?"":rejection==CastRejection.Mana?$"{s.spec.cost:0} MANA  ·  INSUFICIENTE":
-                rem>.06f?$"{s.spec.cost:0} MANA  ·  {rem:0.0}s":rejection==CastRejection.Stunned?"CONJURAÇÃO INTERROMPIDA":
-                rejection==CastRejection.Recovery?$"{s.spec.cost:0} MANA  ·  RECUPERAÇÃO":$"{s.spec.cost:0} MANA  ·  PRONTO";
+            int metaTime=rem>.06f?Mathf.RoundToInt(rem*10):-1;
+            if(shownMetaSpell!=s||shownAlive!=st.Alive||shownRejection!=rejection||shownMetaTime!=metaTime){
+                shownMetaSpell=s;shownAlive=st.Alive;shownRejection=rejection;shownMetaTime=metaTime;
+                spellMeta.text=!st.Alive?"":rejection==CastRejection.Mana?$"{s.spec.cost:0} MANA  ·  INSUFICIENTE":
+                    rem>.06f?$"{s.spec.cost:0} MANA  ·  {rem:0.0}s":rejection==CastRejection.Stunned?"CONJURAÇÃO INTERROMPIDA":
+                    rejection==CastRejection.Recovery?$"{s.spec.cost:0} MANA  ·  RECUPERAÇÃO":$"{s.spec.cost:0} MANA  ·  PRONTO";
+            }
             crossHair.State(1,1,s.Color,rejection==CastRejection.None);crossHair.gameObject.SetActive(st.Alive);
             for(int i=0;i<8;i++){
                 var equipped=data.Spell(a.Loadout[i]);float until=st.Remaining(equipped.spec.id,session.Clock);
@@ -246,7 +265,8 @@ namespace BrawlArcano.UI {
                 slotRoots[i].localScale=Vector3.one*(active?1.09f:1);
                 slotKeys[i].color=active?Color.Lerp(gold,equipped.Color,.27f):new Color(.82f,.76f,.65f);
                 slotCooldown[i].gameObject.SetActive(until>.12f);
-                if(until>.12f)slotCooldown[i].text=until>=1?Mathf.CeilToInt(until).ToString():until.ToString("0.0");
+                int ticks=until<=.12f?-1:until>=1?1000+Mathf.CeilToInt(until):Mathf.RoundToInt(until*10);
+                if(shownCooldown[i]!=ticks){shownCooldown[i]=ticks;if(ticks>=0)slotCooldown[i].text=until>=1?Mathf.CeilToInt(until).ToString():until.ToString("0.0");}
             }
             string activeRitual=session.ActiveRitual;bool ready=st.RitualCharge>=data.combat.ultimateKills&&!st.RitualUsed;
             string ritualId=!string.IsNullOrEmpty(activeRitual)?activeRitual:a.RitualId;
@@ -256,18 +276,31 @@ namespace BrawlArcano.UI {
             Color ritualColor=ColorUtility.TryParseHtmlString(ritualSpec.color,out var rc)?rc:gold;
             for(int i=0;i<ritualMarks.Length;i++)ritualMarks[i].State(1,1,ritualColor,!st.RitualUsed&&i<st.RitualCharge||!string.IsNullOrEmpty(activeRitual));
             ritualText.color=ready?Color.Lerp(ritualColor,Color.white,.35f):paper;
-            var flags=new System.Text.StringBuilder();
-            void Status(float value,string name,string color){
-                if(value<=.05f)return;if(flags.Length>0)flags.Append("  ·  ");
-                flags.Append($"<color={color}>{name} {value:0.0}s</color>");
+            bool statusDirty=false;
+            void Check(int index,float value){
+                int ticks=value<=.05f?-1:Mathf.RoundToInt(value*10);
+                if(shownStatus[index]!=ticks){shownStatus[index]=ticks;statusDirty=true;}
             }
-            Status(st.Burn,"QUEIMANDO","#ffb46e");Status(st.Wet,"MOLHADO","#9dd8f6");Status(st.Frozen,"CONGELADO","#b3eeff");
-            Status(st.Stun,"ATORDOADO","#e2d196");if(st.Frozen<=.05f)Status(st.Slow,"LENTO","#a6c7de");Status(st.Shield,"ESCUDO","#fff0a8");
-            statusText.text=flags.ToString();statusText.gameObject.SetActive(st.Alive&&flags.Length>0);
+            Check(0,st.Burn);Check(1,st.Wet);Check(2,st.Frozen);Check(3,st.Stun);Check(4,st.Frozen<=.05f?st.Slow:0);Check(5,st.Shield);
+            if(statusDirty){
+                statusBuilder.Clear();
+                void Status(float value,string name,string color){
+                    if(value<=.05f)return;if(statusBuilder.Length>0)statusBuilder.Append("  ·  ");
+                    statusBuilder.Append($"<color={color}>{name} {value:0.0}s</color>");
+                }
+                Status(st.Burn,"QUEIMANDO","#ffb46e");Status(st.Wet,"MOLHADO","#9dd8f6");Status(st.Frozen,"CONGELADO","#b3eeff");
+                Status(st.Stun,"ATORDOADO","#e2d196");if(st.Frozen<=.05f)Status(st.Slow,"LENTO","#a6c7de");Status(st.Shield,"ESCUDO","#fff0a8");
+                statusText.text=statusBuilder.ToString();
+            }
+            statusText.gameObject.SetActive(st.Alive&&statusBuilder.Length>0);
             if(score||!st.Alive){
-                var sb=new System.Text.StringBuilder("PLACAR\n");
-                foreach(var p in session.Actors)sb.AppendLine(p.DisplayName+"  "+p.State.Kills+" / "+p.State.Deaths);
-                scoreText.text=sb.ToString();scoreText.gameObject.SetActive(true);
+                int hash=17;foreach(var p in session.Actors)unchecked{hash=31*hash+p.State.Kills;hash=31*hash+p.State.Deaths;}
+                if(!hasScoreHash||shownScoreHash!=hash){
+                    hasScoreHash=true;shownScoreHash=hash;scoreBuilder.Clear();scoreBuilder.Append("PLACAR\n");
+                    foreach(var p in session.Actors)scoreBuilder.Append(p.DisplayName).Append("  ").Append(p.State.Kills).Append(" / ").Append(p.State.Deaths).AppendLine();
+                    scoreText.text=scoreBuilder.ToString();
+                }
+                scoreText.gameObject.SetActive(true);
             }else scoreText.gameObject.SetActive(false);
         }
     }

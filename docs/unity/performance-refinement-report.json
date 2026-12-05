@@ -1,0 +1,2528 @@
+{
+  "schema": 1,
+  "build": {
+    "before": {
+      "bytes": 345091141,
+      "compression": "lz4hc",
+      "seconds": 54.585229
+    },
+    "after": {
+      "bytes": 345058421,
+      "compression": "lz4hc",
+      "seconds": 50.743196
+    }
+  },
+  "cases": [
+    {
+      "arena": "forest",
+      "mode": "reference",
+      "tier": "high",
+      "before": {
+        "mode": "reference",
+        "arena": "forest",
+        "renderer": "OpenGLCore",
+        "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "width": 1280,
+        "height": 720,
+        "frames": 30,
+        "medianMs": 476.1612243652344,
+        "p90Ms": 496.3534240722656,
+        "p99Ms": 520.252197265625,
+        "screenshot": "forest-reference.png",
+        "rootStage": -1,
+        "winchStage": -1,
+        "rootTile": "",
+        "cloudVolume": false,
+        "performance": {
+          "quality": "high",
+          "renderScale": 1.0,
+          "msaa": 2,
+          "shadowResolution": 2048,
+          "shadowCascades": 3,
+          "additionalLights": 8,
+          "mipLimit": 0,
+          "eligibleDetails": 256,
+          "culledDetails": 0,
+          "ambientEmitters": 0,
+          "shadowDistance": 64.0,
+          "lobbyReadyMs": 2750.617169673469,
+          "arenaSetupMs": 169.18380000000002,
+          "matchSetupMs": 94.5399,
+          "totalAllocatedBytes": 344764985,
+          "totalReservedBytes": 432435200,
+          "monoUsedBytes": 6553600,
+          "monoHeapBytes": 7987200,
+          "counters": [
+            {
+              "name": "Main Thread",
+              "unit": "TimeNanoseconds",
+              "samples": 30,
+              "median": 474743934.0,
+              "p90": 496347761.0,
+              "peak": 520249354.0
+            },
+            {
+              "name": "Draw Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 6075.0,
+              "p90": 6081.0,
+              "peak": 6081.0
+            },
+            {
+              "name": "SetPass Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 178.0,
+              "p90": 178.0,
+              "peak": 178.0
+            },
+            {
+              "name": "Batches Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 6075.0,
+              "p90": 6081.0,
+              "peak": 6081.0
+            },
+            {
+              "name": "Triangles Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 2775005.0,
+              "p90": 2776987.0,
+              "peak": 2776989.0
+            },
+            {
+              "name": "Vertices Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 3686133.0,
+              "p90": 3688069.0,
+              "peak": 3688073.0
+            },
+            {
+              "name": "Shadow Casters Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 3009.0,
+              "p90": 3015.0,
+              "peak": 3015.0
+            },
+            {
+              "name": "Total Used Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 351332062.0,
+              "p90": 351393238.0,
+              "peak": 351965666.0
+            },
+            {
+              "name": "Total Reserved Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 440422400.0,
+              "p90": 440422400.0,
+              "peak": 440422400.0
+            },
+            {
+              "name": "Render Textures Bytes",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 54291684.0,
+              "p90": 65350884.0,
+              "peak": 65350884.0
+            },
+            {
+              "name": "FrameTiming CPU",
+              "unit": "Milliseconds",
+              "samples": 30,
+              "median": 476.212513,
+              "p90": 503.297419,
+              "peak": 561.963788
+            }
+          ],
+          "unavailable": [
+            "Render Thread",
+            "GC Allocated In Frame",
+            "Gfx Used Memory",
+            "Texture Memory",
+            "Mesh Memory",
+            "FrameTiming GPU"
+          ]
+        }
+      },
+      "after": {
+        "mode": "reference",
+        "arena": "forest",
+        "renderer": "OpenGLCore",
+        "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "width": 1280,
+        "height": 720,
+        "frames": 30,
+        "medianMs": 479.6949768066406,
+        "p90Ms": 512.7601928710938,
+        "p99Ms": 518.4771118164062,
+        "screenshot": "forest-reference.png",
+        "rootStage": -1,
+        "winchStage": -1,
+        "rootTile": "",
+        "cloudVolume": false,
+        "performance": {
+          "quality": "high",
+          "renderScale": 1.0,
+          "msaa": 2,
+          "shadowResolution": 2048,
+          "shadowCascades": 3,
+          "additionalLights": 8,
+          "mipLimit": 0,
+          "eligibleDetails": 256,
+          "culledDetails": 0,
+          "ambientEmitters": 0,
+          "lodCandidates": 0,
+          "activeLods": 0,
+          "shadowDistance": 64.0,
+          "lobbyReadyMs": 2719.23993569161,
+          "arenaSetupMs": 82.3219,
+          "matchSetupMs": 92.1683,
+          "visualBudgetSetupMs": 0.002299999999991087,
+          "totalAllocatedBytes": 344294153,
+          "totalReservedBytes": 433483776,
+          "monoUsedBytes": 6090752,
+          "monoHeapBytes": 8159232,
+          "counters": [
+            {
+              "name": "Main Thread",
+              "unit": "TimeNanoseconds",
+              "samples": 30,
+              "median": 479513676.0,
+              "p90": 511519203.0,
+              "peak": 518472237.0
+            },
+            {
+              "name": "Draw Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 6075.0,
+              "p90": 6081.0,
+              "peak": 6081.0
+            },
+            {
+              "name": "SetPass Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 178.0,
+              "p90": 178.0,
+              "peak": 178.0
+            },
+            {
+              "name": "Batches Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 6075.0,
+              "p90": 6081.0,
+              "peak": 6081.0
+            },
+            {
+              "name": "Triangles Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 2774997.0,
+              "p90": 2776985.0,
+              "peak": 2776989.0
+            },
+            {
+              "name": "Vertices Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 3686117.0,
+              "p90": 3688065.0,
+              "peak": 3688073.0
+            },
+            {
+              "name": "Shadow Casters Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 3009.0,
+              "p90": 3015.0,
+              "peak": 3015.0
+            },
+            {
+              "name": "Total Used Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 350543558.0,
+              "p90": 350745997.0,
+              "peak": 351677669.0
+            },
+            {
+              "name": "Total Reserved Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 441643008.0,
+              "p90": 441643008.0,
+              "peak": 441643008.0
+            },
+            {
+              "name": "Render Textures Bytes",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 54291684.0,
+              "p90": 65350884.0,
+              "peak": 65350884.0
+            },
+            {
+              "name": "FrameTiming CPU",
+              "unit": "Milliseconds",
+              "samples": 30,
+              "median": 479.695727,
+              "p90": 513.624029,
+              "peak": 2508.945193
+            }
+          ],
+          "unavailable": [
+            "Render Thread",
+            "GC Allocated In Frame",
+            "Gfx Used Memory",
+            "Texture Memory",
+            "Mesh Memory",
+            "FrameTiming GPU"
+          ]
+        }
+      },
+      "commonCounters": {
+        "Batches Count": {
+          "before": 6075.0,
+          "after": 6075.0,
+          "unit": "Count",
+          "percent": 0.0
+        },
+        "Draw Calls Count": {
+          "before": 6075.0,
+          "after": 6075.0,
+          "unit": "Count",
+          "percent": 0.0
+        },
+        "FrameTiming CPU": {
+          "before": 476.212513,
+          "after": 479.695727,
+          "unit": "Milliseconds",
+          "percent": 0.731
+        },
+        "Main Thread": {
+          "before": 474743934.0,
+          "after": 479513676.0,
+          "unit": "TimeNanoseconds",
+          "percent": 1.005
+        },
+        "Render Textures Bytes": {
+          "before": 54291684.0,
+          "after": 54291684.0,
+          "unit": "Bytes",
+          "percent": 0.0
+        },
+        "SetPass Calls Count": {
+          "before": 178.0,
+          "after": 178.0,
+          "unit": "Count",
+          "percent": 0.0
+        },
+        "Shadow Casters Count": {
+          "before": 3009.0,
+          "after": 3009.0,
+          "unit": "Count",
+          "percent": 0.0
+        },
+        "Total Reserved Memory": {
+          "before": 440422400.0,
+          "after": 441643008.0,
+          "unit": "Bytes",
+          "percent": 0.277
+        },
+        "Total Used Memory": {
+          "before": 351332062.0,
+          "after": 350543558.0,
+          "unit": "Bytes",
+          "percent": -0.224
+        },
+        "Triangles Count": {
+          "before": 2775005.0,
+          "after": 2774997.0,
+          "unit": "Count",
+          "percent": -0.0
+        },
+        "Vertices Count": {
+          "before": 3686133.0,
+          "after": 3686117.0,
+          "unit": "Count",
+          "percent": -0.0
+        }
+      }
+    },
+    {
+      "arena": "glacier",
+      "mode": "reference",
+      "tier": "high",
+      "before": null,
+      "after": {
+        "mode": "reference",
+        "arena": "glacier",
+        "renderer": "OpenGLCore",
+        "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "width": 1280,
+        "height": 720,
+        "frames": 30,
+        "medianMs": 298.2296142578125,
+        "p90Ms": 309.4614562988281,
+        "p99Ms": 352.86395263671875,
+        "screenshot": "glacier-reference.png",
+        "rootStage": -1,
+        "winchStage": -1,
+        "rootTile": "",
+        "cloudVolume": false,
+        "performance": {
+          "quality": "high",
+          "renderScale": 1.0,
+          "msaa": 2,
+          "shadowResolution": 2048,
+          "shadowCascades": 3,
+          "additionalLights": 8,
+          "mipLimit": 0,
+          "eligibleDetails": 0,
+          "culledDetails": 0,
+          "ambientEmitters": 2,
+          "lodCandidates": 5,
+          "activeLods": 0,
+          "shadowDistance": 64.0,
+          "lobbyReadyMs": 2721.2190711451244,
+          "arenaSetupMs": 40.3853,
+          "matchSetupMs": 81.6379,
+          "visualBudgetSetupMs": 0.003999999999997783,
+          "totalAllocatedBytes": 340903360,
+          "totalReservedBytes": 430338048,
+          "monoUsedBytes": 6176768,
+          "monoHeapBytes": 8097792,
+          "counters": [
+            {
+              "name": "Main Thread",
+              "unit": "TimeNanoseconds",
+              "samples": 30,
+              "median": 298118468.0,
+              "p90": 309452416.0,
+              "peak": 331183972.0
+            },
+            {
+              "name": "Draw Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 3342.0,
+              "p90": 3342.0,
+              "peak": 3345.0
+            },
+            {
+              "name": "SetPass Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 115.0,
+              "p90": 115.0,
+              "peak": 115.0
+            },
+            {
+              "name": "Batches Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 3342.0,
+              "p90": 3342.0,
+              "peak": 3345.0
+            },
+            {
+              "name": "Triangles Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 819627.0,
+              "p90": 819645.0,
+              "peak": 819863.0
+            },
+            {
+              "name": "Vertices Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 1283731.0,
+              "p90": 1283767.0,
+              "peak": 1284799.0
+            },
+            {
+              "name": "Shadow Casters Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 1404.0,
+              "p90": 1404.0,
+              "peak": 1409.0
+            },
+            {
+              "name": "Total Used Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 347222543.0,
+              "p90": 347697037.0,
+              "peak": 347805426.0
+            },
+            {
+              "name": "Total Reserved Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 438435840.0,
+              "p90": 438435840.0,
+              "peak": 438435840.0
+            },
+            {
+              "name": "Render Textures Bytes",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 54291684.0,
+              "p90": 65350884.0,
+              "peak": 65350884.0
+            },
+            {
+              "name": "FrameTiming CPU",
+              "unit": "Milliseconds",
+              "samples": 29,
+              "median": 299.427294,
+              "p90": 352.86628,
+              "peak": 14356.260765
+            }
+          ],
+          "unavailable": [
+            "Render Thread",
+            "GC Allocated In Frame",
+            "Gfx Used Memory",
+            "Texture Memory",
+            "Mesh Memory",
+            "FrameTiming GPU"
+          ]
+        }
+      },
+      "commonCounters": null
+    },
+    {
+      "arena": "sky",
+      "mode": "reference",
+      "tier": "high",
+      "before": {
+        "mode": "reference",
+        "arena": "sky",
+        "renderer": "OpenGLCore",
+        "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "width": 1280,
+        "height": 720,
+        "frames": 30,
+        "medianMs": 268.64129638671875,
+        "p90Ms": 296.645263671875,
+        "p99Ms": 311.3536682128906,
+        "screenshot": "sky-reference.png",
+        "rootStage": -1,
+        "winchStage": -1,
+        "rootTile": "",
+        "cloudVolume": true,
+        "performance": {
+          "quality": "high",
+          "renderScale": 1.0,
+          "msaa": 2,
+          "shadowResolution": 2048,
+          "shadowCascades": 3,
+          "additionalLights": 8,
+          "mipLimit": 0,
+          "eligibleDetails": 92,
+          "culledDetails": 0,
+          "ambientEmitters": 0,
+          "shadowDistance": 64.0,
+          "lobbyReadyMs": 2745.207356213152,
+          "arenaSetupMs": 156.2892,
+          "matchSetupMs": 188.3408,
+          "totalAllocatedBytes": 340788680,
+          "totalReservedBytes": 431386624,
+          "monoUsedBytes": 6135808,
+          "monoHeapBytes": 8052736,
+          "counters": [
+            {
+              "name": "Main Thread",
+              "unit": "TimeNanoseconds",
+              "samples": 30,
+              "median": 268146264.0,
+              "p90": 294003920.0,
+              "peak": 311351464.0
+            },
+            {
+              "name": "Draw Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 2961.0,
+              "p90": 2983.0,
+              "peak": 5910.0
+            },
+            {
+              "name": "SetPass Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 120.0,
+              "p90": 122.0,
+              "peak": 240.0
+            },
+            {
+              "name": "Batches Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 2961.0,
+              "p90": 2983.0,
+              "peak": 5910.0
+            },
+            {
+              "name": "Triangles Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 653959.0,
+              "p90": 659532.0,
+              "peak": 1316160.0
+            },
+            {
+              "name": "Vertices Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 1072779.0,
+              "p90": 1080126.0,
+              "peak": 2155252.0
+            },
+            {
+              "name": "Shadow Casters Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 1301.0,
+              "p90": 1310.0,
+              "peak": 2566.0
+            },
+            {
+              "name": "Total Used Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 347001898.0,
+              "p90": 347153576.0,
+              "peak": 347474349.0
+            },
+            {
+              "name": "Total Reserved Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 439439360.0,
+              "p90": 439439360.0,
+              "peak": 439439360.0
+            },
+            {
+              "name": "Render Textures Bytes",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 54291684.0,
+              "p90": 65350884.0,
+              "peak": 65350884.0
+            },
+            {
+              "name": "FrameTiming CPU",
+              "unit": "Milliseconds",
+              "samples": 29,
+              "median": 271.250265,
+              "p90": 311.35598,
+              "peak": 14416.979234
+            }
+          ],
+          "unavailable": [
+            "Render Thread",
+            "GC Allocated In Frame",
+            "Gfx Used Memory",
+            "Texture Memory",
+            "Mesh Memory",
+            "FrameTiming GPU"
+          ]
+        }
+      },
+      "after": {
+        "mode": "reference",
+        "arena": "sky",
+        "renderer": "OpenGLCore",
+        "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "width": 1280,
+        "height": 720,
+        "frames": 30,
+        "medianMs": 269.97021484375,
+        "p90Ms": 286.5690002441406,
+        "p99Ms": 307.9756164550781,
+        "screenshot": "sky-reference.png",
+        "rootStage": -1,
+        "winchStage": -1,
+        "rootTile": "",
+        "cloudVolume": true,
+        "performance": {
+          "quality": "high",
+          "renderScale": 1.0,
+          "msaa": 2,
+          "shadowResolution": 2048,
+          "shadowCascades": 3,
+          "additionalLights": 8,
+          "mipLimit": 0,
+          "eligibleDetails": 92,
+          "culledDetails": 0,
+          "ambientEmitters": 0,
+          "lodCandidates": 0,
+          "activeLods": 0,
+          "shadowDistance": 64.0,
+          "lobbyReadyMs": 2721.902400560091,
+          "arenaSetupMs": 23.538800000000002,
+          "matchSetupMs": 84.1182,
+          "visualBudgetSetupMs": 0.002600000000001046,
+          "totalAllocatedBytes": 341600324,
+          "totalReservedBytes": 432435200,
+          "monoUsedBytes": 6144000,
+          "monoHeapBytes": 8040448,
+          "counters": [
+            {
+              "name": "Main Thread",
+              "unit": "TimeNanoseconds",
+              "samples": 30,
+              "median": 269965389.0,
+              "p90": 286563858.0,
+              "peak": 307972675.0
+            },
+            {
+              "name": "Draw Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 2955.0,
+              "p90": 2975.0,
+              "peak": 5932.0
+            },
+            {
+              "name": "SetPass Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 120.0,
+              "p90": 120.0,
+              "peak": 240.0
+            },
+            {
+              "name": "Batches Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 2955.0,
+              "p90": 2975.0,
+              "peak": 5932.0
+            },
+            {
+              "name": "Triangles Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 653239.0,
+              "p90": 657672.0,
+              "peak": 1307918.0
+            },
+            {
+              "name": "Vertices Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 1071231.0,
+              "p90": 1078821.0,
+              "peak": 2145558.0
+            },
+            {
+              "name": "Shadow Casters Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 1292.0,
+              "p90": 1310.0,
+              "peak": 2602.0
+            },
+            {
+              "name": "Total Used Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 347810100.0,
+              "p90": 347840165.0,
+              "peak": 348285933.0
+            },
+            {
+              "name": "Total Reserved Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 440475648.0,
+              "p90": 440475648.0,
+              "peak": 440475648.0
+            },
+            {
+              "name": "Render Textures Bytes",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 54291684.0,
+              "p90": 54291684.0,
+              "peak": 65350884.0
+            },
+            {
+              "name": "FrameTiming CPU",
+              "unit": "Milliseconds",
+              "samples": 30,
+              "median": 269.970367,
+              "p90": 286.568736,
+              "peak": 307.977872
+            }
+          ],
+          "unavailable": [
+            "Render Thread",
+            "GC Allocated In Frame",
+            "Gfx Used Memory",
+            "Texture Memory",
+            "Mesh Memory",
+            "FrameTiming GPU"
+          ]
+        }
+      },
+      "commonCounters": {
+        "Batches Count": {
+          "before": 2961.0,
+          "after": 2955.0,
+          "unit": "Count",
+          "percent": -0.203
+        },
+        "Draw Calls Count": {
+          "before": 2961.0,
+          "after": 2955.0,
+          "unit": "Count",
+          "percent": -0.203
+        },
+        "FrameTiming CPU": {
+          "before": 271.250265,
+          "after": 269.970367,
+          "unit": "Milliseconds",
+          "percent": -0.472
+        },
+        "Main Thread": {
+          "before": 268146264.0,
+          "after": 269965389.0,
+          "unit": "TimeNanoseconds",
+          "percent": 0.678
+        },
+        "Render Textures Bytes": {
+          "before": 54291684.0,
+          "after": 54291684.0,
+          "unit": "Bytes",
+          "percent": 0.0
+        },
+        "SetPass Calls Count": {
+          "before": 120.0,
+          "after": 120.0,
+          "unit": "Count",
+          "percent": 0.0
+        },
+        "Shadow Casters Count": {
+          "before": 1301.0,
+          "after": 1292.0,
+          "unit": "Count",
+          "percent": -0.692
+        },
+        "Total Reserved Memory": {
+          "before": 439439360.0,
+          "after": 440475648.0,
+          "unit": "Bytes",
+          "percent": 0.236
+        },
+        "Total Used Memory": {
+          "before": 347001898.0,
+          "after": 347810100.0,
+          "unit": "Bytes",
+          "percent": 0.233
+        },
+        "Triangles Count": {
+          "before": 653959.0,
+          "after": 653239.0,
+          "unit": "Count",
+          "percent": -0.11
+        },
+        "Vertices Count": {
+          "before": 1072779.0,
+          "after": 1071231.0,
+          "unit": "Count",
+          "percent": -0.144
+        }
+      }
+    },
+    {
+      "arena": "forest",
+      "mode": "reference",
+      "tier": "medium",
+      "before": {
+        "mode": "reference",
+        "arena": "forest",
+        "renderer": "OpenGLCore",
+        "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "width": 1280,
+        "height": 720,
+        "frames": 30,
+        "medianMs": 365.0643310546875,
+        "p90Ms": 388.2732849121094,
+        "p99Ms": 408.72735595703125,
+        "screenshot": "forest-reference.png",
+        "rootStage": -1,
+        "winchStage": -1,
+        "rootTile": "",
+        "cloudVolume": false,
+        "performance": {
+          "quality": "medium",
+          "renderScale": 0.8299999833106995,
+          "msaa": 2,
+          "shadowResolution": 1024,
+          "shadowCascades": 2,
+          "additionalLights": 4,
+          "mipLimit": 1,
+          "eligibleDetails": 256,
+          "culledDetails": 7,
+          "ambientEmitters": 0,
+          "shadowDistance": 44.0,
+          "lobbyReadyMs": 2908.3494948911566,
+          "arenaSetupMs": 55.3605,
+          "matchSetupMs": 48.391400000000004,
+          "totalAllocatedBytes": 344944012,
+          "totalReservedBytes": 430338048,
+          "monoUsedBytes": 6389760,
+          "monoHeapBytes": 8056832,
+          "counters": [
+            {
+              "name": "Main Thread",
+              "unit": "TimeNanoseconds",
+              "samples": 30,
+              "median": 363480257.0,
+              "p90": 384014222.0,
+              "peak": 408721549.0
+            },
+            {
+              "name": "Draw Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 5040.0,
+              "p90": 5044.0,
+              "peak": 10080.0
+            },
+            {
+              "name": "SetPass Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 166.0,
+              "p90": 166.0,
+              "peak": 332.0
+            },
+            {
+              "name": "Batches Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 5040.0,
+              "p90": 5044.0,
+              "peak": 10080.0
+            },
+            {
+              "name": "Triangles Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 2306556.0,
+              "p90": 2307876.0,
+              "peak": 4613106.0
+            },
+            {
+              "name": "Vertices Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 3076524.0,
+              "p90": 3077812.0,
+              "peak": 6153036.0
+            },
+            {
+              "name": "Shadow Casters Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 1993.0,
+              "p90": 1993.0,
+              "peak": 3978.0
+            },
+            {
+              "name": "Total Used Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 351417330.0,
+              "p90": 352110928.0,
+              "peak": 352266934.0
+            },
+            {
+              "name": "Total Reserved Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 438394880.0,
+              "p90": 438394880.0,
+              "peak": 438394880.0
+            },
+            {
+              "name": "Render Textures Bytes",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 32661554.0,
+              "p90": 40269722.0,
+              "peak": 40269722.0
+            },
+            {
+              "name": "FrameTiming CPU",
+              "unit": "Milliseconds",
+              "samples": 29,
+              "median": 371.555064,
+              "p90": 408.724794,
+              "peak": 3859.753702
+            }
+          ],
+          "unavailable": [
+            "Render Thread",
+            "GC Allocated In Frame",
+            "Gfx Used Memory",
+            "Texture Memory",
+            "Mesh Memory",
+            "FrameTiming GPU"
+          ]
+        }
+      },
+      "after": {
+        "mode": "reference",
+        "arena": "forest",
+        "renderer": "OpenGLCore",
+        "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "width": 1280,
+        "height": 720,
+        "frames": 30,
+        "medianMs": 353.8201599121094,
+        "p90Ms": 403.86895751953125,
+        "p99Ms": 437.8912353515625,
+        "screenshot": "forest-reference.png",
+        "rootStage": -1,
+        "winchStage": -1,
+        "rootTile": "",
+        "cloudVolume": false,
+        "performance": {
+          "quality": "medium",
+          "renderScale": 0.8299999833106995,
+          "msaa": 2,
+          "shadowResolution": 1024,
+          "shadowCascades": 2,
+          "additionalLights": 4,
+          "mipLimit": 1,
+          "eligibleDetails": 256,
+          "culledDetails": 7,
+          "ambientEmitters": 0,
+          "lodCandidates": 0,
+          "activeLods": 0,
+          "shadowDistance": 44.0,
+          "lobbyReadyMs": 2833.9637418004536,
+          "arenaSetupMs": 24.919900000000002,
+          "matchSetupMs": 39.1052,
+          "visualBudgetSetupMs": 0.03610000000000113,
+          "totalAllocatedBytes": 344575624,
+          "totalReservedBytes": 427192320,
+          "monoUsedBytes": 6098944,
+          "monoHeapBytes": 8130560,
+          "counters": [
+            {
+              "name": "Main Thread",
+              "unit": "TimeNanoseconds",
+              "samples": 30,
+              "median": 353815532.0,
+              "p90": 403865388.0,
+              "peak": 437886694.0
+            },
+            {
+              "name": "Draw Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 5040.0,
+              "p90": 5044.0,
+              "peak": 5044.0
+            },
+            {
+              "name": "SetPass Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 166.0,
+              "p90": 166.0,
+              "peak": 166.0
+            },
+            {
+              "name": "Batches Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 5040.0,
+              "p90": 5044.0,
+              "peak": 5044.0
+            },
+            {
+              "name": "Triangles Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 2306548.0,
+              "p90": 2307872.0,
+              "peak": 2307874.0
+            },
+            {
+              "name": "Vertices Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 3076508.0,
+              "p90": 3077804.0,
+              "peak": 3077808.0
+            },
+            {
+              "name": "Shadow Casters Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 1989.0,
+              "p90": 1993.0,
+              "peak": 1993.0
+            },
+            {
+              "name": "Total Used Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 350668431.0,
+              "p90": 350924847.0,
+              "peak": 351448767.0
+            },
+            {
+              "name": "Total Reserved Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 435322880.0,
+              "p90": 435322880.0,
+              "peak": 435322880.0
+            },
+            {
+              "name": "Render Textures Bytes",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 32661554.0,
+              "p90": 32661554.0,
+              "peak": 40269722.0
+            },
+            {
+              "name": "FrameTiming CPU",
+              "unit": "Milliseconds",
+              "samples": 30,
+              "median": 355.555468,
+              "p90": 403.871327,
+              "peak": 437.890519
+            }
+          ],
+          "unavailable": [
+            "Render Thread",
+            "GC Allocated In Frame",
+            "Gfx Used Memory",
+            "Texture Memory",
+            "Mesh Memory",
+            "FrameTiming GPU"
+          ]
+        }
+      },
+      "commonCounters": {
+        "Batches Count": {
+          "before": 5040.0,
+          "after": 5040.0,
+          "unit": "Count",
+          "percent": 0.0
+        },
+        "Draw Calls Count": {
+          "before": 5040.0,
+          "after": 5040.0,
+          "unit": "Count",
+          "percent": 0.0
+        },
+        "FrameTiming CPU": {
+          "before": 371.555064,
+          "after": 355.555468,
+          "unit": "Milliseconds",
+          "percent": -4.306
+        },
+        "Main Thread": {
+          "before": 363480257.0,
+          "after": 353815532.0,
+          "unit": "TimeNanoseconds",
+          "percent": -2.659
+        },
+        "Render Textures Bytes": {
+          "before": 32661554.0,
+          "after": 32661554.0,
+          "unit": "Bytes",
+          "percent": 0.0
+        },
+        "SetPass Calls Count": {
+          "before": 166.0,
+          "after": 166.0,
+          "unit": "Count",
+          "percent": 0.0
+        },
+        "Shadow Casters Count": {
+          "before": 1993.0,
+          "after": 1989.0,
+          "unit": "Count",
+          "percent": -0.201
+        },
+        "Total Reserved Memory": {
+          "before": 438394880.0,
+          "after": 435322880.0,
+          "unit": "Bytes",
+          "percent": -0.701
+        },
+        "Total Used Memory": {
+          "before": 351417330.0,
+          "after": 350668431.0,
+          "unit": "Bytes",
+          "percent": -0.213
+        },
+        "Triangles Count": {
+          "before": 2306556.0,
+          "after": 2306548.0,
+          "unit": "Count",
+          "percent": -0.0
+        },
+        "Vertices Count": {
+          "before": 3076524.0,
+          "after": 3076508.0,
+          "unit": "Count",
+          "percent": -0.001
+        }
+      }
+    },
+    {
+      "arena": "glacier",
+      "mode": "reference",
+      "tier": "medium",
+      "before": null,
+      "after": {
+        "mode": "reference",
+        "arena": "glacier",
+        "renderer": "OpenGLCore",
+        "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "width": 1280,
+        "height": 720,
+        "frames": 30,
+        "medianMs": 226.34947204589844,
+        "p90Ms": 250.62451171875,
+        "p99Ms": 271.4375915527344,
+        "screenshot": "glacier-reference.png",
+        "rootStage": -1,
+        "winchStage": -1,
+        "rootTile": "",
+        "cloudVolume": false,
+        "performance": {
+          "quality": "medium",
+          "renderScale": 0.8299999833106995,
+          "msaa": 2,
+          "shadowResolution": 1024,
+          "shadowCascades": 2,
+          "additionalLights": 4,
+          "mipLimit": 1,
+          "eligibleDetails": 0,
+          "culledDetails": 0,
+          "ambientEmitters": 2,
+          "lodCandidates": 5,
+          "activeLods": 3,
+          "shadowDistance": 44.0,
+          "lobbyReadyMs": 2829.3187224671206,
+          "arenaSetupMs": 11.375200000000001,
+          "matchSetupMs": 34.2963,
+          "visualBudgetSetupMs": 0.013600000000000279,
+          "totalAllocatedBytes": 341773613,
+          "totalReservedBytes": 433483776,
+          "monoUsedBytes": 6197248,
+          "monoHeapBytes": 8081408,
+          "counters": [
+            {
+              "name": "Main Thread",
+              "unit": "TimeNanoseconds",
+              "samples": 30,
+              "median": 226051726.0,
+              "p90": 250621047.0,
+              "peak": 271435349.0
+            },
+            {
+              "name": "Draw Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 3289.0,
+              "p90": 3289.0,
+              "peak": 3289.0
+            },
+            {
+              "name": "SetPass Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 116.0,
+              "p90": 116.0,
+              "peak": 116.0
+            },
+            {
+              "name": "Batches Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 3289.0,
+              "p90": 3289.0,
+              "peak": 3289.0
+            },
+            {
+              "name": "Triangles Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 755457.0,
+              "p90": 755465.0,
+              "peak": 755473.0
+            },
+            {
+              "name": "Vertices Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 1239026.0,
+              "p90": 1239042.0,
+              "peak": 1239058.0
+            },
+            {
+              "name": "Shadow Casters Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 1351.0,
+              "p90": 1351.0,
+              "peak": 1351.0
+            },
+            {
+              "name": "Total Used Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 348042947.0,
+              "p90": 348381555.0,
+              "peak": 348550672.0
+            },
+            {
+              "name": "Total Reserved Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 441565184.0,
+              "p90": 441565184.0,
+              "peak": 441565184.0
+            },
+            {
+              "name": "Render Textures Bytes",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 32661554.0,
+              "p90": 32661554.0,
+              "peak": 32661554.0
+            },
+            {
+              "name": "FrameTiming CPU",
+              "unit": "Milliseconds",
+              "samples": 30,
+              "median": 226.054089,
+              "p90": 250.626725,
+              "peak": 279.424683
+            }
+          ],
+          "unavailable": [
+            "Render Thread",
+            "GC Allocated In Frame",
+            "Gfx Used Memory",
+            "Texture Memory",
+            "Mesh Memory",
+            "FrameTiming GPU"
+          ]
+        }
+      },
+      "commonCounters": null
+    },
+    {
+      "arena": "sky",
+      "mode": "reference",
+      "tier": "medium",
+      "before": {
+        "mode": "reference",
+        "arena": "sky",
+        "renderer": "OpenGLCore",
+        "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "width": 1280,
+        "height": 720,
+        "frames": 30,
+        "medianMs": 212.97518920898438,
+        "p90Ms": 225.78968811035156,
+        "p99Ms": 280.1075134277344,
+        "screenshot": "sky-reference.png",
+        "rootStage": -1,
+        "winchStage": -1,
+        "rootTile": "",
+        "cloudVolume": true,
+        "performance": {
+          "quality": "medium",
+          "renderScale": 0.8299999833106995,
+          "msaa": 2,
+          "shadowResolution": 1024,
+          "shadowCascades": 2,
+          "additionalLights": 4,
+          "mipLimit": 1,
+          "eligibleDetails": 92,
+          "culledDetails": 0,
+          "ambientEmitters": 0,
+          "shadowDistance": 44.0,
+          "lobbyReadyMs": 2826.3919608571427,
+          "arenaSetupMs": 61.2242,
+          "matchSetupMs": 81.8477,
+          "totalAllocatedBytes": 340931484,
+          "totalReservedBytes": 436629504,
+          "monoUsedBytes": 6172672,
+          "monoHeapBytes": 8044544,
+          "counters": [
+            {
+              "name": "Main Thread",
+              "unit": "TimeNanoseconds",
+              "samples": 30,
+              "median": 205614678.0,
+              "p90": 225783402.0,
+              "peak": 280104194.0
+            },
+            {
+              "name": "Draw Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 2690.0,
+              "p90": 2704.0,
+              "peak": 2712.0
+            },
+            {
+              "name": "SetPass Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 117.0,
+              "p90": 117.0,
+              "peak": 117.0
+            },
+            {
+              "name": "Batches Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 2690.0,
+              "p90": 2704.0,
+              "peak": 2712.0
+            },
+            {
+              "name": "Triangles Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 613974.0,
+              "p90": 617492.0,
+              "peak": 617858.0
+            },
+            {
+              "name": "Vertices Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 998263.0,
+              "p90": 1003529.0,
+              "peak": 1005103.0
+            },
+            {
+              "name": "Shadow Casters Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 1038.0,
+              "p90": 1038.0,
+              "peak": 1042.0
+            },
+            {
+              "name": "Total Used Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 347250021.0,
+              "p90": 347288006.0,
+              "peak": 347724127.0
+            },
+            {
+              "name": "Total Reserved Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 444674048.0,
+              "p90": 444674048.0,
+              "peak": 444674048.0
+            },
+            {
+              "name": "Render Textures Bytes",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 32661554.0,
+              "p90": 32661554.0,
+              "peak": 32661554.0
+            },
+            {
+              "name": "FrameTiming CPU",
+              "unit": "Milliseconds",
+              "samples": 30,
+              "median": 203.741083,
+              "p90": 223.879826,
+              "peak": 280.107499
+            }
+          ],
+          "unavailable": [
+            "Render Thread",
+            "GC Allocated In Frame",
+            "Gfx Used Memory",
+            "Texture Memory",
+            "Mesh Memory",
+            "FrameTiming GPU"
+          ]
+        }
+      },
+      "after": {
+        "mode": "reference",
+        "arena": "sky",
+        "renderer": "OpenGLCore",
+        "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "width": 1280,
+        "height": 720,
+        "frames": 30,
+        "medianMs": 203.81671142578125,
+        "p90Ms": 237.755615234375,
+        "p99Ms": 273.4510192871094,
+        "screenshot": "sky-reference.png",
+        "rootStage": -1,
+        "winchStage": -1,
+        "rootTile": "",
+        "cloudVolume": true,
+        "performance": {
+          "quality": "medium",
+          "renderScale": 0.8299999833106995,
+          "msaa": 2,
+          "shadowResolution": 1024,
+          "shadowCascades": 2,
+          "additionalLights": 4,
+          "mipLimit": 1,
+          "eligibleDetails": 92,
+          "culledDetails": 0,
+          "ambientEmitters": 0,
+          "lodCandidates": 0,
+          "activeLods": 0,
+          "shadowDistance": 44.0,
+          "lobbyReadyMs": 2835.0130193877553,
+          "arenaSetupMs": 10.5678,
+          "matchSetupMs": 39.930800000000005,
+          "visualBudgetSetupMs": 0.023600000000000065,
+          "totalAllocatedBytes": 341130320,
+          "totalReservedBytes": 431386624,
+          "monoUsedBytes": 6221824,
+          "monoHeapBytes": 8097792,
+          "counters": [
+            {
+              "name": "Main Thread",
+              "unit": "TimeNanoseconds",
+              "samples": 30,
+              "median": 203810766.0,
+              "p90": 237752553.0,
+              "peak": 273445758.0
+            },
+            {
+              "name": "Draw Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 2686.0,
+              "p90": 2704.0,
+              "peak": 2712.0
+            },
+            {
+              "name": "SetPass Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 117.0,
+              "p90": 117.0,
+              "peak": 117.0
+            },
+            {
+              "name": "Batches Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 2686.0,
+              "p90": 2704.0,
+              "peak": 2712.0
+            },
+            {
+              "name": "Triangles Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 613974.0,
+              "p90": 617492.0,
+              "peak": 617858.0
+            },
+            {
+              "name": "Vertices Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 998263.0,
+              "p90": 1003529.0,
+              "peak": 1005103.0
+            },
+            {
+              "name": "Shadow Casters Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 1038.0,
+              "p90": 1038.0,
+              "peak": 1042.0
+            },
+            {
+              "name": "Total Used Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 347493085.0,
+              "p90": 347508749.0,
+              "peak": 347673783.0
+            },
+            {
+              "name": "Total Reserved Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 439484416.0,
+              "p90": 439484416.0,
+              "peak": 439484416.0
+            },
+            {
+              "name": "Render Textures Bytes",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 32661554.0,
+              "p90": 32661554.0,
+              "peak": 32661554.0
+            },
+            {
+              "name": "FrameTiming CPU",
+              "unit": "Milliseconds",
+              "samples": 30,
+              "median": 203.816505,
+              "p90": 237.755497,
+              "peak": 273.451648
+            }
+          ],
+          "unavailable": [
+            "Render Thread",
+            "GC Allocated In Frame",
+            "Gfx Used Memory",
+            "Texture Memory",
+            "Mesh Memory",
+            "FrameTiming GPU"
+          ]
+        }
+      },
+      "commonCounters": {
+        "Batches Count": {
+          "before": 2690.0,
+          "after": 2686.0,
+          "unit": "Count",
+          "percent": -0.149
+        },
+        "Draw Calls Count": {
+          "before": 2690.0,
+          "after": 2686.0,
+          "unit": "Count",
+          "percent": -0.149
+        },
+        "FrameTiming CPU": {
+          "before": 203.741083,
+          "after": 203.816505,
+          "unit": "Milliseconds",
+          "percent": 0.037
+        },
+        "Main Thread": {
+          "before": 205614678.0,
+          "after": 203810766.0,
+          "unit": "TimeNanoseconds",
+          "percent": -0.877
+        },
+        "Render Textures Bytes": {
+          "before": 32661554.0,
+          "after": 32661554.0,
+          "unit": "Bytes",
+          "percent": 0.0
+        },
+        "SetPass Calls Count": {
+          "before": 117.0,
+          "after": 117.0,
+          "unit": "Count",
+          "percent": 0.0
+        },
+        "Shadow Casters Count": {
+          "before": 1038.0,
+          "after": 1038.0,
+          "unit": "Count",
+          "percent": 0.0
+        },
+        "Total Reserved Memory": {
+          "before": 444674048.0,
+          "after": 439484416.0,
+          "unit": "Bytes",
+          "percent": -1.167
+        },
+        "Total Used Memory": {
+          "before": 347250021.0,
+          "after": 347493085.0,
+          "unit": "Bytes",
+          "percent": 0.07
+        },
+        "Triangles Count": {
+          "before": 613974.0,
+          "after": 613974.0,
+          "unit": "Count",
+          "percent": 0.0
+        },
+        "Vertices Count": {
+          "before": 998263.0,
+          "after": 998263.0,
+          "unit": "Count",
+          "percent": 0.0
+        }
+      }
+    },
+    {
+      "arena": "forest",
+      "mode": "reference",
+      "tier": "potato",
+      "before": {
+        "mode": "reference",
+        "arena": "forest",
+        "renderer": "OpenGLCore",
+        "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "width": 1280,
+        "height": 720,
+        "frames": 30,
+        "medianMs": 192.7565155029297,
+        "p90Ms": 238.65745544433594,
+        "p99Ms": 304.3600158691406,
+        "screenshot": "forest-reference.png",
+        "rootStage": -1,
+        "winchStage": -1,
+        "rootTile": "",
+        "cloudVolume": false,
+        "performance": {
+          "quality": "potato",
+          "renderScale": 0.6499999761581421,
+          "msaa": 1,
+          "shadowResolution": 512,
+          "shadowCascades": 1,
+          "additionalLights": 2,
+          "mipLimit": 2,
+          "eligibleDetails": 256,
+          "culledDetails": 64,
+          "ambientEmitters": 0,
+          "shadowDistance": 24.0,
+          "lobbyReadyMs": 2783.2904941405895,
+          "arenaSetupMs": 20.620800000000003,
+          "matchSetupMs": 32.415800000000004,
+          "totalAllocatedBytes": 342768624,
+          "totalReservedBytes": 431386624,
+          "monoUsedBytes": 6037504,
+          "monoHeapBytes": 8040448,
+          "counters": [
+            {
+              "name": "Main Thread",
+              "unit": "TimeNanoseconds",
+              "samples": 30,
+              "median": 192001428.0,
+              "p90": 238652191.0,
+              "peak": 304356954.0
+            },
+            {
+              "name": "Draw Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 2316.0,
+              "p90": 2316.0,
+              "peak": 4628.0
+            },
+            {
+              "name": "SetPass Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 107.0,
+              "p90": 107.0,
+              "peak": 214.0
+            },
+            {
+              "name": "Batches Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 2316.0,
+              "p90": 2316.0,
+              "peak": 4628.0
+            },
+            {
+              "name": "Triangles Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 1075516.0,
+              "p90": 1075528.0,
+              "peak": 2149712.0
+            },
+            {
+              "name": "Vertices Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 1444208.0,
+              "p90": 1444232.0,
+              "peak": 2887128.0
+            },
+            {
+              "name": "Shadow Casters Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 792.0,
+              "p90": 792.0,
+              "peak": 1580.0
+            },
+            {
+              "name": "Total Used Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 348801861.0,
+              "p90": 349215438.0,
+              "peak": 349814765.0
+            },
+            {
+              "name": "Total Reserved Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 439427072.0,
+              "p90": 439427072.0,
+              "peak": 439427072.0
+            },
+            {
+              "name": "Render Textures Bytes",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 12550272.0,
+              "p90": 12550272.0,
+              "peak": 18759504.0
+            },
+            {
+              "name": "FrameTiming CPU",
+              "unit": "Milliseconds",
+              "samples": 30,
+              "median": 192.750501,
+              "p90": 220.871389,
+              "peak": 304.437414
+            }
+          ],
+          "unavailable": [
+            "Render Thread",
+            "GC Allocated In Frame",
+            "Gfx Used Memory",
+            "Texture Memory",
+            "Mesh Memory",
+            "FrameTiming GPU"
+          ]
+        }
+      },
+      "after": {
+        "mode": "reference",
+        "arena": "forest",
+        "renderer": "OpenGLCore",
+        "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "width": 1280,
+        "height": 720,
+        "frames": 30,
+        "medianMs": 208.72048950195312,
+        "p90Ms": 243.94761657714844,
+        "p99Ms": 451.706787109375,
+        "screenshot": "forest-reference.png",
+        "rootStage": -1,
+        "winchStage": -1,
+        "rootTile": "",
+        "cloudVolume": false,
+        "performance": {
+          "quality": "potato",
+          "renderScale": 0.6499999761581421,
+          "msaa": 1,
+          "shadowResolution": 512,
+          "shadowCascades": 1,
+          "additionalLights": 2,
+          "mipLimit": 2,
+          "eligibleDetails": 256,
+          "culledDetails": 67,
+          "ambientEmitters": 0,
+          "lodCandidates": 0,
+          "activeLods": 0,
+          "shadowDistance": 24.0,
+          "lobbyReadyMs": 2812.8488750136057,
+          "arenaSetupMs": 28.4678,
+          "matchSetupMs": 49.097100000000005,
+          "visualBudgetSetupMs": 0.054999999999999716,
+          "totalAllocatedBytes": 343054695,
+          "totalReservedBytes": 435580928,
+          "monoUsedBytes": 6066176,
+          "monoHeapBytes": 8142848,
+          "counters": [
+            {
+              "name": "Main Thread",
+              "unit": "TimeNanoseconds",
+              "samples": 30,
+              "median": 205479683.0,
+              "p90": 243942176.0,
+              "peak": 451701294.0
+            },
+            {
+              "name": "Draw Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 2316.0,
+              "p90": 2316.0,
+              "peak": 2316.0
+            },
+            {
+              "name": "SetPass Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 107.0,
+              "p90": 107.0,
+              "peak": 107.0
+            },
+            {
+              "name": "Batches Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 2316.0,
+              "p90": 2316.0,
+              "peak": 2316.0
+            },
+            {
+              "name": "Triangles Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 1075506.0,
+              "p90": 1075514.0,
+              "peak": 1075520.0
+            },
+            {
+              "name": "Vertices Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 1444188.0,
+              "p90": 1444204.0,
+              "peak": 1444216.0
+            },
+            {
+              "name": "Shadow Casters Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 792.0,
+              "p90": 792.0,
+              "peak": 792.0
+            },
+            {
+              "name": "Total Used Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 349103166.0,
+              "p90": 349118982.0,
+              "peak": 350068045.0
+            },
+            {
+              "name": "Total Reserved Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 443723776.0,
+              "p90": 443723776.0,
+              "peak": 443723776.0
+            },
+            {
+              "name": "Render Textures Bytes",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 12550272.0,
+              "p90": 12550272.0,
+              "peak": 12550272.0
+            },
+            {
+              "name": "FrameTiming CPU",
+              "unit": "Milliseconds",
+              "samples": 30,
+              "median": 208.720357,
+              "p90": 243.948456,
+              "peak": 451.706601
+            }
+          ],
+          "unavailable": [
+            "Render Thread",
+            "GC Allocated In Frame",
+            "Gfx Used Memory",
+            "Texture Memory",
+            "Mesh Memory",
+            "FrameTiming GPU"
+          ]
+        }
+      },
+      "commonCounters": {
+        "Batches Count": {
+          "before": 2316.0,
+          "after": 2316.0,
+          "unit": "Count",
+          "percent": 0.0
+        },
+        "Draw Calls Count": {
+          "before": 2316.0,
+          "after": 2316.0,
+          "unit": "Count",
+          "percent": 0.0
+        },
+        "FrameTiming CPU": {
+          "before": 192.750501,
+          "after": 208.720357,
+          "unit": "Milliseconds",
+          "percent": 8.285
+        },
+        "Main Thread": {
+          "before": 192001428.0,
+          "after": 205479683.0,
+          "unit": "TimeNanoseconds",
+          "percent": 7.02
+        },
+        "Render Textures Bytes": {
+          "before": 12550272.0,
+          "after": 12550272.0,
+          "unit": "Bytes",
+          "percent": 0.0
+        },
+        "SetPass Calls Count": {
+          "before": 107.0,
+          "after": 107.0,
+          "unit": "Count",
+          "percent": 0.0
+        },
+        "Shadow Casters Count": {
+          "before": 792.0,
+          "after": 792.0,
+          "unit": "Count",
+          "percent": 0.0
+        },
+        "Total Reserved Memory": {
+          "before": 439427072.0,
+          "after": 443723776.0,
+          "unit": "Bytes",
+          "percent": 0.978
+        },
+        "Total Used Memory": {
+          "before": 348801861.0,
+          "after": 349103166.0,
+          "unit": "Bytes",
+          "percent": 0.086
+        },
+        "Triangles Count": {
+          "before": 1075516.0,
+          "after": 1075506.0,
+          "unit": "Count",
+          "percent": -0.001
+        },
+        "Vertices Count": {
+          "before": 1444208.0,
+          "after": 1444188.0,
+          "unit": "Count",
+          "percent": -0.001
+        }
+      }
+    },
+    {
+      "arena": "glacier",
+      "mode": "reference",
+      "tier": "potato",
+      "before": null,
+      "after": {
+        "mode": "reference",
+        "arena": "glacier",
+        "renderer": "OpenGLCore",
+        "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "width": 1280,
+        "height": 720,
+        "frames": 30,
+        "medianMs": 120.261474609375,
+        "p90Ms": 137.21324157714844,
+        "p99Ms": 150.04783630371094,
+        "screenshot": "glacier-reference.png",
+        "rootStage": -1,
+        "winchStage": -1,
+        "rootTile": "",
+        "cloudVolume": false,
+        "performance": {
+          "quality": "potato",
+          "renderScale": 0.6499999761581421,
+          "msaa": 1,
+          "shadowResolution": 512,
+          "shadowCascades": 1,
+          "additionalLights": 2,
+          "mipLimit": 2,
+          "eligibleDetails": 0,
+          "culledDetails": 0,
+          "ambientEmitters": 2,
+          "lodCandidates": 5,
+          "activeLods": 5,
+          "shadowDistance": 24.0,
+          "lobbyReadyMs": 2767.8131253401357,
+          "arenaSetupMs": 10.7737,
+          "matchSetupMs": 29.9922,
+          "visualBudgetSetupMs": 0.013700000000000045,
+          "totalAllocatedBytes": 340099345,
+          "totalReservedBytes": 432435200,
+          "monoUsedBytes": 6148096,
+          "monoHeapBytes": 8081408,
+          "counters": [
+            {
+              "name": "Main Thread",
+              "unit": "TimeNanoseconds",
+              "samples": 30,
+              "median": 120194392.0,
+              "p90": 132106699.0,
+              "peak": 150042341.0
+            },
+            {
+              "name": "Draw Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 1647.0,
+              "p90": 1647.0,
+              "peak": 1647.0
+            },
+            {
+              "name": "SetPass Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 79.0,
+              "p90": 79.0,
+              "peak": 79.0
+            },
+            {
+              "name": "Batches Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 1647.0,
+              "p90": 1647.0,
+              "peak": 1647.0
+            },
+            {
+              "name": "Triangles Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 365224.0,
+              "p90": 365236.0,
+              "peak": 365246.0
+            },
+            {
+              "name": "Vertices Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 601610.0,
+              "p90": 601634.0,
+              "peak": 601654.0
+            },
+            {
+              "name": "Shadow Casters Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 649.0,
+              "p90": 649.0,
+              "peak": 649.0
+            },
+            {
+              "name": "Total Used Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 346237599.0,
+              "p90": 346303040.0,
+              "peak": 346807417.0
+            },
+            {
+              "name": "Total Reserved Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 440516608.0,
+              "p90": 440516608.0,
+              "peak": 440516608.0
+            },
+            {
+              "name": "Render Textures Bytes",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 12550272.0,
+              "p90": 12550272.0,
+              "peak": 12550272.0
+            },
+            {
+              "name": "FrameTiming CPU",
+              "unit": "Milliseconds",
+              "samples": 30,
+              "median": 120.582959,
+              "p90": 139.234987,
+              "peak": 150.047639
+            }
+          ],
+          "unavailable": [
+            "Render Thread",
+            "GC Allocated In Frame",
+            "Gfx Used Memory",
+            "Texture Memory",
+            "Mesh Memory",
+            "FrameTiming GPU"
+          ]
+        }
+      },
+      "commonCounters": null
+    },
+    {
+      "arena": "sky",
+      "mode": "reference",
+      "tier": "potato",
+      "before": {
+        "mode": "reference",
+        "arena": "sky",
+        "renderer": "OpenGLCore",
+        "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "width": 1280,
+        "height": 720,
+        "frames": 30,
+        "medianMs": 114.5733642578125,
+        "p90Ms": 129.72091674804688,
+        "p99Ms": 141.089599609375,
+        "screenshot": "sky-reference.png",
+        "rootStage": -1,
+        "winchStage": -1,
+        "rootTile": "",
+        "cloudVolume": true,
+        "performance": {
+          "quality": "potato",
+          "renderScale": 0.6499999761581421,
+          "msaa": 1,
+          "shadowResolution": 512,
+          "shadowCascades": 1,
+          "additionalLights": 2,
+          "mipLimit": 2,
+          "eligibleDetails": 92,
+          "culledDetails": 19,
+          "ambientEmitters": 0,
+          "shadowDistance": 24.0,
+          "lobbyReadyMs": 2788.845614861678,
+          "arenaSetupMs": 16.882,
+          "matchSetupMs": 109.88390000000001,
+          "totalAllocatedBytes": 340220447,
+          "totalReservedBytes": 434532352,
+          "monoUsedBytes": 6254592,
+          "monoHeapBytes": 8048640,
+          "counters": [
+            {
+              "name": "Main Thread",
+              "unit": "TimeNanoseconds",
+              "samples": 30,
+              "median": 114096895.0,
+              "p90": 129715659.0,
+              "peak": 141083691.0
+            },
+            {
+              "name": "Draw Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 1203.0,
+              "p90": 1213.0,
+              "peak": 1213.0
+            },
+            {
+              "name": "SetPass Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 78.0,
+              "p90": 78.0,
+              "peak": 78.0
+            },
+            {
+              "name": "Batches Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 1203.0,
+              "p90": 1213.0,
+              "peak": 1213.0
+            },
+            {
+              "name": "Triangles Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 264163.0,
+              "p90": 265928.0,
+              "peak": 265928.0
+            },
+            {
+              "name": "Vertices Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 440115.0,
+              "p90": 442349.0,
+              "peak": 443136.0
+            },
+            {
+              "name": "Shadow Casters Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 358.0,
+              "p90": 358.0,
+              "peak": 360.0
+            },
+            {
+              "name": "Total Used Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 346533760.0,
+              "p90": 346587239.0,
+              "peak": 347033610.0
+            },
+            {
+              "name": "Total Reserved Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 442580992.0,
+              "p90": 442580992.0,
+              "peak": 442580992.0
+            },
+            {
+              "name": "Render Textures Bytes",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 12550272.0,
+              "p90": 12550272.0,
+              "peak": 12550272.0
+            },
+            {
+              "name": "FrameTiming CPU",
+              "unit": "Milliseconds",
+              "samples": 30,
+              "median": 113.383314,
+              "p90": 129.722628,
+              "peak": 137.764941
+            }
+          ],
+          "unavailable": [
+            "Render Thread",
+            "GC Allocated In Frame",
+            "Gfx Used Memory",
+            "Texture Memory",
+            "Mesh Memory",
+            "FrameTiming GPU"
+          ]
+        }
+      },
+      "after": {
+        "mode": "reference",
+        "arena": "sky",
+        "renderer": "OpenGLCore",
+        "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "width": 1280,
+        "height": 720,
+        "frames": 30,
+        "medianMs": 113.85598754882812,
+        "p90Ms": 133.46360778808594,
+        "p99Ms": 314.6416015625,
+        "screenshot": "sky-reference.png",
+        "rootStage": -1,
+        "winchStage": -1,
+        "rootTile": "",
+        "cloudVolume": true,
+        "performance": {
+          "quality": "potato",
+          "renderScale": 0.6499999761581421,
+          "msaa": 1,
+          "shadowResolution": 512,
+          "shadowCascades": 1,
+          "additionalLights": 2,
+          "mipLimit": 2,
+          "eligibleDetails": 92,
+          "culledDetails": 19,
+          "ambientEmitters": 0,
+          "lodCandidates": 0,
+          "activeLods": 0,
+          "shadowDistance": 24.0,
+          "lobbyReadyMs": 2994.576020263038,
+          "arenaSetupMs": 9.3162,
+          "matchSetupMs": 48.4735,
+          "visualBudgetSetupMs": 0.02459999999999951,
+          "totalAllocatedBytes": 340288534,
+          "totalReservedBytes": 432435200,
+          "monoUsedBytes": 6184960,
+          "monoHeapBytes": 8097792,
+          "counters": [
+            {
+              "name": "Main Thread",
+              "unit": "TimeNanoseconds",
+              "samples": 30,
+              "median": 113850379.0,
+              "p90": 133457798.0,
+              "peak": 314639142.0
+            },
+            {
+              "name": "Draw Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 1203.0,
+              "p90": 1209.0,
+              "peak": 1213.0
+            },
+            {
+              "name": "SetPass Calls Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 78.0,
+              "p90": 78.0,
+              "peak": 78.0
+            },
+            {
+              "name": "Batches Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 1203.0,
+              "p90": 1209.0,
+              "peak": 1213.0
+            },
+            {
+              "name": "Triangles Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 264163.0,
+              "p90": 265928.0,
+              "peak": 265928.0
+            },
+            {
+              "name": "Vertices Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 440115.0,
+              "p90": 442349.0,
+              "peak": 443136.0
+            },
+            {
+              "name": "Shadow Casters Count",
+              "unit": "Count",
+              "samples": 30,
+              "median": 358.0,
+              "p90": 358.0,
+              "peak": 360.0
+            },
+            {
+              "name": "Total Used Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 346592000.0,
+              "p90": 346615744.0,
+              "peak": 347042709.0
+            },
+            {
+              "name": "Total Reserved Memory",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 440532992.0,
+              "p90": 440532992.0,
+              "peak": 440532992.0
+            },
+            {
+              "name": "Render Textures Bytes",
+              "unit": "Bytes",
+              "samples": 30,
+              "median": 12550272.0,
+              "p90": 12550272.0,
+              "peak": 12550272.0
+            },
+            {
+              "name": "FrameTiming CPU",
+              "unit": "Milliseconds",
+              "samples": 30,
+              "median": 113.856057,
+              "p90": 133.463476,
+              "peak": 314.642407
+            }
+          ],
+          "unavailable": [
+            "Render Thread",
+            "GC Allocated In Frame",
+            "Gfx Used Memory",
+            "Texture Memory",
+            "Mesh Memory",
+            "FrameTiming GPU"
+          ]
+        }
+      },
+      "commonCounters": {
+        "Batches Count": {
+          "before": 1203.0,
+          "after": 1203.0,
+          "unit": "Count",
+          "percent": 0.0
+        },
+        "Draw Calls Count": {
+          "before": 1203.0,
+          "after": 1203.0,
+          "unit": "Count",
+          "percent": 0.0
+        },
+        "FrameTiming CPU": {
+          "before": 113.383314,
+          "after": 113.856057,
+          "unit": "Milliseconds",
+          "percent": 0.417
+        },
+        "Main Thread": {
+          "before": 114096895.0,
+          "after": 113850379.0,
+          "unit": "TimeNanoseconds",
+          "percent": -0.216
+        },
+        "Render Textures Bytes": {
+          "before": 12550272.0,
+          "after": 12550272.0,
+          "unit": "Bytes",
+          "percent": 0.0
+        },
+        "SetPass Calls Count": {
+          "before": 78.0,
+          "after": 78.0,
+          "unit": "Count",
+          "percent": 0.0
+        },
+        "Shadow Casters Count": {
+          "before": 358.0,
+          "after": 358.0,
+          "unit": "Count",
+          "percent": 0.0
+        },
+        "Total Reserved Memory": {
+          "before": 442580992.0,
+          "after": 440532992.0,
+          "unit": "Bytes",
+          "percent": -0.463
+        },
+        "Total Used Memory": {
+          "before": 346533760.0,
+          "after": 346592000.0,
+          "unit": "Bytes",
+          "percent": 0.017
+        },
+        "Triangles Count": {
+          "before": 264163.0,
+          "after": 264163.0,
+          "unit": "Count",
+          "percent": 0.0
+        },
+        "Vertices Count": {
+          "before": 440115.0,
+          "after": 440115.0,
+          "unit": "Count",
+          "percent": 0.0
+        }
+      }
+    }
+  ]
+}

@@ -270,3 +270,7 @@ A [Geleira, o Vulcão e o Santuário](EXTREME_BIOMES.md) recebem terreno desnív
 - **Limite:** llvmpipe via OpenGL Core/Xvfb, sem GPU física; algumas métricas de memória e GPU indisponíveis, setup de algumas arenas Alto ainda tem regressão pontual e Alto não acelerou em todos os casos. Não certificar FPS de hardware a partir de software GL.
 
 [Relatório técnico, dados brutos e galeria dos perfis →](PERFORMANCE.md)
+
+### Refinamento de performance
+
+**PASS:** 624 assets, 254 asserções Core, 15 EditMode + 34 PlayMode (49 testes); player 345.058.421 bytes LZ4HC, inspeções das seis arenas idênticas ao checkpoint anterior. Nove novas capturas de Floresta/Ruínas Celestes/Geleira (três perfis). Pares de LOD de relevo da Geleira selecionados na câmera real (0/3/5), cache serializado de orçamento, custo direto inferior a 0,06 ms em todos os casos. A [comparação detalhada](PERFORMANCE.md#segunda-passagem--setup-lod-real-e-hud) registra também os casos sem melhoria de tempo de frame e os limites de software GL.
