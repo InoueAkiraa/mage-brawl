@@ -185,9 +185,11 @@ namespace BrawlArcano.Gameplay {
             if(mode=="elements"){yield return CaptureElements(s,path);yield break;}
             bool impactMode=mode.StartsWith("impact-",StringComparison.Ordinal);
             bool composition=mode=="composition"||mode=="ground-detail";
+            bool glacierReview=mode=="glacier-edge"||mode=="glacier-bridge"||mode=="glacier-break";
+            if(glacierReview&&s.ArenaId!="glacier"){Debug.LogError("Glacier review requires --arena=glacier");Application.Quit(6);yield break;}
             if((composition||mode=="edge"||mode=="edge-glyph")&&s.ArenaId!="island"){Debug.LogError("Citadel composition review requires --arena=island");Application.Quit(6);yield break;}
-            bool arenaMode=mode=="overview"||mode=="destruction"||mode=="edge"||mode=="edge-glyph";
-            if(mode=="combat"||mode=="reference"||composition||impactMode||mode=="destruction"||mode=="edge"||mode=="edge-glyph"){
+            bool arenaMode=mode=="overview"||mode=="destruction"||mode=="edge"||mode=="edge-glyph"||mode=="glacier-edge"||mode=="glacier-break";
+            if(mode=="combat"||mode=="reference"||composition||glacierReview||impactMode||mode=="destruction"||mode=="edge"||mode=="edge-glyph"){
                 s.ReviewControlled=true;s.Begin(s.catalog.presets[0].spells,s.catalog.presets[0].ultimate);
                 s.cameraRig.LookAt(new Vector3(0,1.9f,0));
                 if(mode=="reference"){
@@ -200,6 +202,11 @@ namespace BrawlArcano.Gameplay {
                         s.ArenaId=="glacier"?new Vector3(-6.2f,3.6f,0):s.ArenaId=="volcano"?new Vector3(0,4.3f,-19.5f):
                         s.ArenaId=="traps"?new Vector3(0,4.1f,-23.0f):new Vector3(0,s.ArenaId=="island"?4.2f:2.5f,0));
                     s.hud.gameObject.SetActive(false);
+                }
+                if(mode=="glacier-bridge"){
+                    var feet=new Vector3(0,0,13.2f);
+                    if(!s.Arena.TryFloor(feet.x,feet.z,s.Clock,out var y)){Application.Quit(4);yield break;}
+                    feet.y=y+.15f;s.Local.Respawn(feet);s.cameraRig.LookAt(new Vector3(-5.8f,3.0f,0));s.hud.gameObject.SetActive(false);
                 }
                 if(composition){
                     var feet=mode=="composition"?new Vector3(16.9f,0,8.9f):new Vector3(11.2f,0,7.4f);
@@ -216,6 +223,14 @@ namespace BrawlArcano.Gameplay {
                 if(mode=="edge"){
                     s.cameraRig.transform.position=new Vector3(43,5.1f,22);
                     s.cameraRig.transform.LookAt(new Vector3(25,-1.3f,10));
+                }
+                if(mode=="glacier-edge"){
+                    s.cameraRig.transform.position=new Vector3(10.4f,5.3f,18.2f);
+                    s.cameraRig.transform.LookAt(new Vector3(1.3f,-1.0f,6.8f));
+                }
+                if(mode=="glacier-break"){
+                    s.cameraRig.transform.position=new Vector3(23,17,19);
+                    s.cameraRig.transform.LookAt(new Vector3(0,-1.2f,0));
                 }
                 if(mode=="edge-glyph"){
                     float a=(1+.28f)*Mathf.PI*2/20;
@@ -235,6 +250,13 @@ namespace BrawlArcano.Gameplay {
                 s.Magic.DamageTerrain(tile,180,fire,s.Local,s.Clock,new Vector3(center.x,0,center.y));
                 var target=s.Arena.structures[0];s.Magic.DamageStructure(target,target.Hp*.65f,fire,s.Local,s.Clock);
                 s.cameraRig.transform.position=new Vector3(26,17,25);s.cameraRig.transform.LookAt(new Vector3(8,-.7f,5));
+            }
+            if(mode=="glacier-break"){
+                var tile=s.Arena.terrain.Where(t=>!t.reinforced).OrderBy(t=>Vector2.Distance(t.WorldCenter,new Vector2(5.4f,3.8f))).First();
+                var p=tile.WorldCenter;var spell=s.catalog.Spell("fire");
+                s.Magic.DamageTerrain(tile,200,spell,s.Local,s.Clock,new Vector3(p.x,0,p.y));
+                var pier=s.Arena.structures.Single(st=>st.spec.id=="s10");
+                s.Magic.DamageStructure(pier,pier.Hp*.65f,spell,s.Local,s.Clock);
             }
             if(impactMode){
                 var id=mode.Substring("impact-".Length);var spell=s.catalog.Spell(id);

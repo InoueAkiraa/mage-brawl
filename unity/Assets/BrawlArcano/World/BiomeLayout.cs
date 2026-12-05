@@ -27,6 +27,12 @@ namespace BrawlArcano.World {
                 id=id,kind=kind,shape="box",x=x,z=z,w=w,d=d,h=height,ry=yaw,hp=360});
             if(spec.id=="glacier"){
                 Portal("glacier_sanctuary","glacier_portal",-7.1f,0,5.3f,1.65f,7.25f,Mathf.PI*.5f);
+                // Two local buttresses widen the sealed temple without
+                // modifying the ten canonical floes or three narrow bridges.
+                for(int side=-1;side<=1;side+=2)pieces.Add(new StructureSpec{
+                    id=side<0?"glacier_buttress_n":"glacier_buttress_s",kind="glacier_buttress",shape="box",
+                    x=-7.13f,z=side*3.52f,w=1.66f,d=1.82f,h=5.2f,ry=Mathf.PI*.5f,hp=165
+                });
             }else if(spec.id=="volcano"){
                 Portal("volcano_sanctuary","volcano_portal",0,-20.8f,9.1f,2.5f,9.5f,0);
                 Pier("volcano_wing_l",new Vector3(-6.2f,0,-20.2f),5.5f,1.16f);

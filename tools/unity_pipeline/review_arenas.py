@@ -12,7 +12,7 @@ def main():
  p.add_argument("--player",type=Path,default=ROOT/"unity/Builds/BrawlArcano.x86_64")
  p.add_argument("--out",type=Path,default=ROOT/"art-review/arena-review")
  p.add_argument("--arena",choices=ARENAS,action="append")
- p.add_argument("--mode",choices=("reference","overview","lobby","combat","composition","ground-detail","edge","edge-glyph","destruction"),action="append")
+ p.add_argument("--mode",choices=("reference","overview","lobby","combat","composition","ground-detail","edge","edge-glyph","destruction","glacier-edge","glacier-bridge","glacier-break"),action="append")
  p.add_argument("--frames",type=int,default=60)
  p.add_argument("--width",type=int,default=1280)
  p.add_argument("--height",type=int,default=720)
@@ -22,8 +22,11 @@ def main():
  out=a.out.resolve();out.mkdir(parents=True,exist_ok=True);reports=[]
  modes=a.mode or ["reference","overview"]
  restricted=any(mode in ("composition","ground-detail","edge","edge-glyph","destruction") for mode in modes)
- arenas=a.arena or (("island",) if restricted else ARENAS)
- if restricted and any(id!="island" for id in arenas):p.error("composition, ground-detail, edge and destruction reviews require island")
+ glacier=any(mode.startswith("glacier-") for mode in modes)
+ if restricted and glacier:p.error("Use separate Citadel and Glacier-specific reviews")
+ arenas=a.arena or (("island",) if restricted else ("glacier",) if glacier else ARENAS)
+ if restricted and any(id!="island" for id in arenas):p.error("Citadel-specific review requires island")
+ if glacier and any(id!="glacier" for id in arenas):p.error("Glacier-specific review requires glacier")
  for id in arenas:
   for mode in modes:
    dest=out/f"{id}-{mode}.png";report=dest.with_suffix(".json");log=dest.with_suffix(".log")

@@ -1,0 +1,78 @@
+{
+    "byArena": [
+        {
+            "id": "island",
+            "renderers": 701,
+            "meshFilters": 700,
+            "structures": 53,
+            "terrainSectors": 120,
+            "stagedStructures": 43,
+            "libraryPlacements": 190,
+            "triangles": 624444
+        },
+        {
+            "id": "glacier",
+            "renderers": 261,
+            "meshFilters": 259,
+            "structures": 15,
+            "terrainSectors": 76,
+            "stagedStructures": 12,
+            "libraryPlacements": 33,
+            "triangles": 294266
+        },
+        {
+            "id": "volcano",
+            "renderers": 264,
+            "meshFilters": 256,
+            "structures": 21,
+            "terrainSectors": 60,
+            "stagedStructures": 19,
+            "libraryPlacements": 91,
+            "triangles": 220346
+        },
+        {
+            "id": "sky",
+            "renderers": 433,
+            "meshFilters": 433,
+            "structures": 25,
+            "terrainSectors": 76,
+            "stagedStructures": 22,
+            "libraryPlacements": 224,
+            "triangles": 435448
+        },
+        {
+            "id": "forest",
+            "renderers": 1263,
+            "meshFilters": 1263,
+            "structures": 93,
+            "terrainSectors": 170,
+            "stagedStructures": 80,
+            "libraryPlacements": 469,
+            "triangles": 1958923
+        },
+        {
+            "id": "traps",
+            "renderers": 278,
+            "meshFilters": 256,
+            "structures": 21,
+            "terrainSectors": 87,
+            "stagedStructures": 11,
+            "libraryPlacements": 80,
+            "triangles": 205346
+        }
+    ],
+    "spells": 24,
+    "arenas": 6,
+    "models": 171,
+    "structures": 228,
+    "rigBones": 17,
+    "terrainSectors": 589,
+    "reinforcedSectors": 223,
+    "stagedStructures": 187,
+    "libraryModels": 88,
+    "libraryPlacements": 190,
+    "terraceColliders": 4,
+    "citadelRenderers": 701,
+    "citadelTriangles": 624444,
+    "scene": "Assets/BrawlArcano/Baked/Scenes/Training.unity"
+}

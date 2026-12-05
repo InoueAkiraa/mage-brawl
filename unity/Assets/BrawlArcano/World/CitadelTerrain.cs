@@ -232,8 +232,8 @@ namespace BrawlArcano.World {
             bool citadel=spec.id=="island",forest=spec.id=="forest",sky=spec.id=="sky",glacier=spec.id=="glacier",volcano=spec.id=="volcano",traps=spec.id=="traps";
             bool local=sky||glacier,bridge=glacier&&definition.shape=="box"&&Mathf.Min(definition.w,definition.d)<4f;
             Func<float,float,float> height=(x,z)=>{if(!glacier)return SurfaceHeight(spec,x,z);var p=parent.TransformPoint(new Vector3(x,0,z));return SurfaceHeight(spec,p.x,p.z);};
-            int materialCount=citadel?11:volcano?8:7;
-            float bed=citadel?-.045f:Bed;
+            int materialCount=citadel?11:glacier?9:volcano?8:7;
+            float bed=citadel?-.045f:glacier?-.065f:Bed;
             int count=Mathf.CeilToInt(radius/Sector);
             for(int iz=-count;iz<count;iz++)for(int ix=-count;ix<count;ix++){
                 var rim=new List<Vector2>();
@@ -292,7 +292,8 @@ namespace BrawlArcano.World {
                         bool pool=false;foreach(var hazard in spec.hazards)if(Vector2.Distance(mid,new Vector2(hazard.x,hazard.z))<hazard.r+.24f){pool=true;break;}
                         if(pool)continue;
                     }
-                    if(glacier&&(variation>.83f||(mid.magnitude>radius*.77f&&variation>.44f)))material=4;
+                    float rimDistance=definition.shape=="box"?Mathf.Min(definition.w*.5f-Mathf.Abs(mid.x),definition.d*.5f-Mathf.Abs(mid.y)):radius-mid.magnitude;
+                    float snowRim=glacier?1-Mathf.Clamp01(rimDistance/3.5f):0;
                     // Slab geometry is slightly irregular, not a texture-only illusion.
                     var inner=new List<Vector2>();var edge=new List<Vector2>();
                     for(int k=0;k<p.Count;k++){
@@ -307,7 +308,7 @@ namespace BrawlArcano.World {
                             edge.Add(shoulder);inner.Add(Vector2.Lerp(shoulder,mid,citadel?.018f:.035f));
                         }
                     }
-                    float top=citadel?.019f+variation*.067f:bed+.16f+variation*.095f;float chance=Hash(ix*11+salt,iz*13,11);
+                    float top=citadel?.019f+variation*.067f:glacier?.022f+variation*.048f:bed+.16f+variation*.095f;float chance=Hash(ix*11+salt,iz*13,11);
                     for(int stage=0;stage<3;stage++){
                         var b=stages[stage];
                         if(stage==1&&chance<.25f||stage==2&&chance<.70f){
@@ -322,6 +323,31 @@ namespace BrawlArcano.World {
                             continue;
                         }
                         b.PolygonTop(inner,top,material);
+                        if(glacier){
+                            // Compacted snow grows in irregular shoulders along
+                            // slab and floe edges, not all-white random tiles.
+                            // Mesh fragments share the actual damage-stage slab.
+                            for(int q=0;q<inner.Count;q++){
+                                int n=(q+1)%inner.Count;
+                                float f=Hash(ix*11+salt,iz*13,q+296);
+                                if(f<.74f-snowRim*.55f)continue;
+                                var a=inner[q];var c=inner[n];
+                                if(Vector2.Distance(a,c)<.18f)continue;
+                                float t=.10f+.20f*f+snowRim*.17f;
+                                var u=Vector2.Lerp(a,mid,t);var v=Vector2.Lerp(c,mid,t*.74f);
+                                var ridge=Vector2.Lerp(Vector2.Lerp(a,c,.48f),mid,t*.47f);
+                                float h=top+.023f+.026f*f;
+                                b.Tri(b.V(a,top+.017f),b.V(u,top+.012f),b.V(ridge,h),4);
+                                b.Tri(b.V(u,top+.012f),b.V(v,top+.008f),b.V(ridge,h),4);
+                                b.Tri(b.V(v,top+.008f),b.V(c,top+.012f),b.V(ridge,h),4);
+                                b.Tri(b.V(c,top+.012f),b.V(a,top+.017f),b.V(ridge,h),4);
+                            }
+                            if(variation>.64f&&snowRim>.25f){
+                                var patch=new List<Vector2>();
+                                for(int q=0;q<inner.Count;q++)patch.Add(Vector2.Lerp(mid,inner[q],.27f+.10f*Hash(ix*11+salt,iz*13,q+381)));
+                                b.PolygonTop(patch,top+.024f,4);
+                            }
+                        }
                         DrawSeal(b,inner,mid,top,seals);
                         if(citadel?(chance>.36f&&growth*.66f+shelter*.34f>.43f):chance>.46f){
                             // Small patches of moss physically follow the bevel seam, not a flat decal sheet.
@@ -391,6 +417,23 @@ namespace BrawlArcano.World {
                         }
                         continue;
                     }
+                    if(glacier){
+                        // Four connected glacial strata. The same local floor
+                        // coordinates match sector boundaries; gaps between
+                        // canonical floes are never filled by a collider.
+                        float depth=bridge?2.6f:Mathf.Clamp(2.8f+radius*.63f,4.2f,9.8f);
+                        float iceTaper=bridge?.70f:.56f;
+                        var a1=a*.989f;var b1=b*.989f;var a2=a*.94f;var b2=b*.94f;
+                        var a3=a*.80f;var b3=b*.80f;var a4=a*iceTaper;var b4=b*iceTaper;
+                        foreach(var m in stages){
+                            m.Quad(m.V(a,bed),m.V(b,bed),m.V(b1,-.38f),m.V(a1,-.38f),4);
+                            m.Quad(m.V(a1,-.38f),m.V(b1,-.38f),m.V(b2,-depth*.24f),m.V(a2,-depth*.24f),3);
+                            m.Quad(m.V(a2,-depth*.24f),m.V(b2,-depth*.24f),m.V(b3,-depth*.54f),m.V(a3,-depth*.54f),3);
+                            m.Quad(m.V(a3,-depth*.54f),m.V(b3,-depth*.54f),m.V(b4,-depth),m.V(a4,-depth),7);
+                            m.Tri(m.V(center*iceTaper,-depth),m.V(a4,-depth),m.V(b4,-depth),7);
+                        }
+                        continue;
+                    }
                     // Adjacent sky sectors share lower-ring samples, forming a continuous
                     // floating rock mass rather than separate narrow stalactites.
                     var lowA=local?a*.94f:Vector2.Lerp(a,center,.12f);var lowB=local?b*.94f:Vector2.Lerp(b,center,.12f);
@@ -408,7 +451,7 @@ namespace BrawlArcano.World {
                 tile.surface=display.AddComponent<MeshFilter>();tile.surface.sharedMesh=tile.stages[0];
                 var keys=forest?new[]{"ForestPaving","ForestPavingWarm","ForestSoil","ForestEarth","ForestMoss","Bronze","Rune"}:
                     sky?new[]{"SkyPaving","SkyPavingWarm","SkyMasonry","SkyCliff","CitadelMoss","Bronze","Rune"}:
-                    glacier?new[]{"GlacierPaving","GlacierPavingLight","GlacierRecess","GlacialIce","GlacierSnow","Bronze","TempleRuneIce"}:
+                    glacier?new[]{"GlacierPaving","GlacierPavingLight","GlacierRecess","GlacierStratifiedIce","GlacierSnow","Bronze","GlacierInlay","GlacierDeepIce","GlacierFrostEdge"}:
                     volcano?new[]{"VolcanicPaving","VolcanicPavingWarm","VolcanicMortar","VolcanicRock","TempleRuneFire","Bronze","TempleRuneFire","MoltenLava"}:
                     traps?new[]{"SanctuaryPaving","SanctuaryPavingWarm","SanctuaryRecess","SanctuaryMasonry","SanctuaryRecess","Bronze","TempleRuneVoid"}:
                     new[]{"CitadelPaving","CitadelPavingWarm","CitadelMortar","LibraryRockSurface","CitadelMoss","Bronze","CitadelInlayRune","CitadelPavingCool","CitadelPavingPale","CitadelPavingWeathered","CitadelGrass"};

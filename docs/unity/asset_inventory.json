@@ -2867,6 +2867,377 @@
       "roundtrip": "pass"
     },
     {
+      "source": "tools/unity_pipeline/glacier_production.py",
+      "source_sha256": "7e5ae8ddbb7ad08407b3aff606adbce5c2a1d79f91e5d2dadb1c36b17ff1b74b",
+      "output": "Models/hero_glacier_gateway.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original glacial masonry, closed ice escarpments, and erosion-shaped massifs; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "triangles": 11138,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "Bronze",
+        "GlacierFrostEdge",
+        "GlacierMasonry",
+        "GlacierRecess",
+        "GlacierSnow",
+        "GlacierStratifiedIce",
+        "GlacierTrim",
+        "TempleRuneIce"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_production.py",
+      "source_sha256": "7e5ae8ddbb7ad08407b3aff606adbce5c2a1d79f91e5d2dadb1c36b17ff1b74b",
+      "output": "Models/hero_glacier_wing.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original glacial masonry, closed ice escarpments, and erosion-shaped massifs; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "triangles": 2752,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "GlacierFrostEdge",
+        "GlacierMasonry",
+        "GlacierRecess",
+        "GlacierSnow",
+        "GlacierStratifiedIce",
+        "GlacierTrim",
+        "TempleRuneIce"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_production.py",
+      "source_sha256": "7e5ae8ddbb7ad08407b3aff606adbce5c2a1d79f91e5d2dadb1c36b17ff1b74b",
+      "output": "Models/hero_glacier_pier.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original glacial masonry, closed ice escarpments, and erosion-shaped massifs; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "triangles": 2258,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "GlacierFrostEdge",
+        "GlacierMasonry",
+        "GlacierRecess",
+        "GlacierSnow",
+        "GlacierStratifiedIce",
+        "GlacierTrim",
+        "TempleRuneIce"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_production.py",
+      "source_sha256": "7e5ae8ddbb7ad08407b3aff606adbce5c2a1d79f91e5d2dadb1c36b17ff1b74b",
+      "output": "Models/glacier_ice_cliff_1.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original glacial masonry, closed ice escarpments, and erosion-shaped massifs; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "groups": [
+        "Ice wall and snow"
+      ],
+      "triangles": 1238,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "GlacierDeepIce",
+        "GlacierFrostEdge",
+        "GlacierSnow",
+        "GlacierStratifiedIce"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_production.py",
+      "source_sha256": "7e5ae8ddbb7ad08407b3aff606adbce5c2a1d79f91e5d2dadb1c36b17ff1b74b",
+      "output": "Models/glacier_ice_cliff_2.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original glacial masonry, closed ice escarpments, and erosion-shaped massifs; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "groups": [
+        "Ice wall and snow"
+      ],
+      "triangles": 1370,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "GlacierDeepIce",
+        "GlacierFrostEdge",
+        "GlacierSnow",
+        "GlacierStratifiedIce"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_production.py",
+      "source_sha256": "7e5ae8ddbb7ad08407b3aff606adbce5c2a1d79f91e5d2dadb1c36b17ff1b74b",
+      "output": "Models/glacier_massif_1.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original glacial masonry, closed ice escarpments, and erosion-shaped massifs; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "groups": [
+        "Alpine ridge"
+      ],
+      "triangles": 8192,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "GlacierMountainBlue",
+        "GlacierMountainDark",
+        "GlacierSnow"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_production.py",
+      "source_sha256": "7e5ae8ddbb7ad08407b3aff606adbce5c2a1d79f91e5d2dadb1c36b17ff1b74b",
+      "output": "Models/glacier_massif_2.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original glacial masonry, closed ice escarpments, and erosion-shaped massifs; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "groups": [
+        "Alpine ridge"
+      ],
+      "triangles": 8192,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "GlacierMountainBlue",
+        "GlacierMountainDark",
+        "GlacierSnow"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_production.py",
+      "source_sha256": "7e5ae8ddbb7ad08407b3aff606adbce5c2a1d79f91e5d2dadb1c36b17ff1b74b",
+      "output": "Models/glacier_massif_3.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original glacial masonry, closed ice escarpments, and erosion-shaped massifs; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "groups": [
+        "Alpine ridge"
+      ],
+      "triangles": 8192,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "GlacierMountainBlue",
+        "GlacierMountainDark",
+        "GlacierSnow"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_production.py",
+      "source_sha256": "7e5ae8ddbb7ad08407b3aff606adbce5c2a1d79f91e5d2dadb1c36b17ff1b74b",
+      "output": "Models/glacier_massif_low_1.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original glacial masonry, closed ice escarpments, and erosion-shaped massifs; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "groups": [
+        "Alpine ridge"
+      ],
+      "triangles": 3200,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "GlacierMountainBlue",
+        "GlacierMountainDark",
+        "GlacierSnow"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_production.py",
+      "source_sha256": "7e5ae8ddbb7ad08407b3aff606adbce5c2a1d79f91e5d2dadb1c36b17ff1b74b",
+      "output": "Models/glacier_massif_low_2.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original glacial masonry, closed ice escarpments, and erosion-shaped massifs; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "groups": [
+        "Alpine ridge"
+      ],
+      "triangles": 3200,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "GlacierMountainBlue",
+        "GlacierMountainDark",
+        "GlacierSnow"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_production.py",
+      "source_sha256": "7e5ae8ddbb7ad08407b3aff606adbce5c2a1d79f91e5d2dadb1c36b17ff1b74b",
+      "output": "Models/glacier_massif_low_3.fbx",
+      "license": "LicenseRef-Original-Project",
+      "origin": "Original glacial masonry, closed ice escarpments, and erosion-shaped massifs; Blender roundtrip",
+      "concept_sha256": "40b02779b16a0afdea6dd368eb5853a5ea0b4236115485cf31c46d49f9dd7dac",
+      "groups": [
+        "Alpine ridge"
+      ],
+      "triangles": 3200,
+      "uv": true,
+      "normals_finite": true,
+      "degenerate_triangles": 0,
+      "materials": [
+        "GlacierMountainBlue",
+        "GlacierMountainDark",
+        "GlacierSnow"
+      ],
+      "roundtrip": "pass"
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_material.py",
+      "source_sha256": "439a1ebe95b55346ba21625d20a911df4b6595564303b169e12988bdf4608760",
+      "output": "Textures/glacier_frosted_paving_albedo.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Procedural frost and fissures on the existing audited Poly Haven CC0 glacial stone/snow",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_strata_albedo.png",
+          "sha256": "b4861a561ad014ab2b0aa61c56b941771f3f7251231336a7b2e59dd68f4d1396"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_snow_albedo.png",
+          "sha256": "889557c3ed32d0bc172a829c3f4276fe6d283cb9ffd86f5999708f1ddb6791c2"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_strata_normal.png",
+          "sha256": "fb056c49e72f4e01865d3f00d8380549f9ac20f822421aa7180d8492588b4b7e"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_snow_normal.png",
+          "sha256": "b17e0f184cb3c2064d7ac5cfc636cb5e6835786495bbb08665afe0b7ff10b655"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_strata_occlusion.png",
+          "sha256": "45d9dce681bca859cd7c2584bd0985da7524812d9824e71e6ed41192a69b2b12"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_material.py",
+      "source_sha256": "439a1ebe95b55346ba21625d20a911df4b6595564303b169e12988bdf4608760",
+      "output": "Textures/glacier_frosted_paving_normal.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Procedural frost and fissures on the existing audited Poly Haven CC0 glacial stone/snow",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_strata_albedo.png",
+          "sha256": "b4861a561ad014ab2b0aa61c56b941771f3f7251231336a7b2e59dd68f4d1396"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_snow_albedo.png",
+          "sha256": "889557c3ed32d0bc172a829c3f4276fe6d283cb9ffd86f5999708f1ddb6791c2"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_strata_normal.png",
+          "sha256": "fb056c49e72f4e01865d3f00d8380549f9ac20f822421aa7180d8492588b4b7e"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_snow_normal.png",
+          "sha256": "b17e0f184cb3c2064d7ac5cfc636cb5e6835786495bbb08665afe0b7ff10b655"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_strata_occlusion.png",
+          "sha256": "45d9dce681bca859cd7c2584bd0985da7524812d9824e71e6ed41192a69b2b12"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_material.py",
+      "source_sha256": "439a1ebe95b55346ba21625d20a911df4b6595564303b169e12988bdf4608760",
+      "output": "Textures/glacier_frosted_paving_metallicsmooth.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Procedural frost and fissures on the existing audited Poly Haven CC0 glacial stone/snow",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_strata_albedo.png",
+          "sha256": "b4861a561ad014ab2b0aa61c56b941771f3f7251231336a7b2e59dd68f4d1396"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_snow_albedo.png",
+          "sha256": "889557c3ed32d0bc172a829c3f4276fe6d283cb9ffd86f5999708f1ddb6791c2"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_strata_normal.png",
+          "sha256": "fb056c49e72f4e01865d3f00d8380549f9ac20f822421aa7180d8492588b4b7e"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_snow_normal.png",
+          "sha256": "b17e0f184cb3c2064d7ac5cfc636cb5e6835786495bbb08665afe0b7ff10b655"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_strata_occlusion.png",
+          "sha256": "45d9dce681bca859cd7c2584bd0985da7524812d9824e71e6ed41192a69b2b12"
+        }
+      ]
+    },
+    {
+      "source": "tools/unity_pipeline/glacier_material.py",
+      "source_sha256": "439a1ebe95b55346ba21625d20a911df4b6595564303b169e12988bdf4608760",
+      "output": "Textures/glacier_frosted_paving_occlusion.png",
+      "license": "LicenseRef-Original-Project with CC0 inputs",
+      "origin": "Procedural frost and fissures on the existing audited Poly Haven CC0 glacial stone/snow",
+      "original_project_dependencies": [
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_strata_albedo.png",
+          "sha256": "b4861a561ad014ab2b0aa61c56b941771f3f7251231336a7b2e59dd68f4d1396"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_snow_albedo.png",
+          "sha256": "889557c3ed32d0bc172a829c3f4276fe6d283cb9ffd86f5999708f1ddb6791c2"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_strata_normal.png",
+          "sha256": "fb056c49e72f4e01865d3f00d8380549f9ac20f822421aa7180d8492588b4b7e"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_snow_normal.png",
+          "sha256": "b17e0f184cb3c2064d7ac5cfc636cb5e6835786495bbb08665afe0b7ff10b655"
+        },
+        {
+          "source": "tools/unity_pipeline/third_party/extreme-biomes/Textures/glacier_strata_occlusion.png",
+          "sha256": "45d9dce681bca859cd7c2584bd0985da7524812d9824e71e6ed41192a69b2b12"
+        }
+      ]
+    },
+    {
       "source": "tools/unity_pipeline/spell_mesh_assets.py",
       "source_sha256": "aafe8b9752f2ad11aaacda39aa7d7a1eff0b9a4efdb3364930301276037587fb",
       "output": "Models/fx_ice_wall.fbx",

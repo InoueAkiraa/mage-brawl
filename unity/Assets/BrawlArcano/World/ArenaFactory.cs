@@ -57,6 +57,9 @@ namespace BrawlArcano.World {
             }else{
                 bool forestTree=biome=="forest"&&(spec.kind=="tree"||spec.kind=="bigtree");
                 string key=forestTree?"lib_forest_tree_"+((spec.id[spec.id.Length-1]%2)+1):
+                    biome=="glacier"&&spec.kind=="glacier_portal"?"hero_glacier_gateway":
+                    biome=="glacier"&&spec.kind=="glacier_buttress"?"hero_glacier_wing":
+                    biome=="glacier"&&spec.kind=="icepillar"?"hero_glacier_pier":
                     biome=="traps"&&spec.kind=="obelisk"?"hero_obelisk":citadel&&spec.kind=="tower"?"hero_observatory":citadel&&spec.kind=="astral_buttress"?"hero_buttress":citadel&&spec.kind=="statue"?(Mathf.Abs(spec.x)>1?"hero_guardian_astrolabe":"hero_guardian_crystal"):art.Model("damage_"+spec.kind)?"damage_"+spec.kind:
                     biome!=""&&biome!="island"&&spec.kind=="wall"?"damage_wing_wall":spec.kind;
                 if(forestTree){
@@ -78,10 +81,17 @@ namespace BrawlArcano.World {
                         facing.transform.localRotation=Quaternion.LookRotation(-dir);modelRoot=facing.transform;
                     }
                     var model=Fit(art,key,modelRoot,size);
-                    if(citadel&&spec.kind=="crystal"){
+                    if((citadel||biome=="glacier")&&spec.kind=="crystal"){
                         foreach(var r in model.GetComponentsInChildren<Renderer>(true)){
                             var mats=r.sharedMaterials;
-                            for(int i=0;i<mats.Length;i++)if(mats[i]&&mats[i].name=="Crystal")mats[i]=art.Material("AstralCrystal");
+                            for(int i=0;i<mats.Length;i++)if(mats[i]&&mats[i].name=="Crystal")mats[i]=art.Material(citadel?"AstralCrystal":"GlacierFrostEdge");
+                            r.sharedMaterials=mats;
+                        }
+                    }
+                    if(biome=="glacier"){
+                        foreach(var r in model.GetComponentsInChildren<Renderer>(true)){
+                            var mats=r.sharedMaterials;
+                            for(int i=0;i<mats.Length;i++)if(mats[i]&&mats[i].name=="TempleRuneIce")mats[i]=art.Material("GlacierInlay");
                             r.sharedMaterials=mats;
                         }
                     }

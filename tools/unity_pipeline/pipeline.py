@@ -138,6 +138,24 @@ def prepare():
             records.append({"source":extremes.relative_to(ROOT).as_posix(),"source_sha256":sha(extremes),"output":dst,"output_sha256":sha(stage/dst),
                 "license":"LicenseRef-Original-Project","origin":"Original concept-led glacial, volcanic and sanctuary architecture; Blender geometry",
                 "concept_sha256":sha(ROOT/"docs/reference/six-arena-mood-sheet.png"),**{k:v for k,v in row.items() if k!="output"}})
+        glacier=ROOT/"tools/unity_pipeline/glacier_production.py"
+        checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",glacier,"--",stage/"Models",REVIEW/"glacier-production.json"],stdout=(REVIEW/"glacier-production.log").open("w"),stderr=subprocess.STDOUT)
+        for row in read(REVIEW/"glacier-production.json"):
+            dst="Models/"+row["output"]
+            records.append({"source":glacier.relative_to(ROOT).as_posix(),"source_sha256":sha(glacier),
+                "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project",
+                "origin":"Original glacial masonry, closed ice escarpments, and erosion-shaped massifs; Blender roundtrip",
+                "concept_sha256":sha(ROOT/"docs/reference/six-arena-mood-sheet.png"),**{k:v for k,v in row.items() if k!="output"}})
+        glacier_material=ROOT/"tools/unity_pipeline/glacier_material.py"
+        checkrun([sys.executable,glacier_material,stage/"Textures"])
+        glacier_lib=ROOT/"tools/unity_pipeline/third_party/extreme-biomes/Textures"
+        dependencies=[glacier_lib/(key+".png") for key in ("glacier_strata_albedo","glacier_snow_albedo","glacier_strata_normal","glacier_snow_normal","glacier_strata_occlusion")]
+        for suffix in ("albedo","normal","metallicsmooth","occlusion"):
+            dst="Textures/glacier_frosted_paving_"+suffix+".png"
+            records.append({"source":glacier_material.relative_to(ROOT).as_posix(),"source_sha256":sha(glacier_material),
+                "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project with CC0 inputs",
+                "origin":"Procedural frost and fissures on the existing audited Poly Haven CC0 glacial stone/snow",
+                "original_project_dependencies":[{"source":f.relative_to(ROOT).as_posix(),"sha256":sha(f)} for f in dependencies]})
         spell_meshes=ROOT/"tools/unity_pipeline/spell_mesh_assets.py"
         checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",spell_meshes,"--",stage/"Models",REVIEW/"spell-meshes.json"],stdout=(REVIEW/"spell-meshes.log").open("w"),stderr=subprocess.STDOUT)
         for row in read(REVIEW/"spell-meshes.json"):

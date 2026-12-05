@@ -5,9 +5,10 @@
 - Unity 6.3 LTS, URP, Input System, C#, ScriptableObjects, prefab/cena nativos via Editor Builder.
 - Núcleo de combate que reutiliza o JSON canônico, 24 feitiços, 8 elementos, 3 grimórios e 3 rituais; treino offline FFA de quatro familiares, dano/efeitos elementais, destructibility, física e HUD artístico.
 - Seis arenas acessíveis no treino e capturáveis; Todos os seis mapas receberam passagens de produção visual, terreno físico e destruição; lava e obeliscos são simulados pela autoridade local. Arquitetura, rig e macros do jogo preservados.
+- Geleira Partida: novos maciços alpinos em duas resoluções, gelo estratificado e neve por laje, portal circular e dois contrafortes físicos locais; as dez superfícies e três pontes canônicas preservadas.
 - 24 feitiços com formas elementais tridimensionais, assinatura de impacto, estados visíveis e três climas de ritual que se restauram ao final; parede de gelo FBX autoral, aviso projetado no terreno e limites de VFX.
 - Reuso do servidor Colyseus e SDK C# reais, com schema gerado e teste ponta a ponta de transporte. O próximo trabalho é conectar a apresentação Unity à sala online.
-- Asset pipeline automatizado: 43 GLBs convertidos para FBX com Blender, 8 derivados de alvenaria e 2 módulos arquitetônicos inéditos em quatro estágios, 1 selo procedural, 418 entradas validadas (160 modelos; 88 adaptados de bibliotecas CC0), PBR, arte e áudio próprios.
+- Asset pipeline automatizado: 43 GLBs convertidos para FBX com Blender, 8 derivados de alvenaria e 2 módulos arquitetônicos inéditos em quatro estágios, 1 selo procedural, 433 entradas validadas (171 modelos; 88 adaptados de bibliotecas CC0), PBR, arte e áudio próprios.
 - Unity Editor, Hub, CLI e Pipeline/MCP oficiais instalados/configurados na nuvem, sem serviços pagos. Unity Personal ativada com autorização do usuário; Builder, testes nativos, player Linux e capturas gráficas executados de verdade.
 - Cidadela monumental: 53 coberturas (37 canônicas + 16 da expansão local Unity), guardiões com duas poses originais, quatro contrafortes, 20 blocos geológicos com raízes e runas, 10 ilhas distantes não jogáveis, cajado esculpido e material de cristal. 120 setores de terreno variável procedurais, quatro degraus reais e 228 colocações de biblioteca adaptada, colapso físico, muralhas/portais, danos graduais, VFX elementais, material CC0 adaptado e pranchas de direção artística. Observatório autoral em quatro grupos de dano, coroa cristalina emissiva, cantaria PBR e quatro compassos integrados ao terreno.
 
@@ -21,6 +22,7 @@
 - [Geleira, Vulcão e Santuário: arte e regras dos perigos](EXTREME_BIOMES.md)
 - [Magias: volumes elementais, parede de gelo, rituais e capturas nativas](SPELL_VFX.md)
 - [Cidadela monumental: novos guardiões, contrafortes, cajado, escarpa e materiais](CITADEL_MONUMENTS.md)
+- [Geleira Partida: segunda produção de geologia, neve, arquitetura e maciços](GLACIER_PRODUCTION.md)
 - [Critérios de fidelidade para os seis mapas](FIDELITY_TARGETS.md)
 - [Relatório de testes, capturas Blender, Unity e limitações](VALIDATION.md)
 - [Inventário de assets e proveniência](asset_inventory.json)

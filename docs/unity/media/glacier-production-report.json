@@ -1,0 +1,70 @@
+{
+  "native": true,
+  "review_modes": [
+    {
+      "mode": "reference",
+      "arena": "glacier",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 20,
+      "medianMs": 156.176025390625,
+      "p90Ms": 164.7107391357422,
+      "p99Ms": 288.7944641113281,
+      "screenshot": "glacier-production-reference.webp"
+    },
+    {
+      "mode": "glacier-bridge",
+      "arena": "glacier",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 20,
+      "medianMs": 153.2714080810547,
+      "p90Ms": 164.95086669921875,
+      "p99Ms": 309.0311584472656,
+      "screenshot": "glacier-production-glacier-bridge.webp"
+    },
+    {
+      "mode": "glacier-edge",
+      "arena": "glacier",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 20,
+      "medianMs": 182.88458251953125,
+      "p90Ms": 209.5159149169922,
+      "p99Ms": 261.5395202636719,
+      "screenshot": "glacier-production-glacier-edge.webp"
+    },
+    {
+      "mode": "overview",
+      "arena": "glacier",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 20,
+      "medianMs": 165.32591247558594,
+      "p90Ms": 174.87954711914062,
+      "p99Ms": 205.84121704101562,
+      "screenshot": "glacier-production-overview.webp"
+    },
+    {
+      "mode": "glacier-break",
+      "arena": "glacier",
+      "renderer": "OpenGLCore",
+      "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "frames": 20,
+      "medianMs": 186.80499267578125,
+      "p90Ms": 202.87123107910156,
+      "p99Ms": 209.3310546875,
+      "screenshot": "glacier-production-glacier-break.webp"
+    }
+  ]
+}

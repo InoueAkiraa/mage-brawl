@@ -180,9 +180,15 @@ namespace BrawlArcano.EditorTools {
             LibraryLit("ExtremeCliff","extreme_cliff","#ced0cc",.70f);LibraryLit("ExtremeFace","extreme_face","#d5d1ce",.73f);
             LibraryLit("ExtremeBoulder","extreme_boulder","#d8d4cf",.65f);LibraryLit("ExtremeCrust","extreme_crust","#b8aba0",.72f);
             LibraryLit("GlacierSnow","glacier_snow","#e6f1ff",.58f);LibraryLit("GlacierCrust","glacier_crust","#e0ecf6",.68f);
-            LibraryLit("GlacierMasonry","glacier_strata","#d7e1ea",.82f);LibraryLit("GlacierTrim","glacier_strata","#e8f4ff",.76f);
-            LibraryLit("GlacierRecess","glacier_strata","#9bbacb",.82f);LibraryLit("GlacierPaving","glacier_strata","#d7e4ec",.91f);
-            LibraryLit("GlacierPavingLight","glacier_strata","#eff7fb",.80f);
+            LibraryLit("GlacierMasonry","glacier_frosted_paving","#c7d3df",.90f);LibraryLit("GlacierTrim","glacier_frosted_paving","#edf5ff",.83f);
+            LibraryLit("GlacierRecess","glacier_strata","#9bbacb",.82f);LibraryLit("GlacierPaving","glacier_frosted_paving","#a6b8ca",.92f);
+            LibraryLit("GlacierPavingLight","glacier_frosted_paving","#c4d3e1",.86f);
+            LibraryLit("GlacierMountainBlue","glacier_frosted_paving","#a9bfd3",.85f);LibraryLit("GlacierMountainDark","glacier_frosted_paving","#788fa8",.82f);
+            Lit("GlacierGorge","#284a69","glacier_strata");Lit("GlacierInlay","#59caff","",.04f,.43f,.90f);
+            foreach(var pair in new[]{("GlacierStratifiedIce",0,new Color(.57f,.86f,1)),("GlacierDeepIce",1,new Color(.47f,.73f,.96f)),("GlacierFrostEdge",2,new Color(.68f,.92f,1))}){
+                var strata=MaterialAsset(pair.Item1,"BrawlArcano/GlacierStrata");strata.SetTexture("_BaseMap",Load<Texture2D>(Generated+"Textures/glacier_strata_albedo.png"));strata.SetColor("_BaseColor",pair.Item3);
+                strata.SetFloat("_Mode",pair.Item2);strata.SetColor("_EmissionColor",Color.black);EditorUtility.SetDirty(strata);materials.Add(new MaterialEntry{key=pair.Item1,material=strata});
+            }
             var ice=MaterialAsset("GlacialIce","BrawlArcano/GlacialIce");ice.SetTexture("_BaseMap",Load<Texture2D>(Generated+"Textures/glacier_strata_albedo.png"));ice.SetColor("_BaseColor",new Color(.72f,.95f,1f));EditorUtility.SetDirty(ice);materials.Add(new MaterialEntry{key="GlacialIce",material=ice});
             LibraryLit("VolcanicPaving","volcanic_paving","#b9a7a0",.91f);LibraryLit("VolcanicPavingWarm","volcanic_ashlar","#c4ac99",.80f);
             LibraryLit("VolcanicRock","extreme_crust","#98837d",.93f);LibraryLit("VolcanicMasonry","volcanic_ashlar","#b5a2a0",.84f);
@@ -288,7 +294,7 @@ namespace BrawlArcano.EditorTools {
             bloom.intensity.Override(.43f);bloom.threshold.Override(1.05f);bloom.scatter.Override(.55f);
             if(!profile.TryGet<Tonemapping>(out var tone)){tone=profile.Add<Tonemapping>(true);AssetDatabase.AddObjectToAsset(tone,profile);}tone.mode.Override(TonemappingMode.ACES);
             volume.sharedProfile=profile;EditorUtility.SetDirty(profile);
-            var sky=MaterialAsset("CitadelSky","Skybox/Panoramic");sky.SetTexture("_MainTex",art.skyPanorama);RenderSettings.skybox=sky;
+            var sky=MaterialAsset("CitadelSky","BrawlArcano/SeamlessPanorama");sky.SetTexture("_MainTex",art.skyPanorama);RenderSettings.skybox=sky;
             s.gameObject.AddComponent<ReviewCapture>();
             // Lobby camera also sees the actual native arena in Play; no duplicate preview colliders.
             EditorSceneManager.SaveScene(scene,ScenePath);
@@ -296,12 +302,14 @@ namespace BrawlArcano.EditorTools {
             AssetDatabase.SaveAssets();AssetDatabase.Refresh();
             Inspect();Debug.Log("BRAWL UNITY FOUNDATION GENERATED — 24 spells / 6 arena prefabs / original familiar / Training scene");
         }
-        [Serializable] sealed class Inspection{public int spells,arenas,models,structures,rigBones,terrainSectors,reinforcedSectors,stagedStructures,libraryModels,libraryPlacements,terraceColliders,citadelRenderers;public long citadelTriangles;public string scene;}
+        [Serializable] sealed class ArenaInspection{public string id;public int renderers,meshFilters,structures,terrainSectors,stagedStructures,libraryPlacements;public long triangles;}
+        [Serializable] sealed class Inspection{public ArenaInspection[] byArena;public int spells,arenas,models,structures,rigBones,terrainSectors,reinforcedSectors,stagedStructures,libraryModels,libraryPlacements,terraceColliders,citadelRenderers;public long citadelTriangles;public string scene;}
         [MenuItem("Brawl Arcano/Inspect Foundation")]
         public static void Inspect(){
             var data=Load<GameCatalog>(Baked+"Data/GameCatalog.asset");var art=Load<ArtCatalog>(Baked+"Data/ArtCatalog.asset");
             GameData.Validate(data.Book);
             int structures=0,terrainSectors=0,reinforcedSectors=0,stagedStructures=0,libraryPlacements=0,terraceColliders=0,citadelRenderers=0;long citadelTriangles=0;
+            var arenaStats=new List<ArenaInspection>();
             foreach(var a in data.arenas){
                 GameData.Validate(a.spec);var ar=a.prefab.GetComponent<ArenaRuntime>();
                 if(!ar||ar.structures.Length!=a.spec.structures.Length)throw new InvalidOperationException("Invalid prefab "+a.spec.id);
@@ -309,18 +317,21 @@ namespace BrawlArcano.EditorTools {
                 structures+=ar.structures.Length;
                 stagedStructures+=ar.structures.Count(st=>st.HasStages);
                 terrainSectors+=ar.terrain.Length;reinforcedSectors+=ar.terrain.Count(t=>t.reinforced);
+                var filters=ar.GetComponentsInChildren<MeshFilter>(true);
+                long tri=0;foreach(var mf in filters)if(mf.sharedMesh)for(int i=0;i<mf.sharedMesh.subMeshCount;i++)tri+=(long)mf.sharedMesh.GetIndexCount(i)/3;
+                var metrics=new ArenaInspection{id=a.spec.id,renderers=ar.GetComponentsInChildren<Renderer>(true).Length,meshFilters=filters.Length,
+                    structures=ar.structures.Length,stagedStructures=ar.structures.Count(st=>st.HasStages),terrainSectors=ar.terrain.Length,libraryPlacements=ar.libraryPlacements,triangles=tri};
+                arenaStats.Add(metrics);
                 if(a.spec.id=="island"){
                     libraryPlacements=ar.libraryPlacements;terraceColliders=ar.terraces.Length;
-                    citadelRenderers=ar.GetComponentsInChildren<Renderer>(true).Length;
-                    foreach(var mf in ar.GetComponentsInChildren<MeshFilter>(true))
-                        if(mf.sharedMesh)for(int i=0;i<mf.sharedMesh.subMeshCount;i++)citadelTriangles+=(long)mf.sharedMesh.GetIndexCount(i)/3;
+                    citadelRenderers=metrics.renderers;citadelTriangles=metrics.triangles;
                 }
                 foreach(var t in ar.terrain)if(!t.collision||!t.surface||t.stages.Length!=3||t.stages.Any(m=>!m))throw new InvalidOperationException("Invalid terrain sector "+t.name);
             }
             var actor=Load<GameObject>(Baked+"Prefabs/ArcaneFamiliar.prefab");
             var skin=actor.GetComponentInChildren<SkinnedMeshRenderer>();if(!skin||skin.bones.Length<17)throw new InvalidOperationException("Familiar skin/rig missing");
             if(!File.Exists(ScenePath))throw new FileNotFoundException(ScenePath);
-            var results=new Inspection{spells=data.spells.Length,arenas=data.arenas.Length,models=art.models.Length,structures=structures,rigBones=skin.bones.Length,terrainSectors=terrainSectors,reinforcedSectors=reinforcedSectors,stagedStructures=stagedStructures,libraryModels=art.models.Count(m=>m.key.StartsWith("lib_")),libraryPlacements=libraryPlacements,terraceColliders=terraceColliders,citadelRenderers=citadelRenderers,citadelTriangles=citadelTriangles,scene=ScenePath};
+            var results=new Inspection{byArena=arenaStats.ToArray(),spells=data.spells.Length,arenas=data.arenas.Length,models=art.models.Length,structures=structures,rigBones=skin.bones.Length,terrainSectors=terrainSectors,reinforcedSectors=reinforcedSectors,stagedStructures=stagedStructures,libraryModels=art.models.Count(m=>m.key.StartsWith("lib_")),libraryPlacements=libraryPlacements,terraceColliders=terraceColliders,citadelRenderers=citadelRenderers,citadelTriangles=citadelTriangles,scene=ScenePath};
             var output=Path.Combine(Directory.GetParent(Application.dataPath).Parent.FullName,"art-review/unity-migration");Directory.CreateDirectory(output);
             File.WriteAllText(Path.Combine(output,"unity-inspection.json"),JsonUtility.ToJson(results,true));
             Debug.Log("BRAWL INSPECT "+JsonUtility.ToJson(results));

@@ -77,6 +77,20 @@ public sealed class CoreContracts {
         Assert.That(glacier.structures.Count(s=>s.spec.id.StartsWith("s")),Is.EqualTo(12));Assert.That(glacier.terrain.Length,Is.GreaterThan(30));
         Assert.That(glacier.terrain.All(t=>t.localCoordinates),Is.True);
         Assert.That(glacier.structures.Single(s=>s.spec.id=="glacier_sanctuary").HasStages,Is.True);
+        Assert.That(glacier.structures.Length,Is.EqualTo(15));
+        Assert.That(glacier.structures.Count(s=>s.spec.kind=="glacier_buttress"),Is.EqualTo(2));
+        Assert.That(glacier.terrain.All(t=>t.stages[0].subMeshCount==9),Is.True);
+        Assert.That(glacier.terrain.Sum(t=>(long)t.stages[0].GetIndexCount(4)),Is.GreaterThan(300),"Actual accumulated snow geometry");
+        Assert.That(glacier.terrain.Sum(t=>(long)t.stages[0].GetIndexCount(7)),Is.GreaterThan(300),"Deep ice strata");
+        var massifs=glacier.GetComponentsInChildren<Transform>(true).Where(t=>t.name.StartsWith("Biome · glacier_massif_")).ToArray();
+        Assert.That(massifs.Length,Is.EqualTo(10));
+        Assert.That(massifs.Count(t=>t.name.StartsWith("Biome · glacier_massif_low_")),Is.EqualTo(5));
+        Assert.That(massifs.All(t=>t.GetComponentsInChildren<Collider>(true).Length==0),Is.True);
+        var art=AssetDatabase.LoadAssetAtPath<BrawlArcano.Art.ArtCatalog>(ProjectBuilder.Baked+"Data/ArtCatalog.asset");
+        Assert.That(art.Model("hero_glacier_gateway"),Is.Not.Null);
+        Assert.That(art.Model("glacier_massif_low_1"),Is.Not.Null);
+        Assert.That(art.Material("GlacierStratifiedIce").shader.name,Is.EqualTo("BrawlArcano/GlacierStrata"));
+
         Assert.That(volcano.structures.Count(s=>s.spec.id.StartsWith("s")),Is.EqualTo(18));Assert.That(volcano.terrain.Any(t=>t.stages[0].subMeshCount==8&&t.stages[0].GetIndexCount(7)>0),Is.True);
         Assert.That(volcano.structures.Single(s=>s.spec.id=="volcano_sanctuary").HasStages,Is.True);
         Assert.That(traps.structures.Count(s=>s.spec.id.StartsWith("s")),Is.EqualTo(18));Assert.That(traps.GetComponentsInChildren<TrapObeliskView>().Length,Is.EqualTo(8));

@@ -373,4 +373,37 @@ public sealed class TrainingSmoke {
         }
         s.BackToLobby();yield return null;
     }
+    [UnityTest] public IEnumerator GlacierMonumentAndIceCliffsFollowPhysicalOwners(){
+        yield return SceneManager.LoadSceneAsync("Training");yield return null;
+        var s=Object.FindAnyObjectByType<TrainingSession>();s.ReviewControlled=true;s.SelectArena("glacier");
+        s.Begin(GameData.Elements,s.catalog.presets[0].ultimate);yield return new WaitForFixedUpdate();
+        Assert.That(s.Arena.Spec.floors.Length,Is.EqualTo(10));
+        Assert.That(RenderSettings.skybox.shader.name,Is.EqualTo("BrawlArcano/SeamlessPanorama"));
+        var wings=s.Arena.structures.Where(x=>x.spec.kind=="glacier_buttress").ToArray();Assert.That(wings.Length,Is.EqualTo(2));
+        foreach(var bridge in s.Arena.Spec.floors.Where(f=>f.shape=="box"&&Mathf.Min(f.w,f.d)<4)){
+            for(int i=-2;i<=2;i++){
+                var offset=Quaternion.Euler(0,bridge.ry*Mathf.Rad2Deg,0)*new Vector3(i*bridge.w*.15f,0,0);
+                var p=new Vector3(bridge.x,0,bridge.z)+offset;
+                Assert.That(s.Arena.TryFloor(p.x,p.z,s.Clock,out var y),Is.True,"Canonical rotated bridge");
+                p.y=y;Assert.That(Physics.OverlapCapsule(p+Vector3.up*.46f,p+Vector3.up*1.34f,.42f).Where(c=>c.GetComponentInParent<StructureView>()),Is.Empty,"No new bridge obstacle");
+            }
+        }
+        var spell=s.catalog.Spell("fire");
+        foreach(var st in wings.Concat(s.Arena.structures.Where(x=>x.spec.id=="s10"||x.spec.id=="s11"))){
+            Assert.That(st.HasStages,Is.True);
+            s.Magic.DamageStructure(st,st.spec.hp*.31f,spell,s.Local,s.Clock);
+            Assert.That(st.DamageStage,Is.EqualTo(1));Assert.That(st.top.gameObject.activeSelf,Is.False);Assert.That(st.collision.enabled,Is.True);
+            s.Magic.DamageStructure(st,st.spec.hp*.36f,spell,s.Local,s.Clock);
+            Assert.That(st.DamageStage,Is.EqualTo(2));Assert.That(st.middle.gameObject.activeSelf,Is.False);
+            s.Magic.DamageStructure(st,st.Hp+1,spell,s.Local,s.Clock);
+            Assert.That(st.collision.enabled,Is.False);
+            st.ApplyHp(st.spec.hp,s.Clock,Color.clear);Assert.That(st.top.gameObject.activeSelf&&st.collision.enabled,Is.True);
+        }
+        var tile=s.Arena.terrain.First(t=>!t.reinforced&&t.surface.GetComponentsInChildren<Transform>(true).Any(p=>p.name.StartsWith("Biome · glacier_ice_cliff_")));
+        var ice=tile.surface.GetComponentsInChildren<Transform>(true).First(p=>p.name.StartsWith("Biome · glacier_ice_cliff_"));
+        Assert.That(ice.GetComponentsInChildren<Collider>(true).Length,Is.Zero);
+        tile.Damage(200,s.Clock);Assert.That(ice.gameObject.activeInHierarchy,Is.False);Assert.That(tile.collision.enabled,Is.False);
+        tile.Restore();Assert.That(ice.gameObject.activeInHierarchy&&tile.collision.enabled,Is.True);
+        s.BackToLobby();yield return null;
+    }
 }
