@@ -23,3 +23,7 @@ Os três candidatos Sketchfab estavam marcados como disponíveis para download n
 - Não adicionar asset genérico ou de qualidade inferior somente para preencher o catálogo. Não usar pacotes mistos de origem incerta nem substituir ativos licenciados por cópias proprietárias.
 
 Resultado: não foi identificado um candidato pronto que simultaneamente supere o acabamento atual, se encaixe na silhueta pretendida e esteja disponível com origem e permissão verificáveis. Nenhum dos modelos acima faz parte do executável. O [catálogo das anomalias existentes](CHAOS_EXPANSION.md) permanece funcional.
+
+## Segunda triagem: linguagem visual de FPS tático
+
+Após o esclarecimento sobre o estilo, scanners e recipientes de energia deixaram de ser candidatos para a forma principal. Uma segunda pesquisa em bibliotecas gratuitas e fontes dos próprios artistas procurou equipamentos imaginários com acabamento industrial de primeira pessoa. O [Sci-fi Tool de Artkalsin](https://sketchfab.com/3d-models/sci-fi-tool-4768cdc427e249a2aea0124a54608f1f) (CC BY 4.0, 6.240 faces e 3.290 vértices segundo a API, sem clipes publicados) foi o candidato mais próximo dessa direção, mas apresenta acabamento simplificado, origem do conceito ainda não comprovada e download autenticado. Um emissor fantástico de cenário, [Sci Fi magnetic laser emitter de deeug](https://blendswap.com/blend/25179) (CC0), não é portátil. Ambos foram descartados para substituição imediata. Não foram obtidos novos binários ou alterados os equipamentos da anomalia.
