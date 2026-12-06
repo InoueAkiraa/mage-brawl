@@ -318,4 +318,4 @@ O executável de release Linux LZ4HC tem **356.038.316 bytes**, +137.189 bytes a
 
 ### Grimório 3D e HUD
 
-76 testes Unity aprovados (19 EditMode + 57 PlayMode), Core 1118, Roslyn 122, 624 assets e player 356.335.924 bytes. Seis assinaturas físicas preservadas. Três rotas completas 4:3 com correção de atalhos (Alto/Médio/Batata), 8 lobbies, 18 revisões de HUD e 12 regressões representativas de fenômenos; 10 pares antes/depois e 3 reamostragens isoladas no mesmo fingerprint atual. As nove rotas de aspectos largos ainda estão em captura. [Dados, capturas e comparação](GRIMOIRE_HUD.md).
+76 testes Unity aprovados (19 EditMode + 57 PlayMode), Core 1118, Roslyn 122, 624 assets e player 356.335.924 bytes. Seis assinaturas físicas preservadas. Oito rotas completas com correção de atalhos (Alto quatro aspectos, Médio três, Batata 4:3), 8 lobbies, 18 revisões de HUD e 12 regressões representativas de fenômenos; 10 pares antes/depois e 3 reamostragens isoladas no mesmo fingerprint atual. Quatro rotas não concluídas porque o colaborador solicitou encerrar a execução no estado atual. [Dados, capturas e comparação](GRIMOIRE_HUD.md).

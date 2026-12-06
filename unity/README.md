@@ -106,4 +106,4 @@ Ative **ANOMALIAS DE CAOS** no grimório para permitir surpresas globais aleató
 
 ### Grimório físico e HUD de combate
 
-O lobby é uma encadernação 3D real com folha curva. Capítulos Duelo, Magias, Rituais e Ajustes; mouse, PageUp/PageDown e Tab/Shift+Tab para navegar. No combate, instrumentos e avisos usam o estado real; G abre pausa. [Checkpoint com provas nativas e comparação](../docs/unity/GRIMOIRE_HUD.md). Validação de todos os aspectos/presets continua.
+O lobby é uma encadernação 3D real com folha curva. Capítulos Duelo, Magias, Rituais e Ajustes; mouse, PageUp/PageDown e Tab/Shift+Tab para navegar. No combate, instrumentos e avisos usam o estado real; G abre pausa. [Checkpoint com provas nativas e comparação](../docs/unity/GRIMOIRE_HUD.md). O checkpoint contém oito dos doze fluxos de aspectos/presets; os quatro restantes foram interrompidos a pedido do colaborador.

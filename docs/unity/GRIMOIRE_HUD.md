@@ -1,6 +1,6 @@
 # Grimório físico e instrumentos arcanos — checkpoint
 
-**Checkpoint validado transversalmente nas seis arenas; recaptura das nove rotas restantes de aspectos largos do grimório em andamento.** Este documento apresenta somente provas do player com a correção compacta, não mistura medições do executável anterior.
+**Checkpoint validado transversalmente nas seis arenas; por solicitação do colaborador, a execução foi encerrada após oito das doze rotas do grimório.** Este documento apresenta somente provas do player com a correção compacta, não mistura medições do executável anterior.
 
 A preparação usa um livro renderizado pela própria Unity: capa de couro escuro, ferragens e encadernação, margem e volume do papel e uma folha de duas faces que se curva em torno da lombada. Não é uma imagem de um livro. Os controles nativos são projetados nos retângulos seguros das páginas físicas; a interface mantém nitidez e desabilita interação durante a virada. Os novos ornamentos vetoriais autorais usam bronze, tinta, entalhes e pigmentos elementais.
 
@@ -15,7 +15,7 @@ A preparação usa um livro renderizado pela própria Unity: capa de couro escur
 
 - **76 testes Unity: 19 EditMode + 57 PlayMode, todos aprovados.** Core: 1.118 asserções; Roslyn: 122 arquivos analisados, zero erros de sintaxe; biblioteca de 624 assets verificada.
 - Player Linux LZ4HC, **356.335.924 bytes**, +141.015 bytes (+0,040%) desde a expansão das anomalias. Fingerprint: `60440d7761d230c2631fdb7c4b453b95158e641c1eaafd6331327cf97491a310`. Seis assinaturas físicas preservadas.
-- **Três rotas completas 4:3 (1024×768), Alto/Médio/Batata**, cada uma com 66 cliques reais e 197 controles verificados. Incluem 24 magias, 6 arenas, 3 códices, 3 rituais, 3 perfis, conjuração, pausa, resultado e reentrada, com 15 capturas por rota. As nove rotas largas deste mesmo executável (16:9,16:10,21:9 × três presets) ainda estão em captura; provas anteriores à correção do layout são históricas.
+- **Oito rotas completas do grimório**: Alto (16:9, 16:10, 21:9 e 4:3), Médio (16:9, 16:10 e 4:3) e Batata (4:3). Cada rota tem 66 cliques reais, 197 controles verificados e 15 capturas, totalizando 528 cliques, 1.576 controles e 120 capturas. Incluem as 24 magias, seis arenas, três códices, três rituais, três perfis, conjuração, pausa, resultado e reentrada. A pedido do colaborador, as quatro rotas restantes não foram concluídas: Médio 21:9 e Batata 16:9/16:10/21:9. Não são declaradas aprovadas ou reprovadas.
 - Geometria real de 4.553 triângulos no bloco fixo, 2.756 na folha móvel, espessura de 0,35 e não planaridade da folha de 0,625 unidades.
 - **18 revisões nativas de HUD**, seis arenas × três presets, 36 capturas de repouso e após dano/conjuração. Os estados mostrados no HUD batem com os do jogo, oito pinturas e recargas, texto em áreas seguras e mira centrada.
 - **Oito lobbies nativos**, seis arenas Alto + Geleira e Vulcão Batata, com revisão visual do contraste e controles.
@@ -25,7 +25,13 @@ A preparação usa um livro renderizado pela própria Unity: capa de couro escur
 
 [Lobby normal](media/grimoire-lobby-native.webp) · [Folha tridimensional](media/grimoire-leaf-native.webp) · [Magias](media/grimoire-loadout-native.webp) · [Ajustes](media/grimoire-settings-native.webp) · [HUD após dano e conjuração](media/grimoire-hud-native.webp).
 
-[Alto 4:3](media/grimoire-high-4x3.webp) · [Médio 4:3](media/grimoire-medium-4x3.webp) · [Batata 4:3](media/grimoire-potato-4x3.webp) · [Relatório livro, 3/12](grimoire-review-report.json).
+| Preset | 16:9 | 16:10 | 21:9 | 4:3 |
+|---|---|---|---|---|
+| Alto | [✓](media/grimoire-high-16x9.webp) | [✓](media/grimoire-high-16x10.webp) | [✓](media/grimoire-high-21x9.webp) | [✓](media/grimoire-high-4x3.webp) |
+| Médio | [✓](media/grimoire-medium-16x9.webp) | [✓](media/grimoire-medium-16x10.webp) | Pendente | [✓](media/grimoire-medium-4x3.webp) |
+| Batata | Pendente | Pendente | Pendente | [✓](media/grimoire-potato-4x3.webp) |
+
+[Relatório livro, 8/12](grimoire-review-report.json).
 
 [Lobby nas seis arenas](media/grimoire-six-arenas.webp) · [Relatório lobby, 8/8](grimoire-arenas-report.json).
 
@@ -37,7 +43,7 @@ A revisão visual confirmou a legibilidade dos textos nos seis mapas e três pre
 
 ### Correção compacta
 
-A segunda fila ocultava os números 1–4 na primeira revisão 4:3. Esses quatro números agora ficam dentro do próprio selo, sem cobrir a recarga, e a rota testa identidade, tamanho, limites e ausência de interseção com outro selo. [Imagem da correção](media/grimoire-compact-keys.webp) · [Piloto real Alto 4:3](grimoire-compact-fix-report.json). As três rotas completas atuais já incluem a correção.
+A segunda fila ocultava os números 1–4 na primeira revisão 4:3. Esses quatro números agora ficam dentro do próprio selo, sem cobrir a recarga, e a rota testa identidade, tamanho, limites e ausência de interseção com outro selo. [Imagem da correção](media/grimoire-compact-keys.webp) · [Piloto real Alto 4:3](grimoire-compact-fix-report.json). As oito rotas completas atuais já incluem a correção.
 
 ## Desempenho comparado
 
