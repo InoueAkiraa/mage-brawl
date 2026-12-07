@@ -221,14 +221,15 @@ namespace BrawlArcano.Magic {
             bool bandLost=stage!=st.DamageStage;
             if(amount>0&&!st.spec.@fixed){
                 // Always chip on hit so demolition never reduces to a material blink.
-                int chips=s.spec.element=="fire"||s.spec.element=="thunder"?12:s.spec.element=="gravity"?10:s.spec.element=="wind"?8:6;
-                if(bandLost||collapsed)chips+=8;
+                int chips=s.spec.element=="fire"||s.spec.element=="thunder"?16:s.spec.element=="gravity"?12:s.spec.element=="wind"?10:8;
+                if(bandLost||collapsed)chips+=10;
                 MasonryBreakaway.ChipBurst(center,blast,s.Color,s.spec.element,MasonryBreakaway.LiveMeshes(st),chips);
-                int chunks=collapsed?20:bandLost?14:chips;
-                if(s.spec.element=="fire"||s.spec.element=="thunder")chunks+=6;
+                int chunks=collapsed?24:bandLost?18:chips;
+                if(s.spec.element=="fire"||s.spec.element=="thunder")chunks+=8;
                 fx.Fracture(center,s.Color,chunks,material,s.spec.element,blast);
-                if(s.spec.element=="fire"||s.spec.element=="thunder")
-                    fx.Impact(s,center,Mathf.Max(.8f,s.spec.radius),true,null,arena,now,blast);
+                // Impact flash for every elemental hit on masonry — fire/thunder stay strongest.
+                float impactRadius=Mathf.Max(s.spec.element=="fire"||s.spec.element=="thunder"?.95f:.65f,s.spec.radius);
+                fx.Impact(s,center,impactRadius,true,null,arena,now,blast);
             }
             if(collapsed&&st.spec.kind=="crystal")Crystal(st,s,owner,now);
         }

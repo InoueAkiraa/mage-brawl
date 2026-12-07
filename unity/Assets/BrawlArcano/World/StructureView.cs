@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using BrawlArcano.Core;
 using UnityEngine;
 namespace BrawlArcano.World {
@@ -24,7 +25,14 @@ namespace BrawlArcano.World {
             collisionScale=collision.transform.localScale;collisionPosition=collision.transform.localPosition;
             if(collision is BoxCollider box){boxCenter=box.center;boxSize=box.size;}
         }
-        void Set(Transform t,bool active){if(t)t.gameObject.SetActive(active);}
+        void Set(Transform t,bool active){
+            if(!t)return;
+            // A lost band with MasonryStageHold stays visible briefly so peel/debris reads.
+            var hold=t.GetComponent<MasonryStageHold>();
+            if(!active&&hold&&hold.Holding){t.gameObject.SetActive(true);return;}
+            t.gameObject.SetActive(active);
+        }
+        public void RefreshPresentation()=>PresentStage();
         void PresentStage(){
             if(!HasStages){visual.gameObject.SetActive(IsAlive);collision.enabled=IsAlive;return;}
             visual.gameObject.SetActive(true);Set(top,DamageStage==0);Set(instrument,DamageStage==0);
@@ -35,7 +43,13 @@ namespace BrawlArcano.World {
             float h=spec.h;
             if(DamageStage>0){
                 h=.15f;
-                foreach(var r in renderers)if(r&&r.gameObject.activeInHierarchy)h=Mathf.Max(h,r.bounds.max.y-transform.position.y);
+                foreach(var r in renderers){
+                    if(!r||!r.gameObject.activeInHierarchy)continue;
+                    // Ignore bands held only for peel-away VFX so collision never lingers as invisible cover.
+                    var hold=r.GetComponentInParent<MasonryStageHold>();
+                    if(hold&&hold.Holding)continue;
+                    h=Mathf.Max(h,r.bounds.max.y-transform.position.y);
+                }
                 h=Mathf.Min(h,spec.h);
             }
             float factor=Mathf.Clamp(h/spec.h,.12f,1);
@@ -54,7 +68,9 @@ namespace BrawlArcano.World {
                 if(HasStages&&previous!=DamageStage){
                     var dir=blastDir.sqrMagnitude>.01f?blastDir:(transform.right+transform.forward)*.5f;
                     var hit=impactPoint.sqrMagnitude>.01f?impactPoint:transform.position+Vector3.up*spec.h*.45f;
-                    MasonryBreakaway.DetachLayers(transform,MasonryBreakaway.LostLayers(this,previous,DamageStage),dir,hitColor,element,hit);
+                    var lost=new List<Transform>(MasonryBreakaway.LostLayers(this,previous,DamageStage));
+                    MasonryBreakaway.DetachLayers(transform,lost,dir,hitColor,element,hit);
+                    foreach(var layer in lost)MasonryBreakaway.HoldThenHide(layer,.18f);
                 }
                 PresentStage();
                 renderers=visual?visual.GetComponentsInChildren<Renderer>(true):renderers;
