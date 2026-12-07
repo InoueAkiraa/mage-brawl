@@ -1,6 +1,6 @@
 # Performance — qualidade gráfica, tamanho e iteração
 
-Este checkpoint trata performance **sem remover a identidade artística do Brawl Arcano**, sem modificar Godot/servidor e sem alterar a simulação das magias, setores destrutíveis ou estruturas de nenhuma arena. O perfil Alto conserva o visual de produção; Batata e Médio reduzem custos de apresentação.
+Este checkpoint trata performance **sem remover a identidade artística do Brawl Arcano**, sem modificar Unity/servidor e sem alterar a simulação das magias, setores destrutíveis ou estruturas de nenhuma arena. O perfil Alto conserva o visual de produção; Batata e Médio reduzem custos de apresentação.
 
 ## Três níveis de qualidade
 
@@ -52,7 +52,7 @@ A [galeria de capturas](media/performance-profiles.webp) compara Antes/Alto/Méd
 | Submeshes não vazios (contagem de inspeção) | 9.886 | 9.538 | −348 |
 | Assinatura de colisão e triângulos de cada arena | seis | seis | **idênticas** |
 
-O pacote contém os mesmos 624 assets derivados verificados; a principal economia de disco é compressão do conteúdo serializado. O resultado útil não inclui apagar fontes de Blender ou de Godot.
+O pacote contém os mesmos 624 assets derivados verificados; a principal economia de disco é compressão do conteúdo serializado. O resultado útil não inclui apagar fontes de Blender ou de Unity.
 
 ### Tempo de frame e chamadas de desenho
 

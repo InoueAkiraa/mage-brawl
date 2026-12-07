@@ -21,7 +21,7 @@ def main():
            (3,473,557,889),(561,473,1108,889),(1112,473,1668,889)]
     w1,w2,h,label=520,693,390,27
     result=Image.new("RGB",(w1+w2,len(MAPS)*(h+label)),"#17111d")
-    draw=ImageDraw.Draw(result);font=ImageFont.truetype(str(ROOT/"client/assets/fonts/AlegreyaSans-Medium.ttf"),20);rows=[]
+    draw=ImageDraw.Draw(result);font=ImageFont.truetype(str(ROOT/"assets/fonts/AlegreyaSans-Medium.ttf"),20);rows=[]
     for i,(id,name) in enumerate(MAPS):
         pos=i*(h+label)
         frame=(a.citadel if id=="island" else a.captures)/f"{id}-reference.png"

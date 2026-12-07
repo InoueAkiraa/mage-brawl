@@ -11,7 +11,7 @@ static class Program
     static void Main(string[] args)
     {
         var root=args[0];var opts=new JsonSerializerOptions{IncludeFields=true};
-        var book=JsonSerializer.Deserialize<SpellBook>(File.ReadAllText(Path.Combine(root,"client/data/spells.json")),opts);
+        var book=JsonSerializer.Deserialize<SpellBook>(File.ReadAllText(Path.Combine(root,"data/spells.json")),opts);
         GameData.Validate(book);Assert(book.spells.Length==24,"spell catalog");
         foreach(var p in book.presets)Assert(GameData.ResolveLoadout(book,p.spells).SequenceEqual(p.spells),"preset "+p.id);
         Assert(GameData.ResolveLoadout(book,new[]{"water_wave","fire_fan","water_tide","not_a_spell"})[1]=="water_wave","one per element");

@@ -10,7 +10,7 @@ import random
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = json.loads((ROOT / "client/data/spells.json").read_text())
+DATA = json.loads((ROOT / "data/spells.json").read_text())
 SPELLS = {s["id"]: s for s in DATA["spells"]}
 WINDOW = 12.0
 TRIALS = 320

@@ -9,7 +9,7 @@ import menu_art
 
 ROOT=Path(__file__).resolve().parents[2]
 TOOL=Path(__file__).resolve().parent
-ART=ROOT/'client/assets/art/citadel'
+ART=ROOT/'assets/art/citadel'
 MODELS={'tower':20000,'tower_orrery':1400,'tower_core':150,'column':3500,'wall':5500,'statue':10500,'crystal':1800,'staff':5000,'staff_tassel':600,'island_cliff':7500,'sky_rock':1000,'sky_ruin':1600,'moss_cluster':200,'rubble_cluster':350,'hanging_vine':160,'orbit_chip':180,'rim_post':180,'fallen_block':100,'rim_crystal':80,'sky_chain':120,'mist_fall':12,'wizard_torso':1800,'wizard_head':3200,'wizard_hat_tip':750,'wizard_cape':800,'wizard_upper_arm':350,'wizard_forearm':650,'wizard_leg':650,'wizard_staff':1500,'icepillar':900,'basalt':1100,'tree':2200,'bigtree':2200,'boulder':1000,'obelisk':3400,'ruin':1300,'fracture_chunk':120,'arcade':6000,'shrine':4500,'parapet':1800,'reliquary':2200,'arcane_familiar':7400,'familiar_staff_fp':4500}
 SURFACES=['flagstone','sandstone','slate','bronze','wood','cloth','robe','moss']
 AUDIO=['wind','cast','impact','fracture','crystal','footstep_1','footstep_2','landing','hit_fire','hit_water','hit_thunder','hit_rock','hit_ice','hit_gravity','hit_wind','hit_light','ritual_meteorfall','ritual_astral_shift','ritual_frost_age']
@@ -18,11 +18,11 @@ def run(args,**kw):
     print('+',' '.join(map(str,args)),flush=True);subprocess.run(list(map(str,args)),cwd=ROOT,check=True,**kw)
 
 def preflight():
-    for name in ['godot','blender','python3','node','npm','ffmpeg','git']:
+    for name in ['blender','python3','node','npm','ffmpeg','git']:
         path=shutil.which(name)
         if not path: raise SystemExit(f'Missing tool: {name}')
         print(f'{name}: {path}')
-    run(['godot','--version']);run(['blender','--version']);run(['node','--version'])
+    run(['blender','--version']);run(['node','--version'])
     import numpy, scipy
     print('NumPy',numpy.__version__,'SciPy',scipy.__version__,'Pillow',Image.__version__)
     print('GPU device nodes:',list(Path('/dev/dri').glob('*')) if Path('/dev/dri').exists() else 'none detected')
@@ -49,7 +49,7 @@ def validate(write=False):
                 record['source_sha256']=hashlib.sha256(source.read_bytes()).hexdigest()
         if p.suffix=='.glb':
             doc=glb_doc(p); assert not any('uri' in b for b in doc.get('buffers',[])),f'External buffer: {rel}'
-            assert not doc.get('images'),f'Textures are shared from Godot: {rel}'
+            assert not doc.get('images'),f'Textures are shared from the art catalog: {rel}'
             tri=0
             for mesh in doc['meshes']:
                 for primitive in mesh['primitives']:
@@ -71,18 +71,18 @@ def validate(write=False):
                 assert w.getnchannels()==1 and w.getframerate()==44100 and w.getsampwidth()==2
                 record['seconds']=round(w.getnframes()/w.getframerate(),3)
         result.append(record)
-    registry={'version':1,'asset_root':'client/assets/art/citadel','source':'tools/art_pipeline','assets':result}
+    registry={'version':1,'asset_root':'assets/art/citadel','source':'tools/art_pipeline','assets':result}
     dest=ROOT/'docs/asset_manifest.json'
     if write:
         dest.write_text(json.dumps(registry,indent=2)+'\n')
     else:
         assert dest.exists() and json.loads(dest.read_text())==registry,'Asset manifest stale. Run validate --write-manifest after generation.'
-    island=json.loads((ROOT/'client/data/arenas/island.json').read_text())
+    island=json.loads((ROOT/'data/arenas/island.json').read_text())
     moss_n=sum(7 if s['kind'] in ('wall','arcade') else 6 if s['kind']=='tower' else 5 if s['kind'] in ('ruin','shrine','parapet') else 3 if s['kind']!='crystal' else 0 for s in island['structures'])+60
     rubble_n=sum(4 if s['kind'] in ('wall','arcade','tower') else 2 if s['kind'] in ('statue','ruin','shrine','parapet') else 0 for s in island['structures'])
     # Backdrop matches _build_citadel_backdrop: 17 silhouettes (every 4th a ruin) plus 2 extra rocks, and 4 chains.
     sky=5*tris['sky_ruin']+14*tris['sky_rock']+4*tris['sky_chain']
-    # Visual dressing under the lip and outside the walk disc. Counts match arena.gd.
+    # Visual dressing under the lip and outside the walk disc (island kit budget).
     dress=8*tris['hanging_vine']+6*tris['orbit_chip']+8*tris['rim_post']+6*tris['fallen_block']+6*tris['rim_crystal']+2*tris['mist_fall']
     # Two 3x5 cloth banners (48 tris) and two 6-side rods (20) on each of 4 arcades; shrine banners stay at 240.
     banners=4*(2*48+2*20)+sum(s['kind']=='shrine' for s in island['structures'])*240
@@ -114,10 +114,8 @@ def generate(what):
     if what in ('all','menu'):menu_art.generate()
     validate(True)
 
-def review(arena,view,output,renderer):
-    output=Path(output).resolve();output.parent.mkdir(parents=True,exist_ok=True)
-    run(['godot','--headless','--path','client','--editor','--import','--quit'])
-    run(['godot','--path','client','--rendering-method',renderer,'--audio-driver','Dummy','--resolution','1280x720','res://tests/visual_review.tscn','--',f'--arena={arena}',f'--view={view}',f'--output={output}'])
+def review(_arena,_view,_output,_renderer=None):
+    raise SystemExit('Use Unity captures: python tools/unity_pipeline/pipeline.py player (or review_* scripts).')
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__);sub=ap.add_subparsers(dest='cmd',required=True)
@@ -131,12 +129,7 @@ def main():
     elif a.cmd=='validate':validate(a.write_manifest)
     elif a.cmd=='review':review(a.arena,a.view,a.output,a.renderer)
     elif a.cmd=='check-game':
-        run(['godot','--headless','--path','client','--editor','--import','--quit'],timeout=300)
-        run(['godot','--headless','--path','client','res://tests/art_regression.tscn'],timeout=120)
-        run(['godot','--headless','--path','client','res://tests/art_extended_regression.tscn'],timeout=120)
-        run(['godot','--headless','--path','client','res://tests/menu_kit_regression.tscn'],timeout=120)
-        run(['godot','--headless','--path','client','res://tests/arena_live_regression.tscn'],timeout=120)
-        run(['godot','--headless','--path','client','res://tests/physical_motion_regression.tscn'],timeout=120)
-        run(['godot','--headless','--path','client','res://tests/combat_ritual_regression.tscn'],timeout=120)
+        validate(False)
         run(['npm','--prefix','server','run','typecheck'],timeout=120)
+        run(['npm','--prefix','server','test'],timeout=180)
 if __name__=='__main__':main()

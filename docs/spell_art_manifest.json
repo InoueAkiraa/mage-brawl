@@ -5,7 +5,7 @@
       "id": "fire",
       "element": "fire",
       "name": "Bola de Fogo",
-      "path": "client/assets/art/spells/fire.webp",
+      "path": "assets/art/spells/fire.webp",
       "dimensions": [
         512,
         512
@@ -27,7 +27,7 @@
       "id": "fire_meteor",
       "element": "fire",
       "name": "Meteoro",
-      "path": "client/assets/art/spells/fire_meteor.webp",
+      "path": "assets/art/spells/fire_meteor.webp",
       "dimensions": [
         512,
         512
@@ -49,7 +49,7 @@
       "id": "fire_fan",
       "element": "fire",
       "name": "Leque de Chamas",
-      "path": "client/assets/art/spells/fire_fan.webp",
+      "path": "assets/art/spells/fire_fan.webp",
       "dimensions": [
         512,
         512
@@ -71,7 +71,7 @@
       "id": "water",
       "element": "water",
       "name": "Jato d'Água",
-      "path": "client/assets/art/spells/water.webp",
+      "path": "assets/art/spells/water.webp",
       "dimensions": [
         512,
         512
@@ -93,7 +93,7 @@
       "id": "water_wave",
       "element": "water",
       "name": "Onda",
-      "path": "client/assets/art/spells/water_wave.webp",
+      "path": "assets/art/spells/water_wave.webp",
       "dimensions": [
         512,
         512
@@ -115,7 +115,7 @@
       "id": "water_tide",
       "element": "water",
       "name": "Maré",
-      "path": "client/assets/art/spells/water_tide.webp",
+      "path": "assets/art/spells/water_tide.webp",
       "dimensions": [
         512,
         512
@@ -137,7 +137,7 @@
       "id": "thunder",
       "element": "thunder",
       "name": "Raio",
-      "path": "client/assets/art/spells/thunder.webp",
+      "path": "assets/art/spells/thunder.webp",
       "dimensions": [
         512,
         512
@@ -159,7 +159,7 @@
       "id": "thunder_storm",
       "element": "thunder",
       "name": "Tempestade",
-      "path": "client/assets/art/spells/thunder_storm.webp",
+      "path": "assets/art/spells/thunder_storm.webp",
       "dimensions": [
         512,
         512
@@ -181,7 +181,7 @@
       "id": "thunder_chain",
       "element": "thunder",
       "name": "Faíscas",
-      "path": "client/assets/art/spells/thunder_chain.webp",
+      "path": "assets/art/spells/thunder_chain.webp",
       "dimensions": [
         512,
         512
@@ -203,7 +203,7 @@
       "id": "rock",
       "element": "rock",
       "name": "Rocha",
-      "path": "client/assets/art/spells/rock.webp",
+      "path": "assets/art/spells/rock.webp",
       "dimensions": [
         512,
         512
@@ -225,7 +225,7 @@
       "id": "rock_quake",
       "element": "rock",
       "name": "Terremoto",
-      "path": "client/assets/art/spells/rock_quake.webp",
+      "path": "assets/art/spells/rock_quake.webp",
       "dimensions": [
         512,
         512
@@ -247,7 +247,7 @@
       "id": "rock_shards",
       "element": "rock",
       "name": "Estilhaços",
-      "path": "client/assets/art/spells/rock_shards.webp",
+      "path": "assets/art/spells/rock_shards.webp",
       "dimensions": [
         512,
         512
@@ -269,7 +269,7 @@
       "id": "ice",
       "element": "ice",
       "name": "Estalactite",
-      "path": "client/assets/art/spells/ice.webp",
+      "path": "assets/art/spells/ice.webp",
       "dimensions": [
         512,
         512
@@ -291,7 +291,7 @@
       "id": "ice_nova",
       "element": "ice",
       "name": "Nova Gélida",
-      "path": "client/assets/art/spells/ice_nova.webp",
+      "path": "assets/art/spells/ice_nova.webp",
       "dimensions": [
         512,
         512
@@ -313,7 +313,7 @@
       "id": "ice_freeze",
       "element": "ice",
       "name": "Muralha de Gelo",
-      "path": "client/assets/art/spells/ice_freeze.webp",
+      "path": "assets/art/spells/ice_freeze.webp",
       "dimensions": [
         512,
         512
@@ -335,7 +335,7 @@
       "id": "gravity",
       "element": "gravity",
       "name": "Poço Gravitacional",
-      "path": "client/assets/art/spells/gravity.webp",
+      "path": "assets/art/spells/gravity.webp",
       "dimensions": [
         512,
         512
@@ -357,7 +357,7 @@
       "id": "gravity_repulse",
       "element": "gravity",
       "name": "Repulsão",
-      "path": "client/assets/art/spells/gravity_repulse.webp",
+      "path": "assets/art/spells/gravity_repulse.webp",
       "dimensions": [
         512,
         512
@@ -379,7 +379,7 @@
       "id": "gravity_mass",
       "element": "gravity",
       "name": "Esfera Densa",
-      "path": "client/assets/art/spells/gravity_mass.webp",
+      "path": "assets/art/spells/gravity_mass.webp",
       "dimensions": [
         512,
         512
@@ -401,7 +401,7 @@
       "id": "wind",
       "element": "wind",
       "name": "Tornado",
-      "path": "client/assets/art/spells/wind.webp",
+      "path": "assets/art/spells/wind.webp",
       "dimensions": [
         512,
         512
@@ -423,7 +423,7 @@
       "id": "wind_gust",
       "element": "wind",
       "name": "Rajada",
-      "path": "client/assets/art/spells/wind_gust.webp",
+      "path": "assets/art/spells/wind_gust.webp",
       "dimensions": [
         512,
         512
@@ -445,7 +445,7 @@
       "id": "wind_leap",
       "element": "wind",
       "name": "Salto do Vento",
-      "path": "client/assets/art/spells/wind_leap.webp",
+      "path": "assets/art/spells/wind_leap.webp",
       "dimensions": [
         512,
         512
@@ -467,7 +467,7 @@
       "id": "light",
       "element": "light",
       "name": "Cura",
-      "path": "client/assets/art/spells/light.webp",
+      "path": "assets/art/spells/light.webp",
       "dimensions": [
         512,
         512
@@ -489,7 +489,7 @@
       "id": "light_lance",
       "element": "light",
       "name": "Lança de Luz",
-      "path": "client/assets/art/spells/light_lance.webp",
+      "path": "assets/art/spells/light_lance.webp",
       "dimensions": [
         512,
         512
@@ -511,7 +511,7 @@
       "id": "light_barrier",
       "element": "light",
       "name": "Barreira",
-      "path": "client/assets/art/spells/light_barrier.webp",
+      "path": "assets/art/spells/light_barrier.webp",
       "dimensions": [
         512,
         512

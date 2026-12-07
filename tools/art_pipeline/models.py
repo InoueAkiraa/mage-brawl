@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Original Cidadela Arcana modular kit, generated with Blender 4.3+ in background.
 Run: blender -b --factory-startup --python tools/art_pipeline/models.py
-Every model is Z-up here; glTF converts to Godot Y-up, ground pivot at zero.
+Every model is Z-up here; glTF converts to Unity Y-up, ground pivot at zero.
 """
 from pathlib import Path
 from math import sin, cos, pi, tau, sqrt
@@ -10,7 +10,7 @@ import bpy
 from mathutils import Vector
 
 ROOT=Path(__file__).resolve().parents[2]
-OUT=ROOT/'client/assets/art/citadel/models'
+OUT=ROOT/'assets/art/citadel/models'
 SRC=ROOT/'tools/art_pipeline/source'
 OUT.mkdir(parents=True,exist_ok=True); SRC.mkdir(parents=True,exist_ok=True)
 PALETTE={
@@ -368,7 +368,7 @@ def staff_tassel():
         x=(i-2)*.010;m.tube([(0,0,-.13),(x,.005*sin(i),-.17),(x*1.3,.01*sin(i),-.24-random.Random(i+5).random()*.025)],[.009,.009,.004],'Cloth',6)
     return m
 
-# Wizard kit uses local joint pivots and shared geometry. Godot drives articulated transforms from existing game states.
+# Wizard kit uses local joint pivots and shared geometry. Unity drives articulated transforms from existing game states.
 def wizard_torso():
     m=Mesh('wizard_torso')
     # Split layered coat; rounded shoulder-to-waist contour with sculpted asymmetrical drape.
@@ -391,7 +391,7 @@ def wizard_torso():
 
 def wizard_head():
     m=Mesh('wizard_head')
-    # Local pivot at neck. Forward = -Y (glTF +Z in Godot).
+    # Local pivot at neck. Forward = -Y (glTF +Z in Unity).
     m.sphere((0,0,.10),(.088,.083,.105),'Skin',14,9)
     m.sphere((0,-.01,.247),(.174,.157,.204),'Skin',20,12)
     for s in (-1,1):
@@ -744,7 +744,7 @@ def fracture_chunk():
 
 
 def hanging_vine():
-    # Attachment at z=0. The mass hangs below the walk plane; Godot places it under the lip.
+    # Attachment at z=0. The mass hangs below the walk plane; Unity places it under the lip.
     m=Mesh('hanging_vine');rng=random.Random(441)
     for i in range(2):
         x=rng.uniform(-.16,.16);y=rng.uniform(-.06,.06)
@@ -783,7 +783,7 @@ def rim_crystal():
 
 
 def sky_chain():
-    # Unit catenary along X, sagging down. Godot scales it between distant islands.
+    # Unit catenary along X, sagging down. Unity scales it between distant islands.
     m=Mesh('sky_chain')
     pts=[(-.5+i/6.0,0,-.16*sin(pi*i/6.0)) for i in range(7)]
     m.tube(pts,.011,'Iron',5)
@@ -791,7 +791,7 @@ def sky_chain():
 
 
 def mist_fall():
-    # A thin sheet under the lip. Godot swaps in a fade shader; the mesh stays collision-free.
+    # A thin sheet under the lip. Unity swaps in a fade shader; the mesh stays collision-free.
     m=Mesh('mist_fall')
     w,h=1.6,3.4
     vs=[(-w*.5,0,0),(w*.5,0,0),(w*.5,0,-h),(-w*.5,0,-h)]

@@ -26,7 +26,7 @@ A transformação é uma regra fantástica do jogo: não chama respawn, não alt
 
 ## Autoridade e restauração
 
-Os três eventos globais usam o diretor determinístico, seus avisos e o lease de atmosfera existentes. Não coexistem com outra anomalia ou uma ult em andamento. Uma ult aceita preempta e restaura a apresentação; uma tentativa rejeitada não cancela a anomalia. Reentrada, fim do duelo e lobby não conservam seleção, banco de carga, malhas temporárias nem efeitos. A opção gráfica não muda a regra. A implementação é local e prepara identificação e determinismo para futura autoridade de rede, sem alterar o protocolo ou servidor Godot.
+Os três eventos globais usam o diretor determinístico, seus avisos e o lease de atmosfera existentes. Não coexistem com outra anomalia ou uma ult em andamento. Uma ult aceita preempta e restaura a apresentação; uma tentativa rejeitada não cancela a anomalia. Reentrada, fim do duelo e lobby não conservam seleção, banco de carga, malhas temporárias nem efeitos. A opção gráfica não muda a regra. A implementação é local e prepara identificação e determinismo para futura autoridade de rede, sem alterar o protocolo ou servidor Unity.
 
 ## Validação no executável
 

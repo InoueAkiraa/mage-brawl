@@ -5,7 +5,7 @@ from PIL import Image
 import hashlib,json,sys
 ROOT=Path(__file__).resolve().parents[2]
 SRC=ROOT/'tools/art_pipeline/source/menu_art'
-OUT=ROOT/'client/assets/art/grimoire'
+OUT=ROOT/'assets/art/grimoire'
 MANIFEST=ROOT/'docs/menu_art_manifest.json'
 ASSETS={
  'open_grimoire':((1942,809),(0,0,1942,809),(1600,667)),

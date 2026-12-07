@@ -155,7 +155,7 @@ def gallery(path,rows,w=480,h=300):
     # appear better aligned than it was in the actual render.
     pad=8;caption=28;cols=max(len(row) for row in rows)
     canvas=Image.new("RGB",(cols*(w+pad)+pad,len(rows)*(h+caption+pad)+pad),"#17121d")
-    draw=ImageDraw.Draw(canvas);font=ImageFont.truetype(str(ROOT/"client/assets/fonts/AlegreyaSans-Medium.ttf"),17)
+    draw=ImageDraw.Draw(canvas);font=ImageFont.truetype(str(ROOT/"assets/fonts/AlegreyaSans-Medium.ttf"),17)
     for i,row in enumerate(rows):
         for j,(label,src) in enumerate(row):
             x=pad+j*(w+pad);y=pad+i*(h+caption+pad)

@@ -8,7 +8,7 @@ from hero_materials import fine_noise,cracks,luma
 ROOT=Path(__file__).resolve().parents[2]
 ENV=ROOT/"tools/unity_pipeline/third_party/environment-library/Textures"
 BIOME=ROOT/"tools/unity_pipeline/third_party/biome-library/Textures"
-CITADEL=ROOT/"client/assets/art/citadel/textures/sky_citadel.png"
+CITADEL=ROOT/"assets/art/citadel/textures/sky_citadel.png"
 N=1024
 def load(name):return np.asarray(Image.open(ENV/(name+".png")).convert("RGB").resize((N,N)),dtype=np.float32)
 def save(x,p):Image.fromarray(np.uint8(np.clip(x,0,255))).save(p,optimize=True)

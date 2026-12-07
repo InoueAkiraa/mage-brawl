@@ -1,5 +1,5 @@
 // Geometry for arena structures: vertical cylinders and Y-rotated boxes standing on y = 0.
-// Box rotation follows Godot: local +X maps to (cos ry, -sin ry), local +Z to (sin ry, cos ry).
+// Box rotation follows Unity: local +X maps to (cos ry, -sin ry), local +Z to (sin ry, cos ry).
 import type { StructureDef } from "./data.js";
 
 function toLocal(s: StructureDef, x: number, z: number) {

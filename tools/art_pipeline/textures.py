@@ -7,7 +7,7 @@ from scipy.ndimage import gaussian_filter, map_coordinates
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT = ROOT / 'client/assets/art/citadel/textures'
+DEFAULT = ROOT / 'assets/art/citadel/textures'
 PAINTED = ROOT / 'tools/art_pipeline/source/painted'
 
 def rgb(hexstr):
@@ -189,7 +189,7 @@ def sky(out):
     cloud_color=cloud_color*(1-highlight[...,None]*.64)+rgb('e7a57b')*highlight[...,None]*.64
     base=base*(1-cloud[...,None]*.91)+cloud_color*cloud[...,None]*.91
     base=base*(1-lo[...,None])+rgb('a3a3b5')*lo[...,None]
-    # Sun disc and directional halo are drawn by the Godot sky shader.
+    # Sun disc and directional halo are drawn by the Unity sky shader.
     save(out,'sky_citadel',base)
 
 

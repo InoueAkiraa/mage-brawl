@@ -10,7 +10,7 @@ As três ults permanecem desbloqueadas pelas eliminações e pelas regras existe
 
 A mesma função de céu atende o skybox e a reconstrução por profundidade. Preserva textura e rotação do panorama, tint original, exposição e direção real da luz. Estilos e envelope são uniformes globais zerados ao limpar a propriedade da ult; nenhum material compartilhado do mapa é substituído permanentemente. O método `BeginWeather` inicia a apresentação durante o aviso, portanto `ActiveWeather` já se encontra preenchido, mas `RitualController.running` ainda é falso e os modificadores são neutros.
 
-A autoridade aceita a ult **antes** de encerrar um evento ao vivo; tentativa rejeitada não interrompe o fenômeno. Lease de evento antigo não restaura em cima da ult. Câmera, projéteis, danos, rig e Godot/servidor preservados. A restauração visual não reconstitui estruturas, piso ou HP já danificados pela ult.
+A autoridade aceita a ult **antes** de encerrar um evento ao vivo; tentativa rejeitada não interrompe o fenômeno. Lease de evento antigo não restaura em cima da ult. Câmera, projéteis, danos, rig e Unity/servidor preservados. A restauração visual não reconstitui estruturas, piso ou HP já danificados pela ult.
 
 ## Revisão técnica
 

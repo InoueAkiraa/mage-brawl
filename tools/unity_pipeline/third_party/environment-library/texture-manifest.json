@@ -327,7 +327,7 @@
     "license": "CC0-1.0",
     "original_sha256": "c3123e0512b784dbfbb000fbe2cd7b5779c4b577ea2f221db6d59f3dbff2fd10",
     "original_project_dependency": {
-      "source": "client/assets/art/citadel/textures/sandstone_albedo.png",
+      "source": "assets/art/citadel/textures/sandstone_albedo.png",
       "sha256": "fb526e506858522fe24ccf7796c179b58d86a0057b43aca7088533b6afe2dcf3"
     }
   },

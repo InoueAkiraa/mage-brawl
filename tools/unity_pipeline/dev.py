@@ -46,7 +46,7 @@ def recipe_input(n):
         return (relative.startswith("third_party/") or
                 ("/" not in relative and not relative.startswith(("review_", "fetch_"))
                  and relative not in ("dev.py", "mcp_probe.py", "performance_report.py", "native_window_focus.py")))
-    return n.startswith(("tools/art_pipeline/", "client/assets/", "client/data/", "docs/reference/")) or n == "docs/asset_manifest.json"
+    return n.startswith(("tools/art_pipeline/", "assets/", "data/", "docs/reference/")) or n == "docs/asset_manifest.json"
 
 
 def runtime_input(n):

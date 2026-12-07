@@ -1,5 +1,5 @@
 # Cidadela Astral — guia de produção e primeira implementação
-**04/12/2026 · branch `migration/unity6-foundation` · não substitui o Godot.**
+**04/12/2026 · branch `migration/unity6-foundation` · não substitui o Unity.**
 
 ## Leitura visual e referências
 A referência funcional continua Brawl Arcano. De [YAPYAP (Steam)](https://store.steampowered.com/app/3834090/YAPYAP/) e [capturas públicas](https://steamdb.info/app/3834090/screenshots/) interessa o contraste de magia séria e caos físico engraçado, a sensação tátil dos ambientes e a silhueta imediatamente legível de objetos e efeitos. Não reproduzir personagens, geometria, níveis, UI ou texturas proprietárias. Aqui o tema é um santuário astronômico em ruínas, não uma escola.

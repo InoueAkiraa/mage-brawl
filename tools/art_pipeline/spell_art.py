@@ -10,7 +10,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'tools/art_pipeline/source/spell_art'
-OUT = ROOT / 'client/assets/art/spells'
+OUT = ROOT / 'assets/art/spells'
 MANIFEST = ROOT / 'docs/spell_art_manifest.json'
 SHEETS = {
     'fire_water': ('fire', 'fire_meteor', 'fire_fan', 'water', 'water_wave', 'water_tide'),
@@ -45,7 +45,7 @@ def generate():
     validate(write=True)
 
 def validate(write=False):
-    data = json.loads((ROOT / 'client/data/spells.json').read_text())['spells']
+    data = json.loads((ROOT / 'data/spells.json').read_text())['spells']
     defs = {s['id']: s for s in data}
     expected = set(defs)
     source_ids = [spell_id for row in SHEETS.values() for spell_id in row]

@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[2]
 MODES=("reference","glacier-bridge","glacier-edge","overview","glacier-break")
 def grid(rows,path,w=512,h=288):
     canvas=Image.new("RGB",(max(len(row) for row in rows)*w,len(rows)*(h+27)),"#17111d")
-    draw=ImageDraw.Draw(canvas);font=ImageFont.truetype(str(ROOT/"client/assets/fonts/AlegreyaSans-Medium.ttf"),19)
+    draw=ImageDraw.Draw(canvas);font=ImageFont.truetype(str(ROOT/"assets/fonts/AlegreyaSans-Medium.ttf"),19)
     for y,row in enumerate(rows):
         for x,(title,src) in enumerate(row):
             if isinstance(src,Image.Image):im=src.convert("RGB")

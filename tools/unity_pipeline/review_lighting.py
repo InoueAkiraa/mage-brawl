@@ -70,7 +70,7 @@ def main():
     a.media.mkdir(parents=True,exist_ok=True)
     with Image.open(ROOT/"docs/reference/six-arena-mood-sheet.png") as f:
         concepts=f.convert("RGB")
-    font=ImageFont.truetype(str(ROOT/"client/assets/fonts/AlegreyaSans-Medium.ttf"),20)
+    font=ImageFont.truetype(str(ROOT/"assets/fonts/AlegreyaSans-Medium.ttf"),20)
     w0,w,h,label=480,640,360,32
     gallery=Image.new("RGB",(w0+2*w,(h+label)*len(MAPS)),"#17111d")
     draw=ImageDraw.Draw(gallery)

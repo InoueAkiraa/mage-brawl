@@ -11,7 +11,7 @@ MODES=("reference","composition","ground-detail","edge","edge-glyph","overview",
 def grid(rows,path,w=512,h=288):
     cols=max(len(row) for row in rows);label=27
     art=Image.new("RGB",(cols*w,len(rows)*(h+label)),"#17111d")
-    draw=ImageDraw.Draw(art);font=ImageFont.truetype(str(ROOT/"client/assets/fonts/AlegreyaSans-Medium.ttf"),19)
+    draw=ImageDraw.Draw(art);font=ImageFont.truetype(str(ROOT/"assets/fonts/AlegreyaSans-Medium.ttf"),19)
     for y,row in enumerate(rows):
         for x,(title,image) in enumerate(row):
             with Image.open(image) as im:

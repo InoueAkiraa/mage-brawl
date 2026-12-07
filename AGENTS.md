@@ -1,5 +1,7 @@
-# Brawl Arcano contributed art workflow
+# Brawl Arcano — workflow for agents
 
-Read `docs/ART_BIBLE.md`, `docs/ART_PIPELINE.md`, and `docs/ASSET_LICENSES.md` before art changes. Project-specific Agent Skills are in `.agents/skills/<name>/SKILL.md`; choose the relevant skill(s), not all at once. Use the local CLI and procedural tools before adding dependencies. Never publish restricted add-ons or a history containing the restricted pack without confirmation from the maintainer. No paid API or temporary credit service.
+The playable client is **Unity 6.3 LTS** under `unity/`. Shared balance and arena layout live in `data/`. Source art for pipelines lives in `assets/`. The Colyseus room in `server/` remains the online authority reference.
 
-Preserve existing gameplay, server protocol, and shared arena/spell data unless the request explicitly changes mechanics. Art-only replacements go under visual nodes and preserve collision envelopes. Use `python3 tools/art_pipeline/pipeline.py validate`, `check-game`, and actual Godot review screenshots; run `npm --prefix server test` for changes affecting behavior. Keep generated assets and their source in the repo, not caches or build products. A distinct mood per arena is intentional: don't impose Citadel lighting on other maps.
+Read `docs/ART_BIBLE.md`, `docs/ASSET_LICENSES.md`, and `unity/AGENTS.md` before art or gameplay changes. Project skills are in `.agents/skills/<name>/SKILL.md`; pick only the relevant ones. Prefer the local CLI (`tools/unity_pipeline`, `tools/art_pipeline`) before adding dependencies. No paid API or temporary credit service. Never publish restricted packs without maintainer confirmation.
+
+Preserve protocol, spell IDs, radii, damage and arena collision unless the request explicitly changes mechanics. Art-only work stays on presentation nodes. Validate with `python3 tools/art_pipeline/pipeline.py validate`, `npm --prefix server test`, and Unity review captures from `tools/unity_pipeline`. Keep generated sources in the repo; ignore caches, `Library/`, and build products. Each arena keeps its own mood — do not force Citadel lighting onto other maps.

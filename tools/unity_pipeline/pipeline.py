@@ -237,13 +237,13 @@ def prepare():
         for row in read(REVIEW/"model_roundtrip.json"):
             a=model_records[Path(row["source"]).stem];src=base/a["path"];dst="Models/"+row["output"]
             records.append({"source":src.relative_to(ROOT).as_posix(),"source_sha256":sha(src),"output":dst,"output_sha256":sha(stage/dst),
-                "license":a["license"],"origin":"Blender GLB -> FBX; original Godot asset",**{k:v for k,v in row.items() if k not in ("source","output")}})
+                "license":a["license"],"origin":"Blender GLB -> FBX; original Unity asset",**{k:v for k,v in row.items() if k not in ("source","output")}})
         fracture=ROOT/"tools/unity_pipeline/fracture_models.py"
         checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",fracture,"--",source_models,stage/"Models",REVIEW/"fracture_roundtrip.json"],stdout=(REVIEW/"fracture-conversion.log").open("w"),stderr=subprocess.STDOUT)
         for row in read(REVIEW/"fracture_roundtrip.json"):
             a=model_records[Path(row["source"]).stem];src=base/a["path"];dst="Models/"+row["output"]
             records.append({"source":src.relative_to(ROOT).as_posix(),"source_sha256":sha(src),"output":dst,"output_sha256":sha(stage/dst),
-                "license":a["license"],"origin":"Blender masonry fracture groups, original Godot asset","generator_sha256":sha(fracture),**{k:v for k,v in row.items() if k not in ("source","output")}})
+                "license":a["license"],"origin":"Blender masonry fracture groups, original Unity asset","generator_sha256":sha(fracture),**{k:v for k,v in row.items() if k not in ("source","output")}})
         shutil.rmtree(source_models)
         marker_source=ROOT/"tools/unity_pipeline/procedural_marker.py"
         marker_folder=REVIEW/"procedural"
@@ -533,18 +533,18 @@ def prepare():
                 records[-1]["upstream_url"]=row["source"]
         # Import only known original artwork and OFL fonts, not arbitrary addons or caches.
         for folder,dest in [("spells","SpellArt"),("hud","HudArt"),("grimoire","Grimoire")]:
-            for p in sorted((ROOT/"client/assets/art"/folder).iterdir()):
+            for p in sorted((ROOT/"assets/art"/folder).iterdir()):
                 if p.suffix.lower() in {".png",".webp"}:
                     add(p,f"{dest}/{p.stem}.png","LicenseRef-Original-Project","Original project artwork",convert=png)
-        for p in sorted((ROOT/"client/assets/fonts").iterdir()):
+        for p in sorted((ROOT/"assets/fonts").iterdir()):
             if p.suffix.lower() in {".ttf",".txt"}:
                 add(p,"Fonts/"+p.name,"OFL-1.1","Original font distribution; see included notice")
         for name in ["logo.png","logo_lite.png","arcane_hover.wav","arcane_confirm.wav","arcane_intro.wav","aura.png"]:
-            p=ROOT/"client/arcano_menu/assets"/name
+            p=ROOT/"assets/brand"/name
             add(p,"Brand/"+name,"LicenseRef-User-Supplied-MenuKit","User supplied MenuKit; retain rights provenance")
-        book=ROOT/"client/data/spells.json"
+        book=ROOT/"data/spells.json"
         add(book,"Data/spells.json","LicenseRef-Original-Project","Canonical game balance shared with Colyseus")
-        for p in sorted((ROOT/"client/data/arenas").glob("*.json")):
+        for p in sorted((ROOT/"data/arenas").glob("*.json")):
             def arena_json(src,dst):
                 d=read(src)
                 d["spawns"]=[dict(zip(("x","y","z"),point)) for point in d["spawns"]]

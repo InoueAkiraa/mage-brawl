@@ -1,24 +1,24 @@
 ---
 name: game-magic-vfx
-description: Produzir feedback visual de lançamento, projétil, impacto, zona, destruição e status de magia.
+description: Criar ou ajustar VFX elementais, rituais e impactos na Unity.
 ---
 
 # game-magic-vfx
 
 ## Quando usar
-Produzir feedback visual de lançamento, projétil, impacto, zona, destruição e status de magia.
+VFX de feitiço, ritual, hit e clima ritual.
 
 ## Ferramentas e processo
-Use Vfx, ArcaneVfx, PackFx e dados spells.json; Game recebe eventos autoritativos de impacto/estado. Preserve direção +Z do projétil, duração e escala esperada. Use shaders existentes, GPUParticles3D, material compartilhado, antecipação e dissipação. Pacote restrito é opcional e não publicado; fallback procedural permanece obrigatório.
+`unity/Assets/BrawlArcano/VFX/` e `Magic/`. Preserve IDs e timings alinhados a `data/spells.json`. Prefira malhas/shaders autorais e áudio de `assets/art/citadel/audio/`.
 
 ## Padrões técnicos e artísticos / critérios de qualidade
-Não mudar dano, cooldown, hitbox, mana ou protocolo por estética. Cor por elemento, efeito de próprio jogador não cobre câmera; limites de vida de partículas/destroços. Testar --nopacks e ausência de Obssidian.
+Legível a 1280×720; orçamento de partículas/luzes; não alterar dano/raio.
 
 ## Exemplo prático verificável
-`godot --path client -- --showcase=fire --nopacks --screenshot=art-review/fire.png --after=3` (renderer gráfico).
+`python tools/unity_pipeline/review_spell_production.py`
 
 ## Saída e formatos
-.tscn/.gd/.gdshader, assets originais, captura de lançamento/impacto.
+Prefabs, shaders, áudio e capturas.
 
 ## Integração
-game-shader-development, game-sound-design, game-performance. Leia `docs/ART_BIBLE.md`, `docs/ART_PIPELINE.md` e `docs/ASSET_LICENSES.md` conforme a tarefa; execute a partir da raiz do projeto. Não instale serviços pagos.
+game-shader-development, game-sound-design, game-performance. Sem serviços pagos.

@@ -9,7 +9,7 @@ def main():
     p.add_argument('--source',type=Path,default=ROOT/'art-review/world-vfx-refine/native')
     p.add_argument('--media',type=Path,default=ROOT/'docs/unity/media')
     args=p.parse_args();base=args.source;media=args.media;media.mkdir(parents=True,exist_ok=True)
-    specs=json.loads((ROOT/'client/data/spells.json').read_text())['spells']
+    specs=json.loads((ROOT/'data/spells.json').read_text())['spells']
     report=json.loads((base/'spellbook.json').read_text());phases={x['id']:x for x in report['phases']}
     flight_report=json.loads((base/'flights.json').read_text())
     recaptured={x['id']:x for x in flight_report['phases']}

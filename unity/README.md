@@ -1,9 +1,8 @@
-# Brawl Arcano — Unity 6 LTS Foundation
+# Brawl Arcano — Unity 6.3 LTS
 
-**Experimental migration, independent of the production Godot client.**
-Unity 6.3 LTS `6000.3.30f1` · URP 17.3 · C# · Input System · Blender · existing Colyseus 0.18 room.
+Cliente jogável oficial. Unity 6.3 LTS `6000.3.30f1` · URP 17.3 · C# · Input System · Blender · Colyseus 0.18 (`../server`).
 
-This directory is the authored Unity project. The current Godot game in `client/`, its balance/map JSON and `server/` are the functional reference. No files are moved or removed. Unity Editor 6.3.30f1, Hub 4.0.2 and official CLI 1.0.1 are already installed in the current Cloud; Unity Personal was activated in Cloud with the user’s permission; native Unity tests and a Linux desktop player were built and rendered. The playable target is an **offline FFA training match in any of the six selectable arenas** with four familiars, a pre-match grimoire (24 spells / 8 families / 3 presets), ring-outs, progressive destructible masonry, physical holes in uneven stone terrain, concept-led observatory, animated crystal crown, mineral paving and sector-clipped ritual inlays, four physically walkable terrace steps, a curated CC0 environment library, an original monumental observatory with four staged central buttresses, two sculpted guardians, continuous rock strata, a new sculpted first-person crystal staff, a glacial sanctuary and eroded alpine massifs with two detail levels, a volcanic temple with two physically supported colonnades, stratified basalt and animated molten flow, a woodland temple with two destructible ancient oaks, physical arches and grouped CC0-derived grove models, suspended sandstone ruins with moving physical islands, sector-owned walkable gate stairs and animated bronze winches, hanging ivy, animated water and depth-clipped volumetric clouds with ritual weather, a monumental gothic sanctuary with destructible braziers and distinct authority-driven warnings for all eight obelisks, eight distinct volumetric elemental VFX families, 24 spell variants, a native glacial wall model, and three map-changing ritual skies/weather. Unity online **transport** is implemented separately, but the online presentation/room flow is not connected to this training scene yet.
+Dados canônicos em `../data/`. Arte-fonte em `../assets/`. O alvo jogável atual é o **treino offline FFA** nas seis arenas, com familiars, grimório, rituais, destruição e VFX elementais. O transporte online Unity existe em separado; o fluxo de sala ainda está em integração.
 
 ## Start locally
 

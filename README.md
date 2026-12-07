@@ -9,7 +9,6 @@
 Um jogo de combate mágico em primeira pessoa, para até quatro jogadores, ambientado em santuários flutuantes que reagem às suas magias.
 
 ![Unity 6.3 LTS](https://img.shields.io/badge/Unity-6.3%20LTS-222222?style=flat-square&logo=unity&logoColor=white)
-![Godot 4.7.2](https://img.shields.io/badge/Godot-4.7.2-478cbf?style=flat-square&logo=godotengine&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-servidor-3178c6?style=flat-square&logo=typescript&logoColor=white)
 ![Colyseus 0.18](https://img.shields.io/badge/Colyseus-0.18-7055b7?style=flat-square)
 ![Multiplayer](https://img.shields.io/badge/Multiplayer-1%20a%204%20jogadores-c6a469?style=flat-square)
@@ -21,11 +20,12 @@ Um jogo de combate mágico em primeira pessoa, para até quatro jogadores, ambie
 
 ---
 
-> **Fundação Unity 6.3 LTS (em desenvolvimento):** integrada à `main` por solicitação explícita do colaborador, no diretório independente `unity/`. O jogo Godot e servidor originais permanecem preservados. Veja a [nova fundação em Unity](unity/README.md), a [comparação real das seis arenas](docs/unity/media/six-arena-current-comparison.webp), a [iluminação integrada — antes/depois](docs/unity/INTEGRATED_LIGHTING.md), a [Cidadela monumental e o cajado autoral](docs/unity/CITADEL_MONUMENTS.md), a [nova produção de relevo e minerais](docs/unity/CITADEL_RELIEF.md), a [produção de crostas, escarpas e magma do Vulcão](docs/unity/VOLCANIC_CRUST.md), a [Geleira Partida com relevo alpino real, neve e gelo](docs/unity/GLACIER_ALPINE.md), o [Templo Vulcânico monumental](docs/unity/VOLCANO_PRODUCTION.md), a [Floresta Arcana e seu caminho orgânico](docs/unity/FOREST_ORGANIC.md), as [Ruínas no Céu com mar de nuvens tridimensional](docs/unity/SKY_VOLUMETRIC.md), o [Santuário das Armadilhas](docs/unity/SANCTUARY_PRODUCTION.md) e a [nova cantaria e proteção visual da câmera](docs/unity/SANCTUARY_DEPTH.md), a [biblioteca CC0 adaptada](docs/unity/ENVIRONMENT_LIBRARY.md), o [familiar CC0 adaptado](docs/unity/FAMILIAR_PRODUCTION.md), o [Relicário do Guardião, movimento e HUD](docs/unity/FIRST_PERSON_PRODUCTION.md), os [24 feitiços e três rituais em execução](docs/unity/SPELL_VFX.md), a [produção de trajetórias e impactos nas superfícies reais](docs/unity/ELEMENTAL_SURFACES.md) e o [relatório de validação real](docs/unity/VALIDATION.md). As capturas e instruções abaixo referem-se ao jogo Godot.
+> **Cliente jogável:** Unity 6.3 LTS em `unity/`. Balanceamento e arenas em `data/`. Arte-fonte em `assets/`. Servidor Colyseus em `server/`.
+
 
 ### Fundação Unity — prévia no executável
 
-Modo de treino offline jogável, quatro familiares e seis arenas. A integração multiplayer do cliente Unity ainda está em desenvolvimento; o servidor Godot/Colyseus original continua disponível. As imagens seguintes são capturas da Unity, não concepts.
+Modo de treino offline jogável, quatro familiares e seis arenas. A integração multiplayer do cliente Unity ainda está em desenvolvimento. As imagens seguintes são capturas da Unity, não concepts.
 
 <table><tr><td width="50%"><img src="docs/unity/media/keeper-keeper-idle.webp" alt="Cidadela, cajado e HUD reais da Unity"></td><td width="50%"><img src="docs/unity/media/six-arena-current-comparison.webp" alt="Seis arenas reais da Unity"></td></tr></table>
 
@@ -43,7 +43,7 @@ Modo de treino offline jogável, quatro familiares e seis arenas. A integração
 </tr>
 </table>
 
-> Na Feira dos Relicários, até o cajado visita outra realidade: [veja as oito relíquias e os gestos de inspeção](docs/unity/FESTIVAL_V2.md). As capturas mostram o player Unity local; os modos online Godot permanecem no cliente original.
+> Na Feira dos Relicários, até o cajado visita outra realidade: [veja as oito relíquias e os gestos de inspeção](docs/unity/FESTIVAL_V2.md). 
 
 ## A batalha
 
@@ -136,144 +136,81 @@ O anfitrião pode selecionar qualquer arena no lobby. A arquitetura é parte do 
 
 ## Começar a jogar
 
+O cliente jogável é **Unity 6.3 LTS**. Veja o passo a passo completo em [`unity/README.md`](unity/README.md).
+
 ### Requisitos
 
-| Ferramenta | Versão utilizada |
+| Ferramenta | Uso |
 |---|---|
-| [Godot](https://godotengine.org/download/) | **4.7.2** (renderer Mobile; GDScript) |
-| [Node.js](https://nodejs.org/) e npm | **24** |
-| Git | Para obter o repositório |
+| [Unity Hub](https://unity.com/download) + **6000.3.30f1** | Cliente de treino |
+| [Node.js](https://nodejs.org/) 24 + npm | Servidor Colyseus (online / referência) |
+| Python 3.11+ · Blender 4.3+ | Pipelines de arte (opcional para só jogar) |
 
-O projeto inclui as bibliotecas do SDK Colyseus para Windows e Linux (x86-64). Não é necessário instalar Blender ou as ferramentas de geração artística para jogar.
-
-### 1. Preparar e iniciar o servidor
+### Treino offline (Unity)
 
 ```bash
 git clone https://github.com/InoueAkiraa/mage-brawl.git
 cd mage-brawl
-npm --prefix server ci
-npm --prefix server start
+python3 -m venv tools/unity_pipeline/.venv
+source tools/unity_pipeline/.venv/bin/activate   # Windows: tools\unity_pipeline\.venv\Scripts\Activate.ps1
+python -m pip install -r tools/unity_pipeline/requirements.txt
+python tools/unity_pipeline/pipeline.py bootstrap
 ```
 
-O servidor ficará disponível em **`ws://localhost:2567`**. Deixe esse terminal aberto.
+Abra `unity/` no Hub, a cena `Assets/BrawlArcano/Baked/Scenes/Training.unity`, e pressione Play. Controles: WASD, mouse, LMB conjurar, 1–8 / Q/E / roda selecionar, Espaço pular, Shift dash, **R** ritual (após 3 abates), Tab placar, G grimório, Esc soltar o mouse.
 
-### 2. Iniciar o cliente
-
-Em outro terminal, na raiz do repositório:
+### Servidor de referência
 
 ```bash
-godot --headless --path client --editor --import --quit
-godot --path client
+npm --prefix server ci
+npm --prefix server start   # ws://localhost:2567
 ```
 
-Alternativamente, importe `client/project.godot` no editor do Godot e pressione **F5**. No menu, preencha o nome, escolha o modo e seu grimório e entre na arena.
-
-### 3. Começar uma partida
-
-- O primeiro jogador da sala é o anfitrião.
-- Selecione uma arena e use **Completar com bots** para jogar sozinho ou preencher vagas.
-- Inicie a partida. Para testar vários jogadores na mesma máquina, abra mais instâncias do cliente.
-- Na rede local, os amigos usam `ws://IP_DO_ANFITRIÃO:2567` no campo Servidor. O anfitrião deve permitir a porta 2567 no firewall. Todos precisam usar versões compatíveis.
-
-<details>
-<summary><b>Atalhos Windows e exportação do jogo</b></summary>
-
-<br>
-
-Os scripts `start-server.bat`, `play.bat` e `export-exe.bat` também podem ser usados. No **Prompt de Comando**, defina `GODOT` para o executável instalado, pois os scripts têm um caminho local padrão:
-
-```bat
-set "GODOT=C:\Godot\Godot_v4.7.2-stable_win64.exe"
-start-server.bat
-```
-
-Em outro prompt com a mesma variável, execute `play.bat`. Para exportar, instale os templates Windows correspondentes ao Godot 4.7.2, aponte `GODOT` para o executável apropriado (preferencialmente console) e execute `export-exe.bat`.
-
-A exportação gera `build/BrawlArcano.zip`, com o jogo e a biblioteca Colyseus. Extraia a pasta inteira. Só quem hospeda a partida precisa executar o servidor.
-
-</details>
-
-### Controles
-
-| Controle | Ação |
-|---|---|
-| **WASD** | Mover |
-| **Mouse** | Olhar e mirar |
-| **Clique esquerdo / segurar** | Conjurar feitiço |
-| **1–8 · Q/E · roda do mouse** | Selecionar feitiço |
-| **Espaço** | Pular |
-| **Shift** | Dash |
-| **R** | Invocar Ritual de Ruptura quando carregado |
-| **Tab** | Placar |
-| **Esc** | Soltar o mouse; pressione novamente para sair da sala |
+O multiplayer Unity ainda está em integração; o room Colyseus permanece a autoridade de protocolo.
 
 ---
 
 ## Desenvolvimento
 
-### Arquitetura
-
 ```text
 mage-brawl/
-├── client/              # Godot, GDScript, shaders, arte e interface
-│   ├── data/            # Magias, rituais e arenas compartilhados com o servidor
-│   ├── scripts/         # Combate, rede, câmera, personagens e VFX
-│   ├── assets/          # Modelos, materiais, pinturas, fontes e áudio
-│   ├── arcano_menu/     # Identidade visual do menu
-│   └── tests/           # Regressões, multiplayer e cenas de revisão visual
-├── server/              # Colyseus 0.18, Node.js e TypeScript
-│   ├── src/             # Sala, schema, regras, colisões e simulação de bots
-│   └── test/            # Balanceamento, smoke test e rituais multiplayer
-├── tools/               # Pipeline artístico e estudo de balanceamento
-└── docs/                # Game design, direção de arte e guias
+├── unity/               # Cliente Unity 6.3 (treino jogável)
+├── data/                # Magias, rituais e arenas (canônico, compartilhado)
+├── assets/              # Modelos, texturas, pinturas, fontes e áudio-fonte
+├── server/              # Colyseus 0.18 — regras online de referência
+├── tools/               # unity_pipeline, art_pipeline, estudos
+└── docs/                # Design, arte, Unity e licenças
 ```
 
-O servidor é autoritativo para magias, mana, dano, status, estruturas, rituais, placar e bots. O cliente controla o seu movimento e renderiza o estado sincronizado. Os dois leem os mesmos arquivos JSON de combate e arenas.
-
-### Testes e validação
+### Testes
 
 ```bash
 npm --prefix server run typecheck
 npm --prefix server test
-
-# Regressões do cliente e validação dos assets; requer Godot no PATH.
-python3 -m pip install -r tools/art_pipeline/requirements.txt
 python3 tools/art_pipeline/pipeline.py validate
-python3 tools/art_pipeline/pipeline.py check-game
-
-# Estudo reproduzível de dano, mana e recargas.
 python3 tools/combat_study.py
+# Unity: ver unity/README.md (coretest, playmode, player, reviews)
 ```
-
-Os testes cobrem FFA, 2×2, destruição, seis arenas, interação elemental, muralha, câmera, ragdoll e rituais sincronizados. O balanceamento está em evolução e a validação com jogadores reais é uma próxima etapa importante.
 
 ### Documentação
 
 | Tema | Documento |
 |---|---|
-| Instruções avançadas, arquitetura e campos JSON | [Guia de desenvolvimento](docs/DEVELOPMENT_GUIDE.md) |
-| Balanceamento e contrajogo | [Combat Design](docs/COMBAT_DESIGN.md) |
-| Direção de arte e linguagem visual | [Art Bible](docs/ART_BIBLE.md) |
-| Arquitetura e magia reativa da Cidadela | [Arena viva](docs/ARENA_LIVE.md) |
-| Grimório e HUD | [Tela inicial](docs/GRIMOIRE_FRONTEND.md) · [HUD](docs/ARCANE_HUD.md) |
-| Personagem, câmera e reação física | [Familiar arcano](docs/FAMILIAR_CHARACTER.md) · [Movimento físico](docs/PHYSICAL_MOTION.md) |
-| Pinturas das magias | [Spell Art](docs/SPELL_ART.md) |
-| Geração de modelos, materiais, áudio e revisão | [Pipeline artístico](docs/ART_PIPELINE.md) |
-| Perfil da renderização | [Desempenho](docs/ART_PERFORMANCE.md) |
-| Origem e direitos dos recursos | [Créditos e licenças](docs/ASSET_LICENSES.md) |
-
-> **Estado do projeto:** protótipo multiplayer em evolução. O movimento ainda é controlado pelo cliente, não há lista pública de salas nem proteção antitrapaça de produção. O perfil de desempenho deve ser validado no hardware-alvo antes de uma distribuição pública.
+| Cliente Unity | [unity/README.md](unity/README.md) · [docs/unity/](docs/unity/) |
+| Balanceamento | [Combat Design](docs/COMBAT_DESIGN.md) |
+| Direção de arte | [Art Bible](docs/ART_BIBLE.md) |
+| Pipeline de assets | [ART_PIPELINE.md](docs/ART_PIPELINE.md) |
+| Licenças | [ASSET_LICENSES.md](docs/ASSET_LICENSES.md) |
 
 ## Créditos e licenças
 
-Projeto original de [InoueAkiraa](https://github.com/InoueAkiraa). A direção visual usa modelos, pinturas, shaders e sons específicos de Brawl Arcano, assim como a identidade fornecida pelo projeto.
+Projeto original de [InoueAkiraa](https://github.com/InoueAkiraa). A direção visual usa modelos, pinturas, shaders e sons específicos de Brawl Arcano.
 
 - Ícones de elementos: [Game-icons.net](https://game-icons.net/) (CC BY 3.0; autores como Lorc e Delapouite).
-- Efeitos adicionais: [Binbun3D](https://binbun3d.itch.io/elemental-magic-fx) (CC0). O pacote Obssidian é opcional e não está incluído na árvore atual; os efeitos nativos funcionam sem ele.
-- Tipografia: Marcellus e Alegreya Sans, SIL OFL 1.1, textos integrais em `client/assets/fonts/`.
-- Rede: [Colyseus](https://colyseus.io/) e SDK para Godot.
+- Tipografia: Marcellus e Alegreya Sans, SIL OFL 1.1, em `assets/fonts/`.
+- Rede: [Colyseus](https://colyseus.io/).
 
-Consulte [ASSET_LICENSES.md](docs/ASSET_LICENSES.md) antes de redistribuir o projeto. O repositório não possui uma licença geral declarada; o código e os diferentes assets conservam suas condições de uso.
+Consulte [ASSET_LICENSES.md](docs/ASSET_LICENSES.md) antes de redistribuir.
 
 <div align="center">
 

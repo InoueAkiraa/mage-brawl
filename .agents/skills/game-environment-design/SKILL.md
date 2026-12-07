@@ -1,6 +1,6 @@
 ---
 name: game-environment-design
-description: Elevar visual de uma arena existente mantendo fluxo de combate e narrativa ambiental.
+description: Elevar visual de uma arena existente mantendo fluxo de combate.
 ---
 
 # game-environment-design
@@ -9,16 +9,16 @@ description: Elevar visual de uma arena existente mantendo fluxo de combate e na
 Elevar visual de uma arena existente mantendo fluxo de combate e narrativa ambiental.
 
 ## Ferramentas e processo
-Leia client/data/arenas/<id>.json e Arena/Structure. Identifique ponto focal, bordas e cobertura existente. Substitua modelos sob _visual; monte backdrop sem física e localize decoração curta nas bases/rima. Mantenha theme separado. Use a Ilha como referência e valide ground/edge/wide.
+Leia `data/arenas/<id>.json` e builders Unity em `World/`. Substitua modelos sob nós visuais; backdrop sem física; theme separado por mapa. Valide ground/edge/wide no player.
 
 ## Padrões técnicos e artísticos / critérios de qualidade
-Não criar bloqueios não representados no servidor; preservar posição, tamanho, hp, fixed, spawns, hazards e moving floors. Cor/iluminação não deve ocultar perigo. Cada ambiente conta uma história própria.
+Não criar bloqueios ausentes no servidor; preservar posição, tamanho, hp, fixed, spawns, hazards e moving floors.
 
 ## Exemplo prático verificável
-`python3 tools/art_pipeline/pipeline.py review --arena island --view wide`; teste `res://tests/art_regression.tscn`.
+Captura wide/ground da arena + `python3 tools/art_pipeline/pipeline.py validate`.
 
 ## Saída e formatos
-GLBs modulares, shader/material, código visual em Arena e documentação de mood.
+GLB/FBX, materiais e documentação de mood.
 
 ## Integração
-modular-level-design, game-lighting, game-visual-review. Leia `docs/ART_BIBLE.md`, `docs/ART_PIPELINE.md` e `docs/ASSET_LICENSES.md` conforme a tarefa; execute a partir da raiz do projeto. Não instale serviços pagos.
+modular-level-design, game-lighting, game-visual-review. Sem serviços pagos.

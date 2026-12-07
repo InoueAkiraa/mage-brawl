@@ -7,7 +7,7 @@ from PIL import Image, ImageOps
 from hero_materials import fine_noise,cracks,luma
 ROOT=Path(__file__).resolve().parents[2]
 SOURCE=ROOT/"tools/unity_pipeline/third_party/extreme-biomes/Textures"
-AUTHORED_SKY=ROOT/"client/assets/art/citadel/textures/sky_citadel.png"
+AUTHORED_SKY=ROOT/"assets/art/citadel/textures/sky_citadel.png"
 N=1024
 CLIFF=ROOT/"tools/unity_pipeline/third_party/volcanic-cliff/coastal_cliff_01/textures"
 DEPS=("volcanic_paving_albedo","volcanic_paving_normal","volcanic_paving_occlusion","extreme_face_albedo","extreme_face_normal","extreme_crust_albedo","sky_extreme_volcano")

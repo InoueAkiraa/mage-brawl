@@ -39,7 +39,7 @@ def main():
    img=ImageEnhance.Color(img).enhance(sat);img=ImageEnhance.Contrast(img).enhance(.88);img=ImageEnhance.Brightness(img).enhance(bright)
    # Mineral palette, with underlying organic texture intact. Avoid photoreal black dirt.
    if asset=="medieval_wall_02":
-    base=ROOT/"client/assets/art/citadel/textures/sandstone_albedo.png"
+    base=ROOT/"assets/art/citadel/textures/sandstone_albedo.png"
     with Image.open(base) as b:img=Image.blend(b.convert("RGB").resize((size,size)),img,.32)
     dep={"source":str(base.relative_to(ROOT)),"sha256":sha(base)}
    else:dep=None

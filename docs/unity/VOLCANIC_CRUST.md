@@ -30,7 +30,7 @@ python tools/unity_pipeline/review_arenas.py --arena volcano --mode reference --
 python tools/unity_pipeline/review_volcanic_crust.py
 ```
 
-A regeneração localizada usa exatamente a mesma receita da preparação completa, verifica hashes dos insumos, valida os FBX, atualiza os catálogos e se recusa a mudar a lista de membros do grupo. Ela não instala nada nem escreve no projeto Godot.
+A regeneração localizada usa exatamente a mesma receita da preparação completa, verifica hashes dos insumos, valida os FBX, atualiza os catálogos e se recusa a mudar a lista de membros do grupo. Ela não instala nada nem escreve no projeto Unity.
 
 ## Evidência da produção
 

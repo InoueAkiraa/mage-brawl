@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import wave
 
-OUT=Path(__file__).resolve().parents[2]/'client/assets/art/citadel/audio'
+OUT=Path(__file__).resolve().parents[2]/'assets/art/citadel/audio'
 RATE=44100
 
 def noise(n,seed,low,high):

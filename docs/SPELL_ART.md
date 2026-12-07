@@ -1,5 +1,6 @@
 # Grimório Arcano — direção de arte das 24 magias
 
+
 ## Conceito
 Ilustrações de habilidade em fantasia arcana de alto acabamento, com pintura estilizada, luz volumétrica contida, pedra esculpida, bronze e santuários suspensos. A arte não é screenshot nem representa uma alteração de hitbox; é uma leitura visual do que o feitiço realmente faz. A série utiliza a paleta elemental já presente em `Data`, enquanto cenários e contrastes se mantêm coerentes com a Cidadela. Nenhuma arte contém texto, logotipo, moldura ou interface gravada — essas funções pertencem à camada UI.
 
@@ -19,7 +20,7 @@ Ilustrações de habilidade em fantasia arcana de alto acabamento, com pintura e
 ## Fonte e produção
 Quatro folhas-mestre PNG 1536×1024 (3 colunas × 2 linhas) em `tools/art_pipeline/source/spell_art/`: `fire_water`, `thunder_rock`, `ice_gravity`, `wind_light`. Cada linha contém uma família de três magias na ordem do grimório. Cada arte foi concebida de raiz para este projeto com geração de imagem dirigida, sem copiar assets de jogo. O fundo se repete como linguagem visual, não como uma cena contínua entre células. Os PNGs originais continuam intactos.
 
-`tools/art_pipeline/spell_art.py` faz apenas extração de célula e codificação de imagem RGB WebP qualidade 94 (512×512). As 24 imagens de runtime ocupam cerca de 1,82 MiB em disco. Godot importa mipmaps; as texturas são compartilhadas por ID pelo catálogo `SpellArt` e usadas tanto em grande como em pequeno, sem duplicar imagens de UI e sem tingir as pinturas.
+`tools/art_pipeline/spell_art.py` faz apenas extração de célula e codificação de imagem RGB WebP qualidade 94 (512×512). As 24 imagens de runtime ocupam cerca de 1,82 MiB em disco. Unity importa mipmaps; as texturas são compartilhadas por ID pelo catálogo `SpellArt` e usadas tanto em grande como em pequeno, sem duplicar imagens de UI e sem tingir as pinturas.
 
 ```sh
 python3 tools/art_pipeline/pipeline.py generate spells
@@ -36,10 +37,6 @@ python3 tools/art_pipeline/pipeline.py check-game
 ## Revisão
 Use a cena de revisão real para inspecionar variantes sem alterar o perfil do jogador:
 
-```sh
-godot --path client --rendering-method mobile --audio-driver Dummy --resolution 1600x900 res://tests/menu_review.tscn -- --state=normal --spell=gravity --output=art-review/spell-art/grimoire-gravity.png
-godot --path client --rendering-method mobile --audio-driver Dummy --resolution 1280x720 res://tests/menu_review.tscn -- --state=normal --spell=light_barrier --output=art-review/spell-art/grimoire-barrier.png
-```
 
 O catálogo de origem e a matriz de recortes podem ser conferidos em `docs/spell_art_manifest.json`. O aviso de limpeza de ObjectDB ao fechar a cena de revisão gráfica já existia antes desta entrega; o ambiente de nuvem faz renderização por CPU, não é referência de FPS do hardware final.
 

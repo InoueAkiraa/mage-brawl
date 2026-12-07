@@ -1,28 +1,33 @@
 server/node_modules/
-client/.godot/
-client/*.translation
-tools/triposr/.venv/
-tools/triposr/TripoSR/
-tools/triposr/output/
-tools/triposr/*.log
 *.tmp
 
-# Exported game (.exe, .zip): ship it as a GitHub Release, not in git
+# Exported game builds: ship as GitHub Release, not in git
 build/
-# Colyseus Linux debug library, 92 MB: only for the Godot editor on Linux
-client/addons/colyseus/bin/libcolyseus_godot.linux.x86_64.debug.so
-# Optional Obssidian package is licensed for use in exported games, not public source redistribution.
-client/addons/obssidian_free_vfx/
+
 # Generated tool work and Blender backups
 tools/art_pipeline/.venv/
 tools/art_pipeline/__pycache__/
 tools/art_pipeline/source/*.blend1
 art-review/
 
-# Unity migration: reproducible generated output, local .NET runner, logs.
+# Unity local/editor products
+unity/Library/
+unity/Temp/
+unity/Logs/
+unity/UserSettings/
+unity/obj/
+*.csproj
+*.sln
+*.userprefs
+
+# Unity pipeline caches
 tools/unity_pipeline/**/bin/
 tools/unity_pipeline/**/obj/
 tools/unity_pipeline/__pycache__/
 tools/unity_pipeline/.venv/
-
 tools/unity_pipeline/network/node_modules/
+
+tools/triposr/.venv/
+tools/triposr/TripoSR/
+tools/triposr/output/
+tools/triposr/*.log

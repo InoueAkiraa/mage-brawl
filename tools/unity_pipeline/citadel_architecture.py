@@ -1,6 +1,6 @@
 """Production modules authored from docs/reference/citadel-construction-sheet.png.
 Blender meshes with game-ready pivots, UVs, materials and four destructible groups.
-Only Unity derivatives; the original Godot assets are never overwritten.
+Only Unity derivatives; the original Unity assets are never overwritten.
 """
 import bpy,sys,json,math,random
 from pathlib import Path

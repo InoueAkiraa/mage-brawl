@@ -1,24 +1,24 @@
 ---
 name: modular-level-design
-description: Planejar novos kits reutilizáveis de paredes, colunas, arcos, pisos e composição de arenas.
+description: Montar arenas com módulos visuais sem alterar envelopes de colisão.
 ---
 
 # modular-level-design
 
 ## Quando usar
-Planejar novos kits reutilizáveis de paredes, colunas, arcos, pisos e composição de arenas.
+Decorar ou modularizar uma arena existente.
 
 ## Ferramentas e processo
-Blender models.py, JSON de arena e Godot. Catalogar módulo por kind, dimensões e pivô; combinar elementos com envelopes coerentes. Não editar layout do servidor quando objetivo for apenas arte. Para feature futura de layout, coordenar floors, structures e bot pathing, testar cliente/servidor juntos.
+`tools/art_pipeline/models.py`, JSON em `data/arenas/`, builders Unity em `World/`. Catalogar módulo por kind, dimensões e pivô. Não editar layout do servidor quando o objetivo for só arte.
 
 ## Padrões técnicos e artísticos / critérios de qualidade
-Metros, módulos encaixáveis e encaixes de piso/parede sem degraus invisíveis. Parede e coluna de cobertura continuam bloqueando na mesma caixa/cilindro. Uso repetido de materiais/mesh e UVs consistentes.
+Envelopes coerentes com o JSON; backdrop sem física falsa.
 
 ## Exemplo prático verificável
-Consultar `tools/art_pipeline/source/model_stats.json`, adicionar um módulo a models.py, validar e testar numa arena offline.
+Validar JSON + captura da arena no player Unity.
 
 ## Saída e formatos
-GLB com pivô e envelope, catálogo e, só se autorizado, atualização JSON compartilhada.
+GLB/FBX, prefabs e notas de mood.
 
 ## Integração
-game-environment-design, procedural-3d-modeling, game-multiplayer. Leia `docs/ART_BIBLE.md`, `docs/ART_PIPELINE.md` e `docs/ASSET_LICENSES.md` conforme a tarefa; execute a partir da raiz do projeto. Não instale serviços pagos.
+game-environment-design, game-performance. Sem serviços pagos.

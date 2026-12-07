@@ -1,10 +1,10 @@
-// Game data shared with the Godot client: both sides read the same JSON files in client/data.
+// Game data shared with the Unity client: both sides read the same JSON files in data/.
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const dataDir = resolve(here, "../../client/data");
+const dataDir = resolve(here, "../../data");
 
 export interface ZoneDef {
   radius: number; time: number; pull: number; dps: number;
@@ -65,7 +65,7 @@ export interface StructureDef {
   r?: number;       // cyl
   w?: number;       // box: width along local X
   d?: number;       // box: depth along local Z
-  ry?: number;      // box: rotation around Y (Godot convention)
+  ry?: number;      // box: rotation around Y (Unity convention)
   fixed?: boolean;  // indestructible (forest border trees, trap obelisks)
   spell?: string;   // obelisk: the spell its trap casts (colors the client model)
 }
@@ -128,7 +128,7 @@ export const ELEMENTS: string[] = [...new Set([...SPELLS.values()].map((s) => s.
 export const SPELLS_BY_ELEMENT: Map<string, SpellDef[]> = new Map(
   ELEMENTS.map((e) => [e, [...SPELLS.values()].filter((s) => s.element === e)]),
 );
-/** Every arena in client/data/arenas, by id, in menu order. */
+/** Every arena in data/arenas, by id, in menu order. */
 export const ARENAS: Map<string, ArenaDef> = new Map(
   readdirSync(resolve(dataDir, "arenas"))
     .filter((f) => f.endsWith(".json"))

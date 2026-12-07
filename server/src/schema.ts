@@ -73,7 +73,7 @@ export const BrawlState = schema({
   phase: t.string().default("lobby"),   // lobby | countdown | playing | ended
   mode: t.string().default("ffa"),      // ffa | 2v2
   host: t.string().default(""),
-  arena: t.string().default("island"),  // arena id (client/data/arenas/<id>.json), host picks in the lobby
+  arena: t.string().default("island"),  // arena id (data/arenas/<id>.json), host picks in the lobby
   clock: t.number().default(0),         // room time in seconds: moving floors follow it
   timeLeft: t.number().default(0),
   targetScore: t.uint8().default(10),

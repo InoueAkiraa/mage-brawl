@@ -6,7 +6,7 @@ from PIL import Image
 
 ROOT=Path(__file__).resolve().parents[2]
 SOURCE=ROOT/'tools/art_pipeline/source/hud_art/ornaments.png'
-OUT=ROOT/'client/assets/art/hud'
+OUT=ROOT/'assets/art/hud'
 MANIFEST=ROOT/'docs/hud_art_manifest.json'
 # Explicit boxes with clear alpha margins, chosen after visual review of the master.
 CROPS={
@@ -41,7 +41,7 @@ def validate(write=False):
             'sha256':digest(p),'source':SOURCE.relative_to(ROOT).as_posix(),'source_sha256':digest(SOURCE),
             'crop_xyxy':list(box),'origin':'Original painted HUD ornament, art-directed for Brawl Arcano','license':'LicenseRef-Original-Project'
         })
-    fonts=ROOT/'client/assets/fonts'
+    fonts=ROOT/'assets/fonts'
     font_records=[]
     for font,lic in [('Marcellus-Regular.ttf','Marcellus-OFL.txt'),('AlegreyaSans-Medium.ttf','AlegreyaSans-OFL.txt')]:
         p=fonts/font;license_file=fonts/lic

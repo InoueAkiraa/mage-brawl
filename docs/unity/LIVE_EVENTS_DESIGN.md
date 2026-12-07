@@ -1,10 +1,10 @@
 # Eventos ao vivo e catástrofes — direção de produção
 
-**Estado: 18/18 eventos implementados** no duelo local Unity — [Ruínas Celestes](LIVE_SKY_EVENTS.md), [Cidadela](LIVE_CITADEL_EVENTS.md) e [quatro outras arenas](WORLD_PHENOMENA.md). A segunda família de [relíquias impossíveis](FESTIVAL_V2.md) e a [produção das três ults](ULTIMATES_V2.md) ampliam as assinaturas. A arquitetura por ID, seed e tempo prepara a futura autoridade host, sem afirmar nova integração online nem modificar o protocolo Godot/servidor. O diagnóstico inicial abaixo foi preservado como histórico da direção de produção.
+**Estado: 18/18 eventos implementados** no duelo local Unity — [Ruínas Celestes](LIVE_SKY_EVENTS.md), [Cidadela](LIVE_CITADEL_EVENTS.md) e [quatro outras arenas](WORLD_PHENOMENA.md). A segunda família de [relíquias impossíveis](FESTIVAL_V2.md) e a [produção das três ults](ULTIMATES_V2.md) ampliam as assinaturas. A arquitetura por ID, seed e tempo prepara a futura autoridade host, sem afirmar nova integração online nem modificar o protocolo Unity/servidor. O diagnóstico inicial abaixo foi preservado como histórico da direção de produção.
 
 ## Diagnóstico original das ults e resposta de produção
 
-O grimório já oferece três catástrofes, desbloqueadas após três eliminações, uma por partida por mago. `RitualController.TryStart` gera círculos a partir de adversários, spawns e estruturas, valida piso, evita sobreposição e aplica 1,8 s de aviso. `Tick` ativa a atmosfera e, em tempos escalonados, chama `SpellCombat.RitualImpact`. O estado de combate é separado das partículas. O controlador é local à partida Unity; não há sincronização de eventos novos no servidor Godot.
+O grimório já oferece três catástrofes, desbloqueadas após três eliminações, uma por partida por mago. `RitualController.TryStart` gera círculos a partir de adversários, spawns e estruturas, valida piso, evita sobreposição e aplica 1,8 s de aviso. `Tick` ativa a atmosfera e, em tempos escalonados, chama `SpellCombat.RitualImpact`. O estado de combate é separado das partículas. O controlador é local à partida Unity; não há sincronização de eventos novos no servidor Unity.
 
 | Ult | Duração | Interação efetiva (preservada) | Problema antes do refinamento |
 |---|---:|---|---|

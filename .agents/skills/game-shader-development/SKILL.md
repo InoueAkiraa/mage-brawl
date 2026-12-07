@@ -1,24 +1,24 @@
 ---
 name: game-shader-development
-description: Criar ou ajustar shaders de piso, materiais, magia, decal ou céu na Godot.
+description: Criar ou ajustar shaders URP de piso, materiais, magia, decal ou céu na Unity.
 ---
 
 # game-shader-development
 
 ## Quando usar
-Criar ou ajustar shaders de piso, materiais, magia, decal ou céu na Godot.
+Criar ou ajustar shaders de piso, materiais, magia, decal ou céu na Unity.
 
 ## Ferramentas e processo
-Godot shader language e Mobile renderer. Examine client/shaders/arena_floor.gdshader e citadel_floor.gdshader, energy.gdshader e ring.gdshader; use uniforms, sampler hints corretos e local-space para pisos móveis. Preserve layer Vfx.FLOOR_LAYER. Compile rodando cena gráfica, não só import headless.
+Shaders HLSL/ShaderLab em `unity/Assets/BrawlArcano/Art/Shaders/` (e pastas VFX relacionadas). Preserve moods por arena; compile no Editor/player gráfico, não só headless. Materiais URP compartilhados sempre que possível.
 
 ## Padrões técnicos e artísticos / critérios de qualidade
-ALBEDO em espaço correto; normal/roughness como dados; valores limitados, sem branching caro ou técnicas exclusivas sem fallback. Borda, mira, glow e decalques legíveis. Preferir recursos compartilhados.
+Albedo no espaço correto; normal/roughness como dados; sem branching caro sem fallback. Borda, mira, glow e decalques legíveis.
 
 ## Exemplo prático verificável
-`python3 tools/art_pipeline/pipeline.py review --arena island --renderer mobile --view detail` e revisar warnings de shader.
+Captura via `python tools/unity_pipeline/pipeline.py player` / `review_*` após alterar o shader.
 
 ## Saída e formatos
-.gdshader/.uid, material, parâmetros e capturas.
+`.shader` / `.hlsl`, materiais, parâmetros e capturas.
 
 ## Integração
-game-texture-production, game-magic-vfx, game-performance. Leia `docs/ART_BIBLE.md`, `docs/ART_PIPELINE.md` e `docs/ASSET_LICENSES.md` conforme a tarefa; execute a partir da raiz do projeto. Não instale serviços pagos.
+game-texture-production, game-magic-vfx, game-performance. Leia `docs/ART_BIBLE.md`, `docs/ART_PIPELINE.md` e `docs/ASSET_LICENSES.md`. Sem serviços pagos.

@@ -10,7 +10,7 @@ from hero_materials import fine_noise
 from forest_material import pbr,load
 ROOT=Path(__file__).resolve().parents[2]
 LIB=ROOT/"tools/unity_pipeline/third_party/forest-surfaces"
-MOSS=ROOT/"client/assets/art/citadel/textures"
+MOSS=ROOT/"assets/art/citadel/textures"
 SOURCES={
  "forest_compacted_earth":("forest_ground_06",),
  "forest_rocky_track":("forest_ground_04",),

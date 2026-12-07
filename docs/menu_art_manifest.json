@@ -3,7 +3,7 @@
   "assets": [
     {
       "id": "open_grimoire",
-      "path": "client/assets/art/grimoire/open_grimoire.webp",
+      "path": "assets/art/grimoire/open_grimoire.webp",
       "dimensions": [
         1600,
         667
@@ -22,7 +22,7 @@
     },
     {
       "id": "gold_plate",
-      "path": "client/assets/art/grimoire/gold_plate.webp",
+      "path": "assets/art/grimoire/gold_plate.webp",
       "dimensions": [
         960,
         296

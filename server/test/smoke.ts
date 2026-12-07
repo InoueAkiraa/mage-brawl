@@ -24,7 +24,7 @@ await wait(200);
 if (room.state.host !== room.sessionId) fail("first client should be host");
 // Structures first, alone in the warm-up lobby (bots would break them first and knock us around).
 const me = room.state.players.get(room.sessionId);
-const arena = JSON.parse((await import("node:fs")).readFileSync(new URL("../../client/data/arenas/island.json", import.meta.url), "utf8"));
+const arena = JSON.parse((await import("node:fs")).readFileSync(new URL("../../data/arenas/island.json", import.meta.url), "utf8"));
 // Stand next to the nearest mana crystal and break it: its shockwave must throw us hard, no damage.
 const crystal = arena.structures
   .filter((s: any) => s.kind === "crystal")
@@ -131,7 +131,7 @@ await r2.leave();
 // Arenas: create on the volcano, stand in lava; switch to the trap sanctuary and wait for a trap shot;
 // switch to the sky ruins with bots and check nobody ends up in an impossible place.
 const readArena = (id: string) =>
-  JSON.parse(fs.readFileSync(new URL(`../../client/data/arenas/${id}.json`, import.meta.url), "utf8"));
+  JSON.parse(fs.readFileSync(new URL(`../../data/arenas/${id}.json`, import.meta.url), "utf8"));
 const r3: any = await client.joinOrCreate("brawl", { mode: "ffa", name: "Arenas", arena: "volcano" });
 const ev3: Record<string, any[]> = { trap: [], hit: [] };
 for (const t of ["cast_rejected","reaction","wall_placed","wall_break","cataclysm","cataclysm_impact"]) r3.onMessage(t,()=>{});

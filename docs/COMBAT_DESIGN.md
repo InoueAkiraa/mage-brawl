@@ -1,5 +1,6 @@
 # Brawl Arcano — estudo de combate e rituais
 
+
 ## Problema e proposta
 O jogo é um duelo FPS em arenas com ring-out, portanto HP não é o único recurso: posição, controle, cobertura, altura e mana importam. Uma magia de 5 de dano que tira alguém da ilha pode valer mais que uma de 25. A versão anterior deixava alternar recargas independentes sem recuperação global, todos os debuffs de lentidão usavam o mesmo multiplicador na prática, pellets somavam impulso, raios podiam atravessar a cobertura entre amostras e a atribuição da queimadura podia mudar por um ataque de outro jogador.
 
@@ -85,4 +86,4 @@ As variantes usam silhuetas próprias (meteorito rochoso com chamas, leque fino,
 
 - `npm --prefix server test`: regras determinísticas, smoke FFA/2v2, teste com 2 clientes Colyseus reais que constrói/bloqueia/destroi muro, conquista três ring-outs e ativa Ruptura Astral sincronizada.
 - `python3 tools/art_pipeline/pipeline.py check-game`: regressões existentes + teste de todos os três climas em todas as seis arenas, restauração de céu/luz, colisão, marcas, perfis de presets, counters e remoção de muros.
-- `client/tests/cataclysm_review.tscn` captura o renderer real usando os elementos que a produção renderiza a partir do estado (preview visual offline, não match manipulado).
+- capturas do player Unity (`tools/unity_pipeline`) captura o renderer real usando os elementos que a produção renderiza a partir do estado (preview visual offline, não match manipulado).

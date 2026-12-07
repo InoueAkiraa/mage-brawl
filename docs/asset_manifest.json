@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "asset_root": "client/assets/art/citadel",
+  "asset_root": "assets/art/citadel",
   "source": "tools/art_pipeline",
   "assets": [
     {

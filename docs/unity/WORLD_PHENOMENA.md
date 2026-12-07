@@ -1,6 +1,6 @@
 # Fenômenos do mundo — as quatro arenas restantes
 
-O mesmo diretor determinístico que controla os acontecimentos da Cidadela e Ruínas Celestes ganhou três assinaturas para cada uma das quatro outras arenas. A agenda é local e preparada para autoridade host por IDs/seed/tempo; não altera o protocolo Godot/servidor nem afirma multiplayer online implementado.
+O mesmo diretor determinístico que controla os acontecimentos da Cidadela e Ruínas Celestes ganhou três assinaturas para cada uma das quatro outras arenas. A agenda é local e preparada para autoridade host por IDs/seed/tempo; não altera o protocolo Unity/servidor nem afirma multiplayer online implementado.
 
 ## Geleira
 

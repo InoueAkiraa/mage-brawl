@@ -7,7 +7,7 @@ from PIL import Image,ImageDraw,ImageFilter,ImageEnhance
 import numpy as np
 ROOT=Path(__file__).resolve().parents[2]
 LIB=ROOT/"tools/unity_pipeline/third_party/environment-library/Textures"
-ORIG=ROOT/"client/assets/art/citadel/textures"
+ORIG=ROOT/"assets/art/citadel/textures"
 N=1024
 def load(p):return np.asarray(Image.open(p).convert("RGB").resize((N,N),Image.Resampling.LANCZOS),dtype=np.float32)
 def luma(x):return x[:,:,0]*.2126+x[:,:,1]*.7152+x[:,:,2]*.0722

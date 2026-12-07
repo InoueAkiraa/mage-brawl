@@ -58,4 +58,4 @@ A família clássica também foi recapturada em Alto na seed 400: 342.0 → 339.
 - [Geleira](media/live-glacier-comparison.webp) · [Vulcão](media/live-volcano-comparison.webp) · [Floresta](media/live-forest-comparison.webp) · [Santuário](media/live-traps-comparison.webp)
 - [Rituais](media/ritual-island-phases.webp) · [Famílias da Feira](media/festival-v2-comparison.webp)
 
-Os modos de captura usam o mesmo diretor/estado de combate, com relógio amostrado para repetir as fases e contrajogo verificável. A integração online Unity com o servidor Godot ainda não está implementada; as interfaces por ID/seed/tempo são preparação para autoridade de host. O teste artístico não significa identidade pixel a pixel com as concepts nem prova de FPS em GPU física.
+Os modos de captura usam o mesmo diretor/estado de combate, com relógio amostrado para repetir as fases e contrajogo verificável. A integração online Unity com o servidor Unity ainda não está implementada; as interfaces por ID/seed/tempo são preparação para autoridade de host. O teste artístico não significa identidade pixel a pixel com as concepts nem prova de FPS em GPU física.

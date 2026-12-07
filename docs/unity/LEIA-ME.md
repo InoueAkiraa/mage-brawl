@@ -1,5 +1,5 @@
 # Brawl Arcano — nova fundação Unity 6 LTS
-**O Godot permanece preservado.** A migração foi construída em branch própria e publicada na `main` com autorização explícita, no diretório separado `unity/`. O cliente e servidor Godot seguem independentes.
+O cliente jogável é Unity em `unity/`. O servidor Colyseus em `server/` é a autoridade online de referência. Dados canônicos em `data/`.
 
 ## O que foi implementado
 - Unity 6.3 LTS, URP, Input System, C#, ScriptableObjects, prefab/cena nativos via Editor Builder.
@@ -55,7 +55,7 @@
 - [Art Bible original](../ART_BIBLE.md)
 
 ## A partir de agora
-O fluxo padrão dos agentes é diagnosticar → editar fonte → gerar assets/cenas/prefabs → compilar/testar → capturar Unity → corrigir. Evitar edições manuais em Baked sem uma fonte reproduzível; usar Blender e CLI/MCP local. Não baixar modelos generativos ou recursos com licenças inadequadas; não ligar serviços pagos; não mexer na main Godot até a aprovação da equivalência.
+O fluxo padrão dos agentes é diagnosticar → editar fonte → gerar assets/cenas/prefabs → compilar/testar → capturar Unity → corrigir. Evitar edições manuais em Baked sem uma fonte reproduzível; usar Blender e CLI/MCP local. Não baixar modelos generativos ou recursos com licenças inadequadas; não ligar serviços pagos; não mexer na main Unity até a aprovação da equivalência.
 
 - [Nova cantaria do Santuário, escala da Cidadela e legibilidade dos impactos](SANCTUARY_DEPTH.md)
 

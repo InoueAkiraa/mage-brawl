@@ -33,7 +33,7 @@ def gallery(path, rows, w=540, h=304):
     cols = max(len(row) for row in rows)
     canvas = Image.new("RGB", (cols*(w+pad)+pad, len(rows)*(h+caption+pad)+pad), "#17121d")
     draw = ImageDraw.Draw(canvas)
-    font = ImageFont.truetype(str(ROOT / "client/assets/fonts/AlegreyaSans-Medium.ttf"), 18)
+    font = ImageFont.truetype(str(ROOT / "assets/fonts/AlegreyaSans-Medium.ttf"), 18)
     for i, row in enumerate(rows):
         for j, (title, src) in enumerate(row):
             x, y = pad+j*(w+pad), pad+i*(h+caption+pad)

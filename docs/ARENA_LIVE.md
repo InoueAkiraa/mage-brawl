@@ -1,5 +1,6 @@
 # Cidadela viva — arquitetura, interação e destruição
 
+
 ## Direção aprovada
 A [referência de Cidadela Arcana](reference/citadel-concept.png) permanece o norte: observatório de magos, pedra antiga quente, metais gravados, cristais, ruínas sobre nuvens. Após o pedido de uma arena que não parecesse apenas um bloco flutuante cheio de pilares, a Ilha foi remodelada como um **santuário construído**, com setores e história legíveis. O círculo de 34 m e o ring-out foram mantidos para preservar a identidade do combate; a silhueta da rocha e suas mísulas arquitetônicas recebem detalhes abaixo da superfície. Os demais cinco mapas conservam seus moods e layouts.
 
@@ -16,7 +17,7 @@ A [referência de Cidadela Arcana](reference/citadel-concept.png) permanece o no
 | Ruínas baixas | 4 | A outra lateral de cada recinto, irregular, com selos quebrados. |
 | Cristais de mana | 10 | Quatro novos focos no anel interior; os cristais reais usam o mecanismo existente de choque e reação em cadeia. |
 
-**37 construções com HP e colisão autoritativos**, definidos em `client/data/arenas/island.json` e lidos pelo cliente e servidor. As alterações de tipo, posição e tamanho foram solicitadas para esta versão; spawns, raio do piso, killY, regras de mana, magias, servidor e protocolo continuam os mesmos. O teste de planta verifica a área jogável, a separação de todas as envoltórias de colisão e espaço das quatro entradas. Não existem portas que parecem transitáveis mas bloqueiam o mago: nichos e arcos mostram relevos selados. Os espaços entre as construções e o acesso a cada recinto são abertos.
+**37 construções com HP e colisão autoritativos**, definidos em `data/arenas/island.json` e lidos pelo cliente e servidor. As alterações de tipo, posição e tamanho foram solicitadas para esta versão; spawns, raio do piso, killY, regras de mana, magias, servidor e protocolo continuam os mesmos. O teste de planta verifica a área jogável, a separação de todas as envoltórias de colisão e espaço das quatro entradas. Não existem portas que parecem transitáveis mas bloqueiam o mago: nichos e arcos mostram relevos selados. Os espaços entre as construções e o acesso a cada recinto são abertos.
 
 O chão tem passeios radiais e anéis de cantaria, fundações demarcadas para os quatro recintos e selos que conectam visualmente o observatório e os setores. A pintura original do lajeado permanece a cor. Cada pedra ganha um degrau de altura, a junta guarda areia, a quina lasca e a cavidade escurece o rebaixo; o caminho entre os spawns e a torre fica mais polido, e o musgo fica só nas frestas da rima e na sombra das estruturas. Fragmentos nas bases são lajes quebradas. Cipós pendem sob a borda, postes e cristais de mana marcam a queda do lado de fora do disco, e um fio de névoa dissolve abaixo do plano. Correntes só ligam ilhas distantes quando o segmento fica fora do raio jogável. Pólen, pétalas e panos param quando a opção de reduzir movimento está ligada. Nada disso tem colisão. Rochas e ilhas distantes continuam cenário, não plataformas.
 
@@ -32,19 +33,9 @@ Quando uma construção **realmente é atingida**, a superfície recebe um overl
 
 ## Verificação
 - `pipeline.py validate` valida o catálogo e o manifesto.
-- `pipeline.py check-game` inclui `arena_live_regression.tscn`, todas as seis arenas, rig, 24 feitiços e UI.
+- `pipeline.py check-game` inclui `arena_live_regression.unity`, todas as seis arenas, rig, 24 feitiços e UI.
 - `npm --prefix server test` exercita servidor real.
-- `arena_live_probe.tscn` conecta ao Colyseus, lança fogo real nas novas estruturas, confirma HP zero, collider desativado, marca/overlay por evento e restauração no começo do combate. O cristal também prova a reação em cadeia sobre as estruturas próximas (o HP da arcada s7 cai antes de ser alvo direto). O probe final destruiu ruína, cristal, arcada, santuário, parapeito e relicário e confirmou a restauração autoritativa. Não há mock de rede. A partida gráfica final com três bots registrou 77 impactos, 70 eventos de dano em estruturas, oito destruições e um abate durante o probe (valores variáveis a cada partida).
-- `arena_live_review.tscn` usa os mesmos modelos, câmera e rotinas de reação/destruição no Godot real para revisar cada tipo; `--state=gallery` captura as vistas principais, incluindo aproximações em primeira pessoa. A revisão usa renderer Mobile em Mesa/CPU (sem GPU dedicada); não promete FPS em hardware real. As capturas/logs ficam em `art-review/citadel-release/`, ignorado pelo Git. A galeria Mobile em 1280×720 registrou 6,39 FPS/273.371 primitivas/102 chamadas na vista ground e 5,43 FPS na vista referência, por software. O custo aumentou com arquitetura e efeitos em relação à etapa de sombras anterior; o kit estático continua dentro do orçamento e o perfil real de GPU deve ser medido antes de lançar.
+- `arena_live_probe.unity` conecta ao Colyseus, lança fogo real nas novas estruturas, confirma HP zero, collider desativado, marca/overlay por evento e restauração no começo do combate. O cristal também prova a reação em cadeia sobre as estruturas próximas (o HP da arcada s7 cai antes de ser alvo direto). O probe final destruiu ruína, cristal, arcada, santuário, parapeito e relicário e confirmou a restauração autoritativa. Não há mock de rede. A partida gráfica final com três bots registrou 77 impactos, 70 eventos de dano em estruturas, oito destruições e um abate durante o probe (valores variáveis a cada partida).
+- `arena_live_review.unity` usa os mesmos modelos, câmera e rotinas de reação/destruição no Unity real para revisar cada tipo; `--state=gallery` captura as vistas principais, incluindo aproximações em primeira pessoa. A revisão usa renderer Mobile em Mesa/CPU (sem GPU dedicada); não promete FPS em hardware real. As capturas/logs ficam em `art-review/citadel-release/`, ignorado pelo Git. A galeria Mobile em 1280×720 registrou 6,39 FPS/273.371 primitivas/102 chamadas na vista ground e 5,43 FPS na vista referência, por software. O custo aumentou com arquitetura e efeitos em relação à etapa de sombras anterior; o kit estático continua dentro do orçamento e o perfil real de GPU deve ser medido antes de lançar.
 
 Reproduzir:
-```sh
-python3 tools/art_pipeline/pipeline.py validate
-python3 tools/art_pipeline/pipeline.py check-game
-npm --prefix server test
-# Em outro terminal, com servidor presente:
-godot --headless --path client res://tests/arena_live_probe.tscn
-# Requer desktop gráfico:
-mkdir -p art-review/citadel-release
-godot --path client --rendering-method mobile --resolution 1280x720 res://tests/arena_live_review.tscn -- --state=gallery --dir=art-review/citadel-release
-```

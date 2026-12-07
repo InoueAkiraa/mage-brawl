@@ -7,7 +7,7 @@ from PIL import Image,ImageDraw
 from hero_materials import fine_noise,cracks,luma
 ROOT=Path(__file__).resolve().parents[2]
 ENV=ROOT/"tools/unity_pipeline/third_party/environment-library/Textures"
-ORIGINAL=ROOT/"client/assets/art/citadel/textures"
+ORIGINAL=ROOT/"assets/art/citadel/textures"
 BIOME=ROOT/"tools/unity_pipeline/third_party/biome-library/Textures"
 N=1024
 def load(p):return np.asarray(Image.open(p).convert("RGB").resize((N,N),Image.Resampling.LANCZOS),dtype=np.float32)

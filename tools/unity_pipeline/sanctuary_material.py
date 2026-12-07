@@ -8,7 +8,7 @@ from hero_materials import fine_noise,cracks,luma
 from citadel_surface_material import scan,write,grade
 ROOT=Path(__file__).resolve().parents[2]
 SRC=ROOT/"tools/unity_pipeline/third_party/extreme-biomes/Textures"
-CITADEL=ROOT/"client/assets/art/citadel/textures/sky_citadel.png"
+CITADEL=ROOT/"assets/art/citadel/textures/sky_citadel.png"
 N=1024
 def load(key):return np.asarray(Image.open(SRC/(key+".png")).convert("RGB").resize((N,N)),dtype=np.float32)
 def save(x,p):Image.fromarray(np.uint8(np.clip(x,0,255))).save(p,optimize=True)

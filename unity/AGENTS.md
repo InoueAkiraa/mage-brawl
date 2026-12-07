@@ -1,12 +1,13 @@
-# Unity migration — agent operating contract
+# Unity client — agent operating contract
 
-This project is separate from `../client` (Godot) and `../server` (reference/online authority).
-Read `../docs/unity/MIGRATION.md`, `AI_PIPELINE.md`, `VALIDATION.md`, and the original Art Bible + Asset Licenses before modifying visuals.
-- Canonical shared balance/layout: `../client/data`. Do not silently change damage, shape, radius, spawn, IDs, or protocol. Generate derived data.
-- `Core` must remain Unity-independent; run `coretest` and `syntax` after edits. For network changes regenerate schema and execute `networktest` plus server tests. Do not confuse transport smoke with online-client parity.
-- Assets: use original procedural source or audited permissive licenses. Preserve provenance; never include restricted Godot addons, account tokens, Unity license, Library, builds or generated caches. Review `asset_inventory.json`.
-- Build via `python tools/unity_pipeline/pipeline.py bootstrap`. Add source-defined custom tools or prefabs, not hand edits to ignored Baked output.
-- For visual work capture actual Unity desktop player, inspect images, fix and repeat. Blender thumbnails are asset-only checks, not game screenshots.
+This is the playable Brawl Arcano client. Online authority remains `../server` (Colyseus). Canonical shared balance and layout: `../data`. Authored source textures/models/fonts for pipelines: `../assets`.
+
+Read `../docs/unity/MIGRATION.md`, `AI_PIPELINE.md`, `VALIDATION.md`, plus the Art Bible and Asset Licenses before changing visuals.
+
+- Do not silently change damage, shape, radius, spawn, IDs or protocol. Generate derived data from `../data`.
+- `Core` must stay Unity-independent; run `coretest` and `syntax` after edits. For network changes regenerate schema and run `networktest` plus `npm --prefix server test`.
+- Assets: original procedural source or audited permissive licenses only. Preserve provenance. Never commit restricted packs, account tokens, Unity license, Library, builds or generated caches. Review `docs/unity/asset_inventory.json`.
+- Build with `python tools/unity_pipeline/pipeline.py bootstrap`. Prefer source-defined builders over hand-editing ignored Baked output.
+- For visual work capture the real Unity desktop player, inspect images, fix and repeat.
 - Keep the permanent pigment finish independent of quality presets, per-arena moods independent, and HUD legible.
-- No paid services, no unauthorized external cloud uploads. Keep any editor-agent MCP local and explicit. Prefer deterministic CLI to opaque agent services.
-- Work on the migration branch until parity and performance gates are approved; never overwrite the Godot main.
+- No paid services and no unauthorized external uploads. Prefer deterministic CLI tools.

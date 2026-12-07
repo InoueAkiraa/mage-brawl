@@ -11,7 +11,7 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from models import Mesh, PALETTE, make_materials, OUT, SRC, refined_staff
 
-# Colour is overridden by shared Godot materials at load time. Fabric uses existing PBR maps.
+# Colour is overridden by shared Unity materials at load time. Fabric uses existing PBR maps.
 PALETTE.update({
     'FamiliarSkin': ('507972', 0, .73),
     'FamiliarSkinLight': ('76968b', 0, .77),
@@ -23,7 +23,7 @@ PALETTE.update({
     'FamiliarIvory': ('c5c5a0', 0, .8),
 })
 
-# All bones share a consistent rest axis (+Z in Blender, +Y in Godot).
+# All bones share a consistent rest axis (+Z in Blender, +Y in Unity).
 # The pivot positions below are in actual metres, not scaled from a human reference.
 BONES = {
     'Root': ((0, 0, 0), None),

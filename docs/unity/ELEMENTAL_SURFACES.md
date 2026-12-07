@@ -1,6 +1,6 @@
 # Produção elemental — contato, trajetórias, pós-impacto
 
-Refinamento da apresentação de mundo sobre o sistema de 24 feitiços e os três rituais existentes. O objetivo não é uma cor diferente para o mesmo efeito: a trajetória, matéria, forma, movimento e resultado sobre o ambiente precisam ter identidade. Valores canônicos e protocolos continuam em `client/data`; a Unity não altera alcance, mana, cooldown, HP, formas de colisão ou os resultados de `CombatState` para obter um efeito visual.
+Refinamento da apresentação de mundo sobre o sistema de 24 feitiços e os três rituais existentes. O objetivo não é uma cor diferente para o mesmo efeito: a trajetória, matéria, forma, movimento e resultado sobre o ambiente precisam ter identidade. Valores canônicos e protocolos continuam em `data`; a Unity não altera alcance, mana, cooldown, HP, formas de colisão ou os resultados de `CombatState` para obter um efeito visual.
 
 ## Gramática visual
 

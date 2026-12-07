@@ -50,4 +50,4 @@ python tools/unity_pipeline/review_traps.py --glcore
 
 [Concept e captura real](media/sanctuary-production-comparison.webp) · [Modelos no Blender](media/sanctuary-production-assets.webp) · [Física e destruição](media/sanctuary-production-physics.webp) · [Avisos dos obeliscos](media/sanctuary-obelisk-warnings.webp) · [Impactos neutros](media/sanctuary-obelisk-impacts.webp) · [Relatório](media/sanctuary-obelisk-report.json).
 
-Não se trata de um aceite de fidelidade 100%. A preparação, combate e ambiente estão jogáveis no treino offline, com diferença visual e teste em GPU real ainda abertos. O Godot e servidor permanecem preservados.
+Não se trata de um aceite de fidelidade 100%. A preparação, combate e ambiente estão jogáveis no treino offline, com diferença visual e teste em GPU real ainda abertos. O Unity e servidor permanecem preservados.

@@ -1,10 +1,11 @@
+# Prop opcional via TripoSR. O cliente jogável é Unity — importe o GLB pelo unity_pipeline.
 # Image -> 3D prop for the arena, with TripoSR on the CPU.
 #
 #   .\make_prop.ps1 -Image ..\..\art\column.png -Name column          # replaces every column's look
 #   (structure kinds: tower, column, wall, statue, crystal)
 #   .\make_prop.ps1 -Image ..\..\art\crystal.png -Name crystal -Deco  # floating decoration
 #
-# Output: client/assets/props/<Name>.glb (or props/deco/). Open the Godot editor once so the GLB
+# Output: assets/props/<Name>.glb (or props/deco/). Open the Unity import once so the GLB
 # gets imported; the arena loads it on the next run. Mesh colors are per-vertex.
 # Best input: one object, centered, plain background, roughly front/three-quarter view.
 param(

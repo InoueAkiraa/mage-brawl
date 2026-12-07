@@ -1,5 +1,6 @@
 # Brawl Arcano — Art Bible v1: Cidadela Arcana
 
+
 ## Identidade
 Um duelo em primeira pessoa entre familiares arcanos num mundo de santuários flutuantes, civilizações antigas e fenômenos elementais. O tom é sério, misterioso e artesanal; humor pode vir das silhuetas e da ação, nunca de uma estética escolar infantil. Referência de gênero: fantasia estilizada com leitura de gameplay e expressividade; nenhum personagem, mapa, interface ou asset de um jogo de referência é reproduzido.
 
@@ -9,7 +10,7 @@ Um duelo em primeira pessoa entre familiares arcanos num mundo de santuários fl
 
 ## Linguagem de formas e proporção
 - Geometria primária robusta: octógonos, círculos celestes, pedras largas, bases e capitéis com diferentes massas, silhuetas legíveis contra o céu. Ornamentos em segundo plano: espirais de bronze, rosetas astrais, placas em relevo e incrustações de cristal.
-- Escala em metros, Godot Y+ para cima, Blender Z+ para cima. Pivô dos objetos está no centro da base; estruturas de jogo são ajustadas dentro do envelope da colisão original. Nenhuma soleira visual deve sugerir passagem se a colisão for sólida. Portas ornamentais são lacradas.
+- Escala em metros, Unity Y+ para cima, Blender Z+ para cima. Pivô dos objetos está no centro da base; estruturas de jogo são ajustadas dentro do envelope da colisão original. Nenhuma soleira visual deve sugerir passagem se a colisão for sólida. Portas ornamentais são lacradas.
 - Personagens jogáveis: **familiares arcanos**, pequenas criaturas minerais de silhueta expressiva e não humana, olhos âmbar, orelhas em forma de aleta, três dedos largos e polegar, túnica de tecido pesado, capuz assimétrico e manto rúnico. A cápsula permanece de 0,45 m de raio/1,8 m de altura; câmera a 1,62 m. Variações de equipe por contraste da roupa, sem confundir com a cor do feitiço. O cajado em primeira pessoa mantém o quadrante inferior direito. Os magos veteranos continuam como estátuas históricas e fallback visual.
 - Criaturas futuras, quando houver mecânica aprovada, devem ter uma silhueta única e materiais do mesmo universo. Não acrescentar criaturas ou sistemas de interação sem pedido. A Cidadela viva recebeu novos obstáculos/arquitetura destrutíveis por pedido explícito do usuário, sincronizados em sua definição de arena.
 
@@ -29,7 +30,7 @@ Um duelo em primeira pessoa entre familiares arcanos num mundo de santuários fl
 Use cantaria e ardósia em áreas grandes; metais e emissão em pequenas superfícies. Detalhe com variação de tom, chanfros, textura de granulação e veios suaves. Evitar preto absoluto, branco estourado, néon em toda a cena e texturas foto-realistas incompatíveis com o modelo.
 
 ## Atmosfera por arena
-A identidade de materiais e formas é compartilhada; **o mood não é global**. Cada mapa define sua própria luz, céu, neblina, ambiente sonoro e cor secundária. O sistema atual carrega `theme` por arena. `CitadelArt.apply_environment()` é o perfil visual da Ilha, não uma mudança de defaults para os outros mapas. O catálogo de estruturas tem modelos próprios para gelo, basalto, floresta e obeliscos.
+A identidade de materiais e formas é compartilhada; **o mood não é global**. Cada mapa define sua própria luz, céu, neblina, ambiente sonoro e cor secundária. O sistema atual carrega `theme` por arena. O perfil visual da Ilha (Cidadela) é exclusivo desse mapa; não é default global. O catálogo de estruturas tem modelos próprios para gelo, basalto, floresta e obeliscos.
 - Ilha Flutuante: hora dourada avançando para crepúsculo, pedra quente, sombras azuladas, céu amplo, luz recortando silhuetas. Marcadores e borda da arena sempre legíveis.
 - Geleira, Vulcão, Céu, Floresta e Santuário: modelos específicos já refinados, preservando perfis e leitura de perigo. Uma futura revisão completa dos respectivos pisos, atmosferas e decoração deve manter seus moods próprios.
 - Variações de dia/noite da mesma arena ficam para uma etapa posterior: trocar perfil sem mudar geometria, spawns ou física. Não implementar aleatoriedade de mood nesta versão.
@@ -38,7 +39,7 @@ A identidade de materiais e formas é compartilhada; **o mood não é global**. 
 A torre central é o marco de orientação. Estruturas existentes delimitam corredores, não devem ganhar volumes extras. O piso modular repete a textura contínua; anéis e selos gravados nas aproximações interna e externa são decoração, nunca novos gatilhos. Musgo e pequenos fragmentos instanciados nas bases/rima; ilhas e arcos distantes ficam fora da área jogável. Uma composição deve sobreviver a capturas de 1,62 m e vistas de longe.
 
 ## Texturas/material
-Tileability via ruído periódico e pinturas originais com correção de borda. Base color em sRGB; normal tangent-space +Y e roughness em dados lineares. Mapas 512² para superfícies comuns de props, 1024² para chão, panorama 2048×1024. Triplanar só se a UV não puder ser gerada. Evitar 4K e duplicar texturas por modelo; GLB usa nomes de materiais, e `CitadelArt` compartilha recursos de textura em runtime. Preservar arquivos fonte e permitir geração determinística.
+Tileability via ruído periódico e pinturas originais com correção de borda. Base color em sRGB; normal tangent-space +Y e roughness em dados lineares. Mapas 512² para superfícies comuns de props, 1024² para chão, panorama 2048×1024. Triplanar só se a UV não puder ser gerada. Evitar 4K e duplicar texturas por modelo; GLB/FBX usam nomes de materiais compartilhados em runtime na Unity. Preservar arquivos fonte e permitir geração determinística.
 
 ## Iluminação e VFX
 Renderer padrão Mobile com MSAA 2× e SMAA opcional (ligado por padrão). O acabamento permanente (não configurável) de pigmento/grão fixo e dither tonal suave é aplicado apenas ao cenário, por uma única camada antes do HUD/menu; não borra o texto nem uniformiza os moods dos mapas. Um sol direcional com sombras, preenchimento frio, luzes locais sem sombra limitadas aos objetos importantes. Glow de baixa intensidade, emissão distinguível, contraste da magia preservado. Não depender de GI ou fog volumétrico exclusivos de Forward+. Preparo–lançamento–impacto–dissipação para futuras magias; usar eventos reais e não mudar hitboxes/timings. Evitar efeitos que cubram a mira.
