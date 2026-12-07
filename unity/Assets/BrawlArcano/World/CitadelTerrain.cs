@@ -16,14 +16,15 @@ namespace BrawlArcano.World {
         const float Bed=-.13f;
         public static float Height(float x,float z){
             float r=Mathf.Sqrt(x*x+z*z);
-            float natural=.31f*Mathf.Sin(x*.18f+z*.12f)+.24f*Mathf.Cos(z*.27f-x*.07f)+
-                .19f*Mathf.Sin(x*.43f)*Mathf.Cos(z*.36f)+.75f*Mathf.Exp(-r*r/95f)+Mathf.SmoothStep(0,1,(r-5f)/24f)*(.41f*Mathf.Sin(x*.12f-z*.2f)+.35f*Mathf.Cos(z*.18f+x*.23f));
-            // Gentle raised shoulders for the four satellite sanctuary approaches.
-            // Smooth Gaussian rises preserve walkable slopes, rather than a flat disc.
+            float natural=.34f*Mathf.Sin(x*.18f+z*.12f)+.27f*Mathf.Cos(z*.27f-x*.07f)+
+                .22f*Mathf.Sin(x*.43f)*Mathf.Cos(z*.36f)+.14f*Mathf.Sin(x*.61f-z*.29f)+
+                .75f*Mathf.Exp(-r*r/95f)+Mathf.SmoothStep(0,1,(r-5f)/24f)*(.48f*Mathf.Sin(x*.12f-z*.2f)+.40f*Mathf.Cos(z*.18f+x*.23f));
+            // Raised shoulders for satellite approaches — offset so the disc does not read as four-fold symmetry.
             for(int i=0;i<4;i++){
-                float a=i*Mathf.PI*.5f+Mathf.PI*.25f;
-                float dx=x-Mathf.Cos(a)*22f,dz=z-Mathf.Sin(a)*22f;
-                natural+=.73f*Mathf.Exp(-(dx*dx+dz*dz)/30f);
+                float a=i*Mathf.PI*.5f+Mathf.PI*.25f+(i%2==0?.11f:-.08f);
+                float reach=20.5f+i*.9f;
+                float dx=x-Mathf.Cos(a)*reach,dz=z-Mathf.Sin(a)*reach;
+                natural+=(.62f+.08f*(i%3))*Mathf.Exp(-(dx*dx+dz*dz)/(26f+i*3f));
             }
             return Mathf.Lerp(CitadelTerrace.Base,natural,Mathf.SmoothStep(0,1,(r-6.25f)/2.5f));
         }
@@ -72,9 +73,14 @@ namespace BrawlArcano.World {
             return new Vector2(u*Cell+dx,v*Cell+dz);
         }
         static List<Vector2> ClipPolygon(List<Vector2> p,float radius){
+            // Ancient island silhouette: broad lobes and shallow bays instead of a
+            // near-perfect disc. Mean radius stays near the canonical value so
+            // combat range is preserved while the rim reads as weathered geology.
             for(int side=0;side<Sides&&p.Count>0;side++){
                 float a=(side+.5f)*Mathf.PI*2/Sides;var normal=new Vector2(Mathf.Cos(a),Mathf.Sin(a));
-                float limit=radius*Mathf.Cos(Mathf.PI/Sides)*(1-.018f*(1+Mathf.Sin(a*5+.2f))-.009f*(1+Mathf.Cos(a*9)));
+                float lobe=.048f*(1f+Mathf.Sin(a*3f+.55f))+.036f*(1f+Mathf.Cos(a*5f+1.1f))+.022f*(1f+Mathf.Sin(a*9f+.3f));
+                float bay=.018f*(1f+Mathf.Cos(a*7f+.8f));
+                float limit=radius*Mathf.Cos(Mathf.PI/Sides)*(1f-lobe+bay*.35f);
                 var next=new List<Vector2>();var prev=p[p.Count-1];float dp=Vector2.Dot(prev,normal)-limit;
                 foreach(var point in p){
                     float d=Vector2.Dot(point,normal)-limit;
@@ -683,21 +689,24 @@ namespace BrawlArcano.World {
                         // lower-ring samples on both sides of every sector edge.
                         // The cliff reads as a layered island mass, yet each
                         // damaged sector still removes its own entire volume.
+                        // Production sheet: flagstone lip → mortar → fractured stone → bedrock.
+                        // Stronger radial waves so the mass reads as eroded geology, not a lathed cylinder.
                         Vector2 Ring(Vector2 v,float scale,float wave){
                             float angle=Mathf.Atan2(v.y,v.x);
-                            return v*(scale+wave*Mathf.Sin(angle*11+.4f)*Mathf.Clamp01(v.magnitude/radius));
+                            float jag=wave*(Mathf.Sin(angle*7f+.4f)*.55f+Mathf.Sin(angle*13f+1.2f)*.45f);
+                            return v*(scale+jag*Mathf.Clamp01(v.magnitude/radius));
                         }
-                        float Depth(Vector2 v)=>-8.2f-6.6f*(1-Mathf.Clamp01(v.magnitude/radius))+.70f*Mathf.Sin(v.x*.20f+v.y*.17f);
-                        var a1=Ring(a,.987f,.006f);var b1=Ring(b,.987f,.006f);
-                        var a2=Ring(a,.947f,.017f);var b2=Ring(b,.947f,.017f);
-                        var a3=Ring(a,.788f,.032f);var b3=Ring(b,.788f,.032f);
-                        var a4=Ring(a,.49f,.054f);var b4=Ring(b,.49f,.054f);
+                        float Depth(Vector2 v)=>-8.4f-7.1f*(1-Mathf.Clamp01(v.magnitude/radius))+.95f*Mathf.Sin(v.x*.22f+v.y*.19f)+.55f*Mathf.Cos(v.x*.11f-v.y*.27f);
+                        var a1=Ring(a,.992f,.014f);var b1=Ring(b,.992f,.014f);
+                        var a2=Ring(a,.955f,.028f);var b2=Ring(b,.955f,.028f);
+                        var a3=Ring(a,.805f,.048f);var b3=Ring(b,.805f,.048f);
+                        var a4=Ring(a,.48f,.078f);var b4=Ring(b,.48f,.078f);
                         foreach(var m in stages){
-                            m.Quad(m.V(a,bed),m.V(b,bed),m.V(b1,-.72f),m.V(a1,-.72f),2);
-                            m.Quad(m.V(a1,-.72f),m.V(b1,-.72f),m.V(b2,-2.14f),m.V(a2,-2.14f),3);
-                            m.Quad(m.V(a2,-2.14f),m.V(b2,-2.14f),m.V(b3,-4.9f),m.V(a3,-4.9f),3);
-                            m.Quad(m.V(a3,-4.9f),m.V(b3,-4.9f),m.V(b4,Depth(b)),m.V(a4,Depth(a)),3);
-                            m.Tri(m.V(Ring(center,.49f,.054f),Depth(center)),m.V(a4,Depth(a)),m.V(b4,Depth(b)),3);
+                            m.Quad(m.V(a,bed),m.V(b,bed),m.V(b1,-.55f),m.V(a1,-.55f),2); // mortar / bedding
+                            m.Quad(m.V(a1,-.55f),m.V(b1,-.55f),m.V(b2,-1.85f),m.V(a2,-1.85f),3); // fractured stone
+                            m.Quad(m.V(a2,-1.85f),m.V(b2,-1.85f),m.V(b3,-4.6f),m.V(a3,-4.6f),3);
+                            m.Quad(m.V(a3,-4.6f),m.V(b3,-4.6f),m.V(b4,Depth(b)),m.V(a4,Depth(a)),3); // bedrock
+                            m.Tri(m.V(Ring(center,.48f,.078f),Depth(center)),m.V(a4,Depth(a)),m.V(b4,Depth(b)),3);
                         }
                         continue;
                     }

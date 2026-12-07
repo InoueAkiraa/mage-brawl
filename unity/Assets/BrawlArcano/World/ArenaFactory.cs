@@ -219,14 +219,21 @@ namespace BrawlArcano.World {
                 }
                 var cover=CreateStructure(placed,art,structuresRoot.transform,citadel:spec.id=="island",biome:spec.id);
                 if(spec.id=="island"&&s.kind!="crystal"){
+                    // Production sheet: masonry sits in mortar/rubble, not on bare flagstone.
                     var foot=Child("Embedded rubble and mortar foundation",cover.visual);
                     var w=s.shape=="cyl"?s.r*2:s.w;var d=s.shape=="cyl"?s.r*2:s.d;
-                    foot.transform.localPosition=Vector3.down*.13f;
-                    Fit(art,"rubble_cluster",foot.transform,new Vector3(w+.55f,.32f,d+.55f));
+                    foot.transform.localPosition=Vector3.down*.22f;
+                    Fit(art,"rubble_cluster",foot.transform,new Vector3(w+.85f,.42f,d+.85f));
+                    var sediment=Child("Sediment skirt",foot.transform);
+                    sediment.transform.localPosition=new Vector3(0,.08f,0);
+                    Fit(art,"rubble_cluster",sediment.transform,new Vector3(w+1.25f,.22f,d+1.25f));
                     if(s.kind!="tower"){
                         var moss=Child("Weathered moss at plinth",foot.transform);
-                        moss.transform.localPosition=new Vector3(w*.34f,.04f,d*.36f);
-                        Fit(art,"moss_cluster",moss.transform,new Vector3(.8f,.20f,.6f));
+                        moss.transform.localPosition=new Vector3(w*.34f,.1f,d*.36f);
+                        Fit(art,"moss_cluster",moss.transform,new Vector3(.95f,.26f,.72f));
+                        var moss2=Child("Weathered moss lee side",foot.transform);
+                        moss2.transform.localPosition=new Vector3(-w*.38f,.08f,-d*.32f);
+                        Fit(art,"moss_cluster",moss2.transform,new Vector3(.7f,.22f,.55f));
                     }
                     if(cover.ruin==null)cover.ruin=foot.transform;
                     else foot.transform.SetParent(cover.ruin,true);
@@ -246,14 +253,25 @@ namespace BrawlArcano.World {
                 var seal=Child("Arcane spawn seal",parent);seal.transform.localPosition=new Vector3(spawn.x,CitadelTerrain.Height(spawn.x,spawn.z)+.09f,spawn.z);
                 art.InstantiateModel("spawn_marker",seal.transform);
             }
-            for(int i=0;i<24;i++){
-                float a=i*Mathf.PI*2/24;
-                var p=Child("Rim marker "+i,parent);p.transform.localPosition=new Vector3(Mathf.Sin(a)*31.8f,CitadelTerrain.Height(Mathf.Sin(a)*31.8f,Mathf.Cos(a)*31.8f),Mathf.Cos(a)*31.8f);p.transform.localRotation=Quaternion.Euler(0,a*Mathf.Rad2Deg,0);
-                Fit(art,i%3==0?"rim_crystal":"rim_post",p.transform,new Vector3(.6f,i%3==0?1.35f:.85f,.6f));
+            // Irregular rim markers — broken posts and crystals following the
+            // lobed shoreline instead of a necklace of evenly spaced posts.
+            var rimRng=new System.Random(48217);
+            float RimRand(float a,float b)=>a+(b-a)*(float)rimRng.NextDouble();
+            float rimAngle=RimRand(0f,.2f);int rimCount=0;
+            while(rimAngle<Mathf.PI*2f-.05f&&rimCount<28){
+                float step=RimRand(.18f,.42f);
+                float a=rimAngle+step*.35f;rimAngle+=step;rimCount++;
+                if(rimRng.NextDouble()<.18)continue; // gaps where parapet collapsed
+                float rad=30.4f+RimRand(-1.6f,2.2f);
+                float x=Mathf.Sin(a)*rad,z=Mathf.Cos(a)*rad;
+                var p=Child("Rim marker "+rimCount,parent);
+                p.transform.localPosition=new Vector3(x,CitadelTerrain.Height(x,z),z);
+                p.transform.localRotation=Quaternion.Euler(0,a*Mathf.Rad2Deg+RimRand(-12,12),0);
+                bool crystal=rimCount%4==0;
+                float h=crystal?RimRand(1.05f,1.55f):RimRand(.45f,1.05f);
+                Fit(art,crystal?"rim_crystal":"rim_post",p.transform,new Vector3(.55f+RimRand(0f,.15f),h,.55f+RimRand(0f,.12f)));
                 foreach(var t in terrain)if(t.Contains(p.transform.position.x,p.transform.position.z)){p.transform.SetParent(t.surface.transform,true);break;}
-
             }
-
         }
     }
 }
