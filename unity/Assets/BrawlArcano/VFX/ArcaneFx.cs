@@ -523,20 +523,27 @@ namespace BrawlArcano.VFX {
                     offset=Vector3.ProjectOnPlane(offset,Vector3.up);
                 else if(style==BrawlArcano.World.MasonryBreakaway.Style.Gravity){offset*=.35f;offset.y=Mathf.Abs(offset.y)*.2f;}
                 else offset.y=Mathf.Abs(offset.y)*.2f;
-                g.transform.position=p+offset*Random.Range(.12f,.48f);
-                float s=style==BrawlArcano.World.MasonryBreakaway.Style.Gravity?Random.Range(.07f,.18f):Random.Range(.12f,.32f);
-                g.transform.localScale=new Vector3(s*Random.Range(.7f,1.35f),s*Random.Range(.55f,1.2f),s*Random.Range(.7f,1.35f));
+                g.transform.position=p+offset*Random.Range(.15f,.55f);
+                float s=style==BrawlArcano.World.MasonryBreakaway.Style.Gravity?Random.Range(.1f,.22f)
+                    :style==BrawlArcano.World.MasonryBreakaway.Style.Explode?Random.Range(.22f,.48f)
+                    :Random.Range(.16f,.38f);
+                g.transform.localScale=new Vector3(s*Random.Range(.7f,1.4f),s*Random.Range(.55f,1.25f),s*Random.Range(.7f,1.4f));
                 if(surface=="wood")g.transform.localScale=Vector3.Scale(g.transform.localScale,new Vector3(.44f,1.7f,.55f));
+                // Detach from the FX root so world scale is not crushed by parents.
+                g.transform.SetParent(null,true);
                 g.transform.rotation=Random.rotation;
-                foreach(var mr in g.GetComponentsInChildren<Renderer>())mr.shadowCastingMode=ShadowCastingMode.Off;
+                foreach(var mr in g.GetComponentsInChildren<Renderer>()){mr.enabled=true;mr.shadowCastingMode=ShadowCastingMode.Off;}
                 foreach(var c in g.GetComponentsInChildren<Collider>())c.enabled=false;
-                var body=g.AddComponent<Rigidbody>();body.mass=.16f+s*.4f;
+                var body=g.AddComponent<Rigidbody>();body.mass=.2f+s*.5f;
                 body.interpolation=RigidbodyInterpolation.Interpolate;
                 BrawlArcano.World.MasonryBreakaway.Drive(body,g.transform.position,p,blastDir,style);
-                debris.Add(g);Destroy(g,Random.Range(1.8f,3.0f));
+                debris.Add(g);Destroy(g,Random.Range(2.0f,3.5f));
             }
             var dust=surface=="ice"?new Color(.57f,.75f,.84f,.68f):surface=="wood"?new Color(.35f,.28f,.16f,.75f):new Color(.46f,.35f,.27f,.73f);
-            EmitBurst(art.Material("VolcanicSmoke"),p,dust,surface=="ice"?"ice":"rock",.72f,Mathf.Min(22,count+6),true);
+            int dustCount=style==BrawlArcano.World.MasonryBreakaway.Style.Explode?Mathf.Min(36,count+14):Mathf.Min(22,count+6);
+            EmitBurst(art.Material("VolcanicSmoke"),p,dust,surface=="ice"?"ice":"rock",style==BrawlArcano.World.MasonryBreakaway.Style.Explode?1.05f:.72f,dustCount,true);
+            if(style==BrawlArcano.World.MasonryBreakaway.Style.Explode)
+                EmitBurst(art.Material("VolcanicSmoke"),p,new Color(1f,.45f,.12f,.55f),"fire",.9f,Mathf.Min(18,count+4),true);
         }
         void Update()=>residue?.Tick(Time.deltaTime);
         public void ResetEffects(){

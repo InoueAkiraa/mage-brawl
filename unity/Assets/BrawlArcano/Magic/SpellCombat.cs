@@ -214,17 +214,24 @@ namespace BrawlArcano.Magic {
             if(normal.HasValue&&origin.HasValue)hitPoint=origin.Value;
             bool collapsed=st.ApplyHp(st.Hp-amount,now,s.Color,blast,s.spec.element,hitPoint);
             if(!collapsed&&origin.HasValue)MarkStructureContact(st,s,origin.Value,normal,amount);
-            if(collapsed||(st.HasStages||st.temporary)&&stage!=st.DamageStage){
-                var center=hitPoint;
-                if((center-st.transform.position).sqrMagnitude<.05f)
-                    center=st.transform.position+Vector3.up*st.spec.h*(collapsed?.24f:stage==0?.78f:.48f);
-                var material=st.temporary||st.spec.kind=="icepillar"?"ice":st.spec.kind=="tree"||st.spec.kind=="bigtree"?"wood":st.spec.kind=="basalt"?"basalt":"stone";
-                // Stage breakaway already owns the masonry shards; Fracture adds a light elemental dusting.
-                int chunks=collapsed?10:stage!=st.DamageStage?6:4;
-                if(s.spec.element=="gravity")chunks+=4;
-                else if(s.spec.element=="fire"||s.spec.element=="thunder")chunks+=3;
+            var center=hitPoint;
+            if((center-st.transform.position).sqrMagnitude<.05f)
+                center=st.transform.position+Vector3.up*st.spec.h*(collapsed?.24f:stage==0?.78f:.48f);
+            var material=st.temporary||st.spec.kind=="icepillar"?"ice":st.spec.kind=="tree"||st.spec.kind=="bigtree"?"wood":st.spec.kind=="basalt"?"basalt":"stone";
+            bool bandLost=stage!=st.DamageStage;
+            if(collapsed||((st.HasStages||st.temporary)&&bandLost)){
+                // Stage breakaway owns the large masonry clones; Fracture doubles the readable burst.
+                int chunks=collapsed?18:12;
+                if(s.spec.element=="gravity")chunks+=6;
+                else if(s.spec.element=="fire"||s.spec.element=="thunder")chunks+=8;
+                else if(s.spec.element=="wind")chunks+=4;
                 fx.Fracture(center,s.Color,chunks,material,s.spec.element,blast);
                 if(collapsed&&st.spec.kind=="crystal")Crystal(st,s,owner,now);
+            }else if(amount>0&&!st.spec.@fixed){
+                // Every damaging hit chips masonry so fire/etc. never feel like a material blink alone.
+                int chips=s.spec.element=="fire"||s.spec.element=="thunder"?9:s.spec.element=="gravity"?8:s.spec.element=="wind"?6:5;
+                MasonryBreakaway.ChipBurst(center,blast,s.Color,s.spec.element,MasonryBreakaway.LiveMeshes(st),chips);
+                fx.Fracture(center,s.Color,chips,material,s.spec.element,blast);
             }
         }
         void MarkStructureContact(StructureView st,SpellAsset spell,Vector3 origin,Vector3? normal,float amount){
