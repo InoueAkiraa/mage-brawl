@@ -48,7 +48,14 @@ def valid_sources():
         assert row['license']=='CC0-1.0'
         for f in row['files']:
             p=LIB/row['directory']/f['name']
-            assert p.stat().st_size==f['bytes'] and hashlib.sha256(p.read_bytes()).hexdigest()==f['sha256']
+            data=p.read_bytes()
+            digest=hashlib.sha256(data).hexdigest()
+            if digest!=f['sha256'] and b'\r\n' in data:
+                # Windows Git autocrlf can alter locked text sidecars (LICENSE).
+                fixed=data.replace(b'\r\n',b'\n')
+                if hashlib.sha256(fixed).hexdigest()==f['sha256'] and len(fixed)==f['bytes']:
+                    p.write_bytes(fixed);data=fixed;digest=f['sha256']
+            assert p.stat().st_size==f['bytes'] and digest==f['sha256'],(p,p.stat().st_size,f['bytes'],digest,f['sha256'])
 def vertex_weights(o,v):
     return {o.vertex_groups[g.group].name:g.weight for g in v.groups}
 def add_faces(o,face_info,position,weight_func):
@@ -273,4 +280,10 @@ def main(target,report):
     assert retained['wizardSourceTriangles']>2700 and retained['lizardSourceTriangles']>1500,retained
     report.write_text(json.dumps([{'output':out.name,**after,**retained,'roundtrip':'pass'}],indent=2)+'\n')
     print('ADAPTED FAMILIAR PASS',out,after['triangles'],len(after['bones']),flush=True)
-if __name__=='__main__':main(*sys.argv[sys.argv.index('--')+1:])
+if __name__=='__main__':
+    try:
+        main(*sys.argv[sys.argv.index('--')+1:])
+    except Exception:
+        import traceback
+        traceback.print_exc()
+        raise
