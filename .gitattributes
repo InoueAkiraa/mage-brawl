@@ -1,0 +1,19 @@
+# Locked third-party sources must keep exact bytes for SHA-256 checks on Windows.
+tools/unity_pipeline/third_party/** text eol=lf
+tools/unity_pipeline/third_party/**/*.gltf text eol=lf
+tools/unity_pipeline/third_party/**/*.bin binary
+tools/unity_pipeline/third_party/**/*.png binary
+tools/unity_pipeline/third_party/**/*.jpg binary
+tools/unity_pipeline/third_party/**/*.jpeg binary
+tools/unity_pipeline/third_party/**/*.exr binary
+tools/unity_pipeline/third_party/**/*.tif binary
+tools/unity_pipeline/third_party/**/*.tiff binary
+tools/unity_pipeline/third_party/**/*.wav binary
+tools/unity_pipeline/third_party/**/*.fbx binary
+tools/unity_pipeline/third_party/**/*.glb binary
+assets/**/*.glb binary
+assets/**/*.png binary
+assets/**/*.jpg binary
+assets/**/*.webp binary
+assets/**/*.wav binary
+assets/**/*.ttf binary
