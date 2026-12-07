@@ -207,12 +207,14 @@ namespace BrawlArcano.Magic {
             }
             if(st.temporary)amount*=s.spec.element=="fire"?1.8f:s.spec.element=="rock"?1.35f:s.spec.element=="ice"?.35f:1;
             int stage=st.DamageStage;
-            bool collapsed=st.ApplyHp(st.Hp-amount,now,s.Color);
+            Vector3 hint=normal??(origin.HasValue?(origin.Value-st.transform.position):Vector3.up);
+            bool collapsed=st.ApplyHp(st.Hp-amount,now,s.Color,hint);
             if(!collapsed&&origin.HasValue)MarkStructureContact(st,s,origin.Value,normal,amount);
             if(collapsed||(st.HasStages||st.temporary)&&stage!=st.DamageStage){
                 var center=st.transform.position+Vector3.up*st.spec.h*(collapsed?.24f:stage==0?.78f:.48f);
                 var material=st.temporary||st.spec.kind=="icepillar"?"ice":st.spec.kind=="tree"||st.spec.kind=="bigtree"?"wood":st.spec.kind=="basalt"?"basalt":"stone";
-                fx.Fracture(center,s.Color,collapsed?10:5,material);
+                // Concept sheets: irregular masonry/slab debris, denser on collapse and band loss.
+                fx.Fracture(center,s.Color,collapsed?16:stage!=st.DamageStage?11:7,material);
                 if(collapsed&&st.spec.kind=="crystal")Crystal(st,s,owner,now);
             }
         }
@@ -238,7 +240,9 @@ namespace BrawlArcano.Magic {
         public void DamageTerrain(TerrainTile tile,float amount,SpellAsset spell,ArcaneActor owner,float now,Vector3 point){
             if(!tile||!tile.Alive||tile.reinforced)return;
             if(!tile.Damage(amount,now))return;
-            fx.Fracture(point,spell.Color,tile.Alive?5:13,arena.Spec.id=="glacier"?"ice":arena.Spec.id=="volcano"?"basalt":"stone");
+            // Ground production sheet: chipped → crumbled slab → hole. Burst denser as the sector opens.
+            int chunks=tile.DamageStage==1?8:tile.DamageStage==2?12:18;
+            fx.Fracture(point,spell.Color,chunks,arena.Spec.id=="glacier"?"ice":arena.Spec.id=="volcano"?"basalt":"stone");
             if(!tile.Alive){
                 foreach(var cover in arena.Cover)
                     if(cover&&!cover.spec.@fixed&&tile.Contains(cover.spec.x,cover.spec.z))

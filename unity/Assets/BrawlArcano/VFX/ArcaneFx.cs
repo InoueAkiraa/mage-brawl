@@ -510,27 +510,33 @@ namespace BrawlArcano.VFX {
             count=BrawlArcano.Gameplay.GraphicsQuality.CosmeticCount(count,3);
             Play("fracture",p,.75f);
             debris.RemoveAll(x=>!x);
-            for(int i=0;i<count&&debris.Count<96;i++){
+            for(int i=0;i<count&&debris.Count<120;i++){
                 GameObject g;
                 if(surface=="ice")g=visuals.Solid(transform,"Fractured conjured ice",visuals.Meshes.Shard,Vector3.zero,Vector3.one,Quaternion.identity,"ConjuredIce");
                 else if(surface=="wood")g=visuals.Solid(transform,"Broken bark splinter",visuals.Meshes.Rock,Vector3.zero,Vector3.one,Quaternion.identity,"Bark");
                 else if(surface=="basalt")g=visuals.Solid(transform,"Basalt fragments",visuals.Meshes.Rock,Vector3.zero,Vector3.one,Quaternion.identity,"VolcanicRock");
                 else g=art.InstantiateModel("fracture_chunk",transform);
-                g.transform.position=p+Random.insideUnitSphere*.38f;g.transform.localScale=Vector3.one*Random.Range(.12f,.28f);
+                // Irregular scatter (concept: follow seams, avoid radial explosion grids).
+                Vector3 offset=Random.insideUnitSphere;offset.y=Mathf.Abs(offset.y)*.55f;
+                g.transform.position=p+offset*Random.Range(.22f,.72f);
+                float s=Random.Range(.14f,.42f);
+                g.transform.localScale=new Vector3(s*Random.Range(.7f,1.35f),s*Random.Range(.55f,1.2f),s*Random.Range(.7f,1.35f));
                 if(surface=="wood")g.transform.localScale=Vector3.Scale(g.transform.localScale,new Vector3(.44f,1.7f,.55f));
+                g.transform.rotation=Random.rotation;
                 foreach(var mr in g.GetComponentsInChildren<Renderer>())mr.shadowCastingMode=ShadowCastingMode.Off;
-                var body=g.AddComponent<Rigidbody>();body.mass=.35f;body.AddForce((Random.onUnitSphere+Vector3.up*.65f)*4,ForceMode.Impulse);
-                body.AddTorque(Random.onUnitSphere*2,ForceMode.Impulse);
+                var body=g.AddComponent<Rigidbody>();body.mass=.28f+s*.4f;
+                body.AddForce((offset.normalized+Vector3.up*Random.Range(.45f,1.05f))*Random.Range(3.4f,5.8f),ForceMode.Impulse);
+                body.AddTorque(Random.onUnitSphere*Random.Range(1.2f,3.2f),ForceMode.Impulse);
                 // Debris is cosmetic (no gameplay collision). Avoid becoming a spell obstacle.
                 foreach(var c in g.GetComponentsInChildren<Collider>())c.enabled=false;
-                debris.Add(g);Destroy(g,2.6f);
+                debris.Add(g);Destroy(g,Random.Range(2.4f,3.4f));
             }
             var dust=surface=="ice"?new Color(.57f,.75f,.84f,.68f):surface=="wood"?new Color(.35f,.28f,.16f,.75f):new Color(.46f,.35f,.27f,.73f);
-            EmitBurst(art.Material("VolcanicSmoke"),p,dust,surface=="ice"?"ice":"rock",.58f,Mathf.Min(16,count+4),true);
+            EmitBurst(art.Material("VolcanicSmoke"),p,dust,surface=="ice"?"ice":"rock",.72f,Mathf.Min(22,count+6),true);
         }
         void Update()=>residue?.Tick(Time.deltaTime);
         public void ResetEffects(){
-            ClearChaosAttacks();residue?.Clear();
+            ClearChaosAttacks();residue?.Clear();BrawlArcano.World.MasonryBreakaway.Purge();
             foreach(var g in retiredShots)if(g)Destroy(g);retiredShots.Clear();
             foreach(var p in pool)p.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
             foreach(var d in debris)if(d)Destroy(d);debris.Clear();

@@ -2,7 +2,8 @@ using BrawlArcano.Core;
 using UnityEngine;
 namespace BrawlArcano.World {
     /// <summary>Staged masonry presentation and collision; HP is owned by the active authority.
-    /// Crystals retain their special shatter mechanic. The ruin is cosmetic, not invisible cover.</summary>
+    /// Crystals retain their special shatter mechanic. The ruin is cosmetic, not invisible cover.
+    /// Stage losses detach visible FBX bands as concept-led breakaway debris before hiding them.</summary>
     public sealed class StructureView : MonoBehaviour {
         public StructureSpec spec;
         public Transform visual,top,middle,lower,ruin,instrument;
@@ -41,32 +42,59 @@ namespace BrawlArcano.World {
             if(collision is BoxCollider box){box.size=new Vector3(boxSize.x,boxSize.y*factor,boxSize.z);box.center=new Vector3(boxCenter.x,boxCenter.y*factor,boxCenter.z);}
             else {collision.transform.localScale=new Vector3(collisionScale.x,collisionScale.y*factor,collisionScale.z);collision.transform.localPosition=new Vector3(collisionPosition.x,collisionPosition.y*factor,collisionPosition.z);}
         }
-        public bool ApplyHp(float value,float now,Color hitColor)
+        /// <summary>Returns true when the structure collapsed this hit. Fires masonry breakaway for lost bands.</summary>
+        public bool ApplyHp(float value,float now,Color hitColor,Vector3 impactHint=default)
         {
             bool wasAlive=IsAlive;int previous=DamageStage;
             Hp=Mathf.Clamp(value,0,spec.hp);
             DamageStage=Hp<=0?3:Hp<spec.hp*.38f?2:Hp<spec.hp*.74f?1:0;
             if(wasAlive&&!IsAlive)DownAt=now;
-            if(previous!=DamageStage||wasAlive!=IsAlive){SurfaceRevision++;PresentStage();}
-            if(IsAlive&&renderers!=null&&hitColor.a>0){
-                flashUntil=Time.time+.15f;
+            if(previous!=DamageStage||wasAlive!=IsAlive){
+                SurfaceRevision++;
+                if(HasStages&&previous!=DamageStage){
+                    var hint=impactHint.sqrMagnitude>.01f?impactHint:(transform.right+transform.forward)*.5f;
+                    MasonryBreakaway.DetachLayers(transform,MasonryBreakaway.LostLayers(this,previous,DamageStage),hint,hitColor);
+                }
+                PresentStage();
+                renderers=visual?visual.GetComponentsInChildren<Renderer>(true):renderers;
+            }
+            if(renderers!=null&&hitColor.a>0){
+                flashUntil=Time.time+.18f;
+                float integrity=Mathf.Clamp01(Hp/Mathf.Max(.01f,spec.hp));
+                // Concept sheet: chip/crack readability before the next band falls.
+                float wear=1f-integrity;
                 foreach(var r in renderers){
+                    if(!r||!r.gameObject.activeInHierarchy)continue;
                     var mats=r.sharedMaterials;
                     for(int i=0;i<mats.Length;i++){
                         var mat=mats[i];if(!mat||!mat.HasProperty("_BaseColor"))continue;
                         r.GetPropertyBlock(block,i);
-                        block.SetColor("_BaseColor",Color.Lerp(mat.GetColor("_BaseColor"),hitColor,.4f));
-                        block.SetColor("_EmissionColor",hitColor*.5f);if(mat.HasProperty("_Integrity"))block.SetFloat("_Integrity",Hp/spec.hp);r.SetPropertyBlock(block,i);
+                        var baseCol=mat.GetColor("_BaseColor");
+                        var worn=Color.Lerp(baseCol,new Color(baseCol.r*.55f,baseCol.g*.52f,baseCol.b*.48f,baseCol.a),wear*.55f);
+                        block.SetColor("_BaseColor",Color.Lerp(worn,hitColor,.28f+wear*.12f));
+                        block.SetColor("_EmissionColor",hitColor*(.35f+wear*.25f));
+                        if(mat.HasProperty("_Integrity"))block.SetFloat("_Integrity",integrity);
+                        r.SetPropertyBlock(block,i);
                     }
                 }
             }
             return wasAlive&&!IsAlive;
         }
-        void Update(){if(flashUntil>0&&Time.time>=flashUntil){flashUntil=0;foreach(var r in renderers){
-            if(!r)continue;var mats=r.sharedMaterials;
+        void Update(){if(flashUntil>0&&Time.time>=flashUntil){flashUntil=0;float integrity=Mathf.Clamp01(Hp/Mathf.Max(.01f,spec.hp));
+            foreach(var r in renderers){
+            if(!r||!r.gameObject.activeInHierarchy)continue;var mats=r.sharedMaterials;
             for(int i=0;i<mats.Length;i++){
-                if(temporary&&mats[i]&&mats[i].HasProperty("_Integrity")){
-                    block.Clear();block.SetFloat("_Integrity",Hp/spec.hp);r.SetPropertyBlock(block,i);
+                var mat=mats[i];
+                if(!mat){r.SetPropertyBlock(null,i);continue;}
+                if(mat.HasProperty("_Integrity")||(!temporary&&HasStages&&integrity<1f&&mat.HasProperty("_BaseColor"))){
+                    block.Clear();
+                    if(mat.HasProperty("_Integrity"))block.SetFloat("_Integrity",integrity);
+                    if(!temporary&&HasStages&&integrity<1f&&mat.HasProperty("_BaseColor")){
+                        var baseCol=mat.GetColor("_BaseColor");
+                        float wear=1f-integrity;
+                        block.SetColor("_BaseColor",Color.Lerp(baseCol,new Color(baseCol.r*.55f,baseCol.g*.52f,baseCol.b*.48f,baseCol.a),wear*.45f));
+                    }
+                    r.SetPropertyBlock(block,i);
                 }else r.SetPropertyBlock(null,i);
             }
         }}}
