@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/media/cover.jpg" alt="Brawl Arcano — a Cidadela sob um eclipse astral" width="100%">
+<img src="docs/unity/media/citadel-hero-combat.webp" alt="Brawl Arcano — combate na Cidadela Arcana (captura Unity)" width="100%">
 
 # Brawl Arcano
 
@@ -54,13 +54,13 @@ Em Brawl Arcano, não basta acumular dano. Controle o espaço, combine elementos
 | **4 jogadores**<br>Todos contra todos ou duplas 2×2 | **24 feitiços**<br>Oito elementos e um grimório personalizável |
 | **6 arenas**<br>Geometria, clima e perigos próprios | **3 Rituais de Ruptura**<br>Catástrofes que transformam a partida |
 
-<img src="docs/media/gameplay.jpg" alt="Captura do combate em primeira pessoa com cajado, HUD e arena destrutível" width="100%">
+<img src="docs/unity/media/citadel-runtime-combat.webp" alt="Captura Unity do combate em primeira pessoa com cajado, HUD e arena destrutível" width="100%">
 
-*Captura do jogo em execução. Partidas multiplayer, bots para completar a sala, ragdoll físico, cajado em primeira pessoa e efeitos elementais próprios.*
+*Captura do executável Unity. Treino offline com bots, ragdoll físico, cajado em primeira pessoa e efeitos elementais próprios.*
 
 ## Grimório Arcano
 
-<img src="docs/media/grimoire.jpg" alt="Menu do grimório, mostrando as 24 magias, receitas prontas e o painel de detalhes" width="100%">
+<img src="docs/unity/media/grimoire-loadout-native.webp" alt="Grimório Unity com loadout de magias e painel de detalhes" width="100%">
 
 Escolha **um feitiço por elemento**, totalizando oito na sua barra de combate. O grimório explica o papel, o custo de mana, a recarga, o dano ou efeito e o contrajogo de cada opção. Se preferir entrar direto na batalha, escolha uma receita pronta:
 
@@ -86,7 +86,7 @@ Escolha **um feitiço por elemento**, totalizando oito na sua barra de combate. 
 | 🌪️ **Vento** | Arremesso, esquiva e resgate | Tornado · Rajada · Salto do Vento |
 | ☀️ **Luz** | Cura, proteção e alcance | Cura · Lança de Luz · Barreira |
 
-<img src="docs/media/spells.jpg" alt="Catálogo com as 24 pinturas originais dos feitiços" width="100%">
+<img src="docs/unity/media/spellbook-vfx.webp" alt="As 24 magias confirmadas no executável Unity" width="100%">
 
 </details>
 
@@ -98,7 +98,7 @@ O objetivo do balanceamento é que cada escolha tenha uma função e uma respost
 
 Três abates contra inimigos na mesma partida liberam o ritual escolhido. Pressione **R** para invocá-lo uma vez por jogador naquela partida. Os efeitos são anunciados antes de atingir o mapa: eles mudam o combate, mas não garantem uma vitória automática.
 
-<img src="docs/media/cataclysm.jpg" alt="Comparação da Cidadela normal, sob chuva de meteoros, eclipse astral e nevasca" width="100%">
+<img src="docs/unity/media/ritual-island-comparison.webp" alt="Comparação Unity da Cidadela sob chuva de meteoros, eclipse astral e nevasca" width="100%">
 
 | Ritual | O que acontece |
 |---|---|
@@ -106,7 +106,7 @@ Três abates contra inimigos na mesma partida liberam o ritual escolhido. Pressi
 | **Ruptura Astral** | Um eclipse violeta toma o céu; detritos flutuam, a gravidade de todos é reduzida e pulsos astrais lançam rivais. |
 | **Era do Silêncio** | Uma nevasca cobre o piso de gelo, reduz a aderência e cria regiões glaciais temporárias. |
 
-*Imagens capturadas na cena de revisão do renderer real. O clima retorna ao perfil original quando o ritual termina.*
+*Imagens capturadas no executável Unity. O clima retorna ao perfil original quando o ritual termina.*
 
 ## Arenas vivas
 
@@ -123,12 +123,34 @@ O anfitrião pode selecionar qualquer arena no lobby. A arquitetura é parte do 
 
 <table>
 <tr>
-<td width="50%"><img src="docs/media/ice-wall.jpg" alt="Muralha de gelo facetada sobre o piso da Cidadela" width="100%"></td>
-<td width="50%"><img src="docs/media/ragdoll.jpg" alt="Sequência da física de ragdoll e queda independente do cajado" width="100%"></td>
+<td width="50%"><img src="docs/unity/media/elemental-production-ice.webp" alt="Muralha e superfícies de gelo na Cidadela (Unity)" width="100%"></td>
+<td width="50%"><img src="docs/unity/media/familiar-ragdoll-sequence.webp" alt="Sequência da física de ragdoll e queda independente do cajado (Unity)" width="100%"></td>
 </tr>
 <tr>
-<td align="center"><sub>Muralha de gelo com colisão e vida reais.</sub></td>
+<td align="center"><sub>Gelo com colisão e vida reais no executável Unity.</sub></td>
 <td align="center"><sub>Ragdoll articulado: reações físicas e cajado independente.</sub></td>
+</tr>
+</table>
+
+### Destruição elemental
+
+A alvenaria quebrada responde ao elemento que a atingiu — cosmético, sem virar colisão de gameplay:
+
+| Elemento | Comportamento dos estilhaços |
+|---|---|
+| **Fogo / Trovão** | Explodem para fora, sobretudo no plano horizontal |
+| **Vento** | São arrastados para o lado, com impulso moderado |
+| **Gravidade** | São puxados para o núcleo e se partem em pedaços menores |
+| **Gelo / Água / Rocha** | Estilhaçam, lavagem lateral ou impacto seco, conforme o elemento |
+
+<table>
+<tr>
+<td width="50%"><img src="docs/unity/media/citadel-runtime-impact-fire.webp" alt="Impacto de fogo destruindo alvenaria na Cidadela" width="100%"></td>
+<td width="50%"><img src="docs/unity/media/citadel-runtime-impact-gravity.webp" alt="Impacto de gravidade esmagando alvenaria na Cidadela" width="100%"></td>
+</tr>
+<tr>
+<td align="center"><sub>Fogo: detonação radial da cobertura.</sub></td>
+<td align="center"><sub>Gravidade: esmagamento e fragmentos menores.</sub></td>
 </tr>
 </table>
 

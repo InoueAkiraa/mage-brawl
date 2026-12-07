@@ -208,13 +208,15 @@ namespace BrawlArcano.Magic {
             if(st.temporary)amount*=s.spec.element=="fire"?1.8f:s.spec.element=="rock"?1.35f:s.spec.element=="ice"?.35f:1;
             int stage=st.DamageStage;
             Vector3 hint=normal??(origin.HasValue?(origin.Value-st.transform.position):Vector3.up);
-            bool collapsed=st.ApplyHp(st.Hp-amount,now,s.Color,hint);
+            bool collapsed=st.ApplyHp(st.Hp-amount,now,s.Color,hint,s.spec.element);
             if(!collapsed&&origin.HasValue)MarkStructureContact(st,s,origin.Value,normal,amount);
             if(collapsed||(st.HasStages||st.temporary)&&stage!=st.DamageStage){
                 var center=st.transform.position+Vector3.up*st.spec.h*(collapsed?.24f:stage==0?.78f:.48f);
                 var material=st.temporary||st.spec.kind=="icepillar"?"ice":st.spec.kind=="tree"||st.spec.kind=="bigtree"?"wood":st.spec.kind=="basalt"?"basalt":"stone";
-                // Concept sheets: irregular masonry/slab debris, denser on collapse and band loss.
-                fx.Fracture(center,s.Color,collapsed?16:stage!=st.DamageStage?11:7,material);
+                int chunks=collapsed?16:stage!=st.DamageStage?11:7;
+                if(s.spec.element=="gravity")chunks+=6;
+                else if(s.spec.element=="fire"||s.spec.element=="thunder")chunks+=4;
+                fx.Fracture(center,s.Color,chunks,material,s.spec.element);
                 if(collapsed&&st.spec.kind=="crystal")Crystal(st,s,owner,now);
             }
         }
@@ -242,7 +244,9 @@ namespace BrawlArcano.Magic {
             if(!tile.Damage(amount,now))return;
             // Ground production sheet: chipped → crumbled slab → hole. Burst denser as the sector opens.
             int chunks=tile.DamageStage==1?8:tile.DamageStage==2?12:18;
-            fx.Fracture(point,spell.Color,chunks,arena.Spec.id=="glacier"?"ice":arena.Spec.id=="volcano"?"basalt":"stone");
+            if(spell.spec.element=="gravity")chunks+=5;
+            else if(spell.spec.element=="fire"||spell.spec.element=="thunder")chunks+=3;
+            fx.Fracture(point,spell.Color,chunks,arena.Spec.id=="glacier"?"ice":arena.Spec.id=="volcano"?"basalt":"stone",spell.spec.element);
             if(!tile.Alive){
                 foreach(var cover in arena.Cover)
                     if(cover&&!cover.spec.@fixed&&tile.Contains(cover.spec.x,cover.spec.z))

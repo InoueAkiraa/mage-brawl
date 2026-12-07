@@ -506,8 +506,9 @@ namespace BrawlArcano.VFX {
             foreach(var ps in g.GetComponentsInChildren<ParticleSystem>())ps.Stop(false,ParticleSystemStopBehavior.StopEmitting);
             retiredShots.Add(g);Destroy(g,.85f);
         }
-        public void Fracture(Vector3 p,Color color,int count=9,string surface="stone"){
+        public void Fracture(Vector3 p,Color color,int count=9,string surface="stone",string element=""){
             count=BrawlArcano.Gameplay.GraphicsQuality.CosmeticCount(count,3);
+            var style=BrawlArcano.World.MasonryBreakaway.StyleFor(element);
             Play("fracture",p,.75f);
             debris.RemoveAll(x=>!x);
             for(int i=0;i<count&&debris.Count<120;i++){
@@ -516,20 +517,28 @@ namespace BrawlArcano.VFX {
                 else if(surface=="wood")g=visuals.Solid(transform,"Broken bark splinter",visuals.Meshes.Rock,Vector3.zero,Vector3.one,Quaternion.identity,"Bark");
                 else if(surface=="basalt")g=visuals.Solid(transform,"Basalt fragments",visuals.Meshes.Rock,Vector3.zero,Vector3.one,Quaternion.identity,"VolcanicRock");
                 else g=art.InstantiateModel("fracture_chunk",transform);
-                // Irregular scatter (concept: follow seams, avoid radial explosion grids).
-                Vector3 offset=Random.insideUnitSphere;offset.y=Mathf.Abs(offset.y)*.55f;
-                g.transform.position=p+offset*Random.Range(.22f,.72f);
-                float s=Random.Range(.14f,.42f);
+                Vector3 offset=Random.insideUnitSphere;
+                offset.y=style==BrawlArcano.World.MasonryBreakaway.Style.Explode?Mathf.Abs(offset.y)*.25f:Mathf.Abs(offset.y)*.4f;
+                if(style==BrawlArcano.World.MasonryBreakaway.Style.Wind)offset=Vector3.ProjectOnPlane(offset+Random.onUnitSphere*.2f,Vector3.up);
+                if(style==BrawlArcano.World.MasonryBreakaway.Style.Gravity)offset*=.45f;
+                g.transform.position=p+offset*Random.Range(.18f,.62f);
+                float s=style==BrawlArcano.World.MasonryBreakaway.Style.Gravity?Random.Range(.08f,.22f):Random.Range(.14f,.38f);
                 g.transform.localScale=new Vector3(s*Random.Range(.7f,1.35f),s*Random.Range(.55f,1.2f),s*Random.Range(.7f,1.35f));
                 if(surface=="wood")g.transform.localScale=Vector3.Scale(g.transform.localScale,new Vector3(.44f,1.7f,.55f));
                 g.transform.rotation=Random.rotation;
                 foreach(var mr in g.GetComponentsInChildren<Renderer>())mr.shadowCastingMode=ShadowCastingMode.Off;
-                var body=g.AddComponent<Rigidbody>();body.mass=.28f+s*.4f;
-                body.AddForce((offset.normalized+Vector3.up*Random.Range(.45f,1.05f))*Random.Range(3.4f,5.8f),ForceMode.Impulse);
-                body.AddTorque(Random.onUnitSphere*Random.Range(1.2f,3.2f),ForceMode.Impulse);
-                // Debris is cosmetic (no gameplay collision). Avoid becoming a spell obstacle.
+                var body=g.AddComponent<Rigidbody>();body.mass=.22f+s*.45f;
+                Vector3 dir=offset.sqrMagnitude>.01f?offset.normalized:Random.onUnitSphere;
+                dir.y=style==BrawlArcano.World.MasonryBreakaway.Style.Wind?Mathf.Clamp(dir.y,.02f,.2f):style==BrawlArcano.World.MasonryBreakaway.Style.Explode?Mathf.Clamp(dir.y,.08f,.35f):style==BrawlArcano.World.MasonryBreakaway.Style.Gravity?-Mathf.Abs(dir.y)*.4f:Mathf.Clamp(dir.y,.1f,.45f);
+                float impulse=style==BrawlArcano.World.MasonryBreakaway.Style.Explode?Random.Range(4.2f,6.4f):style==BrawlArcano.World.MasonryBreakaway.Style.Wind?Random.Range(3.2f,4.8f):style==BrawlArcano.World.MasonryBreakaway.Style.Gravity?Random.Range(1.6f,2.8f):Random.Range(2.8f,4.6f);
+                if(style==BrawlArcano.World.MasonryBreakaway.Style.Gravity){
+                    body.AddForce((p-g.transform.position).normalized*impulse+Vector3.down*1.2f,ForceMode.Impulse);
+                    var pull=g.AddComponent<BrawlArcano.World.GravityDebrisPull>();
+                    pull.attractor=p;pull.duration=Random.Range(.3f,.55f);pull.strength=Random.Range(8f,13f);
+                }else body.AddForce(dir.normalized*impulse,ForceMode.Impulse);
+                body.AddTorque(Random.onUnitSphere*Random.Range(1.2f,3.4f),ForceMode.Impulse);
                 foreach(var c in g.GetComponentsInChildren<Collider>())c.enabled=false;
-                debris.Add(g);Destroy(g,Random.Range(2.4f,3.4f));
+                debris.Add(g);Destroy(g,Random.Range(2.2f,3.4f));
             }
             var dust=surface=="ice"?new Color(.57f,.75f,.84f,.68f):surface=="wood"?new Color(.35f,.28f,.16f,.75f):new Color(.46f,.35f,.27f,.73f);
             EmitBurst(art.Material("VolcanicSmoke"),p,dust,surface=="ice"?"ice":"rock",.72f,Mathf.Min(22,count+6),true);
