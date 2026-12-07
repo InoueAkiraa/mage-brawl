@@ -24,7 +24,18 @@ def ensure_lock_sha(path, expected, label="Source"):
     raise ValueError(f"{label} hash mismatch: {path}")
 def checkrun(args, **kw):
     print("+",subprocess.list2cmdline([str(x) for x in args]),flush=True)
-    subprocess.run([str(x) for x in args],check=True,**kw)
+    try:
+        subprocess.run([str(x) for x in args],check=True,**kw)
+    except subprocess.CalledProcessError:
+        out=kw.get("stdout")
+        log_path=None
+        if hasattr(out,"name"):log_path=Path(out.name)
+        elif isinstance(kw.get("stderr"),Path):log_path=kw["stderr"]
+        if log_path and log_path.is_file():
+            text=log_path.read_text(encoding="utf-8",errors="replace")
+            tail="\n".join(text.splitlines()[-80:])
+            print(f"--- log tail: {log_path} ---\n{tail}\n--- end log ---",flush=True)
+        raise
 def read(p):return json.loads(p.read_text(encoding="utf-8"))
 def write(p,d):
     p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
