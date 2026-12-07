@@ -661,8 +661,19 @@ namespace BrawlArcano.Gameplay {
                 var tile=s.Arena.terrain.Where(t=>!t.reinforced).OrderBy(t=>Vector2.Distance((t.min+t.max)*.5f,new Vector2(15,9))).First();
                 var center=(tile.min+tile.max)*.5f;var fire=s.catalog.Spell("fire");
                 s.Magic.DamageTerrain(tile,180,fire,s.Local,s.Clock,new Vector3(center.x,0,center.y));
-                var target=s.Arena.structures[0];s.Magic.DamageStructure(target,target.Hp*.65f,fire,s.Local,s.Clock);
-                s.cameraRig.transform.position=new Vector3(26,17,25);s.cameraRig.transform.LookAt(new Vector3(8,-.7f,5));
+                // Prefer a staged column near the observatory so fire demolition is readable on camera.
+                var target=s.Arena.structures.FirstOrDefault(st=>st.HasStages&&st.spec.kind=="column")??s.Arena.structures[0];
+                var hit=target.transform.position+Vector3.up*target.spec.h*.55f;
+                var origin=hit+Vector3.right*2.4f+Vector3.forward*1.2f;
+                int before=BrawlArcano.World.MasonryBreakaway.LiveCount;
+                s.Magic.DamageStructure(target,target.Hp*.75f,fire,s.Local,s.Clock,origin,Vector3.left);
+                // Let explode impulses advance before the screenshot.
+                for(int i=0;i<20;i++)yield return new WaitForFixedUpdate();
+                int after=BrawlArcano.World.MasonryBreakaway.LiveCount;
+                Debug.Log($"BRAWL DEBRIS before={before} after={after} stage={target.DamageStage} hp={target.Hp}");
+                if(after<=before){Debug.LogError("Destruction review spawned no masonry debris");Application.Quit(7);yield break;}
+                s.cameraRig.transform.position=hit+new Vector3(4.8f,2.6f,3.6f);
+                s.cameraRig.transform.LookAt(hit);
             }
             if(mode=="traps-break"){
                 var fire=s.catalog.Spell("fire");var pier=s.Arena.structures.Single(st=>st.spec.id=="traps_outer_r");

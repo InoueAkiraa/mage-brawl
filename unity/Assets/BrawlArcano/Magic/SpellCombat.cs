@@ -219,20 +219,18 @@ namespace BrawlArcano.Magic {
                 center=st.transform.position+Vector3.up*st.spec.h*(collapsed?.24f:stage==0?.78f:.48f);
             var material=st.temporary||st.spec.kind=="icepillar"?"ice":st.spec.kind=="tree"||st.spec.kind=="bigtree"?"wood":st.spec.kind=="basalt"?"basalt":"stone";
             bool bandLost=stage!=st.DamageStage;
-            if(collapsed||((st.HasStages||st.temporary)&&bandLost)){
-                // Stage breakaway owns the large masonry clones; Fracture doubles the readable burst.
-                int chunks=collapsed?18:12;
-                if(s.spec.element=="gravity")chunks+=6;
-                else if(s.spec.element=="fire"||s.spec.element=="thunder")chunks+=8;
-                else if(s.spec.element=="wind")chunks+=4;
-                fx.Fracture(center,s.Color,chunks,material,s.spec.element,blast);
-                if(collapsed&&st.spec.kind=="crystal")Crystal(st,s,owner,now);
-            }else if(amount>0&&!st.spec.@fixed){
-                // Every damaging hit chips masonry so fire/etc. never feel like a material blink alone.
-                int chips=s.spec.element=="fire"||s.spec.element=="thunder"?9:s.spec.element=="gravity"?8:s.spec.element=="wind"?6:5;
+            if(amount>0&&!st.spec.@fixed){
+                // Always chip on hit so demolition never reduces to a material blink.
+                int chips=s.spec.element=="fire"||s.spec.element=="thunder"?12:s.spec.element=="gravity"?10:s.spec.element=="wind"?8:6;
+                if(bandLost||collapsed)chips+=8;
                 MasonryBreakaway.ChipBurst(center,blast,s.Color,s.spec.element,MasonryBreakaway.LiveMeshes(st),chips);
-                fx.Fracture(center,s.Color,chips,material,s.spec.element,blast);
+                int chunks=collapsed?20:bandLost?14:chips;
+                if(s.spec.element=="fire"||s.spec.element=="thunder")chunks+=6;
+                fx.Fracture(center,s.Color,chunks,material,s.spec.element,blast);
+                if(s.spec.element=="fire"||s.spec.element=="thunder")
+                    fx.Impact(s,center,Mathf.Max(.8f,s.spec.radius),true,null,arena,now,blast);
             }
+            if(collapsed&&st.spec.kind=="crystal")Crystal(st,s,owner,now);
         }
         void MarkStructureContact(StructureView st,SpellAsset spell,Vector3 origin,Vector3? normal,float amount){
             // The event's virtual contacts use normal stage/HP destruction
