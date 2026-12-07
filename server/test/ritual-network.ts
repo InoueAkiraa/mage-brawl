@@ -9,7 +9,7 @@ const endpoint="ws://localhost:2598";
 const client=new Client(endpoint),client2=new Client(endpoint);
 const a:any=await client.joinOrCreate("brawl",{name:"Ritualista",mode:"ffa",ultimate:"astral_shift",loadout:["ice_freeze","fire","water"]});
 const b:any=await client2.joinById(a.roomId,{name:"Rival",mode:"ffa"});
-for(const room of [a,b])for(const kind of ["impact","hit","kill","knock","respawn","heal","struct_hit","struct_break","match_end","cast_rejected","reaction","wall_placed","wall_break","cataclysm","cataclysm_impact"])room.onMessage(kind,()=>{});
+for(const room of [a,b])for(const kind of ["impact","hit","kill","knock","respawn","heal","struct_hit","struct_break","match_end","cast_rejected","ritual_rejected","reaction","wall_placed","wall_break","cataclysm","cataclysm_impact"])room.onMessage(kind,()=>{});
 const until=async(fn:()=>boolean,msg:string,ms=4000)=>{
   const end=Date.now()+ms;
   while(Date.now()<end){if(fn())return;await delay(45);}

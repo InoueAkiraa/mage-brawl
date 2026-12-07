@@ -60,6 +60,7 @@ interface BotBrain {
   strafeTimer: number;
   castTimer: number;
   hopUntil: number;   // mid-jump to another floor: no steering until then
+  ultReadyAt: number; // room time when ultCharge first reached the threshold (0 = not ready)
 }
 
 export interface JoinOptions { name?: string; mode?: string; loadout?: unknown; arena?: string; ultimate?: unknown }
@@ -110,7 +111,9 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     },
     ultimate: (client: Client) => {
       const p = this.state.players.get(client.sessionId);
-      if (p) this.activateUltimate(client.sessionId, p);
+      if (!p) return;
+      const result = this.activateUltimate(client.sessionId, p);
+      if (result !== true) client.send("ritual_rejected", { reason: result });
     },
     select: (client: Client, m: { spell: string }) => {
       const p = this.state.players.get(client.sessionId);
@@ -220,7 +223,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     });
     if (bot) {
       this.bots.set(id, {
-        vx: 0, vy: 0, vz: 0, onGround: true, strafe: 1, strafeTimer: 0, castTimer: 1 + Math.random(), hopUntil: 0,
+        vx: 0, vy: 0, vz: 0, onGround: true, strafe: 1, strafeTimer: 0, castTimer: 1 + Math.random(), hopUntil: 0, ultReadyAt: 0,
       });
     }
     this.respawn(id, p);
@@ -793,11 +796,20 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     this.state.gravityMult=1;this.state.frictionMult=1;this.state.marks.clear();this.cataclysmTeam=0;
     for(const [id,z] of this.state.zones)if(z.kind==="ult_frost_age"){this.state.zones.delete(id);this.zoneTimers.delete(id);this.zoneTeams.delete(id);}
   }
-  private activateUltimate(id:string,p:PlayerT){
+  /** Returns true on success, or a stable reason code for the invoking client. */
+  private activateUltimate(id:string,p:PlayerT): true | "phase" | "dead" | "stun" | "used" | "charge" | "busy" | "time" | "unknown" {
     const st=this.state,def=ULTIMATES.get(p.ultimate);
-    if(!def || st.phase!=="playing" || !p.alive || p.stun>0 || p.ultUsed || p.ultCharge<COMBAT.ultimateKills || st.cataclysm || st.timeLeft<6)return false;
+    if(!def)return "unknown";
+    if(st.phase!=="playing")return "phase";
+    if(!p.alive)return "dead";
+    if(p.stun>0)return "stun";
+    if(p.ultUsed)return "used";
+    if(p.ultCharge<COMBAT.ultimateKills)return "charge";
+    if(st.cataclysm)return "busy";
+    if(st.timeLeft<6)return "time";
     st.cataclysm=def.id;st.cataclysmOwner=id;st.cataclysmStart=this.time+COMBAT.ultWarning;st.cataclysmEnd=st.cataclysmStart+def.duration;
     this.cataclysmTeam=p.team;p.ultUsed=true;p.ultCharge=0;
+    const brain=this.bots.get(id);if(brain)brain.ultReadyAt=0;
     this.broadcast("cataclysm",{id:def.id,by:id,name:p.name});
     // Marks are authoritative state (late patches/late clients see the same warning circles).
     let index=0;
@@ -1213,7 +1225,17 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     }
 
     // Casting: lead the target, prefer pushes near the edge, heal when hurt.
-    if(p.ultCharge>=COMBAT.ultimateKills && !p.ultUsed && !this.state.cataclysm && this.state.phase==="playing" && p.stun<=0) this.activateUltimate(id,p);
+    // Bots must not snatch the single ritual slot the instant they hit 3 kills —
+    // that made arena weather change while the human's R felt broken.
+    if(p.ultCharge>=COMBAT.ultimateKills && !p.ultUsed && !this.state.cataclysm && this.state.phase==="playing" && p.stun<=0){
+      if(b.ultReadyAt<=0)b.ultReadyAt=this.time;
+      // A living human with a ready ritual owns the single arena slot until they
+      // spend it, die with the charge, or leave. Instant bot ults made R feel broken.
+      const humanReady=[...this.state.players.values()].some((h)=>!h.bot && h.alive && !h.ultUsed && h.ultCharge>=COMBAT.ultimateKills);
+      if(!humanReady && this.time-b.ultReadyAt>=2.5 && Math.random()<dt*0.45)this.activateUltimate(id,p);
+    }else{
+      b.ultReadyAt=0;
+    }
     b.castTimer -= dt;
     if(!here && p.y>-7 && p.stun<=0 && this.meta.get(id)?.loadout.has("wind_leap")){
       if(this.cast(id,p,"wind_leap",home.cx,home.y,home.cz)) b.castTimer=0.65;

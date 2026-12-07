@@ -42,7 +42,13 @@ namespace BrawlArcano.UI {
         bool shownChaosActive,shownChaosStun;
         string shownChaosEquipment;
         int shownChaosAttackTime=int.MinValue,shownChaosCharge=int.MinValue;
+        string flashNotice;float flashUntil;
         public bool Paused=>pause&&pause.gameObject.activeSelf;
+        public void Notify(string message){
+            if(string.IsNullOrEmpty(message))return;
+            flashNotice=message;flashUntil=Time.unscaledTime+2.6f;
+            if(ritualText){ritualText.text=message;ritualText.color=gold;}
+        }
         public void Initialize(TrainingSession s,GameCatalog d,ArtCatalog a){
             session=s;data=d;art=a;
             plainSprite=Sprite.Create(Texture2D.whiteTexture,new Rect(0,0,Texture2D.whiteTexture.width,Texture2D.whiteTexture.height),new Vector2(.5f,.5f));
@@ -344,11 +350,16 @@ namespace BrawlArcano.UI {
             string activeRitual=session.ActiveRitual;bool ready=st.RitualCharge>=data.combat.ultimateKills&&!st.RitualUsed;
             string ritualId=!string.IsNullOrEmpty(activeRitual)?activeRitual:a.RitualId;
             var ritualSpec=data.Ritual(ritualId);
-            ritualText.text=!string.IsNullOrEmpty(activeRitual)?ritualSpec.name:
-                st.RitualUsed?"RITUAL ESGOTADO":ready?"R  ·  RITUAL PRONTO":ritualSpec.name;
             Color ritualColor=ColorUtility.TryParseHtmlString(ritualSpec.color,out var rc)?rc:gold;
             for(int i=0;i<ritualMarks.Length;i++)ritualMarks[i].State(1,1,ritualColor,!st.RitualUsed&&i<st.RitualCharge||!string.IsNullOrEmpty(activeRitual));
-            ritualText.color=ready?Color.Lerp(ritualColor,Color.white,.35f):paper;
+            if(!string.IsNullOrEmpty(flashNotice)&&Time.unscaledTime<flashUntil){
+                ritualText.text=flashNotice;ritualText.color=gold;
+            }else{
+                flashNotice=null;
+                ritualText.text=!string.IsNullOrEmpty(activeRitual)?ritualSpec.name:
+                    st.RitualUsed?"RITUAL ESGOTADO":ready?"R  ·  RITUAL PRONTO":ritualSpec.name;
+                ritualText.color=ready?Color.Lerp(ritualColor,Color.white,.35f):paper;
+            }
             bool statusDirty=false;
             void Check(int index,float value){
                 int ticks=value<=.05f?-1:Mathf.RoundToInt(value*10);

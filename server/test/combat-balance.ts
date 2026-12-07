@@ -77,9 +77,9 @@ for(const ult of ULTIMATES.values()){
   resetB();b.x=18;b.z=-9;b.y=0;
   c.x=18;c.z=-9;c.y=0;c.team=a.team;c.hp=100;c.alive=true;
   room.time+=20;room.state.timeLeft=180;
-  assert(room.activateUltimate("a",a),ult.id);
+  assert.equal(room.activateUltimate("a",a),true,ult.id);
   assert.equal(a.ultUsed,true);assert.equal(a.ultCharge,0);
-  assert.equal(room.activateUltimate("a",a),false);
+  assert.equal(room.activateUltimate("a",a),"used");
   assert(room.state.marks.size>0);
   const first=[...room.state.marks.values()][0];b.x=first.x;b.y=first.y;b.z=first.z;c.x=b.x;c.y=b.y;c.z=b.z;
   room.updateCataclysm();assert.equal(b.hp,100,"warning cannot hurt");
@@ -92,7 +92,19 @@ for(const ult of ULTIMATES.values()){
   room.time=room.state.cataclysmEnd+.1;room.updateCataclysm();
   assert.equal(room.state.cataclysm,"");assert.equal(room.state.marks.size,0);
   assert.equal(room.state.gravityMult,1);assert.equal(room.state.frictionMult,1);
-  assert.equal(room.activateUltimate("a",a),false);
+  assert.equal(room.activateUltimate("a",a),"used");
 }
-console.log("COMBAT BALANCE PASS — reactions, cooldown, actual cover, charge, all 3 cataclysms, team protection and resets");
+// Charged human keeps the ritual slot: bots must not fire while that charge is ready.
+room.state.phase="playing";room.state.timeLeft=180;room.clearCataclysm();
+a.ultUsed=false;a.ultCharge=COMBAT.ultimateKills;a.alive=true;a.stun=0;a.bot=false;
+b.bot=true;c.bot=true; // a remains the only human seat in this fixture
+room.bots.set("b",{vx:0,vy:0,vz:0,onGround:true,strafe:1,strafeTimer:0,castTimer:1,hopUntil:0,ultReadyAt:room.time-10});
+const brain=room.bots.get("b");
+b.ultCharge=COMBAT.ultimateKills;b.ultUsed=false;b.alive=true;b.stun=0;
+for(let i=0;i<20;i++)room.updateBot("b",b,brain,1);
+assert.equal(room.state.cataclysm,"","bot must yield while a charged human can still press R");
+a.ultCharge=0;
+for(let i=0;i<80 && !room.state.cataclysm;i++)room.updateBot("b",b,brain,1);
+assert.equal(room.state.cataclysm,b.ultimate,"bot may invoke after the human no longer holds a ready charge");
+console.log("COMBAT BALANCE PASS — reactions, cooldown, actual cover, charge, all 3 cataclysms, team protection, bot yield and resets");
 process.exit(0);

@@ -24,6 +24,7 @@ namespace BrawlArcano.Gameplay {
         [SerializeField] public GraphicsQuality graphics;
         readonly List<ArcaneActor> actors=new List<ArcaneActor>();
         readonly float[] nextBotCast=new float[4];
+        readonly float[] botUltReadyAt=new float[4];
         readonly RaycastHit[] aimHits=new RaycastHit[64];
         ArcaneInput input;ArenaRuntime arena;ArcaneActor local;SpellCombat magic;RitualController ritual;MapMechanics mapMechanics;LiveEventDirector liveEvents;ChaosCombat chaosCombat;ChaosWorldRules chaosWorldRules;
         float clock,remaining;int selected;bool jumpQueued,dashQueued,ritualQueued,castHeld;
@@ -175,7 +176,7 @@ namespace BrawlArcano.Gameplay {
                         var mats=r.sharedMaterials;for(int m=0;m<mats.Length;m++)if(mats[m]&&mats[m].name.Contains("Team")){block.SetColor("_BaseColor",tint);r.SetPropertyBlock(block,m);}
                     }
                 }
-                actors.Add(a);nextBotCast[i]=1+i*.3f;
+                actors.Add(a);nextBotCast[i]=1+i*.3f;botUltReadyAt[i]=0;
             }
             local=actors[0];stepDistance=0;localWasGrounded=false;cameraRig.Initialize(local,art);
             magic=new SpellCombat(catalog,art,arena,effects,actors);ritual=new RitualController(arena,effects,magic,catalog,atmosphere,actors);mapMechanics=new MapMechanics(arena,catalog,magic,effects,actors);
@@ -268,7 +269,7 @@ namespace BrawlArcano.Gameplay {
                     }else stepDistance=0;
                     if(!hud.Paused&&Cursor.lockState==CursorLockMode.Locked){
                         if(castHeld){if(ChaosActive)chaosCombat.TryAttack(a,LiveEvent,Aim(),clock);else magic.TryCast(a,SelectedSpell,Aim(),clock);}
-                        if(ritualQueued)ritual.TryStart(a,clock,remaining);
+                        if(ritualQueued)TryLocalRitual(a);
                     }
                 }else if(!ReviewControlled)Bot(a,dt,gravity,friction);
                 if(a.transform.position.y<arena.Spec.killY)a.State.Eliminate();
@@ -317,7 +318,7 @@ namespace BrawlArcano.Gameplay {
                 // Bots conserve the temporary optical charge until the
                 // fictional ability can actually contact the arena target.
                 if(Vector3.Distance(a.Center,rival.Center)<=reach)chaosCombat.TryAttack(a,LiveEvent,rival.Center,clock);
-                if(a.State.RitualCharge>=catalog.combat.ultimateKills)ritual.TryStart(a,clock,remaining);
+                TryBotRitual(a,dt);
                 return;
             }
             int offset=UnityEngine.Random.Range(0,a.Loadout.Length);
@@ -328,7 +329,32 @@ namespace BrawlArcano.Gameplay {
                 if(s.type=="projectile"&&dist>s.range)continue;
                 if(magic.TryCast(a,spell,rival.Center,clock))break;
             }
-            if(a.State.RitualCharge>=catalog.combat.ultimateKills)ritual.TryStart(a,clock,remaining);
+            TryBotRitual(a,dt);
+        }
+        void TryLocalRitual(ArcaneActor a){
+            if(ritual.TryStart(a,clock,remaining))return;
+            hud.Notify(RitualBlockReason(a));
+        }
+        string RitualBlockReason(ArcaneActor a){
+            if(!a.State.Alive)return "Ritual: espere o retorno";
+            if(a.State.Stun>0)return "Ritual: atordoado";
+            if(a.State.RitualUsed)return "Ritual já usado nesta partida";
+            if(a.State.RitualCharge<catalog.combat.ultimateKills)
+                return $"Ritual: precise de {catalog.combat.ultimateKills} abates";
+            if(remaining<6)return "Ritual: pouco tempo restante";
+            if(!string.IsNullOrEmpty(ritual.ActiveId))return "Ritual: aguarde a catástrofe atual";
+            return "Ritual indisponível";
+        }
+        void TryBotRitual(ArcaneActor a,float dt){
+            int slot=a.Slot;
+            if(slot<0||slot>=botUltReadyAt.Length)return;
+            if(a.State.RitualCharge<catalog.combat.ultimateKills||a.State.RitualUsed||a.State.Stun>0||!string.IsNullOrEmpty(ritual.ActiveId)||remaining<6){
+                botUltReadyAt[slot]=0;return;
+            }
+            if(botUltReadyAt[slot]<=0)botUltReadyAt[slot]=clock;
+            bool humanReady=local&&local.State.Alive&&!local.State.RitualUsed&&local.State.RitualCharge>=catalog.combat.ultimateKills;
+            if(humanReady||clock-botUltReadyAt[slot]<2.5f||UnityEngine.Random.value>=dt*.45f)return;
+            if(ritual.TryStart(a,clock,remaining))hud.Notify($"{a.DisplayName} invocou o ritual");
         }
         void Death(ArcaneActor a){
             if(a.DeathPresented)return;
