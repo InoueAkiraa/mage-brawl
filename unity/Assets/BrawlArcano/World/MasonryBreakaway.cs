@@ -4,14 +4,15 @@ using UnityEngine.Rendering;
 
 namespace BrawlArcano.World {
     /// <summary>
-    /// Breaks staged masonry into real mesh shards (triangle buckets of the FBX band),
-    /// then drives them with elemental forces. Cosmetic only — no gameplay collision.
-    /// Primitives are a last-resort fill when a band has no usable MeshFilters.
+    /// When a Damage* band is lost, every triangle of that band becomes a flying mesh
+    /// shard (same materials). The intact band renderers are disabled only after the
+    /// shards exist, so the player sees the part break apart — not vanish as a slab.
+    /// Cosmetic only — no gameplay collision.
     /// </summary>
     public static class MasonryBreakaway {
         public enum Style { Crumble, Explode, Wind, Gravity, Shatter, Wash, Punch }
 
-        const int MaxActive=220;
+        const int MaxActive=280;
         static readonly List<GameObject> live=new List<GameObject>(MaxActive);
         static Mesh shardMesh;
         static Shader debrisShader;
@@ -64,7 +65,7 @@ namespace BrawlArcano.World {
             return mat;
         }
 
-        /// <summary>Shatter lost Damage* bands into mesh shards that look like the construction itself.</summary>
+        /// <summary>Shatter an entire lost band into mesh shards that replace it visually.</summary>
         public static void DetachLayers(Transform root,IEnumerable<Transform> layers,Vector3 blastDir,Color tint,string element="",Vector3 impactPoint=default){
             if(!root)return;
             live.RemoveAll(g=>!g);
@@ -76,19 +77,24 @@ namespace BrawlArcano.World {
             blastDir.Normalize();
 
             int before=live.Count;
-            int div=style==Style.Gravity?4:style==Style.Explode?3:style==Style.Shatter?3:2;
+            // Fine enough that a column band reads as many flying blocks, not 4–8 slabs.
+            int div=style==Style.Gravity?5:style==Style.Explode||style==Style.Shatter?4:3;
             foreach(var layer in layers){
                 if(!layer)continue;
                 foreach(var filter in layer.GetComponentsInChildren<MeshFilter>(true)){
-                    if(live.Count>=MaxActive)break;
                     if(!filter||!filter.sharedMesh||filter.sharedMesh.vertexCount<3)continue;
                     var src=filter.GetComponent<MeshRenderer>();
-                    if(!src||!src.enabled)continue;
-                    ShatterMesh(filter,src,impactPoint,blastDir,tint,style,div,div,div,nearOnly:false,nearPoint:impactPoint,nearRadius:999f);
+                    if(!src)continue;
+                    // Full coverage: every triangle must become part of some shard.
+                    ShatterMesh(filter,src,impactPoint,blastDir,tint,style,div,div,div,
+                        nearOnly:false,nearPoint:impactPoint,nearRadius:999f,
+                        maxPieces:96,softLaunch:true,disableSource:true);
                 }
+                // Any leftover renderers on the band (no MeshFilter) still hide with the stage.
+                foreach(var r in layer.GetComponentsInChildren<Renderer>(true))
+                    if(r)r.enabled=false;
             }
 
-            // Last resort only — never the primary look.
             if(live.Count<=before){
                 Bounds band=new Bounds(impactPoint,new Vector3(1.2f,1.8f,1.2f));
                 foreach(var layer in layers){
@@ -96,9 +102,9 @@ namespace BrawlArcano.World {
                     foreach(var r in layer.GetComponentsInChildren<Renderer>(true))
                         if(r)band.Encapsulate(r.bounds);
                 }
-                int fill=style==Style.Gravity?14:10;
+                int fill=style==Style.Gravity?16:12;
                 for(int i=0;i<fill&&live.Count<MaxActive;i++)
-                    SpawnPrimitive(band,impactPoint,blastDir,tint,style,i,fill);
+                    SpawnPrimitive(band,impactPoint,blastDir,tint,style,i,fill,softLaunch:true);
             }
         }
 
@@ -110,41 +116,46 @@ namespace BrawlArcano.World {
             blastDir=Vector3.ProjectOnPlane(blastDir,Vector3.up);
             if(blastDir.sqrMagnitude<.01f)blastDir=Vector3.forward;
             blastDir.Normalize();
-            count=Mathf.Clamp(count,3,14);
+            count=Mathf.Clamp(count,3,12);
 
             var list=new List<MeshFilter>();
             if(samples!=null)foreach(var f in samples)if(f&&f.sharedMesh&&f.GetComponent<MeshRenderer>())list.Add(f);
             int before=live.Count;
             if(list.Count>0){
-                // Prefer finer local shatter of the hit mesh so chips are real masonry, not FX cubes.
                 int div=style==Style.Gravity?4:3;
-                float radius=style==Style.Explode?1.6f:1.15f;
+                float radius=style==Style.Explode?1.5f:1.1f;
                 int budget=count;
                 for(int i=0;i<list.Count&&budget>0&&live.Count<MaxActive;i++){
-                    var filter=list[(i+Random.Range(0,list.Count))%list.Count];
+                    var filter=list[i%list.Count];
                     var src=filter.GetComponent<MeshRenderer>();
-                    int spawned=ShatterMesh(filter,src,point,blastDir,tint,style,div,div,div,nearOnly:true,nearPoint:point,nearRadius:radius,maxPieces:Mathf.Min(budget,style==Style.Gravity?8:6));
+                    int spawned=ShatterMesh(filter,src,point,blastDir,tint,style,div,div,div,
+                        nearOnly:true,nearPoint:point,nearRadius:radius,
+                        maxPieces:Mathf.Min(budget,8),softLaunch:false,disableSource:false);
                     budget-=spawned;
                 }
             }
             if(live.Count<=before){
                 Bounds band=new Bounds(point,new Vector3(.9f,1.1f,.9f));
                 for(int i=0;i<count&&live.Count<MaxActive;i++)
-                    SpawnPrimitive(band,point,blastDir,tint,style,i,count);
+                    SpawnPrimitive(band,point,blastDir,tint,style,i,count,softLaunch:false);
             }
         }
 
         public static void FractureBurst(Vector3 point,Vector3 blastDir,Color tint,string element,int count){
-            // Kept for API compatibility; stone Fracture should prefer dust, not cube rain.
             ChipBurst(point,blastDir,tint,element,System.Array.Empty<MeshFilter>(),Mathf.Min(count,6));
         }
 
-        /// <summary>Split a mesh into spatial triangle shards. Returns number of pieces spawned.</summary>
+        /// <summary>
+        /// Split a mesh into spatial triangle shards.
+        /// For full-band breaks, every non-empty cell is emitted (overflow cells merge into
+        /// existing pieces) so geometry never silently disappears with PresentStage.
+        /// </summary>
         static int ShatterMesh(MeshFilter filter,MeshRenderer src,Vector3 focus,Vector3 blastDir,Color tint,Style style,
-            int divX,int divY,int divZ,bool nearOnly,Vector3 nearPoint,float nearRadius,int maxPieces=64){
+            int divX,int divY,int divZ,bool nearOnly,Vector3 nearPoint,float nearRadius,
+            int maxPieces,bool softLaunch,bool disableSource){
             var mesh=filter.sharedMesh;
             if(!mesh||mesh.vertexCount<3)return 0;
-            divX=Mathf.Clamp(divX,2,5);divY=Mathf.Clamp(divY,2,5);divZ=Mathf.Clamp(divZ,2,5);
+            divX=Mathf.Clamp(divX,2,6);divY=Mathf.Clamp(divY,2,6);divZ=Mathf.Clamp(divZ,2,6);
 
             var localVerts=mesh.vertices;
             var tris=mesh.triangles;
@@ -175,24 +186,38 @@ namespace BrawlArcano.World {
                 buckets[ix+iy*divX+iz*divX*divY].Add(t);
             }
 
-            // Gravity wants finer shards: subdivide heavy cells once more by random keep.
             var order=new List<int>(cells);
             for(int i=0;i<cells;i++)if(buckets[i].Count>0)order.Add(i);
-            // Prefer cells near the impact so the break reads from the hit.
+            if(order.Count==0)return 0;
+
+            // Prefer impact-side cells first for readability, but never drop the rest.
             order.Sort((a,b)=>{
                 Vector3 ca=CellWorldCenter(a,divX,divY,divZ,local,matrix);
                 Vector3 cb=CellWorldCenter(b,divX,divY,divZ,local,matrix);
                 return (ca-focus).sqrMagnitude.CompareTo((cb-focus).sqrMagnitude);
             });
 
+            // Cap piece count by merging farthest cells into their nearest kept neighbour.
+            if(order.Count>maxPieces){
+                for(int i=maxPieces;i<order.Count;i++){
+                    int from=order[i];
+                    int into=order[i%maxPieces];
+                    buckets[into].AddRange(buckets[from]);
+                    buckets[from].Clear();
+                }
+                order.RemoveRange(maxPieces,order.Count-maxPieces);
+            }
+
             int spawned=0;
             var mats=src.sharedMaterials;
             foreach(int cell in order){
-                if(spawned>=maxPieces||live.Count>=MaxActive)break;
+                if(live.Count>=MaxActive){
+                    // Absolute ceiling: fold remaining triangles into the last spawned piece is too late;
+                    // keep going by replacing oldest cosmetic debris instead.
+                    CullOldest(8);
+                }
                 var triStarts=buckets[cell];
                 if(triStarts.Count==0)continue;
-                // Skip tiny slivers that won't read.
-                if(triStarts.Count<1)continue;
 
                 var vlist=new List<Vector3>(triStarts.Count*3);
                 var nlist=hasNorms?new List<Vector3>(triStarts.Count*3):null;
@@ -230,23 +255,40 @@ namespace BrawlArcano.World {
                 else mr.sharedMaterial=MakeFallbackMaterial(tint,style);
                 mr.shadowCastingMode=ShadowCastingMode.Off;
                 mr.receiveShadows=false;
-                if(tint.a>.05f)Tint(mr,tint,.22f);
+                if(tint.a>.05f)Tint(mr,tint,.18f);
 
-                // Gravity style: slightly shrink shards so they read as finer rubble.
-                if(style==Style.Gravity)g.transform.localScale=Vector3.one*Random.Range(.72f,.92f);
+                if(style==Style.Gravity)g.transform.localScale=Vector3.one*Random.Range(.78f,.95f);
 
                 float extent=Mathf.Max(piece.bounds.extents.x,piece.bounds.extents.y,piece.bounds.extents.z);
                 var body=g.AddComponent<Rigidbody>();
                 body.mass=Mathf.Clamp(extent*2.2f,.12f,2.2f);
                 body.interpolation=RigidbodyInterpolation.Interpolate;
                 body.collisionDetectionMode=CollisionDetectionMode.ContinuousSpeculative;
-                Drive(body,centroid,focus,blastDir,style);
+                if(softLaunch){
+                    body.isKinematic=true;
+                    var launch=g.AddComponent<MasonryShardLaunch>();
+                    launch.focus=focus;launch.blastDir=blastDir;launch.style=style;
+                    launch.delay=Random.Range(.08f,.16f);
+                }else Drive(body,centroid,focus,blastDir,style);
+
                 live.Add(g);
-                Object.Destroy(g,style==Style.Gravity?Random.Range(3.0f,4.4f):Random.Range(2.8f,4.2f));
-                Object.Destroy(piece,5f);
+                Object.Destroy(g,style==Style.Gravity?Random.Range(3.2f,4.6f):Random.Range(3.0f,4.4f));
+                Object.Destroy(piece,5.5f);
                 spawned++;
             }
+
+            // Only hide the intact mesh after its shards exist — otherwise the band pops away as a slab.
+            if(disableSource&&spawned>0&&src)src.enabled=false;
             return spawned;
+        }
+
+        static void CullOldest(int count){
+            live.RemoveAll(g=>!g);
+            int n=Mathf.Min(count,live.Count);
+            for(int i=0;i<n;i++){
+                if(live[i])Object.Destroy(live[i]);
+            }
+            live.RemoveRange(0,n);
         }
 
         static Vector3 CellWorldCenter(int cell,int divX,int divY,int divZ,Bounds local,Matrix4x4 matrix){
@@ -258,7 +300,7 @@ namespace BrawlArcano.World {
             return matrix.MultiplyPoint3x4(localC);
         }
 
-        static void SpawnPrimitive(Bounds band,Vector3 focus,Vector3 blastDir,Color tint,Style style,int index,int total){
+        static void SpawnPrimitive(Bounds band,Vector3 focus,Vector3 blastDir,Color tint,Style style,int index,int total,bool softLaunch){
             var g=new GameObject("Masonry debris fill");
             Vector3 pos=band.center+new Vector3(
                 (Random.value-.5f)*band.size.x*.85f,
@@ -275,9 +317,13 @@ namespace BrawlArcano.World {
             var body=g.AddComponent<Rigidbody>();
             body.mass=Mathf.Clamp(edge*1.4f,.12f,1.2f);
             body.interpolation=RigidbodyInterpolation.Interpolate;
-            Drive(body,pos,focus,blastDir,style);
+            if(softLaunch){
+                body.isKinematic=true;
+                var launch=g.AddComponent<MasonryShardLaunch>();
+                launch.focus=focus;launch.blastDir=blastDir;launch.style=style;launch.delay=.1f;
+            }else Drive(body,pos,focus,blastDir,style);
             live.Add(g);
-            Object.Destroy(g,Random.Range(2.4f,3.6f));
+            Object.Destroy(g,Random.Range(2.6f,3.8f));
         }
 
         static void Tint(MeshRenderer mr,Color tint,float amount){
@@ -304,28 +350,28 @@ namespace BrawlArcano.World {
 
             switch(style){
                 case Style.Explode:{
-                    Vector3 dir=(radial*1.2f+flatBlast*.55f).normalized;
-                    dir.y=Random.Range(.14f,.4f);
-                    body.linearDamping=.1f;body.angularDamping=.3f;
-                    body.AddForce(dir.normalized*Random.Range(7.5f,12f),ForceMode.VelocityChange);
-                    body.AddTorque(Random.onUnitSphere*Random.Range(6f,12f),ForceMode.VelocityChange);
+                    Vector3 dir=(radial*1.15f+flatBlast*.55f).normalized;
+                    dir.y=Random.Range(.12f,.36f);
+                    body.linearDamping=.12f;body.angularDamping=.35f;
+                    body.AddForce(dir.normalized*Random.Range(6.5f,10.5f),ForceMode.VelocityChange);
+                    body.AddTorque(Random.onUnitSphere*Random.Range(5f,11f),ForceMode.VelocityChange);
                     var boom=body.gameObject.AddComponent<ExplodeDebrisPush>();
-                    boom.outward=dir;boom.duration=.3f;boom.strength=Random.Range(18f,28f);
+                    boom.outward=dir;boom.duration=.28f;boom.strength=Random.Range(16f,24f);
                     break;
                 }
                 case Style.Wind:{
                     Vector3 dir=flatBlast;dir.y=Random.Range(0f,.07f);
                     body.linearDamping=.26f;body.angularDamping=.6f;
-                    body.AddForce(dir*Random.Range(4.5f,6.6f),ForceMode.VelocityChange);
+                    body.AddForce(dir*Random.Range(4.2f,6.2f),ForceMode.VelocityChange);
                     body.AddTorque(Vector3.up*Random.Range(-3f,3f)+Random.onUnitSphere*.6f,ForceMode.VelocityChange);
                     var gust=body.gameObject.AddComponent<WindDebrisDrift>();
-                    gust.direction=flatBlast;gust.duration=.5f;gust.strength=Random.Range(10f,14f);
+                    gust.direction=flatBlast;gust.duration=.5f;gust.strength=Random.Range(9f,13f);
                     break;
                 }
                 case Style.Gravity:{
                     Vector3 inward=focus-piecePos;if(inward.sqrMagnitude<.01f)inward=-radial;inward.Normalize();
                     body.linearDamping=.48f;body.angularDamping=1f;
-                    body.AddForce(inward*Random.Range(2.2f,3.5f)+Vector3.down*Random.Range(2.2f,3.5f),ForceMode.VelocityChange);
+                    body.AddForce(inward*Random.Range(2f,3.2f)+Vector3.down*Random.Range(2f,3.2f),ForceMode.VelocityChange);
                     body.AddTorque(Random.onUnitSphere*Random.Range(6f,11f),ForceMode.VelocityChange);
                     var pull=body.gameObject.AddComponent<GravityDebrisPull>();
                     pull.attractor=focus;pull.duration=.65f;pull.strength=Random.Range(18f,28f);
@@ -334,23 +380,23 @@ namespace BrawlArcano.World {
                     break;
                 }
                 case Style.Shatter:{
-                    Vector3 dir=radial;dir.y=Random.Range(.05f,.18f);
+                    Vector3 dir=radial;dir.y=Random.Range(.05f,.16f);
                     body.linearDamping=.3f;
-                    body.AddForce(dir.normalized*Random.Range(3.2f,4.8f)+Vector3.down*.35f,ForceMode.VelocityChange);
-                    body.AddTorque(Random.onUnitSphere*Random.Range(7f,13f),ForceMode.VelocityChange);
+                    body.AddForce(dir.normalized*Random.Range(3f,4.5f)+Vector3.down*.3f,ForceMode.VelocityChange);
+                    body.AddTorque(Random.onUnitSphere*Random.Range(7f,12f),ForceMode.VelocityChange);
                     break;
                 }
                 case Style.Wash:{
                     Vector3 dir=(flatBlast+Vector3.Cross(Vector3.up,flatBlast)*Random.Range(-.6f,.6f)).normalized;dir.y=0;
                     body.linearDamping=.45f;
-                    body.AddForce(dir*Random.Range(2.8f,4.2f),ForceMode.VelocityChange);
+                    body.AddForce(dir*Random.Range(2.6f,4f),ForceMode.VelocityChange);
                     var gust=body.gameObject.AddComponent<WindDebrisDrift>();
-                    gust.direction=dir;gust.duration=.35f;gust.strength=7.5f;
+                    gust.direction=dir;gust.duration=.35f;gust.strength=7f;
                     break;
                 }
                 case Style.Punch:{
                     body.linearDamping=.4f;
-                    body.AddForce(flatBlast*Random.Range(2.4f,3.8f)+Vector3.down*Random.Range(2.8f,4.2f),ForceMode.VelocityChange);
+                    body.AddForce(flatBlast*Random.Range(2.2f,3.6f)+Vector3.down*Random.Range(2.6f,4f),ForceMode.VelocityChange);
                     body.AddTorque(Random.onUnitSphere*Random.Range(2.5f,5.5f),ForceMode.VelocityChange);
                     break;
                 }
@@ -377,6 +423,23 @@ namespace BrawlArcano.World {
             if(!band)band=st.visual;
             foreach(var f in band.GetComponentsInChildren<MeshFilter>(true))
                 if(f&&f.gameObject.activeInHierarchy&&f.sharedMesh)yield return f;
+        }
+    }
+
+    /// <summary>Hold shards kinematic briefly so the broken band is readable before flight.</summary>
+    public sealed class MasonryShardLaunch : MonoBehaviour {
+        public Vector3 focus,blastDir;
+        public MasonryBreakaway.Style style;
+        public float delay=.12f;
+        Rigidbody body;float age;
+        void Awake()=>body=GetComponent<Rigidbody>();
+        void FixedUpdate(){
+            if(!body){Destroy(this);return;}
+            age+=Time.fixedDeltaTime;
+            if(age<delay)return;
+            body.isKinematic=false;
+            MasonryBreakaway.Drive(body,transform.position,focus,blastDir,style);
+            Destroy(this);
         }
     }
 
