@@ -147,11 +147,12 @@ def prepare_citadel_hero(stage,records):
     helper=ROOT/"tools/art_pipeline/models.py";validator=ROOT/"tools/unity_pipeline/convert_models.py"
     hero=ROOT/"tools/unity_pipeline/hero_observatory.py"
     monuments=ROOT/"tools/unity_pipeline/citadel_monuments.py"
-    sources=[hero,monuments,helper,validator]
+    staged_blocks=ROOT/"tools/unity_pipeline/staged_blocks.py"
+    sources=[hero,monuments,helper,validator,staged_blocks]
     before={path:sha(path) for path in sources}
     for script,report,concept,origin,deps in [
         (hero,"hero-observatory","citadel-construction-sheet.png","Original concept-led hero architecture; Blender geometry",[helper,validator]),
-        (monuments,"citadel-monuments","citadel-concept.png","Original staged Citadel monuments and distant island geometry; Blender",[helper,validator,hero])]:
+        (monuments,"citadel-monuments","citadel-concept.png","Original staged Citadel monuments with authored Block_* ashlar on hero_column; Blender",[helper,validator,hero,ROOT/"tools/unity_pipeline/staged_blocks.py"])]:
         checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",script,"--",stage/"Models",REVIEW/(report+".json")],stdout=(REVIEW/(report+".log")).open("w"),stderr=subprocess.STDOUT)
         for row in read(REVIEW/(report+".json")):
             dst="Models/"+row["output"]
@@ -208,6 +209,32 @@ def refresh_existing_geometry(recipe,label,command):
 
 def refresh_citadel_hero():
     refresh_existing_geometry(prepare_citadel_hero,"Citadel hero","refresh_citadel_hero")
+
+def prepare_citadel_architecture(stage,records):
+    """Regenerate gate/wing wall FBX with authored Block_* ashlar children."""
+    blender=blender_path()
+    if not blender:raise SystemExit("Blender is required.")
+    REVIEW.mkdir(parents=True,exist_ok=True);(stage/"Models").mkdir(parents=True,exist_ok=True)
+    architecture=ROOT/"tools/unity_pipeline/citadel_architecture.py"
+    helper=ROOT/"tools/art_pipeline/models.py"
+    staged=ROOT/"tools/unity_pipeline/staged_blocks.py"
+    validator=ROOT/"tools/unity_pipeline/convert_models.py"
+    sources=[architecture,helper,staged,validator]
+    before={path:sha(path) for path in sources}
+    checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",architecture,"--",stage/"Models",REVIEW/"citadel_architecture.json"],stdout=(REVIEW/"citadel-architecture.log").open("w"),stderr=subprocess.STDOUT)
+    for row in read(REVIEW/"citadel_architecture.json"):
+        dst="Models/"+row["output"]
+        records.append({"source":architecture.relative_to(ROOT).as_posix(),"source_sha256":before[architecture],
+            "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project",
+            "origin":"Original Blender procedural architecture with authored Block_* ashlar; citadel-construction-sheet.png",
+            "concept_sha256":sha(ROOT/"docs/reference/citadel-construction-sheet.png"),
+            "original_project_dependencies":[{"source":path.relative_to(ROOT).as_posix(),"sha256":before[path]} for path in (helper,staged,validator)],
+            **{k:v for k,v in row.items() if k!="output"}})
+    if any(sha(path)!=value for path,value in before.items()):
+        raise RuntimeError("Citadel architecture sources changed during generation; rerun prepare.")
+
+def refresh_citadel_architecture():
+    refresh_existing_geometry(prepare_citadel_architecture,"Citadel architecture","refresh_citadel_architecture")
 
 def refresh_sky_geometry():
     refresh_existing_geometry(prepare_sky_geometry,"Sky geometry","refresh_sky_geometry")
@@ -276,15 +303,7 @@ def prepare():
         records.append({"source":marker_source.relative_to(ROOT).as_posix(),"source_sha256":sha(marker_source),
             "output":"Models/spawn_marker.fbx","output_sha256":sha(marker),
             "origin":"Original parameterized Blender Python compass inlay","generator_version":1,**read(marker_folder/"spawn_marker.json")})
-        architecture=ROOT/"tools/unity_pipeline/citadel_architecture.py"
-        checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",architecture,"--",stage/"Models",REVIEW/"citadel_architecture.json"],stdout=(REVIEW/"citadel-architecture.log").open("w"),stderr=subprocess.STDOUT)
-        for row in read(REVIEW/"citadel_architecture.json"):
-            dst="Models/"+row["output"]
-            records.append({"source":architecture.relative_to(ROOT).as_posix(),"source_sha256":sha(architecture),
-                "output":dst,"output_sha256":sha(stage/dst),"license":"LicenseRef-Original-Project",
-                "origin":"Original Blender procedural architecture; citadel-construction-sheet.png",
-                "concept_sha256":sha(ROOT/"docs/reference/citadel-construction-sheet.png"),
-                **{k:v for k,v in row.items() if k!="output"}})
+        prepare_citadel_architecture(stage,records)
         # Hero model, crown and monuments: same recipe as scoped refresh.
         prepare_citadel_hero(stage,records)
         staff=ROOT/"tools/unity_pipeline/staff_production.py"
@@ -675,10 +694,10 @@ def reference_compile():
     from compile_references import main
     main()
 def main():
-    p=argparse.ArgumentParser();p.add_argument("command",choices=["preflight","prepare","refresh_volcano","refresh_citadel_hero","refresh_sky_geometry","verify","build","inspect","editmode","playmode","player","coretest","syntax","schema","networktest","reference_compile","bootstrap"])
+    p=argparse.ArgumentParser();p.add_argument("command",choices=["preflight","prepare","refresh_volcano","refresh_citadel_hero","refresh_citadel_architecture","refresh_sky_geometry","verify","build","inspect","editmode","playmode","player","coretest","syntax","schema","networktest","reference_compile","bootstrap"])
     p.add_argument("--update-schema",action="store_true");a=p.parse_args()
     if a.command=="bootstrap":prepare();verify();editor("build")
     elif a.command=="schema":schema(a.update_schema)
-    elif a.command in ("preflight","prepare","refresh_volcano","refresh_citadel_hero","refresh_sky_geometry","verify","coretest","syntax","networktest","reference_compile"):globals()[a.command]()
+    elif a.command in ("preflight","prepare","refresh_volcano","refresh_citadel_hero","refresh_citadel_architecture","refresh_sky_geometry","verify","coretest","syntax","networktest","reference_compile"):globals()[a.command]()
     else:editor(a.command)
 if __name__=="__main__":main()

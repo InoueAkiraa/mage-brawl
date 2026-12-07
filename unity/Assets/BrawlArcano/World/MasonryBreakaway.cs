@@ -65,7 +65,10 @@ namespace BrawlArcano.World {
             return mat;
         }
 
-        /// <summary>Shatter an entire lost band into mesh shards that replace it visually.</summary>
+        /// <summary>
+        /// Detach a lost Damage* band. Prefers Blender-authored Block_* ashlar children
+        /// (citadel construction sheet). Falls back to triangle shatter for older FBX.
+        /// </summary>
         public static void DetachLayers(Transform root,IEnumerable<Transform> layers,Vector3 blastDir,Color tint,string element="",Vector3 impactPoint=default){
             if(!root)return;
             live.RemoveAll(g=>!g);
@@ -77,20 +80,35 @@ namespace BrawlArcano.World {
             blastDir.Normalize();
 
             int before=live.Count;
-            // Fine enough that a column band reads as many flying blocks, not 4–8 slabs.
-            int div=style==Style.Gravity?5:style==Style.Explode||style==Style.Shatter?4:3;
             foreach(var layer in layers){
                 if(!layer)continue;
-                foreach(var filter in layer.GetComponentsInChildren<MeshFilter>(true)){
-                    if(!filter||!filter.sharedMesh||filter.sharedMesh.vertexCount<3)continue;
-                    var src=filter.GetComponent<MeshRenderer>();
-                    if(!src)continue;
-                    // Full coverage: every triangle must become part of some shard.
-                    ShatterMesh(filter,src,impactPoint,blastDir,tint,style,div,div,div,
-                        nearOnly:false,nearPoint:impactPoint,nearRadius:999f,
-                        maxPieces:96,softLaunch:true,disableSource:true);
+                var blocks=AuthoredBlocks(layer);
+                if(blocks.Count>=3){
+                    // Construction-sheet path: each ashlar flies as itself.
+                    foreach(var filter in blocks){
+                        if(live.Count>=MaxActive)CullOldest(8);
+                        var src=filter.GetComponent<MeshRenderer>();
+                        if(!src||!filter.sharedMesh)continue;
+                        if(style==Style.Gravity||style==Style.Shatter){
+                            // Finer rubble: subdivide the authored stone, then hide it.
+                            ShatterMesh(filter,src,impactPoint,blastDir,tint,style,3,3,3,
+                                nearOnly:false,nearPoint:impactPoint,nearRadius:999f,
+                                maxPieces:12,softLaunch:true,disableSource:true);
+                        }else{
+                            LaunchAuthoredBlock(filter,src,impactPoint,blastDir,tint,style);
+                        }
+                    }
+                }else{
+                    int div=style==Style.Gravity?5:style==Style.Explode||style==Style.Shatter?4:3;
+                    foreach(var filter in layer.GetComponentsInChildren<MeshFilter>(true)){
+                        if(!filter||!filter.sharedMesh||filter.sharedMesh.vertexCount<3)continue;
+                        var src=filter.GetComponent<MeshRenderer>();
+                        if(!src)continue;
+                        ShatterMesh(filter,src,impactPoint,blastDir,tint,style,div,div,div,
+                            nearOnly:false,nearPoint:impactPoint,nearRadius:999f,
+                            maxPieces:96,softLaunch:true,disableSource:true);
+                    }
                 }
-                // Any leftover renderers on the band (no MeshFilter) still hide with the stage.
                 foreach(var r in layer.GetComponentsInChildren<Renderer>(true))
                     if(r)r.enabled=false;
             }
@@ -108,6 +126,42 @@ namespace BrawlArcano.World {
             }
         }
 
+        static List<MeshFilter> AuthoredBlocks(Transform layer){
+            var list=new List<MeshFilter>();
+            foreach(var filter in layer.GetComponentsInChildren<MeshFilter>(true)){
+                if(!filter||!filter.sharedMesh)continue;
+                // Skip the stage mesh itself when it is a legacy joined FBX.
+                if(filter.transform==layer)continue;
+                if(filter.name.StartsWith("Block_",System.StringComparison.Ordinal)||filter.transform.parent==layer)
+                    list.Add(filter);
+            }
+            return list;
+        }
+
+        static void LaunchAuthoredBlock(MeshFilter filter,MeshRenderer src,Vector3 focus,Vector3 blastDir,Color tint,Style style){
+            var g=Object.Instantiate(filter.gameObject);
+            g.name="Masonry ashlar";
+            g.SetActive(true);
+            g.transform.SetParent(null,true);
+            foreach(var c in g.GetComponentsInChildren<Collider>(true))c.enabled=false;
+            foreach(var rb in g.GetComponentsInChildren<Rigidbody>(true))Object.Destroy(rb);
+            var mr=g.GetComponent<MeshRenderer>();
+            if(mr){mr.enabled=true;mr.shadowCastingMode=ShadowCastingMode.Off;if(tint.a>.05f)Tint(mr,tint,.16f);}
+            float extent=0f;
+            if(mr){var b=mr.bounds;extent=Mathf.Max(b.extents.x,b.extents.y,b.extents.z);}
+            var body=g.AddComponent<Rigidbody>();
+            body.mass=Mathf.Clamp(extent*2.4f,.18f,2.8f);
+            body.interpolation=RigidbodyInterpolation.Interpolate;
+            body.collisionDetectionMode=CollisionDetectionMode.ContinuousSpeculative;
+            body.isKinematic=true;
+            var launch=g.AddComponent<MasonryShardLaunch>();
+            launch.focus=focus;launch.blastDir=blastDir;launch.style=style;
+            launch.delay=Random.Range(.07f,.14f);
+            src.enabled=false;
+            live.Add(g);
+            Object.Destroy(g,style==Style.Explode?Random.Range(3.2f,4.6f):Random.Range(3.0f,4.4f));
+        }
+
         /// <summary>Break small shards off the still-standing masonry near the hit.</summary>
         public static void ChipBurst(Vector3 point,Vector3 blastDir,Color tint,string element,IEnumerable<MeshFilter> samples,int count){
             live.RemoveAll(g=>!g);
@@ -119,9 +173,28 @@ namespace BrawlArcano.World {
             count=Mathf.Clamp(count,3,12);
 
             var list=new List<MeshFilter>();
-            if(samples!=null)foreach(var f in samples)if(f&&f.sharedMesh&&f.GetComponent<MeshRenderer>())list.Add(f);
+            if(samples!=null)foreach(var f in samples)if(f&&f.sharedMesh&&f.GetComponent<MeshRenderer>()&&f.GetComponent<MeshRenderer>().enabled)list.Add(f);
             int before=live.Count;
-            if(list.Count>0){
+            // Prefer knocking a few nearby authored ashlar blocks so chips look like masonry.
+            var authored=list.FindAll(f=>f.name.StartsWith("Block_",System.StringComparison.Ordinal));
+            if(authored.Count>0){
+                authored.Sort((a,b)=>(a.transform.position-point).sqrMagnitude.CompareTo((b.transform.position-point).sqrMagnitude));
+                float radius=style==Style.Explode?1.7f:1.2f;float r2=radius*radius;
+                int budget=Mathf.Min(count,style==Style.Gravity?6:4);
+                for(int i=0;i<authored.Count&&budget>0&&live.Count<MaxActive;i++){
+                    var filter=authored[i];
+                    if((filter.transform.position-point).sqrMagnitude>r2)continue;
+                    var src=filter.GetComponent<MeshRenderer>();
+                    if(style==Style.Gravity||style==Style.Shatter){
+                        budget-=ShatterMesh(filter,src,point,blastDir,tint,style,2,2,2,
+                            nearOnly:false,nearPoint:point,nearRadius:999f,
+                            maxPieces:6,softLaunch:false,disableSource:true);
+                    }else{
+                        LaunchAuthoredBlock(filter,src,point,blastDir,tint,style);
+                        budget--;
+                    }
+                }
+            }else if(list.Count>0){
                 int div=style==Style.Gravity?4:3;
                 float radius=style==Style.Explode?1.5f:1.1f;
                 int budget=count;
