@@ -507,29 +507,27 @@ namespace BrawlArcano.VFX {
             retiredShots.Add(g);Destroy(g,.85f);
         }
         public void Fracture(Vector3 p,Color color,int count=9,string surface="stone",string element="",Vector3 blastDir=default){
-            count=BrawlArcano.Gameplay.GraphicsQuality.CosmeticCount(count,6);
+            count=BrawlArcano.Gameplay.GraphicsQuality.CosmeticCount(count,3);
             var style=BrawlArcano.World.MasonryBreakaway.StyleFor(element);
             if(blastDir.sqrMagnitude<.01f)blastDir=Random.onUnitSphere;blastDir.y=0;
             Play("fracture",p,.75f);
             debris.RemoveAll(x=>!x);
-            // Stone/basalt use guaranteed world-space masonry primitives — fracture_chunk FBX
-            // was easy to miss next to staged blink/deteriorate feedback.
-            if(surface=="stone"||surface=="basalt"){
-                BrawlArcano.World.MasonryBreakaway.FractureBurst(p,blastDir,color,element,count);
-            }else{
+            // Stone/basalt masonry is shattered by MasonryBreakaway into real FBX shards.
+            // Fracture only adds ice/wood splinters or dust — never a parallel cube rain.
+            if(surface=="ice"||surface=="wood"){
                 for(int i=0;i<count&&debris.Count<120;i++){
-                    GameObject g;
-                    if(surface=="ice")g=visuals.Solid(transform,"Fractured conjured ice",visuals.Meshes.Shard,Vector3.zero,Vector3.one,Quaternion.identity,"ConjuredIce");
-                    else g=visuals.Solid(transform,"Broken bark splinter",visuals.Meshes.Rock,Vector3.zero,Vector3.one,Quaternion.identity,"Bark");
+                    GameObject g=surface=="ice"
+                        ?visuals.Solid(transform,"Fractured conjured ice",visuals.Meshes.Shard,Vector3.zero,Vector3.one,Quaternion.identity,"ConjuredIce")
+                        :visuals.Solid(transform,"Broken bark splinter",visuals.Meshes.Rock,Vector3.zero,Vector3.one,Quaternion.identity,"Bark");
                     Vector3 offset=Random.insideUnitSphere;
                     if(style==BrawlArcano.World.MasonryBreakaway.Style.Wind||style==BrawlArcano.World.MasonryBreakaway.Style.Wash)
                         offset=Vector3.ProjectOnPlane(offset,Vector3.up);
                     else if(style==BrawlArcano.World.MasonryBreakaway.Style.Gravity){offset*=.35f;offset.y=Mathf.Abs(offset.y)*.2f;}
                     else offset.y=Mathf.Abs(offset.y)*.2f;
                     g.transform.position=p+offset*Random.Range(.15f,.55f);
-                    float s=style==BrawlArcano.World.MasonryBreakaway.Style.Gravity?Random.Range(.12f,.26f)
-                        :style==BrawlArcano.World.MasonryBreakaway.Style.Explode?Random.Range(.28f,.58f)
-                        :Random.Range(.2f,.42f);
+                    float s=style==BrawlArcano.World.MasonryBreakaway.Style.Gravity?Random.Range(.1f,.22f)
+                        :style==BrawlArcano.World.MasonryBreakaway.Style.Explode?Random.Range(.2f,.42f)
+                        :Random.Range(.14f,.32f);
                     g.transform.localScale=new Vector3(s*Random.Range(.7f,1.4f),s*Random.Range(.55f,1.25f),s*Random.Range(.7f,1.4f));
                     if(surface=="wood")g.transform.localScale=Vector3.Scale(g.transform.localScale,new Vector3(.44f,1.7f,.55f));
                     g.transform.SetParent(null,true);
@@ -539,14 +537,14 @@ namespace BrawlArcano.VFX {
                     var body=g.AddComponent<Rigidbody>();body.mass=.2f+s*.5f;
                     body.interpolation=RigidbodyInterpolation.Interpolate;
                     BrawlArcano.World.MasonryBreakaway.Drive(body,g.transform.position,p,blastDir,style);
-                    debris.Add(g);Destroy(g,Random.Range(2.4f,3.8f));
+                    debris.Add(g);Destroy(g,Random.Range(2.0f,3.4f));
                 }
             }
             var dust=surface=="ice"?new Color(.57f,.75f,.84f,.68f):surface=="wood"?new Color(.35f,.28f,.16f,.75f):new Color(.46f,.35f,.27f,.73f);
-            int dustCount=style==BrawlArcano.World.MasonryBreakaway.Style.Explode?Mathf.Min(42,count+18):Mathf.Min(28,count+10);
-            EmitBurst(art.Material("VolcanicSmoke"),p,dust,surface=="ice"?"ice":"rock",style==BrawlArcano.World.MasonryBreakaway.Style.Explode?1.25f:.85f,dustCount,true);
+            int dustCount=style==BrawlArcano.World.MasonryBreakaway.Style.Explode?Mathf.Min(28,count+10):Mathf.Min(18,count+6);
+            EmitBurst(art.Material("VolcanicSmoke"),p,dust,surface=="ice"?"ice":"rock",style==BrawlArcano.World.MasonryBreakaway.Style.Explode?.95f:.7f,dustCount,true);
             if(style==BrawlArcano.World.MasonryBreakaway.Style.Explode)
-                EmitBurst(art.Material("VolcanicSmoke"),p,new Color(1f,.45f,.12f,.6f),"fire",1.05f,Mathf.Min(24,count+8),true);
+                EmitBurst(art.Material("VolcanicSmoke"),p,new Color(1f,.45f,.12f,.5f),"fire",.85f,Mathf.Min(14,count+4),true);
         }
         void Update()=>residue?.Tick(Time.deltaTime);
         public void ResetEffects(){

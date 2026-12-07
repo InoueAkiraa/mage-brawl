@@ -4,10 +4,9 @@ using UnityEngine.Rendering;
 
 namespace BrawlArcano.World {
     /// <summary>
-    /// Elemental demolition debris. Always emits large world-space primitives with a
-    /// guaranteed readable material (URP Unlit/Lit fallback) so Fit-scale FBX bugs and
-    /// shared masonry materials cannot make demolition vanish into a blink.
-    /// Cosmetic only — no gameplay collision.
+    /// Breaks staged masonry into real mesh shards (triangle buckets of the FBX band),
+    /// then drives them with elemental forces. Cosmetic only — no gameplay collision.
+    /// Primitives are a last-resort fill when a band has no usable MeshFilters.
     /// </summary>
     public static class MasonryBreakaway {
         public enum Style { Crumble, Explode, Wind, Gravity, Shatter, Wash, Punch }
@@ -47,35 +46,25 @@ namespace BrawlArcano.World {
 
         static Shader DebrisShader(){
             if(debrisShader)return debrisShader;
-            debrisShader=Shader.Find("Universal Render Pipeline/Unlit")
-                ??Shader.Find("Universal Render Pipeline/Lit")
-                ??Shader.Find("Unlit/Color")
-                ??Shader.Find("Sprites/Default")
+            debrisShader=Shader.Find("Universal Render Pipeline/Lit")
+                ??Shader.Find("Universal Render Pipeline/Unlit")
                 ??Shader.Find("Standard");
             return debrisShader;
         }
 
-        static Material MakeDebrisMaterial(Color tint,Style style){
+        static Material MakeFallbackMaterial(Color tint,Style style){
             var shader=DebrisShader();
             var mat=shader?new Material(shader):new Material(Shader.Find("Hidden/InternalErrorShader"));
-            mat.name="Masonry debris lit";
+            mat.name="Masonry fallback shard";
             mat.hideFlags=HideFlags.HideAndDontSave;
-            Color stone=new Color(.55f,.46f,.38f,1f);
-            Color c=tint.a>.05f?Color.Lerp(stone,tint,.62f):stone;
-            if(style==Style.Explode)c=Color.Lerp(c,new Color(1f,.42f,.12f),.42f);
-            else if(style==Style.Shatter)c=Color.Lerp(c,new Color(.72f,.86f,.95f),.35f);
-            else if(style==Style.Gravity)c=Color.Lerp(c,new Color(.35f,.22f,.48f),.28f);
+            Color stone=new Color(.52f,.44f,.36f,1f);
+            Color c=tint.a>.05f?Color.Lerp(stone,tint,.35f):stone;
             if(mat.HasProperty("_BaseColor"))mat.SetColor("_BaseColor",c);
             if(mat.HasProperty("_Color"))mat.SetColor("_Color",c);
-            if(mat.HasProperty("_EmissionColor")){
-                mat.EnableKeyword("_EMISSION");
-                float glow=style==Style.Explode?2.4f:style==Style.Shatter?1.2f:.7f;
-                mat.SetColor("_EmissionColor",c*glow);
-                if(mat.HasProperty("_EmissionIntensity"))mat.SetFloat("_EmissionIntensity",glow);
-            }
             return mat;
         }
 
+        /// <summary>Shatter lost Damage* bands into mesh shards that look like the construction itself.</summary>
         public static void DetachLayers(Transform root,IEnumerable<Transform> layers,Vector3 blastDir,Color tint,string element="",Vector3 impactPoint=default){
             if(!root)return;
             live.RemoveAll(g=>!g);
@@ -86,40 +75,34 @@ namespace BrawlArcano.World {
             if(blastDir.sqrMagnitude<.01f)blastDir=Vector3.forward;
             blastDir.Normalize();
 
-            int primary=style==Style.Explode?26:style==Style.Gravity?22:style==Style.Wind?16:14;
-            Bounds band=new Bounds(impactPoint,Vector3.one*1.1f);
+            int before=live.Count;
+            int div=style==Style.Gravity?4:style==Style.Explode?3:style==Style.Shatter?3:2;
             foreach(var layer in layers){
                 if(!layer)continue;
-                foreach(var r in layer.GetComponentsInChildren<Renderer>(true)){
-                    if(!r)continue;
-                    band.Encapsulate(r.bounds);
-                }
-            }
-            if(band.size.sqrMagnitude<.01f)band=new Bounds(impactPoint,new Vector3(1.6f,2.2f,1.6f));
-
-            // Core burst: a few oversized pieces right on the impact so the hit reads at any FOV.
-            int core=style==Style.Explode?8:5;
-            for(int i=0;i<core&&live.Count<MaxActive;i++)
-                SpawnPrimitive(band,impactPoint,blastDir,tint,style,i,core,corePiece:true);
-
-            for(int i=0;i<primary&&live.Count<MaxActive;i++)
-                SpawnPrimitive(band,impactPoint,blastDir,tint,style,i,primary,corePiece:false);
-
-            // Mesh clones for silhouette variety only — never the sole readable debris.
-            int meshBudget=style==Style.Explode?6:4;
-            foreach(var layer in layers){
-                if(!layer||meshBudget<=0)continue;
                 foreach(var filter in layer.GetComponentsInChildren<MeshFilter>(true)){
-                    if(meshBudget<=0||live.Count>=MaxActive)break;
+                    if(live.Count>=MaxActive)break;
                     if(!filter||!filter.sharedMesh||filter.sharedMesh.vertexCount<3)continue;
                     var src=filter.GetComponent<MeshRenderer>();
-                    if(!src)continue;
-                    SpawnMeshClone(filter,src,impactPoint,blastDir,tint,style);
-                    meshBudget--;
+                    if(!src||!src.enabled)continue;
+                    ShatterMesh(filter,src,impactPoint,blastDir,tint,style,div,div,div,nearOnly:false,nearPoint:impactPoint,nearRadius:999f);
                 }
+            }
+
+            // Last resort only — never the primary look.
+            if(live.Count<=before){
+                Bounds band=new Bounds(impactPoint,new Vector3(1.2f,1.8f,1.2f));
+                foreach(var layer in layers){
+                    if(!layer)continue;
+                    foreach(var r in layer.GetComponentsInChildren<Renderer>(true))
+                        if(r)band.Encapsulate(r.bounds);
+                }
+                int fill=style==Style.Gravity?14:10;
+                for(int i=0;i<fill&&live.Count<MaxActive;i++)
+                    SpawnPrimitive(band,impactPoint,blastDir,tint,style,i,fill);
             }
         }
 
+        /// <summary>Break small shards off the still-standing masonry near the hit.</summary>
         public static void ChipBurst(Vector3 point,Vector3 blastDir,Color tint,string element,IEnumerable<MeshFilter> samples,int count){
             live.RemoveAll(g=>!g);
             var style=StyleFor(element);
@@ -127,94 +110,184 @@ namespace BrawlArcano.World {
             blastDir=Vector3.ProjectOnPlane(blastDir,Vector3.up);
             if(blastDir.sqrMagnitude<.01f)blastDir=Vector3.forward;
             blastDir.Normalize();
-            count=Mathf.Clamp(count,6,22);
-            Bounds band=new Bounds(point,new Vector3(1.15f,1.35f,1.15f));
-            foreach(var f in samples){
-                if(!f)continue;
-                var r=f.GetComponent<MeshRenderer>();
-                if(r)band.Encapsulate(r.bounds);
+            count=Mathf.Clamp(count,3,14);
+
+            var list=new List<MeshFilter>();
+            if(samples!=null)foreach(var f in samples)if(f&&f.sharedMesh&&f.GetComponent<MeshRenderer>())list.Add(f);
+            int before=live.Count;
+            if(list.Count>0){
+                // Prefer finer local shatter of the hit mesh so chips are real masonry, not FX cubes.
+                int div=style==Style.Gravity?4:3;
+                float radius=style==Style.Explode?1.6f:1.15f;
+                int budget=count;
+                for(int i=0;i<list.Count&&budget>0&&live.Count<MaxActive;i++){
+                    var filter=list[(i+Random.Range(0,list.Count))%list.Count];
+                    var src=filter.GetComponent<MeshRenderer>();
+                    int spawned=ShatterMesh(filter,src,point,blastDir,tint,style,div,div,div,nearOnly:true,nearPoint:point,nearRadius:radius,maxPieces:Mathf.Min(budget,style==Style.Gravity?8:6));
+                    budget-=spawned;
+                }
             }
-            for(int i=0;i<count&&live.Count<MaxActive;i++)
-                SpawnPrimitive(band,point,blastDir,tint,style,i,count,corePiece:i<3);
+            if(live.Count<=before){
+                Bounds band=new Bounds(point,new Vector3(.9f,1.1f,.9f));
+                for(int i=0;i<count&&live.Count<MaxActive;i++)
+                    SpawnPrimitive(band,point,blastDir,tint,style,i,count);
+            }
         }
 
-        /// <summary>World-space rubble used by ArcaneFx.Fracture so stone/basalt never depend on tiny FBX chunks.</summary>
         public static void FractureBurst(Vector3 point,Vector3 blastDir,Color tint,string element,int count){
-            ChipBurst(point,blastDir,tint,element,System.Array.Empty<MeshFilter>(),count);
+            // Kept for API compatibility; stone Fracture should prefer dust, not cube rain.
+            ChipBurst(point,blastDir,tint,element,System.Array.Empty<MeshFilter>(),Mathf.Min(count,6));
         }
 
-        static void SpawnPrimitive(Bounds band,Vector3 focus,Vector3 blastDir,Color tint,Style style,int index,int total,bool corePiece){
-            var g=new GameObject(corePiece?"Masonry debris core":"Masonry debris");
-            Vector3 pos=band.center+new Vector3(
-                (Random.value-.5f)*band.size.x*(corePiece?.35f:.9f),
-                (Random.value-.1f)*band.size.y*(corePiece?.4f:.75f),
-                (Random.value-.5f)*band.size.z*(corePiece?.35f:.9f));
-            if(corePiece)pos=Vector3.Lerp(pos,focus,.55f);
-            g.transform.SetPositionAndRotation(pos,Random.rotation);
-            float edge;
-            if(corePiece)edge=style==Style.Gravity?Random.Range(.32f,.55f):Random.Range(.55f,1.05f);
-            else if(style==Style.Gravity)edge=Random.Range(.16f,.34f);
-            else if(style==Style.Explode)edge=Random.Range(.38f,.82f);
-            else edge=Random.Range(.30f,.62f);
-            if(!corePiece&&total>8&&index>total/2)edge*=.72f;
-            g.transform.localScale=new Vector3(edge*Random.Range(.75f,1.4f),edge*Random.Range(.55f,1.2f),edge*Random.Range(.75f,1.4f));
+        /// <summary>Split a mesh into spatial triangle shards. Returns number of pieces spawned.</summary>
+        static int ShatterMesh(MeshFilter filter,MeshRenderer src,Vector3 focus,Vector3 blastDir,Color tint,Style style,
+            int divX,int divY,int divZ,bool nearOnly,Vector3 nearPoint,float nearRadius,int maxPieces=64){
+            var mesh=filter.sharedMesh;
+            if(!mesh||mesh.vertexCount<3)return 0;
+            divX=Mathf.Clamp(divX,2,5);divY=Mathf.Clamp(divY,2,5);divZ=Mathf.Clamp(divZ,2,5);
 
+            var localVerts=mesh.vertices;
+            var tris=mesh.triangles;
+            var norms=mesh.normals;
+            var uvs=mesh.uv;
+            bool hasNorms=norms!=null&&norms.Length==localVerts.Length;
+            bool hasUv=uvs!=null&&uvs.Length==localVerts.Length;
+            var matrix=filter.transform.localToWorldMatrix;
+            Bounds local=mesh.bounds;
+            Vector3 size=local.size;
+            if(size.x<.001f)size.x=.001f;if(size.y<.001f)size.y=.001f;if(size.z<.001f)size.z=.001f;
+
+            int cells=divX*divY*divZ;
+            var buckets=new List<int>[cells];
+            for(int i=0;i<cells;i++)buckets[i]=new List<int>(8);
+
+            float nearSq=nearRadius*nearRadius;
+            for(int t=0;t+2<tris.Length;t+=3){
+                int i0=tris[t],i1=tris[t+1],i2=tris[t+2];
+                if(i0>=localVerts.Length||i1>=localVerts.Length||i2>=localVerts.Length)continue;
+                Vector3 c=(localVerts[i0]+localVerts[i1]+localVerts[i2])*(1f/3f);
+                Vector3 world=matrix.MultiplyPoint3x4(c);
+                if(nearOnly&&(world-nearPoint).sqrMagnitude>nearSq)continue;
+                Vector3 n=c-local.min;
+                int ix=Mathf.Clamp(Mathf.FloorToInt(n.x/size.x*divX),0,divX-1);
+                int iy=Mathf.Clamp(Mathf.FloorToInt(n.y/size.y*divY),0,divY-1);
+                int iz=Mathf.Clamp(Mathf.FloorToInt(n.z/size.z*divZ),0,divZ-1);
+                buckets[ix+iy*divX+iz*divX*divY].Add(t);
+            }
+
+            // Gravity wants finer shards: subdivide heavy cells once more by random keep.
+            var order=new List<int>(cells);
+            for(int i=0;i<cells;i++)if(buckets[i].Count>0)order.Add(i);
+            // Prefer cells near the impact so the break reads from the hit.
+            order.Sort((a,b)=>{
+                Vector3 ca=CellWorldCenter(a,divX,divY,divZ,local,matrix);
+                Vector3 cb=CellWorldCenter(b,divX,divY,divZ,local,matrix);
+                return (ca-focus).sqrMagnitude.CompareTo((cb-focus).sqrMagnitude);
+            });
+
+            int spawned=0;
+            var mats=src.sharedMaterials;
+            foreach(int cell in order){
+                if(spawned>=maxPieces||live.Count>=MaxActive)break;
+                var triStarts=buckets[cell];
+                if(triStarts.Count==0)continue;
+                // Skip tiny slivers that won't read.
+                if(triStarts.Count<1)continue;
+
+                var vlist=new List<Vector3>(triStarts.Count*3);
+                var nlist=hasNorms?new List<Vector3>(triStarts.Count*3):null;
+                var ulist=hasUv?new List<Vector2>(triStarts.Count*3):null;
+                var ilist=new List<int>(triStarts.Count*3);
+                Vector3 centroid=Vector3.zero;
+                for(int s=0;s<triStarts.Count;s++){
+                    int t=triStarts[s];
+                    for(int k=0;k<3;k++){
+                        int idx=tris[t+k];
+                        Vector3 world=matrix.MultiplyPoint3x4(localVerts[idx]);
+                        ilist.Add(vlist.Count);
+                        vlist.Add(world);
+                        centroid+=world;
+                        if(hasNorms)nlist.Add(matrix.MultiplyVector(norms[idx]).normalized);
+                        if(hasUv)ulist.Add(uvs[idx]);
+                    }
+                }
+                if(vlist.Count<3)continue;
+                centroid/=vlist.Count;
+                for(int i=0;i<vlist.Count;i++)vlist[i]-=centroid;
+
+                var piece=new Mesh{name="Masonry shard"};
+                piece.SetVertices(vlist);
+                if(hasNorms)piece.SetNormals(nlist);else piece.RecalculateNormals();
+                if(hasUv)piece.SetUVs(0,ulist);
+                piece.SetTriangles(ilist,0,true);
+                piece.RecalculateBounds();
+
+                var g=new GameObject("Masonry shard");
+                g.transform.SetPositionAndRotation(centroid,Quaternion.identity);
+                var mf=g.AddComponent<MeshFilter>();mf.sharedMesh=piece;
+                var mr=g.AddComponent<MeshRenderer>();
+                if(mats!=null&&mats.Length>0&&mats[0])mr.sharedMaterials=mats;
+                else mr.sharedMaterial=MakeFallbackMaterial(tint,style);
+                mr.shadowCastingMode=ShadowCastingMode.Off;
+                mr.receiveShadows=false;
+                if(tint.a>.05f)Tint(mr,tint,.22f);
+
+                // Gravity style: slightly shrink shards so they read as finer rubble.
+                if(style==Style.Gravity)g.transform.localScale=Vector3.one*Random.Range(.72f,.92f);
+
+                float extent=Mathf.Max(piece.bounds.extents.x,piece.bounds.extents.y,piece.bounds.extents.z);
+                var body=g.AddComponent<Rigidbody>();
+                body.mass=Mathf.Clamp(extent*2.2f,.12f,2.2f);
+                body.interpolation=RigidbodyInterpolation.Interpolate;
+                body.collisionDetectionMode=CollisionDetectionMode.ContinuousSpeculative;
+                Drive(body,centroid,focus,blastDir,style);
+                live.Add(g);
+                Object.Destroy(g,style==Style.Gravity?Random.Range(3.0f,4.4f):Random.Range(2.8f,4.2f));
+                Object.Destroy(piece,5f);
+                spawned++;
+            }
+            return spawned;
+        }
+
+        static Vector3 CellWorldCenter(int cell,int divX,int divY,int divZ,Bounds local,Matrix4x4 matrix){
+            int iz=cell/(divX*divY);int rem=cell%(divX*divY);int iy=rem/divX;int ix=rem%divX;
+            Vector3 localC=local.min+new Vector3(
+                (ix+.5f)/divX*local.size.x,
+                (iy+.5f)/divY*local.size.y,
+                (iz+.5f)/divZ*local.size.z);
+            return matrix.MultiplyPoint3x4(localC);
+        }
+
+        static void SpawnPrimitive(Bounds band,Vector3 focus,Vector3 blastDir,Color tint,Style style,int index,int total){
+            var g=new GameObject("Masonry debris fill");
+            Vector3 pos=band.center+new Vector3(
+                (Random.value-.5f)*band.size.x*.85f,
+                (Random.value-.15f)*band.size.y*.7f,
+                (Random.value-.5f)*band.size.z*.85f);
+            g.transform.SetPositionAndRotation(pos,Random.rotation);
+            float edge=style==Style.Gravity?Random.Range(.12f,.26f):Random.Range(.18f,.36f);
+            if(total>8&&index>total/2)edge*=.7f;
+            g.transform.localScale=new Vector3(edge*Random.Range(.7f,1.3f),edge*Random.Range(.55f,1.15f),edge*Random.Range(.7f,1.3f));
             var mf=g.AddComponent<MeshFilter>();mf.sharedMesh=ShardMesh();
             var mr=g.AddComponent<MeshRenderer>();
-            mr.sharedMaterial=MakeDebrisMaterial(tint,style);
+            mr.sharedMaterial=MakeFallbackMaterial(tint,style);
             mr.shadowCastingMode=ShadowCastingMode.Off;
-            mr.receiveShadows=false;
-
             var body=g.AddComponent<Rigidbody>();
-            body.mass=Mathf.Clamp(edge*1.6f,.2f,1.6f);
+            body.mass=Mathf.Clamp(edge*1.4f,.12f,1.2f);
             body.interpolation=RigidbodyInterpolation.Interpolate;
-            body.collisionDetectionMode=CollisionDetectionMode.ContinuousSpeculative;
             Drive(body,pos,focus,blastDir,style);
             live.Add(g);
-            Object.Destroy(g,style==Style.Gravity?Random.Range(3.2f,4.8f):Random.Range(3.0f,4.6f));
+            Object.Destroy(g,Random.Range(2.4f,3.6f));
         }
 
-        static void SpawnMeshClone(MeshFilter filter,MeshRenderer src,Vector3 focus,Vector3 blastDir,Color tint,Style style){
-            var g=Object.Instantiate(filter.gameObject);
-            g.name="Masonry debris mesh";
-            g.SetActive(true);
-            g.transform.SetParent(null,true);
-            // Guarantee world-readable size even if the source band was centimetre-scaled under Fit.
-            float worldEdge=Mathf.Max(g.transform.lossyScale.x,g.transform.lossyScale.y,g.transform.lossyScale.z);
-            if(worldEdge<.2f){
-                float boost=.42f/Mathf.Max(worldEdge,.01f);
-                g.transform.localScale*=boost;
-            }else{
-                float shrink=style==Style.Explode?Random.Range(.4f,.7f):Random.Range(.32f,.55f);
-                g.transform.localScale=Vector3.Scale(g.transform.localScale,Vector3.one*shrink);
-            }
-            foreach(var c in g.GetComponentsInChildren<Collider>(true))c.enabled=false;
-            foreach(var rb in g.GetComponentsInChildren<Rigidbody>(true))Object.Destroy(rb);
-            g.transform.position+=Random.insideUnitSphere*.14f;
-            g.transform.rotation*=Random.rotation;
-            var mr=g.GetComponent<MeshRenderer>();
-            if(mr){
-                mr.enabled=true;mr.shadowCastingMode=ShadowCastingMode.Off;
-                // Overlay a readable emissive tint; keep original albedo underneath when possible.
-                if(tint.a>0)Tint(mr,tint);
-            }
-            var body=g.AddComponent<Rigidbody>();
-            body.mass=.4f;body.interpolation=RigidbodyInterpolation.Interpolate;
-            Drive(body,g.transform.position,focus,blastDir,style);
-            live.Add(g);
-            Object.Destroy(g,Random.Range(2.8f,4.2f));
-        }
-
-        static void Tint(MeshRenderer mr,Color tint){
+        static void Tint(MeshRenderer mr,Color tint,float amount){
             var block=new MaterialPropertyBlock();
             for(int i=0;i<mr.sharedMaterials.Length;i++){
                 var mat=mr.sharedMaterials[i];
                 if(!mat)continue;
                 mr.GetPropertyBlock(block,i);
                 if(mat.HasProperty("_BaseColor"))
-                    block.SetColor("_BaseColor",Color.Lerp(mat.GetColor("_BaseColor"),tint,.45f));
-                if(mat.HasProperty("_EmissionColor"))
-                    block.SetColor("_EmissionColor",tint*.85f);
+                    block.SetColor("_BaseColor",Color.Lerp(mat.GetColor("_BaseColor"),tint,amount));
                 mr.SetPropertyBlock(block,i);
             }
         }
@@ -231,61 +304,61 @@ namespace BrawlArcano.World {
 
             switch(style){
                 case Style.Explode:{
-                    Vector3 dir=(radial*1.15f+flatBlast*.65f).normalized;
-                    dir.y=Random.Range(.18f,.48f);
-                    body.linearDamping=.08f;body.angularDamping=.25f;
-                    body.AddForce(dir.normalized*Random.Range(10f,15.5f),ForceMode.VelocityChange);
-                    body.AddTorque(Random.onUnitSphere*Random.Range(8f,14f),ForceMode.VelocityChange);
+                    Vector3 dir=(radial*1.2f+flatBlast*.55f).normalized;
+                    dir.y=Random.Range(.14f,.4f);
+                    body.linearDamping=.1f;body.angularDamping=.3f;
+                    body.AddForce(dir.normalized*Random.Range(7.5f,12f),ForceMode.VelocityChange);
+                    body.AddTorque(Random.onUnitSphere*Random.Range(6f,12f),ForceMode.VelocityChange);
                     var boom=body.gameObject.AddComponent<ExplodeDebrisPush>();
-                    boom.outward=dir;boom.duration=.34f;boom.strength=Random.Range(24f,36f);
+                    boom.outward=dir;boom.duration=.3f;boom.strength=Random.Range(18f,28f);
                     break;
                 }
                 case Style.Wind:{
-                    Vector3 dir=flatBlast;dir.y=Random.Range(0f,.08f);
-                    body.linearDamping=.24f;body.angularDamping=.6f;
-                    body.AddForce(dir*Random.Range(5.2f,7.4f),ForceMode.VelocityChange);
-                    body.AddTorque(Vector3.up*Random.Range(-3.5f,3.5f)+Random.onUnitSphere*.7f,ForceMode.VelocityChange);
+                    Vector3 dir=flatBlast;dir.y=Random.Range(0f,.07f);
+                    body.linearDamping=.26f;body.angularDamping=.6f;
+                    body.AddForce(dir*Random.Range(4.5f,6.6f),ForceMode.VelocityChange);
+                    body.AddTorque(Vector3.up*Random.Range(-3f,3f)+Random.onUnitSphere*.6f,ForceMode.VelocityChange);
                     var gust=body.gameObject.AddComponent<WindDebrisDrift>();
-                    gust.direction=flatBlast;gust.duration=.55f;gust.strength=Random.Range(11f,16f);
+                    gust.direction=flatBlast;gust.duration=.5f;gust.strength=Random.Range(10f,14f);
                     break;
                 }
                 case Style.Gravity:{
                     Vector3 inward=focus-piecePos;if(inward.sqrMagnitude<.01f)inward=-radial;inward.Normalize();
-                    body.linearDamping=.45f;body.angularDamping=1f;
-                    body.AddForce(inward*Random.Range(2.4f,3.8f)+Vector3.down*Random.Range(2.2f,3.6f),ForceMode.VelocityChange);
-                    body.AddTorque(Random.onUnitSphere*Random.Range(7f,12f),ForceMode.VelocityChange);
+                    body.linearDamping=.48f;body.angularDamping=1f;
+                    body.AddForce(inward*Random.Range(2.2f,3.5f)+Vector3.down*Random.Range(2.2f,3.5f),ForceMode.VelocityChange);
+                    body.AddTorque(Random.onUnitSphere*Random.Range(6f,11f),ForceMode.VelocityChange);
                     var pull=body.gameObject.AddComponent<GravityDebrisPull>();
-                    pull.attractor=focus;pull.duration=.7f;pull.strength=Random.Range(20f,32f);
+                    pull.attractor=focus;pull.duration=.65f;pull.strength=Random.Range(18f,28f);
                     var crush=body.gameObject.AddComponent<GravityDebrisCrush>();
-                    crush.duration=pull.duration;crush.endScale=Random.Range(.22f,.4f);
+                    crush.duration=pull.duration;crush.endScale=Random.Range(.28f,.48f);
                     break;
                 }
                 case Style.Shatter:{
-                    Vector3 dir=radial;dir.y=Random.Range(.06f,.2f);
-                    body.linearDamping=.28f;
-                    body.AddForce(dir.normalized*Random.Range(3.6f,5.4f)+Vector3.down*.35f,ForceMode.VelocityChange);
-                    body.AddTorque(Random.onUnitSphere*Random.Range(8f,14f),ForceMode.VelocityChange);
+                    Vector3 dir=radial;dir.y=Random.Range(.05f,.18f);
+                    body.linearDamping=.3f;
+                    body.AddForce(dir.normalized*Random.Range(3.2f,4.8f)+Vector3.down*.35f,ForceMode.VelocityChange);
+                    body.AddTorque(Random.onUnitSphere*Random.Range(7f,13f),ForceMode.VelocityChange);
                     break;
                 }
                 case Style.Wash:{
-                    Vector3 dir=(flatBlast+Vector3.Cross(Vector3.up,flatBlast)*Random.Range(-.65f,.65f)).normalized;dir.y=0;
-                    body.linearDamping=.42f;
-                    body.AddForce(dir*Random.Range(3.2f,4.8f),ForceMode.VelocityChange);
+                    Vector3 dir=(flatBlast+Vector3.Cross(Vector3.up,flatBlast)*Random.Range(-.6f,.6f)).normalized;dir.y=0;
+                    body.linearDamping=.45f;
+                    body.AddForce(dir*Random.Range(2.8f,4.2f),ForceMode.VelocityChange);
                     var gust=body.gameObject.AddComponent<WindDebrisDrift>();
-                    gust.direction=dir;gust.duration=.4f;gust.strength=8.5f;
+                    gust.direction=dir;gust.duration=.35f;gust.strength=7.5f;
                     break;
                 }
                 case Style.Punch:{
-                    body.linearDamping=.38f;
-                    body.AddForce(flatBlast*Random.Range(2.6f,4.2f)+Vector3.down*Random.Range(3.0f,4.6f),ForceMode.VelocityChange);
-                    body.AddTorque(Random.onUnitSphere*Random.Range(3f,6.5f),ForceMode.VelocityChange);
+                    body.linearDamping=.4f;
+                    body.AddForce(flatBlast*Random.Range(2.4f,3.8f)+Vector3.down*Random.Range(2.8f,4.2f),ForceMode.VelocityChange);
+                    body.AddTorque(Random.onUnitSphere*Random.Range(2.5f,5.5f),ForceMode.VelocityChange);
                     break;
                 }
                 default:{
-                    Vector3 dir=radial*.55f;dir.y=0;
-                    body.linearDamping=.62f;
-                    body.AddForce(dir*Random.Range(.8f,1.8f)+Vector3.down*Random.Range(1.8f,2.8f),ForceMode.VelocityChange);
-                    body.AddTorque(Random.onUnitSphere*Random.Range(2.5f,5f),ForceMode.VelocityChange);
+                    Vector3 dir=radial*.5f;dir.y=0;
+                    body.linearDamping=.65f;
+                    body.AddForce(dir*Random.Range(.7f,1.5f)+Vector3.down*Random.Range(1.6f,2.6f),ForceMode.VelocityChange);
+                    body.AddTorque(Random.onUnitSphere*Random.Range(2f,4.5f),ForceMode.VelocityChange);
                     break;
                 }
             }
@@ -304,33 +377,6 @@ namespace BrawlArcano.World {
             if(!band)band=st.visual;
             foreach(var f in band.GetComponentsInChildren<MeshFilter>(true))
                 if(f&&f.gameObject.activeInHierarchy&&f.sharedMesh)yield return f;
-        }
-
-        /// <summary>Keep a lost band visible briefly so peel reads before PresentStage hides it.</summary>
-        public static void HoldThenHide(Transform layer,float delay=.16f){
-            if(!layer)return;
-            var hold=layer.gameObject.GetComponent<MasonryStageHold>()??layer.gameObject.AddComponent<MasonryStageHold>();
-            hold.Arm(delay);
-        }
-    }
-
-    /// <summary>Prevents immediate deactivate of a lost Damage* band for a few frames.</summary>
-    public sealed class MasonryStageHold : MonoBehaviour {
-        float until;
-        StructureView owner;
-        public bool Holding=>enabled&&Time.unscaledTime<until;
-        public void Arm(float delay){
-            until=Time.unscaledTime+Mathf.Max(.05f,delay);
-            owner=GetComponentInParent<StructureView>();
-            enabled=true;gameObject.SetActive(true);
-        }
-        void Update(){
-            if(Time.unscaledTime>=until){
-                enabled=false;
-                gameObject.SetActive(false);
-                if(owner)owner.RefreshPresentation();
-                Destroy(this);
-            }
         }
     }
 

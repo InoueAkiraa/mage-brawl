@@ -4,7 +4,7 @@ using UnityEngine;
 namespace BrawlArcano.World {
     /// <summary>Staged masonry presentation and collision; HP is owned by the active authority.
     /// Crystals retain their special shatter mechanic. The ruin is cosmetic, not invisible cover.
-    /// Stage losses detach visible FBX bands as concept-led breakaway debris before hiding them.</summary>
+    /// Stage losses shatter the lost FBX band into mesh shards before hiding it.</summary>
     public sealed class StructureView : MonoBehaviour {
         public StructureSpec spec;
         public Transform visual,top,middle,lower,ruin,instrument;
@@ -25,13 +25,7 @@ namespace BrawlArcano.World {
             collisionScale=collision.transform.localScale;collisionPosition=collision.transform.localPosition;
             if(collision is BoxCollider box){boxCenter=box.center;boxSize=box.size;}
         }
-        void Set(Transform t,bool active){
-            if(!t)return;
-            // A lost band with MasonryStageHold stays visible briefly so peel/debris reads.
-            var hold=t.GetComponent<MasonryStageHold>();
-            if(!active&&hold&&hold.Holding){t.gameObject.SetActive(true);return;}
-            t.gameObject.SetActive(active);
-        }
+        void Set(Transform t,bool active){if(t)t.gameObject.SetActive(active);}
         public void RefreshPresentation()=>PresentStage();
         void PresentStage(){
             if(!HasStages){visual.gameObject.SetActive(IsAlive);collision.enabled=IsAlive;return;}
@@ -43,13 +37,7 @@ namespace BrawlArcano.World {
             float h=spec.h;
             if(DamageStage>0){
                 h=.15f;
-                foreach(var r in renderers){
-                    if(!r||!r.gameObject.activeInHierarchy)continue;
-                    // Ignore bands held only for peel-away VFX so collision never lingers as invisible cover.
-                    var hold=r.GetComponentInParent<MasonryStageHold>();
-                    if(hold&&hold.Holding)continue;
-                    h=Mathf.Max(h,r.bounds.max.y-transform.position.y);
-                }
+                foreach(var r in renderers)if(r&&r.gameObject.activeInHierarchy)h=Mathf.Max(h,r.bounds.max.y-transform.position.y);
                 h=Mathf.Min(h,spec.h);
             }
             float factor=Mathf.Clamp(h/spec.h,.12f,1);
@@ -69,8 +57,8 @@ namespace BrawlArcano.World {
                     var dir=blastDir.sqrMagnitude>.01f?blastDir:(transform.right+transform.forward)*.5f;
                     var hit=impactPoint.sqrMagnitude>.01f?impactPoint:transform.position+Vector3.up*spec.h*.45f;
                     var lost=new List<Transform>(MasonryBreakaway.LostLayers(this,previous,DamageStage));
+                    // Shatter first while the band is still active, then hide — shards replace the intact slab.
                     MasonryBreakaway.DetachLayers(transform,lost,dir,hitColor,element,hit);
-                    foreach(var layer in lost)MasonryBreakaway.HoldThenHide(layer,.18f);
                 }
                 PresentStage();
                 renderers=visual?visual.GetComponentsInChildren<Renderer>(true):renderers;
@@ -78,7 +66,6 @@ namespace BrawlArcano.World {
             if(renderers!=null&&hitColor.a>0){
                 flashUntil=Time.time+.18f;
                 float integrity=Mathf.Clamp01(Hp/Mathf.Max(.01f,spec.hp));
-                // Concept sheet: chip/crack readability before the next band falls.
                 float wear=1f-integrity;
                 foreach(var r in renderers){
                     if(!r||!r.gameObject.activeInHierarchy)continue;

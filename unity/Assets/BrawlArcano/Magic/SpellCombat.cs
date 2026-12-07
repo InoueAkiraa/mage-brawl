@@ -220,16 +220,16 @@ namespace BrawlArcano.Magic {
             var material=st.temporary||st.spec.kind=="icepillar"?"ice":st.spec.kind=="tree"||st.spec.kind=="bigtree"?"wood":st.spec.kind=="basalt"?"basalt":"stone";
             bool bandLost=stage!=st.DamageStage;
             if(amount>0&&!st.spec.@fixed){
-                // Always chip on hit so demolition never reduces to a material blink.
-                int chips=s.spec.element=="fire"||s.spec.element=="thunder"?16:s.spec.element=="gravity"?12:s.spec.element=="wind"?10:8;
-                if(bandLost||collapsed)chips+=10;
-                MasonryBreakaway.ChipBurst(center,blast,s.Color,s.spec.element,MasonryBreakaway.LiveMeshes(st),chips);
-                int chunks=collapsed?24:bandLost?18:chips;
-                if(s.spec.element=="fire"||s.spec.element=="thunder")chunks+=8;
-                fx.Fracture(center,s.Color,chunks,material,s.spec.element,blast);
-                // Impact flash for every elemental hit on masonry — fire/thunder stay strongest.
-                float impactRadius=Mathf.Max(s.spec.element=="fire"||s.spec.element=="thunder"?.95f:.65f,s.spec.radius);
-                fx.Impact(s,center,impactRadius,true,null,arena,now,blast);
+                // Band loss already shattered the real FBX into shards. Extra hits only chip the remnant.
+                if(!bandLost){
+                    int chips=s.spec.element=="fire"||s.spec.element=="thunder"?8:s.spec.element=="gravity"?10:6;
+                    MasonryBreakaway.ChipBurst(center,blast,s.Color,s.spec.element,MasonryBreakaway.LiveMeshes(st),chips);
+                }
+                // Dust / surface fracture only — not a second cube rain over the masonry shards.
+                int dust=collapsed?12:bandLost?8:5;
+                fx.Fracture(center,s.Color,dust,material,s.spec.element,blast);
+                if(s.spec.element=="fire"||s.spec.element=="thunder")
+                    fx.Impact(s,center,Mathf.Max(.8f,s.spec.radius),true,null,arena,now,blast);
             }
             if(collapsed&&st.spec.kind=="crystal")Crystal(st,s,owner,now);
         }
