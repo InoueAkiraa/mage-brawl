@@ -11,6 +11,17 @@ def sha(p):
     with p.open("rb") as f:
         for chunk in iter(lambda:f.read(1024*1024),b""):h.update(chunk)
     return h.hexdigest()
+def ensure_lock_sha(path, expected, label="Source"):
+    """Accept Windows Git autocrlf checkouts of locked text files by restoring LF bytes."""
+    actual=sha(path)
+    if actual==expected:return actual
+    data=path.read_bytes()
+    if b"\r\n" in data:
+        fixed=data.replace(b"\r\n",b"\n")
+        if hashlib.sha256(fixed).hexdigest()==expected:
+            path.write_bytes(fixed)
+            return expected
+    raise ValueError(f"{label} hash mismatch: {path}")
 def checkrun(args, **kw):
     print("+",subprocess.list2cmdline([str(x) for x in args]),flush=True)
     subprocess.run([str(x) for x in args],check=True,**kw)
@@ -75,7 +86,7 @@ def prepare_volcano(stage,records):
     cliff_sources=[]
     for f in cliff_lock["files"]:
         path=cliff_dir/cliff_lock["asset"]/f["file"]
-        if sha(path)!=f["sha256"]:raise ValueError("Volcanic cliff source hash mismatch: "+str(path))
+        ensure_lock_sha(path,f["sha256"],"Volcanic cliff source")
         cliff_sources.append({"source":path.relative_to(ROOT).as_posix(),"sha256":f["sha256"]})
     cliff_script=ROOT/"tools/unity_pipeline/volcanic_cliff.py"
     checkrun([blender,"--background","--factory-startup","--python-exit-code","1","--python",cliff_script,"--",cliff_dir/cliff_lock["asset"],stage,REVIEW/"volcanic-cliff.json"],stdout=(REVIEW/"volcanic-cliff.log").open("w"),stderr=subprocess.STDOUT)
@@ -202,7 +213,8 @@ def prepare():
         src=ROOT/src if not Path(src).is_absolute() else Path(src)
         if not src.is_file():raise FileNotFoundError(src)
         actual=sha(src)
-        if expected and actual!=expected:raise ValueError(f"Source hash mismatch: {src}")
+        if expected and actual!=expected:
+            actual=ensure_lock_sha(src,expected)
         p=stage/dst;p.parent.mkdir(parents=True,exist_ok=True)
         if convert:convert(src,p)
         else:shutil.copy2(src,p)
@@ -218,7 +230,7 @@ def prepare():
         model_records={}
         for a in manifest["assets"]:
             src=base/a["path"]
-            if sha(src)!=a["sha256"]:raise ValueError("Source hash mismatch: "+str(src))
+            if sha(src)!=a["sha256"]:ensure_lock_sha(src,a["sha256"])
             if src.suffix==".glb":
                 shutil.copy2(src,source_models/src.name);model_records[src.stem]=a
             elif a["path"].startswith("textures/"):
