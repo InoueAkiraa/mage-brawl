@@ -207,16 +207,23 @@ namespace BrawlArcano.Magic {
             }
             if(st.temporary)amount*=s.spec.element=="fire"?1.8f:s.spec.element=="rock"?1.35f:s.spec.element=="ice"?.35f:1;
             int stage=st.DamageStage;
-            Vector3 hint=normal??(origin.HasValue?(origin.Value-st.transform.position):Vector3.up);
-            bool collapsed=st.ApplyHp(st.Hp-amount,now,s.Color,hint,s.spec.element);
+            // Blast direction = spell travel (away from caster), falling back to surface normal.
+            Vector3 blast=origin.HasValue?(st.transform.position-origin.Value):(normal??Vector3.forward);
+            if(blast.sqrMagnitude<.01f)blast=normal??Vector3.forward;
+            Vector3 hitPoint=origin??(st.transform.position+Vector3.up*st.spec.h*.45f);
+            if(normal.HasValue&&origin.HasValue)hitPoint=origin.Value;
+            bool collapsed=st.ApplyHp(st.Hp-amount,now,s.Color,blast,s.spec.element,hitPoint);
             if(!collapsed&&origin.HasValue)MarkStructureContact(st,s,origin.Value,normal,amount);
             if(collapsed||(st.HasStages||st.temporary)&&stage!=st.DamageStage){
-                var center=st.transform.position+Vector3.up*st.spec.h*(collapsed?.24f:stage==0?.78f:.48f);
+                var center=hitPoint;
+                if((center-st.transform.position).sqrMagnitude<.05f)
+                    center=st.transform.position+Vector3.up*st.spec.h*(collapsed?.24f:stage==0?.78f:.48f);
                 var material=st.temporary||st.spec.kind=="icepillar"?"ice":st.spec.kind=="tree"||st.spec.kind=="bigtree"?"wood":st.spec.kind=="basalt"?"basalt":"stone";
-                int chunks=collapsed?16:stage!=st.DamageStage?11:7;
-                if(s.spec.element=="gravity")chunks+=6;
-                else if(s.spec.element=="fire"||s.spec.element=="thunder")chunks+=4;
-                fx.Fracture(center,s.Color,chunks,material,s.spec.element);
+                // Stage breakaway already owns the masonry shards; Fracture adds a light elemental dusting.
+                int chunks=collapsed?10:stage!=st.DamageStage?6:4;
+                if(s.spec.element=="gravity")chunks+=4;
+                else if(s.spec.element=="fire"||s.spec.element=="thunder")chunks+=3;
+                fx.Fracture(center,s.Color,chunks,material,s.spec.element,blast);
                 if(collapsed&&st.spec.kind=="crystal")Crystal(st,s,owner,now);
             }
         }
@@ -246,7 +253,8 @@ namespace BrawlArcano.Magic {
             int chunks=tile.DamageStage==1?8:tile.DamageStage==2?12:18;
             if(spell.spec.element=="gravity")chunks+=5;
             else if(spell.spec.element=="fire"||spell.spec.element=="thunder")chunks+=3;
-            fx.Fracture(point,spell.Color,chunks,arena.Spec.id=="glacier"?"ice":arena.Spec.id=="volcano"?"basalt":"stone",spell.spec.element);
+            Vector3 blast=point-owner.transform.position;if(blast.sqrMagnitude<.01f)blast=owner.transform.forward;
+            fx.Fracture(point,spell.Color,chunks,arena.Spec.id=="glacier"?"ice":arena.Spec.id=="volcano"?"basalt":"stone",spell.spec.element,blast);
             if(!tile.Alive){
                 foreach(var cover in arena.Cover)
                     if(cover&&!cover.spec.@fixed&&tile.Contains(cover.spec.x,cover.spec.z))

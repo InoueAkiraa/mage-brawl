@@ -134,13 +134,13 @@ O anfitrião pode selecionar qualquer arena no lobby. A arquitetura é parte do 
 
 ### Destruição elemental
 
-A alvenaria quebrada responde ao elemento que a atingiu — cosmético, sem virar colisão de gameplay:
+As bandas de alvenaria não são arremessadas inteiras: viram estilhaços cosméticos com física própria por elemento (sem colisão de gameplay):
 
 | Elemento | Comportamento dos estilhaços |
 |---|---|
-| **Fogo / Trovão** | Explodem para fora, sobretudo no plano horizontal |
-| **Vento** | São arrastados para o lado, com impulso moderado |
-| **Gravidade** | São puxados para o núcleo e se partem em pedaços menores |
+| **Fogo / Trovão** | Detonam para fora a partir do ponto de impacto |
+| **Vento** | Escorregam para o lado na direção da magia, sem ganhar altura |
+| **Gravidade** | São puxados para o núcleo, esmagam e encolhem em pedra miúda |
 | **Gelo / Água / Rocha** | Estilhaçam, lavagem lateral ou impacto seco, conforme o elemento |
 
 <table>

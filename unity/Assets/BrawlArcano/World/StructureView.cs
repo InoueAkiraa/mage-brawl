@@ -43,7 +43,7 @@ namespace BrawlArcano.World {
             else {collision.transform.localScale=new Vector3(collisionScale.x,collisionScale.y*factor,collisionScale.z);collision.transform.localPosition=new Vector3(collisionPosition.x,collisionPosition.y*factor,collisionPosition.z);}
         }
         /// <summary>Returns true when the structure collapsed this hit. Fires masonry breakaway for lost bands.</summary>
-        public bool ApplyHp(float value,float now,Color hitColor,Vector3 impactHint=default,string element="")
+        public bool ApplyHp(float value,float now,Color hitColor,Vector3 blastDir=default,string element="",Vector3 impactPoint=default)
         {
             bool wasAlive=IsAlive;int previous=DamageStage;
             Hp=Mathf.Clamp(value,0,spec.hp);
@@ -52,8 +52,9 @@ namespace BrawlArcano.World {
             if(previous!=DamageStage||wasAlive!=IsAlive){
                 SurfaceRevision++;
                 if(HasStages&&previous!=DamageStage){
-                    var hint=impactHint.sqrMagnitude>.01f?impactHint:(transform.right+transform.forward)*.5f;
-                    MasonryBreakaway.DetachLayers(transform,MasonryBreakaway.LostLayers(this,previous,DamageStage),hint,hitColor,element);
+                    var dir=blastDir.sqrMagnitude>.01f?blastDir:(transform.right+transform.forward)*.5f;
+                    var hit=impactPoint.sqrMagnitude>.01f?impactPoint:transform.position+Vector3.up*spec.h*.45f;
+                    MasonryBreakaway.DetachLayers(transform,MasonryBreakaway.LostLayers(this,previous,DamageStage),dir,hitColor,element,hit);
                 }
                 PresentStage();
                 renderers=visual?visual.GetComponentsInChildren<Renderer>(true):renderers;
