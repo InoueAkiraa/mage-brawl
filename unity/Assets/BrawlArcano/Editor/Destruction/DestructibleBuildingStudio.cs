@@ -42,7 +42,7 @@ namespace BrawlArcano.EditorTools {
             var root=RepoRoot;
             var py=Path.Combine(root,"tools","asset_factory","batch_generate.py");
             var outDir=Path.Combine(root,"unity","Assets","BrawlArcano","Art","Generated","Buildings");
-            return RunPython(py,$"--plan-only --out-dir \"{outDir}\"");
+            return RunPython(py,$"--plan-only --with-hierarchy --out-dir \"{outDir}\"");
         }
 
         /// <summary>Expand L2 modules into L3 shards beside a factory manifest.</summary>

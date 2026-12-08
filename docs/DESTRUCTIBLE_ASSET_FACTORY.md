@@ -100,8 +100,9 @@ Depois no Unity: **Build Prefabs From Generated FBX** ou `DestructiblePrefabBuil
 ## Studio / agentes (parity)
 
 ```bash
-# Batch plan + cache
-python3 tools/asset_factory/batch_generate.py --plan-only --out-dir unity/Assets/BrawlArcano/Art/Generated/Buildings
+# Batch plan + cache (+ optional hierarchy bake; stems match Lab: wall_stone_42, house_55…)
+python3 tools/asset_factory/batch_generate.py --plan-only --with-hierarchy \
+  --out-dir unity/Assets/BrawlArcano/Art/Generated/Buildings
 
 # Hierarchy bake (L2→L3 or L3→L4 shards; writes *.hier.manifest.json)
 python3 tools/asset_factory/bake_hierarchy.py \

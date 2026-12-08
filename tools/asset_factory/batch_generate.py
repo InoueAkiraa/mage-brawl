@@ -36,6 +36,20 @@ DEFAULT_JOBS = [
     {"type": "floor", "seed": 27},
 ]
 
+# Lab / Studio stems (match DestructionLabBuilder + existing FBX names).
+STEM_PREFIX = {
+    "stone_wall": "wall_stone",
+    "wood_wall": "wall_wood",
+    "glass_panel": "glass",
+    "medieval_house": "house",
+    "curtain_wall": "curtain",
+}
+
+
+def stem_for(job_type: str, seed: int) -> str:
+    prefix = STEM_PREFIX.get(job_type, job_type)
+    return f"{prefix}_{seed:02d}"
+
 
 def plan_for(job: dict) -> dict:
     t = job["type"]
@@ -94,11 +108,38 @@ def plan_for(job: dict) -> dict:
     raise SystemExit(f"unknown type {t}")
 
 
+def bake_hierarchy_for(man: Path, *, max_chunks: int = 12) -> dict | None:
+    if not man.exists():
+        return None
+    from bake_hierarchy import expand
+
+    plan = json.loads(man.read_text())
+    roles = {
+        "structural_wall",
+        "infill_wall",
+        "pillar",
+        "foundation",
+        "beam",
+        "floor",
+        "coping",
+    }
+    expanded = expand(plan, roles=roles, max_chunks=max_chunks, seed=int(plan.get("params", {}).get("seed", 0) or 0), max_level=3)
+    out = Path(str(man).replace(".manifest.json", ".hier.manifest.json"))
+    out.write_text(json.dumps(expanded, indent=2) + "\n")
+    return {
+        "hier": str(out),
+        "expanded_parents": len(expanded.get("hierarchy_bake", {}).get("expanded_parents", [])),
+        "chunks": len(expanded.get("chunks", [])),
+    }
+
+
 def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("--out-dir", type=Path, required=True)
     p.add_argument("--plan-only", action="store_true")
     p.add_argument("--force", action="store_true", help="Ignore cache")
+    p.add_argument("--with-hierarchy", action="store_true", help="Also write *.hier.manifest.json per asset")
+    p.add_argument("--hierarchy-max-chunks", type=int, default=12)
     p.add_argument("--jobs", type=Path, default=None, help="Optional JSON list of jobs")
     args = p.parse_args(argv)
     jobs = json.loads(args.jobs.read_text()) if args.jobs else DEFAULT_JOBS
@@ -108,7 +149,7 @@ def main(argv=None):
     report = []
     for job in jobs:
         t, seed = job["type"], int(job.get("seed", 42))
-        stem = args.out_dir / f"{t}_{seed}"
+        stem = args.out_dir / stem_for(t, seed)
         plan = plan_for(job)
         key = f"{t}:{seed}:v{plan.get('generator_version', 1)}"
         prev = cache.get(key, {})
@@ -116,15 +157,25 @@ def main(argv=None):
         hash_same = (not args.force) and prev.get("input_hash") == plan["input_hash"]
         if args.plan_only:
             if hash_same and man.exists():
-                report.append({"type": t, "seed": seed, "status": "cache_hit", "hash": plan["input_hash"]})
-                continue
-            man.write_text(json.dumps(plan, indent=2) + "\n")
-            cache[key] = {"input_hash": plan["input_hash"], "manifest": str(man)}
-            report.append({"type": t, "seed": seed, "status": "plan", "chunks": len(plan["chunks"]), "hash": plan["input_hash"]})
+                row = {"type": t, "seed": seed, "status": "cache_hit", "hash": plan["input_hash"]}
+            else:
+                man.write_text(json.dumps(plan, indent=2) + "\n")
+                cache[key] = {"input_hash": plan["input_hash"], "manifest": str(man)}
+                row = {"type": t, "seed": seed, "status": "plan", "chunks": len(plan["chunks"]), "hash": plan["input_hash"]}
+            if args.with_hierarchy:
+                hier = bake_hierarchy_for(man, max_chunks=args.hierarchy_max_chunks)
+                if hier:
+                    row["hierarchy"] = hier
+            report.append(row)
             continue
         cached = hash_same and stem.with_suffix(".fbx").exists()
         if cached:
-            report.append({"type": t, "seed": seed, "status": "cache_hit", "hash": plan["input_hash"]})
+            row = {"type": t, "seed": seed, "status": "cache_hit", "hash": plan["input_hash"]}
+            if args.with_hierarchy:
+                hier = bake_hierarchy_for(man if man.exists() else Path(str(stem) + ".manifest.json"), max_chunks=args.hierarchy_max_chunks)
+                if hier:
+                    row["hierarchy"] = hier
+            report.append(row)
             continue
         man.write_text(json.dumps(plan, indent=2) + "\n")
         # Invoke generate_asset under blender when bpy missing
@@ -152,7 +203,12 @@ def main(argv=None):
                 cmd.extend(["--floors", str(job["floors"])])
             subprocess.check_call(cmd, cwd=str(ROOT))
         cache[key] = {"input_hash": plan["input_hash"], "fbx": str(stem.with_suffix(".fbx"))}
-        report.append({"type": t, "seed": seed, "status": "generated", "chunks": len(plan["chunks"]), "hash": plan["input_hash"]})
+        row = {"type": t, "seed": seed, "status": "generated", "chunks": len(plan["chunks"]), "hash": plan["input_hash"]}
+        if args.with_hierarchy:
+            hier = bake_hierarchy_for(man, max_chunks=args.hierarchy_max_chunks)
+            if hier:
+                row["hierarchy"] = hier
+        report.append(row)
     cache_path.write_text(json.dumps(cache, indent=2) + "\n")
     summary = {"ok": True, "jobs": len(jobs), "results": report}
     (args.out_dir / "batch_report.json").write_text(json.dumps(summary, indent=2) + "\n")
