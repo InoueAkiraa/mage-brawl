@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "art_pipeline"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from art_style.load_profile import load as load_profile
 
-GENERATOR_VERSION = 1
+GENERATOR_VERSION = 2
 SCHEMA = "destruction.manifest.v1"
 
 
@@ -28,7 +28,11 @@ def plan_house(
     cid = 0
     gap = float(profile.get("mortar_gap_m", 0.018))
     bevel = float(profile.get("bevel_m", 0.035))
+    irr = float(profile.get("ashlar_irregularity", 0.02))
     course = 0.38
+    # Player capsule clearance (~1.8m) — door and interior height must remain walkable.
+    door_clear_h = 2.05
+    door_clear_w = 1.1
 
     def add(**kw):
         nonlocal cid
@@ -43,37 +47,38 @@ def plan_house(
         pitch = wall_h / rows
         for row in range(rows):
             z0 = pitch * row
-            pos = 0.0
+            stagger = (row % 2) * rng.uniform(0.22, 0.38)
+            pos = stagger
             while pos < length - 0.05:
                 rem = length - pos
-                w = min(rem, rng.uniform(0.45, 0.75))
+                w = min(rem, rng.uniform(0.4, 0.82))
                 if rem - w < 0.28:
                     w = rem
                 mid = pos + w * 0.5 - length * 0.5
-                # openings
-                if open_door and row < 3 and abs(mid) < 0.55:
+                # openings sized for familiar circulation
+                if open_door and z0 < door_clear_h and abs(mid) < door_clear_w * 0.5:
                     pos += w
                     continue
-                if window and row in (2, 3) and abs(mid - length * 0.2) < 0.45:
+                if window and row in (2, 3) and abs(mid - length * 0.22) < 0.48:
                     pos += w
                     continue
                 if axis == "x":
-                    cx = sign * (width * 0.5 - thickness * 0.5)
-                    cy = mid
-                    sx, sy = thickness, w - gap
+                    cx = sign * (width * 0.5 - thickness * 0.5) + rng.uniform(-irr, irr)
+                    cy = mid + rng.uniform(-irr * 0.5, irr * 0.5)
+                    sx, sy = thickness + rng.uniform(-0.02, 0.02), w - gap
                 else:
-                    cx = mid
-                    cy = sign * (depth * 0.5 - thickness * 0.5)
-                    sx, sy = w - gap, thickness
-                role = "foundation" if row == 0 else ("structural_wall" if int(pos / w) % 3 else "infill_wall")
+                    cx = mid + rng.uniform(-irr * 0.5, irr * 0.5)
+                    cy = sign * (depth * 0.5 - thickness * 0.5) + rng.uniform(-irr, irr)
+                    sx, sy = w - gap, thickness + rng.uniform(-0.02, 0.02)
+                role = "foundation" if row == 0 else ("structural_wall" if int(pos / max(w, 0.01)) % 3 else "infill_wall")
                 add(
                     role=role,
                     structural=role != "infill_wall",
                     material="CitadelRecess" if row == 0 else "CitadelAshlar",
-                    level=3,
+                    level=3 if role != "foundation" else 1,
                     center=[round(cx, 4), round(cy, 4), round(z0 + pitch * 0.5, 4)],
                     size=[round(sx, 4), round(sy, 4), round(pitch - gap, 4)],
-                    bevel=bevel,
+                    bevel=bevel * (0.75 if rng.random() < 0.12 else 1.0),
                     strength=1.2 if row == 0 else (1.0 if role == "structural_wall" else 0.7),
                     density=2200.0,
                     anchored=row == 0,
@@ -85,7 +90,22 @@ def plan_house(
     wall_face("x", -1, depth, window=True)
     wall_face("x", 1, depth)
 
-    # Floor planks
+    # Door posts (structural) — readable opening frame
+    for side in (-1, 1):
+        add(
+            role="pillar",
+            structural=True,
+            material="CitadelTrim",
+            level=2,
+            center=[side * door_clear_w * 0.52, -(depth * 0.5 - thickness * 0.5), door_clear_h * 0.45],
+            size=[0.22, thickness * 0.9, door_clear_h * 0.9],
+            bevel=bevel,
+            strength=1.15,
+            density=2200.0,
+            anchored=True,
+        )
+
+    # Floor planks — interior circulation pad
     for ix in range(-2, 3):
         for iy in range(-2, 3):
             px, py = ix * 0.9, iy * 0.75
@@ -104,6 +124,21 @@ def plan_house(
                 anchored=True,
             )
 
+    # Interior cross-beams under roof (playable volume below ~wall_h)
+    for y in (-depth * 0.22, depth * 0.22):
+        add(
+            role="beam_secondary",
+            structural=True,
+            material="Timber",
+            level=2,
+            center=[0.0, round(y, 4), wall_h - 0.25],
+            size=[width * 0.72, 0.14, 0.16],
+            bevel=0.015,
+            strength=0.9,
+            density=700.0,
+            anchored=False,
+        )
+
     # Roof slabs (simple pitch along X)
     ridge = wall_h + 1.1
     for side in (-1, 1):
@@ -115,7 +150,7 @@ def plan_house(
                 role="roof",
                 structural=False,
                 material="CitadelTrim",
-                level=3,
+                level=4,
                 center=[round(x, 4), round(side * depth * 0.28, 4), round(z, 4)],
                 size=[0.95, depth * 0.42, 0.14],
                 bevel=0.02,
@@ -138,25 +173,59 @@ def plan_house(
     )
 
     bonds = []
+    bond_keys = set()
+
+    def try_bond(a, b, slop=0.05, kind="contact", strength_scale=0.85):
+        ax, ay, az = a["center"]
+        bx, by, bz = b["center"]
+        sx = (a["size"][0] + b["size"][0]) * 0.5 + slop
+        sy = (a["size"][1] + b["size"][1]) * 0.5 + slop
+        sz = (a["size"][2] + b["size"][2]) * 0.5 + slop
+        if abs(ax - bx) > sx or abs(ay - by) > sy or abs(az - bz) > sz:
+            return
+        key = tuple(sorted((a["id"], b["id"])))
+        if key in bond_keys:
+            return
+        bond_keys.add(key)
+        area = min(a["size"][0], b["size"][0]) * min(a["size"][1], b["size"][1]) * 0.35
+        bonds.append(
+            {
+                "a": a["id"],
+                "b": b["id"],
+                "kind": kind,
+                "strength": strength_scale * min(a["strength"], b["strength"]),
+                "area": round(max(0.01, area), 4),
+            }
+        )
+
     for i, a in enumerate(chunks):
         for j in range(i + 1, len(chunks)):
-            b = chunks[j]
-            ax, ay, az = a["center"]
-            bx, by, bz = b["center"]
-            sx = (a["size"][0] + b["size"][0]) * 0.5 + 0.05
-            sy = (a["size"][1] + b["size"][1]) * 0.5 + 0.05
-            sz = (a["size"][2] + b["size"][2]) * 0.5 + 0.05
-            if abs(ax - bx) <= sx and abs(ay - by) <= sy and abs(az - bz) <= sz:
-                area = min(a["size"][0], b["size"][0]) * min(a["size"][1], b["size"][1]) * 0.35
-                bonds.append(
-                    {
-                        "a": a["id"],
-                        "b": b["id"],
-                        "kind": "contact",
-                        "strength": 0.85 * min(a["strength"], b["strength"]),
-                        "area": round(max(0.01, area), 4),
-                    }
-                )
+            try_bond(chunks[i], chunks[j])
+
+    # Beams sit above walls — force support links to nearest wall/floor (skip AABB; seat by proximity).
+    beams = [c for c in chunks if str(c.get("role", "")).startswith("beam")]
+    supports = [c for c in chunks if c.get("role") in ("structural_wall", "foundation", "pillar", "floor")]
+    for beam in beams:
+        nearest = sorted(
+            supports,
+            key=lambda s: (beam["center"][0] - s["center"][0]) ** 2
+            + (beam["center"][1] - s["center"][1]) ** 2
+            + (beam["center"][2] - s["center"][2]) ** 2,
+        )[:4]
+        for s in nearest:
+            key = tuple(sorted((beam["id"], s["id"])))
+            if key in bond_keys:
+                continue
+            bond_keys.add(key)
+            bonds.append(
+                {
+                    "a": beam["id"],
+                    "b": s["id"],
+                    "kind": "beam_seat",
+                    "strength": 1.0 * min(beam["strength"], s["strength"]),
+                    "area": 0.08,
+                }
+            )
 
     params = {
         "type": "medieval_house",

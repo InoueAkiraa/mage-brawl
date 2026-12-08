@@ -24,6 +24,8 @@ Tipos atuais: `stone_wall`, `wood_wall`, `pillar`, `wizard_tower`, `bridge`, `gl
 
 Lab: tecla **T** roda `DestructionLaboratory.RunAcceptanceSuite` (A/B/C/G/L best-effort sobre props nomeadas).
 
+Matriz A–M: `docs/unity/DESTRUCTION_ACCEPTANCE.md`.
+
 Arena: `StructureDestructibleBootstrap` torna **toda** `StructureView` não-`fixed` destrutível (Block_* autorados ou `RuntimeMeshChunker`).
 
 ```bash

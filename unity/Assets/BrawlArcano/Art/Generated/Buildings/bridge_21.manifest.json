@@ -28,7 +28,7 @@
         1.0587500000000003,
         0.9
       ],
-      "bevel": 0.035,
+      "bevel": 0.042,
       "strength": 1.4,
       "density": 2200.0,
       "anchored": true,
@@ -50,7 +50,7 @@
         1.0587500000000003,
         0.7
       ],
-      "bevel": 0.035,
+      "bevel": 0.042,
       "strength": 1.2,
       "density": 2200.0,
       "anchored": false,
@@ -72,7 +72,7 @@
         1.0587500000000003,
         0.5
       ],
-      "bevel": 0.035,
+      "bevel": 0.042,
       "strength": 1.1,
       "density": 2200.0,
       "anchored": false,
@@ -94,7 +94,7 @@
         1.0587500000000003,
         0.9
       ],
-      "bevel": 0.035,
+      "bevel": 0.042,
       "strength": 1.4,
       "density": 2200.0,
       "anchored": true,
@@ -116,7 +116,7 @@
         1.0587500000000003,
         0.7
       ],
-      "bevel": 0.035,
+      "bevel": 0.042,
       "strength": 1.2,
       "density": 2200.0,
       "anchored": false,
@@ -138,7 +138,7 @@
         1.0587500000000003,
         0.5
       ],
-      "bevel": 0.035,
+      "bevel": 0.042,
       "strength": 1.1,
       "density": 2200.0,
       "anchored": false,

@@ -465,7 +465,11 @@ namespace BrawlArcano.Destruction {
             activeBodies.Add(rb);
             while(activeBodies.Count>maxActiveBodies){
                 var old=activeBodies[0];activeBodies.RemoveAt(0);
-                if(old){old.isKinematic=true;old.detectCollisions=false;}
+                if(!old)continue;
+                // Prefer sleep over destroying gameplay collision; disable only when far over budget.
+                if(old.linearVelocity.sqrMagnitude<.04f){old.Sleep();continue;}
+                old.isKinematic=true;
+                // Keep colliders so holes/debris still block projectiles at rest.
             }
         }
 

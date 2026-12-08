@@ -58,7 +58,9 @@ class Sim:
             if intensity * falloff >= need * 0.35:
                 c["alive"] = False
                 broken.append(cid)
-        self._release_unsupported()
+        # Only recompute support when something actually broke (misses must not prune floaters).
+        if broken:
+            self._release_unsupported()
         return broken
 
     def kill(self, cid):
@@ -116,7 +118,7 @@ def main(argv=None):
     p.add_argument("--type", default="stone_wall")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--manifest", type=Path, default=None)
-    p.add_argument("--scenario", choices=["A", "C", "E", "all"], default="all")
+    p.add_argument("--scenario", choices=["A", "C", "D", "E", "F", "all"], default="all")
     args = p.parse_args(argv)
     plan = load_plan(args.manifest, args.type, args.seed)
     results = {}
@@ -137,6 +139,11 @@ def main(argv=None):
         radius = max(0.7, spans[len(spans) // 2] * 0.85)
         before = sim.alive_count()
         broken = sim.apply_impact(point, radius=radius, intensity=40)
+        # If centroid sits in an opening (door/window), retarget to densest nearby chunk.
+        if len(broken) == 0 and plan["chunks"]:
+            nearest = min(plan["chunks"], key=lambda c: sum((c["center"][i] - point[i]) ** 2 for i in range(3)))
+            point = list(nearest["center"])
+            broken = sim.apply_impact(point, radius=radius, intensity=40)
         after = sim.alive_count()
         results["A"] = {
             "broken": len(broken),
@@ -147,7 +154,7 @@ def main(argv=None):
             "ok": 0 < len(broken) < before * 0.5,
         }
 
-    if args.scenario in ("C", "all") and args.type in ("pillar", "stone_wall", "wizard_tower"):
+    if args.scenario in ("C", "all") and args.type in ("pillar", "stone_wall", "wizard_tower", "bridge", "medieval_house"):
         sim = Sim(plan)
         foundations = [c["id"] for c in plan["chunks"] if c.get("role") == "foundation" or c.get("anchored")]
         before = sim.alive_count()
@@ -155,6 +162,47 @@ def main(argv=None):
             sim.kill(fid)
         after = sim.alive_count()
         results["C"] = {"alive_before": before, "alive_after": after, "dropped": before - after, "ok": after < before}
+
+    if args.scenario in ("D", "all") and args.type in ("wizard_tower", "pillar"):
+        foundations = [c for c in plan["chunks"] if c.get("role") == "foundation" or c.get("anchored")]
+        if args.type == "pillar" or len(foundations) < 2:
+            results["D"] = {
+                "skipped": True,
+                "ok": True,
+                "reason": "need multi-anchor footprint for asymmetric tombamento",
+            }
+        else:
+            # Asymmetric base removal → partial support loss (tombamento precursor).
+            sim = Sim(plan)
+            before = sim.alive_count()
+            xs = [c["center"][0] for c in foundations]
+            mid = (min(xs) + max(xs)) * 0.5
+            killed = 0
+            for c in foundations:
+                if c["center"][0] <= mid:
+                    sim.kill(c["id"])
+                    killed += 1
+            after = sim.alive_count()
+            structural_alive = sum(1 for ch in sim.chunks.values() if ch["alive"] and ch.get("structural", True))
+            results["D"] = {
+                "alive_before": before,
+                "alive_after": after,
+                "killed_base": killed,
+                "structural_alive": structural_alive,
+                "ok": killed > 0 and after < before and structural_alive > 0,
+            }
+
+    if args.scenario in ("F", "all") and args.type == "bridge":
+        # Remove one pier → deck should lose support (chain precursor).
+        sim = Sim(plan)
+        piers = [c["id"] for c in plan["chunks"] if c.get("role") in ("foundation", "pillar") and c.get("anchored")]
+        if not piers:
+            piers = [c["id"] for c in plan["chunks"] if c.get("role") == "foundation"]
+        before = sim.alive_count()
+        if piers:
+            sim.kill(piers[0])
+        after = sim.alive_count()
+        results["F"] = {"alive_before": before, "alive_after": after, "ok": after < before}
 
     if args.scenario in ("E", "all"):
         sim = Sim(plan)

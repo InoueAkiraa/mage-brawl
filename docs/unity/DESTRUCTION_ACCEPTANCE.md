@@ -1,0 +1,37 @@
+# Destruction acceptance matrix (A–M)
+
+Evidence sources: headless Python (`simulate_destruction`, factory tests), EditMode graph tests, PlayMode lab (requires Unity license), Blender previews.
+
+| ID | Requirement | Headless evidence | Unity evidence |
+|---|---|---|---|
+| **A** | Localized hole at impact | `simulate_destruction … --scenario A` → `localized`+`hole_probe` | PlayMode `TestA_*`; Lab fire at WallStone |
+| **B** | Successive hits accumulate | Lab suite B / PlayMode `TestB_*` | Same |
+| **C** | Support removal drops upper | sim C (wall/pillar/tower/bridge/house) | PlayMode `TestC_*` |
+| **D** | Asymmetric base → tombamento | sim `--scenario D` on `wizard_tower`/`pillar` | Lab tower progressive base hits |
+| **E** | Full foundation loss → collapse | sim E (`structural_after≈0`) | Lab |
+| **F** | Chain / secondary | sim F on `bridge` (one pier); `DebrisImpactRelay` | Lab tower→house |
+| **G** | Materials differ | factory acceptance + PlayMode `TestG_*` | Lab WallWood vs Glass |
+| **H** | Playable opening | house door clear ≥1.1×2.05 in generator; hole_probe | Manual lab walkthrough |
+| **I** | Seeds / visual identity | generators + citadel_profile + previews | Studio batch |
+| **J** | Repro same seed | `input_hash` stable; acceptance J | — |
+| **K** | Secondary split no mass dupe | EditMode bond split / graph | PlayMode cluster |
+| **L** | Intact stable | PlayMode `TestL_*`; sim no spontaneous | Lab idle |
+| **M** | Performance | `benchmark_generation.py` plan budget JSON | `DestructionMetrics` + Profiler (licensed Editor) |
+
+## Commands
+
+```bash
+python3 tools/asset_factory/tests/test_acceptance_am.py
+python3 tools/asset_factory/tests/test_fracture.py
+python3 tools/asset_factory/simulate_destruction.py --type stone_wall --seed 42 --scenario all
+python3 tools/asset_factory/simulate_destruction.py --type wizard_tower --seed 99 --scenario D
+python3 tools/asset_factory/simulate_destruction.py --type bridge --seed 21 --scenario F
+python3 tools/asset_factory/benchmark_generation.py
+blender --background --factory-startup --python tools/asset_factory/render_preview.py -- \
+  --fbx unity/Assets/BrawlArcano/Art/Generated/Buildings/wall_stone_42.fbx \
+  --out unity/Assets/BrawlArcano/Art/Generated/Buildings/wall_stone_42_preview.png
+```
+
+## Blockers on cloud VM
+
+Unity EditMode/PlayMode PhysX: **no Editor license entitlement** on this agent. Code + PlayMode tests are in-repo; run locally with Personal/Plus license to close A–M PhysX columns.
