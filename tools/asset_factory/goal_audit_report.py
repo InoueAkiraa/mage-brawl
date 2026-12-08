@@ -97,7 +97,7 @@ def gather() -> dict:
         "runtime_plans": file_exists(ROOT / "docs/unity/destruction_runtime_plans.json"),
         "arena_damage_kits": file_exists(ROOT / "docs/unity/destruction_arena_damage_kits.json"),
         "damage_column_fbx": file_exists(
-            ROOT / "unity/Assets/BrawlArcano/Generated/Models/damage_column.fbx"
+            ROOT / "unity/Assets/BrawlArcano/Art/Generated/DamageKits/damage_column.fbx"
         ),
         "plan_column_json": file_exists(
             ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/Plans/column.json"

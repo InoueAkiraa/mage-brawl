@@ -32,6 +32,7 @@ ARENAS = ROOT / "data" / "arenas"
 OUT = ROOT / "docs" / "unity" / "destruction_structure_coverage.json"
 FACTORY = ROOT / "unity/Assets/BrawlArcano/Art/Generated/Buildings"
 GEN_MODELS = ROOT / "unity/Assets/BrawlArcano/Generated/Models"
+DAMAGE_KITS = ROOT / "unity/Assets/BrawlArcano/Art/Generated/DamageKits"
 RUNTIME_PLANS = ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/Plans"
 
 # Kinds for which ArenaFactory prefers damage_<kind> or damage_wing_wall / citadel heroes
@@ -78,12 +79,16 @@ def factory_assets_for(kind: str) -> list[str]:
     return [n for n in names if (FACTORY / n).is_file()]
 
 
+def _damage_fbx(name: str) -> bool:
+    return (DAMAGE_KITS / name).is_file() or (GEN_MODELS / name).is_file()
+
+
 def has_damage_model(kind: str) -> bool:
     if kind in ("observatory_gate", "wing_wall"):
-        return (GEN_MODELS / f"damage_{kind}.fbx").is_file()
+        return _damage_fbx(f"damage_{kind}.fbx")
     if kind == "wall":
-        return (GEN_MODELS / "damage_wing_wall.fbx").is_file() or (GEN_MODELS / "damage_wall.fbx").is_file()
-    return (GEN_MODELS / f"damage_{kind}.fbx").is_file()
+        return _damage_fbx("damage_wing_wall.fbx") or _damage_fbx("damage_wall.fbx")
+    return _damage_fbx(f"damage_{kind}.fbx")
 
 
 def has_runtime_plan(kind: str) -> bool:

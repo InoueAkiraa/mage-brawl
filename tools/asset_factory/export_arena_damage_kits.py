@@ -17,7 +17,8 @@ from pathlib import Path
 
 # Blender injects -- script args after --
 ARGS = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
-OUT = Path(ARGS[0]) if ARGS else Path("unity/Assets/BrawlArcano/Generated/Models")
+# Tracked path (unity/Generated/ is gitignored). ProjectBuilder also merges these into ArtCatalog.
+OUT = Path(ARGS[0]) if ARGS else Path("unity/Assets/BrawlArcano/Art/Generated/DamageKits")
 REPORT = Path(ARGS[1]) if len(ARGS) > 1 else Path("docs/unity/destruction_arena_damage_kits.json")
 
 ROOT = Path(__file__).resolve().parents[2]

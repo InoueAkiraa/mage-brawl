@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-08T22:26:08.746630+00:00",
+  "generated_at_utc": "2026-12-08T22:26:33.956650+00:00",
   "tests": [
     {
       "cmd": "python3 tools/asset_factory/tests/test_nl_request.py",
@@ -19,7 +19,7 @@
       "cmd": "python3 tools/asset_factory/tests/test_acceptance_am.py",
       "exit_code": 0,
       "ok": true,
-      "stdout_tail": "test_m_plan_ms=10.1\nacceptance_am_ok\n",
+      "stdout_tail": "test_m_plan_ms=11.4\nacceptance_am_ok\n",
       "stderr_tail": ""
     },
     {
