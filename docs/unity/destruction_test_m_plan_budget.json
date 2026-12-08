@@ -1,0 +1,145 @@
+{
+  "ok": true,
+  "jobs": 17,
+  "total_plan_ms": 31.83,
+  "avg_plan_ms": 1.87,
+  "note": "Unity PhysX FPS/CPU/alloc metrics require licensed Editor PlayMode lab",
+  "results": [
+    {
+      "type": "stone_wall",
+      "seed": 42,
+      "plan_ms": 3.636,
+      "chunks": 46,
+      "bonds": 44,
+      "hash": "90ef1898b8b59e93"
+    },
+    {
+      "type": "wood_wall",
+      "seed": 7,
+      "plan_ms": 0.456,
+      "chunks": 15,
+      "bonds": 38,
+      "hash": "aafc7a3b1e581e8f"
+    },
+    {
+      "type": "pillar",
+      "seed": 11,
+      "plan_ms": 0.353,
+      "chunks": 7,
+      "bonds": 6,
+      "hash": "db314d8723beb283"
+    },
+    {
+      "type": "wizard_tower",
+      "seed": 99,
+      "plan_ms": 10.461,
+      "chunks": 315,
+      "bonds": 695,
+      "hash": "e9b5a5dd361c91b6"
+    },
+    {
+      "type": "bridge",
+      "seed": 21,
+      "plan_ms": 0.756,
+      "chunks": 37,
+      "bonds": 77,
+      "hash": "f59529ba9bef4ddb"
+    },
+    {
+      "type": "glass_panel",
+      "seed": 3,
+      "plan_ms": 0.515,
+      "chunks": 24,
+      "bonds": 75,
+      "hash": "58066a1b224b9907"
+    },
+    {
+      "type": "medieval_house",
+      "seed": 55,
+      "plan_ms": 5.841,
+      "chunks": 229,
+      "bonds": 703,
+      "hash": "32dd0202653f6ae9"
+    },
+    {
+      "type": "curtain_wall",
+      "seed": 77,
+      "plan_ms": 3.673,
+      "chunks": 169,
+      "bonds": 519,
+      "hash": "e1c66a6d5752079b"
+    },
+    {
+      "type": "ruins",
+      "seed": 88,
+      "plan_ms": 2.261,
+      "chunks": 116,
+      "bonds": 249,
+      "hash": "963e0e7a41fcc467"
+    },
+    {
+      "type": "gate",
+      "seed": 33,
+      "plan_ms": 0.635,
+      "chunks": 28,
+      "bonds": 55,
+      "hash": "65650d39053a6933"
+    },
+    {
+      "type": "stairs",
+      "seed": 14,
+      "plan_ms": 0.51,
+      "chunks": 12,
+      "bonds": 29,
+      "hash": "d3410e57d0a9979c"
+    },
+    {
+      "type": "door",
+      "seed": 5,
+      "plan_ms": 0.496,
+      "chunks": 9,
+      "bonds": 14,
+      "hash": "a675de6447645a48"
+    },
+    {
+      "type": "window",
+      "seed": 8,
+      "plan_ms": 0.543,
+      "chunks": 24,
+      "bonds": 77,
+      "hash": "c9290c6a7d9b8962"
+    },
+    {
+      "type": "foundation",
+      "seed": 2,
+      "plan_ms": 0.499,
+      "chunks": 19,
+      "bonds": 12,
+      "hash": "5db3c6d1fc803945"
+    },
+    {
+      "type": "beam",
+      "seed": 17,
+      "plan_ms": 0.166,
+      "chunks": 6,
+      "bonds": 5,
+      "hash": "2daba801894f1014"
+    },
+    {
+      "type": "roof",
+      "seed": 19,
+      "plan_ms": 0.533,
+      "chunks": 54,
+      "bonds": 93,
+      "hash": "b60752dfcac4f5a7"
+    },
+    {
+      "type": "floor",
+      "seed": 27,
+      "plan_ms": 0.468,
+      "chunks": 16,
+      "bonds": 24,
+      "hash": "937603644344cdfa"
+    }
+  ]
+}

@@ -47,3 +47,8 @@ Manifest `destruction.manifest.v1` (JSON next to FBX): seed, generator version, 
 **All constructions destructible:** `StructureDestructibleBootstrap` binds every non-fixed `StructureView` (authored `Block_*` or runtime grid chunks). Arena collision envelopes and HP authority unchanged.
 
 See `docs/DESTRUCTIBLE_ASSET_FACTORY.md` and `docs/DESTRUCTION_DEPENDENCIES.md`.
+
+
+## Test M (partial, headless)
+
+Plan generation budget sample: `docs/unity/destruction_test_m_plan_budget.json` via `python3 tools/asset_factory/benchmark_generation.py`. Full PhysX frametime/FPS requires licensed Unity PlayMode.
