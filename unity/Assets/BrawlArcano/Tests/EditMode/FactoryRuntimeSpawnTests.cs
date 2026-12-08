@@ -79,6 +79,42 @@ public sealed class FactoryRuntimeSpawnTests {
         Object.DestroyImmediate(root);
     }
 
+    [Test] public void DamageKitResourcePathMapsKinds(){
+        Assert.That(RuntimeMeshChunker.DamageKitResourcePath("column"),Is.EqualTo("Destruction/DamageKits/damage_column"));
+        Assert.That(RuntimeMeshChunker.DamageKitResourcePath("wall"),Is.EqualTo("Destruction/DamageKits/damage_wall"));
+        Assert.That(RuntimeMeshChunker.DamageKitResourcePath("icewall"),Is.EqualTo("Destruction/DamageKits/damage_icepillar"));
+        Assert.That(RuntimeMeshChunker.DamageKitResourcePath("glass"),Is.EqualTo("Destruction/DamageKits/damage_crystal"));
+        Assert.That(RuntimeMeshChunker.DamageKitResourcePath("nope"),Is.Null);
+    }
+
+    [Test] public void AdoptDamageKitBlocksFitsStageNamedAshlarIntoEnvelope(){
+        var visual=new GameObject("Visual");
+        var kit=new GameObject("damage_wall_tmp");
+        // Synthetic ashlar matching kit naming (server KitLayouts).
+        string[] names={
+            "Block_RuinBase_001","Block_DamageLower_001","Block_DamageLower_002",
+            "Block_DamageMiddle_001","Block_DamageTop_001","Block_DamageTop_002"
+        };
+        for(int i=0;i<names.Length;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=names[i];
+            g.transform.SetParent(kit.transform,false);
+            g.transform.localPosition=new Vector3((i%3)-1,i*.4f,0);
+            g.transform.localScale=new Vector3(.8f,.35f,.5f);
+        }
+        var env=new Bounds(new Vector3(10,2,3),new Vector3(4,3,.6f));
+        int n=RuntimeMeshChunker.AdoptDamageKitBlocks(visual.transform,kit.transform,env,64);
+        Assert.That(n,Is.EqualTo(6));
+        var host=visual.transform.Find("RuntimeChunks_KitFbx");
+        Assert.That(host,Is.Not.Null);
+        Assert.That(host.childCount,Is.EqualTo(6));
+        Assert.That(host.GetChild(0).name,Does.StartWith("Block_"));
+        // Fitted ashlar should sit inside/near the envelope center band.
+        Assert.That(Vector3.Distance(host.position,env.center),Is.LessThan(.05f));
+        Object.DestroyImmediate(kit);
+        Object.DestroyImmediate(visual);
+    }
+
     [Test] public void MaterialWeakenZonesExistForElementMagic(){
         var root=new GameObject("magic_wall");
         var building=root.AddComponent<DestructibleBuilding>();

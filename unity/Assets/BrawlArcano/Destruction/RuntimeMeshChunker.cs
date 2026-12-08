@@ -44,10 +44,12 @@ namespace BrawlArcano.Destruction {
             Material mat=PickMaterial(renderers,kind);
 
             // Net-sync path: same envelope as server destructionChunks.destructibleEnvelope.
-            // KitLayouts (stage names) → Plans → aspect-aware grid.
+            // DamageKits FBX (true ashlar Block_*) → KitLayouts cubes → Plans → grid.
             if(spec!=null){
                 var env=EnvelopeFromSpec(spec);
                 if(env.size.sqrMagnitude>.01f){
+                    int fromFbxEnv=TrySpawnFromDamageKit(visualRoot,kind,env,maxChunks);
+                    if(fromFbxEnv>=4)return fromFbxEnv;
                     int fromKitEnv=TrySpawnFromKitLayout(visualRoot,kind,env,mat,maxChunks);
                     if(fromKitEnv>=4)return fromKitEnv;
                     int fromPlanEnv=TrySpawnFromPlan(visualRoot,kind,env,mat,maxChunks);
@@ -58,12 +60,110 @@ namespace BrawlArcano.Destruction {
             }
 
             Bounds layout=DestructibleVisualBounds(world,kind);
+            int fromFbx=TrySpawnFromDamageKit(visualRoot,kind,layout,maxChunks);
+            if(fromFbx>=4)return fromFbx;
             int fromKit=TrySpawnFromKitLayout(visualRoot,kind,layout,mat,maxChunks);
             if(fromKit>=4)return fromKit;
             int fromPlan=TrySpawnFromPlan(visualRoot,kind,layout,mat,maxChunks);
             if(fromPlan>=4)return fromPlan;
 
             return SpawnGrid(visualRoot,kind,layout,mat,cell,maxChunks);
+        }
+
+        /// <summary>Resources path for authored damage_* ashlar FBX (null if kind unmapped).</summary>
+        public static string DamageKitResourcePath(string kind){
+            var key=PlanKeyFor(kind);
+            return key==null?null:"Destruction/DamageKits/damage_"+key;
+        }
+
+        /// <summary>
+        /// Instantiate Resources damage_* FBX and fit Block_* ashlar into the envelope.
+        /// Names stay Block_DamageLower_* so server KitLayouts ids match without centers.
+        /// </summary>
+        static int TrySpawnFromDamageKit(Transform visualRoot,string kind,Bounds world,int maxChunks){
+            var path=DamageKitResourcePath(kind);
+            if(path==null||world.size.sqrMagnitude<.01f)return 0;
+            var prefab=Resources.Load<GameObject>(path);
+            if(!prefab)return 0;
+            var temp=Object.Instantiate(prefab);
+            temp.name="damage_kit_tmp";
+            temp.transform.position=Vector3.zero;
+            temp.transform.rotation=Quaternion.identity;
+            temp.transform.localScale=Vector3.one;
+            int n=AdoptDamageKitBlocks(visualRoot,temp.transform,world,maxChunks);
+            Object.Destroy(temp);
+            return n;
+        }
+
+        /// <summary>
+        /// Fit an already-instantiated damage kit under visualRoot into world envelope.
+        /// Public for EditMode tests with synthetic Block_* hierarchies.
+        /// </summary>
+        public static int AdoptDamageKitBlocks(Transform visualRoot,Transform kitRoot,Bounds world,int maxChunks){
+            if(!visualRoot||!kitRoot||world.size.sqrMagnitude<.01f)return 0;
+            var blocks=new System.Collections.Generic.List<Transform>(64);
+            CollectBlockTransforms(kitRoot,blocks);
+            if(blocks.Count<4)return 0;
+
+            Bounds kitBounds=default;
+            bool any=false;
+            for(int i=0;i<blocks.Count;i++){
+                var t=blocks[i];
+                if(!t)continue;
+                var r=t.GetComponent<Renderer>();
+                if(r&&r.enabled){
+                    if(!any){kitBounds=r.bounds;any=true;}
+                    else kitBounds.Encapsulate(r.bounds);
+                    continue;
+                }
+                // Primitive / mesh-less: use transform position as a point sample.
+                var p=t.position;
+                if(!any){kitBounds=new Bounds(p,Vector3.one*.2f);any=true;}
+                else kitBounds.Encapsulate(p);
+            }
+            if(!any||kitBounds.size.sqrMagnitude<.0001f)return 0;
+
+            var host=new GameObject("RuntimeChunks_KitFbx");
+            host.transform.SetParent(visualRoot,false);
+            host.transform.position=world.center;
+            host.transform.rotation=Quaternion.identity;
+            host.transform.localScale=Vector3.one;
+
+            Vector3 scale=new Vector3(
+                world.size.x/Mathf.Max(.001f,kitBounds.size.x),
+                world.size.y/Mathf.Max(.001f,kitBounds.size.y),
+                world.size.z/Mathf.Max(.001f,kitBounds.size.z));
+
+            int adopted=0;
+            // Stable order: sort by name so server KitLayout order is not required for id match.
+            blocks.Sort((a,b)=>string.CompareOrdinal(a?a.name:"",b?b.name:""));
+            for(int i=0;i<blocks.Count&&adopted<maxChunks;i++){
+                var t=blocks[i];
+                if(!t)continue;
+                // World offset from kit center → scaled → host local.
+                Vector3 worldOffset=t.position-kitBounds.center;
+                Vector3 local=new Vector3(worldOffset.x*scale.x,worldOffset.y*scale.y,worldOffset.z*scale.z);
+                t.SetParent(host.transform,false);
+                t.localPosition=local;
+                t.localRotation=Quaternion.identity;
+                var ls=t.localScale;
+                t.localScale=new Vector3(
+                    Mathf.Max(.05f,Mathf.Abs(ls.x)*scale.x),
+                    Mathf.Max(.05f,Mathf.Abs(ls.y)*scale.y),
+                    Mathf.Max(.05f,Mathf.Abs(ls.z)*scale.z));
+                adopted++;
+            }
+            // Drop unused leftovers still under kitRoot.
+            return adopted;
+        }
+
+        static void CollectBlockTransforms(Transform root,System.Collections.Generic.List<Transform> into){
+            if(!root)return;
+            var all=root.GetComponentsInChildren<Transform>(true);
+            for(int i=0;i<all.Length;i++){
+                var n=all[i].name;
+                if(n.StartsWith("Block_")||n.StartsWith("Chunk_"))into.Add(all[i]);
+            }
         }
 
         /// <summary>Mirrors server destructionChunks.destructibleEnvelope (Y-up world).</summary>

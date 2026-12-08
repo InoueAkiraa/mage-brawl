@@ -32,8 +32,8 @@ Pedidos de muro, torre, casa, ponte, ruína, portão, parede cortina, conversão
 - Nomes `Block_*` / manifests `destruction.manifest.v1`; seed+params ⇒ `input_hash` estável.
 - Cosmético (pó/chips) ≠ buraco jogável; buraco = chunk/collider removido.
 - Com `DestructibleBuilding` bound, `StructureView.PresentStage` **não** esconde bandas Damage* por HP — ashlar localizado vive nos `Block_*`.
-- Online: KitLayouts primeiro (`Block_DamageLower_*`) → Plans → grid; `brokenCenters` como fallback.
-- Layouts ashlar: `python3 tools/asset_factory/kit_layout.py` → `Resources/Destruction/KitLayouts` (client+server).
+- Online: DamageKits FBX ashlar → KitLayouts → Plans → grid; ids `Block_DamageLower_*`; `brokenCenters` fallback.
+- Layouts: `kit_layout.py` + `sync_damage_kits_to_resources.py` (FBX em Resources para bind sem ProjectBuilder).
 - PhysX PlayMode exige Unity Personal via **Hub** → copiar `Unity_lic.ulf` para a VM → `unity_personal_license.py install-lic` (ALF manual não cobre Personal no Unity 6; secret de app publish não chega nesta VM).
 - CoACD só se colliders de chunk forem insuficientes; OpenFracture atrás de `IFractureBackend`.
 

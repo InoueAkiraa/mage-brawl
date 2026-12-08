@@ -144,24 +144,28 @@ def classify(kind: str, arena_id: str = "") -> dict:
         plan_kind = kind
 
     if uses_biome_or_citadel_hero(arena_id, kind) and has_kit_layout(plan_kind):
+        has_fbx = has_damage_model(plan_kind) or has_damage_model(kind)
         return {
             "fidelity": "factory_kit_layout_runtime",
-            "hole_quality": "stage_named_ashlar_aabb",
-            "art_key_hint": "hero_mesh+Resources_kit_layout",
+            "hole_quality": "true_ashlar_scaled_kit_fbx" if has_fbx else "stage_named_ashlar_aabb",
+            "art_key_hint": "hero_mesh+Resources_damage_kit" if has_fbx else "hero_mesh+Resources_kit_layout",
             "factory_prefabs_available": factory,
             "runtime_plan": True,
             "kit_layout": True,
-            "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*).",
+            "damage_kit_fbx": has_fbx,
+            "notes": "Citadel/biome hero preserved; RuntimeMeshChunker prefers DamageKits FBX Block_* then KitLayouts.",
         }
     if uses_biome_or_citadel_hero(arena_id, kind) and has_kit_layout("column") and kind in ("column", "basalt"):
+        has_fbx = has_damage_model("column") or has_damage_model(kind)
         return {
             "fidelity": "factory_kit_layout_runtime",
-            "hole_quality": "stage_named_ashlar_aabb",
-            "art_key_hint": "hero_mesh+column_kit_layout",
+            "hole_quality": "true_ashlar_scaled_kit_fbx" if has_fbx else "stage_named_ashlar_aabb",
+            "art_key_hint": "hero_mesh+column_damage_kit" if has_fbx else "hero_mesh+column_kit_layout",
             "factory_prefabs_available": factory,
             "runtime_plan": True,
             "kit_layout": True,
-            "notes": "Hero preserved; KitLayouts column drums via PlanKeyFor.",
+            "damage_kit_fbx": has_fbx,
+            "notes": "Hero preserved; DamageKits/KitLayouts column drums via PlanKeyFor.",
         }
     if uses_biome_or_citadel_hero(arena_id, kind) and has_runtime_plan(plan_kind):
         return {
@@ -193,14 +197,16 @@ def classify(kind: str, arena_id: str = "") -> dict:
             "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar.",
         }
     if has_kit_layout(kind):
+        has_fbx = has_damage_model(kind)
         return {
             "fidelity": "factory_kit_layout_runtime",
-            "hole_quality": "stage_named_ashlar_aabb",
-            "art_key_hint": "mesh+Resources_kit_layout",
+            "hole_quality": "true_ashlar_scaled_kit_fbx" if has_fbx else "stage_named_ashlar_aabb",
+            "art_key_hint": "mesh+Resources_damage_kit" if has_fbx else "mesh+Resources_kit_layout",
             "factory_prefabs_available": factory,
             "runtime_plan": True,
             "kit_layout": True,
-            "notes": "RuntimeMeshChunker scales Resources/Destruction/KitLayouts/{kind}.json into bounds.",
+            "damage_kit_fbx": has_fbx,
+            "notes": "RuntimeMeshChunker prefers DamageKits FBX then KitLayouts into bounds.",
         }
     if has_runtime_plan(kind):
         return {
@@ -326,7 +332,7 @@ def build_report() -> dict:
         },
         "fidelity_legend": {
             "authored_damage_blocks": "True localized ashlar holes via Damage*/Block_* FBX",
-            "factory_kit_layout_runtime": "KitLayouts Block_DamageLower_* scaled into bounds (preferred over Plans)",
+            "factory_kit_layout_runtime": "DamageKits FBX Block_* (preferred) or KitLayouts JSON, stage names, scaled into bounds",
             "factory_plan_runtime": "Factory AABB plan scaled into bounds (Resources) — localized holes without ArtCatalog rebuild",
             "factory_prefab_available": "Factory asset ready; not yet used at runtime",
             "runtime_mesh_chunker_fallback": "Grid proxy cells (trees/statues)",

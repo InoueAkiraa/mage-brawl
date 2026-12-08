@@ -1,6 +1,6 @@
 # Destruction Goal Audit (Headless Evidence)
 
-- Generated at (UTC): `2026-12-08T23:24:08.168870+00:00`
+- Generated at (UTC): `2026-12-08T23:25:27.220327+00:00`
 - Overall headless OK: **True**
 
 ## Tests

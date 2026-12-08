@@ -31,8 +31,8 @@
 
 Manifest `destruction.manifest.v1` (JSON next to FBX): seed, generator version, chunks[], bonds[], anchors[], materials[].
 Parsed via `DestructionJson` (rewrites `center`/`size` `[x,y,z]` arrays for JsonUtility) → `DestructibleManifest.TryParse` / runtime plans.
-Online: server + client prefer `Resources/Destruction/KitLayouts/{kind}.json` (`Block_DamageLower_*` stage names), then Plans (`Block_Damage_###`), scaled into the StructureDef envelope (grid only as fallback).
-`brokenCenters` still maps when authored FBX kits and runtime names diverge. With chunk gameplay collision, `StructureView.PresentStage` keeps Damage* bands active (no HP-stage vaporization of whole courses).
+Online: client prefers `Resources/Destruction/DamageKits/damage_{kind}` FBX (`Block_DamageLower_*` true ashlar fitted into the envelope), then KitLayouts JSON, then Plans, then grid. Server KitLayouts emit the same stage ids so `brokenChunkIds` match without centers when FBX binds.
+`brokenCenters` still maps when names diverge. With chunk gameplay collision, `StructureView.PresentStage` keeps Damage* bands active (no HP-stage vaporization of whole courses).
 
 ## Implementation status
 
