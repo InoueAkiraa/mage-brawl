@@ -34,5 +34,17 @@ namespace BrawlArcano.Destruction {
                 default: return 1f;
             }
         }
+
+        /// <summary>Build a PhysX material from profile friction/restitution (Unity 6 PhysicsMaterial).</summary>
+        public PhysicsMaterial BuildPhysicsMaterial(){
+            var m=new PhysicsMaterial(id+"_pm"){
+                dynamicFriction=Mathf.Clamp01(friction),
+                staticFriction=Mathf.Clamp01(friction),
+                bounciness=Mathf.Clamp01(bounciness),
+                frictionCombine=PhysicsMaterialCombine.Average,
+                bounceCombine=PhysicsMaterialCombine.Minimum
+            };
+            return m;
+        }
     }
 }

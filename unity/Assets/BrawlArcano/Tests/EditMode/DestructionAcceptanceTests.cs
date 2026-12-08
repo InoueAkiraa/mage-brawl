@@ -52,13 +52,17 @@ public sealed class DestructionAcceptanceTests {
 
     [Test] public void TestG_MaterialProfilesDiffer(){
         var stone=ScriptableObject.CreateInstance<DestructibleMaterialProfile>();
-        stone.id="stone";stone.fragility=.35f;stone.fireMultiplier=1f;
+        stone.id="stone";stone.fragility=.35f;stone.fireMultiplier=1f;stone.friction=.6f;stone.bounciness=.05f;
         var wood=ScriptableObject.CreateInstance<DestructibleMaterialProfile>();
         wood.id="wood";wood.fragility=.55f;wood.fireMultiplier=1.8f;
         var glass=ScriptableObject.CreateInstance<DestructibleMaterialProfile>();
         glass.id="glass";glass.fragility=.92f;glass.impactStrength=.18f;
         Assert.That(wood.ElementScale("fire"),Is.GreaterThan(stone.ElementScale("fire")));
         Assert.That(glass.fragility,Is.GreaterThan(stone.fragility));
+        var pm=stone.BuildPhysicsMaterial();
+        Assert.That(pm,Is.Not.Null);
+        Assert.That(pm.dynamicFriction,Is.EqualTo(stone.friction).Within(.001f));
+        Assert.That(pm.bounciness,Is.EqualTo(stone.bounciness).Within(.001f));
         Object.DestroyImmediate(stone);Object.DestroyImmediate(wood);Object.DestroyImmediate(glass);
         var catalogWood=DestructibleMaterialCatalog.Get("wood");
         var catalogStone=DestructibleMaterialCatalog.Get("stone");

@@ -462,17 +462,26 @@ namespace BrawlArcano.Destruction {
             TrackBody(rb);
         }
 
-        static Collider EnsureCollider(Transform t){
+        PhysicsMaterial cachedPhysMat;
+
+        Collider EnsureCollider(Transform t){
             var c=t.GetComponent<Collider>();
-            if(c)return c;
-            var mf=t.GetComponent<MeshFilter>();
-            if(mf&&mf.sharedMesh){
-                // Convex mesh keeps PhysX stable for ashlar chunks.
-                var mc=t.gameObject.AddComponent<MeshCollider>();
-                mc.sharedMesh=mf.sharedMesh;mc.convex=true;return mc;
+            if(!c){
+                var mf=t.GetComponent<MeshFilter>();
+                if(mf&&mf.sharedMesh){
+                    // Convex mesh keeps PhysX stable for ashlar chunks.
+                    var mc=t.gameObject.AddComponent<MeshCollider>();
+                    mc.sharedMesh=mf.sharedMesh;mc.convex=true;c=mc;
+                }else c=t.gameObject.AddComponent<BoxCollider>();
             }
-            var box=t.gameObject.AddComponent<BoxCollider>();
-            return box;
+            ApplyMaterialPhysics(c);
+            return c;
+        }
+
+        void ApplyMaterialPhysics(Collider c){
+            if(!c||!materialProfile)return;
+            if(!cachedPhysMat)cachedPhysMat=materialProfile.BuildPhysicsMaterial();
+            c.sharedMaterial=cachedPhysMat;
         }
 
         Vector3 Centroid(List<int> indices){

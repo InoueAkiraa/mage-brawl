@@ -48,3 +48,18 @@ Gera:
 ## Blockers on cloud VM
 
 Unity EditMode/PlayMode PhysX: **no Editor license entitlement** on this agent. Code + PlayMode tests are in-repo; run locally with Personal/Plus license to close A–M PhysX columns.
+
+### Ativar Unity Personal (elegível)
+
+Não versionar `.ulf`/tokens. Personal só se a conta for elegível ([termos](https://unity.com/products/unity-personal)).
+
+1. **Hub (recomendado no Windows/desktop):** Unity Hub → Sign in → Preferences/Licenses → Activate License → Unity Personal.
+2. **Manual nesta VM Linux (sem Hub logado):**
+   ```sh
+   EDITOR=~/Unity/Hub/Editor/6000.3.30f1/Unity
+   "$EDITOR" -batchmode -nographics -quit -createManualActivationFile -logfile /tmp/unity-alf.log
+   # Gera Unity_v*.alf no cwd; ative em https://license.unity3d.com/manual (login Unity ID)
+   # Baixe o .ulf e:
+   "$EDITOR" -batchmode -nographics -quit -manualLicenseFile /caminho/Unity_v6.ulf -logfile /tmp/unity-ulf.log
+   ```
+3. Confirme: `"$EDITOR" -batchmode -nographics -quit -logfile /tmp/unity-lic.log` sem `No valid Unity Editor license found`.

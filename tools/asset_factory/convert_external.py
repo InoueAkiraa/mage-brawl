@@ -44,6 +44,32 @@ def validate_mesh_object(ob) -> list[str]:
     return issues
 
 
+def heuristic_role(name: str, center_z: float, size) -> str:
+    """Conservative name/size heuristics — never claim production-ready without --roles-json."""
+    n = (name or "").lower()
+    sx, sy, sz = size
+    if any(k in n for k in ("found", "plinth", "base", "footing", "slab")) or center_z < 0.35:
+        return "foundation"
+    if any(k in n for k in ("column", "pillar", "pilaster", "colon")):
+        return "column"
+    if any(k in n for k in ("beam", "lintel", "joist", "arch")):
+        return "beam"
+    if any(k in n for k in ("roof", "eave", "gable", "tile")):
+        return "roof"
+    if any(k in n for k in ("ornament", "trim", "cornice", "mould", "mold", "relief")):
+        return "ornament"
+    if any(k in n for k in ("door", "gate")):
+        return "door"
+    if any(k in n for k in ("window", "glazing", "pane")):
+        return "window"
+    # Flat wide short → floor plate; tall thin → wall
+    if sz < 0.35 and sx > 1.2 and sy > 1.2:
+        return "floor"
+    if sz > 1.2 and min(sx, sy) < 0.55:
+        return "infill_wall"
+    return "infill_wall"
+
+
 def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("--input", type=Path, required=True)
@@ -87,7 +113,10 @@ def main(argv=None):
         xs, ys, zs = zip(*[(v.x, v.y, v.z) for v in bb])
         cx, cy, cz = (min(xs) + max(xs)) * 0.5, (min(ys) + max(ys)) * 0.5, (min(zs) + max(zs)) * 0.5
         sx, sy, sz = max(xs) - min(xs), max(ys) - min(ys), max(zs) - min(zs)
-        role = roles.get(ob.name, "infill_wall")
+        size = (max(0.05, sx), max(0.05, sy), max(0.05, sz))
+        role = roles.get(ob.name) if roles else None
+        if not role:
+            role = heuristic_role(ob.name, cz, size)
         structural = role not in ("ornament", "door", "window")
         anchored = role == "foundation" or cz < 0.4
         chunk_id = f"ext_{args.seed:08x}_{cid:04d}"
@@ -100,12 +129,13 @@ def main(argv=None):
                 "material": "CitadelAshlar",
                 "level": 3,
                 "center": [round(cx, 4), round(cy, 4), round(cz, 4)],
-                "size": [round(max(0.05, sx), 4), round(max(0.05, sy), 4), round(max(0.05, sz), 4)],
+                "size": [round(size[0], 4), round(size[1], 4), round(size[2], 4)],
                 "bevel": 0.02,
                 "strength": 1.0 if structural else 0.4,
                 "density": 2200.0,
                 "anchored": anchored,
                 "source_object": ob.name,
+                "role_source": "roles_json" if ob.name in roles else "heuristic",
             }
         )
         # rename for Unity convention
@@ -129,7 +159,12 @@ def main(argv=None):
 
     ready = len(chunks) > 0 and not any("too_thin" in i or "empty_mesh" in i for i in report_issues)
     if not roles:
-        report_issues.append("roles_unassigned:provide --roles-json for production readiness")
+        report_issues.append(
+            "roles_heuristic_only:provide --roles-json to confirm structural roles for production readiness"
+        )
+        ready = False
+    elif any(c.get("role_source") == "heuristic" for c in chunks):
+        report_issues.append("partial_roles:some objects missing from --roles-json used heuristics")
         ready = False
 
     params = {"type": "external", "seed": args.seed, "source": str(src)}
