@@ -29,8 +29,42 @@ namespace BrawlArcano.EditorTools {
             foreach(var go in Selection.gameObjects){
                 var adapter=go.GetComponent<ExistingAssetAdapter>()??go.AddComponent<ExistingAssetAdapter>();
                 adapter.Bind();
+                if(!go.GetComponent<DestructionDebugDraw>())go.AddComponent<DestructionDebugDraw>();
                 EditorUtility.SetDirty(go);
             }
+        }
+
+        [MenuItem(Menu+"Batch Plan Only (cache)")]
+        public static void MenuBatchPlan()=>RunBatchPlanOnly();
+
+        /// <summary>Programmatic batch plan (incremental cache) for AI/agents.</summary>
+        public static int RunBatchPlanOnly(){
+            var root=RepoRoot;
+            var py=Path.Combine(root,"tools","asset_factory","batch_generate.py");
+            var outDir=Path.Combine(root,"unity","Assets","BrawlArcano","Art","Generated","Buildings");
+            return RunPython(py,$"--plan-only --out-dir \"{outDir}\"");
+        }
+
+        /// <summary>Expand L2 modules into L3 shards beside a factory manifest.</summary>
+        public static int RunHierarchyBake(string unityRelativeManifest,int maxChunks=16){
+            var root=RepoRoot;
+            var man=Path.Combine(root,"unity",unityRelativeManifest.Replace('\\','/'));
+            var py=Path.Combine(root,"tools","asset_factory","bake_hierarchy.py");
+            return RunPython(py,$"--manifest \"{man}\" --max-chunks {maxChunks}");
+        }
+
+        static int RunPython(string script,string args){
+            var root=RepoRoot;
+            var psi=new ProcessStartInfo("python3",$"\"{script}\" {args}"){
+                WorkingDirectory=root,RedirectStandardOutput=true,RedirectStandardError=true,UseShellExecute=false
+            };
+            using var p=Process.Start(psi);
+            var stdout=p.StandardOutput.ReadToEnd();
+            var stderr=p.StandardError.ReadToEnd();
+            p.WaitForExit();
+            UnityEngine.Debug.Log($"[AssetFactory] python exit={p.ExitCode}\n{stdout}\n{stderr}");
+            AssetDatabase.Refresh();
+            return p.ExitCode;
         }
 
         /// <summary>Programmatic entry for AI/agents — same as menu.</summary>

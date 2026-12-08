@@ -31,10 +31,10 @@ namespace BrawlArcano.EditorTools {
             Place("Door",$"{Gen}/door_05.fbx",new Vector3(-8,0,-2));
             Place("Window",$"{Gen}/window_08.fbx",new Vector3(-6,0,-2));
             Place("Foundation",$"{Gen}/foundation_02.fbx",new Vector3(8,0,-4));
-            Place("House",$"{Gen}/house_55.fbx",new Vector3(10,0,6));
             Place("Beam",$"{Gen}/beam_17.fbx",new Vector3(-10,1.2f,0));
             Place("Floor",$"{Gen}/floor_27.fbx",new Vector3(0,0,-10));
             Place("Roof",$"{Gen}/roof_19.fbx",new Vector3(6,2.5f,-8));
+            Place("Stairs",$"{Gen}/stairs_14.fbx",new Vector3(-12,0,-6));
 
             var cam=Camera.main;
             if(cam){cam.transform.position=new Vector3(0,8,-14);cam.transform.rotation=Quaternion.Euler(25,0,0);}

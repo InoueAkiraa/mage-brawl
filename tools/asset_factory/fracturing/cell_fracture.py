@@ -124,17 +124,19 @@ def procedural_box_shards(
     return shards
 
 
-def fracture_plan_chunk(chunk: dict, *, seed: int = 0, material: str | None = None) -> list[dict]:
+def fracture_plan_chunk(
+    chunk: dict, *, seed: int = 0, material: str | None = None, level: int | None = None
+) -> list[dict]:
     """Produce child shards for one manifest chunk (bake-time hierarchy expansion)."""
     mat = material or chunk.get("material") or "stone"
     center = tuple(chunk.get("center") or (0, 0, 0))
     size = tuple(chunk.get("size") or (1, 1, 1))
-    level = int(chunk.get("level") or 3) + 1
+    child_level = level if level is not None else int(chunk.get("level") or 3) + 1
     return procedural_box_shards(
         center=center,
         size=size,
         material=mat,
         seed=seed ^ hash(chunk.get("id", "x")) & 0xFFFFFFFF,
         parent_id=chunk.get("id", "chunk"),
-        level=min(4, level),
+        level=min(4, child_level),
     )

@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "art_pipeline"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from art_style.load_profile import load as load_profile
 
-GENERATOR_VERSION = 1
+GENERATOR_VERSION = 2
 SCHEMA = "destruction.manifest.v1"
 
 
@@ -38,13 +38,13 @@ def plan_wall(
         chunks.append(kw)
         cid += 1
 
+    irr = float(profile.get("ashlar_irregularity", 0.02))
     for row in range(rows):
-        x = -length * 0.5
-        stagger = (row % 2) * 0.35
-        x += stagger
+        stagger = (row % 2) * rng.uniform(0.28, 0.42)
+        x = -length * 0.5 + stagger
         while x < length * 0.5 - 0.05:
             rem = length * 0.5 - x
-            w = min(rem, rng.uniform(0.55, 0.95))
+            w = min(rem, rng.uniform(0.5, 1.05))
             if rem - w < 0.35:
                 w = rem
             role = "foundation" if row == 0 else ("coping" if row >= rows - 1 else "structural_wall")
@@ -53,9 +53,13 @@ def plan_wall(
                 structural=True,
                 material="CitadelRecess" if row == 0 else ("CitadelTrim" if role == "coping" else "CitadelAshlar"),
                 level=2 if row == 0 else 3,
-                center=[round(x + w * 0.5, 4), 0.0, round(pitch * (row + 0.5), 4)],
-                size=[round(w - gap, 4), round(thickness + rng.uniform(-0.03, 0.03), 4), round(pitch - gap, 4)],
-                bevel=bevel,
+                center=[
+                    round(x + w * 0.5 + rng.uniform(-irr, irr), 4),
+                    round(rng.uniform(-irr, irr), 4),
+                    round(pitch * (row + 0.5) + rng.uniform(-irr * 0.5, irr * 0.5), 4),
+                ],
+                size=[round(w - gap, 4), round(thickness + rng.uniform(-0.04, 0.04), 4), round(pitch - gap, 4)],
+                bevel=bevel * (0.7 if rng.random() < 0.1 else 1.0),
                 strength=1.4 if row == 0 else 1.1,
                 density=2200.0,
                 anchored=row == 0,

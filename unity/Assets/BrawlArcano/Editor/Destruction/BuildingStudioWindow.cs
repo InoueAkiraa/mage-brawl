@@ -2,6 +2,7 @@ using System.IO;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
+using BrawlArcano.Destruction;
 
 namespace BrawlArcano.EditorTools {
     /// <summary>UI Toolkit Building Studio — all actions also available via DestructibleBuildingStudio.RunFactory.</summary>
@@ -11,6 +12,7 @@ namespace BrawlArcano.EditorTools {
         float width=4f,height=2.8f,thickness=.55f;
         int floors=3;
         Label log;
+        DestructionDebugDraw.Mode debugMode=DestructionDebugDraw.Mode.All;
 
         [MenuItem("Brawl Arcano/Destruction/Building Studio")]
         public static void Open()=>GetWindow<BuildingStudioWindow>("Destructible Building Studio");
@@ -55,9 +57,23 @@ namespace BrawlArcano.EditorTools {
             row.Add(gen);row.Add(bind);row.Add(prefabs);
             root.Add(row);
 
+            var batchRow=new VisualElement{style={flexDirection=FlexDirection.Row,marginTop=6}};
+            batchRow.Add(new Button(BatchPlan){text="Batch plan (cache)",style={flexGrow=1}});
+            batchRow.Add(new Button(BakeHierarchy){text="Bake hierarchy L→L+1",style={flexGrow=1}});
+            batchRow.Add(new Button(()=>DestructionLabBuilder.Build()){text="Refresh Lab",style={flexGrow=1}});
+            root.Add(batchRow);
+
+            var debug=new EnumField("Debug overlay",debugMode);
+            debug.RegisterValueChangedCallback(e=>{
+                debugMode=(DestructionDebugDraw.Mode)e.newValue;
+                ApplyDebugMode();
+            });
+            root.Add(debug);
+
             var debugRow=new VisualElement{style={flexDirection=FlexDirection.Row,marginTop=6}};
-            debugRow.Add(new Button(()=>SceneView.RepaintAll()){text="Refresh SceneView",style={flexGrow=1}});
+            debugRow.Add(new Button(()=>{ApplyDebugMode();SceneView.RepaintAll();}){text="Apply debug",style={flexGrow=1}});
             debugRow.Add(new Button(OpenDocs){text="Abrir docs",style={flexGrow=1}});
+            debugRow.Add(new Button(OpenAcceptance){text="Matriz A–M",style={flexGrow=1}});
             root.Add(debugRow);
 
             log=new Label("Pronto."){style={whiteSpace=WhiteSpace.Normal,marginTop=10}};
@@ -71,15 +87,47 @@ namespace BrawlArcano.EditorTools {
             log.text=code==0?$"OK → {stem}.fbx + manifest":$"Falhou exit={code}. Verifique Blender / BRAWL_BLENDER.";
         }
 
+        void BatchPlan(){
+            log.text="Batch plan…";
+            int code=DestructibleBuildingStudio.RunBatchPlanOnly();
+            log.text=code==0?"Batch plan OK (cache incremental).":$"Batch falhou exit={code}";
+        }
+
+        void BakeHierarchy(){
+            var stem=$"Assets/BrawlArcano/Art/Generated/Buildings/{assetType}_{seed:D2}.manifest.json";
+            log.text="Bake hierarchy…";
+            int code=DestructibleBuildingStudio.RunHierarchyBake(stem);
+            log.text=code==0?$"Hierarchy bake OK for {stem}":$"Hierarchy bake falhou exit={code}";
+        }
+
         void BindSelection(){
             DestructibleBuildingStudio.BindSelected();
-            log.text="Bind aplicado na seleção.";
+            foreach(var go in Selection.gameObjects){
+                if(!go.GetComponent<DestructionDebugDraw>())go.AddComponent<DestructionDebugDraw>();
+            }
+            ApplyDebugMode();
+            log.text="Bind + debug draw na seleção.";
+        }
+
+        void ApplyDebugMode(){
+            foreach(var d in Object.FindObjectsByType<DestructionDebugDraw>(FindObjectsSortMode.None))
+                d.DrawMode=debugMode;
+            foreach(var go in Selection.gameObjects){
+                var d=go.GetComponent<DestructionDebugDraw>()??go.AddComponent<DestructionDebugDraw>();
+                d.DrawMode=debugMode;
+            }
         }
 
         void OpenDocs(){
             var path=Path.GetFullPath(Path.Combine(Application.dataPath,"../../docs/DESTRUCTIBLE_ASSET_FACTORY.md"));
             if(File.Exists(path))EditorUtility.OpenWithDefaultApp(path);
             else log.text="docs/DESTRUCTIBLE_ASSET_FACTORY.md não encontrado.";
+        }
+
+        void OpenAcceptance(){
+            var path=Path.GetFullPath(Path.Combine(Application.dataPath,"../../docs/unity/DESTRUCTION_ACCEPTANCE.md"));
+            if(File.Exists(path))EditorUtility.OpenWithDefaultApp(path);
+            else log.text="acceptance doc missing";
         }
     }
 }

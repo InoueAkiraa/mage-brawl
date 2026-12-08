@@ -97,6 +97,23 @@ Depois no Unity: **Build Prefabs From Generated FBX** ou `DestructiblePrefabBuil
 - Late join: `DestructionStateLog` + `ApplyBrokenChunkIds`
 - Wind cut: `ApplyDirectionalCut` (+ OpenFracture opcional)
 
+## Studio / agentes (parity)
+
+```bash
+# Batch plan + cache
+python3 tools/asset_factory/batch_generate.py --plan-only --out-dir unity/Assets/BrawlArcano/Art/Generated/Buildings
+
+# Hierarchy bake (L2→L3 or L3→L4 shards; writes *.hier.manifest.json)
+python3 tools/asset_factory/bake_hierarchy.py \
+  --manifest unity/Assets/BrawlArcano/Art/Generated/Buildings/wall_stone_42.manifest.json \
+  --max-chunks 12 --max-level 3
+
+# Multi-building stress (graph only)
+python3 tools/asset_factory/stress_destruction.py
+```
+
+No Editor: `DestructibleBuildingStudio.RunFactory` / `RunBatchPlanOnly` / `RunHierarchyBake`. Debug overlay: `DestructionDebugDraw`.
+
 ## Fragmentação (bake)
 
 ```bash

@@ -1,0 +1,145 @@
+{
+  "ok": true,
+  "buildings": 17,
+  "plan_ms": 35.33,
+  "sim_ms": 20.64,
+  "note": "Not PhysX \u2014 structural graph stress only. PlayMode DestructionMetrics required for FPS/CPU.",
+  "results": [
+    {
+      "type": "stone_wall",
+      "seed": 42,
+      "chunks": 43,
+      "alive_before": 43,
+      "alive_after": 15,
+      "broken_direct": 16
+    },
+    {
+      "type": "wood_wall",
+      "seed": 7,
+      "chunks": 15,
+      "alive_before": 15,
+      "alive_after": 6,
+      "broken_direct": 9
+    },
+    {
+      "type": "pillar",
+      "seed": 11,
+      "chunks": 7,
+      "alive_before": 7,
+      "alive_after": 2,
+      "broken_direct": 3
+    },
+    {
+      "type": "wizard_tower",
+      "seed": 99,
+      "chunks": 315,
+      "alive_before": 315,
+      "alive_after": 175,
+      "broken_direct": 2
+    },
+    {
+      "type": "bridge",
+      "seed": 21,
+      "chunks": 37,
+      "alive_before": 37,
+      "alive_after": 35,
+      "broken_direct": 2
+    },
+    {
+      "type": "glass_panel",
+      "seed": 3,
+      "chunks": 24,
+      "alive_before": 24,
+      "alive_after": 1,
+      "broken_direct": 22
+    },
+    {
+      "type": "medieval_house",
+      "seed": 55,
+      "chunks": 218,
+      "alive_before": 218,
+      "alive_after": 218,
+      "broken_direct": 0
+    },
+    {
+      "type": "curtain_wall",
+      "seed": 77,
+      "chunks": 163,
+      "alive_before": 163,
+      "alive_after": 150,
+      "broken_direct": 13
+    },
+    {
+      "type": "ruins",
+      "seed": 88,
+      "chunks": 116,
+      "alive_before": 116,
+      "alive_after": 108,
+      "broken_direct": 8
+    },
+    {
+      "type": "gate",
+      "seed": 33,
+      "chunks": 28,
+      "alive_before": 28,
+      "alive_after": 25,
+      "broken_direct": 3
+    },
+    {
+      "type": "stairs",
+      "seed": 14,
+      "chunks": 12,
+      "alive_before": 12,
+      "alive_after": 3,
+      "broken_direct": 6
+    },
+    {
+      "type": "door",
+      "seed": 5,
+      "chunks": 9,
+      "alive_before": 9,
+      "alive_after": 1,
+      "broken_direct": 7
+    },
+    {
+      "type": "window",
+      "seed": 8,
+      "chunks": 24,
+      "alive_before": 24,
+      "alive_after": 0,
+      "broken_direct": 24
+    },
+    {
+      "type": "foundation",
+      "seed": 2,
+      "chunks": 19,
+      "alive_before": 19,
+      "alive_after": 5,
+      "broken_direct": 12
+    },
+    {
+      "type": "beam",
+      "seed": 17,
+      "chunks": 6,
+      "alive_before": 6,
+      "alive_after": 2,
+      "broken_direct": 2
+    },
+    {
+      "type": "roof",
+      "seed": 19,
+      "chunks": 54,
+      "alive_before": 54,
+      "alive_after": 46,
+      "broken_direct": 8
+    },
+    {
+      "type": "floor",
+      "seed": 27,
+      "chunks": 16,
+      "alive_before": 16,
+      "alive_after": 12,
+      "broken_direct": 4
+    }
+  ]
+}

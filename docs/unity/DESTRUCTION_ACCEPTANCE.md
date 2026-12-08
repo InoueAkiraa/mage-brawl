@@ -16,7 +16,7 @@ Evidence sources: headless Python (`simulate_destruction`, factory tests), EditM
 | **J** | Repro same seed | `input_hash` stable; acceptance J | — |
 | **K** | Secondary split no mass dupe | EditMode bond split / graph | PlayMode cluster |
 | **L** | Intact stable | PlayMode `TestL_*`; sim no spontaneous | Lab idle |
-| **M** | Performance | `benchmark_generation.py` plan budget JSON | `DestructionMetrics` + Profiler (licensed Editor) |
+| **M** | Performance | `benchmark_generation.py` + `stress_destruction.py` → JSON | `DestructionMetrics` + Profiler (licensed Editor) |
 
 ## Commands
 
