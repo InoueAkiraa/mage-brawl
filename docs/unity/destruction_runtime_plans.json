@@ -60,6 +60,21 @@
       "kind": "crystal",
       "chunks": 4,
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/Plans/crystal.json"
+    },
+    {
+      "kind": "tree",
+      "chunks": 7,
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/Plans/tree.json"
+    },
+    {
+      "kind": "bigtree",
+      "chunks": 9,
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/Plans/bigtree.json"
+    },
+    {
+      "kind": "statue",
+      "chunks": 6,
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/Plans/statue.json"
     }
   ]
 }

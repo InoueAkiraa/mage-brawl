@@ -108,6 +108,36 @@ def kit_crystal(*, seed: int = 3) -> StagedMasonry:
     return staged
 
 
+def kit_tree(*, seed: int = 201, height: float = 4.5, radius: float = 0.34, drums: int = 8) -> StagedMasonry:
+    """Segmented trunk — canopy stays a separate hero mesh when used as overlay; kit alone = columnar wood."""
+    rng = random.Random(seed)
+    staged = StagedMasonry()
+    pitch = height / drums
+    staged.block("RuinBase", (0, 0, 0.1), (radius * 2.8, radius * 2.8, 0.2), "StoneDark", 0.04)
+    for i in range(drums):
+        z = pitch * (i + 0.5)
+        r = radius * (1.0 + rng.uniform(-0.04, 0.04)) * (1.05 if i == 0 else 1.0)
+        staged.block(stage_for(z, height), (0, 0, z), (r * 2, r * 2, pitch - 0.025), "Sandstone", 0.035)
+    return staged
+
+
+def kit_statue(*, seed: int = 303) -> StagedMasonry:
+    rng = random.Random(seed)
+    staged = StagedMasonry()
+    staged.block("RuinBase", (0, 0, 0.12), (1.2, 1.0, 0.22), "StoneDark", 0.05)
+    for i in range(7):
+        z = 0.4 + i * 0.38
+        w = 0.7 - i * 0.04
+        staged.block(
+            stage_for(z, 3.0),
+            (rng.uniform(-0.04, 0.04), 0, z),
+            (w, w * 0.75, 0.34),
+            rng.choice(["Sandstone", "StoneLight"]),
+            0.04,
+        )
+    return staged
+
+
 def kit_arcade(*, seed: int = 33) -> StagedMasonry:
     # Pier + lintel ashlar — opening stays empty (playable gate).
     rng = random.Random(seed)
@@ -138,6 +168,9 @@ KITS = {
     "tower": lambda: kit_column(seed=99, height=5.5, radius=0.7, drums=10),
     "boulder": kit_boulder,
     "crystal": kit_crystal,
+    "tree": lambda: kit_tree(seed=201, height=4.5, radius=0.34, drums=8),
+    "bigtree": lambda: kit_tree(seed=202, height=6.8, radius=0.55, drums=10),
+    "statue": kit_statue,
 }
 
 

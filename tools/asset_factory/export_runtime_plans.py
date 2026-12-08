@@ -135,10 +135,17 @@ def build_plan(kind: str) -> dict:
         return plan_panel(seed=3)
     if kind == "curtain":
         return plan_curtain(seed=77)
+    if kind in ("tree", "bigtree"):
+        # Tall wood drums — localized trunk holes without vaporizing the canopy volume.
+        h = 6.5 if kind == "bigtree" else 4.2
+        r = 0.55 if kind == "bigtree" else 0.32
+        return plan_pillar(seed=201 if kind == "tree" else 202, height=h, radius=r, drums=9 if kind == "bigtree" else 7)
+    if kind == "statue":
+        return plan_pillar(seed=303, height=3.2, radius=0.45, drums=6)
     raise KeyError(kind)
 
 
-# Arena StructureSpec.kind values that should use factory plans (not trees/statues).
+# Arena StructureSpec.kind values that should use factory plans.
 KINDS = (
     "column",
     "basalt",
@@ -152,6 +159,9 @@ KINDS = (
     "tower",
     "boulder",
     "crystal",
+    "tree",
+    "bigtree",
+    "statue",
 )
 
 

@@ -16,7 +16,7 @@ namespace BrawlArcano.Destruction {
         [SerializeField] DestructionQualityTier qualityTier=DestructionQualityTier.High;
         [SerializeField] float cameraShakeAmp=.08f;
         [SerializeField] float cameraShakeTime=.12f;
-        static readonly string[] Elements={"fire","wind","ice","thunder","gravity","rock","water"};
+        static readonly string[] Elements={"fire","wind","ice","thunder","gravity","rock","water","chaos","chaos_neutral"};
         int elementIndex;
         Camera cam;
         DestructionMetrics metrics;
@@ -36,6 +36,8 @@ namespace BrawlArcano.Destruction {
             cam=Camera.main;
             if(!FindFirstObjectByType<StructureDestructibleBootstrap>())
                 gameObject.AddComponent<StructureDestructibleBootstrap>();
+            if(!GetComponent<DestructionLabAutoPopulate>())
+                gameObject.AddComponent<DestructionLabAutoPopulate>();
             metrics=GetComponent<DestructionMetrics>()??gameObject.AddComponent<DestructionMetrics>();
             if(!GetComponent<DestructionLodController>())gameObject.AddComponent<DestructionLodController>();
             if(!GetComponent<DestructionStateLog>())gameObject.AddComponent<DestructionStateLog>();

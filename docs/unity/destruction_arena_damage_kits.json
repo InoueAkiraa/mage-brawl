@@ -331,5 +331,87 @@
     "roundtrip": "pass",
     "authored_blocks": true,
     "kind": "crystal"
+  },
+  {
+    "output": "damage_tree.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 9,
+    "block_counts": {
+      "RuinBase": 2,
+      "DamageLower": 2,
+      "DamageMiddle": 3,
+      "DamageTop": 2
+    },
+    "triangles": 540,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "tree"
+  },
+  {
+    "output": "damage_bigtree.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 11,
+    "block_counts": {
+      "RuinBase": 2,
+      "DamageLower": 3,
+      "DamageMiddle": 4,
+      "DamageTop": 2
+    },
+    "triangles": 660,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "bigtree"
+  },
+  {
+    "output": "damage_statue.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 8,
+    "block_counts": {
+      "RuinBase": 1,
+      "DamageLower": 3,
+      "DamageMiddle": 3,
+      "DamageTop": 1
+    },
+    "triangles": 480,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark",
+      "StoneLight"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "statue"
   }
 ]

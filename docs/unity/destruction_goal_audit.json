@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-08T22:26:33.956650+00:00",
+  "generated_at_utc": "2026-12-08T22:28:20.495576+00:00",
   "tests": [
     {
       "cmd": "python3 tools/asset_factory/tests/test_nl_request.py",
@@ -19,7 +19,7 @@
       "cmd": "python3 tools/asset_factory/tests/test_acceptance_am.py",
       "exit_code": 0,
       "ok": true,
-      "stdout_tail": "test_m_plan_ms=11.4\nacceptance_am_ok\n",
+      "stdout_tail": "test_m_plan_ms=10.4\nacceptance_am_ok\n",
       "stderr_tail": ""
     },
     {
@@ -33,7 +33,7 @@
       "cmd": "python3 tools/asset_factory/structure_coverage_report.py",
       "exit_code": 0,
       "ok": true,
-      "stdout_tail": "{\"ok\": true, \"out\": \"/agent/repos/mage-brawl/docs/unity/destruction_structure_coverage.json\", \"arenas\": 5, \"eligible\": 131, \"total\": 172, \"fidelity\": {\"authored_damage_blocks\": 91, \"factory_plan_runtime\": 0, \"factory_prefab_available\": 0, \"runtime_mesh_chunker_fallback\": 40}}\n",
+      "stdout_tail": "{\"ok\": true, \"out\": \"/agent/repos/mage-brawl/docs/unity/destruction_structure_coverage.json\", \"arenas\": 5, \"eligible\": 131, \"total\": 172, \"fidelity\": {\"authored_damage_blocks\": 91, \"factory_plan_runtime\": 40, \"factory_prefab_available\": 0, \"runtime_mesh_chunker_fallback\": 0}}\n",
       "stderr_tail": ""
     },
     {
@@ -101,9 +101,9 @@
   },
   "fidelity_summary": {
     "authored_damage_blocks": 91,
-    "factory_plan_runtime": 0,
+    "factory_plan_runtime": 40,
     "factory_prefab_available": 0,
-    "runtime_mesh_chunker_fallback": 40
+    "runtime_mesh_chunker_fallback": 0
   },
   "physx_status": {
     "playmode_required": true,

@@ -21,6 +21,8 @@ namespace BrawlArcano.Destruction {
         public float thunderMultiplier=1.15f;
         public float waterMultiplier=.9f;
         public float rockMultiplier=1.05f;
+        public float chaosMultiplier=1.25f;
+        public float neutralMultiplier=1f;
 
         public float ElementScale(string element){
             switch(element){
@@ -31,6 +33,8 @@ namespace BrawlArcano.Destruction {
                 case "thunder": return thunderMultiplier;
                 case "water": return waterMultiplier;
                 case "rock": return rockMultiplier;
+                case "chaos": return chaosMultiplier;
+                case "chaos_neutral": return neutralMultiplier;
                 default: return 1f;
             }
         }

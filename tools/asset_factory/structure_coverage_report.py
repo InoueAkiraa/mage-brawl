@@ -52,6 +52,9 @@ AUTHORED_DAMAGE_KINDS = {
     "tower",
     "boulder",
     "crystal",
+    "tree",
+    "bigtree",
+    "statue",
 }
 
 # Factory generators that map to arena-ish cover kinds (available assets, not yet wired).
@@ -95,10 +98,34 @@ def has_runtime_plan(kind: str) -> bool:
     return (RUNTIME_PLANS / f"{kind}.json").is_file()
 
 
+# Hero sculptures/portals keep unique visuals; destruction uses Resources plans / chunker.
+KEEP_HERO_VISUAL = {
+    "statue",
+    "tree",
+    "bigtree",
+    "sky_winch",
+    "sanctuary_brazier",
+    "astral_buttress",
+    "glacier_portal",
+    "glacier_buttress",
+    "volcano_portal",
+    "sanctuary_portal",
+}
+
+
 def classify(kind: str) -> dict:
     """Return fidelity classification for an eligible structure kind."""
     kind = (kind or "").strip()
     factory = factory_assets_for(kind)
+    if kind in KEEP_HERO_VISUAL and has_runtime_plan(kind):
+        return {
+            "fidelity": "factory_plan_runtime",
+            "hole_quality": "factory_aabb_scaled_blocks",
+            "art_key_hint": "hero_mesh+Resources_plan",
+            "factory_prefabs_available": factory,
+            "runtime_plan": True,
+            "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes.",
+        }
     if kind in AUTHORED_DAMAGE_KINDS and has_damage_model(kind):
         return {
             "fidelity": "authored_damage_blocks",

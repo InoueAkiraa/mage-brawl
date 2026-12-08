@@ -78,10 +78,10 @@ namespace BrawlArcano.Destruction {
             kind=kind.Trim().ToLowerInvariant();
             return kind switch{
                 "stone"=>"wall",
-                "wood" or "tree" or "bigtree"=>null, // organic stay on grain grid
+                "wood"=>"tree",
                 "column" or "basalt" or "icepillar" or "wall" or "parapet" or "arcade"
                     or "ruin" or "shrine" or "reliquary" or "tower" or "boulder" or "crystal"
-                    or "curtain"=>kind,
+                    or "curtain" or "tree" or "bigtree" or "statue"=>kind,
                 "glass"=>"crystal",
                 "ice" or "icewall"=>"icepillar",
                 _=>null

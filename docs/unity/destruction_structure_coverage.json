@@ -1,6 +1,6 @@
 {
   "schema": "destruction.structure_coverage.v3",
-  "generated_at_utc": "2026-12-08T22:26:33.924744+00:00",
+  "generated_at_utc": "2026-12-08T22:28:20.463600+00:00",
   "source": "data/arenas/*.json + ArenaFactory + Resources/Destruction/Plans",
   "policy": {
     "bind_temporary": true,
@@ -25,13 +25,13 @@
     "runtime_physx_verified": false,
     "fidelity": {
       "authored_damage_blocks": 91,
-      "factory_plan_runtime": 0,
+      "factory_plan_runtime": 40,
       "factory_prefab_available": 0,
-      "runtime_mesh_chunker_fallback": 40
+      "runtime_mesh_chunker_fallback": 0
     },
     "true_ashlar_eligible_ratio": 0.6946564885496184,
-    "localized_plan_or_ashlar_ratio": 0.6946564885496184,
-    "chunker_fallback_ratio": 0.3053435114503817
+    "localized_plan_or_ashlar_ratio": 1.0,
+    "chunker_fallback_ratio": 0.0
   },
   "arenas": [
     {
@@ -42,9 +42,9 @@
       "skipped_fixed_or_excluded": 41,
       "fidelity_counts": {
         "authored_damage_blocks": 13,
-        "factory_plan_runtime": 0,
+        "factory_plan_runtime": 34,
         "factory_prefab_available": 0,
-        "runtime_mesh_chunker_fallback": 34
+        "runtime_mesh_chunker_fallback": 0
       },
       "eligible_structures": [
         {
@@ -244,12 +244,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s55",
@@ -258,12 +258,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s56",
@@ -272,12 +272,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s57",
@@ -286,12 +286,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s58",
@@ -300,12 +300,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s59",
@@ -314,12 +314,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s60",
@@ -328,12 +328,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s61",
@@ -342,12 +342,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s62",
@@ -356,12 +356,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s63",
@@ -370,12 +370,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s64",
@@ -384,12 +384,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s65",
@@ -398,12 +398,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s66",
@@ -412,12 +412,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s67",
@@ -426,12 +426,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s68",
@@ -440,12 +440,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s69",
@@ -454,12 +454,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s70",
@@ -468,12 +468,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s71",
@@ -482,12 +482,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s72",
@@ -496,12 +496,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s73",
@@ -510,12 +510,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s74",
@@ -524,12 +524,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s75",
@@ -538,12 +538,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s76",
@@ -552,12 +552,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s77",
@@ -566,12 +566,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s78",
@@ -580,12 +580,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s79",
@@ -594,12 +594,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s80",
@@ -608,12 +608,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s81",
@@ -622,12 +622,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s82",
@@ -636,12 +636,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s83",
@@ -650,12 +650,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s84",
@@ -664,12 +664,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s85",
@@ -678,12 +678,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s86",
@@ -692,12 +692,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s87",
@@ -706,12 +706,12 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         }
       ],
       "skipped_structures": [
@@ -1272,9 +1272,9 @@
       "skipped_fixed_or_excluded": 0,
       "fidelity_counts": {
         "authored_damage_blocks": 33,
-        "factory_plan_runtime": 0,
+        "factory_plan_runtime": 4,
         "factory_prefab_available": 0,
-        "runtime_mesh_chunker_fallback": 4
+        "runtime_mesh_chunker_fallback": 0
       },
       "eligible_structures": [
         {
@@ -1464,12 +1464,12 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s12",
@@ -1478,12 +1478,12 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s13",
@@ -1492,12 +1492,12 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s14",
@@ -1506,12 +1506,12 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s15",
@@ -1881,9 +1881,9 @@
       "skipped_fixed_or_excluded": 0,
       "fidelity_counts": {
         "authored_damage_blocks": 15,
-        "factory_plan_runtime": 0,
+        "factory_plan_runtime": 2,
         "factory_prefab_available": 0,
-        "runtime_mesh_chunker_fallback": 2
+        "runtime_mesh_chunker_fallback": 0
       },
       "eligible_structures": [
         {
@@ -1909,12 +1909,12 @@
           "hp": 120,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s2",
@@ -2007,12 +2007,12 @@
           "hp": 120,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
-          "runtime_plan": false,
-          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
+          "runtime_plan": true,
+          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
         },
         {
           "id": "s8",

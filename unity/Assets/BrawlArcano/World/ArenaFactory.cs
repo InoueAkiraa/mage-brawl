@@ -46,6 +46,48 @@ namespace BrawlArcano.World {
             if(!preserveOrigin)model.transform.localPosition-=new Vector3(after.center.x,after.min.y,after.center.z);
             return model;
         }
+        /// <summary>
+        /// Prefer damage_* ashlar kits (Block_* stages) when present so arenas get true localized holes.
+        /// Keeps unique hero sculptures/portals/trees that define biome identity.
+        /// </summary>
+        static string ResolveStructureArtKey(ArtCatalog art,StructureSpec spec,bool citadel,string biome,bool forestTree,bool ancientForestTree){
+            string kind=spec.kind??"";
+            if(ancientForestTree)return "hero_forest_oak";
+            if(forestTree)
+                // Keep canopy/trunk hero mesh; StructureDestructibleBootstrap + Resources plan
+                // (tree/bigtree) supplies Block_* for localized trunk holes.
+                return "forest_tree_medium_"+((spec.id[spec.id.Length-1]%2)+1);
+            bool keepHeroVisual=
+                kind=="statue"||kind=="tree"||kind=="bigtree"
+                ||kind=="sky_winch"||kind=="sanctuary_brazier"||kind=="astral_buttress"
+                ||kind=="glacier_portal"||kind=="glacier_buttress"||kind=="volcano_portal"||kind=="sanctuary_portal"
+                ||kind.StartsWith("obelisk",System.StringComparison.Ordinal);
+            if(!keepHeroVisual&&art.Model("damage_"+kind))return "damage_"+kind;
+            if(kind=="wall"&&!string.IsNullOrEmpty(biome)&&biome!="island"&&art.Model("damage_wing_wall"))
+                return "damage_wing_wall";
+            if(biome=="forest"&&kind=="column")return art.Model("hero_forest_pier")?"hero_forest_pier":kind;
+            if(biome=="forest"&&kind=="crystal")return art.Model("hero_forest_crystal")?"hero_forest_crystal":kind;
+            if(biome=="sky"&&kind=="column")return art.Model("hero_sky_pier")?"hero_sky_pier":kind;
+            if(biome=="sky"&&kind=="crystal")return art.Model("hero_sky_relic")?"hero_sky_relic":kind;
+            if(biome=="sky"&&kind=="sky_winch")return "hero_sky_winch";
+            if(biome=="glacier"&&kind=="glacier_portal")return "hero_glacier_gateway";
+            if(biome=="glacier"&&kind=="glacier_buttress")return "hero_glacier_wing";
+            if(biome=="glacier"&&kind=="icepillar")return art.Model("hero_glacier_pier")?"hero_glacier_pier":kind;
+            if(biome=="volcano"&&kind=="volcano_portal")return "hero_volcano_gateway";
+            if(biome=="volcano"&&kind=="column")return art.Model("hero_volcano_ward")?"hero_volcano_ward":kind;
+            if(biome=="volcano"&&kind=="basalt")return art.Model("hero_volcano_column")?"hero_volcano_column":kind;
+            if(biome=="traps"&&kind=="sanctuary_portal")return "hero_sanctuary_gateway";
+            if(biome=="traps"&&kind=="column")return art.Model("hero_sanctuary_pier")?"hero_sanctuary_pier":kind;
+            if(biome=="traps"&&kind=="sanctuary_brazier")return "hero_sanctuary_brazier";
+            if(biome=="traps"&&kind=="obelisk")return "hero_sanctuary_obelisk_"+spec.id.Substring(1);
+            if(citadel&&kind=="tower")return art.Model("hero_observatory")?"hero_observatory":kind;
+            if(citadel&&kind=="column")return art.Model("hero_column")?"hero_column":kind;
+            if(citadel&&kind=="astral_buttress")return "hero_buttress";
+            if(citadel&&kind=="statue")return Mathf.Abs(spec.x)>1?"hero_guardian_astrolabe":"hero_guardian_crystal";
+            if(art.Model("damage_"+kind))return "damage_"+kind;
+            if(!string.IsNullOrEmpty(biome)&&biome!="island"&&kind=="wall"&&art.Model("damage_wing_wall"))return "damage_wing_wall";
+            return kind;
+        }
         static void ObservatoryAlloys(ArtCatalog art,Transform root){
             foreach(var renderer in root.GetComponentsInChildren<MeshRenderer>(true)){
                 var materials=renderer.sharedMaterials;bool changed=false;
@@ -71,23 +113,7 @@ namespace BrawlArcano.World {
             }else{
                 bool forestTree=biome=="forest"&&(spec.kind=="tree"||spec.kind=="bigtree");
                 bool ancientForestTree=forestTree&&spec.id.StartsWith("forest_ancient_tree");
-                string key=ancientForestTree?"hero_forest_oak":forestTree?"forest_tree_medium_"+((spec.id[spec.id.Length-1]%2)+1):
-                    biome=="forest"&&spec.kind=="column"?"hero_forest_pier":
-                    biome=="forest"&&spec.kind=="crystal"?"hero_forest_crystal":
-                    biome=="sky"&&spec.kind=="column"?"hero_sky_pier":
-                    biome=="sky"&&spec.kind=="crystal"?"hero_sky_relic":
-                    biome=="sky"&&spec.kind=="sky_winch"?"hero_sky_winch":
-                    biome=="glacier"&&spec.kind=="glacier_portal"?"hero_glacier_gateway":
-                    biome=="glacier"&&spec.kind=="glacier_buttress"?"hero_glacier_wing":
-                    biome=="glacier"&&spec.kind=="icepillar"?"hero_glacier_pier":
-                    biome=="volcano"&&spec.kind=="volcano_portal"?"hero_volcano_gateway":
-                    biome=="volcano"&&spec.kind=="column"?"hero_volcano_ward":
-                    biome=="volcano"&&spec.kind=="basalt"?"hero_volcano_column":
-                    biome=="traps"&&spec.kind=="sanctuary_portal"?"hero_sanctuary_gateway":
-                    biome=="traps"&&spec.kind=="column"?"hero_sanctuary_pier":
-                    biome=="traps"&&spec.kind=="sanctuary_brazier"?"hero_sanctuary_brazier":
-                    biome=="traps"&&spec.kind=="obelisk"?"hero_sanctuary_obelisk_"+spec.id.Substring(1):citadel&&spec.kind=="tower"?"hero_observatory":citadel&&spec.kind=="column"?"hero_column":citadel&&spec.kind=="astral_buttress"?"hero_buttress":citadel&&spec.kind=="statue"?(Mathf.Abs(spec.x)>1?"hero_guardian_astrolabe":"hero_guardian_crystal"):art.Model("damage_"+spec.kind)?"damage_"+spec.kind:
-                    biome!=""&&biome!="island"&&spec.kind=="wall"?"damage_wing_wall":spec.kind;
+                string key=ResolveStructureArtKey(art,spec,citadel,biome,forestTree,ancientForestTree);
                 if(forestTree){
                     // Root pivot is at the base of the actual trunk; retain the broader overhead crown.
                     float width=spec.kind=="bigtree"?spec.h*.88f:spec.h*.64f;
