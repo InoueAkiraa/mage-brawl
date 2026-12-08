@@ -139,33 +139,36 @@ def plan_house(
             anchored=False,
         )
 
-    # Roof slabs (simple pitch along X)
-    ridge = wall_h + 1.1
+    # Pitched roof slabs seated on wall plates (two slopes meeting at ridge).
+    ridge = wall_h + 0.95
+    eaves = wall_h + 0.12
     for side in (-1, 1):
         for i in range(5):
-            t = i / 4
-            x = (t - 0.5) * (width + 0.4)
-            z = wall_h + 0.15 + (1 - abs(t - 0.5) * 2) * 1.0
+            t = i / 4.0  # 0 at -X eaves → 1 at +X eaves; ridge at 0.5
+            x = (t - 0.5) * (width + 0.2)
+            # Height rises toward center ridge
+            z = eaves + (1.0 - abs(t - 0.5) * 2.0) * (ridge - eaves)
+            y = side * (depth * 0.5 - thickness * 0.2) * 0.55
             add(
                 role="roof",
                 structural=False,
                 material="CitadelTrim",
                 level=4,
-                center=[round(x, 4), round(side * depth * 0.28, 4), round(z, 4)],
-                size=[0.95, depth * 0.42, 0.14],
-                bevel=0.02,
+                center=[round(x, 4), round(y, 4), round(z, 4)],
+                size=[width / 4.2, depth * 0.48, 0.12],
+                bevel=0.018,
                 strength=0.5,
                 density=1600.0,
                 anchored=False,
             )
-    # Ridge beam
+    # Ridge beam seated at ridge height
     add(
         role="beam_primary",
         structural=True,
         material="Timber",
         level=2,
-        center=[0.0, 0.0, ridge - 0.2],
-        size=[width * 0.9, 0.18, 0.18],
+        center=[0.0, 0.0, ridge - 0.08],
+        size=[width * 0.88, 0.18, 0.16],
         bevel=0.02,
         strength=0.95,
         density=700.0,
