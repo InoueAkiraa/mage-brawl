@@ -30,7 +30,7 @@ Pedidos de muro, torre, casa, ponte, ruína, portão, parede cortina, conversão
 - Não substituir `SpellCombat`, URP, Colyseus schema, nem envelopes de colisão de cover HP.
 - Nomes `Block_*` / manifests `destruction.manifest.v1`; seed+params ⇒ `input_hash` estável.
 - Cosmético (pó/chips) ≠ buraco jogável; buraco = chunk/collider removido.
-- PhysX PlayMode exige licença Unity Personal elegível; não inventar `.ulf`/tokens.
+- PhysX PlayMode exige Unity Personal via **Hub** → copiar `Unity_lic.ulf` → `unity_personal_license.py install-lic` (ALF manual não cobre Personal no Unity 6).
 - CoACD só se colliders de chunk forem insuficientes; OpenFracture atrás de `IFractureBackend`.
 
 ## Exemplo verificável

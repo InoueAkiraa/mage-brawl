@@ -102,8 +102,21 @@ export function layoutChunks(sd: StructureDef, maxChunks = 64): ChunkCell[] {
   return layoutChunksWithSize(sd, maxChunks).map(({ name, x, y, z, strength }) => ({ name, x, y, z, strength }));
 }
 
+type SizedCell = ChunkCell & { hx: number; hy: number; hz: number };
+const layoutCache = new Map<string, SizedCell[]>();
+
+function layoutCacheKey(sd: StructureDef, maxChunks: number): string {
+  return [
+    sd.id, sd.kind, sd.shape, sd.x, sd.y ?? 0, sd.z, sd.h,
+    sd.r ?? "", sd.w ?? "", sd.d ?? "", maxChunks,
+  ].join("|");
+}
+
 /** Half-extents of each grid cell (tiles the destructible envelope without gaps). */
-export function layoutChunksWithSize(sd: StructureDef, maxChunks = 64): Array<ChunkCell & { hx: number; hy: number; hz: number }> {
+export function layoutChunksWithSize(sd: StructureDef, maxChunks = 64): SizedCell[] {
+  const key = layoutCacheKey(sd, maxChunks);
+  const hit = layoutCache.get(key);
+  if (hit) return hit;
   const env = destructibleEnvelope(sd);
   const { nx, ny, nz } = gridCounts(env.sizeX, env.sizeY, env.sizeZ, sd.kind || "", maxChunks);
   const stepX = env.sizeX / nx;
@@ -133,6 +146,7 @@ export function layoutChunksWithSize(sd: StructureDef, maxChunks = 64): Array<Ch
       }
     }
   }
+  layoutCache.set(key, cells);
   return cells;
 }
 

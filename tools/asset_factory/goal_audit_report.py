@@ -132,11 +132,22 @@ def gather() -> dict:
         ),
     }
 
+    physx_report = ROOT / "docs/unity/destruction_test_m_physx.json"
+    physx_payload = {}
+    if physx_report.is_file():
+        try:
+            physx_payload = json.loads(physx_report.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            physx_payload = {}
     physx = {
         "playmode_required": True,
-        "completed_on_this_vm": False,
-        "blocker": "Unity Editor license entitlement unavailable on this VM",
-        "note": "Headless graph/sim/Blender demos are not PhysX collapse proof.",
+        "completed_on_this_vm": bool(physx_payload.get("overall_ok")),
+        "report": str(physx_report.relative_to(ROOT)) if physx_report.is_file() else None,
+        "license": physx_payload.get("license", "unknown"),
+        "blocker": physx_payload.get("blocker")
+        or "Unity Personal requires Hub-activated Unity_lic.ulf on this VM",
+        "note": "Headless graph/sim/Blender demos are not PhysX collapse proof. "
+        "Personal: Hub → copy Unity_lic.ulf → unity_personal_license.py install-lic.",
     }
 
     return {
@@ -208,9 +219,13 @@ def to_markdown(report: dict) -> str:
             lines.append(f"- `{k}`: **{fid[k]}**")
     lines.append("")
     lines.append("## PhysX status")
-    lines.append(f"- Completed on this VM: **{report['physx_status']['completed_on_this_vm']}**")
-    lines.append(f"- Blocker: {report['physx_status']['blocker']}")
-    lines.append(f"- Note: {report['physx_status'].get('note', '')}")
+    px = report["physx_status"]
+    lines.append(f"- Completed on this VM: **{px['completed_on_this_vm']}**")
+    lines.append(f"- License: `{px.get('license', 'unknown')}`")
+    if px.get("report"):
+        lines.append(f"- Report: `{px['report']}`")
+    lines.append(f"- Blocker: {px['blocker']}")
+    lines.append(f"- Note: {px.get('note', '')}")
     lines.append("")
     return "\n".join(lines) + "\n"
 

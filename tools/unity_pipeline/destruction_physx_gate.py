@@ -65,14 +65,14 @@ def main() -> None:
             "license": "missing",
             "overall_ok": False,
             "blocker": "Unity Editor license entitlement unavailable",
-            "alf": "/opt/cursor/artifacts/Unity_v6000.3.30f1.alf",
-            "manual_portal": "https://license.unity3d.com/manual",
-            "apply": "python3 tools/unity_pipeline/unity_personal_license.py apply --ulf /caminho.ulf",
+            "personal_path": "Unity Hub → Personal → copy Unity_lic.ulf → install-lic",
+            "install": "python3 tools/unity_pipeline/unity_personal_license.py install-lic --ulf /caminho/Unity_lic.ulf",
+            "note": "Unity 6 Personal is Hub-only; ALF→ULF is not for Personal",
         }
         OUT.parent.mkdir(parents=True, exist_ok=True)
         OUT.write_text(json.dumps(blocked, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print("WROTE", OUT)
-        print("PHYSX_GATE BLOCKED: sem licença Unity (ALF→ULF ou Hub Personal)")
+        print("PHYSX_GATE BLOCKED: Unity Personal via Hub → Unity_lic.ulf → install-lic")
         raise SystemExit(2)
 
     REVIEW.mkdir(parents=True, exist_ok=True)

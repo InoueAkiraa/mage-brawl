@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-08T22:52:07.763242+00:00",
+  "generated_at_utc": "2026-12-08T22:53:37.211875+00:00",
   "tests": [
     {
       "cmd": "python3 tools/asset_factory/tests/test_nl_request.py",
@@ -117,8 +117,10 @@
   "physx_status": {
     "playmode_required": true,
     "completed_on_this_vm": false,
-    "blocker": "Unity Editor license entitlement unavailable on this VM",
-    "note": "Headless graph/sim/Blender demos are not PhysX collapse proof."
+    "report": "docs/unity/destruction_test_m_physx.json",
+    "license": "missing",
+    "blocker": "Unity Editor license entitlement unavailable",
+    "note": "Headless graph/sim/Blender demos are not PhysX collapse proof. Personal: Hub \u2192 copy Unity_lic.ulf \u2192 unity_personal_license.py install-lic."
   },
   "overall_headless_ok": true
 }
