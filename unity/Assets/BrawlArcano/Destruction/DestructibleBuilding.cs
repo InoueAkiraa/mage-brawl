@@ -192,6 +192,12 @@ namespace BrawlArcano.Destruction {
                 dynamic[i]=false;
                 graph.Revive(i);
                 centers[i]=chunkTransforms[i].position;
+                var col=chunkColliders!=null&&i<chunkColliders.Length?chunkColliders[i]:chunkTransforms[i].GetComponent<Collider>();
+                if(col)col.enabled=true;
+                var mr=chunkRenderers!=null&&i<chunkRenderers.Length?chunkRenderers[i]:chunkTransforms[i].GetComponent<MeshRenderer>();
+                if(mr)mr.enabled=true;
+                var rb=chunkBodies!=null&&i<chunkBodies.Length?chunkBodies[i]:null;
+                if(rb){rb.isKinematic=true;rb.useGravity=false;rb.linearVelocity=Vector3.zero;rb.angularVelocity=Vector3.zero;}
             }
             hash.Rebuild(centers,chunkTransforms.Length);
             aliveStructural=AliveChunkCount;
@@ -255,6 +261,8 @@ namespace BrawlArcano.Destruction {
                 RecomputeSupport();
                 ReleaseUnsupported(impact);
                 PublishNet(impact);
+                var matId=materialProfile?materialProfile.id:(impact.element??"stone");
+                DestructionFeedback.Burst(impact.point,impact.normal,matId,Mathf.Clamp(brokenIds.Count*2,4,14));
             }
             return any;
         }

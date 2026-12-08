@@ -42,7 +42,7 @@ Manifest `destruction.manifest.v1` (JSON next to FBX): seed, generator version, 
 | 5 OpenFracture / advanced | Partial | OpenFracture **6d0ddff** + wind cut; telekinesis/ice hooks; CoACD deferred |
 | 6 Building Studio | Done (v1) | UI Toolkit + prefab/lab builders + AI `RunFactory` |
 | 7 Perf / tests | Partial | Python A–M + sim; EditMode; PlayMode/Test M metrics need licensed Unity |
-| 8 Art refine | Ongoing | Citadel wear profile; RuntimeMeshChunker for non-ashlar arena covers |
+| 8 Art refine | Ongoing | Citadel wear; previews for lab set; `nl_request.py` NL→params; `DestructionFeedback` chips/dust |
 
 **All constructions destructible:** `StructureDestructibleBootstrap` binds every non-fixed `StructureView` (authored `Block_*` or runtime grid chunks). Arena collision envelopes and HP authority unchanged.
 

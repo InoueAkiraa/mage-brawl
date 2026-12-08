@@ -76,7 +76,21 @@ Adicionar `ExistingAssetAdapter` (ou menu **Bind Selected**) no root com filhos 
 
 ## Pedido em linguagem natural → fábrica
 
-Exemplo: *"torre de mago antiga, 3 andares, pedra irregular, vigas de madeira, telhado, interior explorável"*
+Agentes devem usar o parser (sem LLM pago) e só então gerar:
+
+```bash
+# 1) NL → params JSON (+ comando Blender)
+python3 tools/asset_factory/nl_request.py \
+  "Crie uma torre de mago antiga, de três andares, com paredes de pedra irregular"
+
+# 2) Plano rápido (validação)
+python3 tools/asset_factory/nl_request.py "stone wall seed 42" --run-plan
+
+# 3) Geração completa
+python3 tools/asset_factory/nl_request.py "torre de mago três andares seed 99" --run-blender
+```
+
+Equivalente manual:
 
 ```bash
 blender --background --factory-startup --python tools/asset_factory/generate_asset.py -- \
