@@ -1,6 +1,6 @@
 # Destruction Goal Audit (Headless Evidence)
 
-- Generated at (UTC): `2026-12-08T23:48:39.234124+00:00`
+- Generated at (UTC): `2026-12-08T23:49:41.114145+00:00`
 - Overall headless OK: **True**
 
 ## Tests
@@ -16,6 +16,7 @@
 - `✅` `python3 tools/unity_pipeline/sync_factory_buildings_to_resources.py --check` (exit=0)
 - `✅` `python3 tools/asset_factory/tests/test_plan_layout_parity.py` (exit=0)
 - `✅` `python3 tools/asset_factory/tests/test_kit_layout.py` (exit=0)
+- `✅` `python3 tools/asset_factory/tests/test_factory_stem_resources.py` (exit=0)
 - `✅` `python3 tools/asset_factory/kit_layout.py` (exit=0)
 - `✅` `python3 tools/asset_factory/tests/test_blender_phys_collapse.py` (exit=0)
 - `✅` `python3 tools/asset_factory/nl_demo_acceptance.py` (exit=0)

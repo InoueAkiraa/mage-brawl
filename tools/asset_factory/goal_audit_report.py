@@ -64,6 +64,7 @@ def gather() -> dict:
         run(["python3", "tools/unity_pipeline/sync_factory_buildings_to_resources.py", "--check"]),
         run(["python3", "tools/asset_factory/tests/test_plan_layout_parity.py"]),
         run(["python3", "tools/asset_factory/tests/test_kit_layout.py"]),
+        run(["python3", "tools/asset_factory/tests/test_factory_stem_resources.py"]),
         run(["python3", "tools/asset_factory/kit_layout.py"]),
         run(["python3", "tools/asset_factory/tests/test_blender_phys_collapse.py"]),
         run(["python3", "tools/asset_factory/nl_demo_acceptance.py"]),

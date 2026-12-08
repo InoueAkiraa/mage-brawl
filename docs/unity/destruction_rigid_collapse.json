@@ -34,18 +34,6 @@
           ]
         },
         {
-          "chunks": 3,
-          "mass": 0.977,
-          "lever_m": 4.443,
-          "com_drop_m": 2.49,
-          "tip_deg": 80.0,
-          "final_com": [
-            2.335,
-            -1.94,
-            6.191
-          ]
-        },
-        {
           "chunks": 2,
           "mass": 0.581,
           "lever_m": 0.593,
@@ -56,6 +44,18 @@
             -2.011,
             3.727
           ]
+        },
+        {
+          "chunks": 3,
+          "mass": 0.977,
+          "lever_m": 4.443,
+          "com_drop_m": 2.49,
+          "tip_deg": 80.0,
+          "final_com": [
+            2.335,
+            -1.94,
+            6.191
+          ]
         }
       ],
       "ok": true
@@ -64,6 +64,18 @@
       "scenario": "E",
       "unsupported_clusters": 5,
       "clusters": [
+        {
+          "chunks": 64,
+          "mass": 17.855,
+          "lever_m": 0.0,
+          "com_drop_m": 1.977,
+          "tip_deg": 0.0,
+          "final_com": [
+            0.01,
+            -2.011,
+            1.854
+          ]
+        },
         {
           "chunks": 67,
           "mass": 18.735,
@@ -89,15 +101,15 @@
           ]
         },
         {
-          "chunks": 64,
-          "mass": 17.855,
+          "chunks": 2,
+          "mass": 0.581,
           "lever_m": 0.0,
-          "com_drop_m": 1.977,
+          "com_drop_m": 0.0,
           "tip_deg": 0.0,
           "final_com": [
-            0.01,
-            -2.011,
-            1.854
+            0.0,
+            0.05,
+            2.225
           ]
         },
         {
@@ -110,18 +122,6 @@
             2.055,
             0.598,
             5.624
-          ]
-        },
-        {
-          "chunks": 2,
-          "mass": 0.581,
-          "lever_m": 0.0,
-          "com_drop_m": 0.0,
-          "tip_deg": 0.0,
-          "final_com": [
-            0.0,
-            0.05,
-            2.225
           ]
         }
       ],

@@ -73,8 +73,16 @@ namespace BrawlArcano.EditorTools {
             var syncRow=new VisualElement{style={flexDirection=FlexDirection.Row,marginTop=6}};
             syncRow.Add(new Button(()=>{
                 DestructibleBuildingStudio.SyncRuntimeResources();
-                log.text="Resources sync (Factory + DamageKits) OK.";
+                log.text="Resources sync (Factory + DamageKits + KitLayouts) OK.";
             }){text="Sync → Resources",style={flexGrow=1}});
+            syncRow.Add(new Button(()=>{
+                DestructibleBuildingStudio.MenuCoverageReport();
+                log.text="Coverage report refreshed (docs/unity/destruction_structure_coverage.json).";
+            }){text="Coverage",style={flexGrow=1}});
+            syncRow.Add(new Button(()=>{
+                DestructibleBuildingStudio.MenuGoalAudit();
+                log.text="Goal audit refreshed (docs/unity/destruction_goal_audit.*).";
+            }){text="Goal audit",style={flexGrow=1}});
             root.Add(syncRow);
 
             var debug=new EnumField("Debug overlay",debugMode);

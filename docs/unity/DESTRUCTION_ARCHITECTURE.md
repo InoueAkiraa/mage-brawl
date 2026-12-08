@@ -7,14 +7,14 @@
 | Unity | **6000.3.30f1** |
 | Pipeline | **URP** (`BrawlArcano.Runtime` → Universal RP) |
 | Code | `unity/Assets/BrawlArcano/{World,Magic,VFX,Gameplay,Art,Networking}` + `server/` Colyseus |
-| Magia | `SpellCombat` → `DamageStructure` / terrain; elementos em `data/spells.json` |
-| Dano estrutura | HP + estágios `DamageTop/Middle/Lower` em `StructureView` |
-| Destruição atual | `MasonryBreakaway` (cosmético; Block_* ashlar; **sem** colisão de buraco) |
+| Magia | `SpellCombat` → `DestructionSpellRouter` → `DestructibleBuilding` / terrain; elementos em `data/spells.json` |
+| Dano estrutura | HP em `StructureView` + chunks `Block_*` no Destruction Engine |
+| Destruição atual | Buracos jogáveis via chunks/colliders; `MasonryBreakaway` só cosmético quando não há engine bound |
 | Arte | `docs/ART_BIBLE.md` — cantaria `#918479`, bronze, cristal; Blender Z-up |
 | Arena | Procedural `ArenaFactory` / Citadel*; envelopes de colisão preservados |
-| Multiplayer | Colyseus; autoridade de HP no servidor — FX local; novos buracos físicos devem ser **visuais+colisão client** ou eventos replicáveis sem mudar schema até Fase 7 |
-| Ferramentas | `tools/unity_pipeline/*`, `tools/art_pipeline/models.py`, Blender headless |
-| Limite atual | Estágio some como faixa; não abre buraco jogável no ponto de impacto |
+| Multiplayer | Colyseus; HP no servidor; `brokenChunkIds`/`brokenCenters` em `struct_hit` (icewall incluso); sem mudar schema `StructureState` |
+| Ferramentas | `tools/asset_factory/*`, `tools/unity_pipeline/*`, Blender headless |
+| Limite atual | **PhysX PlayMode A–M** bloqueado sem `Unity_lic.ulf` (Hub Personal). Headless Bullet/proxy ≠ PhysX |
 
 ## Decisions
 
@@ -31,8 +31,8 @@
 
 Manifest `destruction.manifest.v1` (JSON next to FBX): seed, generator version, chunks[], bonds[], anchors[], materials[].
 Parsed via `DestructionJson` (rewrites `center`/`size` `[x,y,z]` arrays for JsonUtility) → `DestructibleManifest.TryParse` / runtime plans.
-Online: client prefers `Resources/Destruction/DamageKits/damage_{kind}` FBX (`Block_DamageLower_*` true ashlar fitted into the envelope), then KitLayouts JSON, then Plans, then grid. Server KitLayouts emit the same stage ids so `brokenChunkIds` match without centers when FBX binds.
-`brokenCenters` still maps when names diverge. With chunk gameplay collision, `StructureView.PresentStage` keeps Damage* bands active (no HP-stage vaporization of whole courses).
+Online: client prefers DamageKits FBX → **Factory Buildings FBX** → KitLayouts JSON → Plans → grid (`RuntimeMeshChunker`). Server KitLayouts emit stage ids (`Block_DamageLower_*`); `brokenCenters` maps when Factory/DamageKits names diverge.
+With chunk gameplay collision, `StructureView.PresentStage` keeps Damage* bands active (no HP-stage vaporization of whole courses).
 
 ## Implementation status
 
@@ -42,10 +42,10 @@ Online: client prefers `Resources/Destruction/DamageKits/damage_{kind}` FBX (`Bl
 | 2 Localized destruction | Done (code+visual) | `ApplyImpact` + sim A/B/C/E; Blender demos + Bullet stills; PlayMode PhysX pending. Arena 100% eligible. Net+server: `brokenChunks` open `sweep`/`pushOut` holes (incl. temporary `icewall`); client envelope→chunks + `wall_placed` spawn. Trees trunk-only. Lab scene versioned. **Headless ≠ PhysX.** |
 | 3 Structural graph | Done (code+visual) | Graph + clusters + tip torque; Blender demos; kinematic proxy + **Blender Bullet** `simulate_blender_phys_collapse.py` (real RB drop) — PhysX PlayMode still required |
 | 4 Factory generators | Done | walls, pillar, tower, bridge, house, curtain, ruins, gate, stairs, door, window, foundation, glass |
-| 5 OpenFracture / advanced | Partial | OpenFracture **6d0ddff** wind cut slices largest readable chunk in slab + detaches neighbors; telekinesis/ice; CoACD deferred |
-| 6 Building Studio | Done (v1) | UI Toolkit + prefab/lab builders + AI `RunFactory` |
-| 7 Perf / tests | Partial | Python A–M + sim; EditMode; PlayMode `DestructionLabSmoke` A–M + Lab suite T + `DestructionMetrics.ExportJson` — PhysX run needs license |
-| 8 Art refine | Ongoing | Citadel wear chips; previews; NL→params; pooled FX; interior tint; `damage_*` also via Resources (`sync_damage_kits_to_resources.py`) without ProjectBuilder; `KitLayouts` JSON mirrors `Block_DamageLower_*` naming (`kit_layout.py`) |
+| 5 OpenFracture / advanced | Done (optional) | OpenFracture **6d0ddff** wind cut + neighbor release; telekinesis rip/fling; ice/fire/water/thunder soften; CoACD deferred |
+| 6 Building Studio | Done | UI Toolkit + prefab/lab + NL + Sync Resources + Coverage/Audit menus |
+| 7 Perf / tests | Partial (PhysX) | Python A–M + Bullet D/E/F + demos A–H; EditMode; PlayMode `DestructionLabSmoke` A–M + `TestT` suite JSON; `destruction_physx_gate.py` v2 — **needs license** |
+| 8 Art refine | Ongoing | Citadel wear; previews; NL; pooled FX; Resources DamageKits + Factory 17/17; KitLayouts |
 
 **All constructions destructible:** `ArenaFactory.CreateStructure` + `StructureDestructibleBootstrap` bind every non-`fixed` StructureView (incl. temporary ice walls / `arena.Cover`). Authored `Block_*` or `RuntimeMeshChunker`. Envelope colliders + HP authority unchanged. Headless: `structure_coverage_report.py`. Skill: `.agents/skills/destructible-asset-factory/SKILL.md`.
 
