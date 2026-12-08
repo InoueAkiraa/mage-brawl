@@ -34,6 +34,9 @@ blender --background --factory-startup --python tools/asset_factory/render_previ
   --out unity/Assets/BrawlArcano/Art/Generated/Buildings/wall_stone_42_preview.png
 ```
 
+Editor (sem PlayMode): `Brawl Arcano/Destruction/Generate Structure Coverage Report`  
+Gera `docs/unity/destruction_structure_coverage.json` com `total/eligible/bound/failed` por arena prefab.
+
 ## Blockers on cloud VM
 
 Unity EditMode/PlayMode PhysX: **no Editor license entitlement** on this agent. Code + PlayMode tests are in-repo; run locally with Personal/Plus license to close A–M PhysX columns.
