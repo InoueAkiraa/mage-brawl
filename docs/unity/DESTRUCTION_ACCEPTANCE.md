@@ -16,7 +16,7 @@ Evidence sources: headless Python (`simulate_destruction`, factory tests), EditM
 | **J** | Repro same seed | `input_hash` stable; acceptance J | — |
 | **K** | Secondary split no mass dupe | EditMode `TestK_*`; `ClusterSecondaryFracture` proportional mass | PlayMode cluster hit |
 | **L** | Intact stable | PlayMode `TestL_*`; sim no spontaneous | Lab idle |
-| **M** | Performance | `benchmark_generation.py` + `stress_destruction.py` → JSON | `DestructionMetrics` + Profiler (licensed Editor) |
+| **M** | Performance | `benchmark_generation.py` + `stress_destruction.py` → JSON | `DestructionMetrics.ExportJson` → `destruction_test_m_physx.json` (licensed Editor) |
 
 ## Commands
 
@@ -53,15 +53,17 @@ Unity EditMode/PlayMode PhysX: **no Editor license entitlement** on this agent. 
 
 ### Ativar Unity Personal (elegível)
 
-Não versionar `.ulf`/tokens. Personal só se a conta for elegível ([termos](https://unity.com/products/unity-personal)).
+Não versionar `.ulf`/tokens (estão no `.gitignore`). Personal só se a conta for elegível ([termos](https://unity.com/products/unity-personal)).
 
 1. **Hub (recomendado no Windows/desktop):** Unity Hub → Sign in → Preferences/Licenses → Activate License → Unity Personal.
 2. **Manual nesta VM Linux (sem Hub logado):**
    ```sh
    EDITOR=~/Unity/Hub/Editor/6000.3.30f1/Unity
    "$EDITOR" -batchmode -nographics -quit -createManualActivationFile -logfile /tmp/unity-alf.log
-   # Gera Unity_v*.alf no cwd; ative em https://license.unity3d.com/manual (login Unity ID)
+   # Gera Unity_v*.alf; ative em https://license.unity3d.com/manual (login Unity ID)
    # Baixe o .ulf e:
    "$EDITOR" -batchmode -nographics -quit -manualLicenseFile /caminho/Unity_v6.ulf -logfile /tmp/unity-ulf.log
    ```
+   ALF desta VM (gerado sob demanda): `/opt/cursor/artifacts/Unity_v6000.3.30f1.alf` — envie em https://license.unity3d.com/manual e devolva o `.ulf` para o agente aplicar.
 3. Confirme: `"$EDITOR" -batchmode -nographics -quit -logfile /tmp/unity-lic.log` sem `No valid Unity Editor license found`.
+4. Depois: PlayMode `DestructionLabSmoke` (A–M) + Lab tecla **T** → escreve `docs/unity/destruction_test_m_physx.json`.

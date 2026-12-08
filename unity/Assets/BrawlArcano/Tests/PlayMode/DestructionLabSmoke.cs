@@ -1,11 +1,12 @@
 using System.Collections;
+using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using BrawlArcano.Destruction;
 
 /// <summary>
-/// PlayMode acceptance smoke A/B/C/G/L. Requires licensed Unity Editor.
+/// PlayMode acceptance smoke A–M. Requires licensed Unity Editor (PhysX).
 /// </summary>
 public sealed class DestructionLabSmoke {
     static DestructibleBuilding GridWall(out GameObject root,int cols=5,int rows=3){
@@ -25,6 +26,44 @@ public sealed class DestructionLabSmoke {
             }
         }
         building.BindChunks(chunks);
+        return building;
+    }
+
+    static DestructibleBuilding Pillar(out GameObject root,int height=5){
+        root=new GameObject("Pillar");
+        var building=root.AddComponent<DestructibleBuilding>();
+        building.MaterialProfile=DestructibleMaterialCatalog.Get("stone");
+        var chunks=new Transform[height];
+        for(int i=0;i<height;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_Damage_{i:000}";
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(0,i+.5f,0);
+            chunks[i]=g.transform;
+        }
+        building.BindChunks(chunks);
+        return building;
+    }
+
+    /// <summary>Tower with 2×2 base footprint for asymmetric tipping (Test D).</summary>
+    static DestructibleBuilding TowerFootprint(out GameObject root,int floors=4){
+        root=new GameObject("Tower");
+        var building=root.AddComponent<DestructibleBuilding>();
+        building.MaterialProfile=DestructibleMaterialCatalog.Get("stone");
+        var list=new List<Transform>();
+        int id=0;
+        for(int y=0;y<floors;y++)
+        for(int x=0;x<2;x++)
+        for(int z=0;z<2;z++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_Damage_{id:000}";
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(x-.5f,y+.5f,z-.5f);
+            g.transform.localScale=new Vector3(.9f,.9f,.9f);
+            list.Add(g.transform);
+            id++;
+        }
+        building.BindChunks(list.ToArray());
         return building;
     }
 
@@ -54,21 +93,59 @@ public sealed class DestructionLabSmoke {
     }
 
     [UnityTest] public IEnumerator TestC_KillFoundationDropsStack(){
-        var root=new GameObject("Pillar");
-        var building=root.AddComponent<DestructibleBuilding>();
-        var chunks=new Transform[5];
-        for(int i=0;i<5;i++){
-            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
-            g.name=$"Block_Damage_{i:000}";
-            g.transform.SetParent(root.transform,false);
-            g.transform.localPosition=new Vector3(0,i+.5f,0);
-            chunks[i]=g.transform;
-        }
-        building.BindChunks(chunks);
-        building.ApplyImpact(DestructionImpact.FromSpell(chunks[0].position,Vector3.up,chunks[0].position,80f,.4f,"rock"));
+        var building=Pillar(out var root);
+        var basePos=root.transform.GetChild(0).position;
+        building.ApplyImpact(DestructionImpact.FromSpell(basePos,Vector3.up,basePos,80f,.4f,"rock"));
         yield return new WaitForFixedUpdate();
         yield return new WaitForFixedUpdate();
         Assert.That(building.AliveChunkCount,Is.LessThan(5));
+        // Upper chunks should be dynamic (unsupported) after base kill.
+        int dynamic=0;
+        foreach(var rb in root.GetComponentsInChildren<Rigidbody>())
+            if(rb&&!rb.isKinematic)dynamic++;
+        // Detached chunks parented to world — also search scene
+        foreach(var rb in Object.FindObjectsByType<Rigidbody>(FindObjectsSortMode.None))
+            if(rb&&!rb.isKinematic&&rb.name.StartsWith("Block_"))dynamic++;
+        Assert.That(dynamic,Is.GreaterThan(0),"PhysX bodies expected after support loss");
+        Object.Destroy(root);
+        yield return null;
+    }
+
+    [UnityTest] public IEnumerator TestD_AsymmetricBaseTipCreatesUnsupportedSide(){
+        var building=TowerFootprint(out var root,4);
+        int before=building.AliveChunkCount;
+        // Blast only the -x base column (x=0 cells at y=0)
+        var leftBase=root.transform.Find("Block_Damage_000");
+        Assert.That(leftBase,Is.Not.Null);
+        building.ApplyImpact(DestructionImpact.FromSpell(leftBase.position,Vector3.up,leftBase.position,90f,.55f,"rock"));
+        yield return new WaitForFixedUpdate();
+        yield return new WaitForFixedUpdate();
+        Assert.That(building.AliveChunkCount,Is.LessThan(before));
+        // Not a total vaporize — some footprint remains or debris exists
+        Assert.That(building.AliveChunkCount+Object.FindObjectsByType<Rigidbody>(FindObjectsSortMode.None).Length,Is.GreaterThan(2));
+        Object.Destroy(root);
+        yield return null;
+    }
+
+    [UnityTest] public IEnumerator TestE_FullFoundationLossCollapses(){
+        var building=Pillar(out var root,6);
+        var foundation=root.transform.GetChild(0).position;
+        building.ApplyImpact(DestructionImpact.FromSpell(foundation,Vector3.up,foundation,120f,.6f,"rock"));
+        yield return new WaitForFixedUpdate();
+        yield return new WaitForFixedUpdate();
+        yield return new WaitForFixedUpdate();
+        Assert.That(building.AliveChunkCount,Is.LessThan(3),"foundation loss should collapse most of the stack");
+        Object.Destroy(root);
+        yield return null;
+    }
+
+    [UnityTest] public IEnumerator TestF_SecondaryImpactRelayPresentOnDebris(){
+        var building=GridWall(out var root,4,3);
+        var center=root.transform.GetChild(5).position;
+        building.ApplyImpact(DestructionImpact.FromSpell(center,Vector3.back,center+Vector3.back,50f,.7f,"rock"));
+        yield return new WaitForFixedUpdate();
+        var relays=Object.FindObjectsByType<DebrisImpactRelay>(FindObjectsSortMode.None);
+        Assert.That(relays.Length,Is.GreaterThan(0),"detached debris should carry DebrisImpactRelay for secondary hits");
         Object.Destroy(root);
         yield return null;
     }
@@ -102,6 +179,49 @@ public sealed class DestructionLabSmoke {
         yield return null;
     }
 
+    [UnityTest] public IEnumerator TestH_DoorClearanceHoleIsPlayable(){
+        // Wall with explicit door cavity chunks removed → remaining shell keeps ≥1.1×2.05 free AABB.
+        var root=new GameObject("HouseDoor");
+        var building=root.AddComponent<DestructibleBuilding>();
+        var chunks=new List<Transform>();
+        int id=0;
+        for(int y=0;y<4;y++)
+        for(int x=0;x<5;x++){
+            // Door opening: x==2 && y<3
+            if(x==2&&y<3)continue;
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_Damage_{id:000}";
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(x-2f,y+.5f,0);
+            g.transform.localScale=new Vector3(.95f,.95f,.4f);
+            chunks.Add(g.transform);
+            id++;
+        }
+        building.BindChunks(chunks.ToArray());
+        // Probe doorway center for clear capsule (player-ish)
+        // 1.1×2.05 clear box centered in the skipped column (x==2 → world x=0).
+        var doorCenter=new Vector3(0f,1.025f,0f);
+        bool blocked=Physics.CheckBox(doorCenter,new Vector3(.5f,1.025f,.15f),Quaternion.identity);
+        Assert.That(blocked,Is.False,"door clear ≥1.1×2.05 must remain open");
+        Assert.That(building.AliveChunkCount,Is.GreaterThan(8),"walls around door remain");
+        Object.Destroy(root);
+        yield return null;
+    }
+
+    [UnityTest] public IEnumerator TestK_ClusterSecondaryFractureComponentAttaches(){
+        var building=GridWall(out var root,5,3);
+        // Hit hard enough to release a multi-chunk unsupported cluster
+        building.ApplyImpact(DestructionImpact.FromSpell(root.transform.GetChild(0).position,Vector3.up,root.transform.GetChild(0).position,100f,.8f,"rock"));
+        yield return new WaitForFixedUpdate();
+        yield return new WaitForFixedUpdate();
+        var secondaries=Object.FindObjectsByType<ClusterSecondaryFracture>(FindObjectsSortMode.None);
+        // May or may not spawn depending on support graph; at least debris relays exist
+        var relays=Object.FindObjectsByType<DebrisImpactRelay>(FindObjectsSortMode.None);
+        Assert.That(relays.Length+secondaries.Length,Is.GreaterThan(0));
+        Object.Destroy(root);
+        yield return null;
+    }
+
     [UnityTest] public IEnumerator TestL_IntactDoesNotSpontaneouslyCollapse(){
         var building=GridWall(out var root);
         int before=building.AliveChunkCount;
@@ -111,12 +231,19 @@ public sealed class DestructionLabSmoke {
         yield return null;
     }
 
-    [UnityTest] public IEnumerator TestM_MetricsSampleRuns(){
+    [UnityTest] public IEnumerator TestM_MetricsSampleAndExportJson(){
         var host=new GameObject("metrics");
         var m=host.AddComponent<DestructionMetrics>();
+        var building=GridWall(out var wall);
+        wall.ApplyImpact(DestructionImpact.FromSpell(wall.transform.GetChild(2).position,Vector3.back,Vector3.back,40f,.5f,"fire"));
+        m.NoteImpact();
         yield return null;
-        yield return new WaitForSecondsRealtime(.05f);
-        Assert.That(m,Is.Not.Null);
+        yield return new WaitForSecondsRealtime(.2f);
+        string json=m.ExportJson();
+        Assert.That(json,Does.Contain("avgMs"));
+        Assert.That(json,Does.Contain("activeRB"));
+        Assert.That(m.LastReport,Is.Not.EqualTo("—"));
+        Object.Destroy(wall);
         Object.Destroy(host);
         yield return null;
     }

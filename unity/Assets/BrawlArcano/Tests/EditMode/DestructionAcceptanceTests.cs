@@ -199,4 +199,36 @@ public sealed class DestructionAcceptanceTests {
         Assert.That(a.transform.localPosition,Is.EqualTo(new Vector3(1,2,3)));
         Object.DestroyImmediate(root);
     }
+
+    [Test] public void MaterialWeakenZoneLowersNearbyStrength(){
+        var root=new GameObject("weaken");
+        var building=root.AddComponent<DestructibleBuilding>();
+        var chunks=new Transform[3];
+        for(int i=0;i<3;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_Damage_{i:000}";
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(i,0.5f,0);
+            chunks[i]=g.transform;
+        }
+        building.BindChunks(chunks);
+        float before=building.Graph.Nodes[0].strength;
+        building.ApplyIceBrittle(chunks[0].position,1.2f,.5f,2f);
+        Assert.That(building.Graph.Nodes[0].strength,Is.LessThan(before));
+        building.ApplyWaterSoak(chunks[1].position,1.2f,.3f,2f);
+        building.ApplyThunderShock(chunks[2].position,1.2f,.4f,2f);
+        Assert.That(building.Graph.Nodes[1].strength,Is.LessThanOrEqualTo(before));
+        Object.DestroyImmediate(root);
+    }
+
+    [Test] public void MetricsExportJsonSchema(){
+        var host=new GameObject("metrics");
+        var m=host.AddComponent<DestructionMetrics>();
+        m.SampleNow();
+        string json=m.ExportJson();
+        Assert.That(json,Does.Contain("destruction.test_m.physx.v1"));
+        Assert.That(json,Does.Contain("avgMs"));
+        Assert.That(json,Does.Contain("activeRB"));
+        Object.DestroyImmediate(host);
+    }
 }

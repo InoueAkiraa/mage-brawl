@@ -10,6 +10,10 @@ tools/art_pipeline/__pycache__/
 tools/art_pipeline/source/*.blend1
 art-review/
 
+# Unity license request/response files (machine-bound; never commit)
+*.alf
+*.ulf
+
 # Unity local/editor products
 unity/Library/
 unity/Temp/

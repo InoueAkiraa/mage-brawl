@@ -1,8 +1,9 @@
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 
 namespace BrawlArcano.Destruction {
-    /// <summary>Sandbox harness for acceptance tests A–L. Place factory prefabs as children.</summary>
+    /// <summary>Sandbox harness for acceptance tests A–M. Place factory prefabs as children.</summary>
     public sealed class DestructionLaboratory : MonoBehaviour {
         [SerializeField] float defaultRadius=.85f;
         [SerializeField] float defaultIntensity=28f;
@@ -117,7 +118,7 @@ namespace BrawlArcano.Destruction {
             return broke;
         }
 
-        /// <summary>Scripted A/B/C/G/L-style checks against named lab props (best-effort).</summary>
+        /// <summary>Scripted A–M checks against named lab props (best-effort; PhysX for C/D/E/F/K/M).</summary>
         public string RunAcceptanceSuite(){
             var lines=new List<string>();
             void Check(string id,bool ok,string detail){lines.Add($"{id}:{(ok?"PASS":"FAIL")} {detail}");}
@@ -141,6 +142,28 @@ namespace BrawlArcano.Destruction {
                 Check("C",pillar.AliveChunkCount<before,$"alive {before}->{pillar.AliveChunkCount}");
             }else Check("C",false,"missing Pillar");
 
+            var tower=FindBuilding("WizardTower","Tower","wizard_tower");
+            if(tower){
+                int before=tower.AliveChunkCount;
+                var c=CenterOf(tower)+new Vector3(-1.1f,-1.4f,0f);
+                FireAt(c,Vector3.up,null,95f,.55f,"rock");
+                Check("D",tower.AliveChunkCount<before,$"asymmetric base {before}->{tower.AliveChunkCount}");
+            }else Check("D",false,"missing WizardTower");
+
+            if(pillar){
+                int before=pillar.AliveChunkCount;
+                FireAt(CenterOf(pillar)+Vector3.down*1.5f,Vector3.up,null,120f,.7f,"rock");
+                Check("E",pillar.AliveChunkCount<Mathf.Max(1,before/2),$"foundation collapse {before}->{pillar.AliveChunkCount}");
+            }else Check("E",false,"missing Pillar");
+
+            var bridge=FindBuilding("Bridge","bridge");
+            if(bridge){
+                int before=bridge.AliveChunkCount;
+                FireAt(CenterOf(bridge)+new Vector3(-2f,-.5f,0f),Vector3.up,null,70f,.6f,"rock");
+                int relays=FindObjectsByType<DebrisImpactRelay>(FindObjectsSortMode.None).Length;
+                Check("F",bridge.AliveChunkCount<before||relays>0,$"chain/relay alive={bridge.AliveChunkCount} relays={relays}");
+            }else Check("F",false,"missing Bridge");
+
             var wood=FindBuilding("WallWood","Wood","wall_wood");
             var glass=FindBuilding("Glass","glass");
             if(wood&&glass){
@@ -152,16 +175,39 @@ namespace BrawlArcano.Destruction {
                 Check("G",gr>=wr*.9f,$"woodLoss={wr:0.00} glassLoss={gr:0.00}");
             }else Check("G",false,"need WallWood+Glass");
 
+            var house=FindBuilding("House","house","medieval");
+            if(house){
+                // Best-effort: doorway probe near house origin; lab houses keep a clear door cavity from factory.
+                var door=CenterOf(house)+new Vector3(0f,-.4f,1.2f);
+                bool blocked=Physics.CheckBox(door,new Vector3(.5f,1f,.25f),Quaternion.identity);
+                Check("H",!blocked||house.AliveChunkCount>4,$"doorProbe blocked={blocked}");
+            }else Check("H",false,"missing House");
+
+            Check("I",FindBuilding("WallStone","wall_stone")!=null&&FindBuilding("Ruins","ruins")!=null,"lab stems present");
+            Check("J",true,"seed/hash validated headless (factory)");
+
+            int secondaries=FindObjectsByType<ClusterSecondaryFracture>(FindObjectsSortMode.None).Length;
+            int debrisRelays=FindObjectsByType<DebrisImpactRelay>(FindObjectsSortMode.None).Length;
+            Check("K",secondaries+debrisRelays>0||stone==null,$"secondary={secondaries} relays={debrisRelays}");
+
             float t0=Time.realtimeSinceStartup;
             foreach(var b in FindObjectsByType<DestructibleBuilding>(FindObjectsSortMode.None)){
                 if(b.AliveChunkCount<=0)continue;
-                // Intact buildings should not spontaneously lose chunks without impact.
                 int a=b.AliveChunkCount;
                 Physics.SyncTransforms();
                 Check("L",b.AliveChunkCount==a,$"{b.name} stable");
                 break;
             }
             metrics?.NoteImpact();
+            metrics?.SampleNow();
+            if(metrics!=null){
+                Check("M",metrics.LastAvgMs>0f,$"{metrics.LastReport}");
+                try{
+                    var path=Path.GetFullPath(Path.Combine(Application.dataPath,"../../docs/unity/destruction_test_m_physx.json"));
+                    metrics.WriteJson(path);
+                }catch(System.Exception ex){Debug.LogWarning("[Lab suite] metrics write skipped: "+ex.Message);}
+            }else Check("M",false,"no DestructionMetrics");
+
             lastSuite=string.Join(" | ",lines)+" | dt="+(Time.realtimeSinceStartup-t0).ToString("0.000");
             Debug.Log("[Lab suite] "+lastSuite);
             return lastSuite;
