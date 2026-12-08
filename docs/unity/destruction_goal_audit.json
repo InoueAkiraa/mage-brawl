@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-08T22:17:51.784103+00:00",
+  "generated_at_utc": "2026-12-08T22:23:51.195650+00:00",
   "tests": [
     {
       "cmd": "python3 tools/asset_factory/tests/test_nl_request.py",
@@ -19,7 +19,7 @@
       "cmd": "python3 tools/asset_factory/tests/test_acceptance_am.py",
       "exit_code": 0,
       "ok": true,
-      "stdout_tail": "test_m_plan_ms=10.1\nacceptance_am_ok\n",
+      "stdout_tail": "test_m_plan_ms=10.2\nacceptance_am_ok\n",
       "stderr_tail": ""
     },
     {
@@ -33,7 +33,14 @@
       "cmd": "python3 tools/asset_factory/structure_coverage_report.py",
       "exit_code": 0,
       "ok": true,
-      "stdout_tail": "{\"ok\": true, \"out\": \"/agent/repos/mage-brawl/docs/unity/destruction_structure_coverage.json\", \"arenas\": 5, \"eligible\": 131, \"total\": 172}\n",
+      "stdout_tail": "{\"ok\": true, \"out\": \"/agent/repos/mage-brawl/docs/unity/destruction_structure_coverage.json\", \"arenas\": 5, \"eligible\": 131, \"total\": 172, \"fidelity\": {\"authored_damage_blocks\": 8, \"factory_prefab_available\": 74, \"runtime_mesh_chunker_fallback\": 49}}\n",
+      "stderr_tail": ""
+    },
+    {
+      "cmd": "python3 tools/unity_pipeline/write_factory_import_meta.py --check",
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "{'ok': True, 'missing': []}\n",
       "stderr_tail": ""
     }
   ],
@@ -83,10 +90,21 @@
     "structure_audit": true
   },
   "editor_hooks_ok": true,
+  "import_meta": {
+    "fbx_count": 17,
+    "fbx_meta_count": 17,
+    "all_fbx_have_meta": true
+  },
+  "fidelity_summary": {
+    "authored_damage_blocks": 8,
+    "factory_prefab_available": 74,
+    "runtime_mesh_chunker_fallback": 49
+  },
   "physx_status": {
     "playmode_required": true,
     "completed_on_this_vm": false,
-    "blocker": "Unity Editor license entitlement unavailable on this VM"
+    "blocker": "Unity Editor license entitlement unavailable on this VM",
+    "note": "Headless graph/sim/Blender demos are not PhysX collapse proof."
   },
   "overall_headless_ok": true
 }

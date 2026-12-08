@@ -1,6 +1,6 @@
 # Destruction Goal Audit (Headless Evidence)
 
-- Generated at (UTC): `2026-12-08T22:17:51.784103+00:00`
+- Generated at (UTC): `2026-12-08T22:23:51.195650+00:00`
 - Overall headless OK: **True**
 
 ## Tests
@@ -9,6 +9,7 @@
 - `✅` `python3 tools/asset_factory/tests/test_acceptance_am.py` (exit=0)
 - `✅` `python3 tools/asset_factory/stress_destruction.py` (exit=0)
 - `✅` `python3 tools/asset_factory/structure_coverage_report.py` (exit=0)
+- `✅` `python3 tools/unity_pipeline/write_factory_import_meta.py --check` (exit=0)
 
 ## Generated assets
 - `✅` `wall_stone_42.fbx`
@@ -49,7 +50,16 @@
 - `✅` `editor_hooks.coverage_report_builder`
 - `✅` `editor_hooks.structure_audit`
 
+## Import metas (factory Buildings)
+- FBX metas: **17/17** (`✅`)
+
+## Fidelity (eligible arena structures)
+- `authored_damage_blocks`: **8**
+- `factory_prefab_available`: **74**
+- `runtime_mesh_chunker_fallback`: **49**
+
 ## PhysX status
 - Completed on this VM: **False**
 - Blocker: Unity Editor license entitlement unavailable on this VM
+- Note: Headless graph/sim/Blender demos are not PhysX collapse proof.
 

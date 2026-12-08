@@ -133,6 +133,59 @@ def test_a_c_e_simulator():
         out = subprocess.check_output([sys.executable, str(py), "--type", typ, "--seed", str(seed), "--scenario", "all"], text=True)
         data = json.loads(out)
         assert data["ok"], data
+        assert data["results"]["A"]["ok"]
+        assert data["results"]["B"]["ok"]
+        assert data["results"]["E"]["ok"]
+
+
+def test_b_successive_hits():
+    import json
+    import subprocess
+    from pathlib import Path
+
+    py = Path(__file__).resolve().parents[1] / "simulate_destruction.py"
+    out = subprocess.check_output(
+        [sys.executable, str(py), "--type", "stone_wall", "--seed", "42", "--scenario", "B"],
+        text=True,
+    )
+    data = json.loads(out)
+    b = data["results"]["B"]
+    assert b["hit1"] > 0 and b["alive_mid"] < b["alive_before"] and b["alive_mid"] > 0
+    assert b["alive_after"] <= b["alive_mid"]
+
+
+def test_d_e_f_simulator_collapse():
+    import json
+    import subprocess
+    from pathlib import Path
+
+    py = Path(__file__).resolve().parents[1] / "simulate_destruction.py"
+    # D: asymmetric tower base
+    d = json.loads(
+        subprocess.check_output(
+            [sys.executable, str(py), "--type", "wizard_tower", "--seed", "99", "--scenario", "D"],
+            text=True,
+        )
+    )
+    assert d["results"]["D"]["ok"], d
+    assert d["results"]["D"]["killed_base"] > 0
+    # E: full anchor loss on pillar
+    e = json.loads(
+        subprocess.check_output(
+            [sys.executable, str(py), "--type", "pillar", "--seed", "11", "--scenario", "E"],
+            text=True,
+        )
+    )
+    assert e["results"]["E"]["ok"], e
+    assert e["results"]["E"]["structural_after"] == 0 or e["results"]["E"]["structural_after"] < e["results"]["E"]["structural_before"] * 0.15
+    # F: bridge pier chain
+    f = json.loads(
+        subprocess.check_output(
+            [sys.executable, str(py), "--type", "bridge", "--seed", "21", "--scenario", "F"],
+            text=True,
+        )
+    )
+    assert f["results"]["F"]["ok"], f
 
 
 def test_h_playable_openings():
@@ -152,8 +205,10 @@ def test_h_playable_openings():
 def main():
     test_a_localized_plan_has_discrete_chunks()
     test_a_c_e_simulator()
+    test_b_successive_hits()
     test_c_e_support_roles()
     test_d_tower_asymmetric_base()
+    test_d_e_f_simulator_collapse()
     test_f_chain_assets_adjacent_scale()
     test_g_materials_distinct()
     test_h_playable_openings()

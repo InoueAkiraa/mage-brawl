@@ -118,7 +118,7 @@ def main(argv=None):
     p.add_argument("--type", default="stone_wall")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--manifest", type=Path, default=None)
-    p.add_argument("--scenario", choices=["A", "C", "D", "E", "F", "all"], default="all")
+    p.add_argument("--scenario", choices=["A", "B", "C", "D", "E", "F", "all"], default="all")
     args = p.parse_args(argv)
     plan = load_plan(args.manifest, args.type, args.seed)
     results = {}
@@ -152,6 +152,44 @@ def main(argv=None):
             "localized": 0 < len(broken) < before * 0.5,
             "hole_probe": sim.hole_clearance(point, 0.25),
             "ok": 0 < len(broken) < before * 0.5,
+        }
+
+    if args.scenario in ("B", "all"):
+        # Successive localized hits: second impact on remaining mass removes more
+        # chunks without vaporizing the whole asset in one shot (Test B).
+        sim = Sim(plan)
+        xs = [c["center"][0] for c in plan["chunks"]]
+        ys = [c["center"][1] for c in plan["chunks"]]
+        zs = [c["center"][2] for c in plan["chunks"]]
+        spans = sorted(max(c["size"][0], c["size"][2]) for c in plan["chunks"])
+        radius = max(0.65, spans[len(spans) // 2] * 0.8)
+        p1 = [(min(xs) + max(xs)) * 0.5, (min(ys) + max(ys)) * 0.5, (min(zs) + max(zs)) * 0.5]
+        before = sim.alive_count()
+        b1 = sim.apply_impact(p1, radius=radius, intensity=28)
+        if not b1 and plan["chunks"]:
+            nearest = min(plan["chunks"], key=lambda c: sum((c["center"][i] - p1[i]) ** 2 for i in range(3)))
+            p1 = list(nearest["center"])
+            b1 = sim.apply_impact(p1, radius=radius, intensity=28)
+        mid = sim.alive_count()
+        # Second hit offset along +X so it prefers a different neighborhood.
+        p2 = [p1[0] + radius * 1.15, p1[1], p1[2]]
+        alive_targets = [c for c in sim.chunks.values() if c["alive"]]
+        if alive_targets:
+            nearest2 = min(alive_targets, key=lambda c: sum((c["center"][i] - p2[i]) ** 2 for i in range(3)))
+            p2 = list(nearest2["center"])
+        b2 = sim.apply_impact(p2, radius=radius, intensity=28)
+        after = sim.alive_count()
+        # First hit must be local (leave survivors). Second hit may finish a
+        # slender support column via cascade (after==0 is valid PhysX-like).
+        first_local = len(b1) > 0 and mid < before and mid > 0
+        progressed = after < mid or (len(b2) > 0 and after <= mid)
+        results["B"] = {
+            "alive_before": before,
+            "alive_mid": mid,
+            "alive_after": after,
+            "hit1": len(b1),
+            "hit2": len(b2),
+            "ok": first_local and progressed,
         }
 
     if args.scenario in ("C", "all") and args.type in ("pillar", "stone_wall", "wizard_tower", "bridge", "medieval_house"):

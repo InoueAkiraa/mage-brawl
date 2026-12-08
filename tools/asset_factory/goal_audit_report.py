@@ -44,6 +44,7 @@ def gather() -> dict:
         run(["python3", "tools/asset_factory/tests/test_acceptance_am.py"]),
         run(["python3", "tools/asset_factory/stress_destruction.py"]),
         run(["python3", "tools/asset_factory/structure_coverage_report.py"]),
+        run(["python3", "tools/unity_pipeline/write_factory_import_meta.py", "--check"]),
     ]
     all_test_ok = all(t["ok"] for t in tests)
 
@@ -73,6 +74,14 @@ def gather() -> dict:
     generated = {name: file_exists(GEN / name) for name in required_generated}
     preview_ok = {name: file_exists(GEN / name) for name in previews}
 
+    coverage = {}
+    cov_path = ROOT / "docs/unity/destruction_structure_coverage.json"
+    if cov_path.is_file():
+        try:
+            coverage = json.loads(cov_path.read_text()).get("summary", {}).get("fidelity", {})
+        except json.JSONDecodeError:
+            coverage = {}
+
     docs = {
         "acceptance_matrix": file_exists(ROOT / "docs/unity/DESTRUCTION_ACCEPTANCE.md"),
         "architecture": file_exists(ROOT / "docs/unity/DESTRUCTION_ARCHITECTURE.md"),
@@ -85,6 +94,14 @@ def gather() -> dict:
         "collapse_pillar_e": file_exists(ROOT / "docs/unity/media/pillar_11_destruction_e_after.png"),
         "collapse_tower_d": file_exists(ROOT / "docs/unity/media/wizard_tower_99_destruction_d_after.png"),
         "demos_batch": file_exists(ROOT / "docs/unity/media/destruction_demos_batch.json"),
+    }
+    # Count factory FBX metas (import readiness)
+    fbx_metas = list(GEN.glob("*.fbx.meta"))
+    fbx_files = list(GEN.glob("*.fbx"))
+    import_meta = {
+        "fbx_count": len(fbx_files),
+        "fbx_meta_count": len(fbx_metas),
+        "all_fbx_have_meta": len(fbx_files) > 0 and len(fbx_metas) >= len(fbx_files),
     }
 
     editor_hooks = {
@@ -104,6 +121,7 @@ def gather() -> dict:
         "playmode_required": True,
         "completed_on_this_vm": False,
         "blocker": "Unity Editor license entitlement unavailable on this VM",
+        "note": "Headless graph/sim/Blender demos are not PhysX collapse proof.",
     }
 
     return {
@@ -118,8 +136,17 @@ def gather() -> dict:
         "docs_ok": all(docs.values()),
         "editor_hooks": editor_hooks,
         "editor_hooks_ok": all(editor_hooks.values()),
+        "import_meta": import_meta,
+        "fidelity_summary": coverage,
         "physx_status": physx,
-        "overall_headless_ok": all_test_ok and all(generated.values()) and all(preview_ok.values()) and all(docs.values()) and all(editor_hooks.values()),
+        "overall_headless_ok": (
+            all_test_ok
+            and all(generated.values())
+            and all(preview_ok.values())
+            and all(docs.values())
+            and all(editor_hooks.values())
+            and import_meta["all_fbx_have_meta"]
+        ),
     }
 
 
@@ -147,9 +174,23 @@ def to_markdown(report: dict) -> str:
         for k, v in report[group].items():
             lines.append(f"- `{'✅' if v else '❌'}` `{group}.{k}`")
     lines.append("")
+    lines.append("## Import metas (factory Buildings)")
+    im = report.get("import_meta") or {}
+    lines.append(
+        f"- FBX metas: **{im.get('fbx_meta_count', 0)}/{im.get('fbx_count', 0)}** "
+        f"(`{'✅' if im.get('all_fbx_have_meta') else '❌'}`)"
+    )
+    lines.append("")
+    lines.append("## Fidelity (eligible arena structures)")
+    fid = report.get("fidelity_summary") or {}
+    for k in ("authored_damage_blocks", "factory_prefab_available", "runtime_mesh_chunker_fallback"):
+        if k in fid:
+            lines.append(f"- `{k}`: **{fid[k]}**")
+    lines.append("")
     lines.append("## PhysX status")
     lines.append(f"- Completed on this VM: **{report['physx_status']['completed_on_this_vm']}**")
     lines.append(f"- Blocker: {report['physx_status']['blocker']}")
+    lines.append(f"- Note: {report['physx_status'].get('note', '')}")
     lines.append("")
     return "\n".join(lines) + "\n"
 

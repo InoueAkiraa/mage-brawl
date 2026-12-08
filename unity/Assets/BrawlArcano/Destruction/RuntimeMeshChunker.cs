@@ -45,11 +45,30 @@ namespace BrawlArcano.Destruction {
             // Wood/crystal prefer slightly different grain.
             if(kind=="wood")cell=Mathf.Clamp(cell*1.15f,.35f,1.3f);
             if(kind=="crystal"||kind=="glass")cell=Mathf.Clamp(cell*.85f,.25f,1f);
+            if(kind=="ice")cell=Mathf.Clamp(cell*.9f,.28f,1.1f);
 
             Vector3 size=world.size;
-            int nx=Mathf.Clamp(Mathf.CeilToInt(size.x/cell),1,8);
-            int ny=Mathf.Clamp(Mathf.CeilToInt(size.y/cell),1,10);
-            int nz=Mathf.Clamp(Mathf.CeilToInt(size.z/cell),1,8);
+            // Aspect-aware: tall-thin → drum stack; long-low → wall courses; otherwise box grid.
+            bool pillarLike=size.y>size.x*1.6f&&size.y>size.z*1.6f;
+            bool wallLike=size.x>size.z*1.8f||size.z>size.x*1.8f;
+            int nx,ny,nz;
+            if(pillarLike){
+                nx=Mathf.Clamp(Mathf.CeilToInt(Mathf.Max(size.x,size.z)/Mathf.Max(cell,.4f)),1,3);
+                nz=nx;
+                ny=Mathf.Clamp(Mathf.CeilToInt(size.y/(cell*.85f)),3,12);
+            }else if(wallLike){
+                float along=size.x>=size.z?size.x:size.z;
+                float thick=size.x>=size.z?size.z:size.x;
+                int nAlong=Mathf.Clamp(Mathf.CeilToInt(along/cell),2,10);
+                int nThick=Mathf.Clamp(Mathf.CeilToInt(thick/Mathf.Max(cell*.7f,.25f)),1,3);
+                ny=Mathf.Clamp(Mathf.CeilToInt(size.y/(cell*.75f)),2,10);
+                if(size.x>=size.z){nx=nAlong;nz=nThick;}
+                else{nx=nThick;nz=nAlong;}
+            }else{
+                nx=Mathf.Clamp(Mathf.CeilToInt(size.x/cell),1,8);
+                ny=Mathf.Clamp(Mathf.CeilToInt(size.y/cell),1,10);
+                nz=Mathf.Clamp(Mathf.CeilToInt(size.z/cell),1,8);
+            }
             while(nx*ny*nz>maxChunks){
                 if(ny>=nx&&ny>=nz&&ny>1)ny--;
                 else if(nx>=nz&&nx>1)nx--;
@@ -63,37 +82,47 @@ namespace BrawlArcano.Destruction {
             int id=0;
             // Mortar gap: leave ~4% between ashlar faces (Citadel look) without shrinking gameplay hole budget.
             const float mortar=.04f;
-            for(int y=0;y<ny;y++)
-            for(int z=0;z<nz;z++)
-            for(int x=0;x<nx;x++){
-                var go=GameObject.CreatePrimitive(PrimitiveType.Cube);
-                // Keep BoxCollider — BindChunks will reuse it; convex mesh not required for cells.
-                go.name=$"Block_Damage_{id:000}";
-                go.transform.SetParent(host.transform,false);
-                Vector3 local=new Vector3((x+.5f)*step.x,(y+.5f)*step.y,(z+.5f)*step.z);
-                go.transform.localPosition=local;
-                // Ashlar jitter + mortar: deterministic from id (no Random — net-stable shapes).
-                float jx=((id*37)%7)*.004f;
-                float jy=((id*53)%5)*.003f;
-                float jz=((id*19)%7)*.004f;
-                go.transform.localScale=new Vector3(
-                    step.x*(1f-mortar)+jx,
-                    step.y*(1f-mortar*.6f)+jy,
-                    step.z*(1f-mortar)+jz);
-                var mr=go.GetComponent<MeshRenderer>();
-                if(mr){
-                    mr.sharedMaterial=mat;
-                    // Mild interior-ish darkening on alternate courses for depth without new textures.
-                    if((x+y+z)%3==0&&mr.sharedMaterial){
-                        var inst=new Material(mr.sharedMaterial);
-                        if(inst.HasProperty("_BaseColor")){
-                            var c=inst.GetColor("_BaseColor");
-                            inst.SetColor("_BaseColor",c*new Color(.92f,.9f,.88f,1f));
+            // Running bond on wall-like masses: odd courses shift half a brick (deterministic).
+            bool runningBond=wallLike&&nx>=3;
+            for(int y=0;y<ny;y++){
+                float xOff=runningBond&&(y%2==1)?step.x*.5f:0f;
+                int xCount=nx;
+                // Trim the shifted course so blocks stay inside the bounds volume.
+                if(runningBond&&y%2==1&&nx>1)xCount=nx-1;
+                for(int z=0;z<nz;z++)
+                for(int x=0;x<xCount;x++){
+                    var go=GameObject.CreatePrimitive(PrimitiveType.Cube);
+                    // Keep BoxCollider — BindChunks will reuse it; convex mesh not required for cells.
+                    go.name=$"Block_Damage_{id:000}";
+                    go.transform.SetParent(host.transform,false);
+                    Vector3 local=new Vector3((x+.5f)*step.x+xOff,(y+.5f)*step.y,(z+.5f)*step.z);
+                    go.transform.localPosition=local;
+                    // Ashlar jitter + mortar: deterministic from id (no Random — net-stable shapes).
+                    float jx=((id*37)%7)*.004f;
+                    float jy=((id*53)%5)*.003f;
+                    float jz=((id*19)%7)*.004f;
+                    // End-of-course stretch on running-bond edges for irregular masonry.
+                    float sx=step.x*(1f-mortar)+jx;
+                    if(runningBond&&(x==0||x==xCount-1))sx*=1.04f;
+                    go.transform.localScale=new Vector3(
+                        sx,
+                        step.y*(1f-mortar*.6f)+jy,
+                        step.z*(1f-mortar)+jz);
+                    var mr=go.GetComponent<MeshRenderer>();
+                    if(mr){
+                        mr.sharedMaterial=mat;
+                        // Mild interior-ish darkening on alternate courses for depth without new textures.
+                        if((x+y+z)%3==0&&mr.sharedMaterial){
+                            var inst=new Material(mr.sharedMaterial);
+                            if(inst.HasProperty("_BaseColor")){
+                                var c=inst.GetColor("_BaseColor");
+                                inst.SetColor("_BaseColor",c*new Color(.92f,.9f,.88f,1f));
+                            }
+                            mr.sharedMaterial=inst;
                         }
-                        mr.sharedMaterial=inst;
                     }
+                    id++;
                 }
-                id++;
             }
             return id;
         }

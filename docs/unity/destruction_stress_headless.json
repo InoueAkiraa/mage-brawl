@@ -1,8 +1,8 @@
 {
   "ok": true,
   "buildings": 17,
-  "plan_ms": 37.0,
-  "sim_ms": 20.36,
+  "plan_ms": 34.07,
+  "sim_ms": 20.08,
   "note": "Not PhysX \u2014 structural graph stress only. PlayMode DestructionMetrics required for FPS/CPU.",
   "results": [
     {
@@ -10,7 +10,7 @@
       "seed": 42,
       "chunks": 43,
       "alive_before": 43,
-      "alive_after": 15,
+      "alive_after": 12,
       "broken_direct": 16
     },
     {
@@ -115,7 +115,7 @@
       "chunks": 19,
       "alive_before": 19,
       "alive_after": 5,
-      "broken_direct": 12
+      "broken_direct": 11
     },
     {
       "type": "beam",

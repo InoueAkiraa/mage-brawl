@@ -9,9 +9,16 @@ Policy mirror (StructureDestructionPolicy defaults):
 - bind trees/crystals/temporary by default
 - eligible := not fixed
 
-Runtime binding (`StructureDestructibleBootstrap`) is expected for every eligible
-structure when arenas load (TrainingSession already calls TryBind). This report
-proves eligibility inventory + expected bind coverage from data, not PhysX.
+Fidelity classes (honest — headless ≠ PhysX):
+- authored_damage_blocks: ArenaFactory loads damage_* / citadel hero FBX that
+  expose Damage* stages with Block_* ashlar (true localized holes when broken).
+- factory_prefab_available: a factory Building FBX+manifest exists that could
+  replace the kind, but arenas do not yet instantiate it (handoff gap).
+- runtime_mesh_chunker_fallback: StructureDestructibleBootstrap will spawn
+  RuntimeMeshChunker proxy cubes (<4 authored Block_*). Gameplay holes only.
+
+Runtime binding is expected for every eligible structure when arenas load.
+This report proves eligibility inventory + expected fidelity from data, not PhysX.
 """
 from __future__ import annotations
 
@@ -23,6 +30,77 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 ARENAS = ROOT / "data" / "arenas"
 OUT = ROOT / "docs" / "unity" / "destruction_structure_coverage.json"
+FACTORY = ROOT / "unity/Assets/BrawlArcano/Art/Generated/Buildings"
+GEN_MODELS = ROOT / "unity/Assets/BrawlArcano/Generated/Models"
+
+# Kinds for which ArenaFactory prefers damage_<kind> or damage_wing_wall / citadel heroes
+# that ship discrete Block_* under Damage* layers (see citadel_architecture.py + ArenaFactory).
+AUTHORED_DAMAGE_KINDS = {
+    "observatory_gate",
+    "wing_wall",
+    "wall",  # non-island biomes remap to damage_wing_wall; island may use damage_wall if present
+}
+
+# Factory generators that map to arena-ish cover kinds (available assets, not yet wired).
+FACTORY_KIND_MAP = {
+    "wall": ["wall_stone_42.fbx", "wall_wood_07.fbx", "curtain_77.fbx"],
+    "column": ["pillar_11.fbx"],
+    "tower": ["wizard_tower_99.fbx"],
+    "ruin": ["ruins_88.fbx"],
+    "arcade": ["gate_33.fbx", "bridge_21.fbx"],
+    "parapet": ["curtain_77.fbx", "wall_stone_42.fbx"],
+    "shrine": ["house_55.fbx"],
+    "reliquary": ["house_55.fbx"],
+    "statue": [],  # hero sculptures — chunker unless Block_* present at runtime
+    "boulder": [],
+    "basalt": ["pillar_11.fbx"],
+    "crystal": ["glass_03.fbx"],
+    "icepillar": ["pillar_11.fbx", "glass_03.fbx"],
+    "tree": [],
+    "bigtree": [],
+}
+
+
+def factory_assets_for(kind: str) -> list[str]:
+    names = FACTORY_KIND_MAP.get(kind) or []
+    return [n for n in names if (FACTORY / n).is_file()]
+
+
+def has_damage_model(kind: str) -> bool:
+    if kind in ("observatory_gate", "wing_wall"):
+        return (GEN_MODELS / f"damage_{kind}.fbx").is_file()
+    if kind == "wall":
+        return (GEN_MODELS / "damage_wing_wall.fbx").is_file() or (GEN_MODELS / "damage_wall.fbx").is_file()
+    return (GEN_MODELS / f"damage_{kind}.fbx").is_file()
+
+
+def classify(kind: str) -> dict:
+    """Return fidelity classification for an eligible structure kind."""
+    kind = (kind or "").strip()
+    factory = factory_assets_for(kind)
+    if kind in AUTHORED_DAMAGE_KINDS and has_damage_model(kind):
+        return {
+            "fidelity": "authored_damage_blocks",
+            "hole_quality": "true_ashlar_blocks",
+            "art_key_hint": f"damage_{kind}" if kind != "wall" else "damage_wing_wall|damage_wall",
+            "factory_prefabs_available": factory,
+            "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks.",
+        }
+    if factory:
+        return {
+            "fidelity": "factory_prefab_available",
+            "hole_quality": "authored_when_prefab_wired",
+            "art_key_hint": "legacy_model_or_kind",
+            "factory_prefabs_available": factory,
+            "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired.",
+        }
+    return {
+        "fidelity": "runtime_mesh_chunker_fallback",
+        "hole_quality": "proxy_cube_cells",
+        "art_key_hint": "hero_or_kind_mesh",
+        "factory_prefabs_available": [],
+        "notes": "RuntimeMeshChunker — aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry.",
+    }
 
 
 def should_bind(st: dict, *, bind_trees=True, bind_crystals=True, exclude_kinds=None) -> bool:
@@ -44,6 +122,11 @@ def scan_arena(path: Path) -> dict:
     structures = data.get("structures") or []
     eligible = []
     skipped = []
+    fidelity_counts = {
+        "authored_damage_blocks": 0,
+        "factory_prefab_available": 0,
+        "runtime_mesh_chunker_fallback": 0,
+    }
     for st in structures:
         entry = {
             "id": st.get("id"),
@@ -54,6 +137,9 @@ def scan_arena(path: Path) -> dict:
         if should_bind(st):
             entry["expected_bind"] = True
             entry["bind_path"] = "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+            fid = classify(st.get("kind") or "")
+            entry.update(fid)
+            fidelity_counts[fid["fidelity"]] = fidelity_counts.get(fid["fidelity"], 0) + 1
             eligible.append(entry)
         else:
             entry["expected_bind"] = False
@@ -65,6 +151,7 @@ def scan_arena(path: Path) -> dict:
         "total": len(structures),
         "eligible": len(eligible),
         "skipped_fixed_or_excluded": len(skipped),
+        "fidelity_counts": fidelity_counts,
         "eligible_structures": eligible,
         "skipped_structures": skipped,
         "expected_bound_ratio": (len(eligible) / len(structures)) if structures else 1.0,
@@ -80,10 +167,18 @@ def build_report() -> dict:
     total = sum(a["total"] for a in arenas)
     eligible = sum(a["eligible"] for a in arenas)
     skipped = sum(a["skipped_fixed_or_excluded"] for a in arenas)
+    fidelity = {
+        "authored_damage_blocks": 0,
+        "factory_prefab_available": 0,
+        "runtime_mesh_chunker_fallback": 0,
+    }
+    for a in arenas:
+        for k, v in a.get("fidelity_counts", {}).items():
+            fidelity[k] = fidelity.get(k, 0) + v
     return {
-        "schema": "destruction.structure_coverage.v1",
+        "schema": "destruction.structure_coverage.v2",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
-        "source": "data/arenas/*.json",
+        "source": "data/arenas/*.json + ArenaFactory art-key heuristics",
         "policy": {
             "bind_temporary": True,
             "bind_trees": True,
@@ -92,6 +187,11 @@ def build_report() -> dict:
             "skip_fixed": True,
             "notes": "Mirrors StructureDestructionPolicy defaults; runtime bind verified in Unity when licensed.",
         },
+        "fidelity_legend": {
+            "authored_damage_blocks": "True localized ashlar holes via Damage*/Block_*",
+            "factory_prefab_available": "Factory asset ready; arena still on legacy mesh → chunker until wired",
+            "runtime_mesh_chunker_fallback": "Proxy cube cells — valid gameplay, not masonry-faithful",
+        },
         "summary": {
             "arenas": len(arenas),
             "total_structures": total,
@@ -99,6 +199,9 @@ def build_report() -> dict:
             "skipped": skipped,
             "all_eligible_expected_destructible": True,
             "runtime_physx_verified": False,
+            "fidelity": fidelity,
+            "true_ashlar_eligible_ratio": (fidelity["authored_damage_blocks"] / eligible) if eligible else 0.0,
+            "chunker_fallback_ratio": (fidelity["runtime_mesh_chunker_fallback"] / eligible) if eligible else 0.0,
         },
         "arenas": arenas,
     }
@@ -119,6 +222,7 @@ def main(argv=None) -> int:
                 "arenas": report["summary"]["arenas"],
                 "eligible": report["summary"]["eligible"],
                 "total": report["summary"]["total_structures"],
+                "fidelity": report["summary"]["fidelity"],
             }
         )
     )
