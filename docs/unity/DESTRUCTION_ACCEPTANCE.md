@@ -37,6 +37,14 @@ blender --background --factory-startup --python tools/asset_factory/render_previ
 Editor (sem PlayMode): `Brawl Arcano/Destruction/Generate Structure Coverage Report`  
 Gera `docs/unity/destruction_structure_coverage.json` com `total/eligible/bound/failed` por arena prefab.
 
+Auditoria consolidada (headless):
+```bash
+python3 tools/asset_factory/goal_audit_report.py
+```
+Gera:
+- `docs/unity/destruction_goal_audit.json`
+- `docs/unity/destruction_goal_audit.md`
+
 ## Blockers on cloud VM
 
 Unity EditMode/PlayMode PhysX: **no Editor license entitlement** on this agent. Code + PlayMode tests are in-repo; run locally with Personal/Plus license to close A–M PhysX columns.

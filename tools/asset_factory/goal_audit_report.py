@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Generate reproducible goal-audit evidence report (JSON + Markdown).
+
+This aggregates objective evidence from:
+- headless factory tests
+- generated artifacts/manifests/previews
+- docs and Unity editor hooks present in repo
+
+It does not claim PlayMode PhysX completion; that remains blocked without Unity
+license entitlement on this VM.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+GEN = ROOT / "unity/Assets/BrawlArcano/Art/Generated/Buildings"
+DOCS = ROOT / "docs/unity"
+
+
+def run(cmd: list[str]) -> dict:
+    cp = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True)
+    return {
+        "cmd": " ".join(cmd),
+        "exit_code": cp.returncode,
+        "ok": cp.returncode == 0,
+        "stdout_tail": cp.stdout[-1200:],
+        "stderr_tail": cp.stderr[-1200:],
+    }
+
+
+def file_exists(path: Path) -> bool:
+    return path.exists() and path.is_file()
+
+
+def gather() -> dict:
+    tests = [
+        run(["python3", "tools/asset_factory/tests/test_nl_request.py"]),
+        run(["python3", "tools/asset_factory/tests/test_bake_hierarchy.py"]),
+        run(["python3", "tools/asset_factory/tests/test_acceptance_am.py"]),
+        run(["python3", "tools/asset_factory/stress_destruction.py"]),
+    ]
+    all_test_ok = all(t["ok"] for t in tests)
+
+    required_generated = [
+        "wall_stone_42.fbx",
+        "wall_stone_42.manifest.json",
+        "wall_stone_42.hier.manifest.json",
+        "wizard_tower_99.fbx",
+        "wizard_tower_99.manifest.json",
+        "wizard_tower_99.hier.manifest.json",
+        "house_55.fbx",
+        "bridge_21.fbx",
+        "curtain_77.fbx",
+        "ruins_88.fbx",
+    ]
+    previews = [
+        "wall_stone_42_preview.png",
+        "wall_wood_07_preview.png",
+        "wizard_tower_99_preview.png",
+        "house_55_preview.png",
+        "bridge_21_preview.png",
+        "curtain_77_preview.png",
+        "ruins_88_preview.png",
+        "pillar_11_preview.png",
+        "gate_33_preview.png",
+    ]
+    generated = {name: file_exists(GEN / name) for name in required_generated}
+    preview_ok = {name: file_exists(GEN / name) for name in previews}
+
+    docs = {
+        "acceptance_matrix": file_exists(ROOT / "docs/unity/DESTRUCTION_ACCEPTANCE.md"),
+        "architecture": file_exists(ROOT / "docs/unity/DESTRUCTION_ARCHITECTURE.md"),
+        "factory_guide": file_exists(ROOT / "docs/DESTRUCTIBLE_ASSET_FACTORY.md"),
+        "dependencies": file_exists(ROOT / "docs/DESTRUCTION_DEPENDENCIES.md"),
+    }
+
+    editor_hooks = {
+        "building_studio": file_exists(
+            ROOT / "unity/Assets/BrawlArcano/Editor/Destruction/BuildingStudioWindow.cs"
+        ),
+        "coverage_report_builder": file_exists(
+            ROOT
+            / "unity/Assets/BrawlArcano/Editor/Destruction/DestructionCoverageReportBuilder.cs"
+        ),
+        "structure_audit": file_exists(
+            ROOT / "unity/Assets/BrawlArcano/Destruction/StructureDestructionAudit.cs"
+        ),
+    }
+
+    physx = {
+        "playmode_required": True,
+        "completed_on_this_vm": False,
+        "blocker": "Unity Editor license entitlement unavailable on this VM",
+    }
+
+    return {
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "tests": tests,
+        "tests_ok": all_test_ok,
+        "generated_assets": generated,
+        "generated_assets_ok": all(generated.values()),
+        "previews": preview_ok,
+        "previews_ok": all(preview_ok.values()),
+        "docs": docs,
+        "docs_ok": all(docs.values()),
+        "editor_hooks": editor_hooks,
+        "editor_hooks_ok": all(editor_hooks.values()),
+        "physx_status": physx,
+        "overall_headless_ok": all_test_ok and all(generated.values()) and all(preview_ok.values()) and all(docs.values()) and all(editor_hooks.values()),
+    }
+
+
+def to_markdown(report: dict) -> str:
+    lines = []
+    lines.append("# Destruction Goal Audit (Headless Evidence)")
+    lines.append("")
+    lines.append(f"- Generated at (UTC): `{report['generated_at_utc']}`")
+    lines.append(f"- Overall headless OK: **{report['overall_headless_ok']}**")
+    lines.append("")
+    lines.append("## Tests")
+    for t in report["tests"]:
+        lines.append(f"- `{'✅' if t['ok'] else '❌'}` `{t['cmd']}` (exit={t['exit_code']})")
+    lines.append("")
+    lines.append("## Generated assets")
+    for k, v in report["generated_assets"].items():
+        lines.append(f"- `{'✅' if v else '❌'}` `{k}`")
+    lines.append("")
+    lines.append("## Previews")
+    for k, v in report["previews"].items():
+        lines.append(f"- `{'✅' if v else '❌'}` `{k}`")
+    lines.append("")
+    lines.append("## Documentation / Editor hooks")
+    for group in ("docs", "editor_hooks"):
+        for k, v in report[group].items():
+            lines.append(f"- `{'✅' if v else '❌'}` `{group}.{k}`")
+    lines.append("")
+    lines.append("## PhysX status")
+    lines.append(f"- Completed on this VM: **{report['physx_status']['completed_on_this_vm']}**")
+    lines.append(f"- Blocker: {report['physx_status']['blocker']}")
+    lines.append("")
+    return "\n".join(lines) + "\n"
+
+
+def main() -> int:
+    p = argparse.ArgumentParser()
+    p.add_argument("--json-out", type=Path, default=DOCS / "destruction_goal_audit.json")
+    p.add_argument("--md-out", type=Path, default=DOCS / "destruction_goal_audit.md")
+    args = p.parse_args()
+
+    report = gather()
+    args.json_out.parent.mkdir(parents=True, exist_ok=True)
+    args.md_out.parent.mkdir(parents=True, exist_ok=True)
+    args.json_out.write_text(json.dumps(report, indent=2) + "\n")
+    args.md_out.write_text(to_markdown(report))
+    print(json.dumps({"ok": True, "json": str(args.json_out), "md": str(args.md_out), "overall_headless_ok": report["overall_headless_ok"]}, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+

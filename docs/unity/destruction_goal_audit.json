@@ -1,0 +1,78 @@
+{
+  "generated_at_utc": "2026-12-08T21:48:00.848281+00:00",
+  "tests": [
+    {
+      "cmd": "python3 tools/asset_factory/tests/test_nl_request.py",
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "nl_request_tests_ok\n",
+      "stderr_tail": ""
+    },
+    {
+      "cmd": "python3 tools/asset_factory/tests/test_bake_hierarchy.py",
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "bake_hierarchy_tests_ok\n",
+      "stderr_tail": ""
+    },
+    {
+      "cmd": "python3 tools/asset_factory/tests/test_acceptance_am.py",
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "test_m_plan_ms=10.1\nacceptance_am_ok\n",
+      "stderr_tail": ""
+    },
+    {
+      "cmd": "python3 tools/asset_factory/stress_destruction.py",
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": ",\n    {\n      \"type\": \"gate\",\n      \"seed\": 33,\n      \"chunks\": 28,\n      \"alive_before\": 28,\n      \"alive_after\": 25,\n      \"broken_direct\": 3\n    },\n    {\n      \"type\": \"stairs\",\n      \"seed\": 14,\n      \"chunks\": 12,\n      \"alive_before\": 12,\n      \"alive_after\": 3,\n      \"broken_direct\": 6\n    },\n    {\n      \"type\": \"door\",\n      \"seed\": 5,\n      \"chunks\": 9,\n      \"alive_before\": 9,\n      \"alive_after\": 1,\n      \"broken_direct\": 7\n    },\n    {\n      \"type\": \"window\",\n      \"seed\": 8,\n      \"chunks\": 24,\n      \"alive_before\": 24,\n      \"alive_after\": 0,\n      \"broken_direct\": 24\n    },\n    {\n      \"type\": \"foundation\",\n      \"seed\": 2,\n      \"chunks\": 19,\n      \"alive_before\": 19,\n      \"alive_after\": 5,\n      \"broken_direct\": 12\n    },\n    {\n      \"type\": \"beam\",\n      \"seed\": 17,\n      \"chunks\": 6,\n      \"alive_before\": 6,\n      \"alive_after\": 2,\n      \"broken_direct\": 2\n    },\n    {\n      \"type\": \"roof\",\n      \"seed\": 19,\n      \"chunks\": 54,\n      \"alive_before\": 54,\n      \"alive_after\": 46,\n      \"broken_direct\": 8\n    },\n    {\n      \"type\": \"floor\",\n      \"seed\": 27,\n      \"chunks\": 16,\n      \"alive_before\": 16,\n      \"alive_after\": 12,\n      \"broken_direct\": 4\n    }\n  ]\n}\n",
+      "stderr_tail": ""
+    }
+  ],
+  "tests_ok": true,
+  "generated_assets": {
+    "wall_stone_42.fbx": true,
+    "wall_stone_42.manifest.json": true,
+    "wall_stone_42.hier.manifest.json": true,
+    "wizard_tower_99.fbx": true,
+    "wizard_tower_99.manifest.json": true,
+    "wizard_tower_99.hier.manifest.json": true,
+    "house_55.fbx": true,
+    "bridge_21.fbx": true,
+    "curtain_77.fbx": true,
+    "ruins_88.fbx": true
+  },
+  "generated_assets_ok": true,
+  "previews": {
+    "wall_stone_42_preview.png": true,
+    "wall_wood_07_preview.png": true,
+    "wizard_tower_99_preview.png": true,
+    "house_55_preview.png": true,
+    "bridge_21_preview.png": true,
+    "curtain_77_preview.png": true,
+    "ruins_88_preview.png": true,
+    "pillar_11_preview.png": true,
+    "gate_33_preview.png": true
+  },
+  "previews_ok": true,
+  "docs": {
+    "acceptance_matrix": true,
+    "architecture": true,
+    "factory_guide": true,
+    "dependencies": true
+  },
+  "docs_ok": true,
+  "editor_hooks": {
+    "building_studio": true,
+    "coverage_report_builder": true,
+    "structure_audit": true
+  },
+  "editor_hooks_ok": true,
+  "physx_status": {
+    "playmode_required": true,
+    "completed_on_this_vm": false,
+    "blocker": "Unity Editor license entitlement unavailable on this VM"
+  },
+  "overall_headless_ok": true
+}
