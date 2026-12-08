@@ -38,7 +38,8 @@ Pedidos de muro, torre, casa, ponte, ruína, portão, parede cortina, conversão
 - Layouts: `kit_layout.py` + `sync_damage_kits_to_resources.py` (FBX em Resources para bind sem ProjectBuilder).
 - Colapso físico headless: `simulate_blender_phys_collapse.py` (Bullet, `--render-dir` → stills D/E/F) + proxy cinemático; **não** substitui PhysX PlayMode.
 - Muros de gelo temporários (`icewall`): ashlar tintada no cliente + `brokenChunks`/`struct_hit` no servidor (mesmo contrato de furos que cover permanente).
-- PhysX PlayMode exige Unity Personal via **Hub** → copiar `Unity_lic.ulf` para a VM → `unity_personal_license.py install-lic` (ALF manual não cobre Personal no Unity 6; secret de app publish não chega nesta VM).
+- PhysX PlayMode exige Unity Personal via **Hub** → copiar `Unity_lic.ulf` para a VM → `unity_personal_license.py install-lic` (ALF manual não cobre Personal no Unity 6; secret de app publish não chega nesta VM). Gate: `destruction_physx_gate.py` → EditMode+PlayMode + Lab suite T (`destruction_lab_suite_t.json`) + `destruction_test_m_physx.json`.
+- Runtime chunk order: DamageKits FBX → Factory Buildings FBX → KitLayouts → Plans → grid (`RuntimeMeshChunker`).
 - CoACD só se colliders de chunk forem insuficientes; OpenFracture atrás de `IFractureBackend` (corta o maior chunk legível na laje).
 
 ## Exemplo verificável

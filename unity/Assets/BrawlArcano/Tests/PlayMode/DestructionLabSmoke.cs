@@ -316,4 +316,26 @@ public sealed class DestructionLabSmoke {
         Object.Destroy(host);
         yield return null;
     }
+
+    /// <summary>Lab suite T under PhysX: builds harness, runs A–M checks, writes suite JSON artifact.</summary>
+    [UnityTest] public IEnumerator TestT_LabAcceptanceSuiteExportsJson(){
+        DestructionLabAutoPopulate.BuildMinimalHarness();
+        yield return null;
+        yield return new WaitForFixedUpdate();
+        var labGo=new GameObject("LabSuiteHost");
+        var lab=labGo.AddComponent<DestructionLaboratory>();
+        if(!Object.FindFirstObjectByType<DestructionMetrics>())
+            labGo.AddComponent<DestructionMetrics>();
+        string report=lab.RunAcceptanceSuite();
+        Assert.That(string.IsNullOrEmpty(report),Is.False);
+        Assert.That(report.IndexOf("A:",System.StringComparison.Ordinal)>=0,Is.True);
+        string suitePath=System.IO.Path.GetFullPath(
+            System.IO.Path.Combine(Application.dataPath,"../../docs/unity/destruction_lab_suite_t.json"));
+        Assert.That(System.IO.File.Exists(suitePath),Is.True,"suite T should write destruction_lab_suite_t.json");
+        string suiteJson=System.IO.File.ReadAllText(suitePath);
+        Assert.That(suiteJson.Contains("destruction.lab_suite_t.v1"),Is.True);
+        Assert.That(suiteJson.Contains("physx"),Is.True);
+        Object.Destroy(labGo);
+        yield return null;
+    }
 }

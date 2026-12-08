@@ -227,7 +227,39 @@ namespace BrawlArcano.Destruction {
 
             lastSuite=string.Join(" | ",lines)+" | dt="+(Time.realtimeSinceStartup-t0).ToString("0.000");
             Debug.Log("[Lab suite] "+lastSuite);
+            try{
+                var suitePath=Path.GetFullPath(Path.Combine(Application.dataPath,"../../docs/unity/destruction_lab_suite_t.json"));
+                var passed=0;var failed=0;
+                foreach(var line in lines){
+                    if(line.Contains(":PASS"))passed++;
+                    else if(line.Contains(":FAIL"))failed++;
+                }
+                var suiteJson=
+                    "{\n"+
+                    "  \"schema\": \"destruction.lab_suite_t.v1\",\n"+
+                    "  \"method\": \"DestructionLaboratory.RunAcceptanceSuite\",\n"+
+                    "  \"proxy\": false,\n"+
+                    "  \"physx\": true,\n"+
+                    "  \"passed\": "+passed+",\n"+
+                    "  \"failed\": "+failed+",\n"+
+                    "  \"lines\": "+JsonEscapeArray(lines)+",\n"+
+                    "  \"report\": "+JsonEscape(lastSuite)+"\n"+
+                    "}\n";
+                File.WriteAllText(suitePath,suiteJson);
+            }catch(System.Exception ex){Debug.LogWarning("[Lab suite] suite json write skipped: "+ex.Message);}
             return lastSuite;
+        }
+
+        static string JsonEscape(string s){
+            if(s==null)return "\"\"";
+            return "\""+s.Replace("\\","\\\\").Replace("\"","\\\"").Replace("\n","\\n")+"\"";
+        }
+
+        static string JsonEscapeArray(List<string> lines){
+            if(lines==null||lines.Count==0)return "[]";
+            var parts=new List<string>(lines.Count);
+            for(int i=0;i<lines.Count;i++)parts.Add(JsonEscape(lines[i]));
+            return "["+string.Join(",",parts)+"]";
         }
 
         static DestructibleBuilding FindBuilding(params string[] names){

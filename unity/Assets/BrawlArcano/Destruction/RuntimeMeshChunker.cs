@@ -46,12 +46,15 @@ namespace BrawlArcano.Destruction {
             if(IsIceKind(kind))mat=IceAshlarMaterial(mat);
 
             // Net-sync path: same envelope as server destructionChunks.destructibleEnvelope.
-            // DamageKits FBX (true ashlar Block_*) → KitLayouts cubes → Plans → grid.
+            // DamageKits FBX → Factory Buildings FBX → KitLayouts → Plans → grid.
+            // brokenCenters still map when factory Block_* names diverge from server KitLayouts.
             if(spec!=null){
                 var env=EnvelopeFromSpec(spec);
                 if(env.size.sqrMagnitude>.01f){
                     int fromFbxEnv=TrySpawnFromDamageKit(visualRoot,kind,env,maxChunks);
                     if(fromFbxEnv>=4){if(IsIceKind(kind))TintIceAshlar(visualRoot);return fromFbxEnv;}
+                    int fromFactoryEnv=TrySpawnFromFactoryBuilding(visualRoot,kind,env,maxChunks);
+                    if(fromFactoryEnv>=4){if(IsIceKind(kind))TintIceAshlar(visualRoot);return fromFactoryEnv;}
                     int fromKitEnv=TrySpawnFromKitLayout(visualRoot,kind,env,mat,maxChunks);
                     if(fromKitEnv>=4)return fromKitEnv;
                     int fromPlanEnv=TrySpawnFromPlan(visualRoot,kind,env,mat,maxChunks);
@@ -64,6 +67,8 @@ namespace BrawlArcano.Destruction {
             Bounds layout=DestructibleVisualBounds(world,kind);
             int fromFbx=TrySpawnFromDamageKit(visualRoot,kind,layout,maxChunks);
             if(fromFbx>=4){if(IsIceKind(kind))TintIceAshlar(visualRoot);return fromFbx;}
+            int fromFactory=TrySpawnFromFactoryBuilding(visualRoot,kind,layout,maxChunks);
+            if(fromFactory>=4){if(IsIceKind(kind))TintIceAshlar(visualRoot);return fromFactory;}
             int fromKit=TrySpawnFromKitLayout(visualRoot,kind,layout,mat,maxChunks);
             if(fromKit>=4)return fromKit;
             int fromPlan=TrySpawnFromPlan(visualRoot,kind,layout,mat,maxChunks);
@@ -109,6 +114,31 @@ namespace BrawlArcano.Destruction {
             return key==null?null:"Destruction/DamageKits/damage_"+key;
         }
 
+        /// <summary>Hero factory stem under Resources/Destruction/Factory (null if unmapped).</summary>
+        public static string FactoryStemFor(string kind){
+            if(string.IsNullOrEmpty(kind))return null;
+            kind=kind.Trim().ToLowerInvariant();
+            return kind switch{
+                "wall" or "parapet"=>"wall_stone_42",
+                "curtain"=>"curtain_77",
+                "wood" or "wall_wood"=>"wall_wood_07",
+                "tower"=>"wizard_tower_99",
+                "column" or "pillar" or "basalt" or "icepillar"=>"pillar_11",
+                "bridge"=>"bridge_21",
+                "house"=>"house_55",
+                "glass" or "crystal"=>"glass_03",
+                "ruin" or "ruins"=>"ruins_88",
+                "gate" or "arcade"=>"gate_33",
+                "door"=>"door_05",
+                "window"=>"window_08",
+                "stairs"=>"stairs_14",
+                "foundation" or "beam" or "floor" or "roof"=>kind=="foundation"?"foundation_02":kind=="beam"?"beam_17":kind=="floor"?"floor_27":"roof_19",
+                "shrine" or "reliquary"=>"house_55",
+                "ice" or "icewall"=>"pillar_11",
+                _=>null
+            };
+        }
+
         /// <summary>
         /// Instantiate Resources damage_* FBX and fit Block_* ashlar into the envelope.
         /// Names stay Block_DamageLower_* so server KitLayouts ids match without centers.
@@ -120,6 +150,25 @@ namespace BrawlArcano.Destruction {
             if(!prefab)return 0;
             var temp=Object.Instantiate(prefab);
             temp.name="damage_kit_tmp";
+            temp.transform.position=Vector3.zero;
+            temp.transform.rotation=Quaternion.identity;
+            temp.transform.localScale=Vector3.one;
+            int n=AdoptDamageKitBlocks(visualRoot,temp.transform,world,maxChunks);
+            Object.Destroy(temp);
+            return n;
+        }
+
+        /// <summary>
+        /// Factory Buildings FBX from Resources (true generated ashlar) fitted into the envelope.
+        /// Used when DamageKits are missing; KitLayouts remain the next fallback for AABB cubes.
+        /// </summary>
+        static int TrySpawnFromFactoryBuilding(Transform visualRoot,string kind,Bounds world,int maxChunks){
+            var stem=FactoryStemFor(kind);
+            if(stem==null||world.size.sqrMagnitude<.01f)return 0;
+            var prefab=Resources.Load<GameObject>("Destruction/Factory/"+stem);
+            if(!prefab)return 0;
+            var temp=Object.Instantiate(prefab);
+            temp.name="factory_building_tmp";
             temp.transform.position=Vector3.zero;
             temp.transform.rotation=Quaternion.identity;
             temp.transform.localScale=Vector3.one;

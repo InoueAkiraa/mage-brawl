@@ -95,6 +95,14 @@ public sealed class FactoryRuntimeSpawnTests {
         Assert.That(RuntimeMeshChunker.PlanKeyFor("ice"),Is.EqualTo("icepillar"));
     }
 
+    [Test] public void FactoryStemForMapsCommonKinds(){
+        Assert.That(RuntimeMeshChunker.FactoryStemFor("wall"),Is.EqualTo("wall_stone_42"));
+        Assert.That(RuntimeMeshChunker.FactoryStemFor("tower"),Is.EqualTo("wizard_tower_99"));
+        Assert.That(RuntimeMeshChunker.FactoryStemFor("bridge"),Is.EqualTo("bridge_21"));
+        Assert.That(RuntimeMeshChunker.FactoryStemFor("door"),Is.EqualTo("door_05"));
+        Assert.That(RuntimeMeshChunker.FactoryStemFor("nope"),Is.Null);
+    }
+
     [Test] public void AdoptDamageKitBlocksFitsStageNamedAshlarIntoEnvelope(){
         var visual=new GameObject("Visual");
         var kit=new GameObject("damage_wall_tmp");

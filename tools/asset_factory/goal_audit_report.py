@@ -172,6 +172,10 @@ def gather() -> dict:
         "spell_router": file_exists(
             ROOT / "unity/Assets/BrawlArcano/Destruction/DestructionSpellRouter.cs"
         ),
+        "lab_suite_t_writer": file_exists(
+            ROOT / "unity/Assets/BrawlArcano/Destruction/DestructionLaboratory.cs"
+        ),
+        "physx_gate": file_exists(ROOT / "tools/unity_pipeline/destruction_physx_gate.py"),
     }
     # Count factory FBX metas (import readiness)
     fbx_metas = list(GEN.glob("*.fbx.meta"))

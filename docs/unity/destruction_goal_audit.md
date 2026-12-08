@@ -1,6 +1,6 @@
 # Destruction Goal Audit (Headless Evidence)
 
-- Generated at (UTC): `2026-12-08T23:46:50.043943+00:00`
+- Generated at (UTC): `2026-12-08T23:48:39.234124+00:00`
 - Overall headless OK: **True**
 
 ## Tests
@@ -83,6 +83,8 @@
 - `✅` `docs.demo_glass_g`
 - `✅` `docs.demo_house_h`
 - `✅` `docs.spell_router`
+- `✅` `docs.lab_suite_t_writer`
+- `✅` `docs.physx_gate`
 - `✅` `editor_hooks.building_studio`
 - `✅` `editor_hooks.coverage_report_builder`
 - `✅` `editor_hooks.structure_audit`

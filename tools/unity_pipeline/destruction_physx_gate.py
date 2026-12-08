@@ -34,13 +34,30 @@ def try_install_from_env() -> bool:
     env = os.environ.get("UNITY_LICENSE", "").strip()
     candidates = [
         Path("/opt/cursor/artifacts/Unity_lic.ulf"),
+        Path("/agent/Unity_lic.ulf"),
+        Path("/tmp/Unity_lic.ulf"),
         Path.home() / ".local/share/unity3d/Unity/Unity_lic.ulf",
+        ROOT / "Unity_lic.ulf",
+        ROOT / "secrets" / "Unity_lic.ulf",
     ]
-    if env or any(c.is_file() for c in candidates):
-        print("PHYSX_GATE: attempting install-lic from UNITY_LICENSE / artifacts")
-        code = subprocess.run([sys.executable, str(LICENSE), "install-lic"]).returncode
+    ulf = next((c for c in candidates if c.is_file()), None)
+    if env or ulf:
+        print("PHYSX_GATE: attempting install-lic from UNITY_LICENSE /", ulf or "env")
+        cmd = [sys.executable, str(LICENSE), "install-lic"]
+        if ulf and not env:
+            cmd.extend(["--ulf", str(ulf)])
+        code = subprocess.run(cmd).returncode
         return code == 0 and license_ready()
     return False
+
+
+def load_json(path: Path) -> dict | None:
+    if not path.is_file():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return None
 
 
 def parse_nunit(xml_path: Path) -> dict:
@@ -102,14 +119,38 @@ def main() -> None:
 
     edit = parse_nunit(REVIEW / "editmode.xml")
     play = parse_nunit(REVIEW / "playmode.xml")
+    suite = load_json(ROOT / "docs/unity/destruction_lab_suite_t.json")
+    # Metrics may already be written by Lab suite T / DestructionMetrics during PlayMode.
+    metrics = load_json(OUT)
+    if metrics and metrics.get("license") == "missing":
+        metrics = None
+    if metrics and metrics.get("schema") == "destruction.test_m.physx.v1":
+        pass
+    elif metrics and "avgMs" not in metrics:
+        metrics = None
+
+    smoke = play.get("destruction_cases") or []
+    smoke_failed = sum(1 for c in smoke if c.get("result") not in ("Passed", "Skipped", ""))
+    suite_failed = int((suite or {}).get("failed") or 0)
+    overall = (
+        edit.get("failed", 1) == 0
+        and play.get("failed", 1) == 0
+        and bool(play.get("present"))
+        and suite_failed == 0
+    )
     report = {
-        "schema": 1,
-        "method": "Unity Test Framework EditMode+PlayMode after Personal license",
+        "schema": 2,
+        "method": "Unity Test Framework EditMode+PlayMode + Lab suite T after Personal license",
         "license": "ok",
         "editmode": edit,
         "playmode": play,
-        "destruction_lab_smoke": play.get("destruction_cases") or [],
-        "overall_ok": edit.get("failed", 1) == 0 and play.get("failed", 1) == 0 and play.get("present"),
+        "destruction_lab_smoke": smoke,
+        "lab_suite_t": suite,
+        "metrics": metrics if metrics and "avgMs" in metrics else None,
+        "overall_ok": overall,
+        "smoke_failed": smoke_failed,
+        "suite_failed": suite_failed,
+        "note": "Requires PhysX PlayMode; headless Bullet/proxy demos are not substitutes.",
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
