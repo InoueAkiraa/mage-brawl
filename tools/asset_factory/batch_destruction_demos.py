@@ -13,11 +13,14 @@ BLENDER = "blender"
 
 JOBS = [
     ("wall_stone_42", "A"),
+    ("wall_stone_42", "B"),
     ("pillar_11", "C"),
     ("pillar_11", "E"),
     ("wizard_tower_99", "D"),
     ("wizard_tower_99", "E"),
     ("bridge_21", "C"),
+    ("house_55", "A"),
+    ("gate_33", "A"),
 ]
 
 

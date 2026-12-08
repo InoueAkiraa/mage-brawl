@@ -1,14 +1,17 @@
 # Destruction Laboratory
 
-Create / refresh the lab scene from the Unity Editor menu (requires a licensed Editor):
+## Licensed Editor (full FBX props)
 
 **Brawl Arcano → Destruction → Create / Refresh Laboratory Scene**
 
-That writes `DestructionLaboratory.unity` with factory FBX props, `DestructionLaboratory` harness (F/click impact, E element, R reconstruct, T suite A–M), and structure bootstrap/audit.
+Writes `DestructionLaboratory.unity` with factory FBX props, harness (F/click impact, E element incl. chaos, R reconstruct, T suite A–M), bootstrap/audit.
 
-Until the scene exists, run headless evidence:
+## Sem cena / sem licença
+
+`DestructionLabAutoPopulate` spawns a minimal Block_* harness at Awake when no `DestructibleBuilding` exists — enough to exercise PhysX/PlayMode once the Editor is licensed.
 
 ```bash
 python3 tools/asset_factory/batch_destruction_demos.py
 python3 tools/asset_factory/goal_audit_report.py
+python3 tools/unity_pipeline/destruction_physx_gate.py   # after Personal .ulf
 ```

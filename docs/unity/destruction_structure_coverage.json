@@ -1,6 +1,6 @@
 {
   "schema": "destruction.structure_coverage.v3",
-  "generated_at_utc": "2026-12-08T22:28:20.463600+00:00",
+  "generated_at_utc": "2026-12-08T22:34:14.029411+00:00",
   "source": "data/arenas/*.json + ArenaFactory + Resources/Destruction/Plans",
   "policy": {
     "bind_temporary": true,
@@ -24,12 +24,12 @@
     "all_eligible_expected_destructible": true,
     "runtime_physx_verified": false,
     "fidelity": {
-      "authored_damage_blocks": 91,
-      "factory_plan_runtime": 40,
+      "authored_damage_blocks": 51,
+      "factory_plan_runtime": 80,
       "factory_prefab_available": 0,
       "runtime_mesh_chunker_fallback": 0
     },
-    "true_ashlar_eligible_ratio": 0.6946564885496184,
+    "true_ashlar_eligible_ratio": 0.3893129770992366,
     "localized_plan_or_ashlar_ratio": 1.0,
     "chunker_fallback_ratio": 0.0
   },
@@ -41,8 +41,8 @@
       "eligible": 47,
       "skipped_fixed_or_excluded": 41,
       "fidelity_counts": {
-        "authored_damage_blocks": 13,
-        "factory_plan_runtime": 34,
+        "authored_damage_blocks": 9,
+        "factory_plan_runtime": 38,
         "factory_prefab_available": 0,
         "runtime_mesh_chunker_fallback": 0
       },
@@ -54,14 +54,14 @@
           "hp": 40,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_crystal",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s42",
@@ -70,14 +70,14 @@
           "hp": 40,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_crystal",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s43",
@@ -86,14 +86,14 @@
           "hp": 40,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_crystal",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s44",
@@ -102,14 +102,14 @@
           "hp": 40,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_crystal",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s45",
@@ -123,7 +123,7 @@
           "art_key_hint": "damage_boulder",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s46",
@@ -137,7 +137,7 @@
           "art_key_hint": "damage_boulder",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s47",
@@ -151,7 +151,7 @@
           "art_key_hint": "damage_boulder",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s48",
@@ -165,7 +165,7 @@
           "art_key_hint": "damage_boulder",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s49",
@@ -179,7 +179,7 @@
           "art_key_hint": "damage_boulder",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s50",
@@ -193,7 +193,7 @@
           "art_key_hint": "damage_boulder",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s51",
@@ -207,7 +207,7 @@
           "art_key_hint": "damage_boulder",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s52",
@@ -221,7 +221,7 @@
           "art_key_hint": "damage_boulder",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s53",
@@ -235,7 +235,7 @@
           "art_key_hint": "damage_boulder",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s54",
@@ -249,7 +249,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s55",
@@ -263,7 +263,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s56",
@@ -277,7 +277,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s57",
@@ -291,7 +291,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s58",
@@ -305,7 +305,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s59",
@@ -319,7 +319,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s60",
@@ -333,7 +333,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s61",
@@ -347,7 +347,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s62",
@@ -361,7 +361,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s63",
@@ -375,7 +375,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s64",
@@ -389,7 +389,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s65",
@@ -403,7 +403,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s66",
@@ -417,7 +417,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s67",
@@ -431,7 +431,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s68",
@@ -445,7 +445,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s69",
@@ -459,7 +459,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s70",
@@ -473,7 +473,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s71",
@@ -487,7 +487,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s72",
@@ -501,7 +501,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s73",
@@ -515,7 +515,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s74",
@@ -529,7 +529,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s75",
@@ -543,7 +543,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s76",
@@ -557,7 +557,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s77",
@@ -571,7 +571,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s78",
@@ -585,7 +585,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s79",
@@ -599,7 +599,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s80",
@@ -613,7 +613,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s81",
@@ -627,7 +627,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s82",
@@ -641,7 +641,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s83",
@@ -655,7 +655,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s84",
@@ -669,7 +669,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s85",
@@ -683,7 +683,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s86",
@@ -697,7 +697,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s87",
@@ -711,7 +711,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         }
       ],
       "skipped_structures": [
@@ -1053,8 +1053,8 @@
       "eligible": 12,
       "skipped_fixed_or_excluded": 0,
       "fidelity_counts": {
-        "authored_damage_blocks": 12,
-        "factory_plan_runtime": 0,
+        "authored_damage_blocks": 3,
+        "factory_plan_runtime": 9,
         "factory_prefab_available": 0,
         "runtime_mesh_chunker_fallback": 0
       },
@@ -1066,15 +1066,15 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_icepillar",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx",
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s1",
@@ -1083,15 +1083,15 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_icepillar",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx",
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s2",
@@ -1107,7 +1107,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s3",
@@ -1116,15 +1116,15 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_icepillar",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx",
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s4",
@@ -1133,15 +1133,15 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_icepillar",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx",
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s5",
@@ -1150,15 +1150,15 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_icepillar",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx",
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s6",
@@ -1174,7 +1174,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s7",
@@ -1183,15 +1183,15 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_icepillar",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx",
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s8",
@@ -1207,7 +1207,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s9",
@@ -1216,15 +1216,15 @@
           "hp": 110,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_icepillar",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx",
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s10",
@@ -1233,15 +1233,15 @@
           "hp": 110,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_icepillar",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx",
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s11",
@@ -1250,15 +1250,15 @@
           "hp": 110,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_icepillar",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx",
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         }
       ],
       "skipped_structures": [],
@@ -1271,8 +1271,8 @@
       "eligible": 37,
       "skipped_fixed_or_excluded": 0,
       "fidelity_counts": {
-        "authored_damage_blocks": 33,
-        "factory_plan_runtime": 4,
+        "authored_damage_blocks": 29,
+        "factory_plan_runtime": 8,
         "factory_prefab_available": 0,
         "runtime_mesh_chunker_fallback": 0
       },
@@ -1284,14 +1284,14 @@
           "hp": 320,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_tower",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "wizard_tower_99.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s1",
@@ -1300,14 +1300,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_column",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s2",
@@ -1323,7 +1323,7 @@
             "house_55.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s3",
@@ -1332,14 +1332,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_column",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s4",
@@ -1355,7 +1355,7 @@
             "house_55.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s5",
@@ -1364,14 +1364,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_column",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s6",
@@ -1387,7 +1387,7 @@
             "house_55.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s7",
@@ -1404,7 +1404,7 @@
             "bridge_21.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s8",
@@ -1421,7 +1421,7 @@
             "bridge_21.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s9",
@@ -1438,7 +1438,7 @@
             "bridge_21.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s10",
@@ -1455,7 +1455,7 @@
             "bridge_21.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s11",
@@ -1469,7 +1469,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s12",
@@ -1483,7 +1483,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s13",
@@ -1497,7 +1497,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s14",
@@ -1511,7 +1511,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s15",
@@ -1527,7 +1527,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s16",
@@ -1543,7 +1543,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s17",
@@ -1559,7 +1559,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s18",
@@ -1575,7 +1575,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s19",
@@ -1591,7 +1591,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s20",
@@ -1607,7 +1607,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s21",
@@ -1623,7 +1623,7 @@
             "house_55.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s22",
@@ -1640,7 +1640,7 @@
             "wall_stone_42.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s23",
@@ -1656,7 +1656,7 @@
             "house_55.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s24",
@@ -1673,7 +1673,7 @@
             "wall_stone_42.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s25",
@@ -1689,7 +1689,7 @@
             "house_55.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s26",
@@ -1706,7 +1706,7 @@
             "wall_stone_42.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s27",
@@ -1722,7 +1722,7 @@
             "house_55.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s28",
@@ -1739,7 +1739,7 @@
             "wall_stone_42.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s29",
@@ -1755,7 +1755,7 @@
             "ruins_88.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s30",
@@ -1771,7 +1771,7 @@
             "ruins_88.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s31",
@@ -1787,7 +1787,7 @@
             "ruins_88.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s32",
@@ -1803,7 +1803,7 @@
             "ruins_88.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s33",
@@ -1819,7 +1819,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s34",
@@ -1835,7 +1835,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s35",
@@ -1851,7 +1851,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s36",
@@ -1867,7 +1867,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         }
       ],
       "skipped_structures": [],
@@ -1880,8 +1880,8 @@
       "eligible": 17,
       "skipped_fixed_or_excluded": 0,
       "fidelity_counts": {
-        "authored_damage_blocks": 15,
-        "factory_plan_runtime": 2,
+        "authored_damage_blocks": 4,
+        "factory_plan_runtime": 13,
         "factory_prefab_available": 0,
         "runtime_mesh_chunker_fallback": 0
       },
@@ -1893,14 +1893,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_column",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s1",
@@ -1914,7 +1914,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s2",
@@ -1932,7 +1932,7 @@
             "curtain_77.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s3",
@@ -1941,14 +1941,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_column",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s4",
@@ -1957,14 +1957,14 @@
           "hp": 40,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_crystal",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s5",
@@ -1982,7 +1982,7 @@
             "curtain_77.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s6",
@@ -1991,14 +1991,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_column",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s7",
@@ -2012,7 +2012,7 @@
           "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s8",
@@ -2030,7 +2030,7 @@
             "curtain_77.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s9",
@@ -2039,14 +2039,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_column",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s10",
@@ -2055,14 +2055,14 @@
           "hp": 40,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_crystal",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s11",
@@ -2080,7 +2080,7 @@
             "curtain_77.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s12",
@@ -2089,14 +2089,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_column",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s13",
@@ -2105,14 +2105,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_column",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s14",
@@ -2121,14 +2121,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_column",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s15",
@@ -2137,14 +2137,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_column",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s16",
@@ -2153,14 +2153,14 @@
           "hp": 40,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_crystal",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         }
       ],
       "skipped_structures": [],
@@ -2173,8 +2173,8 @@
       "eligible": 18,
       "skipped_fixed_or_excluded": 0,
       "fidelity_counts": {
-        "authored_damage_blocks": 18,
-        "factory_plan_runtime": 0,
+        "authored_damage_blocks": 6,
+        "factory_plan_runtime": 12,
         "factory_prefab_available": 0,
         "runtime_mesh_chunker_fallback": 0
       },
@@ -2186,14 +2186,14 @@
           "hp": 140,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_basalt",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s1",
@@ -2202,14 +2202,14 @@
           "hp": 140,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_basalt",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s2",
@@ -2218,14 +2218,14 @@
           "hp": 140,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_basalt",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s3",
@@ -2234,14 +2234,14 @@
           "hp": 140,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_basalt",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s4",
@@ -2250,14 +2250,14 @@
           "hp": 140,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_basalt",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s5",
@@ -2266,14 +2266,14 @@
           "hp": 140,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_basalt",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s6",
@@ -2282,14 +2282,14 @@
           "hp": 140,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_basalt",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s7",
@@ -2298,14 +2298,14 @@
           "hp": 140,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_basalt",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s8",
@@ -2314,14 +2314,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_basalt",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s9",
@@ -2339,7 +2339,7 @@
             "curtain_77.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s10",
@@ -2348,14 +2348,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_basalt",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s11",
@@ -2373,7 +2373,7 @@
             "curtain_77.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s12",
@@ -2382,14 +2382,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_basalt",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s13",
@@ -2407,7 +2407,7 @@
             "curtain_77.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s14",
@@ -2416,14 +2416,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "authored_damage_blocks",
-          "hole_quality": "true_ashlar_blocks",
-          "art_key_hint": "damage_basalt",
+          "fidelity": "factory_plan_runtime",
+          "hole_quality": "factory_aabb_scaled_blocks",
+          "art_key_hint": "hero_mesh+Resources_plan",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
         },
         {
           "id": "s15",
@@ -2441,7 +2441,7 @@
             "curtain_77.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s16",
@@ -2457,7 +2457,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
           "id": "s17",
@@ -2473,7 +2473,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         }
       ],
       "skipped_structures": [],

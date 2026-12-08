@@ -1,12 +1,13 @@
 # Destruction Goal Audit (Headless Evidence)
 
-- Generated at (UTC): `2026-12-08T22:28:20.495576+00:00`
+- Generated at (UTC): `2026-12-08T22:34:14.063121+00:00`
 - Overall headless OK: **True**
 
 ## Tests
 - `✅` `python3 tools/asset_factory/tests/test_nl_request.py` (exit=0)
 - `✅` `python3 tools/asset_factory/tests/test_bake_hierarchy.py` (exit=0)
 - `✅` `python3 tools/asset_factory/tests/test_acceptance_am.py` (exit=0)
+- `✅` `python3 tools/asset_factory/tests/test_structure_fidelity.py` (exit=0)
 - `✅` `python3 tools/asset_factory/stress_destruction.py` (exit=0)
 - `✅` `python3 tools/asset_factory/structure_coverage_report.py` (exit=0)
 - `✅` `python3 tools/unity_pipeline/write_factory_import_meta.py --check` (exit=0)
@@ -58,8 +59,8 @@
 - FBX metas: **17/17** (`✅`)
 
 ## Fidelity (eligible arena structures)
-- `authored_damage_blocks`: **91**
-- `factory_plan_runtime`: **40**
+- `authored_damage_blocks`: **51**
+- `factory_plan_runtime`: **80**
 - `factory_prefab_available`: **0**
 - `runtime_mesh_chunker_fallback`: **0**
 

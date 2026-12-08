@@ -10,12 +10,10 @@ Policy mirror (StructureDestructionPolicy defaults):
 - eligible := not fixed
 
 Fidelity classes (honest — headless ≠ PhysX):
-- authored_damage_blocks: ArenaFactory loads damage_* / citadel hero FBX that
-  expose Damage* stages with Block_* ashlar (true localized holes when broken).
-- factory_prefab_available: a factory Building FBX+manifest exists that could
-  replace the kind, but arenas do not yet instantiate it (handoff gap).
-- runtime_mesh_chunker_fallback: StructureDestructibleBootstrap will spawn
-  RuntimeMeshChunker proxy cubes (<4 authored Block_*). Gameplay holes only.
+- authored_damage_blocks: ArenaFactory loads damage_* FBX with Damage*/Block_* ashlar.
+- factory_plan_runtime: Citadel/biome hero mesh kept; Resources plan supplies Block_*.
+- factory_prefab_available: factory Building FBX exists but not selected as art key.
+- runtime_mesh_chunker_fallback: grid proxy only (should be rare after plans).
 
 Runtime binding is expected for every eligible structure when arenas load.
 This report proves eligibility inventory + expected fidelity from data, not PhysX.
@@ -98,51 +96,83 @@ def has_runtime_plan(kind: str) -> bool:
     return (RUNTIME_PLANS / f"{kind}.json").is_file()
 
 
-# Hero sculptures/portals keep unique visuals; destruction uses Resources plans / chunker.
-KEEP_HERO_VISUAL = {
-    "statue",
-    "tree",
-    "bigtree",
-    "sky_winch",
-    "sanctuary_brazier",
-    "astral_buttress",
-    "glacier_portal",
-    "glacier_buttress",
-    "volcano_portal",
-    "sanctuary_portal",
-}
+def uses_biome_or_citadel_hero(arena_id: str, kind: str) -> bool:
+    """Mirrors ArenaFactory.ResolveStructureArtKey hero-first branches (assume heroes exist in catalog)."""
+    kind = (kind or "").strip()
+    biome = arena_id or ""
+    citadel = biome == "island"
+    if kind in ("tree", "bigtree"):
+        return True
+    if biome == "forest" and kind in ("column", "crystal"):
+        return True
+    if biome == "sky" and kind in ("column", "crystal", "sky_winch"):
+        return True
+    if biome == "glacier" and kind in ("glacier_portal", "glacier_buttress", "icepillar"):
+        return True
+    if biome == "volcano" and kind in ("volcano_portal", "column", "basalt"):
+        return True
+    if biome == "traps" and kind in ("sanctuary_portal", "column", "sanctuary_brazier", "obelisk"):
+        return True
+    if citadel and kind in ("tower", "column", "astral_buttress", "statue"):
+        return True
+    if kind in (
+        "statue",
+        "sky_winch",
+        "sanctuary_brazier",
+        "astral_buttress",
+        "glacier_portal",
+        "glacier_buttress",
+        "volcano_portal",
+        "sanctuary_portal",
+    ):
+        return True
+    return False
 
 
-def classify(kind: str) -> dict:
-    """Return fidelity classification for an eligible structure kind."""
+def classify(kind: str, arena_id: str = "") -> dict:
+    """Return fidelity classification for an eligible structure kind in an arena."""
     kind = (kind or "").strip()
     factory = factory_assets_for(kind)
-    if kind in KEEP_HERO_VISUAL and has_runtime_plan(kind):
+    plan_kind = kind
+    if kind in ("tree", "bigtree", "statue", "column", "basalt", "icepillar", "crystal", "tower"):
+        plan_kind = kind
+
+    if uses_biome_or_citadel_hero(arena_id, kind) and has_runtime_plan(plan_kind):
         return {
             "fidelity": "factory_plan_runtime",
             "hole_quality": "factory_aabb_scaled_blocks",
             "art_key_hint": "hero_mesh+Resources_plan",
             "factory_prefabs_available": factory,
             "runtime_plan": True,
-            "notes": "Hero visual preserved; RuntimeMeshChunker scales plan into bounds for localized holes.",
+            "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds.",
         }
-    if kind in AUTHORED_DAMAGE_KINDS and has_damage_model(kind):
+    if uses_biome_or_citadel_hero(arena_id, kind) and has_runtime_plan("column") and kind in ("column", "basalt"):
+        # glacier/volcano columns without dedicated plan still use column drums
+        return {
+            "fidelity": "factory_plan_runtime",
+            "hole_quality": "factory_aabb_scaled_blocks",
+            "art_key_hint": "hero_mesh+column_plan",
+            "factory_prefabs_available": factory,
+            "runtime_plan": True,
+            "notes": "Hero preserved; falls back to column plan key via RuntimeMeshChunker.PlanKeyFor.",
+        }
+    if kind in AUTHORED_DAMAGE_KINDS and has_damage_model(kind) and not uses_biome_or_citadel_hero(arena_id, kind):
         return {
             "fidelity": "authored_damage_blocks",
             "hole_quality": "true_ashlar_blocks",
             "art_key_hint": f"damage_{kind}" if kind != "wall" else "damage_wing_wall|damage_wall",
             "factory_prefabs_available": factory,
             "runtime_plan": has_runtime_plan(kind),
-            "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks.",
+            "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar.",
         }
     if has_runtime_plan(kind):
         return {
             "fidelity": "factory_plan_runtime",
             "hole_quality": "factory_aabb_scaled_blocks",
-            "art_key_hint": "legacy_mesh+Resources_plan",
+            "art_key_hint": "mesh+Resources_plan",
             "factory_prefabs_available": factory,
             "runtime_plan": True,
-            "notes": "RuntimeMeshChunker scales Resources/Destruction/Plans/{kind}.json into bounds (works without ArtCatalog rebuild).",
+            "notes": "RuntimeMeshChunker scales Resources/Destruction/Plans/{kind}.json into bounds.",
         }
     if factory:
         return {
@@ -151,7 +181,7 @@ def classify(kind: str) -> dict:
             "art_key_hint": "legacy_model_or_kind",
             "factory_prefabs_available": factory,
             "runtime_plan": False,
-            "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses grid chunker.",
+            "notes": "Factory FBX exists but art key does not use it yet.",
         }
     return {
         "fidelity": "runtime_mesh_chunker_fallback",
@@ -159,7 +189,7 @@ def classify(kind: str) -> dict:
         "art_key_hint": "hero_or_kind_mesh",
         "factory_prefabs_available": [],
         "runtime_plan": False,
-        "notes": "RuntimeMeshChunker grid — trees/statues; gameplay-valid, not masonry-faithful.",
+        "notes": "Grid proxy fallback — should be rare.",
     }
 
 
@@ -179,6 +209,7 @@ def should_bind(st: dict, *, bind_trees=True, bind_crystals=True, exclude_kinds=
 
 def scan_arena(path: Path) -> dict:
     data = json.loads(path.read_text())
+    arena_id = data.get("id") or path.stem
     structures = data.get("structures") or []
     eligible = []
     skipped = []
@@ -198,7 +229,7 @@ def scan_arena(path: Path) -> dict:
         if should_bind(st):
             entry["expected_bind"] = True
             entry["bind_path"] = "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
-            fid = classify(st.get("kind") or "")
+            fid = classify(st.get("kind") or "", arena_id)
             entry.update(fid)
             fidelity_counts[fid["fidelity"]] = fidelity_counts.get(fid["fidelity"], 0) + 1
             eligible.append(entry)
@@ -207,7 +238,7 @@ def scan_arena(path: Path) -> dict:
             entry["reason"] = "fixed" if st.get("fixed") else "policy_exclude"
             skipped.append(entry)
     return {
-        "arena": data.get("id") or path.stem,
+        "arena": arena_id,
         "name": data.get("name"),
         "total": len(structures),
         "eligible": len(eligible),

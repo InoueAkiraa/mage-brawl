@@ -47,6 +47,30 @@ def broken_for_scenario(plan: dict, scenario: str, radius: float, intensity: flo
         meta.update({"point": point, "radius": radius, "intensity": intensity, "localized": True})
         return broken, meta
 
+    if scenario == "B":
+        # Successive localized hits (Test B) — two impacts, keep survivors.
+        xs = [c["center"][0] for c in chunks]
+        ys = [c["center"][1] for c in chunks]
+        zs = [c["center"][2] for c in chunks]
+        spans = sorted(max(c["size"][0], c["size"][2]) for c in chunks)
+        r = max(0.65, spans[len(spans) // 2] * 0.8)
+        p1 = [(min(xs) + max(xs)) * 0.5, (min(ys) + max(ys)) * 0.5, (min(zs) + max(zs)) * 0.5]
+        sim = Sim(plan)
+        b1 = set(sim.apply_impact(p1, radius=r, intensity=28))
+        if not b1:
+            nearest = min(chunks, key=lambda c: sum((c["center"][i] - p1[i]) ** 2 for i in range(3)))
+            p1 = list(nearest["center"])
+            b1 = set(sim.apply_impact(p1, radius=r, intensity=28))
+        alive = [c for c in sim.chunks.values() if c["alive"]]
+        p2 = [p1[0] + r * 1.15, p1[1], p1[2]]
+        if alive:
+            nearest2 = min(alive, key=lambda c: sum((c["center"][i] - p2[i]) ** 2 for i in range(3)))
+            p2 = list(nearest2["center"])
+        b2 = set(sim.apply_impact(p2, radius=r, intensity=28))
+        broken = {cid for cid, c in sim.chunks.items() if not c["alive"]}
+        meta.update({"point": p2, "radius": r, "hit1": len(b1), "hit2": len(b2), "successive": True})
+        return broken, meta
+
     sim = Sim(plan)
     if scenario == "C":
         foundations = [c["id"] for c in chunks if c.get("role") == "foundation" or c.get("anchored")]
@@ -149,7 +173,7 @@ def main(argv=None):
     p.add_argument("--size", type=int, default=768)
     p.add_argument("--radius", type=float, default=0.75)
     p.add_argument("--intensity", type=float, default=36.0)
-    p.add_argument("--scenario", choices=["A", "C", "D", "E"], default="A")
+    p.add_argument("--scenario", choices=["A", "B", "C", "D", "E"], default="A")
     args = p.parse_args(argv)
 
     try:

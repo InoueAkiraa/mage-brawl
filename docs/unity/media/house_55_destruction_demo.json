@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "scenario": "A",
+  "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/house_55.fbx",
+  "broken_chunks": 1,
+  "removed_meshes": 1,
+  "total_chunks": 218,
+  "before": "/agent/repos/mage-brawl/docs/unity/media/house_55_destruction_before.png",
+  "after": "/agent/repos/mage-brawl/docs/unity/media/house_55_destruction_after.png",
+  "meta": {
+    "scenario": "A",
+    "point": [
+      0.0,
+      0.924,
+      2.55
+    ],
+    "radius": 0.75,
+    "intensity": 36.0,
+    "localized": true
+  },
+  "localized": true,
+  "collapse": false
+}

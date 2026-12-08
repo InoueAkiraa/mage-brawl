@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "jobs": 6,
-  "passed": 6,
+  "jobs": 9,
+  "passed": 9,
   "results": [
     {
       "stem": "wall_stone_42",
@@ -28,6 +28,36 @@
           "localized": true
         },
         "localized": true,
+        "collapse": false
+      },
+      "ok": true
+    },
+    {
+      "stem": "wall_stone_42",
+      "scenario": "B",
+      "exit": 0,
+      "report": {
+        "ok": true,
+        "scenario": "B",
+        "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/wall_stone_42.fbx",
+        "broken_chunks": 22,
+        "removed_meshes": 22,
+        "total_chunks": 43,
+        "before": "/agent/repos/mage-brawl/docs/unity/media/wall_stone_42_destruction_b_before.png",
+        "after": "/agent/repos/mage-brawl/docs/unity/media/wall_stone_42_destruction_b_after.png",
+        "meta": {
+          "scenario": "B",
+          "point": [
+            0.9975,
+            0.0161,
+            1.3597
+          ],
+          "radius": 0.65,
+          "hit1": 5,
+          "hit2": 3,
+          "successive": true
+        },
+        "localized": false,
         "collapse": false
       },
       "ok": true
@@ -129,19 +159,19 @@
         "meta": {
           "scenario": "E",
           "killed_anchors": [
+            "tower_00000063_0010",
             "tower_00000063_0011",
-            "tower_00000063_0004",
-            "tower_00000063_0000",
+            "tower_00000063_0001",
+            "tower_00000063_0008",
             "tower_00000063_0005",
             "tower_00000063_0088",
-            "tower_00000063_0010",
             "tower_00000063_0002",
+            "tower_00000063_0004",
             "tower_00000063_0003",
-            "tower_00000063_0008",
-            "tower_00000063_0001",
             "tower_00000063_0007",
+            "tower_00000063_0009",
             "tower_00000063_0006",
-            "tower_00000063_0009"
+            "tower_00000063_0000"
           ],
           "collapse": true
         },
@@ -172,6 +202,64 @@
         },
         "localized": false,
         "collapse": true
+      },
+      "ok": true
+    },
+    {
+      "stem": "house_55",
+      "scenario": "A",
+      "exit": 0,
+      "report": {
+        "ok": true,
+        "scenario": "A",
+        "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/house_55.fbx",
+        "broken_chunks": 1,
+        "removed_meshes": 1,
+        "total_chunks": 218,
+        "before": "/agent/repos/mage-brawl/docs/unity/media/house_55_destruction_before.png",
+        "after": "/agent/repos/mage-brawl/docs/unity/media/house_55_destruction_after.png",
+        "meta": {
+          "scenario": "A",
+          "point": [
+            0.0,
+            0.924,
+            2.55
+          ],
+          "radius": 0.75,
+          "intensity": 36.0,
+          "localized": true
+        },
+        "localized": true,
+        "collapse": false
+      },
+      "ok": true
+    },
+    {
+      "stem": "gate_33",
+      "scenario": "A",
+      "exit": 0,
+      "report": {
+        "ok": true,
+        "scenario": "A",
+        "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/gate_33.fbx",
+        "broken_chunks": 1,
+        "removed_meshes": 1,
+        "total_chunks": 28,
+        "before": "/agent/repos/mage-brawl/docs/unity/media/gate_33_destruction_before.png",
+        "after": "/agent/repos/mage-brawl/docs/unity/media/gate_33_destruction_after.png",
+        "meta": {
+          "scenario": "A",
+          "point": [
+            -0.6,
+            -0.105,
+            1.512
+          ],
+          "radius": 0.75,
+          "intensity": 36.0,
+          "localized": true
+        },
+        "localized": true,
+        "collapse": false
       },
       "ok": true
     }
