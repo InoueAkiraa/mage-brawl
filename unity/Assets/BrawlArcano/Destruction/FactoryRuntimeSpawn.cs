@@ -41,6 +41,7 @@ namespace BrawlArcano.Destruction {
                 mc.convex=true;
             }
             building=root.GetComponent<DestructibleBuilding>()??root.AddComponent<DestructibleBuilding>();
+            building.MaterialProfile=DestructibleMaterialCatalog.Get(MaterialForStem(stem));
             var man=TryLoadManifest(stem);
             if(man&&HierarchyManifestBinder.TryBind(root,man.text,building,out _)){
                 if(!root.GetComponent<DestructionDebugDraw>())root.AddComponent<DestructionDebugDraw>();
@@ -49,6 +50,17 @@ namespace BrawlArcano.Destruction {
             building.BindFromChildren(stem,0);
             if(!root.GetComponent<DestructionDebugDraw>())root.AddComponent<DestructionDebugDraw>();
             return building.AliveChunkCount>0||building.Graph!=null;
+        }
+
+        /// <summary>Map factory stem → material profile (wood/glass/ice vs stone default).</summary>
+        public static string MaterialForStem(string stem){
+            if(string.IsNullOrEmpty(stem))return "stone";
+            var s=stem.ToLowerInvariant();
+            if(s.Contains("wood")||s.Contains("curtain"))return "wood";
+            if(s.Contains("glass")||s.Contains("window"))return "glass";
+            if(s.Contains("ice"))return "ice";
+            if(s.Contains("metal")||s.Contains("iron")||s.Contains("gate"))return "metal";
+            return "stone";
         }
 
         public static int SpawnLabHeroes(Vector3 origin,float spacing=6f){

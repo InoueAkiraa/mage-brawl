@@ -45,11 +45,11 @@ namespace BrawlArcano.Destruction {
                 AliasIfPresent("gate_33","LabGate");
                 AliasIfPresent("ruins_88","LabRuins");
                 AliasIfPresent("curtain_77","LabCurtain");
-                AliasIfPresent("icepillar_01","LabIceWall");
                 AliasIfPresent("door_05","LabDoor");
                 AliasIfPresent("window_08","LabWindow");
                 AliasIfPresent("stairs_14","LabStairs");
                 AliasIfPresent("foundation_02","LabFoundation");
+                // No icepillar_01 in Factory heroes — always place a tinted ice ashlar wall for suite T.
                 if(!GameObject.Find("LabIceWall"))PlaceWall("LabIceWall",new Vector3(14,0,-4f),5,3,"ice");
             }
 

@@ -31,9 +31,15 @@ namespace BrawlArcano.Destruction {
             Split(collision.relativeVelocity,collision.GetContact(0).point);
         }
 
-        void Split(Vector3 relativeVelocity,Vector3 contactPoint){
+        /// <summary>EditMode/tests: run the same mass-conserving child split without PhysX collision.</summary>
+        public int SplitForTests(Vector3 relativeVelocity,Vector3 contactPoint){
+            if(!body)body=GetComponent<Rigidbody>();
+            return Split(relativeVelocity,contactPoint);
+        }
+
+        int Split(Vector3 relativeVelocity,Vector3 contactPoint){
             int childCount=transform.childCount;
-            if(childCount<2)return;
+            if(childCount<2||!body)return 0;
             spent=true;
             Vector3 v=body.linearVelocity;
             Vector3 w=body.angularVelocity;
@@ -74,6 +80,7 @@ namespace BrawlArcano.Destruction {
                 body.angularVelocity=w;
                 spent=false;
             }
+            return splits;
         }
 
         static float SpeedJitter(Vector3 rel)=>Mathf.Clamp(rel.magnitude*.05f,.1f,1.2f);

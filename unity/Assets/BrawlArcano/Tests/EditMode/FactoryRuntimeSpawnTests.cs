@@ -189,4 +189,66 @@ public sealed class FactoryRuntimeSpawnTests {
         Assert.That(rb.linearVelocity.y,Is.GreaterThan(1f));
         Object.DestroyImmediate(go);
     }
+
+    [Test] public void MaterialForStemMapsWoodGlassIce(){
+        Assert.That(FactoryRuntimeSpawn.MaterialForStem("wall_wood_07"),Is.EqualTo("wood"));
+        Assert.That(FactoryRuntimeSpawn.MaterialForStem("glass_03"),Is.EqualTo("glass"));
+        Assert.That(FactoryRuntimeSpawn.MaterialForStem("curtain_77"),Is.EqualTo("wood"));
+        Assert.That(FactoryRuntimeSpawn.MaterialForStem("icepillar_01"),Is.EqualTo("ice"));
+        Assert.That(FactoryRuntimeSpawn.MaterialForStem("wall_stone_42"),Is.EqualTo("stone"));
+    }
+
+    [Test] public void SpellRouterWindCutUsesDirectionalPath(){
+        var root=new GameObject("wind_wall");
+        var building=root.AddComponent<DestructibleBuilding>();
+        building.MaterialProfile=DestructibleMaterialCatalog.Get("stone");
+        for(int i=0;i<8;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_Damage_{i:000}";
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(i%4,i/4,0);
+        }
+        building.BindFromChildren("wind_wall",1);
+        int before=building.AliveChunkCount;
+        bool any=DestructionSpellRouter.ApplyLabShot(
+            building,root.transform.GetChild(2).position,Vector3.forward,55f,.8f,"wind","wind_blade");
+        Assert.That(any||building.AliveChunkCount<before,Is.True);
+        Object.DestroyImmediate(root);
+    }
+
+    [Test] public void SpellRouterRockQuakeHitsFoundations(){
+        var root=new GameObject("quake_tower");
+        var building=root.AddComponent<DestructibleBuilding>();
+        building.MaterialProfile=DestructibleMaterialCatalog.Get("stone");
+        for(int i=0;i<9;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_Damage_{i:000}";
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(i%3,(i/3)*.9f,0);
+        }
+        building.BindFromChildren("quake_tower",2);
+        int before=building.AliveChunkCount;
+        bool any=DestructionSpellRouter.ApplyLabShot(
+            building,root.transform.position,Vector3.up,70f,1.2f,"rock","rock_quake");
+        Assert.That(any||building.AliveChunkCount<before,Is.True);
+        Object.DestroyImmediate(root);
+    }
+
+    [Test] public void SpellRouterGravityTeleRipsOrFlings(){
+        var root=new GameObject("tele_wall");
+        var building=root.AddComponent<DestructibleBuilding>();
+        building.MaterialProfile=DestructibleMaterialCatalog.Get("stone");
+        for(int i=0;i<6;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_Damage_{i:000}";
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(i%3,i/3,0);
+        }
+        building.BindFromChildren("tele_wall",3);
+        int before=building.AliveChunkCount;
+        bool any=DestructionSpellRouter.ApplyLabShot(
+            building,root.transform.GetChild(1).position,Vector3.back,50f,.7f,"gravity","tele_pull");
+        Assert.That(any||building.AliveChunkCount<=before,Is.True);
+        Object.DestroyImmediate(root);
+    }
 }

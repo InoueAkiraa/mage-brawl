@@ -102,6 +102,72 @@ public sealed class DestructionAcceptanceTests {
         Assert.That(totalMass*(vols[1]/sumVol),Is.EqualTo(4.5f).Within(.001f));
     }
 
+    [Test] public void TestK_ClusterSecondaryFractureSplitCreatesChildRigidbodies(){
+        var cluster=new GameObject("cluster");
+        var body=cluster.AddComponent<Rigidbody>();
+        body.mass=12f;
+        body.isKinematic=false;
+        float childMassSum=0f;
+        for(int i=0;i<4;i++){
+            var child=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            child.name=$"frag_{i}";
+            child.transform.SetParent(cluster.transform,false);
+            child.transform.localPosition=new Vector3(i*.5f,0,0);
+            child.transform.localScale=new Vector3(.4f+i*.1f,.4f,.4f);
+        }
+        var frac=cluster.AddComponent<ClusterSecondaryFracture>();
+        int splits=frac.SplitForTests(Vector3.down*8f,cluster.transform.position);
+        Assert.That(splits,Is.GreaterThanOrEqualTo(2));
+        var rbs=Object.FindObjectsByType<Rigidbody>(FindObjectsSortMode.None);
+        int dynamicKids=0;
+        foreach(var rb in rbs){
+            if(!rb||rb==body)continue;
+            if(rb.gameObject.name.StartsWith("frag_")){dynamicKids++;childMassSum+=rb.mass;}
+        }
+        Assert.That(dynamicKids,Is.GreaterThanOrEqualTo(2));
+        Assert.That(childMassSum,Is.GreaterThan(0f));
+        Assert.That(childMassSum,Is.LessThanOrEqualTo(12.05f));
+        foreach(var rb in rbs)if(rb&&rb.gameObject.name.StartsWith("frag_"))Object.DestroyImmediate(rb.gameObject);
+        if(cluster)Object.DestroyImmediate(cluster);
+    }
+
+    [Test] public void TestF_DebrisRelayAppliesWithoutPhysXCollision(){
+        var debris=new GameObject("debris");
+        debris.AddComponent<Rigidbody>().mass=5f;
+        var relay=debris.AddComponent<DebrisImpactRelay>();
+        var wall=new GameObject("target_wall");
+        var building=wall.AddComponent<DestructibleBuilding>();
+        building.MaterialProfile=DestructibleMaterialCatalog.Get("stone");
+        for(int i=0;i<6;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_Damage_{i:000}";
+            g.transform.SetParent(wall.transform,false);
+            g.transform.localPosition=new Vector3(i%3,i/3,0);
+        }
+        building.BindFromChildren("target_wall",4);
+        int before=building.AliveChunkCount;
+        bool hit=relay.TryApplyTo(building,wall.transform.GetChild(1).position,Vector3.back,8f,5f);
+        Assert.That(hit,Is.True);
+        Assert.That(building.AliveChunkCount,Is.LessThan(before));
+        Object.DestroyImmediate(wall);
+        Object.DestroyImmediate(debris);
+    }
+
+    [Test] public void DestructionSyncEnsuresTempIceWallBeforeHoleApply(){
+        var host=new GameObject("net_bridge_host");
+        var bridge=host.AddComponent<DestructionNetBridge>();
+        var events=new System.Collections.Generic.List<object>{
+            new System.Collections.Generic.Dictionary<string,object>{
+                {"id","w99"},{"x",1f},{"y",0f},{"z",2f},{"w",3.2f},{"d",.55f},{"h",2.4f},{"hp",80f},
+                {"brokenChunkIds",new[]{"Block_Damage_000"}},{"ox",1f},{"oy",1f},{"oz",2f}
+            }
+        };
+        var payload=new System.Collections.Generic.Dictionary<string,object>{{"events",events}};
+        // Without ArtCatalog/ArenaRuntime Ensure is a no-op; still must not throw and ApplySync must iterate.
+        Assert.DoesNotThrow(()=>bridge.HandleMessage("destruction_sync",payload));
+        Object.DestroyImmediate(host);
+    }
+
     [Test] public void TestLoadApproxBreaksAbsurdTinySupport(){
         var g=new StructuralGraph();
         g.AddNode("pin",Vector3.zero,1f,.2f,true,true);

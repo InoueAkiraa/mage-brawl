@@ -58,6 +58,54 @@ def test_g_materials_distinct():
     assert any(c["density"] < 800 for c in w["chunks"])
 
 
+def test_g_simulator_glass_breaks_more_than_wood():
+    import json
+    import subprocess
+    from pathlib import Path
+
+    py = Path(__file__).resolve().parents[1] / "simulate_destruction.py"
+    data = json.loads(
+        subprocess.check_output(
+            [sys.executable, str(py), "--type", "stone_wall", "--seed", "1", "--scenario", "G"],
+            text=True,
+        )
+    )
+    g = data["results"]["G"]
+    assert g["ok"], g
+    assert g["glass_broken"] > g["wood_broken"]
+
+
+def test_h_playable_openings():
+    from generators.medieval_house import plan_house
+    from generators.gate import plan_gate
+
+    h = plan_house(seed=55)
+    # door opening: fewer blocks on -Z face at low height (heuristic via missing center strip)
+    low = [c for c in h["chunks"] if c["center"][2] < 1.2 and c["role"] != "floor"]
+    assert low
+    g = plan_gate(seed=33)
+    assert any(c["role"] == "door" for c in g["chunks"])
+    opening = g["params"]["opening"]
+    assert opening >= 1.6
+
+
+def test_h_simulator_doorway_clearance():
+    import json
+    import subprocess
+    from pathlib import Path
+
+    py = Path(__file__).resolve().parents[1] / "simulate_destruction.py"
+    data = json.loads(
+        subprocess.check_output(
+            [sys.executable, str(py), "--type", "medieval_house", "--seed", "55", "--scenario", "H"],
+            text=True,
+        )
+    )
+    h = data["results"]["H"]
+    assert h["ok"], h
+    assert h["house"]["ok"] and h["gate"]["ok"]
+
+
 def test_i_j_seeds_and_repro():
     from generators.wizard_tower import plan_tower
     from generators.medieval_house import plan_house
@@ -188,20 +236,6 @@ def test_d_e_f_simulator_collapse():
     assert f["results"]["F"]["ok"], f
 
 
-def test_h_playable_openings():
-    from generators.medieval_house import plan_house
-    from generators.gate import plan_gate
-
-    h = plan_house(seed=55)
-    # door opening: fewer blocks on -Z face at low height (heuristic via missing center strip)
-    low = [c for c in h["chunks"] if c["center"][2] < 1.2 and c["role"] != "floor"]
-    assert low
-    g = plan_gate(seed=33)
-    assert any(c["role"] == "door" for c in g["chunks"])
-    opening = g["params"]["opening"]
-    assert opening >= 1.6
-
-
 def test_d_e_rigid_collapse_proxy():
     """Gravity+tip kinematics after support loss (headless PhysX proxy, not a license substitute)."""
     import json
@@ -270,7 +304,9 @@ def main():
     test_f_bridge_rigid_collapse_chain()
     test_f_chain_assets_adjacent_scale()
     test_g_materials_distinct()
+    test_g_simulator_glass_breaks_more_than_wood()
     test_h_playable_openings()
+    test_h_simulator_doorway_clearance()
     test_i_j_seeds_and_repro()
     test_k_secondary_bond_split()
     test_l_intact_anchors_stable_plan()

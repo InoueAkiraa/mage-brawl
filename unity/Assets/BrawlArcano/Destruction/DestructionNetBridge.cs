@@ -47,7 +47,8 @@ namespace BrawlArcano.Destruction {
 
         static bool IsTempWallId(string id)=>!string.IsNullOrEmpty(id)&&id.StartsWith("w");
 
-        void EnsureOnlineIceWall(IReadOnlyDictionary<string,object> payload){
+        /// <summary>Spawn temporary ice cover from wall_placed / late-join schema / sync events.</summary>
+        public void EnsureOnlineIceWall(IReadOnlyDictionary<string,object> payload){
             string id=ReadS(payload,"id");
             if(string.IsNullOrEmpty(id))return;
             if(onlineIce.TryGetValue(id,out var existing)&&existing)return;
@@ -55,7 +56,10 @@ namespace BrawlArcano.Destruction {
             var art=ResolveArt();
             var arena=Object.FindFirstObjectByType<ArenaRuntime>();
             if(!art||!arena)return;
-            float x=ReadF(payload,"x"),y=ReadF(payload,"y"),z=ReadF(payload,"z");
+            // Prefer explicit x/y/z; destruction_sync may only carry ox/oy/oz from the blast.
+            float x=ReadF(payload,"x",ReadF(payload,"ox"));
+            float y=ReadF(payload,"y",ReadF(payload,"oy"));
+            float z=ReadF(payload,"z",ReadF(payload,"oz"));
             float ry=ReadF(payload,"ry"),w=ReadF(payload,"w",3.2f),d=ReadF(payload,"d",.55f),h=ReadF(payload,"h",2.4f);
             float hp=ReadF(payload,"hp",80f);
             // Minimal wall_placed / struct_hit may omit size — keep a playable default envelope.
@@ -113,12 +117,17 @@ namespace BrawlArcano.Destruction {
             int n=0;
             if(raw is IEnumerable list){
                 foreach(var item in list){
-                    if(item is IReadOnlyDictionary<string,object> dict){if(ApplyOne(dict))n++;}
+                    IReadOnlyDictionary<string,object> dict=null;
+                    if(item is IReadOnlyDictionary<string,object> d)dict=d;
                     else if(item is IDictionary plain){
                         var wrap=new Dictionary<string,object>();
                         foreach(DictionaryEntry e in plain)if(e.Key!=null)wrap[e.Key.ToString()]=e.Value;
-                        if(ApplyOne(wrap))n++;
+                        dict=wrap;
                     }
+                    if(dict==null)continue;
+                    // Late joiners never saw wall_placed — ensure temp ice cover before hole apply.
+                    if(IsTempWallId(ReadS(dict,"id")))EnsureOnlineIceWall(dict);
+                    if(ApplyOne(dict))n++;
                 }
             }
             Debug.Log($"[DestructionNet] destruction_sync applied {n} events");

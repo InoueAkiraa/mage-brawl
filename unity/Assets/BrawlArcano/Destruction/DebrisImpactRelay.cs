@@ -20,24 +20,32 @@ namespace BrawlArcano.Destruction {
             if(!other||other.gameObject==gameObject)return;
             // Ignore self-cluster children hitting their own parent cluster root.
             if(transform.IsChildOf(other.transform)||other.transform.IsChildOf(transform))return;
-            next=Time.time+cooldown;
             var contact=collision.GetContact(0);
-            float mass=Mathf.Max(.2f,body.mass);
-            float energy=mass*speed*energyScale;
-            if(energy<4f)return;
+            if(TryApplyTo(other,contact.point,contact.normal,speed,body.mass))
+                next=Time.time+cooldown;
+        }
+
+        /// <summary>Headless/EditMode path: apply debris energy to another building without PhysX collision.</summary>
+        public bool TryApplyTo(DestructibleBuilding other,Vector3 point,Vector3 normal,float relativeSpeed,float mass){
+            if(!other||other.gameObject==gameObject)return false;
+            if(relativeSpeed<minRelativeSpeed)return false;
+            mass=Mathf.Max(.2f,mass);
+            float energy=mass*relativeSpeed*energyScale;
+            if(energy<4f)return false;
+            var n=normal.sqrMagnitude>.0001f?normal.normalized:Vector3.up;
             var impact=new DestructionImpact{
                 origin=transform.position,
-                point=contact.point,
-                normal=contact.normal,
-                direction=-contact.normal,
+                point=point,
+                normal=n,
+                direction=-n,
                 intensity=energy,
-                radius=Mathf.Clamp(.25f+speed*.04f,.3f,1.6f),
-                impulse=Mathf.Clamp(speed*.4f,1f,14f),
+                radius=Mathf.Clamp(.25f+relativeSpeed*.04f,.3f,1.6f),
+                impulse=Mathf.Clamp(relativeSpeed*.4f,1f,14f),
                 element="rock",
                 damageKind="debris",
                 source=gameObject
             };
-            other.ApplyImpact(impact);
+            return other.ApplyImpact(impact);
         }
 
         static DestructibleBuilding ResolveTarget(Collider col){
