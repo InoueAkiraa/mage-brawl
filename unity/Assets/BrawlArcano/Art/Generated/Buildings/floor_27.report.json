@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "mode": "blender",
+  "fbx": "unity/Assets/BrawlArcano/Art/Generated/Buildings/floor_27.fbx",
+  "manifest": "unity/Assets/BrawlArcano/Art/Generated/Buildings/floor_27.manifest.json",
+  "chunks": 16,
+  "bonds": 24,
+  "seed": 27,
+  "type": "floor"
+}

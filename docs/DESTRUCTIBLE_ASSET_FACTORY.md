@@ -20,7 +20,7 @@ blender --background --factory-startup --python tools/asset_factory/generate_ass
   --type pillar --seed 11 --height 4.2 --out unity/Assets/BrawlArcano/Art/Generated/Buildings/pillar_11
 ```
 
-Tipos atuais: `stone_wall`, `wood_wall`, `pillar`, `wizard_tower`, `bridge`, `glass_panel`, `medieval_house`, `curtain_wall`, `ruins`, `gate`, `stairs`, `door`, `window`, `foundation`, `beam`, `roof`. Mesma seed + params + `generator_version` ⇒ mesmo `input_hash` e geometria.
+Tipos atuais: `stone_wall`, `wood_wall`, `pillar`, `wizard_tower`, `bridge`, `glass_panel`, `medieval_house`, `curtain_wall`, `ruins`, `gate`, `stairs`, `door`, `window`, `foundation`, `beam`, `roof`, `floor`. Mesma seed + params + `generator_version` ⇒ mesmo `input_hash` e geometria.
 
 Arena: `StructureDestructibleBootstrap` torna **toda** `StructureView` não-`fixed` destrutível (Block_* autorados ou `RuntimeMeshChunker`).
 

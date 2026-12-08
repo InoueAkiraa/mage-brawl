@@ -1,0 +1,517 @@
+{
+  "schema": "destruction.manifest.v1",
+  "schema_version": 1,
+  "generator": "floor",
+  "generator_version": 1,
+  "art_style": "citadel",
+  "params": {
+    "seed": 27,
+    "width": 5.0,
+    "depth": 5.0,
+    "thickness": 0.28,
+    "tile": 1.1
+  },
+  "input_hash": "937603644344cdfa",
+  "chunks": [
+    {
+      "id": "floor_000",
+      "name": "Block_Damage_000",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.0252,
+      "size": [
+        1.2,
+        0.28,
+        1.2
+      ],
+      "center": [
+        -1.8717330611604646,
+        0.14,
+        -1.875
+      ]
+    },
+    {
+      "id": "floor_001",
+      "name": "Block_Damage_001",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.0252,
+      "size": [
+        1.2,
+        0.28,
+        1.2
+      ],
+      "center": [
+        -1.8705698700986892,
+        0.14,
+        -0.625
+      ]
+    },
+    {
+      "id": "floor_002",
+      "name": "Block_Damage_002",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.0252,
+      "size": [
+        1.2,
+        0.28,
+        1.2
+      ],
+      "center": [
+        -1.8649449659415225,
+        0.14,
+        0.625
+      ]
+    },
+    {
+      "id": "floor_003",
+      "name": "Block_Damage_003",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.0252,
+      "size": [
+        1.2,
+        0.28,
+        1.2
+      ],
+      "center": [
+        -1.8816791316000605,
+        0.14,
+        1.875
+      ]
+    },
+    {
+      "id": "floor_004",
+      "name": "Block_Damage_004",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.0252,
+      "size": [
+        1.2,
+        0.28,
+        1.2
+      ],
+      "center": [
+        -0.634561876821541,
+        0.14,
+        -1.875
+      ]
+    },
+    {
+      "id": "floor_005",
+      "name": "Block_Damage_005",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.9,
+      "density": 2200,
+      "bevel": 0.0252,
+      "size": [
+        1.2,
+        0.28,
+        1.2
+      ],
+      "center": [
+        -0.6178663365403533,
+        0.14,
+        -0.625
+      ]
+    },
+    {
+      "id": "floor_006",
+      "name": "Block_Damage_006",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.9,
+      "density": 2200,
+      "bevel": 0.0252,
+      "size": [
+        1.2,
+        0.28,
+        1.2
+      ],
+      "center": [
+        -0.6286725336643749,
+        0.14,
+        0.625
+      ]
+    },
+    {
+      "id": "floor_007",
+      "name": "Block_Damage_007",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.0252,
+      "size": [
+        1.2,
+        0.28,
+        1.2
+      ],
+      "center": [
+        -0.6278077561680128,
+        0.14,
+        1.875
+      ]
+    },
+    {
+      "id": "floor_008",
+      "name": "Block_Damage_008",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.0252,
+      "size": [
+        1.2,
+        0.28,
+        1.2
+      ],
+      "center": [
+        0.6319270481084573,
+        0.14,
+        -1.875
+      ]
+    },
+    {
+      "id": "floor_009",
+      "name": "Block_Damage_009",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.9,
+      "density": 2200,
+      "bevel": 0.0252,
+      "size": [
+        1.2,
+        0.28,
+        1.2
+      ],
+      "center": [
+        0.6180333649326298,
+        0.14,
+        -0.625
+      ]
+    },
+    {
+      "id": "floor_010",
+      "name": "Block_Damage_010",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.9,
+      "density": 2200,
+      "bevel": 0.0252,
+      "size": [
+        1.2,
+        0.28,
+        1.2
+      ],
+      "center": [
+        0.6340129918700178,
+        0.14,
+        0.625
+      ]
+    },
+    {
+      "id": "floor_011",
+      "name": "Block_Damage_011",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.0252,
+      "size": [
+        1.2,
+        0.28,
+        1.2
+      ],
+      "center": [
+        0.6248057289128714,
+        0.14,
+        1.875
+      ]
+    },
+    {
+      "id": "floor_012",
+      "name": "Block_Damage_012",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.0252,
+      "size": [
+        1.2,
+        0.28,
+        1.2
+      ],
+      "center": [
+        1.8655694186989535,
+        0.14,
+        -1.875
+      ]
+    },
+    {
+      "id": "floor_013",
+      "name": "Block_Damage_013",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.0252,
+      "size": [
+        1.2,
+        0.28,
+        1.2
+      ],
+      "center": [
+        1.884191872075397,
+        0.14,
+        -0.625
+      ]
+    },
+    {
+      "id": "floor_014",
+      "name": "Block_Damage_014",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.0252,
+      "size": [
+        1.2,
+        0.28,
+        1.2
+      ],
+      "center": [
+        1.8766059673010795,
+        0.14,
+        0.625
+      ]
+    },
+    {
+      "id": "floor_015",
+      "name": "Block_Damage_015",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.0252,
+      "size": [
+        1.2,
+        0.28,
+        1.2
+      ],
+      "center": [
+        1.8657321066963488,
+        0.14,
+        1.875
+      ]
+    }
+  ],
+  "bonds": [
+    {
+      "a": "floor_000",
+      "b": "floor_004",
+      "strength": 1.1,
+      "area": 0.35000000000000003
+    },
+    {
+      "a": "floor_000",
+      "b": "floor_001",
+      "strength": 1.1,
+      "area": 0.35000000000000003
+    },
+    {
+      "a": "floor_001",
+      "b": "floor_005",
+      "strength": 1.1,
+      "area": 0.35000000000000003
+    },
+    {
+      "a": "floor_001",
+      "b": "floor_002",
+      "strength": 1.1,
+      "area": 0.35000000000000003
+    },
+    {
+      "a": "floor_002",
+      "b": "floor_006",
+      "strength": 1.1,
+      "area": 0.35000000000000003
+    },
+    {
+      "a": "floor_002",
+      "b": "floor_003",
+      "strength": 1.1,
+      "area": 0.35000000000000003
+    },
+    {
+      "a": "floor_003",
+      "b": "floor_007",
+      "strength": 1.1,
+      "area": 0.35000000000000003
+    },
+    {
+      "a": "floor_004",
+      "b": "floor_008",
+      "strength": 1.1,
+      "area": 0.35000000000000003
+    },
+    {
+      "a": "floor_004",
+      "b": "floor_005",
+      "strength": 1.1,
+      "area": 0.35000000000000003
+    },
+    {
+      "a": "floor_005",
+      "b": "floor_009",
+      "strength": 1.1,
+      "area": 0.35000000000000003
+    },
+    {
+      "a": "floor_005",
+      "b": "floor_006",
+      "strength": 1.1,
+      "area": 0.35000000000000003
+    },
+    {
+      "a": "floor_006",
+      "b": "floor_010",
+      "strength": 1.1,
+      "area": 0.35000000000000003
+    },
+    {
+      "a": "floor_006",
+      "b": "floor_007",
+      "strength": 1.1,
+      "area": 0.35000000000000003
+    },
+    {
+      "a": "floor_007",
+      "b": "floor_011",
+      "strength": 1.1,
+      "area": 0.35000000000000003
+    },
+    {
+      "a": "floor_008",
+      "b": "floor_012",
+      "strength": 1.1,
+      "area": 0.35000000000000003
+    },
+    {
+      "a": "floor_008",
+      "b": "floor_009",
+      "strength": 1.1,
+      "area": 0.35000000000000003
+    },
+    {
+      "a": "floor_009",
+      "b": "floor_013",
+      "strength": 1.1,
+      "area": 0.35000000000000003
+    },
+    {
+      "a": "floor_009",
+      "b": "floor_010",
+      "strength": 1.1,
+      "area": 0.35000000000000003
+    },
+    {
+      "a": "floor_010",
+      "b": "floor_014",
+      "strength": 1.1,
+      "area": 0.35000000000000003
+    },
+    {
+      "a": "floor_010",
+      "b": "floor_011",
+      "strength": 1.1,
+      "area": 0.35000000000000003
+    },
+    {
+      "a": "floor_011",
+      "b": "floor_015",
+      "strength": 1.1,
+      "area": 0.35000000000000003
+    },
+    {
+      "a": "floor_012",
+      "b": "floor_013",
+      "strength": 1.1,
+      "area": 0.35000000000000003
+    },
+    {
+      "a": "floor_013",
+      "b": "floor_014",
+      "strength": 1.1,
+      "area": 0.35000000000000003
+    },
+    {
+      "a": "floor_014",
+      "b": "floor_015",
+      "strength": 1.1,
+      "area": 0.35000000000000003
+    }
+  ],
+  "anchors": [
+    "floor_000",
+    "floor_001",
+    "floor_002",
+    "floor_003",
+    "floor_004",
+    "floor_007",
+    "floor_008",
+    "floor_011",
+    "floor_012",
+    "floor_013",
+    "floor_014",
+    "floor_015"
+  ],
+  "materials": [
+    "CitadelAshlar",
+    "BrokenInterior"
+  ]
+}

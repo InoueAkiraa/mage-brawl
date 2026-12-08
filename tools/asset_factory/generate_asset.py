@@ -41,6 +41,7 @@ def main(argv=None):
             "foundation",
             "beam",
             "roof",
+            "floor",
         ],
     )
     p.add_argument("--seed", type=int, default=42)
@@ -215,6 +216,16 @@ def main(argv=None):
             width=5.0 if args.width == 4.0 else args.width,
             depth=4.0,
             pitch=0.55,
+            profile=profile,
+        )
+    elif args.type == "floor":
+        from generators.floor import plan_floor as plan_wall, build_blender
+
+        plan = plan_wall(
+            seed=args.seed,
+            width=5.0 if args.width == 4.0 else args.width,
+            depth=5.0,
+            thickness=0.28,
             profile=profile,
         )
     else:

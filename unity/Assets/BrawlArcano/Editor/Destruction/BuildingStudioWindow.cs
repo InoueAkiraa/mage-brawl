@@ -23,7 +23,7 @@ namespace BrawlArcano.EditorTools {
             root.Add(new HelpBox("Geração via Blender headless. Mesmas operações existem em scripts/menu para agentes de IA.",HelpBoxMessageType.Info));
 
             var typeField=new DropdownField("Tipo",new System.Collections.Generic.List<string>{
-                "stone_wall","wood_wall","pillar","wizard_tower","bridge","glass_panel","medieval_house","curtain_wall","ruins","gate","stairs","door","window","foundation","beam","roof"
+                "stone_wall","wood_wall","pillar","wizard_tower","bridge","glass_panel","medieval_house","curtain_wall","ruins","gate","stairs","door","window","foundation","beam","roof","floor"
             },0);
             typeField.RegisterValueChangedCallback(e=>assetType=e.newValue);
             root.Add(typeField);
