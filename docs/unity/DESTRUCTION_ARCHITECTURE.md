@@ -39,7 +39,7 @@ Manifest `destruction.manifest.v1` (JSON next to FBX): seed, generator version, 
 | 2 Localized destruction | In progress | `DestructibleBuilding.ApplyImpact` + spatial hash + `SpellCombat` hook; Unity PlayMode hole demo pending license on VM |
 | 3 Structural graph | In progress | `StructuralGraph` + unsupported clusters + `DebrisImpactRelay`; tower/bridge assets generated |
 | 4 Factory generators | Done (core set) | +house, curtain, ruins, gate, glass; external convert pipeline |
-| 5 OpenFracture / advanced | Stub | `OpenFractureBackend` (disabled until vendored); debris chain + load approx |
+| 5 OpenFracture / advanced | Partial | Vendored OpenFracture **6d0ddff** + `OpenFractureBackend.TrySlice`; debris chain + load approx |
 | 6 Building Studio | Done (v1) | UI Toolkit window + menus + prefab/lab builders + AI `RunFactory` |
 | 7 Perf / tests | Partial | Python + EditMode graph/acceptance; PlayMode PhysX lab needs local Unity license |
 | 8 Art refine | Ongoing | ART_BIBLE palette aliases; wall preview render validated |

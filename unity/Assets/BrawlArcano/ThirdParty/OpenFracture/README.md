@@ -13,8 +13,9 @@ Do not track a floating `main`. When vendoring, record:
 
 | Field | Value |
 |---|---|
-| Commit | _TBD_ |
-| Date | _TBD_ |
-| License file | copy into this folder |
+| Commit | `6d0ddff64173193f024638c2de2dbeb8a2525965` |
+| Date | 2024-07-17 |
+| Package | `unity/Packages/com.dgreenheck.openfracture` (Runtime/Scripts only) |
+| License | MIT (`LICENSE.md` in package) |
 
-Until vendored, `OpenFractureBackend.CanFracture` returns false.
+`OpenFractureBackend` implements `IFractureBackend.TrySlice` via `MeshSlicer`. Primary destruction remains precomputed chunks.
