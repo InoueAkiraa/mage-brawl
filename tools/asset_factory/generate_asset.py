@@ -126,13 +126,10 @@ def main(argv=None):
     elif args.type == "curtain_wall":
         from generators.curtain_wall import plan_wall, build_blender
 
-        plan = plan_wall(
-            seed=args.seed,
-            length=max(6.0, args.width * 2.5),
-            height=max(3.5, args.height * 1.4),
-            thickness=max(0.7, args.thickness),
-            profile=profile,
-        )
+        length = 10.0 if args.width == 4.0 else max(6.0, args.width)
+        height = 4.5 if args.height == 2.8 else max(3.5, args.height)
+        thickness = 0.9 if args.thickness == 0.55 else max(0.7, args.thickness)
+        plan = plan_wall(seed=args.seed, length=length, height=height, thickness=thickness, profile=profile)
     else:
         raise SystemExit(f"Unknown type {args.type}")
 
