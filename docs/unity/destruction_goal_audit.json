@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-08T22:50:10.384831+00:00",
+  "generated_at_utc": "2026-12-08T22:52:07.763242+00:00",
   "tests": [
     {
       "cmd": "python3 tools/asset_factory/tests/test_nl_request.py",
