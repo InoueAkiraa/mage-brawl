@@ -893,12 +893,21 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     const sd = this.structDefs.get(id);
     if (!st || !sd || sd.fixed || st.hp <= 0 || amount <= 0) return;
     st.hp = Math.max(0, st.hp - amount);
+    // Extra destruction fields are additive: old clients ignore them; DestructibleBuilding clients
+    // use point/normal/intensity to open localized holes without changing StructureState schema.
+    const destruction = {
+      ox, oy, oz, dx, dz,
+      intensity: Math.round(amount * 10) / 10,
+      radius: Math.max(0.35, Math.min(1.8, amount * 0.035 + 0.35)),
+      impulse: Math.max(1.5, Math.min(14, amount * 0.22)),
+      element: cause,
+    };
     if (st.hp > 0) {
-      this.broadcast("struct_hit", { id, amount: Math.round(amount), kind: cause });
+      this.broadcast("struct_hit", { id, amount: Math.round(amount), kind: cause, ...destruction });
       return;
     }
     this.brokenAt.set(id, this.time);
-    this.broadcast("struct_break", { id, kind: cause, x: ox, y: oy, z: oz, dx, dz });
+    this.broadcast("struct_break", { id, kind: cause, x: ox, y: oy, z: oz, dx, dz, ...destruction });
     if (sd.kind === "crystal") this.crystalBurst(sd, by);
   }
 
