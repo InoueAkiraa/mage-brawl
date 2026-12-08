@@ -150,10 +150,23 @@ def main(argv=None):
     if args.scenario in ("E", "all"):
         sim = Sim(plan)
         before = sim.alive_count()
+        structural_before = sum(
+            1 for c in sim.chunks.values() if c["alive"] and c.get("structural", True)
+        )
         for fid in list(sim.anchors):
             sim.kill(fid)
         after = sim.alive_count()
-        results["E"] = {"alive_before": before, "alive_after": after, "ok": after == 0 or after < before * 0.15}
+        structural_after = sum(
+            1 for c in sim.chunks.values() if c["alive"] and c.get("structural", True)
+        )
+        # Decorative leftovers (coping/tiles) may remain; structural mass must collapse.
+        results["E"] = {
+            "alive_before": before,
+            "alive_after": after,
+            "structural_before": structural_before,
+            "structural_after": structural_after,
+            "ok": structural_after == 0 or structural_after < max(1, structural_before) * 0.15,
+        }
 
     summary = {"ok": all(v.get("ok") for v in results.values()), "type": args.type, "seed": args.seed, "results": results}
     print(json.dumps(summary, indent=2))
