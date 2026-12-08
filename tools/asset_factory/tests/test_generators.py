@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Factory unit tests (no Blender required)."""
+from __future__ import annotations
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+
+def test_stone_repro():
+    from generators.stone_wall import plan_wall
+
+    a = plan_wall(seed=42)
+    b = plan_wall(seed=42)
+    c = plan_wall(seed=43)
+    assert a["input_hash"] == b["input_hash"]
+    assert a["chunks"] == b["chunks"]
+    assert a["input_hash"] != c["input_hash"]
+    assert all(ch["size"][1] >= 0.4 for ch in a["chunks"]), "wall must have real thickness"
+    assert a["anchors"], "foundation anchors required"
+    assert a["bonds"], "bonds required"
+
+
+def test_wood_and_pillar():
+    from generators.wood_wall import plan_wall as wood
+    from generators.pillar import plan_pillar
+
+    w = wood(seed=7)
+    p = plan_pillar(seed=11)
+    assert w["generator"] == "wood_wall"
+    assert p["generator"] == "pillar"
+    assert len(p["chunks"]) == 7
+    assert len(p["bonds"]) == 6
+
+
+def test_wizard_tower_interior():
+    from generators.wizard_tower import plan_tower
+
+    t = plan_tower(seed=99, floors=3)
+    roles = {c["role"] for c in t["chunks"]}
+    assert "foundation" in roles and "floor" in roles and "pillar" in roles
+    assert t["params"]["interior_clear_m"] >= 2.0
+    assert len(t["chunks"]) > 40
+
+
+def test_bridge():
+    from generators.bridge import plan_bridge
+
+    b = plan_bridge(seed=21)
+    assert b["anchors"]
+    assert any(c["role"] == "floor" for c in b["chunks"])
+    assert b["bonds"]
+
+
+def main():
+    test_stone_repro()
+    test_wood_and_pillar()
+    test_wizard_tower_interior()
+    test_bridge()
+    print("asset_factory_tests_ok")
+
+
+if __name__ == "__main__":
+    main()

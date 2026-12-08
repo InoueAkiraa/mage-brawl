@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using BrawlArcano.Art;
 using BrawlArcano.Core;
 using BrawlArcano.Data;
+using BrawlArcano.Destruction;
 using BrawlArcano.Magic;
 using BrawlArcano.Player;
 using BrawlArcano.UI;
@@ -134,6 +135,7 @@ namespace BrawlArcano.Gameplay {
             arena.UseShadowBatches=!System.Array.Exists(args,a=>a=="--terrain-shadows=original");
             arena.ReleaseVisualCpuCopies=!Application.isEditor&&!System.Array.Exists(args,a=>a=="--retain-visual-mesh-cpu");
             arena.Initialize(level.spec);
+            BindDestructibleStructures();
             arena.Sample(0);Physics.SyncTransforms();atmosphere.Apply(level.spec,art);
             previewAngle=.18f;PreviewCamera();
             double beforeBudget=timer.Elapsed.TotalMilliseconds;
@@ -159,6 +161,7 @@ namespace BrawlArcano.Gameplay {
             arena.Sample(0);Physics.SyncTransforms();
             foreach(var t in arena.terrain)t.Restore();
             foreach(var st in arena.structures)st.ApplyHp(st.spec.hp,clock,Color.clear);
+            BindDestructibleStructures();
             var book=catalog.Book;var playerLoadout=GameData.ResolveLoadout(book,requested);
             if(catalog.Ritual(ultimate)==null)ultimate=catalog.ultimates[0].id;
             for(int i=0;i<4;i++){
@@ -377,6 +380,10 @@ namespace BrawlArcano.Gameplay {
         }
         void Finish(string winner){
             Playing=false;Finished=true;Winner=winner;liveEvents?.Dispose();liveEvents=null;chaosCombat?.Dispose();chaosCombat=null;chaosWorldRules?.Clear();chaosWorldRules=null;ritual.Clear();magic.Reset();mapMechanics?.Clear();Pointer(false);hud.ShowResult(winner);
+        }
+        void BindDestructibleStructures(){
+            if(!arena)return;
+            foreach(var st in arena.structures)StructureDestructibleBootstrap.TryBind(st);
         }
         void OnDestroy(){chaosCombat?.Dispose();chaosWorldRules?.Clear();liveEvents?.Dispose();if(graphics)graphics.Changed-=OnGraphicsChanged;input?.Dispose();Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}
     }

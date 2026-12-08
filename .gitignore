@@ -31,3 +31,5 @@ tools/triposr/.venv/
 tools/triposr/TripoSR/
 tools/triposr/output/
 tools/triposr/*.log
+
+tools/asset_factory/**/__pycache__/

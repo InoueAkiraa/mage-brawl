@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using BrawlArcano.Art;
 using BrawlArcano.Core;
 using BrawlArcano.Data;
+using BrawlArcano.Destruction;
 using BrawlArcano.Player;
 using BrawlArcano.VFX;
 using BrawlArcano.World;
@@ -212,6 +213,13 @@ namespace BrawlArcano.Magic {
             if(blast.sqrMagnitude<.01f)blast=normal??Vector3.forward;
             Vector3 hitPoint=origin??(st.transform.position+Vector3.up*st.spec.h*.45f);
             if(normal.HasValue&&origin.HasValue)hitPoint=origin.Value;
+            // Destruction Engine path: localized chunk holes when a DestructibleBuilding is bound.
+            var destructible=st.GetComponent<DestructibleBuilding>()??st.GetComponentInChildren<DestructibleBuilding>(true);
+            bool localized=false;
+            if(destructible){
+                var impact=DestructionImpact.FromSpell(hitPoint,normal??blast,origin??(owner?owner.Center:hitPoint-blast),amount,s.spec.radius,s.spec.element,owner?owner.gameObject:null);
+                localized=destructible.ApplyImpact(impact);
+            }
             bool collapsed=st.ApplyHp(st.Hp-amount,now,s.Color,blast,s.spec.element,hitPoint);
             if(!collapsed&&origin.HasValue)MarkStructureContact(st,s,origin.Value,normal,amount);
             var center=hitPoint;
@@ -220,13 +228,13 @@ namespace BrawlArcano.Magic {
             var material=st.temporary||st.spec.kind=="icepillar"?"ice":st.spec.kind=="tree"||st.spec.kind=="bigtree"?"wood":st.spec.kind=="basalt"?"basalt":"stone";
             bool bandLost=stage!=st.DamageStage;
             if(amount>0&&!st.spec.@fixed){
-                // Band loss already shattered the real FBX into shards. Extra hits only chip the remnant.
-                if(!bandLost){
+                // Localized engine owns physical shards; avoid duplicate cube ChipBurst over the hole.
+                if(!bandLost&&!localized){
                     int chips=s.spec.element=="fire"||s.spec.element=="thunder"?8:s.spec.element=="gravity"?10:6;
                     MasonryBreakaway.ChipBurst(center,blast,s.Color,s.spec.element,MasonryBreakaway.LiveMeshes(st),chips);
                 }
                 // Dust / surface fracture only — not a second cube rain over the masonry shards.
-                int dust=collapsed?12:bandLost?8:5;
+                int dust=collapsed?12:bandLost||localized?8:5;
                 fx.Fracture(center,s.Color,dust,material,s.spec.element,blast);
                 if(s.spec.element=="fire"||s.spec.element=="thunder")
                     fx.Impact(s,center,Mathf.Max(.8f,s.spec.radius),true,null,arena,now,blast);

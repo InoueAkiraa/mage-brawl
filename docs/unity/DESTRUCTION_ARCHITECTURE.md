@@ -1,0 +1,47 @@
+# Destruction Architecture (Brawl Arcano)
+
+## Investigation snapshot (2026-12-08)
+
+| Item | Finding |
+|---|---|
+| Unity | **6000.3.30f1** |
+| Pipeline | **URP** (`BrawlArcano.Runtime` → Universal RP) |
+| Code | `unity/Assets/BrawlArcano/{World,Magic,VFX,Gameplay,Art,Networking}` + `server/` Colyseus |
+| Magia | `SpellCombat` → `DamageStructure` / terrain; elementos em `data/spells.json` |
+| Dano estrutura | HP + estágios `DamageTop/Middle/Lower` em `StructureView` |
+| Destruição atual | `MasonryBreakaway` (cosmético; Block_* ashlar; **sem** colisão de buraco) |
+| Arte | `docs/ART_BIBLE.md` — cantaria `#918479`, bronze, cristal; Blender Z-up |
+| Arena | Procedural `ArenaFactory` / Citadel*; envelopes de colisão preservados |
+| Multiplayer | Colyseus; autoridade de HP no servidor — FX local; novos buracos físicos devem ser **visuais+colisão client** ou eventos replicáveis sem mudar schema até Fase 7 |
+| Ferramentas | `tools/unity_pipeline/*`, `tools/art_pipeline/models.py`, Blender headless |
+| Limite atual | Estágio some como faixa; não abre buraco jogável no ponto de impacto |
+
+## Decisions
+
+1. **Do not replace** `SpellCombat`, URP, Colyseus schema, or arena collision envelopes for cover HP.
+2. **Factory** lives in `tools/asset_factory/` (Blender production only). **Engine** in `unity/Assets/BrawlArcano/Destruction/`.
+3. **ArtStyleProfile** JSON mirrors ART_BIBLE; generators consume it — no scattered palette literals.
+4. **Localized destruction** uses precomputed chunks + spatial hash; OpenFracture/CoACD optional later behind `IFractureBackend`.
+5. **NVIDIA Blast concepts** (chunks, bonds, support, connected components) as *our* graph — no native Blast SDK.
+6. **Cell Fracture** preferred when Blender extension works; else procedural grid/ashlar fracture (already validated path).
+7. **All constructions destructible**: new factory assets always; existing staged FBX get adapter path; arena `StructureView` remains HP authority while Destruction Engine can attach for lab/cover modules.
+8. **Gameplay vs cosmetic debris**: chunk removal opens collider holes; small shards may stay cosmetic (existing elemental Drive).
+
+## Schema
+
+Manifest `destruction.manifest.v1` (JSON next to FBX): seed, generator version, chunks[], bonds[], anchors[], materials[].
+
+## Implementation status
+
+| Phase | Status | Evidence |
+|---|---|---|
+| 1 Foundation | Done | `tools/asset_factory/*`, `citadel_profile.json`, stone/wood/pillar/tower/bridge FBX under `Art/Generated/Buildings/` |
+| 2 Localized destruction | In progress | `DestructibleBuilding.ApplyImpact` + spatial hash + `SpellCombat` hook; Unity PlayMode hole demo pending license on VM |
+| 3 Structural graph | In progress | `StructuralGraph` + unsupported clusters + `DebrisImpactRelay`; tower/bridge assets generated |
+| 4 Factory generators | In progress | stone_wall, wood_wall, pillar, wizard_tower, bridge |
+| 5 OpenFracture / advanced | Stub | `IFractureBackend` / `NullFractureBackend` |
+| 6 Building Studio | Partial | Editor menus + `RunFactory` programmatic API |
+| 7 Perf / tests | Partial | Python generator tests + EditMode `DestructionGraphTests` |
+| 8 Art refine | Ongoing | ART_BIBLE palette aliases; Blender headless export validated |
+
+See `docs/DESTRUCTIBLE_ASSET_FACTORY.md` and `docs/DESTRUCTION_DEPENDENCIES.md`.

@@ -1,0 +1,356 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace BrawlArcano.Destruction {
+    /// <summary>
+    /// Runtime Destruction Engine host: precomputed chunks, localized holes, structural graph, dynamic clusters.
+    /// Intact static → impact disables/activates only affected chunks → unsupported clusters become Rigidbodies.
+    /// </summary>
+    [DisallowMultipleComponent]
+    public sealed class DestructibleBuilding : MonoBehaviour {
+        [SerializeField] DestructibleMaterialProfile materialProfile;
+        [SerializeField] float bondBreakScale=1f;
+        [SerializeField] int maxActiveBodies=96;
+        [SerializeField] bool drawDebug;
+
+        StructuralGraph graph;
+        ChunkSpatialHash hash;
+        Transform[] chunkTransforms;
+        Collider[] chunkColliders;
+        Rigidbody[] chunkBodies;
+        MeshRenderer[] chunkRenderers;
+        Vector3[] centers;
+        bool[] alive;
+        bool[] supported;
+        bool[] dynamic;
+        readonly List<int> query=new List<int>(64);
+        readonly List<Rigidbody> activeBodies=new List<Rigidbody>(32);
+        IFractureBackend fracture=NullFractureBackend.Instance;
+        int aliveStructural;
+        string assetId;
+        int seed;
+
+        public string AssetId=>assetId;
+        public int Seed=>seed;
+        public int AliveChunkCount{get{int n=0;for(int i=0;i<(alive?.Length??0);i++)if(alive[i])n++;return n;}}
+        public StructuralGraph Graph=>graph;
+        public DestructibleMaterialProfile MaterialProfile{get=>materialProfile;set=>materialProfile=value;}
+
+        public void SetFractureBackend(IFractureBackend backend)=>fracture=backend??NullFractureBackend.Instance;
+        public void ApplyQuality(DestructionQualityProfile quality){
+            if(!quality)return;
+            maxActiveBodies=Mathf.Max(8,quality.maxActiveBodies);
+        }
+
+        /// <summary>Prefer factory bonds when a parsed manifest is available.</summary>
+        public void BindFromManifest(DestructibleManifest manifest,Transform[] chunks){
+            if(manifest==null){BindChunks(chunks);return;}
+            assetId=manifest.generator??"factory";
+            seed=manifest.@params!=null?manifest.@params.seed:0;
+            int n=chunks.Length;
+            chunkTransforms=chunks;
+            chunkColliders=new Collider[n];
+            chunkBodies=new Rigidbody[n];
+            chunkRenderers=new MeshRenderer[n];
+            centers=new Vector3[n];
+            alive=new bool[n];supported=new bool[n];dynamic=new bool[n];
+            graph=new StructuralGraph();
+            float dens=materialProfile?materialProfile.density:2200f;
+            for(int i=0;i<n;i++){
+                var t=chunks[i];alive[i]=true;dynamic[i]=false;centers[i]=t.position;
+                chunkColliders[i]=EnsureCollider(t);
+                chunkRenderers[i]=t.GetComponent<MeshRenderer>();
+                chunkBodies[i]=t.GetComponent<Rigidbody>();
+                if(chunkBodies[i]){chunkBodies[i].isKinematic=true;chunkBodies[i].useGravity=false;}
+                float strength=1f;float mass=1f;bool anchored=false;bool structural=true;
+                if(i<manifest.chunks.Count){
+                    var mc=manifest.chunks[i];
+                    strength=mc.strength>0?mc.strength:1f;
+                    dens=mc.density>0?mc.density:dens;
+                    anchored=mc.anchored;
+                    structural=mc.structural;
+                    float vol=mc.size!=null&&mc.size.Length>=3?Mathf.Max(.01f,mc.size[0]*mc.size[1]*mc.size[2]):EstimateVolume(t);
+                    mass=Mathf.Max(.08f,vol*(dens/2200f)*1.2f);
+                    graph.AddNode(mc.id??t.name,centers[i],strength,mass,structural,anchored);
+                }else{
+                    mass=Mathf.Max(.08f,EstimateVolume(t)*(dens/2200f)*1.2f);
+                    anchored=t.position.y-transform.position.y<.35f;
+                    graph.AddNode(t.name,centers[i],strength,mass,structural,anchored);
+                }
+            }
+            if(manifest.bonds!=null){
+                for(int b=0;b<manifest.bonds.Count;b++){
+                    var bond=manifest.bonds[b];
+                    graph.AddBond(bond.a,bond.b,bond.strength,bond.area);
+                }
+            }
+            // Fallback proximity bonds for chunks missing from manifest
+            if(manifest.bonds==null||manifest.bonds.Count==0){
+                for(int i=0;i<n;i++){
+                    var bi=BoundsOf(chunks[i]);
+                    for(int j=i+1;j<n;j++){
+                        var bj=BoundsOf(chunks[j]);
+                        if(!Expand(bi,.04f).Intersects(bj))continue;
+                        float area=ContactAreaApprox(bi,bj);
+                        if(area<.002f)continue;
+                        graph.AddBond(graph.Nodes[i].id,graph.Nodes[j].id,area*2f,area);
+                    }
+                }
+            }
+            hash=new ChunkSpatialHash(.4f);hash.Rebuild(centers,n);aliveStructural=n;RecomputeSupport();
+        }
+
+        /// <summary>Bind child chunk transforms named like factory FBX (Chunk_*). Builds graph from sibling contact.</summary>
+        public void BindFromChildren(string id="runtime",int generationSeed=0){
+            assetId=id;seed=generationSeed;
+            var kids=new List<Transform>();
+            for(int i=0;i<transform.childCount;i++){
+                var c=transform.GetChild(i);
+                if(c.name.StartsWith("Chunk_")||c.name.StartsWith("Block_"))kids.Add(c);
+            }
+            if(kids.Count==0){
+                for(int i=0;i<transform.childCount;i++)kids.Add(transform.GetChild(i));
+            }
+            BindChunks(kids.ToArray());
+        }
+
+        public void BindChunks(Transform[] chunks){
+            int n=chunks.Length;
+            chunkTransforms=chunks;
+            chunkColliders=new Collider[n];
+            chunkBodies=new Rigidbody[n];
+            chunkRenderers=new MeshRenderer[n];
+            centers=new Vector3[n];
+            alive=new bool[n];
+            supported=new bool[n];
+            dynamic=new bool[n];
+            graph=new StructuralGraph();
+            float dens=materialProfile?materialProfile.density:2200f;
+            float str=materialProfile?materialProfile.structuralStrength:1f;
+
+            for(int i=0;i<n;i++){
+                var t=chunks[i];
+                alive[i]=true;dynamic[i]=false;
+                centers[i]=t.position;
+                chunkColliders[i]=EnsureCollider(t);
+                chunkRenderers[i]=t.GetComponent<MeshRenderer>();
+                chunkBodies[i]=t.GetComponent<Rigidbody>();
+                if(chunkBodies[i]){chunkBodies[i].isKinematic=true;chunkBodies[i].useGravity=false;}
+                float vol=EstimateVolume(t);
+                float mass=Mathf.Max(.08f,vol*(dens/2200f)*1.2f);
+                bool anchor=t.position.y-transform.position.y<.35f||t.name.Contains("anchor")||t.name.Contains("Foundation");
+                graph.AddNode(t.name,centers[i],str,mass,true,anchor);
+            }
+            // Contact bonds from AABB proximity
+            for(int i=0;i<n;i++){
+                var bi=BoundsOf(chunks[i]);
+                for(int j=i+1;j<n;j++){
+                    var bj=BoundsOf(chunks[j]);
+                    if(!Expand(bi,.04f).Intersects(bj))continue;
+                    float area=ContactAreaApprox(bi,bj);
+                    if(area<.002f)continue;
+                    float bond=str*(.4f+area*2f)*bondBreakScale;
+                    graph.AddBond(chunks[i].name,chunks[j].name,bond,area);
+                }
+            }
+            hash=new ChunkSpatialHash(.4f);
+            hash.Rebuild(centers,n);
+            aliveStructural=n;
+            RecomputeSupport();
+        }
+
+        /// <summary>Apply localized spell/impact destruction. Returns true if anything broke.</summary>
+        public bool ApplyImpact(in DestructionImpact impact){
+            if(graph==null||chunkTransforms==null)return false;
+            float elem=materialProfile?materialProfile.ElementScale(impact.element):1f;
+            float frag=materialProfile?materialProfile.fragility:.35f;
+            float radius=impact.radius*(.85f+.3f*frag);
+            float energy=impact.intensity*elem;
+
+            hash.QuerySphere(impact.point,radius,query);
+            if(query.Count==0){
+                // fallback nearest
+                float best=radius*radius*4f;int nearest=-1;
+                for(int i=0;i<centers.Length;i++){
+                    if(!alive[i])continue;
+                    float d=(centers[i]-impact.point).sqrMagnitude;
+                    if(d<best){best=d;nearest=i;}
+                }
+                if(nearest>=0)query.Add(nearest);
+            }
+            bool any=false;
+            var toDetach=new List<int>(query.Count);
+            for(int q=0;q<query.Count;q++){
+                int i=query[q];
+                if(!alive[i])continue;
+                float dist=Vector3.Distance(centers[i],impact.point);
+                float falloff=1f-Mathf.Clamp01(dist/Mathf.Max(.01f,radius));
+                float need=graph.Nodes[i].strength*(.55f+frag*.2f);
+                float hit=energy*falloff;
+                if(hit<need*.35f){
+                    // weaken nearby bonds only
+                    WeakenBondsAt(i,hit*.5f);
+                    continue;
+                }
+                toDetach.Add(i);
+            }
+            for(int t=0;t<toDetach.Count;t++){
+                DetachChunk(toDetach[t],impact);
+                any=true;
+            }
+            if(any){
+                RecomputeSupport();
+                ReleaseUnsupported(impact);
+            }
+            return any;
+        }
+
+        void WeakenBondsAt(int node,float amount){
+            var n=graph.Nodes[node];
+            for(int b=0;b<n.bonds.Count;b++)graph.DamageBond(n.bonds[b],amount);
+        }
+
+        void DetachChunk(int i,in DestructionImpact impact){
+            if(!alive[i])return;
+            alive[i]=false;
+            graph.Kill(i);
+            hash.Remove(i);
+            aliveStructural--;
+            var t=chunkTransforms[i];
+            if(!t)return;
+            // Soft-launch: enable physics on this shard, parent to world
+            t.SetParent(null,true);
+            var rb=chunkBodies[i];
+            if(!rb){rb=t.gameObject.AddComponent<Rigidbody>();chunkBodies[i]=rb;}
+            rb.isKinematic=false;rb.useGravity=true;
+            rb.mass=graph.Nodes[i].mass;
+            rb.collisionDetectionMode=CollisionDetectionMode.ContinuousSpeculative;
+            rb.interpolation=RigidbodyInterpolation.Interpolate;
+            Vector3 away=centers[i]-impact.point;if(away.sqrMagnitude<.0001f)away=impact.normal;
+            away.Normalize();
+            Vector3 impulse=away*impact.impulse+impact.direction*(impact.impulse*.35f)+Vector3.up*(impact.impulse*.25f);
+            rb.AddForce(impulse,ForceMode.Impulse);
+            rb.AddTorque(Random.insideUnitSphere*impact.impulse*.4f,ForceMode.Impulse);
+            if(!t.GetComponent<DebrisImpactRelay>())t.gameObject.AddComponent<DebrisImpactRelay>();
+            dynamic[i]=true;
+            TrackBody(rb);
+            // Secondary cosmetic: tiny chips already handled by ArcaneFx elsewhere
+        }
+
+        void RecomputeSupport(){
+            graph.ComputeSupport(supported);
+        }
+
+        void ReleaseUnsupported(in DestructionImpact impact){
+            var comps=graph.ConnectedComponents(true,supported);
+            for(int c=0;c<comps.Count;c++){
+                var comp=comps[c];
+                if(comp.Count==0)continue;
+                if(comp.Count==1){
+                    int i=comp[0];
+                    if(alive[i]&&!dynamic[i])DetachChunk(i,impact);
+                    continue;
+                }
+                // Multi-chunk cluster → one rigidbody parent
+                SpawnCluster(comp,impact);
+            }
+        }
+
+        void SpawnCluster(List<int> indices,in DestructionImpact impact){
+            var go=new GameObject($"DebrisCluster_{assetId}_{indices[0]}");
+            go.transform.position=Centroid(indices);
+            var rb=go.AddComponent<Rigidbody>();
+            float mass=0f;Vector3 com=Vector3.zero;
+            for(int k=0;k<indices.Count;k++){
+                int i=indices[k];
+                if(!alive[i]||dynamic[i])continue;
+                mass+=graph.Nodes[i].mass;
+                com+=centers[i]*graph.Nodes[i].mass;
+            }
+            if(mass<.01f){Destroy(go);return;}
+            com/=mass;
+            go.transform.position=com;
+            rb.mass=mass;
+            rb.interpolation=RigidbodyInterpolation.Interpolate;
+            rb.collisionDetectionMode=CollisionDetectionMode.ContinuousSpeculative;
+            for(int k=0;k<indices.Count;k++){
+                int i=indices[k];
+                if(!alive[i]||dynamic[i])continue;
+                alive[i]=false; // leave visual parented under cluster but mark gone from static building
+                graph.Kill(i);hash.Remove(i);aliveStructural--;
+                var t=chunkTransforms[i];
+                if(!t)continue;
+                // Keep as compound colliders
+                if(chunkBodies[i]){Destroy(chunkBodies[i]);chunkBodies[i]=null;}
+                t.SetParent(go.transform,true);
+                dynamic[i]=true;
+            }
+            Vector3 push=(com-impact.point).normalized*impact.impulse*.4f+Vector3.up*.5f;
+            rb.AddForce(push,ForceMode.Impulse);
+            if(!go.GetComponent<DebrisImpactRelay>())go.AddComponent<DebrisImpactRelay>();
+            TrackBody(rb);
+        }
+
+        static Collider EnsureCollider(Transform t){
+            var c=t.GetComponent<Collider>();
+            if(c)return c;
+            var mf=t.GetComponent<MeshFilter>();
+            if(mf&&mf.sharedMesh){
+                // Convex mesh keeps PhysX stable for ashlar chunks.
+                var mc=t.gameObject.AddComponent<MeshCollider>();
+                mc.sharedMesh=mf.sharedMesh;mc.convex=true;return mc;
+            }
+            var box=t.gameObject.AddComponent<BoxCollider>();
+            return box;
+        }
+
+        Vector3 Centroid(List<int> indices){
+            Vector3 s=Vector3.zero;int n=0;
+            for(int k=0;k<indices.Count;k++){int i=indices[k];if(!alive[i])continue;s+=centers[i];n++;}
+            return n>0?s/n:transform.position;
+        }
+
+        void TrackBody(Rigidbody rb){
+            activeBodies.Add(rb);
+            while(activeBodies.Count>maxActiveBodies){
+                var old=activeBodies[0];activeBodies.RemoveAt(0);
+                if(old){old.isKinematic=true;old.detectCollisions=false;}
+            }
+        }
+
+        static Bounds BoundsOf(Transform t){
+            var c=t.GetComponent<Collider>();
+            if(c)return c.bounds;
+            var r=t.GetComponent<Renderer>();
+            if(r)return r.bounds;
+            return new Bounds(t.position,Vector3.one*.3f);
+        }
+        static Bounds Expand(Bounds b,float p){b.Expand(p);return b;}
+        static float ContactAreaApprox(Bounds a,Bounds b){
+            var i=a;i.min=Vector3.Max(a.min,b.min);i.max=Vector3.Min(a.max,b.max);
+            if(i.min.x>=i.max.x||i.min.y>=i.max.y||i.min.z>=i.max.z)return 0f;
+            float sx=i.max.x-i.min.x,sy=i.max.y-i.min.y,sz=i.max.z-i.min.z;
+            return Mathf.Min(sx*sy,Mathf.Min(sy*sz,sx*sz));
+        }
+        static float EstimateVolume(Transform t){
+            var b=BoundsOf(t);return Mathf.Max(.01f,b.size.x*b.size.y*b.size.z);
+        }
+
+        void OnDrawGizmosSelected(){
+            if(!drawDebug||centers==null)return;
+            for(int i=0;i<centers.Length;i++){
+                if(!alive[i])continue;
+                Gizmos.color=supported!=null&&supported[i]?new Color(.2f,.8f,.3f,.5f):new Color(.9f,.3f,.1f,.6f);
+                Gizmos.DrawWireSphere(centers[i],.12f);
+            }
+            if(graph==null)return;
+            Gizmos.color=new Color(1f,.85f,.2f,.35f);
+            for(int b=0;b<graph.Bonds.Count;b++){
+                var bond=graph.Bonds[b];
+                if(!bond.Intact)continue;
+                if(!alive[bond.a]||!alive[bond.b])continue;
+                Gizmos.DrawLine(centers[bond.a],centers[bond.b]);
+            }
+        }
+    }
+}

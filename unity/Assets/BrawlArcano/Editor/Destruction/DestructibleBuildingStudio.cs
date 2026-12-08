@@ -1,0 +1,71 @@
+using System.Diagnostics;
+using System.IO;
+using UnityEditor;
+using UnityEngine;
+using BrawlArcano.Destruction;
+
+namespace BrawlArcano.EditorTools {
+    /// <summary>Editor + CLI-friendly factory driver. Menu operations mirror generate_asset.py args.</summary>
+    public static class DestructibleBuildingStudio {
+        const string Menu="Brawl Arcano/Destruction/";
+        static string RepoRoot{
+            get{
+                var data=Application.dataPath; // .../unity/Assets
+                return Path.GetFullPath(Path.Combine(data,"..",".."));
+            }
+        }
+
+        [MenuItem(Menu+"Generate Stone Wall (seed 42)")]
+        public static void GenerateStoneWall()=>RunFactory("stone_wall",42,"Assets/BrawlArcano/Art/Generated/Buildings/wall_stone_42");
+
+        [MenuItem(Menu+"Generate Wood Wall (seed 7)")]
+        public static void GenerateWoodWall()=>RunFactory("wood_wall",7,"Assets/BrawlArcano/Art/Generated/Buildings/wall_wood_07");
+
+        [MenuItem(Menu+"Generate Pillar (seed 11)")]
+        public static void GeneratePillar()=>RunFactory("pillar",11,"Assets/BrawlArcano/Art/Generated/Buildings/pillar_11");
+
+        [MenuItem(Menu+"Bind Selected To DestructibleBuilding")]
+        public static void BindSelected(){
+            foreach(var go in Selection.gameObjects){
+                var adapter=go.GetComponent<ExistingAssetAdapter>()??go.AddComponent<ExistingAssetAdapter>();
+                adapter.Bind();
+                EditorUtility.SetDirty(go);
+            }
+        }
+
+        /// <summary>Programmatic entry for AI/agents — same as menu.</summary>
+        public static int RunFactory(string type,int seed,string unityRelativeStem,float width=4f,float height=2.8f){
+            var root=RepoRoot;
+            var outStem=Path.Combine(root,"unity",unityRelativeStem.Replace('\\','/'));
+            Directory.CreateDirectory(Path.GetDirectoryName(outStem)!);
+            var py=Path.Combine(root,"tools","asset_factory","generate_asset.py");
+            var blender=FindBlender();
+            if(string.IsNullOrEmpty(blender)){
+                UnityEngine.Debug.LogError("Blender not found. Install Blender 4.x or set BRAWL_BLENDER.");
+                return 1;
+            }
+            var args=$"--background --factory-startup --python \"{py}\" -- --type {type} --seed {seed} --width {width} --height {height} --out \"{outStem}\"";
+            var psi=new ProcessStartInfo(blender,args){WorkingDirectory=root,RedirectStandardOutput=true,RedirectStandardError=true,UseShellExecute=false};
+            using var p=Process.Start(psi);
+            var stdout=p.StandardOutput.ReadToEnd();
+            var stderr=p.StandardError.ReadToEnd();
+            p.WaitForExit();
+            UnityEngine.Debug.Log($"[AssetFactory] exit={p.ExitCode}\n{stdout}\n{stderr}");
+            AssetDatabase.Refresh();
+            return p.ExitCode;
+        }
+
+        static string FindBlender(){
+            var env=System.Environment.GetEnvironmentVariable("BRAWL_BLENDER");
+            if(!string.IsNullOrEmpty(env)&&File.Exists(env))return env;
+            foreach(var c in new[]{"blender","/home/ubuntu/.local/bin/blender","/usr/bin/blender"}){
+                try{
+                    var psi=new ProcessStartInfo(c,"--version"){RedirectStandardOutput=true,UseShellExecute=false};
+                    using var p=Process.Start(psi);p.WaitForExit(5000);
+                    if(p.ExitCode==0)return c;
+                }catch{}
+            }
+            return null;
+        }
+    }
+}

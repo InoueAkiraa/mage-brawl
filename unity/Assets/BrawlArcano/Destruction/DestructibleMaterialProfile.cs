@@ -1,0 +1,38 @@
+using UnityEngine;
+
+namespace BrawlArcano.Destruction {
+    /// <summary>Physical + visual profile for destructible materials (ART_BIBLE aligned).</summary>
+    [CreateAssetMenu(menuName="Brawl Arcano/Destruction/Material Profile")]
+    public sealed class DestructibleMaterialProfile : ScriptableObject {
+        public string id="stone";
+        public float density=2200f;
+        public float structuralStrength=1f;
+        public float impactStrength=1f;
+        public float fragility=.35f;
+        public float friction=.6f;
+        public float bounciness=.05f;
+        public float energyAbsorb=.4f;
+        [Range(.05f,1.5f)] public float fractureGrain=.35f;
+        public Color interiorColor=new Color(.43f,.39f,.35f,1f);
+        public float fireMultiplier=1f;
+        public float iceMultiplier=1f;
+        public float windMultiplier=1f;
+        public float gravityMultiplier=1.1f;
+        public float thunderMultiplier=1.15f;
+        public float waterMultiplier=.9f;
+        public float rockMultiplier=1.05f;
+
+        public float ElementScale(string element){
+            switch(element){
+                case "fire": return fireMultiplier;
+                case "ice": return iceMultiplier;
+                case "wind": return windMultiplier;
+                case "gravity": return gravityMultiplier;
+                case "thunder": return thunderMultiplier;
+                case "water": return waterMultiplier;
+                case "rock": return rockMultiplier;
+                default: return 1f;
+            }
+        }
+    }
+}

@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "mode": "blender",
+  "fbx": "unity/Assets/BrawlArcano/Art/Generated/Buildings/wall_wood_07.fbx",
+  "manifest": "unity/Assets/BrawlArcano/Art/Generated/Buildings/wall_wood_07.manifest.json",
+  "chunks": 17,
+  "bonds": 44,
+  "seed": 7,
+  "type": "wood_wall"
+}
