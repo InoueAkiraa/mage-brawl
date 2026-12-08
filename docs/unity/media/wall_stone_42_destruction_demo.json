@@ -1,18 +1,23 @@
 {
   "ok": true,
-  "fbx": "unity/Assets/BrawlArcano/Art/Generated/Buildings/wall_stone_42.fbx",
+  "scenario": "A",
+  "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/wall_stone_42.fbx",
   "broken_chunks": 7,
   "removed_meshes": 7,
-  "before": "docs/unity/media/wall_stone_42_destruction_before.png",
-  "after": "docs/unity/media/wall_stone_42_destruction_after.png",
-  "impact": {
+  "total_chunks": 43,
+  "before": "/agent/repos/mage-brawl/docs/unity/media/wall_stone_42_destruction_before.png",
+  "after": "/agent/repos/mage-brawl/docs/unity/media/wall_stone_42_destruction_after.png",
+  "meta": {
+    "scenario": "A",
     "point": [
-      0.017858139534883685,
-      0.0007069767441860468,
-      1.3565139534883721
+      -0.012249999999999983,
+      -0.00015000000000000083,
+      1.37645
     ],
     "radius": 0.75,
-    "intensity": 36.0
+    "intensity": 36.0,
+    "localized": true
   },
-  "localized": true
+  "localized": true,
+  "collapse": false
 }

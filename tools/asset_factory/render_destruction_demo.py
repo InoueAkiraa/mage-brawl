@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Headless visual proof of localized destruction (no Unity/PhysX).
+"""Headless visual proof of localized destruction / structural collapse (no Unity/PhysX).
 
-Loads a factory FBX + manifest, removes chunks near an impact sphere (same
-criteria as simulate_destruction), and renders before/after previews.
+Loads a factory FBX + manifest, applies the same A/C/D/E graph rules as
+simulate_destruction, and renders before/after previews.
 
-Example:
+Examples:
   blender --background --factory-startup --python tools/asset_factory/render_destruction_demo.py -- \\
-    --fbx unity/Assets/BrawlArcano/Art/Generated/Buildings/wall_stone_42.fbx \\
-    --manifest unity/Assets/BrawlArcano/Art/Generated/Buildings/wall_stone_42.manifest.json \\
-    --out-dir docs/unity/media
+    --fbx unity/Assets/BrawlArcano/Art/Generated/Buildings/wall_stone_42.fbx --scenario A
+
+  blender --background --factory-startup --python tools/asset_factory/render_destruction_demo.py -- \\
+    --fbx unity/Assets/BrawlArcano/Art/Generated/Buildings/pillar_11.fbx --scenario E
 """
 from __future__ import annotations
 import argparse
@@ -18,25 +19,64 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 
 def load_manifest(path: Path) -> dict:
     return json.loads(path.read_text())
 
 
-def impact_broken_ids(plan: dict, point, radius: float, intensity: float) -> set[str]:
-    broken = set()
-    for c in plan.get("chunks") or []:
-        cx, cy, cz = c["center"]
-        dx, dy, dz = cx - point[0], cy - point[1], cz - point[2]
-        dist = math.sqrt(dx * dx + dy * dy + dz * dz)
-        if dist > radius:
-            continue
-        falloff = 1.0 - min(1.0, dist / max(1e-6, radius))
-        need = float(c.get("strength", 1.0)) * 0.55
-        if intensity * falloff >= need * 0.35:
-            broken.add(c["id"])
-    return broken
+def broken_for_scenario(plan: dict, scenario: str, radius: float, intensity: float) -> tuple[set[str], dict]:
+    """Return chunk ids to remove + metadata, mirroring simulate_destruction."""
+    from simulate_destruction import Sim
+
+    chunks = plan.get("chunks") or []
+    meta: dict = {"scenario": scenario}
+    if scenario == "A":
+        xs = [c["center"][0] for c in chunks]
+        ys = [c["center"][1] for c in chunks]
+        zs = [c["center"][2] for c in chunks]
+        point = [(min(xs) + max(xs)) * 0.5, (min(ys) + max(ys)) * 0.5, (min(zs) + max(zs)) * 0.5]
+        sim = Sim(plan)
+        # Direct hits only — cascade collapse is scenario C/E; A must stay a localized hole.
+        broken = set(sim.apply_impact(point, radius=radius, intensity=intensity))
+        if not broken:
+            nearest = min(chunks, key=lambda c: sum((c["center"][i] - point[i]) ** 2 for i in range(3)))
+            point = list(nearest["center"])
+            broken = set(sim.apply_impact(point, radius=radius, intensity=intensity))
+        meta.update({"point": point, "radius": radius, "intensity": intensity, "localized": True})
+        return broken, meta
+
+    sim = Sim(plan)
+    if scenario == "C":
+        foundations = [c["id"] for c in chunks if c.get("role") == "foundation" or c.get("anchored")]
+        for fid in foundations[: max(1, len(foundations) // 2)]:
+            sim.kill(fid)
+        meta["killed_foundations"] = foundations[: max(1, len(foundations) // 2)]
+    elif scenario == "D":
+        foundations = [c for c in chunks if c.get("role") == "foundation" or c.get("anchored")]
+        if len(foundations) < 2:
+            # Fall back to lowest half of chunks by height (Z)
+            ordered = sorted(chunks, key=lambda c: c["center"][2])
+            foundations = ordered[: max(1, len(ordered) // 4)]
+        xs = [c["center"][0] for c in foundations]
+        mid = (min(xs) + max(xs)) * 0.5
+        killed = []
+        for c in foundations:
+            if c["center"][0] <= mid:
+                sim.kill(c["id"])
+                killed.append(c["id"])
+        meta["killed_base"] = killed
+    elif scenario == "E":
+        for fid in list(sim.anchors):
+            sim.kill(fid)
+        meta["killed_anchors"] = list(sim.anchors) if hasattr(sim, "anchors") else []
+    else:
+        raise SystemExit(f"unknown scenario {scenario}")
+
+    broken = {cid for cid, c in sim.chunks.items() if not c["alive"]}
+    meta["collapse"] = True
+    return broken, meta
 
 
 def setup_scene(bpy, fbx: Path):
@@ -109,6 +149,7 @@ def main(argv=None):
     p.add_argument("--size", type=int, default=768)
     p.add_argument("--radius", type=float, default=0.75)
     p.add_argument("--intensity", type=float, default=36.0)
+    p.add_argument("--scenario", choices=["A", "C", "D", "E"], default="A")
     args = p.parse_args(argv)
 
     try:
@@ -122,28 +163,27 @@ def main(argv=None):
         raise SystemExit(f"missing fbx/manifest: {fbx} {man}")
 
     plan = load_manifest(man)
-    # Impact near wall center (Blender Z-up in plan centers: x,y,z with y thickness)
     chunks = plan.get("chunks") or []
     if not chunks:
         raise SystemExit("empty manifest")
-    cx = sum(c["center"][0] for c in chunks) / len(chunks)
-    cy = sum(c["center"][1] for c in chunks) / len(chunks)
-    cz = sum(c["center"][2] for c in chunks) / len(chunks)
-    point = (cx, cy, cz)
-    broken = impact_broken_ids(plan, point, args.radius, args.intensity)
+
+    broken, meta = broken_for_scenario(plan, args.scenario, args.radius, args.intensity)
     if not broken:
-        # Fall back to nearest chunk only
-        nearest = min(chunks, key=lambda c: sum((c["center"][i] - point[i]) ** 2 for i in range(3)))
-        broken = {nearest["id"]}
+        raise SystemExit(f"scenario {args.scenario} removed nothing")
 
     meshes = setup_scene(bpy, fbx)
     frame_camera(bpy, meshes)
     stem = fbx.stem
-    before = args.out_dir / f"{stem}_destruction_before.png"
-    after = args.out_dir / f"{stem}_destruction_after.png"
+    tag = args.scenario.lower()
+    before = args.out_dir / f"{stem}_destruction_{tag}_before.png"
+    after = args.out_dir / f"{stem}_destruction_{tag}_after.png"
+    # Keep legacy names for scenario A
+    if args.scenario == "A":
+        before = args.out_dir / f"{stem}_destruction_before.png"
+        after = args.out_dir / f"{stem}_destruction_after.png"
+
     render(bpy, before, args.size)
 
-    # Delete meshes whose chunk_id is broken (or name match Block_*)
     id_to_name = {c["id"]: c["name"] for c in chunks}
     kill_names = {id_to_name[i] for i in broken if i in id_to_name}
     removed = 0
@@ -156,20 +196,29 @@ def main(argv=None):
             removed += 1
 
     render(bpy, after, args.size)
+    ok = removed > 0 and (
+        (args.scenario == "A" and len(broken) < max(3, len(chunks) // 2))
+        or (args.scenario != "A" and len(broken) >= 1)
+    )
     report = {
-        "ok": True,
+        "ok": ok,
+        "scenario": args.scenario,
         "fbx": str(fbx),
         "broken_chunks": len(broken),
         "removed_meshes": removed,
+        "total_chunks": len(chunks),
         "before": str(before),
         "after": str(after),
-        "impact": {"point": list(point), "radius": args.radius, "intensity": args.intensity},
-        "localized": len(broken) < max(3, len(chunks) // 2),
+        "meta": meta,
+        "localized": args.scenario == "A" and len(broken) < max(3, len(chunks) // 2),
+        "collapse": args.scenario in ("C", "D", "E"),
     }
-    report_path = args.out_dir / f"{stem}_destruction_demo.json"
+    report_path = args.out_dir / f"{stem}_destruction_{tag}_demo.json"
+    if args.scenario == "A":
+        report_path = args.out_dir / f"{stem}_destruction_demo.json"
     report_path.write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report))
-    return 0 if report["localized"] and removed > 0 else 2
+    return 0 if ok else 2
 
 
 if __name__ == "__main__":

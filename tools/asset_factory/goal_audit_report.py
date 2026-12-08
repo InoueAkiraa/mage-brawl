@@ -82,6 +82,9 @@ def gather() -> dict:
         "structure_coverage": file_exists(ROOT / "docs/unity/destruction_structure_coverage.json"),
         "localized_visual_demo": file_exists(ROOT / "docs/unity/media/wall_stone_42_destruction_after.png"),
         "localized_visual_report": file_exists(ROOT / "docs/unity/media/wall_stone_42_destruction_demo.json"),
+        "collapse_pillar_e": file_exists(ROOT / "docs/unity/media/pillar_11_destruction_e_after.png"),
+        "collapse_tower_d": file_exists(ROOT / "docs/unity/media/wizard_tower_99_destruction_d_after.png"),
+        "demos_batch": file_exists(ROOT / "docs/unity/media/destruction_demos_batch.json"),
     }
 
     editor_hooks = {

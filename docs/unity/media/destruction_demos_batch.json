@@ -1,0 +1,179 @@
+{
+  "ok": true,
+  "jobs": 6,
+  "passed": 6,
+  "results": [
+    {
+      "stem": "wall_stone_42",
+      "scenario": "A",
+      "exit": 0,
+      "report": {
+        "ok": true,
+        "scenario": "A",
+        "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/wall_stone_42.fbx",
+        "broken_chunks": 7,
+        "removed_meshes": 7,
+        "total_chunks": 43,
+        "before": "/agent/repos/mage-brawl/docs/unity/media/wall_stone_42_destruction_before.png",
+        "after": "/agent/repos/mage-brawl/docs/unity/media/wall_stone_42_destruction_after.png",
+        "meta": {
+          "scenario": "A",
+          "point": [
+            -0.012249999999999983,
+            -0.00015000000000000083,
+            1.37645
+          ],
+          "radius": 0.75,
+          "intensity": 36.0,
+          "localized": true
+        },
+        "localized": true,
+        "collapse": false
+      },
+      "ok": true
+    },
+    {
+      "stem": "pillar_11",
+      "scenario": "C",
+      "exit": 0,
+      "report": {
+        "ok": true,
+        "scenario": "C",
+        "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/pillar_11.fbx",
+        "broken_chunks": 7,
+        "removed_meshes": 7,
+        "total_chunks": 7,
+        "before": "/agent/repos/mage-brawl/docs/unity/media/pillar_11_destruction_c_before.png",
+        "after": "/agent/repos/mage-brawl/docs/unity/media/pillar_11_destruction_c_after.png",
+        "meta": {
+          "scenario": "C",
+          "killed_foundations": [
+            "pillar_0000000b_0000"
+          ],
+          "collapse": true
+        },
+        "localized": false,
+        "collapse": true
+      },
+      "ok": true
+    },
+    {
+      "stem": "pillar_11",
+      "scenario": "E",
+      "exit": 0,
+      "report": {
+        "ok": true,
+        "scenario": "E",
+        "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/pillar_11.fbx",
+        "broken_chunks": 7,
+        "removed_meshes": 7,
+        "total_chunks": 7,
+        "before": "/agent/repos/mage-brawl/docs/unity/media/pillar_11_destruction_e_before.png",
+        "after": "/agent/repos/mage-brawl/docs/unity/media/pillar_11_destruction_e_after.png",
+        "meta": {
+          "scenario": "E",
+          "killed_anchors": [
+            "pillar_0000000b_0000"
+          ],
+          "collapse": true
+        },
+        "localized": false,
+        "collapse": true
+      },
+      "ok": true
+    },
+    {
+      "stem": "wizard_tower_99",
+      "scenario": "D",
+      "exit": 0,
+      "report": {
+        "ok": true,
+        "scenario": "D",
+        "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/wizard_tower_99.fbx",
+        "broken_chunks": 125,
+        "removed_meshes": 125,
+        "total_chunks": 267,
+        "before": "/agent/repos/mage-brawl/docs/unity/media/wizard_tower_99_destruction_d_before.png",
+        "after": "/agent/repos/mage-brawl/docs/unity/media/wizard_tower_99_destruction_d_after.png",
+        "meta": {
+          "scenario": "D",
+          "killed_base": [
+            "tower_00000063_0003",
+            "tower_00000063_0004",
+            "tower_00000063_0005",
+            "tower_00000063_0006",
+            "tower_00000063_0007",
+            "tower_00000063_0008",
+            "tower_00000063_0088"
+          ],
+          "collapse": true
+        },
+        "localized": false,
+        "collapse": true
+      },
+      "ok": true
+    },
+    {
+      "stem": "wizard_tower_99",
+      "scenario": "E",
+      "exit": 0,
+      "report": {
+        "ok": true,
+        "scenario": "E",
+        "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/wizard_tower_99.fbx",
+        "broken_chunks": 183,
+        "removed_meshes": 183,
+        "total_chunks": 267,
+        "before": "/agent/repos/mage-brawl/docs/unity/media/wizard_tower_99_destruction_e_before.png",
+        "after": "/agent/repos/mage-brawl/docs/unity/media/wizard_tower_99_destruction_e_after.png",
+        "meta": {
+          "scenario": "E",
+          "killed_anchors": [
+            "tower_00000063_0011",
+            "tower_00000063_0004",
+            "tower_00000063_0000",
+            "tower_00000063_0005",
+            "tower_00000063_0088",
+            "tower_00000063_0010",
+            "tower_00000063_0002",
+            "tower_00000063_0003",
+            "tower_00000063_0008",
+            "tower_00000063_0001",
+            "tower_00000063_0007",
+            "tower_00000063_0006",
+            "tower_00000063_0009"
+          ],
+          "collapse": true
+        },
+        "localized": false,
+        "collapse": true
+      },
+      "ok": true
+    },
+    {
+      "stem": "bridge_21",
+      "scenario": "C",
+      "exit": 0,
+      "report": {
+        "ok": true,
+        "scenario": "C",
+        "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/bridge_21.fbx",
+        "broken_chunks": 1,
+        "removed_meshes": 1,
+        "total_chunks": 37,
+        "before": "/agent/repos/mage-brawl/docs/unity/media/bridge_21_destruction_c_before.png",
+        "after": "/agent/repos/mage-brawl/docs/unity/media/bridge_21_destruction_c_after.png",
+        "meta": {
+          "scenario": "C",
+          "killed_foundations": [
+            "bridge_00000015_0000"
+          ],
+          "collapse": true
+        },
+        "localized": false,
+        "collapse": true
+      },
+      "ok": true
+    }
+  ]
+}

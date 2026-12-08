@@ -23,7 +23,8 @@ Pedidos de muro, torre, casa, ponte, ruína, portão, parede cortina, conversão
 5. Cobertura de arenas (headless): `python3 tools/asset_factory/structure_coverage_report.py`
 6. Unity: Building Studio / `DestructiblePrefabBuilder` / Lab; magias só via `DestructionImpact`
 7. Online: `ColyseusSession.JoinAsync` → `OnlineDestructionBootstrap.NotifyJoined`; late join recebe `destruction_sync` (replay de impactos) — sem mudar schema `StructureState`
-8. Evidência visual headless de buraco: `render_destruction_demo.py` → `docs/unity/media/*_destruction_after.png`
+8. Evidência visual headless A/C/D/E: `python3 tools/asset_factory/batch_destruction_demos.py`
+9. Lab Unity: menu **Create / Refresh Laboratory Scene** (ver `unity/Assets/BrawlArcano/Sandbox/README.md`)
 
 ## Regras duras
 - Não substituir `SpellCombat`, URP, Colyseus schema, nem envelopes de colisão de cover HP.

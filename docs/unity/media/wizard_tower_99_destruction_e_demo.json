@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "scenario": "E",
+  "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/wizard_tower_99.fbx",
+  "broken_chunks": 183,
+  "removed_meshes": 183,
+  "total_chunks": 267,
+  "before": "/agent/repos/mage-brawl/docs/unity/media/wizard_tower_99_destruction_e_before.png",
+  "after": "/agent/repos/mage-brawl/docs/unity/media/wizard_tower_99_destruction_e_after.png",
+  "meta": {
+    "scenario": "E",
+    "killed_anchors": [
+      "tower_00000063_0011",
+      "tower_00000063_0004",
+      "tower_00000063_0000",
+      "tower_00000063_0005",
+      "tower_00000063_0088",
+      "tower_00000063_0010",
+      "tower_00000063_0002",
+      "tower_00000063_0003",
+      "tower_00000063_0008",
+      "tower_00000063_0001",
+      "tower_00000063_0007",
+      "tower_00000063_0006",
+      "tower_00000063_0009"
+    ],
+    "collapse": true
+  },
+  "localized": false,
+  "collapse": true
+}

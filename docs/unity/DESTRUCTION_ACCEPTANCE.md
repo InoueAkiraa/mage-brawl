@@ -40,16 +40,14 @@ Gera `docs/unity/destruction_structure_coverage.json` com `total/eligible/bound/
 Auditoria consolidada (headless):
 ```bash
 python3 tools/asset_factory/structure_coverage_report.py
-blender --background --factory-startup --python tools/asset_factory/render_destruction_demo.py -- \
-  --fbx unity/Assets/BrawlArcano/Art/Generated/Buildings/wall_stone_42.fbx \
-  --out-dir docs/unity/media
+python3 tools/asset_factory/batch_destruction_demos.py   # A/C/D/E Blender before/after pack
 python3 tools/asset_factory/goal_audit_report.py
 ```
 Gera:
 - `docs/unity/destruction_structure_coverage.json` (todas as estruturas elegíveis por arena)
-- `docs/unity/media/wall_stone_42_destruction_{before,after}.png` (buraco localizado headless)
-- `docs/unity/destruction_goal_audit.json`
-- `docs/unity/destruction_goal_audit.md`
+- `docs/unity/media/*_destruction_*_{before,after}.png` (buraco A + colapso C/D/E)
+- `docs/unity/media/destruction_demos_batch.json`
+- `docs/unity/destruction_goal_audit.json` / `.md`
 
 ## Blockers on cloud VM
 
