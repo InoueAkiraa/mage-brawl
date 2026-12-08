@@ -123,11 +123,17 @@ def main(argv=None):
 
     if args.scenario in ("A", "all"):
         sim = Sim(plan)
-        # impact center of wall
+        # Impact near the geometric center of the asset (works for walls, floors, roofs).
+        xs = [c["center"][0] for c in plan["chunks"]]
+        ys = [c["center"][1] for c in plan["chunks"]]
         zs = [c["center"][2] for c in plan["chunks"]]
-        point = [0.0, 0.0, (min(zs) + max(zs)) * 0.5]
+        point = [
+            (min(xs) + max(xs)) * 0.5,
+            (min(ys) + max(ys)) * 0.5,
+            (min(zs) + max(zs)) * 0.5,
+        ]
         before = sim.alive_count()
-        broken = sim.apply_impact(point, radius=0.7, intensity=40)
+        broken = sim.apply_impact(point, radius=0.85, intensity=40)
         after = sim.alive_count()
         results["A"] = {
             "broken": len(broken),
