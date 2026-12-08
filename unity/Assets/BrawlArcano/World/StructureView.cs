@@ -28,11 +28,18 @@ namespace BrawlArcano.World {
         void Set(Transform t,bool active){if(t)t.gameObject.SetActive(active);}
         public void RefreshPresentation()=>PresentStage();
         void PresentStage(){
-            if(!HasStages){visual.gameObject.SetActive(IsAlive);collision.enabled=IsAlive;return;}
+            // When Destruction Engine owns Block_* colliders, keep the monolithic envelope off so localized holes stay playable.
+            var destructible=GetComponent<BrawlArcano.Destruction.DestructibleBuilding>();
+            bool chunkCollision=destructible&&destructible.UsesChunkGameplayCollision;
+            if(!HasStages){
+                visual.gameObject.SetActive(IsAlive);
+                if(collision)collision.enabled=IsAlive&&!chunkCollision;
+                return;
+            }
             visual.gameObject.SetActive(true);Set(top,DamageStage==0);Set(instrument,DamageStage==0);
             Set(middle,DamageStage<=1);Set(lower,DamageStage<=2);Set(ruin,true);
-            collision.enabled=IsAlive;
-            if(!IsAlive)return;
+            if(collision)collision.enabled=IsAlive&&!chunkCollision;
+            if(!IsAlive||chunkCollision)return;
             // Keep the collision envelope aligned to the remaining geometry; never leave invisible roof cover.
             float h=spec.h;
             if(DamageStage>0){

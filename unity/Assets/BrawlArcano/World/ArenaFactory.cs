@@ -181,7 +181,7 @@ namespace BrawlArcano.World {
                 if(t.name=="Celestial instrument")st.instrument=t;
             }
             // All non-fixed constructions (incl. temporary ice walls) join Destruction Engine at spawn.
-            // Envelope collider on StructureView stays authoritative for cover HP.
+            // Bind adopts Block_* colliders for local playable holes; StructureView keeps HP authority.
             if(!spec.@fixed)
                 BrawlArcano.Destruction.StructureDestructibleBootstrap.TryBind(st);
             return st;

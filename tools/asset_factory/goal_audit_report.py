@@ -124,6 +124,12 @@ def gather() -> dict:
         "structure_audit": file_exists(
             ROOT / "unity/Assets/BrawlArcano/Destruction/StructureDestructionAudit.cs"
         ),
+        "laboratory_scene": file_exists(
+            ROOT / "unity/Assets/BrawlArcano/Sandbox/DestructionLaboratory.unity"
+        ),
+        "laboratory_scene_writer": file_exists(
+            ROOT / "tools/unity_pipeline/write_destruction_lab_scene.py"
+        ),
     }
 
     physx = {

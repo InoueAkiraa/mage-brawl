@@ -34,6 +34,7 @@ namespace BrawlArcano.Destruction {
         int seed;
         bool[] overloaded;
         readonly List<string> brokenIds=new List<string>(32);
+        Collider adoptedEnvelope;
 
         public string AssetId=>assetId;
         public int Seed=>seed;
@@ -42,6 +43,8 @@ namespace BrawlArcano.Destruction {
         public FragmentPoseRegistry Poses=>poses;
         public DestructibleMaterialProfile MaterialProfile{get=>materialProfile;set=>materialProfile=value;}
         public bool[] AliveFlags=>alive;
+        /// <summary>True when the StructureView envelope was disabled so chunk colliders own playable holes.</summary>
+        public bool UsesChunkGameplayCollision=>adoptedEnvelope!=null&&!adoptedEnvelope.enabled;
 
         public void SetFractureBackend(IFractureBackend backend)=>fracture=backend??NullFractureBackend.Instance;
         public void SetNetSink(IDestructionNetSink sink)=>netSink=sink??LocalDestructionNetSink.Instance;
@@ -119,6 +122,7 @@ namespace BrawlArcano.Destruction {
             hash=new ChunkSpatialHash(.4f);hash.Rebuild(centers,n);aliveStructural=n;
             poses.Capture(transform,chunks);
             RecomputeSupport();
+            TryAdoptStructureEnvelope();
         }
 
         /// <summary>Bind nested chunk transforms named like factory FBX (Block_*/Chunk_*). Builds graph from sibling contact.</summary>
@@ -181,6 +185,22 @@ namespace BrawlArcano.Destruction {
             aliveStructural=n;
             poses.Capture(transform,chunks);
             RecomputeSupport();
+            TryAdoptStructureEnvelope();
+        }
+
+        /// <summary>
+        /// Disable the monolithic StructureView envelope so Block_* colliders define cover.
+        /// Detached chunks leave true playable holes. HP authority and ClosestPoint still use the envelope ref.
+        /// Server envelopes remain for Colyseus authority until chunk collision is server-side.
+        /// </summary>
+        public bool TryAdoptStructureEnvelope(){
+            if(chunkTransforms==null||chunkTransforms.Length<4)return false;
+            var st=GetComponent<BrawlArcano.World.StructureView>()??GetComponentInParent<BrawlArcano.World.StructureView>();
+            if(!st||!st.collision)return false;
+            if(adoptedEnvelope==st.collision&&!st.collision.enabled)return true;
+            adoptedEnvelope=st.collision;
+            st.collision.enabled=false;
+            return true;
         }
 
         /// <summary>Magical reconstruction hook — restores still-existing chunk transforms and rebinds support.</summary>
@@ -203,6 +223,7 @@ namespace BrawlArcano.Destruction {
             hash.Rebuild(centers,chunkTransforms.Length);
             aliveStructural=AliveChunkCount;
             RecomputeSupport();
+            TryAdoptStructureEnvelope();
             return n;
         }
 

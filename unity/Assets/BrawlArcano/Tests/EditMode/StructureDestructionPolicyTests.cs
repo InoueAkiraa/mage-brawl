@@ -82,4 +82,30 @@ public sealed class StructureDestructionPolicyTests {
         Assert.That(bound.AliveChunkCount,Is.GreaterThanOrEqualTo(4));
         Object.DestroyImmediate(ice.gameObject);
     }
+
+    [Test] public void Bootstrap_AdoptsEnvelopeSoChunkCollidersOwnHoles(){
+        var wall=Make("wall");
+        var envelope=wall.gameObject.AddComponent<BoxCollider>();
+        envelope.center=Vector3.up;envelope.size=new Vector3(3f,2.5f,.6f);
+        wall.collision=envelope;
+        var visual=new GameObject("Visual");
+        visual.transform.SetParent(wall.transform,false);
+        wall.visual=visual.transform;
+        var box=GameObject.CreatePrimitive(PrimitiveType.Cube);
+        box.transform.SetParent(visual.transform,false);
+        box.transform.localScale=new Vector3(3f,2.2f,.5f);
+        wall.Initialize();
+        var bound=StructureDestructibleBootstrap.TryBind(wall);
+        Assert.That(bound,Is.Not.Null);
+        Assert.That(bound.AliveChunkCount,Is.GreaterThanOrEqualTo(4));
+        Assert.That(bound.UsesChunkGameplayCollision,Is.True);
+        Assert.That(envelope.enabled,Is.False,"monolithic envelope must yield to Block_* colliders");
+        int before=bound.AliveChunkCount;
+        Assert.That(bound.ApplyImpact(DestructionImpact.FromSpell(wall.transform.position+Vector3.up,Vector3.back,wall.transform.position,40f,.7f,"rock")),Is.True);
+        Assert.That(bound.AliveChunkCount,Is.LessThan(before));
+        Assert.That(envelope.enabled,Is.False);
+        wall.ApplyHp(wall.Hp*.5f,0f,Color.white,Vector3.forward,"rock",wall.transform.position+Vector3.up);
+        Assert.That(envelope.enabled,Is.False,"PresentStage must not revive envelope while chunks own collision");
+        Object.DestroyImmediate(wall.gameObject);
+    }
 }

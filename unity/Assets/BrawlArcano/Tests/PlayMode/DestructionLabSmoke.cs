@@ -208,6 +208,46 @@ public sealed class DestructionLabSmoke {
         yield return null;
     }
 
+    [UnityTest] public IEnumerator TestH_ImpactHoleOpensThroughChunkColliders(){
+        // StructureView envelope would block playable holes unless adopted away.
+        var root=new GameObject("CoverWall");
+        var st=root.AddComponent<BrawlArcano.World.StructureView>();
+        st.spec=new BrawlArcano.Core.StructureSpec{id="lab_wall",kind="wall",h=3,hp=100};
+        var envelope=root.AddComponent<BoxCollider>();
+        envelope.center=new Vector3(0,1.5f,0);envelope.size=new Vector3(5f,3f,.6f);
+        st.collision=envelope;
+        var building=root.AddComponent<DestructibleBuilding>();
+        building.MaterialProfile=DestructibleMaterialCatalog.Get("stone");
+        var chunks=new Transform[15];
+        int n=0;
+        for(int row=0;row<3;row++)
+        for(int col=0;col<5;col++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_Damage_{n:000}";
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(col-2f,row+.5f,0);
+            g.transform.localScale=new Vector3(.9f,.9f,.5f);
+            chunks[n++]=g.transform;
+        }
+        building.BindChunks(chunks);
+        Assert.That(building.UsesChunkGameplayCollision,Is.True);
+        Assert.That(envelope.enabled,Is.False);
+        var center=chunks[7].position; // middle cell
+        Assert.That(building.ApplyImpact(DestructionImpact.FromSpell(center,Vector3.back,center+Vector3.back,55f,.65f,"rock")),Is.True);
+        yield return new WaitForFixedUpdate();
+        yield return new WaitForFixedUpdate();
+        // Ray through former center should not hit a static child Block_* (debris may fly elsewhere).
+        var origin=center+Vector3.back*2f;
+        bool hitStaticChunk=false;
+        if(Physics.Raycast(origin,Vector3.forward,out var hit,4f)){
+            var t=hit.collider.transform;
+            hitStaticChunk=t&&t.parent==root.transform&&t.name.StartsWith("Block_");
+        }
+        Assert.That(hitStaticChunk,Is.False,"impact must open a playable collider hole through the wall");
+        Object.Destroy(root);
+        yield return null;
+    }
+
     [UnityTest] public IEnumerator TestK_ClusterSecondaryFractureComponentAttaches(){
         var building=GridWall(out var root,5,3);
         // Hit hard enough to release a multi-chunk unsupported cluster

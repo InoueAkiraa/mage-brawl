@@ -1,6 +1,6 @@
 # Destruction Goal Audit (Headless Evidence)
 
-- Generated at (UTC): `2026-12-08T22:45:18.572453+00:00`
+- Generated at (UTC): `2026-12-08T22:49:32.088900+00:00`
 - Overall headless OK: **True**
 
 ## Tests
@@ -54,6 +54,8 @@
 - `✅` `editor_hooks.building_studio`
 - `✅` `editor_hooks.coverage_report_builder`
 - `✅` `editor_hooks.structure_audit`
+- `✅` `editor_hooks.laboratory_scene`
+- `✅` `editor_hooks.laboratory_scene_writer`
 
 ## Import metas (factory Buildings)
 - FBX metas: **17/17** (`✅`)

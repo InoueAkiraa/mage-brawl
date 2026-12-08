@@ -5,7 +5,8 @@ namespace BrawlArcano.Destruction {
     /// <summary>
     /// Makes every non-fixed StructureView participate in the Destruction Engine.
     /// Prefers authored Block_* ashlar; otherwise builds RuntimeMeshChunker cells.
-    /// Does not replace StructureView HP authority or arena collision envelopes.
+    /// HP stays on StructureView; after bind, chunk colliders own local gameplay holes
+    /// (monolithic envelope disabled via DestructibleBuilding.TryAdoptStructureEnvelope).
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class StructureDestructibleBootstrap : MonoBehaviour {

@@ -7,7 +7,7 @@ PhysX is **not** deterministic across machines. Do not sync every debris Rigidbo
 | Concern | Owner |
 |---|---|
 | Structure HP / stage | Server `StructureState` (existing) |
-| Which chunks broke (gameplay holes) | Server event → clients apply `DestructibleBuilding` |
+| Which chunks broke (gameplay holes) | Server `brokenChunkIds` → clients `ApplyBrokenChunkIds`; local chunk colliders (envelope adopted off) |
 | Cosmetic dust / tiny shards | Local only |
 | Large dynamic clusters pose | Occasional correction snapshots (future) |
 
