@@ -6,7 +6,7 @@ namespace BrawlArcano.Destruction {
     /// <summary>
     /// Builds Block_* children when an authored ashlar hierarchy is missing.
     /// With StructureSpec: same envelope as server destructionChunks.ts so brokenChunkIds line up.
-    /// Prefers KitLayouts (Block_DamageLower_*), then Plans (Block_Damage_###), then grid.
+    /// Order: DamageKits → Factory Buildings FBX → KitLayouts → Plans → grid.
     /// Trees keep canopy renderers; only trunk is chunked.
     /// </summary>
     public static class RuntimeMeshChunker {

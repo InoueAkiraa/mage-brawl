@@ -9,10 +9,14 @@ namespace BrawlArcano.Destruction {
     /// <summary>
     /// Applies online struct_hit/struct_break/destruction_sync payloads. Call HandleMessage from the session host
     /// (avoids Runtime↔Networking asmdef cycles). Also spawns/despawns temporary ice cover from wall_placed/wall_break.
+    /// Live icewalls for late joiners come from schema seed + wall_placed; sync never revives dead walls from ox-only events.
     /// </summary>
     public sealed class DestructionNetBridge : MonoBehaviour {
         DestructionStateLog log;
         readonly Dictionary<string,StructureView> onlineIce=new Dictionary<string,StructureView>();
+        /// <summary>Hole events that arrived before the wall was seeded/spawned (sync races seed).</summary>
+        readonly Dictionary<string,List<IReadOnlyDictionary<string,object>>> pendingIceHoles=
+            new Dictionary<string,List<IReadOnlyDictionary<string,object>>>();
 
         void Awake(){
             log=GetComponent<DestructionStateLog>()??gameObject.AddComponent<DestructionStateLog>();
@@ -29,16 +33,19 @@ namespace BrawlArcano.Destruction {
                 return;
             }
             if(type=="wall_break"){
-                // Apply final ashlar holes if present, then despawn the temporary cover.
+                // Apply final ashlar holes if present, then despawn the temporary cover (TTL or shatter).
                 ApplyOne(payload);
                 DespawnOnlineIceWall(payload);
                 return;
             }
             if(type!="struct_hit"&&type!="struct_break")return;
             // Only temporary ice cover uses wall ids (w*); never spawn/despawn permanent arena structures here.
-            if(IsTempWallId(ReadS(payload,"id"))){
-                if(type=="struct_hit")EnsureOnlineIceWall(payload); // late packet if wall_placed was missed
-                ApplyOne(payload);
+            string wallId=ReadS(payload,"id");
+            if(IsTempWallId(wallId)){
+                if(type=="struct_hit"&&HasExplicitWallPose(payload))
+                    EnsureOnlineIceWall(payload); // missed wall_placed but pose is authoritative
+                if(HasIceCover(wallId))ApplyOne(payload);
+                else if(type=="struct_hit")QueuePendingIceHole(payload);
                 if(type=="struct_break")DespawnOnlineIceWall(payload);
                 return;
             }
@@ -47,22 +54,41 @@ namespace BrawlArcano.Destruction {
 
         static bool IsTempWallId(string id)=>!string.IsNullOrEmpty(id)&&id.StartsWith("w");
 
-        /// <summary>Spawn temporary ice cover from wall_placed / late-join schema / sync events.</summary>
+        /// <summary>True when payload carries wall placement fields (not merely blast ox/oy/oz).</summary>
+        public static bool HasExplicitWallPose(IReadOnlyDictionary<string,object> payload){
+            if(payload==null)return false;
+            return payload.ContainsKey("x")||payload.ContainsKey("w")||payload.ContainsKey("h");
+        }
+
+        bool HasIceCover(string id){
+            if(string.IsNullOrEmpty(id))return false;
+            if(onlineIce.TryGetValue(id,out var v)&&v)return true;
+            return FindStructure(id)!=null;
+        }
+
+        /// <summary>Spawn temporary ice cover from wall_placed / late-join schema / pose-rich hits.</summary>
         public void EnsureOnlineIceWall(IReadOnlyDictionary<string,object> payload){
             string id=ReadS(payload,"id");
             if(string.IsNullOrEmpty(id))return;
-            if(onlineIce.TryGetValue(id,out var existing)&&existing)return;
-            if(FindStructure(id))return; // already present (local caster / prior spawn)
+            if(onlineIce.TryGetValue(id,out var existing)&&existing){
+                FlushPendingIceHoles(id);
+                return;
+            }
+            if(FindStructure(id)){
+                FlushPendingIceHoles(id);
+                return;
+            }
+            // Refuse ox-only sync/hit — that recreates dead walls at the blast point with default size.
+            if(!HasExplicitWallPose(payload)){
+                QueuePendingIceHole(payload);
+                return;
+            }
             var art=ResolveArt();
             var arena=Object.FindFirstObjectByType<ArenaRuntime>();
             if(!art||!arena)return;
-            // Prefer explicit x/y/z; destruction_sync may only carry ox/oy/oz from the blast.
-            float x=ReadF(payload,"x",ReadF(payload,"ox"));
-            float y=ReadF(payload,"y",ReadF(payload,"oy"));
-            float z=ReadF(payload,"z",ReadF(payload,"oz"));
+            float x=ReadF(payload,"x"),y=ReadF(payload,"y"),z=ReadF(payload,"z");
             float ry=ReadF(payload,"ry"),w=ReadF(payload,"w",3.2f),d=ReadF(payload,"d",.55f),h=ReadF(payload,"h",2.4f);
             float hp=ReadF(payload,"hp",80f);
-            // Minimal wall_placed / struct_hit may omit size — keep a playable default envelope.
             if(w<.1f)w=3.2f;if(d<.05f)d=.55f;if(h<.1f)h=2.4f;
             var spec=new StructureSpec{
                 id=id,kind="icewall",shape="box",
@@ -72,11 +98,29 @@ namespace BrawlArcano.Destruction {
             view.Initialize();
             arena.Cover.Add(view);
             onlineIce[id]=view;
+            FlushPendingIceHoles(id);
+        }
+
+        void QueuePendingIceHole(IReadOnlyDictionary<string,object> payload){
+            string id=ReadS(payload,"id");
+            if(!IsTempWallId(id))return;
+            if(!pendingIceHoles.TryGetValue(id,out var list)){
+                list=new List<IReadOnlyDictionary<string,object>>();
+                pendingIceHoles[id]=list;
+            }
+            list.Add(payload);
+        }
+
+        void FlushPendingIceHoles(string id){
+            if(!pendingIceHoles.TryGetValue(id,out var list))return;
+            pendingIceHoles.Remove(id);
+            foreach(var p in list)ApplyOne(p);
         }
 
         void DespawnOnlineIceWall(IReadOnlyDictionary<string,object> payload){
             string id=ReadS(payload,"id");
             if(!IsTempWallId(id))return;
+            pendingIceHoles.Remove(id);
             StructureView view=null;
             if(onlineIce.TryGetValue(id,out var tracked))view=tracked;
             if(!view){
@@ -125,8 +169,14 @@ namespace BrawlArcano.Destruction {
                         dict=wrap;
                     }
                     if(dict==null)continue;
-                    // Late joiners never saw wall_placed — ensure temp ice cover before hole apply.
-                    if(IsTempWallId(ReadS(dict,"id")))EnsureOnlineIceWall(dict);
+                    string id=ReadS(dict,"id");
+                    if(IsTempWallId(id)){
+                        // Never spawn ghosts from historical ox-only events. Live walls are
+                        // seeded from state.walls; pending holes flush after Ensure/seed.
+                        if(HasIceCover(id)){if(ApplyOne(dict))n++;}
+                        else QueuePendingIceHole(dict);
+                        continue;
+                    }
                     if(ApplyOne(dict))n++;
                 }
             }

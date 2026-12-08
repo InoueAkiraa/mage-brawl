@@ -153,19 +153,28 @@ public sealed class DestructionAcceptanceTests {
         Object.DestroyImmediate(debris);
     }
 
-    [Test] public void DestructionSyncEnsuresTempIceWallBeforeHoleApply(){
+    [Test] public void DestructionSyncDoesNotSpawnGhostFromOxOnlyEvent(){
         var host=new GameObject("net_bridge_host");
         var bridge=host.AddComponent<DestructionNetBridge>();
-        var events=new System.Collections.Generic.List<object>{
-            new System.Collections.Generic.Dictionary<string,object>{
-                {"id","w99"},{"x",1f},{"y",0f},{"z",2f},{"w",3.2f},{"d",.55f},{"h",2.4f},{"hp",80f},
-                {"brokenChunkIds",new[]{"Block_Damage_000"}},{"ox",1f},{"oy",1f},{"oz",2f}
-            }
+        var oxOnly=new System.Collections.Generic.Dictionary<string,object>{
+            {"id","w99"},{"ox",9f},{"oy",1f},{"oz",9f},
+            {"brokenChunkIds",new[]{"Block_Damage_000"}}
         };
-        var payload=new System.Collections.Generic.Dictionary<string,object>{{"events",events}};
-        // Without ArtCatalog/ArenaRuntime Ensure is a no-op; still must not throw and ApplySync must iterate.
+        var payload=new System.Collections.Generic.Dictionary<string,object>{
+            {"events",new System.Collections.Generic.List<object>{oxOnly}}
+        };
+        Assert.That(DestructionNetBridge.HasExplicitWallPose(oxOnly),Is.False);
         Assert.DoesNotThrow(()=>bridge.HandleMessage("destruction_sync",payload));
+        // No StructureView should appear from ox-only sync (ghost prevention).
+        Assert.That(Object.FindObjectsByType<BrawlArcano.World.StructureView>(FindObjectsSortMode.None).Length,Is.EqualTo(0));
         Object.DestroyImmediate(host);
+    }
+
+    [Test] public void ExplicitWallPoseDetectedFromPlacementFields(){
+        var pose=new System.Collections.Generic.Dictionary<string,object>{{"id","w1"},{"x",1f},{"w",3.2f}};
+        var blast=new System.Collections.Generic.Dictionary<string,object>{{"id","w1"},{"ox",1f},{"oy",0f},{"oz",2f}};
+        Assert.That(DestructionNetBridge.HasExplicitWallPose(pose),Is.True);
+        Assert.That(DestructionNetBridge.HasExplicitWallPose(blast),Is.False);
     }
 
     [Test] public void TestLoadApproxBreaksAbsurdTinySupport(){

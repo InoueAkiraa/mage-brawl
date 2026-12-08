@@ -56,7 +56,7 @@ Late join (live):
 
 ## Local sink
 
-Until the room wires `destruction`, `LocalDestructionNetSink` records events for lab/tests.
+`LocalDestructionNetSink` records lab/test events. Online cover uses `wall_placed` / `wall_break` / `struct_hit` / `destruction_sync` via `DestructionNetBridge` (live icewalls also seeded from `BrawlState.walls` on join).
 
 ## Non-goals for this phase
 

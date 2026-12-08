@@ -21,7 +21,7 @@ class StructureCoverageTests(unittest.TestCase):
 
     def test_report_covers_arenas(self):
         report = build_report()
-        self.assertEqual(report["schema"], "destruction.structure_coverage.v1")
+        self.assertEqual(report["schema"], "destruction.structure_coverage.v5")
         self.assertGreaterEqual(report["summary"]["arenas"], 5)
         self.assertGreater(report["summary"]["eligible"], 0)
         self.assertTrue(report["summary"]["all_eligible_expected_destructible"])

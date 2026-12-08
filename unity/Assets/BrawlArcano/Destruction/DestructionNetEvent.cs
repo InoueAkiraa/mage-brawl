@@ -25,7 +25,7 @@ namespace BrawlArcano.Destruction {
         void Publish(in DestructionNetEvent evt);
     }
 
-    /// <summary>Local sink used until Colyseus schema gains destruction events.</summary>
+    /// <summary>Local lab sink; online uses DestructionNetBridge + room struct_hit/destruction_sync.</summary>
     public sealed class LocalDestructionNetSink : IDestructionNetSink {
         public static readonly LocalDestructionNetSink Instance=new LocalDestructionNetSink();
         public event Action<DestructionNetEvent> Published;

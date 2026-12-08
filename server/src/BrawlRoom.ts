@@ -815,6 +815,8 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     const radius=Math.max(0.35,Math.min(1.8,applied*0.035+0.35));
     const hit=predictBrokenChunks(sd,hx,hy,hz,radius,intensity);
     this.rememberBrokenChunks(id,hit.ids);
+    // Include wall pose so clients that missed wall_placed can spawn at the real envelope (not blast ox).
+    const pose={x:w.x,y:w.y,z:w.z,ry:w.ry,w:w.w,d:w.d,h:w.h,hp:w.hp};
     const destruction={
       ox:hx,oy:hy,oz:hz,dx,dz,
       intensity,
@@ -823,14 +825,15 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       element:e??kind,
       brokenChunkIds:hit.ids,
       brokenCenters:hit.centers,
+      ...pose,
     };
     this.recordDestructionEvent({id,kind:e??kind,...destruction});
     if(w.hp<=0){
       this.state.walls.delete(id);
       this.brokenChunks.delete(id);
-      this.broadcast("wall_break",{id,x:w.x,y:w.y,z:w.z,ry:w.ry,...destruction});
+      this.broadcast("wall_break",{id,...pose,...destruction});
       // Clients that already bound DestructibleBuilding on the temporary wall apply ashlar holes then despawn.
-      this.broadcast("struct_break",{id,kind:e??kind,x:w.x,y:w.y,z:w.z,...destruction});
+      this.broadcast("struct_break",{id,kind:e??kind,...pose,...destruction});
       return;
     }
     this.broadcast("struct_hit",{id,amount:Math.round(applied),kind:e??kind,...destruction});
@@ -845,6 +848,11 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     for(const [id,w] of this.state.walls){
       w.ttl-=dt;
       if(w.ttl<=0){
+        // Mirror shatter despawn so online clients drop ghost ice cover (SpellCombat only tracks local walls).
+        this.broadcast("wall_break",{
+          id,x:w.x,y:w.y,z:w.z,ry:w.ry,w:w.w,d:w.d,h:w.h,hp:0,
+          reason:"ttl",
+        });
         this.state.walls.delete(id);
         this.brokenChunks.delete(id);
       }
