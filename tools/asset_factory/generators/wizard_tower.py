@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "art_pipeline"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from art_style.load_profile import load as load_profile
 
-GENERATOR_VERSION = 1
+GENERATOR_VERSION = 2
 SCHEMA = "destruction.manifest.v1"
 
 
@@ -81,7 +81,7 @@ def plan_tower(
                 am = a0 + math.pi / segments
                 r = outer_radius - wall_thickness * 0.5 + rng.uniform(-0.01, 0.01)
                 cx, cy = math.cos(am) * r, math.sin(am) * r
-                chord = 2 * outer_radius * math.sin(math.pi / segments)
+                chord = 2 * (outer_radius - wall_thickness * 0.35) * math.sin(math.pi / segments)
                 role = "structural_wall" if i % 3 != 1 else "infill_wall"
                 add(
                     {
@@ -90,16 +90,17 @@ def plan_tower(
                         "material": "CitadelAshlar" if row % 2 == 0 else "CitadelTrim",
                         "level": 3,
                         "center": [round(cx, 4), round(cy, 4), round(z, 4)],
+                        # Tangential width, radial thickness, course height — Mesh.block angle orients.
                         "size": [
-                            round(chord * 0.9 - gap, 4),
-                            round(wall_thickness + rng.uniform(-0.02, 0.02), 4),
+                            round(max(0.28, chord * 0.98 - gap), 4),
+                            round(wall_thickness + rng.uniform(-0.015, 0.03), 4),
                             round(pitch - gap, 4),
                         ],
                         "bevel": bevel,
                         "strength": 1.05 if role == "structural_wall" else 0.7,
                         "density": 2200.0,
                         "anchored": False,
-                        "yaw": am,
+                        "yaw": am + math.pi / 2,
                         "floor": fl,
                     }
                 )
@@ -238,13 +239,13 @@ def build_blender(plan: dict, out_fbx: Path, out_manifest: Path):
     module.parent = root
     for ch in plan["chunks"]:
         m = Mesh(ch["name"])
-        m.block(tuple(ch["center"]), tuple(ch["size"]), ch["material"], ch.get("bevel", 0.03))
+        angle = float(ch["yaw"]) if "yaw" in ch else 0.0
+        m.block(tuple(ch["center"]), tuple(ch["size"]), ch["material"], ch.get("bevel", 0.03), angle=angle)
         ob = m.obj(mats)
         ob.parent = module
-        if "yaw" in ch:
-            ob.rotation_euler[2] = float(ch["yaw"])
         ob["chunk_id"] = ch["id"]
         ob["role"] = ch["role"]
+        ob["floor"] = ch.get("floor", -1)
     out_fbx = Path(out_fbx)
     out_fbx.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.export_scene.fbx(
