@@ -35,6 +35,16 @@ namespace BrawlArcano.Destruction {
             if(!host)host=building.gameObject.AddComponent<IceBrittleZone>();
             host.Configure(building,point,radius,brittleExtra,duration);
         }
+
+        /// <summary>Fire softens flammable profiles (wood/ceramic) near the impact before further hits.</summary>
+        public static void ApplyFireWeaken(this DestructibleBuilding building,Vector3 point,float radius,float weaken=.35f,float duration=8f){
+            if(!building)return;
+            var profile=building.MaterialProfile;
+            if(profile&&profile.fireMultiplier<1.05f&&profile.id!="wood"&&profile.id!="ceramic")return;
+            var host=building.gameObject.GetComponent<IceBrittleZone>();
+            if(!host)host=building.gameObject.AddComponent<IceBrittleZone>();
+            host.Configure(building,point,radius,weaken,duration);
+        }
     }
 
     [DisallowMultipleComponent]

@@ -93,6 +93,16 @@ Depois no Unity: **Build Prefabs From Generated FBX** ou `DestructiblePrefabBuil
 - Late join: `DestructionStateLog` + `ApplyBrokenChunkIds`
 - Wind cut: `ApplyDirectionalCut` (+ OpenFracture opcional)
 
+## Contrato para agentes de IA
+
+1. Ler `citadel_profile.json` + este doc (não reinventar paleta).
+2. Mapear pedido NL → `--type` + params (`floors`, `seed`, `width`…).
+3. Rodar `generate_asset.py` (ou `batch_generate.py`); checar `report.json` / `ok`.
+4. Import Unity: `DestructiblePrefabBuilder` / Studio **Generate**.
+5. Validar: `simulate_destruction.py` (A/C/E) + `test_acceptance_am.py`.
+6. Magias novas: só emitir `DestructionImpact` / helpers (`TryTelekinesisRip`, `ApplyIceBrittle`, `ApplyFireWeaken`, `ApplyDirectionalCut`).
+7. Online: `OnlineDestructionBootstrap.BindSession(session)` após join.
+
 ## Dependências
 
 Ver `docs/DESTRUCTION_DEPENDENCIES.md`. Blender só no pipeline de produção — nunca no cliente.
