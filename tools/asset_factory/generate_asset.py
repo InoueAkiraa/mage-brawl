@@ -32,6 +32,7 @@ def main(argv=None):
             "bridge",
             "glass_panel",
             "medieval_house",
+            "curtain_wall",
         ],
     )
     p.add_argument("--seed", type=int, default=42)
@@ -120,6 +121,16 @@ def main(argv=None):
             depth=max(3.5, house_w * 0.84),
             wall_h=house_h,
             thickness=args.thickness if args.thickness != 0.55 else 0.5,
+            profile=profile,
+        )
+    elif args.type == "curtain_wall":
+        from generators.curtain_wall import plan_wall, build_blender
+
+        plan = plan_wall(
+            seed=args.seed,
+            length=max(6.0, args.width * 2.5),
+            height=max(3.5, args.height * 1.4),
+            thickness=max(0.7, args.thickness),
             profile=profile,
         )
     else:
