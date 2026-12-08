@@ -33,3 +33,6 @@ tools/triposr/output/
 tools/triposr/*.log
 
 tools/asset_factory/**/__pycache__/
+unity/Assets/BrawlArcano/Art/Generated/Buildings/factory_cache.json
+unity/Assets/BrawlArcano/Art/Generated/Buildings/batch_report.json
+Temp/
