@@ -384,6 +384,10 @@ namespace BrawlArcano.Destruction {
             for(int c=0;c<comps.Count;c++){
                 var comp=comps[c];
                 if(comp.Count==0)continue;
+                // Skip purely decorative components — they only fall when directly hit.
+                bool anyStructural=false;
+                for(int k=0;k<comp.Count;k++)if(graph.Nodes[comp[k]].structural){anyStructural=true;break;}
+                if(!anyStructural)continue;
                 if(comp.Count==1){
                     int i=comp[0];
                     if(alive[i]&&!dynamic[i])DetachChunk(i,impact);

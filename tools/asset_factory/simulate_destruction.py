@@ -89,6 +89,9 @@ class Sim:
     def _release_unsupported(self):
         supp = self.supported()
         for cid, c in self.chunks.items():
+            # Decorative / non-structural chunks stay until directly hit (tiles, ornaments).
+            if not c.get("structural", True):
+                continue
             if c["alive"] and cid not in supp:
                 c["alive"] = False
 

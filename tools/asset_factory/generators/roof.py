@@ -68,8 +68,18 @@ def plan_roof(
                     bonds.append({"a": a, "b": side_ids[ix + 1][iz], "strength": 0.4, "area": 0.04})
                 if iz + 1 < nz:
                     bonds.append({"a": a, "b": side_ids[ix][iz + 1], "strength": 0.45, "area": 0.05})
+    ridge_anchors = []
     for ix in range(min(len(ids_grid[0]), len(ids_grid[1]))):
         bonds.append({"a": ids_grid[0][ix][0], "b": ids_grid[1][ix][0], "strength": 0.55, "area": 0.06})
+        # Ridge tiles rest on imaginary wall plate (anchor) so indirect hits don't drop the whole roof.
+        for side_ids in ids_grid:
+            tid = side_ids[ix][0]
+            for c in chunks:
+                if c["id"] == tid:
+                    c["anchored"] = True
+                    c["role"] = "roof_ridge"
+                    ridge_anchors.append(tid)
+                    break
 
     params = {"seed": seed, "width": width, "depth": depth, "pitch": pitch, "tile": tile}
     return {
@@ -82,7 +92,7 @@ def plan_roof(
         "input_hash": hashlib.sha256(repr(sorted(params.items())).encode()).hexdigest()[:16],
         "chunks": chunks,
         "bonds": bonds,
-        "anchors": [],
+        "anchors": ridge_anchors,
         "materials": ["CitadelAshlar", "BrokenInterior"],
     }
 
