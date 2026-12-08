@@ -48,8 +48,11 @@ def unity_path():
     version=(UNITY/"ProjectSettings/ProjectVersion.txt").read_text().splitlines()[0].split(": ")[1]
     candidates=[shutil.which("Unity"),
         f"/opt/unity/editors/{version}/Editor/Unity",f"/opt/Unity/Hub/Editor/{version}/Editor/Unity",
-        f"/Applications/Unity/Hub/Editor/{version}/Unity.app/Contents/MacOS/Unity",
+        # Linux Hub installs often place the binary next to Data/ (no nested Editor/).
+        f"/opt/Unity/Hub/Editor/{version}/Unity",
         str(Path.home()/f"Unity/Hub/Editor/{version}/Editor/Unity"),
+        str(Path.home()/f"Unity/Hub/Editor/{version}/Unity"),
+        f"/Applications/Unity/Hub/Editor/{version}/Unity.app/Contents/MacOS/Unity",
         str(Path(os.environ.get("ProgramFiles","C:/Program Files"))/f"Unity/Hub/Editor/{version}/Editor/Unity.exe")]
     return next((p for p in candidates if p and Path(p).is_file()),None)
 def blender_path():

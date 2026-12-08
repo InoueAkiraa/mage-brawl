@@ -57,15 +57,25 @@ Unity EditMode/PlayMode PhysX: **no Editor license entitlement** on this agent. 
 
 Não versionar `.ulf`/tokens (estão no `.gitignore`). Personal só se a conta for elegível ([termos](https://unity.com/products/unity-personal)).
 
-1. **Hub (recomendado no Windows/desktop):** Unity Hub → Sign in → Preferences/Licenses → Activate License → Unity Personal.
-2. **Manual nesta VM Linux (sem Hub logado):**
+1. **Hub (recomendado no desktop):** Unity Hub → Sign in → Preferences / Licenses → Activate License → **Unity Personal**.
+2. **Manual nesta VM Linux (sem Hub logado)** — helper do repo:
+   ```sh
+   # 1) Gerar / renovar o pedido de ativação (.alf)
+   python3 tools/unity_pipeline/unity_personal_license.py alf
+   # Artefato: /opt/cursor/artifacts/Unity_v6000.3.30f1.alf
+
+   # 2) No navegador (sua máquina): https://license.unity3d.com/manual
+   #    Login Unity ID → upload do .alf → baixe o .ulf
+
+   # 3) Coloque o .ulf na VM e aplique
+   python3 tools/unity_pipeline/unity_personal_license.py apply --ulf /caminho/Unity_v6.ulf
+   python3 tools/unity_pipeline/unity_personal_license.py status
+   ```
+   Equivalente manual:
    ```sh
    EDITOR=~/Unity/Hub/Editor/6000.3.30f1/Unity
    "$EDITOR" -batchmode -nographics -quit -createManualActivationFile -logfile /tmp/unity-alf.log
-   # Gera Unity_v*.alf; ative em https://license.unity3d.com/manual (login Unity ID)
-   # Baixe o .ulf e:
    "$EDITOR" -batchmode -nographics -quit -manualLicenseFile /caminho/Unity_v6.ulf -logfile /tmp/unity-ulf.log
    ```
-   ALF desta VM (gerado sob demanda): `/opt/cursor/artifacts/Unity_v6000.3.30f1.alf` — envie em https://license.unity3d.com/manual e devolva o `.ulf` para o agente aplicar.
-3. Confirme: `"$EDITOR" -batchmode -nographics -quit -logfile /tmp/unity-lic.log` sem `No valid Unity Editor license found`.
-4. Depois: PlayMode `DestructionLabSmoke` (A–M) + Lab tecla **T** → escreve `docs/unity/destruction_test_m_physx.json`.
+3. Confirme: `python3 tools/unity_pipeline/unity_personal_license.py status` → `LICENSE OK`.
+4. Gate PhysX A–M: `python3 tools/unity_pipeline/destruction_physx_gate.py` → `docs/unity/destruction_test_m_physx.json` (+ Lab tecla **T** no Editor).
