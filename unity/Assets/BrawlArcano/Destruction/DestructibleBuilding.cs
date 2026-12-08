@@ -79,11 +79,12 @@ namespace BrawlArcano.Destruction {
                     structural=mc.structural;
                     float vol=mc.size!=null&&mc.size.Length>=3?Mathf.Max(.01f,mc.size[0]*mc.size[1]*mc.size[2]):EstimateVolume(t);
                     mass=Mathf.Max(.08f,vol*(dens/2200f)*1.2f);
-                    graph.AddNode(mc.id??t.name,centers[i],strength,mass,structural,anchored);
+                    int level=mc.level>0?mc.level:3;
+                    graph.AddNode(mc.id??t.name,centers[i],strength,mass,structural,anchored,level);
                 }else{
                     mass=Mathf.Max(.08f,EstimateVolume(t)*(dens/2200f)*1.2f);
                     anchored=t.position.y-transform.position.y<.35f;
-                    graph.AddNode(t.name,centers[i],strength,mass,structural,anchored);
+                    graph.AddNode(t.name,centers[i],strength,mass,structural,anchored,3);
                 }
             }
             if(manifest.bonds!=null){
@@ -214,9 +215,13 @@ namespace BrawlArcano.Destruction {
             for(int q=0;q<query.Count;q++){
                 int i=query[q];
                 if(!alive[i])continue;
+                // Hierarchy: L4 cosmetic / L3 shards break first; L1 modules need more energy; L0 intact shell is never a node.
+                int level=graph.Nodes[i].level;
+                if(level<=0)continue;
                 float dist=Vector3.Distance(centers[i],impact.point);
                 float falloff=1f-Mathf.Clamp01(dist/Mathf.Max(.01f,radius));
-                float need=graph.Nodes[i].strength*(.55f+frag*.2f);
+                float levelBias=level>=4?.55f:level>=3?.75f:level==2?1f:1.45f;
+                float need=graph.Nodes[i].strength*(.55f+frag*.2f)*levelBias;
                 float hit=energy*falloff;
                 if(hit<need*.35f){
                     // weaken nearby bonds only
@@ -225,6 +230,10 @@ namespace BrawlArcano.Destruction {
                 }
                 toDetach.Add(i);
             }
+            // Prefer detaching finer levels first so a hit opens a hole without liberating whole modules.
+            toDetach.Sort((a,b)=>graph.Nodes[b].level.CompareTo(graph.Nodes[a].level));
+            int maxBreak=Mathf.Max(1,Mathf.CeilToInt(3f+energy*.08f));
+            if(toDetach.Count>maxBreak)toDetach.RemoveRange(maxBreak,toDetach.Count-maxBreak);
             for(int t=0;t<toDetach.Count;t++){
                 int idx=toDetach[t];
                 brokenIds.Add(graph.Nodes[idx].id);

@@ -134,6 +134,16 @@ public sealed class DestructionAcceptanceTests {
         Object.DestroyImmediate(root);
     }
 
+    [Test] public void HierarchyPrefersFinerLevels(){
+        var g=new StructuralGraph();
+        g.AddNode("mod",new Vector3(0,1,0),1f,5f,true,true,1);
+        g.AddNode("shard",new Vector3(.1f,1,0),1f,1f,true,false,3);
+        Assert.That(g.Nodes[0].level,Is.EqualTo(1));
+        Assert.That(g.Nodes[1].level,Is.EqualTo(3));
+        // Finer shards need less relative energy bias in engine; graph stores levels for ApplyImpact.
+        Assert.That(g.Nodes[1].level,Is.GreaterThan(g.Nodes[0].level));
+    }
+
     [Test] public void LateJoinSnapshotRoundTrip(){
         var host=new GameObject("log");
         var log=host.AddComponent<DestructionStateLog>();

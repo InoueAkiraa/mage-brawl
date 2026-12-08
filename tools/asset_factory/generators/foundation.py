@@ -26,6 +26,7 @@ def plan_foundation(
         c["anchored"] = True
         c["role"] = "foundation"
         c["structural"] = True
+        c["level"] = 1
         c["strength"] = max(1.2, float(c.get("strength", 1.0)) * 1.35)
     return plan
 

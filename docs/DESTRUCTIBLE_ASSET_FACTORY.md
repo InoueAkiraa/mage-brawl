@@ -22,6 +22,8 @@ blender --background --factory-startup --python tools/asset_factory/generate_ass
 
 Tipos atuais: `stone_wall`, `wood_wall`, `pillar`, `wizard_tower`, `bridge`, `glass_panel`, `medieval_house`, `curtain_wall`, `ruins`, `gate`, `stairs`, `door`, `window`, `foundation`, `beam`, `roof`, `floor`. Mesma seed + params + `generator_version` ⇒ mesmo `input_hash` e geometria.
 
+Lab: tecla **T** roda `DestructionLaboratory.RunAcceptanceSuite` (A/B/C/G/L best-effort sobre props nomeadas).
+
 Arena: `StructureDestructibleBootstrap` torna **toda** `StructureView` não-`fixed` destrutível (Block_* autorados ou `RuntimeMeshChunker`).
 
 ```bash
@@ -92,6 +94,26 @@ Depois no Unity: **Build Prefabs From Generated FBX** ou `DestructiblePrefabBuil
 - Lab: menu **Create / Refresh Laboratory Scene** (F/click impacto, E elemento, R reconstruir)
 - Late join: `DestructionStateLog` + `ApplyBrokenChunkIds`
 - Wind cut: `ApplyDirectionalCut` (+ OpenFracture opcional)
+
+## Fragmentação (bake)
+
+```bash
+# Perfis por material + fallback procedural (Cell Fracture quando a extensão existir)
+python3 - <<'PY'
+from fracturing.cell_fracture import fracture_plan_chunk, profile_for
+print(profile_for("wood"))
+print(len(fracture_plan_chunk({"id":"c","center":[0,1,0],"size":[1,1,.5],"level":2,"material":"stone"}, seed=1)))
+PY
+```
+
+```bash
+# Preview visual headless
+blender --background --factory-startup --python tools/asset_factory/render_preview.py -- \
+  --fbx unity/Assets/BrawlArcano/Art/Generated/Buildings/wall_stone_42.fbx \
+  --out unity/Assets/BrawlArcano/Art/Generated/Buildings/wall_stone_42_preview.png
+```
+
+Hierarquia de chunks: `level` 1 módulo → 2 grandes → 3 físicos → 4 cosméticos. A engine prioriza romper níveis finos no impacto.
 
 ## Contrato para agentes de IA
 

@@ -47,6 +47,7 @@ def plan_floor(
                     "material": "CitadelAshlar",
                     "structural": True,
                     "anchored": edge,
+                    "level": 2,
                     "strength": 1.05 if edge else 0.9,
                     "density": 2200,
                     "bevel": float(profile.get("bevel_m", 0.035)) * 0.6,

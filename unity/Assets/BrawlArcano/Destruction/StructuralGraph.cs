@@ -10,6 +10,8 @@ namespace BrawlArcano.Destruction {
             public bool structural=true;
             public bool anchored;
             public bool alive=true;
+            /// <summary>0 intact shell, 1 module, 2 large fragment, 3 physical shard, 4 cosmetic.</summary>
+            public int level=3;
             public float strength=1f;
             public float mass=1f;
             public Vector3 center;
@@ -31,9 +33,9 @@ namespace BrawlArcano.Destruction {
         public IReadOnlyList<Bond> Bonds=>bonds;
         public int AliveCount{get{int n=0;for(int i=0;i<nodes.Count;i++)if(nodes[i].alive)n++;return n;}}
 
-        public int AddNode(string id,Vector3 center,float strength,float mass,bool structural,bool anchored){
+        public int AddNode(string id,Vector3 center,float strength,float mass,bool structural,bool anchored,int level=3){
             int i=nodes.Count;
-            var n=new Node{id=id,index=i,center=center,strength=strength,mass=mass,structural=structural,anchored=anchored};
+            var n=new Node{id=id,index=i,center=center,strength=strength,mass=mass,structural=structural,anchored=anchored,level=Mathf.Clamp(level,0,4)};
             nodes.Add(n);byId[id]=i;return i;
         }
 

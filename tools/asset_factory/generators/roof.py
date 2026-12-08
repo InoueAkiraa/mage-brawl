@@ -50,6 +50,7 @@ def plan_roof(
                         "material": "CitadelAshlar",
                         "structural": False,
                         "anchored": False,
+                        "level": 4,
                         "strength": 0.35,
                         "density": 1800,
                         "bevel": 0.012,

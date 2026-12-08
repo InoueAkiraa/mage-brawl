@@ -37,6 +37,7 @@ def plan_beam(
                 "material": "Wood",
                 "structural": True,
                 "anchored": i == 0,
+                "level": 2,
                 "strength": 0.85 if i in (0, segments - 1) else 0.7,
                 "density": 700,
                 "bevel": 0.02,
