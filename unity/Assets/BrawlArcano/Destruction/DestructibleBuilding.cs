@@ -448,6 +448,8 @@ namespace BrawlArcano.Destruction {
             Vector3 push=(com-impact.point).normalized*impact.impulse*.4f+Vector3.up*.5f;
             rb.AddForce(push,ForceMode.Impulse);
             if(!go.GetComponent<DebrisImpactRelay>())go.AddComponent<DebrisImpactRelay>();
+            if(indices.Count>=2&&!go.GetComponent<ClusterSecondaryFracture>())
+                go.AddComponent<ClusterSecondaryFracture>();
             TrackBody(rb);
         }
 

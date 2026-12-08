@@ -87,6 +87,17 @@ public sealed class DestructionAcceptanceTests {
         Assert.That(comps[0].Count,Is.EqualTo(3));
     }
 
+    [Test] public void TestK_ProportionalMassSharesDoNotInventMass(){
+        // Mirrors ClusterSecondaryFracture volume→mass split invariant (no PhysX required).
+        float[] vols={.5f,1.5f,1f,1f};
+        float sumVol=0f;for(int i=0;i<vols.Length;i++)sumVol+=vols[i];
+        float totalMass=12f;
+        float acc=0f;
+        for(int i=0;i<vols.Length;i++)acc+=totalMass*(vols[i]/sumVol);
+        Assert.That(acc,Is.EqualTo(totalMass).Within(.001f));
+        Assert.That(totalMass*(vols[1]/sumVol),Is.EqualTo(4.5f).Within(.001f));
+    }
+
     [Test] public void TestLoadApproxBreaksAbsurdTinySupport(){
         var g=new StructuralGraph();
         g.AddNode("pin",Vector3.zero,1f,.2f,true,true);

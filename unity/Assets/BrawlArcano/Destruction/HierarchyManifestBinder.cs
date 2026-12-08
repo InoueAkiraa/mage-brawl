@@ -43,12 +43,6 @@ namespace BrawlArcano.Destruction {
                 host=go.transform;
             }
 
-            var shells=new HashSet<string>();
-            for(int i=0;i<man.chunks.Count;i++){
-                var mc=man.chunks[i];
-                if(mc.expanded||mc.shell)shells.Add(mc.id??mc.name);
-            }
-
             var chunkById=new Dictionary<string,DestructibleManifest.ManifestChunk>(man.chunks.Count);
             for(int i=0;i<man.chunks.Count;i++){
                 var c=man.chunks[i];

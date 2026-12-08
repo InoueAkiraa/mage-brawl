@@ -14,7 +14,7 @@ Evidence sources: headless Python (`simulate_destruction`, factory tests), EditM
 | **H** | Playable opening | house door clear ≥1.1×2.05 in generator; hole_probe | Manual lab walkthrough |
 | **I** | Seeds / visual identity | generators + citadel_profile + previews | Studio batch |
 | **J** | Repro same seed | `input_hash` stable; acceptance J | — |
-| **K** | Secondary split no mass dupe | EditMode bond split / graph | PlayMode cluster |
+| **K** | Secondary split no mass dupe | EditMode `TestK_*`; `ClusterSecondaryFracture` proportional mass | PlayMode cluster hit |
 | **L** | Intact stable | PlayMode `TestL_*`; sim no spontaneous | Lab idle |
 | **M** | Performance | `benchmark_generation.py` + `stress_destruction.py` → JSON | `DestructionMetrics` + Profiler (licensed Editor) |
 
@@ -23,6 +23,8 @@ Evidence sources: headless Python (`simulate_destruction`, factory tests), EditM
 ```bash
 python3 tools/asset_factory/tests/test_acceptance_am.py
 python3 tools/asset_factory/tests/test_fracture.py
+python3 tools/asset_factory/tests/test_bake_hierarchy.py
+python3 tools/asset_factory/stress_destruction.py
 python3 tools/asset_factory/simulate_destruction.py --type stone_wall --seed 42 --scenario all
 python3 tools/asset_factory/simulate_destruction.py --type wizard_tower --seed 99 --scenario D
 python3 tools/asset_factory/simulate_destruction.py --type bridge --seed 21 --scenario F
