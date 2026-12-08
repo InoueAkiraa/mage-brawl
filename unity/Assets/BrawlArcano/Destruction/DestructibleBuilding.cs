@@ -499,12 +499,32 @@ namespace BrawlArcano.Destruction {
                 t.SetParent(go.transform,true);
                 dynamic[i]=true;
             }
-            Vector3 push=(com-impact.point).normalized*impact.impulse*.4f+Vector3.up*.5f;
+            // Blast push + gravity-biased tip: torque from COM offset vs remaining supports (tombamento).
+            Vector3 push=(com-impact.point);if(push.sqrMagnitude<.0001f)push=impact.direction;
+            push=push.normalized*impact.impulse*.4f+Vector3.up*.5f+Vector3.down*Mathf.Clamp(mass*.15f,1f,8f);
             rb.AddForce(push,ForceMode.Impulse);
+            Vector3 support=SupportFootprint();
+            Vector3 lever=com-support;lever.y=0f;
+            if(lever.sqrMagnitude>.0025f){
+                Vector3 axis=Vector3.Cross(Vector3.up,lever.normalized);
+                float tip=mass*lever.magnitude*Mathf.Clamp(impact.impulse*.15f,.8f,6f);
+                rb.AddTorque(axis*tip,ForceMode.Impulse);
+            }
             if(!go.GetComponent<DebrisImpactRelay>())go.AddComponent<DebrisImpactRelay>();
             if(indices.Count>=2&&!go.GetComponent<ClusterSecondaryFracture>())
                 go.AddComponent<ClusterSecondaryFracture>();
             TrackBody(rb);
+        }
+
+        Vector3 SupportFootprint(){
+            Vector3 s=Vector3.zero;int n=0;
+            if(supported!=null&&centers!=null){
+                for(int i=0;i<centers.Length;i++){
+                    if(i>=supported.Length||!supported[i]||alive==null||i>=alive.Length||!alive[i]||(dynamic!=null&&i<dynamic.Length&&dynamic[i]))continue;
+                    s+=centers[i];n++;
+                }
+            }
+            return n>0?s/n:transform.position;
         }
 
         PhysicsMaterial cachedPhysMat;

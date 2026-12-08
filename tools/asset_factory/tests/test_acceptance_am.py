@@ -202,6 +202,35 @@ def test_h_playable_openings():
     assert opening >= 1.6
 
 
+def test_d_e_rigid_collapse_proxy():
+    """Gravity+tip kinematics after support loss (headless PhysX proxy, not a license substitute)."""
+    import json
+    import subprocess
+    from pathlib import Path
+
+    py = Path(__file__).resolve().parents[1] / "simulate_rigid_collapse.py"
+    out = Path(__file__).resolve().parents[3] / "docs/unity/destruction_rigid_collapse.json"
+    subprocess.check_call(
+        [
+            sys.executable,
+            str(py),
+            "--type",
+            "wizard_tower",
+            "--seed",
+            "99",
+            "--scenario",
+            "both",
+            "--out",
+            str(out),
+        ],
+    )
+    data = json.loads(out.read_text(encoding="utf-8"))
+    assert data["ok"], data
+    assert data["results"]["D"]["ok"], data["results"]["D"]
+    assert data["results"]["E"]["ok"], data["results"]["E"]
+    assert data["results"]["D"]["unsupported_clusters"] >= 1
+
+
 def main():
     test_a_localized_plan_has_discrete_chunks()
     test_a_c_e_simulator()
@@ -209,6 +238,7 @@ def main():
     test_c_e_support_roles()
     test_d_tower_asymmetric_base()
     test_d_e_f_simulator_collapse()
+    test_d_e_rigid_collapse_proxy()
     test_f_chain_assets_adjacent_scale()
     test_g_materials_distinct()
     test_h_playable_openings()

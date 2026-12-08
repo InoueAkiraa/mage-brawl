@@ -120,9 +120,17 @@ public sealed class DestructionLabSmoke {
         building.ApplyImpact(DestructionImpact.FromSpell(leftBase.position,Vector3.up,leftBase.position,90f,.55f,"rock"));
         yield return new WaitForFixedUpdate();
         yield return new WaitForFixedUpdate();
+        yield return new WaitForFixedUpdate();
         Assert.That(building.AliveChunkCount,Is.LessThan(before));
         // Not a total vaporize — some footprint remains or debris exists
         Assert.That(building.AliveChunkCount+Object.FindObjectsByType<Rigidbody>(FindObjectsSortMode.None).Length,Is.GreaterThan(2));
+        // PhysX tombamento: at least one dynamic body should carry angular or linear motion.
+        bool moving=false;
+        foreach(var rb in Object.FindObjectsByType<Rigidbody>(FindObjectsSortMode.None)){
+            if(!rb||rb.isKinematic)continue;
+            if(rb.angularVelocity.sqrMagnitude>.01f||rb.linearVelocity.sqrMagnitude>.01f){moving=true;break;}
+        }
+        Assert.That(moving,Is.True,"asymmetric base loss should tip/fall under PhysX");
         Object.Destroy(root);
         yield return null;
     }

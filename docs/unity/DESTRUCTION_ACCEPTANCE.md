@@ -7,7 +7,7 @@ Evidence sources: headless Python (`simulate_destruction`, factory tests), EditM
 | **A** | Localized hole at impact | `simulate_destruction … --scenario A` → `localized`+`hole_probe` | PlayMode `TestA_*`; Lab fire at WallStone |
 | **B** | Successive hits accumulate | Lab suite B / PlayMode `TestB_*` | Same |
 | **C** | Support removal drops upper | sim C (wall/pillar/tower/bridge/house) | PlayMode `TestC_*` |
-| **D** | Asymmetric base → tombamento | sim `--scenario D` on `wizard_tower`/`pillar` | Lab tower progressive base hits |
+| **D** | Asymmetric base → tombamento | sim D + `simulate_rigid_collapse.py` (COM drop/tip) | PlayMode `TestD_*` (PhysX tip motion) |
 | **E** | Full foundation loss → collapse | sim E (`structural_after≈0`) | Lab |
 | **F** | Chain / secondary | sim F on `bridge` (one pier); `DebrisImpactRelay` | Lab tower→house |
 | **G** | Materials differ | factory acceptance + PlayMode `TestG_*` | Lab WallWood vs Glass |

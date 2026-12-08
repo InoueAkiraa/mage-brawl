@@ -45,6 +45,20 @@ def gather() -> dict:
         run(["python3", "tools/asset_factory/tests/test_structure_fidelity.py"]),
         run(["python3", "tools/asset_factory/stress_destruction.py"]),
         run(["python3", "tools/asset_factory/structure_coverage_report.py"]),
+        run(
+            [
+                "python3",
+                "tools/asset_factory/simulate_rigid_collapse.py",
+                "--type",
+                "wizard_tower",
+                "--seed",
+                "99",
+                "--scenario",
+                "both",
+                "--out",
+                "docs/unity/destruction_rigid_collapse.json",
+            ]
+        ),
         run(["python3", "tools/unity_pipeline/write_factory_import_meta.py", "--check"]),
     ]
     all_test_ok = all(t["ok"] for t in tests)
@@ -103,6 +117,7 @@ def gather() -> dict:
         "plan_column_json": file_exists(
             ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/Plans/column.json"
         ),
+        "rigid_collapse_proxy": file_exists(ROOT / "docs/unity/destruction_rigid_collapse.json"),
     }
     # Count factory FBX metas (import readiness)
     fbx_metas = list(GEN.glob("*.fbx.meta"))

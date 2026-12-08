@@ -63,10 +63,11 @@ class Sim:
             self._release_unsupported()
         return broken
 
-    def kill(self, cid):
+    def kill(self, cid, release=True):
         if cid in self.chunks:
             self.chunks[cid]["alive"] = False
-        self._release_unsupported()
+        if release:
+            self._release_unsupported()
 
     def _neighbors(self, cid):
         for b in self.bonds:
