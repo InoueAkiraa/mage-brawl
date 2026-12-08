@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Headless visual proof of localized destruction / structural collapse (no Unity/PhysX).
 
-Loads a factory FBX + manifest, applies the same A/C/D/E graph rules as
-simulate_destruction, and renders before/after previews.
+Loads a factory FBX + manifest, applies the same A–H graph rules as
+simulate_destruction (plus material-contrast G / doorway H), and renders before/after.
 
 Examples:
   blender --background --factory-startup --python tools/asset_factory/render_destruction_demo.py -- \\
     --fbx unity/Assets/BrawlArcano/Art/Generated/Buildings/wall_stone_42.fbx --scenario A
 
   blender --background --factory-startup --python tools/asset_factory/render_destruction_demo.py -- \\
-    --fbx unity/Assets/BrawlArcano/Art/Generated/Buildings/pillar_11.fbx --scenario E
+    --fbx unity/Assets/BrawlArcano/Art/Generated/Buildings/bridge_21.fbx --scenario F
 """
 from __future__ import annotations
 import argparse
@@ -71,6 +71,47 @@ def broken_for_scenario(plan: dict, scenario: str, radius: float, intensity: flo
         meta.update({"point": p2, "radius": r, "hit1": len(b1), "hit2": len(b2), "successive": True})
         return broken, meta
 
+    if scenario == "G":
+        # Material contrast probe: mid-face impact (wood vs glass compared across FBX stems).
+        xs = [c["center"][0] for c in chunks]
+        ys = [c["center"][1] for c in chunks]
+        zs = [c["center"][2] for c in chunks]
+        point = [(min(xs) + max(xs)) * 0.5, (min(ys) + max(ys)) * 0.5, (min(zs) + max(zs)) * 0.5]
+        sim = Sim(plan)
+        broken = set(sim.apply_impact(point, radius=max(0.55, radius * 0.85), intensity=22))
+        if not broken:
+            nearest = min(chunks, key=lambda c: sum((c["center"][i] - point[i]) ** 2 for i in range(3)))
+            point = list(nearest["center"])
+            broken = set(sim.apply_impact(point, radius=0.7, intensity=22))
+        meta.update({"point": point, "radius": 0.7, "intensity": 22, "material_contrast": True})
+        return broken, meta
+
+    if scenario == "H":
+        # Doorway / passage: clear a frontal mid-band cavity (house / gate).
+        xs = [c["center"][0] for c in chunks]
+        ys = [c["center"][1] for c in chunks]
+        zs = [c["center"][2] for c in chunks]
+        mid_x = (min(xs) + max(xs)) * 0.5
+        mid_y = (min(ys) + max(ys)) * 0.5
+        span_x = max(0.35, (max(xs) - min(xs)) * 0.18)
+        span_z = max(0.4, (max(zs) - min(zs)) * 0.45)
+        z_lo = min(zs) + (max(zs) - min(zs)) * 0.08
+        door = []
+        for c in chunks:
+            cx, cy, cz = c["center"]
+            if abs(cx - mid_x) <= span_x and abs(cy - mid_y) <= span_x * 1.4 and z_lo <= cz <= z_lo + span_z:
+                door.append(c["id"])
+        if len(door) < 2:
+            # Fallback: lowest front row nearest mid_x.
+            ordered = sorted(chunks, key=lambda c: (c["center"][2], abs(c["center"][0] - mid_x)))
+            door = [c["id"] for c in ordered[: max(3, len(ordered) // 8)]]
+        sim = Sim(plan)
+        for cid in door:
+            sim.kill(cid)
+        broken = {cid for cid, c in sim.chunks.items() if not c["alive"]}
+        meta.update({"door_ids": door, "doorway": True})
+        return broken, meta
+
     sim = Sim(plan)
     if scenario == "C":
         foundations = [c["id"] for c in chunks if c.get("role") == "foundation" or c.get("anchored")]
@@ -95,6 +136,20 @@ def broken_for_scenario(plan: dict, scenario: str, radius: float, intensity: flo
         for fid in list(sim.anchors):
             sim.kill(fid)
         meta["killed_anchors"] = list(sim.anchors) if hasattr(sim, "anchors") else []
+    elif scenario == "F":
+        # Bridge / cantilever: kill one side of piers/foundations (unsupported span).
+        piers = [c for c in chunks if c.get("role") in ("foundation", "pier", "pillar") or c.get("anchored")]
+        if len(piers) < 2:
+            ordered = sorted(chunks, key=lambda c: c["center"][2])
+            piers = ordered[: max(1, len(ordered) // 3)]
+        xs = [c["center"][0] for c in piers]
+        mid = (min(xs) + max(xs)) * 0.5
+        killed = []
+        for c in piers:
+            if c["center"][0] <= mid:
+                sim.kill(c["id"])
+                killed.append(c["id"])
+        meta["killed_piers"] = killed
     else:
         raise SystemExit(f"unknown scenario {scenario}")
 
@@ -173,7 +228,7 @@ def main(argv=None):
     p.add_argument("--size", type=int, default=768)
     p.add_argument("--radius", type=float, default=0.75)
     p.add_argument("--intensity", type=float, default=36.0)
-    p.add_argument("--scenario", choices=["A", "B", "C", "D", "E"], default="A")
+    p.add_argument("--scenario", choices=["A", "B", "C", "D", "E", "F", "G", "H"], default="A")
     args = p.parse_args(argv)
 
     try:
@@ -234,8 +289,10 @@ def main(argv=None):
         "before": str(before),
         "after": str(after),
         "meta": meta,
-        "localized": args.scenario == "A" and len(broken) < max(3, len(chunks) // 2),
-        "collapse": args.scenario in ("C", "D", "E"),
+        "localized": args.scenario in ("A", "G", "H") and len(broken) < max(3, len(chunks) // 2),
+        "collapse": args.scenario in ("C", "D", "E", "F"),
+        "proxy": True,
+        "note": "Headless Blender mesh-removal demo — not PhysX PlayMode proof",
     }
     report_path = args.out_dir / f"{stem}_destruction_{tag}_demo.json"
     if args.scenario == "A":

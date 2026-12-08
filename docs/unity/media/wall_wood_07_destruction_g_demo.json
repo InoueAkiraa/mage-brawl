@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "scenario": "G",
+  "fbx": "unity/Assets/BrawlArcano/Art/Generated/Buildings/wall_wood_07.fbx",
+  "broken_chunks": 5,
+  "removed_meshes": 5,
+  "total_chunks": 17,
+  "before": "docs/unity/media/wall_wood_07_destruction_g_before.png",
+  "after": "docs/unity/media/wall_wood_07_destruction_g_after.png",
+  "meta": {
+    "scenario": "G",
+    "point": [
+      0.02180000000000004,
+      0.0,
+      1.39
+    ],
+    "radius": 0.7,
+    "intensity": 22,
+    "material_contrast": true
+  },
+  "localized": true,
+  "collapse": false,
+  "proxy": true,
+  "note": "Headless Blender mesh-removal demo \u2014 not PhysX PlayMode proof"
+}

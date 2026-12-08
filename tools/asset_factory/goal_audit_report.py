@@ -164,6 +164,14 @@ def gather() -> dict:
         "kit_layout_wall": file_exists(
             ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/wall.json"
         ),
+        "demo_bridge_f": file_exists(ROOT / "docs/unity/media/bridge_21_destruction_f_after.png")
+        or file_exists(ROOT / "docs/unity/media/bridge_21_F_after.png"),
+        "demo_wood_g": file_exists(ROOT / "docs/unity/media/wall_wood_07_destruction_g_after.png"),
+        "demo_glass_g": file_exists(ROOT / "docs/unity/media/glass_03_destruction_g_after.png"),
+        "demo_house_h": file_exists(ROOT / "docs/unity/media/house_55_destruction_h_after.png"),
+        "spell_router": file_exists(
+            ROOT / "unity/Assets/BrawlArcano/Destruction/DestructionSpellRouter.cs"
+        ),
     }
     # Count factory FBX metas (import readiness)
     fbx_metas = list(GEN.glob("*.fbx.meta"))

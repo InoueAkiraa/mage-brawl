@@ -318,23 +318,34 @@ def build_report() -> dict:
         + fidelity.get("factory_kit_layout_runtime", 0)
         + fidelity["factory_plan_runtime"]
     )
+    factory_fbx = sorted({p.stem for p in FACTORY.glob("*.fbx")}) if FACTORY.is_dir() else []
+    resources_factory = ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/Factory"
+    resources_synced = (
+        sorted({p.stem for p in resources_factory.glob("*.fbx")}) if resources_factory.is_dir() else []
+    )
+    listed_unused = 0
+    for a in arenas:
+        for st in a.get("eligible_structures") or []:
+            prefs = st.get("factory_prefabs_available") or []
+            if prefs and st.get("fidelity") != "factory_prefab_available":
+                listed_unused += 1
     return {
-        "schema": "destruction.structure_coverage.v4",
+        "schema": "destruction.structure_coverage.v5",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
-        "source": "data/arenas/*.json + ArenaFactory + KitLayouts/Plans",
+        "source": "data/arenas/*.json + ArenaFactory + KitLayouts/Plans + Resources/Factory",
         "policy": {
             "bind_temporary": True,
             "bind_trees": True,
             "bind_crystals": True,
             "exclude_kinds": [],
             "skip_fixed": True,
-            "notes": "Mirrors StructureDestructionPolicy defaults; runtime bind verified in Unity when licensed.",
+            "notes": "Mirrors StructureDestructionPolicy defaults; temporary icewall cover is runtime-only (not in arena JSON). Runtime bind verified in Unity when licensed.",
         },
         "fidelity_legend": {
             "authored_damage_blocks": "True localized ashlar holes via Damage*/Block_* FBX",
             "factory_kit_layout_runtime": "DamageKits FBX Block_* (preferred) or KitLayouts JSON, stage names, scaled into bounds",
             "factory_plan_runtime": "Factory AABB plan scaled into bounds (Resources) — localized holes without ArtCatalog rebuild",
-            "factory_prefab_available": "Factory asset ready; not yet used at runtime",
+            "factory_prefab_available": "Factory asset ready; not yet used as art key (rare when kits exist)",
             "runtime_mesh_chunker_fallback": "Grid proxy cells (trees/statues)",
         },
         "summary": {
@@ -348,6 +359,13 @@ def build_report() -> dict:
             "true_ashlar_eligible_ratio": (fidelity["authored_damage_blocks"] / eligible) if eligible else 0.0,
             "localized_plan_or_ashlar_ratio": (ashlarish / eligible) if eligible else 0.0,
             "chunker_fallback_ratio": (fidelity["runtime_mesh_chunker_fallback"] / eligible) if eligible else 0.0,
+            "factory_buildings_generated": len(factory_fbx),
+            "factory_resources_synced": len(resources_synced),
+            "factory_assets_listed_unused": listed_unused,
+            "note_factory_prefab_available_zero": (
+                "With KitLayouts present, classifier prefers kit_layout over factory_prefab_available; "
+                "Citadel/biome heroes stay — factory FBX under factory_prefabs_available is unused as art key by design."
+            ),
         },
         "arenas": arenas,
     }

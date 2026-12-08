@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "jobs": 9,
-  "passed": 9,
+  "jobs": 14,
+  "passed": 14,
   "results": [
     {
       "stem": "wall_stone_42",
@@ -262,6 +262,180 @@
         "collapse": false
       },
       "ok": true
+    },
+    {
+      "stem": "bridge_21",
+      "scenario": "F",
+      "exit": 0,
+      "report": {
+        "ok": true,
+        "scenario": "F",
+        "fbx": "unity/Assets/BrawlArcano/Art/Generated/Buildings/bridge_21.fbx",
+        "broken_chunks": 3,
+        "removed_meshes": 3,
+        "total_chunks": 37,
+        "before": "docs/unity/media/bridge_21_destruction_f_before.png",
+        "after": "docs/unity/media/bridge_21_destruction_f_after.png",
+        "meta": {
+          "scenario": "F",
+          "killed_piers": [
+            "bridge_00000015_0000",
+            "bridge_00000015_0001",
+            "bridge_00000015_0002"
+          ],
+          "collapse": true
+        },
+        "localized": false,
+        "collapse": true,
+        "proxy": true,
+        "note": "Headless Blender mesh-removal demo \u2014 not PhysX PlayMode proof"
+      },
+      "ok": true
+    },
+    {
+      "stem": "wall_wood_07",
+      "scenario": "G",
+      "exit": 0,
+      "report": {
+        "ok": true,
+        "scenario": "G",
+        "fbx": "unity/Assets/BrawlArcano/Art/Generated/Buildings/wall_wood_07.fbx",
+        "broken_chunks": 5,
+        "removed_meshes": 5,
+        "total_chunks": 17,
+        "before": "docs/unity/media/wall_wood_07_destruction_g_before.png",
+        "after": "docs/unity/media/wall_wood_07_destruction_g_after.png",
+        "meta": {
+          "scenario": "G",
+          "point": [
+            0.02180000000000004,
+            0.0,
+            1.39
+          ],
+          "radius": 0.7,
+          "intensity": 22,
+          "material_contrast": true
+        },
+        "localized": true,
+        "collapse": false,
+        "proxy": true,
+        "note": "Headless Blender mesh-removal demo \u2014 not PhysX PlayMode proof"
+      },
+      "ok": true
+    },
+    {
+      "stem": "glass_03",
+      "scenario": "G",
+      "exit": 0,
+      "report": {
+        "ok": true,
+        "scenario": "G",
+        "fbx": "unity/Assets/BrawlArcano/Art/Generated/Buildings/glass_03.fbx",
+        "broken_chunks": 10,
+        "removed_meshes": 10,
+        "total_chunks": 24,
+        "before": "docs/unity/media/glass_03_destruction_g_before.png",
+        "after": "docs/unity/media/glass_03_destruction_g_after.png",
+        "meta": {
+          "scenario": "G",
+          "point": [
+            0.0,
+            0.0,
+            0.91
+          ],
+          "radius": 0.7,
+          "intensity": 22,
+          "material_contrast": true
+        },
+        "localized": true,
+        "collapse": false,
+        "proxy": true,
+        "note": "Headless Blender mesh-removal demo \u2014 not PhysX PlayMode proof"
+      },
+      "ok": true
+    },
+    {
+      "stem": "house_55",
+      "scenario": "H",
+      "exit": 0,
+      "report": {
+        "ok": true,
+        "scenario": "H",
+        "fbx": "unity/Assets/BrawlArcano/Art/Generated/Buildings/house_55.fbx",
+        "broken_chunks": 27,
+        "removed_meshes": 27,
+        "total_chunks": 218,
+        "before": "docs/unity/media/house_55_destruction_h_before.png",
+        "after": "docs/unity/media/house_55_destruction_h_after.png",
+        "meta": {
+          "scenario": "H",
+          "door_ids": [
+            "house_00000037_0196",
+            "house_00000037_0197",
+            "house_00000037_0198",
+            "house_00000037_0193",
+            "house_00000037_0194",
+            "house_00000037_0195",
+            "house_00000037_0199",
+            "house_00000037_0200",
+            "house_00000037_0201",
+            "house_00000037_0190",
+            "house_00000037_0191",
+            "house_00000037_0192",
+            "house_00000037_0202",
+            "house_00000037_0203",
+            "house_00000037_0204",
+            "house_00000037_0050",
+            "house_00000037_0051",
+            "house_00000037_0049",
+            "house_00000037_0002",
+            "house_00000037_0003",
+            "house_00000037_0048",
+            "house_00000037_0052",
+            "house_00000037_0001",
+            "house_00000037_0047",
+            "house_00000037_0004",
+            "house_00000037_0053",
+            "house_00000037_0000"
+          ],
+          "doorway": true
+        },
+        "localized": true,
+        "collapse": false,
+        "proxy": true,
+        "note": "Headless Blender mesh-removal demo \u2014 not PhysX PlayMode proof"
+      },
+      "ok": true
+    },
+    {
+      "stem": "gate_33",
+      "scenario": "H",
+      "exit": 0,
+      "report": {
+        "ok": true,
+        "scenario": "H",
+        "fbx": "unity/Assets/BrawlArcano/Art/Generated/Buildings/gate_33.fbx",
+        "broken_chunks": 2,
+        "removed_meshes": 2,
+        "total_chunks": 28,
+        "before": "docs/unity/media/gate_33_destruction_h_before.png",
+        "after": "docs/unity/media/gate_33_destruction_h_after.png",
+        "meta": {
+          "scenario": "H",
+          "door_ids": [
+            "gate_00000021_0018",
+            "gate_00000021_0019"
+          ],
+          "doorway": true
+        },
+        "localized": true,
+        "collapse": false,
+        "proxy": true,
+        "note": "Headless Blender mesh-removal demo \u2014 not PhysX PlayMode proof"
+      },
+      "ok": true
     }
-  ]
+  ],
+  "proxy": true,
+  "note": "Headless Blender demos A\u2013H; PhysX PlayMode still required for licensed Editor gate"
 }

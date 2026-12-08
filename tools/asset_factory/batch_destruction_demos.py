@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run Blender before/after destruction demos for A/C/D/E evidence pack."""
+"""Run Blender before/after destruction demos for A–H evidence pack (proxy, not PhysX)."""
 from __future__ import annotations
 import json
 import subprocess
@@ -19,8 +19,13 @@ JOBS = [
     ("wizard_tower_99", "D"),
     ("wizard_tower_99", "E"),
     ("bridge_21", "C"),
+    ("bridge_21", "F"),
+    ("wall_wood_07", "G"),
+    ("glass_03", "G"),
     ("house_55", "A"),
+    ("house_55", "H"),
     ("gate_33", "A"),
+    ("gate_33", "H"),
 ]
 
 

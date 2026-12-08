@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "scenario": "H",
+  "fbx": "unity/Assets/BrawlArcano/Art/Generated/Buildings/gate_33.fbx",
+  "broken_chunks": 2,
+  "removed_meshes": 2,
+  "total_chunks": 28,
+  "before": "docs/unity/media/gate_33_destruction_h_before.png",
+  "after": "docs/unity/media/gate_33_destruction_h_after.png",
+  "meta": {
+    "scenario": "H",
+    "door_ids": [
+      "gate_00000021_0018",
+      "gate_00000021_0019"
+    ],
+    "doorway": true
+  },
+  "localized": true,
+  "collapse": false,
+  "proxy": true,
+  "note": "Headless Blender mesh-removal demo \u2014 not PhysX PlayMode proof"
+}

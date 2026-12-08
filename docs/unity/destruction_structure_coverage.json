@@ -1,20 +1,20 @@
 {
-  "schema": "destruction.structure_coverage.v4",
-  "generated_at_utc": "2026-12-08T23:41:46.064807+00:00",
-  "source": "data/arenas/*.json + ArenaFactory + KitLayouts/Plans",
+  "schema": "destruction.structure_coverage.v5",
+  "generated_at_utc": "2026-12-08T23:46:46.666047+00:00",
+  "source": "data/arenas/*.json + ArenaFactory + KitLayouts/Plans + Resources/Factory",
   "policy": {
     "bind_temporary": true,
     "bind_trees": true,
     "bind_crystals": true,
     "exclude_kinds": [],
     "skip_fixed": true,
-    "notes": "Mirrors StructureDestructionPolicy defaults; runtime bind verified in Unity when licensed."
+    "notes": "Mirrors StructureDestructionPolicy defaults; temporary icewall cover is runtime-only (not in arena JSON). Runtime bind verified in Unity when licensed."
   },
   "fidelity_legend": {
     "authored_damage_blocks": "True localized ashlar holes via Damage*/Block_* FBX",
     "factory_kit_layout_runtime": "DamageKits FBX Block_* (preferred) or KitLayouts JSON, stage names, scaled into bounds",
     "factory_plan_runtime": "Factory AABB plan scaled into bounds (Resources) \u2014 localized holes without ArtCatalog rebuild",
-    "factory_prefab_available": "Factory asset ready; not yet used at runtime",
+    "factory_prefab_available": "Factory asset ready; not yet used as art key (rare when kits exist)",
     "runtime_mesh_chunker_fallback": "Grid proxy cells (trees/statues)"
   },
   "summary": {
@@ -33,7 +33,11 @@
     },
     "true_ashlar_eligible_ratio": 0.3893129770992366,
     "localized_plan_or_ashlar_ratio": 1.0,
-    "chunker_fallback_ratio": 0.0
+    "chunker_fallback_ratio": 0.0,
+    "factory_buildings_generated": 17,
+    "factory_resources_synced": 17,
+    "factory_assets_listed_unused": 82,
+    "note_factory_prefab_available_zero": "With KitLayouts present, classifier prefers kit_layout over factory_prefab_available; Citadel/biome heroes stay \u2014 factory FBX under factory_prefabs_available is unused as art key by design."
   },
   "arenas": [
     {

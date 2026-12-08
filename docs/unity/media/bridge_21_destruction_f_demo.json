@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "scenario": "F",
+  "fbx": "unity/Assets/BrawlArcano/Art/Generated/Buildings/bridge_21.fbx",
+  "broken_chunks": 3,
+  "removed_meshes": 3,
+  "total_chunks": 37,
+  "before": "docs/unity/media/bridge_21_destruction_f_before.png",
+  "after": "docs/unity/media/bridge_21_destruction_f_after.png",
+  "meta": {
+    "scenario": "F",
+    "killed_piers": [
+      "bridge_00000015_0000",
+      "bridge_00000015_0001",
+      "bridge_00000015_0002"
+    ],
+    "collapse": true
+  },
+  "localized": false,
+  "collapse": true,
+  "proxy": true,
+  "note": "Headless Blender mesh-removal demo \u2014 not PhysX PlayMode proof"
+}
