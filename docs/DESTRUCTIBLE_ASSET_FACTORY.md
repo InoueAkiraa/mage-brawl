@@ -26,7 +26,7 @@ Lab: tecla **T** roda `DestructionLaboratory.RunAcceptanceSuite` (A/B/C/G/L best
 
 Matriz A–M: `docs/unity/DESTRUCTION_ACCEPTANCE.md`.
 
-Arena: `StructureDestructibleBootstrap` torna **toda** `StructureView` não-`fixed` destrutível (Block_* autorados ou `RuntimeMeshChunker`).
+Arena: `StructureDestructibleBootstrap` + `StructureDestructionPolicy` tornam `StructureView` destrutível por política (padrão: toda não-`fixed`) com Block_* autorados ou `RuntimeMeshChunker`.
 
 ```bash
 # Lote + cache incremental

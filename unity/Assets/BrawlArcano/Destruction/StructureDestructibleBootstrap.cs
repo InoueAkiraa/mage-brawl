@@ -10,15 +10,17 @@ namespace BrawlArcano.Destruction {
     [DisallowMultipleComponent]
     public sealed class StructureDestructibleBootstrap : MonoBehaviour {
         [SerializeField] bool autoBind=true;
+        [SerializeField] StructureDestructionPolicy policy;
 
         void Start(){
             if(!autoBind)return;
             foreach(var st in FindObjectsByType<StructureView>(FindObjectsInactive.Exclude,FindObjectsSortMode.None))
-                TryBind(st);
+                TryBind(st,policy);
         }
 
-        public static DestructibleBuilding TryBind(StructureView st){
-            if(!st||st.spec==null||st.spec.@fixed)return null;
+        public static DestructibleBuilding TryBind(StructureView st,StructureDestructionPolicy policy=null){
+            policy ??= DefaultPolicy;
+            if(!policy.ShouldBind(st))return null;
 
             var existing=st.GetComponent<DestructibleBuilding>()??st.GetComponentInChildren<DestructibleBuilding>(true);
             if(existing)return existing;
@@ -26,8 +28,8 @@ namespace BrawlArcano.Destruction {
             Transform root=st.visual?st.visual:st.transform;
             if(CountAuthored(root)<4){
                 string kind=MaterialKind(st);
-                float cell=st.spec.kind=="tower"||st.spec.kind=="column"?.48f:.58f;
-                int budget=st.spec.kind=="tower"?96:48;
+                float cell=policy.CellFor(st);
+                int budget=policy.BudgetFor(st);
                 RuntimeMeshChunker.EnsureChunks(root,kind,cell,budget);
             }
 
@@ -62,6 +64,16 @@ namespace BrawlArcano.Destruction {
                 if(id==null)return h;
                 for(int i=0;i<id.Length;i++)h=h*31+id[i];
                 return h;
+            }
+        }
+
+        static StructureDestructionPolicy runtimePolicy;
+        static StructureDestructionPolicy DefaultPolicy{
+            get{
+                if(runtimePolicy)return runtimePolicy;
+                runtimePolicy=ScriptableObject.CreateInstance<StructureDestructionPolicy>();
+                runtimePolicy.name="Runtime_DefaultStructureDestructionPolicy";
+                return runtimePolicy;
             }
         }
     }

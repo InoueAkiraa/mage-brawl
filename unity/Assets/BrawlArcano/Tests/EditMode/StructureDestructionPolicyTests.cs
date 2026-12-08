@@ -1,0 +1,49 @@
+using NUnit.Framework;
+using UnityEngine;
+using BrawlArcano.Core;
+using BrawlArcano.World;
+using BrawlArcano.Destruction;
+
+public sealed class StructureDestructionPolicyTests {
+    static StructureView Make(string kind,bool fixedFlag=false,bool temporary=false){
+        var go=new GameObject("s_"+kind);
+        var st=go.AddComponent<StructureView>();
+        st.spec=new StructureSpec{id="id_"+kind,kind=kind,h=4,hp=100,@fixed=fixedFlag};
+        st.temporary=temporary;
+        return st;
+    }
+
+    [Test] public void Policy_RespectsFixedAndTemporary(){
+        var p=ScriptableObject.CreateInstance<StructureDestructionPolicy>();
+        p.bindTemporary=false;
+        var fixedSt=Make("tower",fixedFlag:true);
+        var tmp=Make("wall",temporary:true);
+        var normal=Make("wall");
+        Assert.That(p.ShouldBind(fixedSt),Is.False);
+        Assert.That(p.ShouldBind(tmp),Is.False);
+        Assert.That(p.ShouldBind(normal),Is.True);
+        Object.DestroyImmediate(fixedSt.gameObject);
+        Object.DestroyImmediate(tmp.gameObject);
+        Object.DestroyImmediate(normal.gameObject);
+        Object.DestroyImmediate(p);
+    }
+
+    [Test] public void Policy_ExcludesKindsAndUsesTowerBudgets(){
+        var p=ScriptableObject.CreateInstance<StructureDestructionPolicy>();
+        p.excludeKinds=new[]{"sanctuary_portal"};
+        p.defaultCell=.6f;p.towerCell=.5f;
+        p.defaultBudget=40;p.towerBudget=80;
+        var portal=Make("sanctuary_portal");
+        var tower=Make("tower");
+        var wall=Make("wall");
+        Assert.That(p.ShouldBind(portal),Is.False);
+        Assert.That(p.CellFor(tower),Is.EqualTo(.5f));
+        Assert.That(p.BudgetFor(tower),Is.EqualTo(80));
+        Assert.That(p.CellFor(wall),Is.EqualTo(.6f));
+        Assert.That(p.BudgetFor(wall),Is.EqualTo(40));
+        Object.DestroyImmediate(portal.gameObject);
+        Object.DestroyImmediate(tower.gameObject);
+        Object.DestroyImmediate(wall.gameObject);
+        Object.DestroyImmediate(p);
+    }
+}

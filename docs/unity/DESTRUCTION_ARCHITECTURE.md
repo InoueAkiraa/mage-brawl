@@ -41,10 +41,10 @@ Manifest `destruction.manifest.v1` (JSON next to FBX): seed, generator version, 
 | 4 Factory generators | Done | walls, pillar, tower, bridge, house, curtain, ruins, gate, stairs, door, window, foundation, glass |
 | 5 OpenFracture / advanced | Partial | OpenFracture **6d0ddff** + wind cut; telekinesis/ice hooks; CoACD deferred |
 | 6 Building Studio | Done (v1) | UI Toolkit + prefab/lab builders + AI `RunFactory` |
-| 7 Perf / tests | Partial | Python A–M + sim; EditMode; PlayMode/Test M metrics need licensed Unity |
+| 7 Perf / tests | Partial | Python A–M + sim; EditMode (incl. policy binding tests); PlayMode/Test M metrics need licensed Unity |
 | 8 Art refine | Ongoing | Citadel wear; previews for lab set; `nl_request.py` NL→params; `DestructionFeedback` chips/dust |
 
-**All constructions destructible:** `StructureDestructibleBootstrap` binds every non-fixed `StructureView` (authored `Block_*` or runtime grid chunks). Arena collision envelopes and HP authority unchanged.
+**All constructions destructible:** `StructureDestructibleBootstrap` binds `StructureView` by `StructureDestructionPolicy` (default: every non-fixed structure). Uses authored `Block_*` or runtime grid chunks. Arena collision envelopes and HP authority unchanged.
 
 See `docs/DESTRUCTIBLE_ASSET_FACTORY.md` and `docs/DESTRUCTION_DEPENDENCIES.md`.
 
