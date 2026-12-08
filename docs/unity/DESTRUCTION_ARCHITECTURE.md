@@ -31,6 +31,7 @@
 
 Manifest `destruction.manifest.v1` (JSON next to FBX): seed, generator version, chunks[], bonds[], anchors[], materials[].
 Parsed via `DestructionJson` (rewrites `center`/`size` `[x,y,z]` arrays for JsonUtility) → `DestructibleManifest.TryParse` / runtime plans.
+Online: server `destructionChunks.layoutFromPlan` + client `RuntimeMeshChunker.TrySpawnFromPlan` scale the same `Resources/Destruction/Plans/{kind}.json` into the StructureDef envelope so `brokenChunkIds` stay authoritative ashlar (grid only as fallback).
 
 ## Implementation status
 

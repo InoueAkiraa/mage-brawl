@@ -1,9 +1,12 @@
 /**
  * Deterministic chunk layout + impact break prediction for structure destruction sync.
  * Names match Unity RuntimeMeshChunker / BindChunks: Block_Damage_000 …
- * Envelope uses StructureDef (server authority); clients should prefer the same
- * envelope when spawning proxy chunks so brokenChunkIds line up.
+ * Prefers factory runtime plans (ashlar) scaled into the StructureDef envelope;
+ * falls back to the shared aspect-aware grid. Clients must use the same order.
  */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import type { StructureDef } from "./data.js";
 import { contains, pushOut, sweepStructure } from "./structures.js";
 
@@ -15,10 +18,87 @@ export type ChunkCell = {
   strength: number;
 };
 
+type SizedCell = ChunkCell & { hx: number; hy: number; hz: number };
+
+type PlanChunk = {
+  name?: string;
+  strength?: number;
+  center?: number[];
+  size?: number[];
+  structural?: boolean;
+};
+
+type RuntimePlan = {
+  kind?: string;
+  chunks?: PlanChunk[];
+};
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const PLAN_DIR = path.resolve(
+  __dirname,
+  "../../unity/Assets/BrawlArcano/Resources/Destruction/Plans",
+);
+
+const planCache = new Map<string, RuntimePlan | null>();
+const layoutCache = new Map<string, SizedCell[]>();
+
 function hashId(id: string): number {
   let h = 17;
   for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) | 0;
   return Math.abs(h);
+}
+
+/** Same mapping as Unity RuntimeMeshChunker.PlanKeyFor. */
+export function planKeyFor(kind: string | undefined | null): string | null {
+  if (!kind) return null;
+  const k = kind.trim().toLowerCase();
+  switch (k) {
+    case "stone":
+      return "wall";
+    case "wood":
+      return "tree";
+    case "column":
+    case "basalt":
+    case "icepillar":
+    case "wall":
+    case "parapet":
+    case "arcade":
+    case "ruin":
+    case "shrine":
+    case "reliquary":
+    case "tower":
+    case "boulder":
+    case "crystal":
+    case "curtain":
+    case "tree":
+    case "bigtree":
+    case "statue":
+      return k === "curtain" ? "wall" : k;
+    case "glass":
+      return "crystal";
+    case "ice":
+    case "icewall":
+      return "icepillar";
+    default:
+      return null;
+  }
+}
+
+function loadPlan(key: string): RuntimePlan | null {
+  if (planCache.has(key)) return planCache.get(key) ?? null;
+  const file = path.join(PLAN_DIR, `${key}.json`);
+  if (!fs.existsSync(file)) {
+    planCache.set(key, null);
+    return null;
+  }
+  try {
+    const plan = JSON.parse(fs.readFileSync(file, "utf8")) as RuntimePlan;
+    planCache.set(key, plan);
+    return plan;
+  } catch {
+    planCache.set(key, null);
+    return null;
+  }
 }
 
 /** Destructible volume in world space (Y-up). Trees/statues use trunk/body subset. */
@@ -33,7 +113,6 @@ export function destructibleEnvelope(sd: StructureDef): {
     let h = Math.max(0.5, sd.h);
     let cy = y0 + h * 0.5;
     if (kind === "tree" || kind === "bigtree") {
-      // Trunk only — lower ~42% of height, tighter radius (canopy stays visual).
       h = Math.max(0.8, sd.h * 0.42);
       r = Math.max(0.15, (sd.r ?? 0.35) * (kind === "bigtree" ? 1.1 : 0.95));
       cy = y0 + h * 0.5;
@@ -102,9 +181,6 @@ export function layoutChunks(sd: StructureDef, maxChunks = 64): ChunkCell[] {
   return layoutChunksWithSize(sd, maxChunks).map(({ name, x, y, z, strength }) => ({ name, x, y, z, strength }));
 }
 
-type SizedCell = ChunkCell & { hx: number; hy: number; hz: number };
-const layoutCache = new Map<string, SizedCell[]>();
-
 function layoutCacheKey(sd: StructureDef, maxChunks: number): string {
   return [
     sd.id, sd.kind, sd.shape, sd.x, sd.y ?? 0, sd.z, sd.h,
@@ -112,11 +188,74 @@ function layoutCacheKey(sd: StructureDef, maxChunks: number): string {
   ].join("|");
 }
 
-/** Half-extents of each grid cell (tiles the destructible envelope without gaps). */
-export function layoutChunksWithSize(sd: StructureDef, maxChunks = 64): SizedCell[] {
-  const key = layoutCacheKey(sd, maxChunks);
-  const hit = layoutCache.get(key);
-  if (hit) return hit;
+/**
+ * Scale factory plan (Blender Z-up centers) into world envelope — mirrors
+ * Unity RuntimeMeshChunker.TrySpawnFromPlan axis map + AABB fit.
+ */
+function layoutFromPlan(sd: StructureDef, maxChunks: number): SizedCell[] | null {
+  const key = planKeyFor(sd.kind);
+  if (!key) return null;
+  const plan = loadPlan(key);
+  if (!plan?.chunks || plan.chunks.length < 4) return null;
+
+  const env = destructibleEnvelope(sd);
+  type Local = { lx: number; ly: number; lz: number; sx: number; sy: number; sz: number; strength: number };
+  const locals: Local[] = [];
+  let minX = Infinity, minY = Infinity, minZ = Infinity;
+  let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+
+  for (const c of plan.chunks) {
+    if (!c?.center || c.center.length < 3 || !c.size || c.size.length < 3) continue;
+    if (c.structural === false) continue;
+    // Factory (x,y,z_up) → Unity/world (x, z_up→y, y→z)
+    const cx = c.center[0];
+    const cy = c.center[2];
+    const cz = c.center[1];
+    const sx = Math.max(0.05, c.size[0]);
+    const sy = Math.max(0.05, c.size[2]);
+    const sz = Math.max(0.05, c.size[1]);
+    locals.push({
+      lx: cx, ly: cy, lz: cz, sx, sy, sz,
+      strength: typeof c.strength === "number" ? c.strength : 1,
+    });
+    minX = Math.min(minX, cx - sx * 0.5);
+    maxX = Math.max(maxX, cx + sx * 0.5);
+    minY = Math.min(minY, cy - sy * 0.5);
+    maxY = Math.max(maxY, cy + sy * 0.5);
+    minZ = Math.min(minZ, cz - sz * 0.5);
+    maxZ = Math.max(maxZ, cz + sz * 0.5);
+    if (locals.length >= maxChunks) break;
+  }
+  if (locals.length < 4 || !Number.isFinite(minX)) return null;
+
+  const planSizeX = Math.max(0.01, maxX - minX);
+  const planSizeY = Math.max(0.01, maxY - minY);
+  const planSizeZ = Math.max(0.01, maxZ - minZ);
+  const scaleX = env.sizeX / planSizeX;
+  const scaleY = env.sizeY / planSizeY;
+  const scaleZ = env.sizeZ / planSizeZ;
+  const mortar = 0.035;
+
+  const cells: SizedCell[] = [];
+  for (let i = 0; i < locals.length && i < maxChunks; i++) {
+    const c = locals[i];
+    const wx = env.minX + (c.lx - minX) * scaleX;
+    const wy = env.minY + (c.ly - minY) * scaleY;
+    const wz = env.minZ + (c.lz - minZ) * scaleZ;
+    const hx = Math.max(0.025, c.sx * scaleX * (1 - mortar) * 0.5);
+    const hy = Math.max(0.025, c.sy * scaleY * (1 - mortar * 0.6) * 0.5);
+    const hz = Math.max(0.025, c.sz * scaleZ * (1 - mortar) * 0.5);
+    cells.push({
+      name: `Block_Damage_${String(i).padStart(3, "0")}`,
+      x: wx, y: wy, z: wz,
+      strength: c.strength,
+      hx, hy, hz,
+    });
+  }
+  return cells.length >= 4 ? cells : null;
+}
+
+function layoutFromGrid(sd: StructureDef, maxChunks: number): SizedCell[] {
   const env = destructibleEnvelope(sd);
   const { nx, ny, nz } = gridCounts(env.sizeX, env.sizeY, env.sizeZ, sd.kind || "", maxChunks);
   const stepX = env.sizeX / nx;
@@ -125,7 +264,7 @@ export function layoutChunksWithSize(sd: StructureDef, maxChunks = 64): SizedCel
   const wallLike = env.sizeX > env.sizeZ * 1.8 || env.sizeZ > env.sizeX * 1.8;
   const runningBond = wallLike && nx >= 3;
   const seed = hashId(sd.id);
-  const cells: Array<ChunkCell & { hx: number; hy: number; hz: number }> = [];
+  const cells: SizedCell[] = [];
   let id = 0;
   for (let y = 0; y < ny; y++) {
     const xOff = runningBond && y % 2 === 1 ? stepX * 0.5 : 0;
@@ -146,6 +285,16 @@ export function layoutChunksWithSize(sd: StructureDef, maxChunks = 64): SizedCel
       }
     }
   }
+  return cells;
+}
+
+/** Half-extents of each cell (plan ashlar or grid). */
+export function layoutChunksWithSize(sd: StructureDef, maxChunks = 64): SizedCell[] {
+  const key = layoutCacheKey(sd, maxChunks);
+  const hit = layoutCache.get(key);
+  if (hit) return hit;
+  const fromPlan = layoutFromPlan(sd, maxChunks);
+  const cells = fromPlan && fromPlan.length >= 4 ? fromPlan : layoutFromGrid(sd, maxChunks);
   layoutCache.set(key, cells);
   return cells;
 }
@@ -172,12 +321,10 @@ export function intactSolidAt(
     inAnyCell = true;
     if (!broken.has(c.name)) return true;
   }
-  // Outside the chunk grid but still in the StructureDef envelope (bond gaps / canopy) stays solid.
   if (!inAnyCell) return true;
   return false;
 }
 
-/** Envelope contains, but open through broken chunk holes. */
 export function containsSolid(
   sd: StructureDef,
   x: number,
@@ -189,7 +336,6 @@ export function containsSolid(
   return intactSolidAt(sd, x, y, z, pad, broken);
 }
 
-/** Push out of intact masonry only; standing in a hole returns null (clear). */
 export function pushOutSolid(
   sd: StructureDef,
   x: number,
@@ -203,7 +349,6 @@ export function pushOutSolid(
   return pushOut(sd, x, z, pad);
 }
 
-/** Segment sweep that ignores broken chunk volumes (projectiles pass through holes). */
 export function sweepStructureSolid(
   sd: StructureDef,
   ax: number, ay: number, az: number,
@@ -226,8 +371,6 @@ export function sweepStructureSolid(
   return null;
 }
 
-
-/** Predict which Block_* names break for a structure impact (mirrors Sim.apply_impact falloff). */
 export function predictBrokenChunkIds(
   sd: StructureDef,
   ox: number,
@@ -249,7 +392,6 @@ export function predictBrokenChunkIds(
     const need = c.strength * 0.55;
     if (intensity * falloff >= need * 0.35) broken.push(c.name);
   }
-  // Always break at least the nearest cell on a solid hit so clients see a hole.
   if (broken.length === 0 && cells.length > 0 && intensity > 0.5) {
     let best = cells[0];
     let bestD = Infinity;

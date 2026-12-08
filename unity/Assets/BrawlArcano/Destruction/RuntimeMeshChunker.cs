@@ -43,10 +43,14 @@ namespace BrawlArcano.Destruction {
             if(!keepVisual)HideMonolith(renderers);
             Material mat=PickMaterial(renderers,kind);
 
-            // Net-sync path: envelope from StructureSpec matches server predictBrokenChunkIds.
+            // Net-sync path: same envelope as server destructionChunks.destructibleEnvelope.
+            // Prefer factory ashlar plans scaled into the envelope (matches server layoutFromPlan);
+            // fall back to the shared aspect-aware grid.
             if(spec!=null){
                 var env=EnvelopeFromSpec(spec);
                 if(env.size.sqrMagnitude>.01f){
+                    int fromPlanEnv=TrySpawnFromPlan(visualRoot,kind,env,mat,maxChunks);
+                    if(fromPlanEnv>=4)return fromPlanEnv;
                     int synced=SpawnGrid(visualRoot,kind,env,mat,cell,maxChunks);
                     if(synced>=4)return synced;
                 }
@@ -136,9 +140,10 @@ namespace BrawlArcano.Destruction {
             return kind switch{
                 "stone"=>"wall",
                 "wood"=>"tree",
+                "curtain"=>"wall",
                 "column" or "basalt" or "icepillar" or "wall" or "parapet" or "arcade"
                     or "ruin" or "shrine" or "reliquary" or "tower" or "boulder" or "crystal"
-                    or "curtain" or "tree" or "bigtree" or "statue"=>kind,
+                    or "tree" or "bigtree" or "statue"=>kind,
                 "glass"=>"crystal",
                 "ice" or "icewall"=>"icepillar",
                 _=>null
@@ -205,8 +210,8 @@ namespace BrawlArcano.Destruction {
                     Mathf.Max(.05f,sy*scale.y*(1f-mortar*.6f)),
                     Mathf.Max(.05f,sz*scale.z*(1f-mortar)));
                 var go=GameObject.CreatePrimitive(PrimitiveType.Cube);
-                go.name=string.IsNullOrEmpty(c.name)?$"Block_Damage_{id:000}":c.name;
-                if(!go.name.StartsWith("Block_"))go.name=$"Block_Damage_{id:000}";
+                // Sequential names must match server destructionChunks.layoutFromPlan order.
+                go.name=$"Block_Damage_{id:000}";
                 go.transform.SetParent(host.transform,false);
                 go.transform.localPosition=local;
                 go.transform.localScale=scaleCell;
