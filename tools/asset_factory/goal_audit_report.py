@@ -125,6 +125,7 @@ def gather() -> dict:
             ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/Plans/column.json"
         ),
         "rigid_collapse_proxy": file_exists(ROOT / "docs/unity/destruction_rigid_collapse.json"),
+        "rigid_collapse_bridge_f": file_exists(ROOT / "docs/unity/destruction_rigid_collapse_bridge_f.json"),
         "damage_kits_resources": file_exists(
             ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/DamageKits/damage_column.fbx"
         ),

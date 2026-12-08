@@ -41,6 +41,23 @@ class KitLayoutTests(unittest.TestCase):
         self.assertEqual(data["schema"], "destruction.kit_layout.v1")
         self.assertTrue(data["chunks"][0]["name"].startswith("Block_"))
 
+    def test_layout_block_counts_match_damage_kit_report(self):
+        kits_path = ROOT / "docs/unity/destruction_arena_damage_kits.json"
+        layouts_path = ROOT / "docs/unity/destruction_kit_layouts.json"
+        if not kits_path.is_file() or not layouts_path.is_file():
+            self.skipTest("kit/fbx reports missing")
+        kits = {r["kind"]: r for r in json.loads(kits_path.read_text())}
+        layouts = json.loads(layouts_path.read_text())["layouts"]
+        for row in layouts:
+            kind = row["kind"]
+            if kind not in kits:
+                continue
+            self.assertEqual(
+                row["chunks"],
+                kits[kind]["blocks"],
+                f"{kind} layout chunks must match FBX block count for id parity",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

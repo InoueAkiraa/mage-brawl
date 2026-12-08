@@ -128,8 +128,43 @@ def run_scenario(plan: dict, scenario: str) -> dict:
     elif scenario == "E":
         for fid in list(sim.anchors):
             sim.kill(fid, release=False)
+    elif scenario == "F":
+        # Bridge chain precursor: remove one pier side. Deck may stay graph-supported via the
+        # opposite pier (cantilever) — tip from COM lever against remaining supports.
+        piers = [
+            c
+            for c in plan["chunks"]
+            if c.get("role") in ("foundation", "pier", "pillar") or c.get("anchored")
+        ]
+        if len(piers) < 2:
+            return {"scenario": "F", "ok": False, "reason": "need two piers/foundations"}
+        xs = [c["center"][0] for c in piers]
+        mid = (min(xs) + max(xs)) * 0.5
+        for c in piers:
+            if c["center"][0] <= mid:
+                sim.kill(c["id"], release=False)
     else:
         raise SystemExit(f"unsupported scenario {scenario}")
+
+    if scenario == "F":
+        # Cantilever deck: integrate remaining structural mass about surviving supports.
+        deck = [
+            cid
+            for cid, c in sim.chunks.items()
+            if c["alive"] and c.get("structural", True) and c.get("role") != "ornament"
+        ]
+        reports = [integrate_cluster(sim, deck)] if len(deck) >= 2 else []
+        sim._release_unsupported()
+        ok = bool(reports) and any(
+            r["com_drop_m"] >= 0.2 or r["tip_deg"] >= 8 for r in reports
+        ) and any(r["lever_m"] > 0.05 for r in reports)
+        return {
+            "scenario": scenario,
+            "unsupported_clusters": len(reports),
+            "clusters": reports,
+            "mode": "cantilever_tip",
+            "ok": ok,
+        }
 
     comps = unsupported_components(sim)
     reports = [integrate_cluster(sim, comp) for comp in comps if comp]
@@ -157,7 +192,7 @@ def main(argv=None) -> int:
     p.add_argument("--type", default="wizard_tower")
     p.add_argument("--seed", type=int, default=99)
     p.add_argument("--floors", type=int, default=3)
-    p.add_argument("--scenario", choices=["D", "E", "both"], default="both")
+    p.add_argument("--scenario", choices=["D", "E", "F", "both", "all"], default="both")
     p.add_argument("--out", type=Path, default=None)
     args = p.parse_args(argv)
 
@@ -169,7 +204,12 @@ def main(argv=None) -> int:
     else:
         plan = load_plan(None, args.type, args.seed)
 
-    scenarios = ["D", "E"] if args.scenario == "both" else [args.scenario]
+    if args.scenario == "both":
+        scenarios = ["D", "E"]
+    elif args.scenario == "all":
+        scenarios = ["D", "E", "F"]
+    else:
+        scenarios = [args.scenario]
     results = {s: run_scenario(plan, s) for s in scenarios}
     summary = {
         "ok": all(v.get("ok") for v in results.values()),

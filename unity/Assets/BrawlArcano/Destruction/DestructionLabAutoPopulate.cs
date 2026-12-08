@@ -41,6 +41,9 @@ namespace BrawlArcano.Destruction {
                 AliasIfPresent("wall_wood_07","LabWallWood");
                 AliasIfPresent("glass_03","LabGlass");
                 AliasIfPresent("house_55","LabHouse");
+                AliasIfPresent("gate_33","LabGate");
+                AliasIfPresent("ruins_88","LabRuins");
+                AliasIfPresent("curtain_77","LabCurtain");
             }
 
             if(!Camera.main){

@@ -134,6 +134,25 @@ public sealed class DestructionAcceptanceTests {
         Assert.That(supported[1],Is.True,"baseR still support root");
     }
 
+    [Test] public void RuinBaseBlocksAreGraphAnchors(){
+        var root=new GameObject("ashlar");
+        var building=root.AddComponent<DestructibleBuilding>();
+        string[] names={"Block_RuinBase_001","Block_DamageLower_001","Block_DamageMiddle_001","Block_DamageTop_001"};
+        var chunks=new Transform[names.Length];
+        for(int i=0;i<names.Length;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=names[i];
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(0,i*.55f,0);
+            chunks[i]=g.transform;
+        }
+        building.BindChunks(chunks);
+        Assert.That(building.Graph,Is.Not.Null);
+        Assert.That(building.Graph.Nodes[0].anchored,Is.True,"RuinBase must anchor structural graph");
+        Assert.That(building.Graph.Nodes[3].anchored,Is.False);
+        Object.DestroyImmediate(root);
+    }
+
     [Test] public void AuthoritativeBreaksPreferKitStageIds(){
         var root=new GameObject("kit_wall");
         var building=root.AddComponent<DestructibleBuilding>();

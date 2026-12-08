@@ -1,6 +1,6 @@
 {
   "schema": "destruction.structure_coverage.v4",
-  "generated_at_utc": "2026-12-08T23:25:26.296450+00:00",
+  "generated_at_utc": "2026-12-08T23:28:21.728250+00:00",
   "source": "data/arenas/*.json + ArenaFactory + KitLayouts/Plans",
   "policy": {
     "bind_temporary": true,
@@ -12,7 +12,7 @@
   },
   "fidelity_legend": {
     "authored_damage_blocks": "True localized ashlar holes via Damage*/Block_* FBX",
-    "factory_kit_layout_runtime": "KitLayouts Block_DamageLower_* scaled into bounds (preferred over Plans)",
+    "factory_kit_layout_runtime": "DamageKits FBX Block_* (preferred) or KitLayouts JSON, stage names, scaled into bounds",
     "factory_plan_runtime": "Factory AABB plan scaled into bounds (Resources) \u2014 localized holes without ArtCatalog rebuild",
     "factory_prefab_available": "Factory asset ready; not yet used at runtime",
     "runtime_mesh_chunker_fallback": "Grid proxy cells (trees/statues)"

@@ -1,6 +1,6 @@
 # Destruction Goal Audit (Headless Evidence)
 
-- Generated at (UTC): `2026-12-08T23:25:27.220327+00:00`
+- Generated at (UTC): `2026-12-08T23:28:22.607309+00:00`
 - Overall headless OK: **True**
 
 ## Tests
@@ -60,6 +60,7 @@
 - `✅` `docs.damage_column_fbx`
 - `✅` `docs.plan_column_json`
 - `✅` `docs.rigid_collapse_proxy`
+- `✅` `docs.rigid_collapse_bridge_f`
 - `✅` `docs.damage_kits_resources`
 - `✅` `docs.factory_buildings_resources`
 - `✅` `docs.factory_runtime_spawn`

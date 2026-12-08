@@ -151,6 +151,7 @@ namespace BrawlArcano.Destruction {
                     Mathf.Max(.05f,Mathf.Abs(ls.x)*scale.x),
                     Mathf.Max(.05f,Mathf.Abs(ls.y)*scale.y),
                     Mathf.Max(.05f,Mathf.Abs(ls.z)*scale.z));
+                EnsureGameplayCollider(t);
                 adopted++;
             }
             // Drop unused leftovers still under kitRoot.
@@ -164,6 +165,15 @@ namespace BrawlArcano.Destruction {
                 var n=all[i].name;
                 if(n.StartsWith("Block_")||n.StartsWith("Chunk_"))into.Add(all[i]);
             }
+        }
+
+        static void EnsureGameplayCollider(Transform t){
+            if(!t||t.GetComponent<Collider>())return;
+            var mf=t.GetComponent<MeshFilter>();
+            if(mf&&mf.sharedMesh){
+                var mc=t.gameObject.AddComponent<MeshCollider>();
+                mc.sharedMesh=mf.sharedMesh;mc.convex=true;
+            }else t.gameObject.AddComponent<BoxCollider>();
         }
 
         /// <summary>Mirrors server destructionChunks.destructibleEnvelope (Y-up world).</summary>

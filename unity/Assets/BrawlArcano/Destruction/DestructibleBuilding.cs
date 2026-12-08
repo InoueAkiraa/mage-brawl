@@ -96,7 +96,9 @@ namespace BrawlArcano.Destruction {
                     graph.AddNode(mc.id??t.name,centers[i],strength,mass,structural,anchored,level);
                 }else{
                     mass=Mathf.Max(.08f,EstimateVolume(t)*(dens/2200f)*1.2f);
-                    anchored=t.position.y-transform.position.y<.35f;
+                    anchored=t.position.y-transform.position.y<.35f
+                        ||t.name.IndexOf("RuinBase",System.StringComparison.OrdinalIgnoreCase)>=0
+                        ||t.name.IndexOf("Foundation",System.StringComparison.OrdinalIgnoreCase)>=0;
                     graph.AddNode(t.name,centers[i],strength,mass,structural,anchored,3);
                 }
             }
@@ -165,7 +167,11 @@ namespace BrawlArcano.Destruction {
                 if(chunkBodies[i]){chunkBodies[i].isKinematic=true;chunkBodies[i].useGravity=false;}
                 float vol=EstimateVolume(t);
                 float mass=Mathf.Max(.08f,vol*(dens/2200f)*1.2f);
-                bool anchor=t.position.y-transform.position.y<.35f||t.name.Contains("anchor")||t.name.Contains("Foundation");
+                // Kit/FBX ashlar uses Block_RuinBase_*; treat as foundation anchors with low-Y heuristics.
+                bool anchor=t.position.y-transform.position.y<.35f
+                    ||t.name.IndexOf("anchor",System.StringComparison.OrdinalIgnoreCase)>=0
+                    ||t.name.IndexOf("Foundation",System.StringComparison.OrdinalIgnoreCase)>=0
+                    ||t.name.IndexOf("RuinBase",System.StringComparison.OrdinalIgnoreCase)>=0;
                 graph.AddNode(t.name,centers[i],str,mass,true,anchor);
             }
             // Contact bonds from AABB proximity

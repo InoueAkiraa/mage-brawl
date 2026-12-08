@@ -9,7 +9,7 @@ Evidence sources: headless Python (`simulate_destruction`, factory tests), EditM
 | **C** | Support removal drops upper | sim C (wall/pillar/tower/bridge/house) | PlayMode `TestC_*` |
 | **D** | Asymmetric base → tombamento | sim D + `simulate_rigid_collapse.py` (COM drop/tip) | PlayMode `TestD_*` (PhysX tip motion) |
 | **E** | Full foundation loss → collapse | sim E (`structural_after≈0`) | Lab |
-| **F** | Chain / secondary | sim F on `bridge` (one pier); `DebrisImpactRelay` | Lab tower→house |
+| **F** | Chain / secondary | sim F on `bridge` (one pier); `simulate_rigid_collapse.py --type bridge --scenario F`; `DebrisImpactRelay` | Lab tower→house |
 | **G** | Materials differ | factory acceptance + PlayMode `TestG_*` | Lab WallWood vs Glass |
 | **H** | Playable opening | house door clear ≥1.1×2.05 in generator; hole_probe | Manual lab walkthrough |
 | **I** | Seeds / visual identity | generators + citadel_profile + previews | Studio batch |

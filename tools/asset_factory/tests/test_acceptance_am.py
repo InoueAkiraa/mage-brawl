@@ -231,6 +231,34 @@ def test_d_e_rigid_collapse_proxy():
     assert data["results"]["D"]["unsupported_clusters"] >= 1
 
 
+def test_f_bridge_rigid_collapse_chain():
+    """Pier loss → deck tip/drop kinematics (scenario F chain precursor)."""
+    import json
+    import subprocess
+    from pathlib import Path
+
+    py = Path(__file__).resolve().parents[1] / "simulate_rigid_collapse.py"
+    out = Path(__file__).resolve().parents[3] / "docs/unity/destruction_rigid_collapse_bridge_f.json"
+    subprocess.check_call(
+        [
+            sys.executable,
+            str(py),
+            "--type",
+            "bridge",
+            "--seed",
+            "21",
+            "--scenario",
+            "F",
+            "--out",
+            str(out),
+        ],
+    )
+    data = json.loads(out.read_text(encoding="utf-8"))
+    assert data["ok"], data
+    assert data["results"]["F"]["ok"], data["results"]["F"]
+    assert data["results"]["F"]["unsupported_clusters"] >= 1
+
+
 def main():
     test_a_localized_plan_has_discrete_chunks()
     test_a_c_e_simulator()
@@ -239,6 +267,7 @@ def main():
     test_d_tower_asymmetric_base()
     test_d_e_f_simulator_collapse()
     test_d_e_rigid_collapse_proxy()
+    test_f_bridge_rigid_collapse_chain()
     test_f_chain_assets_adjacent_scale()
     test_g_materials_distinct()
     test_h_playable_openings()
