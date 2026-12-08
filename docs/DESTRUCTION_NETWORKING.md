@@ -42,7 +42,7 @@ Clients with `DestructibleBuilding` call `DestructionNetApplicator.TryApply(id, 
 Wire via `DestructionSessionHook.Bind(session)` (Networking) → `DestructionNetBridge.HandleMessage` (Runtime).
 `ColyseusSession.DestructionJoined` fires after join; call `OnlineDestructionBootstrap.BindSession(session)` from the match host.
 
-Late join (future): compacted `brokenChunkIds` per building or ordered event log — not required to change HP schema.
+Late join: `DestructionStateLog.ExportSnapshotJson` / `ImportSnapshotJson` + `ApplyTo(building)` — compacted broken ids per building, **without** changing `StructureState` schema. Room can ferry the JSON as an opaque string later.
 
 ## Local sink
 

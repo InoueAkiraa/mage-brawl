@@ -134,6 +134,22 @@ public sealed class DestructionAcceptanceTests {
         Object.DestroyImmediate(root);
     }
 
+    [Test] public void LateJoinSnapshotRoundTrip(){
+        var host=new GameObject("log");
+        var log=host.AddComponent<DestructionStateLog>();
+        log.Record("s1",new[]{"Block_Damage_001","Block_Damage_002"},default);
+        log.Record("s2",new[]{"Block_Damage_000"},default);
+        string json=log.ExportSnapshotJson();
+        Assert.That(json,Does.Contain("s1"));
+        Assert.That(json,Does.Contain("Block_Damage_001"));
+        var host2=new GameObject("log2");
+        var log2=host2.AddComponent<DestructionStateLog>();
+        log2.ImportSnapshotJson(json);
+        Assert.That(log2.TryGetBroken("s1",out var set),Is.True);
+        Assert.That(set.Count,Is.EqualTo(2));
+        Object.DestroyImmediate(host);Object.DestroyImmediate(host2);
+    }
+
     [Test] public void PoseRegistryRoundTrip(){
         var root=new GameObject("root");
         var a=new GameObject("Block_Damage_000");

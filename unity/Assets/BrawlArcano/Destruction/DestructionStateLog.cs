@@ -43,5 +43,60 @@ namespace BrawlArcano.Destruction {
         }
 
         public void Clear(){broken.Clear();history.Clear();}
+
+        /// <summary>Compact JSON snapshot for late join (no StructureState schema change).</summary>
+        public string ExportSnapshotJson(){
+            var sb=new System.Text.StringBuilder(256);
+            sb.Append("{\"buildings\":{");
+            bool first=true;
+            foreach(var kv in broken){
+                if(kv.Value==null||kv.Value.Count==0)continue;
+                if(!first)sb.Append(',');
+                first=false;
+                sb.Append('"').Append(Escape(kv.Key)).Append("\":[");
+                bool firstId=true;
+                foreach(var id in kv.Value){
+                    if(!firstId)sb.Append(',');
+                    firstId=false;
+                    sb.Append('"').Append(Escape(id)).Append('"');
+                }
+                sb.Append(']');
+            }
+            sb.Append("}}");
+            return sb.ToString();
+        }
+
+        /// <summary>Merge a snapshot produced by ExportSnapshotJson (best-effort parser).</summary>
+        public void ImportSnapshotJson(string json){
+            if(string.IsNullOrEmpty(json))return;
+            // Minimal parse: "buildingId":["chunk",...]
+            int i=0;
+            while(i<json.Length){
+                int keyStart=json.IndexOf('"',i);
+                if(keyStart<0)break;
+                int keyEnd=json.IndexOf('"',keyStart+1);
+                if(keyEnd<0)break;
+                string key=json.Substring(keyStart+1,keyEnd-keyStart-1);
+                if(key=="buildings"){i=keyEnd+1;continue;}
+                int arr=json.IndexOf('[',keyEnd);
+                int arrEnd=arr>=0?json.IndexOf(']',arr):-1;
+                if(arr<0||arrEnd<0){i=keyEnd+1;continue;}
+                // Only treat keys that look like structure ids (skip nested noise).
+                if(key.Length>0&&key!="buildings"){
+                    var list=new List<string>();
+                    int p=arr+1;
+                    while(p<arrEnd){
+                        int a=json.IndexOf('"',p);if(a<0||a>=arrEnd)break;
+                        int b=json.IndexOf('"',a+1);if(b<0||b>arrEnd)break;
+                        list.Add(json.Substring(a+1,b-a-1));
+                        p=b+1;
+                    }
+                    if(list.Count>0)Record(key,list,default);
+                }
+                i=arrEnd+1;
+            }
+        }
+
+        static string Escape(string s)=>s.Replace("\\","\\\\").Replace("\"","\\\"");
     }
 }
