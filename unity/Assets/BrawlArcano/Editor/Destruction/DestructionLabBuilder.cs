@@ -17,6 +17,7 @@ namespace BrawlArcano.EditorTools {
             var labGo=new GameObject("DestructionLaboratory");
             var lab=labGo.AddComponent<DestructionLaboratory>();
             labGo.AddComponent<StructureDestructibleBootstrap>();
+            labGo.AddComponent<StructureDestructionAudit>();
 
             Place("WallStone",$"{Gen}/wall_stone_42.fbx",new Vector3(-6,0,0));
             Place("WallWood",$"{Gen}/wall_wood_07.fbx",new Vector3(-1,0,0));

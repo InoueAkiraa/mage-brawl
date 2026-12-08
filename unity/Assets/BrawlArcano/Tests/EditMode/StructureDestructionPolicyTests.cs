@@ -46,4 +46,23 @@ public sealed class StructureDestructionPolicyTests {
         Object.DestroyImmediate(wall.gameObject);
         Object.DestroyImmediate(p);
     }
+
+    [Test] public void Bootstrap_BindAllProducesCoverageReport(){
+        var p=ScriptableObject.CreateInstance<StructureDestructionPolicy>();
+        p.bindTemporary=false;
+        var a=Make("wall");          // eligible
+        var b=Make("tower");         // eligible
+        var c=Make("wall",fixedFlag:true); // skipped
+        var d=Make("wall",temporary:true); // skipped by policy
+        var r=StructureDestructibleBootstrap.BindAll(p);
+        Assert.That(r.total,Is.GreaterThanOrEqualTo(4));
+        Assert.That(r.eligible,Is.GreaterThanOrEqualTo(2));
+        Assert.That(r.bound+r.alreadyBound,Is.GreaterThanOrEqualTo(2));
+        Assert.That(r.skippedByPolicy,Is.GreaterThanOrEqualTo(2));
+        Object.DestroyImmediate(a.gameObject);
+        Object.DestroyImmediate(b.gameObject);
+        Object.DestroyImmediate(c.gameObject);
+        Object.DestroyImmediate(d.gameObject);
+        Object.DestroyImmediate(p);
+    }
 }

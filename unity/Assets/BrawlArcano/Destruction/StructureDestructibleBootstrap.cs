@@ -9,13 +9,48 @@ namespace BrawlArcano.Destruction {
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class StructureDestructibleBootstrap : MonoBehaviour {
+        public struct BindReport {
+            public int total;
+            public int eligible;
+            public int bound;
+            public int alreadyBound;
+            public int skippedByPolicy;
+            public int failed;
+        }
+
         [SerializeField] bool autoBind=true;
         [SerializeField] StructureDestructionPolicy policy;
 
         void Start(){
             if(!autoBind)return;
-            foreach(var st in FindObjectsByType<StructureView>(FindObjectsInactive.Exclude,FindObjectsSortMode.None))
-                TryBind(st,policy);
+            var report=BindAll(policy);
+            Debug.Log($"[DestructionBootstrap] total={report.total} eligible={report.eligible} bound={report.bound} already={report.alreadyBound} skipped={report.skippedByPolicy} failed={report.failed}");
+        }
+
+        public static BindReport BindAll(StructureDestructionPolicy policy=null){
+            var report=new BindReport();
+            foreach(var st in FindObjectsByType<StructureView>(FindObjectsInactive.Exclude,FindObjectsSortMode.None)){
+                report.total++;
+                if(!st||st.spec==null||st.spec.@fixed){
+                    report.skippedByPolicy++;
+                    continue;
+                }
+                policy ??= DefaultPolicy;
+                if(!policy.ShouldBind(st)){
+                    report.skippedByPolicy++;
+                    continue;
+                }
+                report.eligible++;
+                var existing=st.GetComponent<DestructibleBuilding>()??st.GetComponentInChildren<DestructibleBuilding>(true);
+                if(existing){
+                    report.alreadyBound++;
+                    continue;
+                }
+                var created=TryBind(st,policy);
+                if(created)report.bound++;
+                else report.failed++;
+            }
+            return report;
         }
 
         public static DestructibleBuilding TryBind(StructureView st,StructureDestructionPolicy policy=null){
