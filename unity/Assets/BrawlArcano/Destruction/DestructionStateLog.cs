@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System;
 using UnityEngine;
 
 namespace BrawlArcano.Destruction {
@@ -7,6 +8,14 @@ namespace BrawlArcano.Destruction {
     /// Server can eventually snapshot this; locally it accumulates from ApplyImpact / net events.
     /// </summary>
     public sealed class DestructionStateLog : MonoBehaviour {
+        [Serializable] struct Snapshot {
+            public List<BuildingBroken> buildings;
+        }
+        [Serializable] struct BuildingBroken {
+            public string id;
+            public List<string> broken;
+        }
+
         public static DestructionStateLog Instance{get;private set;}
         readonly Dictionary<string,HashSet<string>> broken=new Dictionary<string,HashSet<string>>();
         readonly List<DestructionNetEvent> history=new List<DestructionNetEvent>(128);
@@ -46,30 +55,36 @@ namespace BrawlArcano.Destruction {
 
         /// <summary>Compact JSON snapshot for late join (no StructureState schema change).</summary>
         public string ExportSnapshotJson(){
-            var sb=new System.Text.StringBuilder(256);
-            sb.Append("{\"buildings\":{");
-            bool first=true;
+            var snap=new Snapshot{buildings=new List<BuildingBroken>(broken.Count)};
             foreach(var kv in broken){
-                if(kv.Value==null||kv.Value.Count==0)continue;
-                if(!first)sb.Append(',');
-                first=false;
-                sb.Append('"').Append(Escape(kv.Key)).Append("\":[");
-                bool firstId=true;
-                foreach(var id in kv.Value){
-                    if(!firstId)sb.Append(',');
-                    firstId=false;
-                    sb.Append('"').Append(Escape(id)).Append('"');
-                }
-                sb.Append(']');
+                if(string.IsNullOrEmpty(kv.Key)||kv.Value==null||kv.Value.Count==0)continue;
+                var ids=new List<string>(kv.Value);
+                ids.Sort(StringComparer.Ordinal);
+                snap.buildings.Add(new BuildingBroken{id=kv.Key,broken=ids});
             }
-            sb.Append("}}");
-            return sb.ToString();
+            snap.buildings.Sort((a,b)=>string.CompareOrdinal(a.id,b.id));
+            return JsonUtility.ToJson(snap);
         }
 
         /// <summary>Merge a snapshot produced by ExportSnapshotJson (best-effort parser).</summary>
         public void ImportSnapshotJson(string json){
             if(string.IsNullOrEmpty(json))return;
-            // Minimal parse: "buildingId":["chunk",...]
+            try{
+                var snap=JsonUtility.FromJson<Snapshot>(json);
+                if(snap.buildings!=null&&snap.buildings.Count>0){
+                    for(int i=0;i<snap.buildings.Count;i++){
+                        var e=snap.buildings[i];
+                        if(string.IsNullOrEmpty(e.id)||e.broken==null||e.broken.Count==0)continue;
+                        Record(e.id,e.broken,default);
+                    }
+                    return;
+                }
+            }catch{}
+            // Backward compatibility for legacy {"buildings":{"id":["chunk"]}} snapshots.
+            ImportLegacySnapshot(json);
+        }
+
+        void ImportLegacySnapshot(string json){
             int i=0;
             while(i<json.Length){
                 int keyStart=json.IndexOf('"',i);
@@ -81,8 +96,7 @@ namespace BrawlArcano.Destruction {
                 int arr=json.IndexOf('[',keyEnd);
                 int arrEnd=arr>=0?json.IndexOf(']',arr):-1;
                 if(arr<0||arrEnd<0){i=keyEnd+1;continue;}
-                // Only treat keys that look like structure ids (skip nested noise).
-                if(key.Length>0&&key!="buildings"){
+                if(key.Length>0){
                     var list=new List<string>();
                     int p=arr+1;
                     while(p<arrEnd){
@@ -96,7 +110,5 @@ namespace BrawlArcano.Destruction {
                 i=arrEnd+1;
             }
         }
-
-        static string Escape(string s)=>s.Replace("\\","\\\\").Replace("\"","\\\"");
     }
 }

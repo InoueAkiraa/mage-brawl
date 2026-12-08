@@ -171,6 +171,18 @@ public sealed class DestructionAcceptanceTests {
         Object.DestroyImmediate(host);Object.DestroyImmediate(host2);
     }
 
+    [Test] public void LateJoinLegacySnapshotStillParses(){
+        var host=new GameObject("log");
+        var log=host.AddComponent<DestructionStateLog>();
+        string legacy="{\"buildings\":{\"s1\":[\"Block_Damage_001\",\"Block_Damage_002\"],\"s2\":[\"Block_Damage_000\"]}}";
+        log.ImportSnapshotJson(legacy);
+        Assert.That(log.TryGetBroken("s1",out var set),Is.True);
+        Assert.That(set.Count,Is.EqualTo(2));
+        Assert.That(log.TryGetBroken("s2",out var set2),Is.True);
+        Assert.That(set2.Count,Is.EqualTo(1));
+        Object.DestroyImmediate(host);
+    }
+
     [Test] public void PoseRegistryRoundTrip(){
         var root=new GameObject("root");
         var a=new GameObject("Block_Damage_000");
