@@ -27,10 +27,13 @@ namespace BrawlArcano.Destruction {
         readonly List<Rigidbody> activeBodies=new List<Rigidbody>(32);
         readonly FragmentPoseRegistry poses=new FragmentPoseRegistry();
         IFractureBackend fracture=NullFractureBackend.Instance;
+        IDestructionNetSink netSink=LocalDestructionNetSink.Instance;
+        uint netSequence;
         int aliveStructural;
         string assetId;
         int seed;
         bool[] overloaded;
+        readonly List<string> brokenIds=new List<string>(32);
 
         public string AssetId=>assetId;
         public int Seed=>seed;
@@ -41,6 +44,7 @@ namespace BrawlArcano.Destruction {
         public bool[] AliveFlags=>alive;
 
         public void SetFractureBackend(IFractureBackend backend)=>fracture=backend??NullFractureBackend.Instance;
+        public void SetNetSink(IDestructionNetSink sink)=>netSink=sink??LocalDestructionNetSink.Instance;
         public void ApplyQuality(DestructionQualityProfile quality){
             if(!quality)return;
             maxActiveBodies=Mathf.Max(8,quality.maxActiveBodies);
@@ -205,6 +209,7 @@ namespace BrawlArcano.Destruction {
                 if(nearest>=0)query.Add(nearest);
             }
             bool any=false;
+            brokenIds.Clear();
             var toDetach=new List<int>(query.Count);
             for(int q=0;q<query.Count;q++){
                 int i=query[q];
@@ -221,16 +226,38 @@ namespace BrawlArcano.Destruction {
                 toDetach.Add(i);
             }
             for(int t=0;t<toDetach.Count;t++){
-                DetachChunk(toDetach[t],impact);
+                int idx=toDetach[t];
+                brokenIds.Add(graph.Nodes[idx].id);
+                DetachChunk(idx,impact);
                 any=true;
             }
             if(any){
                 // Tiny residual supports under heavy mass should fail (approximate load).
-                if(graph.ApplyApproximateLoad()>0)RecomputeSupport();
-                else RecomputeSupport();
+                graph.ApplyApproximateLoad();
+                RecomputeSupport();
                 ReleaseUnsupported(impact);
+                PublishNet(impact);
             }
             return any;
+        }
+
+        void PublishNet(in DestructionImpact impact){
+            if(netSink==null||brokenIds.Count==0)return;
+            netSequence++;
+            var evt=new DestructionNetEvent{
+                assetId=assetId,
+                buildingInstanceId=gameObject.GetInstanceID().ToString(),
+                seed=seed,
+                point=impact.point,
+                normal=impact.normal,
+                intensity=impact.intensity,
+                radius=impact.radius,
+                impulse=impact.impulse,
+                element=impact.element,
+                brokenChunkIds=brokenIds.ToArray(),
+                sequence=netSequence
+            };
+            netSink.Publish(evt);
         }
 
         void WeakenBondsAt(int node,float amount){

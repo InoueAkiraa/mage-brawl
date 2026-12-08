@@ -35,6 +35,7 @@ def main(argv=None):
             "curtain_wall",
             "ruins",
             "gate",
+            "stairs",
         ],
     )
     p.add_argument("--seed", type=int, default=42)
@@ -150,6 +151,15 @@ def main(argv=None):
             opening=2.4 if args.width == 4.0 else max(1.6, args.width * 0.6),
             height=3.6 if args.height == 2.8 else args.height,
             thickness=0.7 if args.thickness == 0.55 else args.thickness,
+            profile=profile,
+        )
+    elif args.type == "stairs":
+        from generators.stairs import plan_stairs as plan_wall, build_blender
+
+        plan = plan_wall(
+            seed=args.seed,
+            steps=10 if args.width == 4.0 else max(6, int(args.width * 2)),
+            width=1.4 if args.thickness == 0.55 else max(1.0, args.thickness * 2),
             profile=profile,
         )
     else:

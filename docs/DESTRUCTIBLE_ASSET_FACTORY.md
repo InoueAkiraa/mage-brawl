@@ -20,7 +20,7 @@ blender --background --factory-startup --python tools/asset_factory/generate_ass
   --type pillar --seed 11 --height 4.2 --out unity/Assets/BrawlArcano/Art/Generated/Buildings/pillar_11
 ```
 
-Tipos atuais: `stone_wall`, `wood_wall`, `pillar`, `wizard_tower`, `bridge`, `glass_panel`, `medieval_house`, `curtain_wall`, `ruins`, `gate`. Mesma seed + params + `generator_version` ⇒ mesmo `input_hash` e geometria.
+Tipos atuais: `stone_wall`, `wood_wall`, `pillar`, `wizard_tower`, `bridge`, `glass_panel`, `medieval_house`, `curtain_wall`, `ruins`, `gate`, `stairs`. Mesma seed + params + `generator_version` ⇒ mesmo `input_hash` e geometria.
 
 ```bash
 # Assets externos → manifesto + validação (ready=false sem --roles-json)

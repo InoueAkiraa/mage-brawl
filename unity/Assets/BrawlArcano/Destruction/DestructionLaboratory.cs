@@ -13,6 +13,7 @@ namespace BrawlArcano.Destruction {
         static readonly string[] Elements={"fire","wind","ice","thunder","gravity","rock","water"};
         int elementIndex;
         Camera cam;
+        DestructionMetrics metrics;
         int lastHits;
         float lastImpactTime;
 
@@ -23,6 +24,8 @@ namespace BrawlArcano.Destruction {
             cam=Camera.main;
             if(!FindFirstObjectByType<StructureDestructibleBootstrap>())
                 gameObject.AddComponent<StructureDestructibleBootstrap>();
+            metrics=GetComponent<DestructionMetrics>()??gameObject.AddComponent<DestructionMetrics>();
+            if(!GetComponent<DestructionLodController>())gameObject.AddComponent<DestructionLodController>();
         }
 
         void Update(){
@@ -56,6 +59,7 @@ namespace BrawlArcano.Destruction {
             bool any=building.ApplyImpact(impact);
             lastHits=before-building.AliveChunkCount;
             lastImpactTime=Time.time;
+            metrics?.NoteImpact();
             Debug.Log($"[Lab] hit {building.name} broke={lastHits} alive={building.AliveChunkCount} element={impact.element}");
             return any;
         }
