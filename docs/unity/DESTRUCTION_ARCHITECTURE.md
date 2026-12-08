@@ -42,7 +42,7 @@ Manifest `destruction.manifest.v1` (JSON next to FBX): seed, generator version, 
 | 5 OpenFracture / advanced | Partial | OpenFracture **6d0ddff** + wind cut; telekinesis/ice hooks; CoACD deferred |
 | 6 Building Studio | Done (v1) | UI Toolkit + prefab/lab builders + AI `RunFactory` |
 | 7 Perf / tests | Partial | Python A–M + sim; EditMode; PlayMode `DestructionLabSmoke` A–M + Lab suite T + `DestructionMetrics.ExportJson` — PhysX run needs license |
-| 8 Art refine | Ongoing | Citadel wear chips on stone_wall v3; previews; NL→params; pooled FX; interior tint; elemental weaken |
+| 8 Art refine | Ongoing | Citadel wear chips; previews; NL→params; pooled FX; interior tint; `damage_*` also via Resources (`sync_damage_kits_to_resources.py`) without ProjectBuilder |
 
 **All constructions destructible:** `ArenaFactory.CreateStructure` + `StructureDestructibleBootstrap` bind every non-`fixed` StructureView (incl. temporary ice walls / `arena.Cover`). Authored `Block_*` or `RuntimeMeshChunker`. Envelope colliders + HP authority unchanged. Headless: `structure_coverage_report.py`. Skill: `.agents/skills/destructible-asset-factory/SKILL.md`.
 
