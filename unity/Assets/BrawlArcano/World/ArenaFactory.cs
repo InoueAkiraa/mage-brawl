@@ -157,6 +157,10 @@ namespace BrawlArcano.World {
                 if(t.name=="RuinBase")st.ruin=t;
                 if(t.name=="Celestial instrument")st.instrument=t;
             }
+            // All non-fixed constructions (incl. temporary ice walls) join Destruction Engine at spawn.
+            // Envelope collider on StructureView stays authoritative for cover HP.
+            if(!spec.@fixed)
+                BrawlArcano.Destruction.StructureDestructibleBootstrap.TryBind(st);
             return st;
         }
         public static ArenaRuntime Create(ArenaSpec spec,ArtCatalog art,Func<string,Mesh,Mesh> saveTerrain)

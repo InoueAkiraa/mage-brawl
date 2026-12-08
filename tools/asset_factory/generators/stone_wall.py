@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from art_style.load_profile import load as load_profile
 
 
-GENERATOR_VERSION = 2
+GENERATOR_VERSION = 3
 SCHEMA = "destruction.manifest.v1"
 
 
@@ -139,6 +139,10 @@ def plan_wall(
         "thickness": thickness,
         "course_h": course_h,
         "profile": profile.get("id", "citadel"),
+        "generator_version": GENERATOR_VERSION,
+        "wear_edge_chip_p": float(wear.get("edge_chip_probability", 0.0)),
+        "wear_height_jitter": float(wear.get("height_jitter_m", 0.0)),
+        "mortar_gap": float(profile.get("mortar_gap_m", 0.018)),
     }
     digest = hashlib.sha256(repr(sorted(params.items())).encode()).hexdigest()[:16]
     return {
@@ -179,6 +183,10 @@ def build_blender(plan: dict, out_fbx: Path, out_manifest: Path):
     bpy.context.collection.objects.link(module)
     module.parent = root
 
+    wear = (plan.get("params") or {})
+    chip_p = float(wear.get("wear_edge_chip_p", 0.14))
+    rng = _seeded(int((plan.get("params") or {}).get("seed", 1)))
+
     for ch in plan["chunks"]:
         m = Mesh(ch["name"])
         m.block(tuple(ch["center"]), tuple(ch["size"]), ch["material"], ch.get("bevel", 0.03))
@@ -190,6 +198,19 @@ def build_blender(plan: dict, out_fbx: Path, out_manifest: Path):
         ob["role"] = ch["role"]
         ob["structural"] = ch["structural"]
         ob["strength"] = ch["strength"]
+        # Citadel wear chips: cosmetic-only children (Wear_*) — ignored by BindChunks / RuntimeMeshChunker.
+        if rng.random() < chip_p:
+            cx, cy, cz = ch["center"]
+            sx, sy, sz = ch["size"]
+            chip = Mesh(f"Wear_Chip_{ch['name']}")
+            chip.block(
+                (cx + rng.uniform(-sx * 0.35, sx * 0.35), cy + sy * 0.52, cz + rng.uniform(-sz * 0.25, sz * 0.25)),
+                (rng.uniform(0.04, 0.09), rng.uniform(0.03, 0.06), rng.uniform(0.04, 0.08)),
+                "BrokenInterior",
+                0.01,
+            )
+            chip_ob = chip.obj(mats)
+            chip_ob.parent = ob
 
     out_fbx = Path(out_fbx)
     out_fbx.parent.mkdir(parents=True, exist_ok=True)

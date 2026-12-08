@@ -384,6 +384,9 @@ namespace BrawlArcano.Gameplay {
         void BindDestructibleStructures(){
             if(!arena)return;
             foreach(var st in arena.structures)StructureDestructibleBootstrap.TryBind(st);
+            // Spell-created cover (ice walls, etc.) lives in Cover, not structures[].
+            if(arena.Cover!=null)
+                foreach(var st in arena.Cover)StructureDestructibleBootstrap.TryBind(st);
         }
         void OnDestroy(){chaosCombat?.Dispose();chaosWorldRules?.Clear();liveEvents?.Dispose();if(graphics)graphics.Changed-=OnGraphicsChanged;input?.Dispose();Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}
     }

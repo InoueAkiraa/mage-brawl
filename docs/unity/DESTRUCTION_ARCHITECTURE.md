@@ -42,9 +42,9 @@ Manifest `destruction.manifest.v1` (JSON next to FBX): seed, generator version, 
 | 5 OpenFracture / advanced | Partial | OpenFracture **6d0ddff** + wind cut; telekinesis/ice hooks; CoACD deferred |
 | 6 Building Studio | Done (v1) | UI Toolkit + prefab/lab builders + AI `RunFactory` |
 | 7 Perf / tests | Partial | Python A–M + sim; EditMode; PlayMode `DestructionLabSmoke` A–M + Lab suite T + `DestructionMetrics.ExportJson` — PhysX run needs license |
-| 8 Art refine | Ongoing | Citadel wear; previews; NL→params; pooled FX + rupture audio; interior fracture tint; elemental weaken zones |
+| 8 Art refine | Ongoing | Citadel wear chips on stone_wall v3; previews; NL→params; pooled FX; interior tint; elemental weaken |
 
-**All constructions destructible:** `StructureDestructibleBootstrap` binds `StructureView` by `StructureDestructionPolicy` (default: every non-fixed structure). Uses authored `Block_*` or runtime grid chunks. Arena collision envelopes and HP authority unchanged. Headless inventory: `python3 tools/asset_factory/structure_coverage_report.py` → `docs/unity/destruction_structure_coverage.json`. Agent skill: `.agents/skills/destructible-asset-factory/SKILL.md`.
+**All constructions destructible:** `ArenaFactory.CreateStructure` + `StructureDestructibleBootstrap` bind every non-`fixed` StructureView (incl. temporary ice walls / `arena.Cover`). Authored `Block_*` or `RuntimeMeshChunker`. Envelope colliders + HP authority unchanged. Headless: `structure_coverage_report.py`. Skill: `.agents/skills/destructible-asset-factory/SKILL.md`.
 
 See `docs/DESTRUCTIBLE_ASSET_FACTORY.md` and `docs/DESTRUCTION_DEPENDENCIES.md`.
 

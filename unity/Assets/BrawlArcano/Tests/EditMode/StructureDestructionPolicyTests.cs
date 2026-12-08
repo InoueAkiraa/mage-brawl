@@ -65,4 +65,21 @@ public sealed class StructureDestructionPolicyTests {
         Object.DestroyImmediate(d.gameObject);
         Object.DestroyImmediate(p);
     }
+
+    [Test] public void Bootstrap_DefaultPolicyBindsTemporaryIceWall(){
+        var ice=Make("icewall",temporary:true);
+        // Need a visual mesh so RuntimeMeshChunker can spawn Block_* cells.
+        var visual=new GameObject("Visual");
+        visual.transform.SetParent(ice.transform,false);
+        ice.visual=visual.transform;
+        var box=GameObject.CreatePrimitive(PrimitiveType.Cube);
+        box.transform.SetParent(visual.transform,false);
+        box.transform.localScale=new Vector3(2f,2.2f,.4f);
+        var bound=StructureDestructibleBootstrap.TryBind(ice);
+        Assert.That(bound,Is.Not.Null);
+        Assert.That(bound.MaterialProfile,Is.Not.Null);
+        Assert.That(bound.MaterialProfile.id,Is.EqualTo("ice"));
+        Assert.That(bound.AliveChunkCount,Is.GreaterThanOrEqualTo(4));
+        Object.DestroyImmediate(ice.gameObject);
+    }
 }

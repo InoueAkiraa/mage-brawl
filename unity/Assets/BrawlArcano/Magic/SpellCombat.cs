@@ -172,6 +172,8 @@ namespace BrawlArcano.Magic {
             var w=s.spec.wall;
             var spec=new StructureSpec{id="wall_"+a.State.Id+"_"+now.ToString("F3"),kind="icewall",shape="box",x=point.x,y=point.y,z=point.z,ry=Mathf.Atan2(dir.x,dir.z),w=w.width,d=w.depth,h=w.height,hp=w.hp};
             var view=ArenaFactory.CreateStructure(spec,art,arena.transform,true);view.Initialize();arena.Cover.Add(view);
+            // CreateStructure already TryBinds; re-assert so ice walls always get DestructibleBuilding.
+            BrawlArcano.Destruction.StructureDestructibleBootstrap.TryBind(view);
             walls.Add(new Wall{view=view,caster=a,expires=now+w.time});Impact(a,s,point,w.width*.5f,now);
         }
         Vector3? GroundContact(Vector3 p,float now){

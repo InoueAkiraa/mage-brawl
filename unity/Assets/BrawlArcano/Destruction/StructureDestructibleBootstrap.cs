@@ -87,9 +87,10 @@ namespace BrawlArcano.Destruction {
         static string MaterialKind(StructureView st){
             var k=st.spec.kind??"";
             if(k=="tree"||k=="bigtree")return "wood";
-            if(k=="icepillar"||k.Contains("ice")||k.Contains("glacier"))return "ice";
+            if(k=="icewall"||k=="icepillar"||k.Contains("ice")||k.Contains("glacier"))return "ice";
             if(k=="crystal")return "crystal";
             if(k=="basalt")return "stone";
+            if(st.temporary)return "ice";
             return "stone";
         }
 

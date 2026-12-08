@@ -27,7 +27,7 @@ Auditoria de cobertura: tecla **Y** (`StructureDestructionAudit`) imprime quanta
 
 Matriz A–M: `docs/unity/DESTRUCTION_ACCEPTANCE.md`.
 
-Arena: `StructureDestructibleBootstrap` + `StructureDestructionPolicy` tornam `StructureView` destrutível por política (padrão: toda não-`fixed`) com Block_* autorados ou `RuntimeMeshChunker`.
+Arena: `ArenaFactory.CreateStructure` + `StructureDestructibleBootstrap` / `StructureDestructionPolicy` tornam toda `StructureView` não-`fixed` destrutível (inclui ice walls temporárias em `arena.Cover`) com Block_* autorados ou `RuntimeMeshChunker`.
 
 ```bash
 # Lote + cache incremental
