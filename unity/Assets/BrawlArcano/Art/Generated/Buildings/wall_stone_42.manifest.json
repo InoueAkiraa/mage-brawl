@@ -2,7 +2,7 @@
   "schema_version": 1,
   "schema": "destruction.manifest.v1",
   "generator": "stone_wall",
-  "generator_version": 1,
+  "generator_version": 2,
   "params": {
     "type": "stone_wall",
     "seed": 42,
@@ -22,13 +22,13 @@
       "material": "CitadelRecess",
       "level": 3,
       "center": [
-        -1.6791,
-        -0.0099,
-        0.1948
+        -1.8124,
+        -0.0264,
+        0.2033
       ],
       "size": [
-        0.6282,
-        0.5657,
+        0.37,
+        0.5335,
         0.378
       ],
       "bevel": 0.042,
@@ -44,16 +44,16 @@
       "material": "CitadelRecess",
       "level": 3,
       "center": [
-        -1.1248,
-        -0.0207,
-        0.1855
+        -1.3343,
+        -0.0268,
+        0.1702
       ],
       "size": [
-        0.4293,
-        0.538,
+        0.5605,
+        0.556,
         0.378
       ],
-      "bevel": 0.0294,
+      "bevel": 0.042,
       "strength": 1.35,
       "density": 2200.0,
       "anchored": true
@@ -66,16 +66,16 @@
       "material": "CitadelRecess",
       "level": 3,
       "center": [
-        -0.5711,
-        -0.0123,
-        0.2026
+        -0.7151,
+        0.0085,
+        0.1787
       ],
       "size": [
-        0.632,
-        0.5622,
+        0.6196,
+        0.5579,
         0.378
       ],
-      "bevel": 0.0294,
+      "bevel": 0.042,
       "strength": 1.35,
       "density": 2200.0,
       "anchored": true
@@ -88,13 +88,13 @@
       "material": "CitadelRecess",
       "level": 3,
       "center": [
-        0.0897,
-        -0.0152,
-        0.1885
+        -0.1251,
+        0.0435,
+        0.1677
       ],
       "size": [
-        0.6493,
-        0.5339,
+        0.5213,
+        0.5639,
         0.378
       ],
       "bevel": 0.0294,
@@ -110,13 +110,13 @@
       "material": "CitadelRecess",
       "level": 3,
       "center": [
-        0.7902,
-        0.0135,
-        0.1935
+        0.5058,
+        0.0219,
+        0.209
       ],
       "size": [
-        0.7031,
-        0.5451,
+        0.6478,
+        0.5521,
         0.378
       ],
       "bevel": 0.042,
@@ -132,13 +132,35 @@
       "material": "CitadelRecess",
       "level": 3,
       "center": [
-        1.5788,
-        0.0052,
-        0.1969
+        1.2227,
+        0.0344,
+        0.1995
       ],
       "size": [
-        0.8261,
-        0.5318,
+        0.7561,
+        0.5391,
+        0.378
+      ],
+      "bevel": 0.0294,
+      "strength": 1.35,
+      "density": 2200.0,
+      "anchored": true
+    },
+    {
+      "id": "wall_0000002a_0006",
+      "name": "Block_Damage_006",
+      "role": "foundation",
+      "structural": true,
+      "material": "CitadelRecess",
+      "level": 3,
+      "center": [
+        1.7879,
+        -0.0254,
+        0.1679
+      ],
+      "size": [
+        0.3707,
+        0.5446,
         0.378
       ],
       "bevel": 0.042,
@@ -147,68 +169,46 @@
       "anchored": true
     },
     {
-      "id": "wall_0000002a_0006",
-      "name": "Block_Damage_006",
+      "id": "wall_0000002a_0007",
+      "name": "Block_Damage_007",
       "role": "structural_wall",
       "structural": true,
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        -1.7508,
-        -0.0185,
-        0.5695
+        -1.4366,
+        0.0416,
+        0.5979
       ],
       "size": [
-        0.48,
-        0.5554,
+        0.4586,
+        0.5592,
         0.378
       ],
       "bevel": 0.042,
       "strength": 1.0,
-      "density": 2200.0,
-      "anchored": false
-    },
-    {
-      "id": "wall_0000002a_0007",
-      "name": "Block_Damage_007",
-      "role": "infill_wall",
-      "structural": false,
-      "material": "CitadelAshlar",
-      "level": 3,
-      "center": [
-        -1.2234,
-        -0.0128,
-        0.6034
-      ],
-      "size": [
-        0.5293,
-        0.5544,
-        0.378
-      ],
-      "bevel": 0.042,
-      "strength": 0.72,
       "density": 2200.0,
       "anchored": false
     },
     {
       "id": "wall_0000002a_0008",
       "name": "Block_Damage_008",
-      "role": "structural_wall",
-      "structural": true,
+      "role": "infill_wall",
+      "structural": false,
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        -0.7038,
-        -0.0148,
-        0.607
+        -0.9629,
+        0.0466,
+        0.5956
       ],
       "size": [
-        0.4596,
-        0.5523,
+        0.4364,
+        0.5637,
         0.378
       ],
       "bevel": 0.042,
-      "strength": 1.0,
+      "strength": 0.72,
       "density": 2200.0,
       "anchored": false
     },
@@ -220,13 +220,13 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        -0.1288,
-        0.0121,
-        0.5667
+        -0.3631,
+        -0.0445,
+        0.5741
       ],
       "size": [
-        0.6445,
-        0.5407,
+        0.7305,
+        0.5677,
         0.378
       ],
       "bevel": 0.042,
@@ -237,44 +237,44 @@
     {
       "id": "wall_0000002a_0010",
       "name": "Block_Damage_010",
-      "role": "infill_wall",
-      "structural": false,
+      "role": "structural_wall",
+      "structural": true,
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        0.4533,
-        0.0166,
-        0.5928
+        0.4167,
+        0.0148,
+        0.6024
       ],
       "size": [
-        0.474,
-        0.5666,
+        0.7787,
+        0.5406,
         0.378
       ],
       "bevel": 0.042,
-      "strength": 0.72,
+      "strength": 1.0,
       "density": 2200.0,
       "anchored": false
     },
     {
       "id": "wall_0000002a_0011",
       "name": "Block_Damage_011",
-      "role": "structural_wall",
-      "structural": true,
+      "role": "infill_wall",
+      "structural": false,
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        0.9879,
-        -0.0111,
-        0.5803
+        1.0754,
+        -0.0226,
+        0.6075
       ],
       "size": [
-        0.5632,
-        0.5659,
+        0.4764,
+        0.5388,
         0.378
       ],
       "bevel": 0.042,
-      "strength": 1.0,
+      "strength": 0.72,
       "density": 2200.0,
       "anchored": false
     },
@@ -286,16 +286,16 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        1.6388,
-        0.0219,
-        0.5728
+        1.6615,
+        -0.0389,
+        0.5595
       ],
       "size": [
-        0.6954,
-        0.5344,
+        0.6557,
+        0.5617,
         0.378
       ],
-      "bevel": 0.0294,
+      "bevel": 0.042,
       "strength": 1.0,
       "density": 2200.0,
       "anchored": false
@@ -308,13 +308,13 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        -1.6745,
-        -0.0034,
-        0.9785
+        -1.7992,
+        0.0472,
+        1.0087
       ],
       "size": [
-        0.6239,
-        0.5512,
+        0.3885,
+        0.5305,
         0.378
       ],
       "bevel": 0.042,
@@ -330,16 +330,16 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        -0.9662,
-        -0.0215,
-        0.9992
+        -1.2197,
+        0.0035,
+        0.9875
       ],
       "size": [
-        0.7476,
-        0.5407,
+        0.7039,
+        0.5474,
         0.378
       ],
-      "bevel": 0.042,
+      "bevel": 0.0294,
       "strength": 0.72,
       "density": 2200.0,
       "anchored": false
@@ -352,13 +352,13 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        -0.2626,
-        -0.0029,
-        1.0065
+        -0.5477,
+        0.0358,
+        0.9818
       ],
       "size": [
-        0.6287,
-        0.5405,
+        0.5758,
+        0.5665,
         0.378
       ],
       "bevel": 0.042,
@@ -374,13 +374,13 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        0.3635,
-        0.0182,
-        0.9858
+        0.1256,
+        0.0132,
+        0.9784
       ],
       "size": [
-        0.5782,
-        0.5544,
+        0.7758,
+        0.5516,
         0.378
       ],
       "bevel": 0.042,
@@ -396,16 +396,16 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        0.9062,
-        0.0017,
-        0.9939
+        0.9101,
+        -0.0475,
+        0.9644
       ],
       "size": [
-        0.453,
-        0.543,
+        0.7317,
+        0.5651,
         0.378
       ],
-      "bevel": 0.0294,
+      "bevel": 0.042,
       "strength": 0.72,
       "density": 2200.0,
       "anchored": false
@@ -418,13 +418,13 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        1.3587,
-        0.0167,
-        0.9857
+        1.6357,
+        -0.0421,
+        1.0184
       ],
       "size": [
-        0.405,
-        0.5651,
+        0.6922,
+        0.5494,
         0.378
       ],
       "bevel": 0.0294,
@@ -440,13 +440,13 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        1.7806,
-        -0.0006,
-        0.9937
+        -1.3278,
+        -0.0354,
+        1.3902
       ],
       "size": [
-        0.4095,
-        0.5351,
+        0.7231,
+        0.5649,
         0.378
       ],
       "bevel": 0.042,
@@ -457,44 +457,44 @@
     {
       "id": "wall_0000002a_0020",
       "name": "Block_Damage_020",
-      "role": "structural_wall",
-      "structural": true,
+      "role": "infill_wall",
+      "structural": false,
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        -1.704,
-        -0.0103,
-        1.3908
+        -0.6844,
+        0.0037,
+        1.3841
       ],
       "size": [
-        0.5691,
-        0.5516,
+        0.5611,
+        0.5698,
         0.378
       ],
       "bevel": 0.042,
-      "strength": 1.0,
+      "strength": 0.72,
       "density": 2200.0,
       "anchored": false
     },
     {
       "id": "wall_0000002a_0021",
       "name": "Block_Damage_021",
-      "role": "infill_wall",
-      "structural": false,
+      "role": "structural_wall",
+      "structural": true,
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        -1.0701,
-        -0.0083,
-        1.4015
+        -0.0385,
+        0.0017,
+        1.3664
       ],
       "size": [
-        0.6608,
-        0.5507,
+        0.6699,
+        0.5535,
         0.378
       ],
       "bevel": 0.042,
-      "strength": 0.72,
+      "strength": 1.0,
       "density": 2200.0,
       "anchored": false
     },
@@ -506,13 +506,13 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        -0.4968,
-        -0.0071,
-        1.3794
+        0.5446,
+        -0.0408,
+        1.3822
       ],
       "size": [
-        0.4416,
-        0.5328,
+        0.4685,
+        0.5644,
         0.378
       ],
       "bevel": 0.042,
@@ -523,44 +523,44 @@
     {
       "id": "wall_0000002a_0023",
       "name": "Block_Damage_023",
-      "role": "structural_wall",
-      "structural": true,
+      "role": "infill_wall",
+      "structural": false,
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        0.0587,
-        0.0178,
-        1.3766
+        0.9975,
+        0.0161,
+        1.3655
       ],
       "size": [
-        0.6252,
-        0.5568,
+        0.392,
+        0.5528,
         0.378
       ],
       "bevel": 0.042,
-      "strength": 1.0,
+      "strength": 0.72,
       "density": 2200.0,
       "anchored": false
     },
     {
       "id": "wall_0000002a_0024",
       "name": "Block_Damage_024",
-      "role": "infill_wall",
-      "structural": false,
+      "role": "structural_wall",
+      "structural": true,
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        0.63,
-        0.0192,
-        1.3888
+        1.6178,
+        0.0293,
+        1.3634
       ],
       "size": [
-        0.4751,
-        0.5623,
+        0.7637,
+        0.5469,
         0.378
       ],
       "bevel": 0.042,
-      "strength": 0.72,
+      "strength": 1.0,
       "density": 2200.0,
       "anchored": false
     },
@@ -572,13 +572,13 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        1.1225,
-        -0.003,
-        1.3867
+        -1.6285,
+        0.0461,
+        1.7728
       ],
       "size": [
-        0.4665,
-        0.5569,
+        0.708,
+        0.5645,
         0.378
       ],
       "bevel": 0.042,
@@ -589,22 +589,22 @@
     {
       "id": "wall_0000002a_0026",
       "name": "Block_Damage_026",
-      "role": "structural_wall",
-      "structural": true,
+      "role": "infill_wall",
+      "structural": false,
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        1.6816,
-        -0.0043,
-        1.4013
+        -1.032,
+        -0.0049,
+        1.7778
       ],
       "size": [
-        0.6077,
-        0.5376,
+        0.4774,
+        0.5669,
         0.378
       ],
       "bevel": 0.042,
-      "strength": 1.0,
+      "strength": 0.72,
       "density": 2200.0,
       "anchored": false
     },
@@ -616,13 +616,13 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        -1.7099,
-        -0.0097,
-        1.8026
+        -0.4608,
+        0.0048,
+        1.7952
       ],
       "size": [
-        0.5595,
-        0.5645,
+        0.5707,
+        0.5688,
         0.378
       ],
       "bevel": 0.042,
@@ -633,44 +633,44 @@
     {
       "id": "wall_0000002a_0028",
       "name": "Block_Damage_028",
-      "role": "infill_wall",
-      "structural": false,
+      "role": "structural_wall",
+      "structural": true,
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        -1.1134,
-        0.022,
-        1.8122
+        0.2474,
+        -0.0318,
+        1.7771
       ],
       "size": [
-        0.5961,
-        0.5639,
+        0.8027,
+        0.5323,
         0.378
       ],
       "bevel": 0.042,
-      "strength": 0.72,
+      "strength": 1.0,
       "density": 2200.0,
       "anchored": false
     },
     {
       "id": "wall_0000002a_0029",
       "name": "Block_Damage_029",
-      "role": "structural_wall",
-      "structural": true,
+      "role": "infill_wall",
+      "structural": false,
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        -0.5606,
-        -0.0126,
-        1.77
+        0.9458,
+        -0.0224,
+        1.7959
       ],
       "size": [
-        0.4579,
-        0.5694,
+        0.5399,
+        0.5683,
         0.378
       ],
       "bevel": 0.042,
-      "strength": 1.0,
+      "strength": 0.72,
       "density": 2200.0,
       "anchored": false
     },
@@ -682,13 +682,13 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        -0.0603,
-        -0.002,
-        1.8063
+        1.6064,
+        0.0208,
+        1.7703
       ],
       "size": [
-        0.4935,
-        0.5522,
+        0.7694,
+        0.5532,
         0.378
       ],
       "bevel": 0.042,
@@ -699,44 +699,44 @@
     {
       "id": "wall_0000002a_0031",
       "name": "Block_Damage_031",
-      "role": "infill_wall",
-      "structural": false,
+      "role": "structural_wall",
+      "structural": true,
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        0.5312,
-        -0.0089,
-        1.7984
+        -1.2911,
+        0.008,
+        2.2032
       ],
       "size": [
-        0.6566,
-        0.5599,
+        0.717,
+        0.5684,
         0.378
       ],
       "bevel": 0.042,
-      "strength": 0.72,
+      "strength": 1.0,
       "density": 2200.0,
       "anchored": false
     },
     {
       "id": "wall_0000002a_0032",
       "name": "Block_Damage_032",
-      "role": "structural_wall",
-      "structural": true,
+      "role": "infill_wall",
+      "structural": false,
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        1.0946,
-        0.0001,
-        1.78
+        -0.7076,
+        0.009,
+        2.1838
       ],
       "size": [
-        0.4186,
-        0.5332,
+        0.3965,
+        0.5656,
         0.378
       ],
-      "bevel": 0.042,
-      "strength": 1.0,
+      "bevel": 0.0294,
+      "strength": 0.72,
       "density": 2200.0,
       "anchored": false
     },
@@ -748,13 +748,13 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        1.6579,
-        0.0077,
-        1.7703
+        -0.234,
+        0.0114,
+        2.1899
       ],
       "size": [
-        0.6638,
-        0.5398,
+        0.4762,
+        0.5674,
         0.378
       ],
       "bevel": 0.042,
@@ -770,13 +770,13 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        -1.6819,
-        -0.0036,
-        2.191
+        0.2587,
+        -0.0249,
+        2.1927
       ],
       "size": [
-        0.612,
-        0.5382,
+        0.456,
+        0.5426,
         0.378
       ],
       "bevel": 0.042,
@@ -792,16 +792,16 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        -1.0294,
-        -0.0046,
-        2.1833
+        0.8441,
+        -0.004,
+        2.2241
       ],
       "size": [
-        0.6558,
-        0.5601,
+        0.7189,
+        0.5385,
         0.378
       ],
-      "bevel": 0.042,
+      "bevel": 0.0294,
       "strength": 0.72,
       "density": 2200.0,
       "anchored": false
@@ -814,13 +814,13 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        -0.4655,
-        0.0219,
-        2.1785
+        1.6315,
+        0.0363,
+        2.1954
       ],
       "size": [
-        0.4241,
-        0.5406,
+        0.7475,
+        0.5633,
         0.378
       ],
       "bevel": 0.042,
@@ -831,66 +831,66 @@
     {
       "id": "wall_0000002a_0037",
       "name": "Block_Damage_037",
-      "role": "structural_wall",
+      "role": "coping",
       "structural": true,
-      "material": "CitadelAshlar",
+      "material": "CitadelTrim",
       "level": 3,
       "center": [
-        0.1393,
-        0.0167,
-        2.1736
+        -1.645,
+        0.0147,
+        2.5866
       ],
       "size": [
-        0.734,
-        0.5581,
+        0.6516,
+        0.5565,
         0.378
       ],
       "bevel": 0.042,
-      "strength": 1.0,
+      "strength": 0.85,
       "density": 2200.0,
       "anchored": false
     },
     {
       "id": "wall_0000002a_0038",
       "name": "Block_Damage_038",
-      "role": "infill_wall",
-      "structural": false,
-      "material": "CitadelAshlar",
+      "role": "coping",
+      "structural": true,
+      "material": "CitadelTrim",
       "level": 3,
       "center": [
-        0.8383,
-        0.0068,
-        2.1952
+        -0.9247,
+        -0.0366,
+        2.5791
       ],
       "size": [
-        0.6182,
-        0.5565,
+        0.8087,
+        0.5542,
         0.378
       ],
       "bevel": 0.042,
-      "strength": 0.72,
+      "strength": 0.85,
       "density": 2200.0,
       "anchored": false
     },
     {
       "id": "wall_0000002a_0039",
       "name": "Block_Damage_039",
-      "role": "structural_wall",
+      "role": "coping",
       "structural": true,
-      "material": "CitadelAshlar",
+      "material": "CitadelTrim",
       "level": 3,
       "center": [
-        1.5739,
-        -0.0169,
-        2.1859
+        -0.1446,
+        0.0128,
+        2.5813
       ],
       "size": [
-        0.8239,
-        0.5542,
+        0.7025,
+        0.5638,
         0.378
       ],
       "bevel": 0.042,
-      "strength": 1.0,
+      "strength": 0.85,
       "density": 2200.0,
       "anchored": false
     },
@@ -902,13 +902,13 @@
       "material": "CitadelTrim",
       "level": 3,
       "center": [
-        -1.6634,
-        0.0059,
-        2.5854
+        0.438,
+        -0.0213,
+        2.5847
       ],
       "size": [
-        0.6563,
-        0.5638,
+        0.4023,
+        0.5405,
         0.378
       ],
       "bevel": 0.042,
@@ -924,13 +924,13 @@
       "material": "CitadelTrim",
       "level": 3,
       "center": [
-        -1.0957,
-        -0.0098,
-        2.5933
+        1.0229,
+        -0.0069,
+        2.557
       ],
       "size": [
-        0.4312,
-        0.5405,
+        0.7138,
+        0.5662,
         0.378
       ],
       "bevel": 0.042,
@@ -946,79 +946,13 @@
       "material": "CitadelTrim",
       "level": 3,
       "center": [
-        -0.5246,
-        -0.0032,
-        2.5655
+        1.7069,
+        0.0079,
+        2.5633
       ],
       "size": [
-        0.6648,
-        0.5662,
-        0.378
-      ],
-      "bevel": 0.042,
-      "strength": 0.85,
-      "density": 2200.0,
-      "anchored": false
-    },
-    {
-      "id": "wall_0000002a_0043",
-      "name": "Block_Damage_043",
-      "role": "coping",
-      "structural": true,
-      "material": "CitadelTrim",
-      "level": 3,
-      "center": [
-        0.1296,
-        0.0036,
-        2.5695
-      ],
-      "size": [
-        0.5944,
+        0.5892,
         0.566,
-        0.378
-      ],
-      "bevel": 0.042,
-      "strength": 0.85,
-      "density": 2200.0,
-      "anchored": false
-    },
-    {
-      "id": "wall_0000002a_0044",
-      "name": "Block_Damage_044",
-      "role": "coping",
-      "structural": true,
-      "material": "CitadelTrim",
-      "level": 3,
-      "center": [
-        0.7913,
-        0.0176,
-        2.5752
-      ],
-      "size": [
-        0.6846,
-        0.5612,
-        0.378
-      ],
-      "bevel": 0.0294,
-      "strength": 0.85,
-      "density": 2200.0,
-      "anchored": false
-    },
-    {
-      "id": "wall_0000002a_0045",
-      "name": "Block_Damage_045",
-      "role": "coping",
-      "structural": true,
-      "material": "CitadelTrim",
-      "level": 3,
-      "center": [
-        1.5699,
-        0.0053,
-        2.6016
-      ],
-      "size": [
-        0.8366,
-        0.569,
         0.378
       ],
       "bevel": 0.042,
@@ -1030,311 +964,276 @@
   "bonds": [
     {
       "a": "wall_0000002a_0000",
-      "b": "wall_0000002a_0006",
-      "kind": "lateral",
-      "strength": 0.9,
-      "area": 0.2099
-    },
-    {
-      "a": "wall_0000002a_0001",
-      "b": "wall_0000002a_0007",
-      "kind": "lateral",
-      "strength": 0.648,
-      "area": 0.2034
+      "b": "wall_0000002a_0001",
+      "kind": "vertical",
+      "strength": 1.215,
+      "area": 0.1974
     },
     {
       "a": "wall_0000002a_0002",
       "b": "wall_0000002a_0008",
       "kind": "lateral",
+      "strength": 0.648,
+      "area": 0.2109
+    },
+    {
+      "a": "wall_0000002a_0002",
+      "b": "wall_0000002a_0009",
+      "kind": "lateral",
       "strength": 0.9,
-      "area": 0.2088
+      "area": 0.2109
     },
     {
       "a": "wall_0000002a_0003",
       "b": "wall_0000002a_0009",
       "kind": "lateral",
       "strength": 0.9,
-      "area": 0.2018
+      "area": 0.2132
     },
     {
       "a": "wall_0000002a_0004",
       "b": "wall_0000002a_0010",
       "kind": "lateral",
-      "strength": 0.648,
-      "area": 0.206
-    },
-    {
-      "a": "wall_0000002a_0004",
-      "b": "wall_0000002a_0011",
-      "kind": "lateral",
       "strength": 0.9,
-      "area": 0.206
+      "area": 0.2043
     },
     {
       "a": "wall_0000002a_0005",
-      "b": "wall_0000002a_0012",
+      "b": "wall_0000002a_0006",
+      "kind": "vertical",
+      "strength": 1.215,
+      "area": 0.1998
+    },
+    {
+      "a": "wall_0000002a_0005",
+      "b": "wall_0000002a_0011",
       "kind": "lateral",
-      "strength": 0.9,
-      "area": 0.201
+      "strength": 0.648,
+      "area": 0.2037
     },
     {
       "a": "wall_0000002a_0006",
-      "b": "wall_0000002a_0013",
+      "b": "wall_0000002a_0012",
       "kind": "lateral",
       "strength": 0.9,
-      "area": 0.2084
+      "area": 0.2059
     },
     {
       "a": "wall_0000002a_0007",
       "b": "wall_0000002a_0014",
       "kind": "lateral",
       "strength": 0.648,
-      "area": 0.2044
+      "area": 0.2069
     },
     {
       "a": "wall_0000002a_0008",
       "b": "wall_0000002a_0014",
       "kind": "lateral",
       "strength": 0.648,
-      "area": 0.2044
+      "area": 0.2069
+    },
+    {
+      "a": "wall_0000002a_0009",
+      "b": "wall_0000002a_0015",
+      "kind": "lateral",
+      "strength": 0.9,
+      "area": 0.2141
     },
     {
       "a": "wall_0000002a_0010",
       "b": "wall_0000002a_0016",
       "kind": "lateral",
-      "strength": 0.648,
-      "area": 0.2096
+      "strength": 0.9,
+      "area": 0.2043
     },
     {
       "a": "wall_0000002a_0011",
       "b": "wall_0000002a_0017",
       "kind": "lateral",
       "strength": 0.648,
-      "area": 0.2053
-    },
-    {
-      "a": "wall_0000002a_0012",
-      "b": "wall_0000002a_0018",
-      "kind": "lateral",
-      "strength": 0.9,
-      "area": 0.202
-    },
-    {
-      "a": "wall_0000002a_0013",
-      "b": "wall_0000002a_0020",
-      "kind": "lateral",
-      "strength": 0.9,
-      "area": 0.2084
+      "area": 0.2037
     },
     {
       "a": "wall_0000002a_0014",
-      "b": "wall_0000002a_0021",
-      "kind": "lateral",
-      "strength": 0.648,
-      "area": 0.2044
-    },
-    {
-      "a": "wall_0000002a_0015",
-      "b": "wall_0000002a_0022",
-      "kind": "lateral",
-      "strength": 0.9,
-      "area": 0.2014
-    },
-    {
-      "a": "wall_0000002a_0015",
-      "b": "wall_0000002a_0023",
-      "kind": "lateral",
-      "strength": 0.9,
-      "area": 0.2043
-    },
-    {
-      "a": "wall_0000002a_0016",
-      "b": "wall_0000002a_0023",
-      "kind": "lateral",
-      "strength": 0.9,
-      "area": 0.2096
-    },
-    {
-      "a": "wall_0000002a_0016",
-      "b": "wall_0000002a_0024",
-      "kind": "lateral",
-      "strength": 0.648,
-      "area": 0.2096
-    },
-    {
-      "a": "wall_0000002a_0017",
-      "b": "wall_0000002a_0024",
-      "kind": "lateral",
-      "strength": 0.648,
-      "area": 0.2053
-    },
-    {
-      "a": "wall_0000002a_0017",
-      "b": "wall_0000002a_0025",
-      "kind": "lateral",
-      "strength": 0.648,
-      "area": 0.2053
-    },
-    {
-      "a": "wall_0000002a_0018",
       "b": "wall_0000002a_0019",
+      "kind": "lateral",
+      "strength": 0.648,
+      "area": 0.2069
+    },
+    {
+      "a": "wall_0000002a_0015",
+      "b": "wall_0000002a_0016",
       "kind": "vertical",
       "strength": 0.9,
-      "area": 0.2167
+      "area": 0.3176
     },
     {
-      "a": "wall_0000002a_0018",
-      "b": "wall_0000002a_0025",
+      "a": "wall_0000002a_0015",
+      "b": "wall_0000002a_0020",
       "kind": "lateral",
-      "strength": 0.9,
-      "area": 0.2105
+      "strength": 0.648,
+      "area": 0.2141
     },
     {
-      "a": "wall_0000002a_0019",
-      "b": "wall_0000002a_0026",
-      "kind": "lateral",
-      "strength": 0.9,
-      "area": 0.2023
-    },
-    {
-      "a": "wall_0000002a_0020",
-      "b": "wall_0000002a_0027",
+      "a": "wall_0000002a_0016",
+      "b": "wall_0000002a_0021",
       "kind": "lateral",
       "strength": 0.9,
       "area": 0.2085
     },
     {
+      "a": "wall_0000002a_0017",
+      "b": "wall_0000002a_0023",
+      "kind": "lateral",
+      "strength": 0.648,
+      "area": 0.209
+    },
+    {
+      "a": "wall_0000002a_0018",
+      "b": "wall_0000002a_0024",
+      "kind": "lateral",
+      "strength": 0.9,
+      "area": 0.2067
+    },
+    {
+      "a": "wall_0000002a_0019",
+      "b": "wall_0000002a_0020",
+      "kind": "vertical",
+      "strength": 0.648,
+      "area": 0.317
+    },
+    {
+      "a": "wall_0000002a_0019",
+      "b": "wall_0000002a_0025",
+      "kind": "lateral",
+      "strength": 0.9,
+      "area": 0.2134
+    },
+    {
+      "a": "wall_0000002a_0019",
+      "b": "wall_0000002a_0026",
+      "kind": "lateral",
+      "strength": 0.648,
+      "area": 0.2135
+    },
+    {
+      "a": "wall_0000002a_0020",
+      "b": "wall_0000002a_0027",
+      "kind": "lateral",
+      "strength": 0.648,
+      "area": 0.215
+    },
+    {
       "a": "wall_0000002a_0021",
       "b": "wall_0000002a_0028",
       "kind": "lateral",
-      "strength": 0.648,
-      "area": 0.2082
+      "strength": 0.9,
+      "area": 0.2012
     },
     {
       "a": "wall_0000002a_0022",
-      "b": "wall_0000002a_0029",
+      "b": "wall_0000002a_0028",
       "kind": "lateral",
       "strength": 0.9,
-      "area": 0.2014
+      "area": 0.2012
     },
     {
       "a": "wall_0000002a_0024",
-      "b": "wall_0000002a_0031",
+      "b": "wall_0000002a_0030",
       "kind": "lateral",
-      "strength": 0.648,
-      "area": 0.2116
+      "strength": 0.9,
+      "area": 0.2067
     },
     {
       "a": "wall_0000002a_0025",
-      "b": "wall_0000002a_0032",
-      "kind": "lateral",
-      "strength": 0.9,
-      "area": 0.2015
-    },
-    {
-      "a": "wall_0000002a_0026",
-      "b": "wall_0000002a_0033",
-      "kind": "lateral",
-      "strength": 0.9,
-      "area": 0.2032
+      "b": "wall_0000002a_0026",
+      "kind": "vertical",
+      "strength": 0.648,
+      "area": 0.2695
     },
     {
       "a": "wall_0000002a_0027",
-      "b": "wall_0000002a_0034",
+      "b": "wall_0000002a_0032",
+      "kind": "lateral",
+      "strength": 0.648,
+      "area": 0.2138
+    },
+    {
+      "a": "wall_0000002a_0027",
+      "b": "wall_0000002a_0033",
       "kind": "lateral",
       "strength": 0.9,
-      "area": 0.2034
+      "area": 0.2145
     },
     {
       "a": "wall_0000002a_0028",
-      "b": "wall_0000002a_0035",
-      "kind": "lateral",
-      "strength": 0.648,
-      "area": 0.2117
-    },
-    {
-      "a": "wall_0000002a_0029",
-      "b": "wall_0000002a_0036",
+      "b": "wall_0000002a_0034",
       "kind": "lateral",
       "strength": 0.9,
-      "area": 0.2043
-    },
-    {
-      "a": "wall_0000002a_0030",
-      "b": "wall_0000002a_0037",
-      "kind": "lateral",
-      "strength": 0.9,
-      "area": 0.2087
+      "area": 0.2012
     },
     {
       "a": "wall_0000002a_0031",
       "b": "wall_0000002a_0037",
       "kind": "lateral",
-      "strength": 0.648,
-      "area": 0.211
+      "strength": 0.765,
+      "area": 0.2104
     },
     {
       "a": "wall_0000002a_0031",
       "b": "wall_0000002a_0038",
       "kind": "lateral",
-      "strength": 0.648,
-      "area": 0.2104
+      "strength": 0.765,
+      "area": 0.2095
     },
     {
       "a": "wall_0000002a_0032",
       "b": "wall_0000002a_0038",
       "kind": "lateral",
       "strength": 0.648,
-      "area": 0.2015
+      "area": 0.2095
     },
     {
       "a": "wall_0000002a_0033",
       "b": "wall_0000002a_0039",
       "kind": "lateral",
-      "strength": 0.9,
-      "area": 0.204
+      "strength": 0.765,
+      "area": 0.2131
+    },
+    {
+      "a": "wall_0000002a_0034",
+      "b": "wall_0000002a_0035",
+      "kind": "vertical",
+      "strength": 0.648,
+      "area": 0.2456
     },
     {
       "a": "wall_0000002a_0034",
       "b": "wall_0000002a_0040",
       "kind": "lateral",
       "strength": 0.765,
-      "area": 0.2034
+      "area": 0.2043
     },
     {
       "a": "wall_0000002a_0035",
       "b": "wall_0000002a_0041",
       "kind": "lateral",
       "strength": 0.648,
-      "area": 0.2043
+      "area": 0.2036
     },
     {
       "a": "wall_0000002a_0036",
       "b": "wall_0000002a_0042",
       "kind": "lateral",
       "strength": 0.765,
-      "area": 0.2043
+      "area": 0.2129
     },
     {
       "a": "wall_0000002a_0037",
-      "b": "wall_0000002a_0043",
-      "kind": "lateral",
+      "b": "wall_0000002a_0038",
+      "kind": "vertical",
       "strength": 0.765,
-      "area": 0.211
-    },
-    {
-      "a": "wall_0000002a_0038",
-      "b": "wall_0000002a_0044",
-      "kind": "lateral",
-      "strength": 0.648,
-      "area": 0.2104
-    },
-    {
-      "a": "wall_0000002a_0039",
-      "b": "wall_0000002a_0045",
-      "kind": "lateral",
-      "strength": 0.765,
-      "area": 0.2095
+      "area": 0.3611
     }
   ],
   "anchors": [
@@ -1343,7 +1242,8 @@
     "wall_0000002a_0002",
     "wall_0000002a_0003",
     "wall_0000002a_0004",
-    "wall_0000002a_0005"
+    "wall_0000002a_0005",
+    "wall_0000002a_0006"
   ],
   "materials": [
     "CitadelAshlar",

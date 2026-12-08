@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from art_style.load_profile import load as load_profile
 
 
-GENERATOR_VERSION = 1
+GENERATOR_VERSION = 2
 SCHEMA = "destruction.manifest.v1"
 
 
@@ -47,18 +47,18 @@ def plan_wall(
     for row in range(rows):
         z0 = pitch * row
         z1 = pitch * (row + 1) - gap
-        stagger = (row % 2) * 0.5
-        # Variable brick widths along X
-        x = -width * 0.5
+        # Running bond: odd courses start half-brick in so seams don't stack.
+        stagger = (row % 2) * rng.uniform(0.28, 0.42)
+        x = -width * 0.5 + stagger
         col = 0
         while x < width * 0.5 - 0.05:
             remaining = width * 0.5 - x
-            w = min(remaining, rng.uniform(0.42, 0.78))
+            w = min(remaining, rng.uniform(0.38, 0.86))
             if remaining - w < 0.28:
                 w = remaining
-            cx = x + w * 0.5 + rng.uniform(-irr, irr) * 0.2
-            cy = rng.uniform(-irr, irr)
-            cz = (z0 + z1) * 0.5 + rng.uniform(-irr * 0.3, irr * 0.3)
+            cx = x + w * 0.5 + rng.uniform(-irr, irr) * 0.55
+            cy = rng.uniform(-irr * 1.4, irr * 1.4)
+            cz = (z0 + z1) * 0.5 + rng.uniform(-irr * 0.45, irr * 0.45)
             if height_jitter:
                 cz += rng.uniform(-height_jitter, height_jitter)
             block_bevel = bevel * (0.7 if rng.random() < chip_p else 1.0)

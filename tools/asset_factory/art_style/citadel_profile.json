@@ -17,7 +17,7 @@
   },
   "bevel_m": 0.042,
   "mortar_gap_m": 0.022,
-  "ashlar_irregularity": 0.022,
+  "ashlar_irregularity": 0.034,
   "uv_scale": 0.72,
   "silhouette": "robust_octagons_broad_stone_readable_sky",
   "detail_density": "medium_chamfer_not_dense_microgeo",
