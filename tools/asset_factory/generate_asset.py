@@ -36,6 +36,8 @@ def main(argv=None):
             "ruins",
             "gate",
             "stairs",
+            "door",
+            "window",
         ],
     )
     p.add_argument("--seed", type=int, default=42)
@@ -160,6 +162,26 @@ def main(argv=None):
             seed=args.seed,
             steps=10 if args.width == 4.0 else max(6, int(args.width * 2)),
             width=1.4 if args.thickness == 0.55 else max(1.0, args.thickness * 2),
+            profile=profile,
+        )
+    elif args.type == "door":
+        from generators.door import plan_door as plan_wall, build_blender
+
+        plan = plan_wall(
+            seed=args.seed,
+            width=1.1 if args.width == 4.0 else args.width,
+            height=2.2 if args.height == 2.8 else args.height,
+            thickness=0.12,
+            profile=profile,
+        )
+    elif args.type == "window":
+        from generators.window import plan_window as plan_wall, build_blender
+
+        plan = plan_wall(
+            seed=args.seed,
+            width=1.2 if args.width == 4.0 else max(0.8, args.width * 0.3),
+            height=1.5 if args.height == 2.8 else max(1.0, args.height * 0.55),
+            thickness=0.08,
             profile=profile,
         )
     else:

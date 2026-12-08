@@ -123,6 +123,18 @@ def test_m_generation_budget():
     print(f"test_m_plan_ms={(dt/5)*1000:.1f}")
 
 
+def test_a_c_e_simulator():
+    import json
+    import subprocess
+    from pathlib import Path
+
+    py = Path(__file__).resolve().parents[1] / "simulate_destruction.py"
+    for typ, seed in (("stone_wall", 42), ("pillar", 11)):
+        out = subprocess.check_output([sys.executable, str(py), "--type", typ, "--seed", str(seed), "--scenario", "all"], text=True)
+        data = json.loads(out)
+        assert data["ok"], data
+
+
 def test_h_playable_openings():
     from generators.medieval_house import plan_house
     from generators.gate import plan_gate
@@ -139,6 +151,7 @@ def test_h_playable_openings():
 
 def main():
     test_a_localized_plan_has_discrete_chunks()
+    test_a_c_e_simulator()
     test_c_e_support_roles()
     test_d_tower_asymmetric_base()
     test_f_chain_assets_adjacent_scale()

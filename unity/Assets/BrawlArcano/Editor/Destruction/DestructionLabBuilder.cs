@@ -28,6 +28,8 @@ namespace BrawlArcano.EditorTools {
             Place("Gate",$"{Gen}/gate_33.fbx",new Vector3(-10,0,4));
             Place("Ruins",$"{Gen}/ruins_88.fbx",new Vector3(4,0,-10));
             Place("Curtain",$"{Gen}/curtain_77.fbx",new Vector3(0,0,14));
+            Place("Door",$"{Gen}/door_05.fbx",new Vector3(-8,0,-2));
+            Place("Window",$"{Gen}/window_08.fbx",new Vector3(-6,0,-2));
 
             var cam=Camera.main;
             if(cam){cam.transform.position=new Vector3(0,8,-14);cam.transform.rotation=Quaternion.Euler(25,0,0);}

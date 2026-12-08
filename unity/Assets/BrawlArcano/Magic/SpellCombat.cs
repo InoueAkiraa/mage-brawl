@@ -227,8 +227,16 @@ namespace BrawlArcano.Magic {
                     localized=destructible.ApplyDirectionalCut(hitPoint-dir.normalized*.2f,dir.normalized,Mathf.Max(1.2f,s.spec.radius*2.5f),.35f,amount,"wind");
                 }
                 if(!localized){
-                    var impact=DestructionImpact.FromSpell(hitPoint,normal??blast,origin??(owner?owner.Center:hitPoint-blast),amount,s.spec.radius,s.spec.element,owner?owner.gameObject:null);
-                    localized=destructible.ApplyImpact(impact);
+                    if(s.spec.element=="ice")
+                        destructible.ApplyIceBrittle(hitPoint,Mathf.Max(.6f,s.spec.radius), .4f, 5.5f);
+                    if(s.spec.element=="gravity"||s.spec.id.IndexOf("tele",System.StringComparison.OrdinalIgnoreCase)>=0){
+                        Vector3 pull=origin.HasValue?(origin.Value-hitPoint):(owner?owner.Center-hitPoint:blast);
+                        localized=destructible.TryTelekinesisRip(hitPoint,pull,amount,Mathf.Max(.5f,s.spec.radius));
+                    }
+                    if(!localized){
+                        var impact=DestructionImpact.FromSpell(hitPoint,normal??blast,origin??(owner?owner.Center:hitPoint-blast),amount,s.spec.radius,s.spec.element,owner?owner.gameObject:null);
+                        localized=destructible.ApplyImpact(impact);
+                    }
                 }
             }
             bool collapsed=st.ApplyHp(st.Hp-amount,now,s.Color,blast,s.spec.element,hitPoint);

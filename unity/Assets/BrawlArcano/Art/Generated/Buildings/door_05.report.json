@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "mode": "blender",
+  "fbx": "unity/Assets/BrawlArcano/Art/Generated/Buildings/door_05.fbx",
+  "manifest": "unity/Assets/BrawlArcano/Art/Generated/Buildings/door_05.manifest.json",
+  "chunks": 9,
+  "bonds": 14,
+  "seed": 5,
+  "type": "door"
+}

@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "mode": "blender",
+  "fbx": "unity/Assets/BrawlArcano/Art/Generated/Buildings/window_08.fbx",
+  "manifest": "unity/Assets/BrawlArcano/Art/Generated/Buildings/window_08.manifest.json",
+  "chunks": 24,
+  "bonds": 77,
+  "seed": 8,
+  "type": "window"
+}
