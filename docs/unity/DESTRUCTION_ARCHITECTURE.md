@@ -35,13 +35,15 @@ Manifest `destruction.manifest.v1` (JSON next to FBX): seed, generator version, 
 
 | Phase | Status | Evidence |
 |---|---|---|
-| 1 Foundation | Done | `tools/asset_factory/*`, `citadel_profile.json`, stone/wood/pillar/tower/bridge FBX under `Art/Generated/Buildings/` |
-| 2 Localized destruction | In progress | `DestructibleBuilding.ApplyImpact` + spatial hash + `SpellCombat` hook; Unity PlayMode hole demo pending license on VM |
-| 3 Structural graph | In progress | `StructuralGraph` + unsupported clusters + `DebrisImpactRelay`; tower/bridge assets generated |
-| 4 Factory generators | Done (core set) | +house, curtain, ruins, gate, glass; external convert pipeline |
-| 5 OpenFracture / advanced | Partial | Vendored OpenFracture **6d0ddff** + `OpenFractureBackend.TrySlice`; debris chain + load approx |
-| 6 Building Studio | Done (v1) | UI Toolkit window + menus + prefab/lab builders + AI `RunFactory` |
-| 7 Perf / tests | Partial | Python + EditMode graph/acceptance; PlayMode PhysX lab needs local Unity license |
-| 8 Art refine | Ongoing | ART_BIBLE palette aliases; wall preview render validated |
+| 1 Foundation | Done | `tools/asset_factory/*`, `citadel_profile.json`, Generated Buildings FBX+manifest |
+| 2 Localized destruction | Done (code) | `ApplyImpact` + spatial hash + SpellCombat; headless `simulate_destruction` A/C/E; PlayMode PhysX pending license |
+| 3 Structural graph | Done (code) | `StructuralGraph` + clusters + `DebrisImpactRelay` + load approx |
+| 4 Factory generators | Done | walls, pillar, tower, bridge, house, curtain, ruins, gate, stairs, door, window, foundation, glass |
+| 5 OpenFracture / advanced | Partial | OpenFracture **6d0ddff** + wind cut; telekinesis/ice hooks; CoACD deferred |
+| 6 Building Studio | Done (v1) | UI Toolkit + prefab/lab builders + AI `RunFactory` |
+| 7 Perf / tests | Partial | Python A–M + sim; EditMode; PlayMode/Test M metrics need licensed Unity |
+| 8 Art refine | Ongoing | Citadel wear profile; RuntimeMeshChunker for non-ashlar arena covers |
+
+**All constructions destructible:** `StructureDestructibleBootstrap` binds every non-fixed `StructureView` (authored `Block_*` or runtime grid chunks). Arena collision envelopes and HP authority unchanged.
 
 See `docs/DESTRUCTIBLE_ASSET_FACTORY.md` and `docs/DESTRUCTION_DEPENDENCIES.md`.

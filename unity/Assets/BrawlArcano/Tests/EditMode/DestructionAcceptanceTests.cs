@@ -60,6 +60,10 @@ public sealed class DestructionAcceptanceTests {
         Assert.That(wood.ElementScale("fire"),Is.GreaterThan(stone.ElementScale("fire")));
         Assert.That(glass.fragility,Is.GreaterThan(stone.fragility));
         Object.DestroyImmediate(stone);Object.DestroyImmediate(wood);Object.DestroyImmediate(glass);
+        var catalogWood=DestructibleMaterialCatalog.Get("wood");
+        var catalogStone=DestructibleMaterialCatalog.Get("stone");
+        Assert.That(catalogWood.fireMultiplier,Is.GreaterThan(catalogStone.fireMultiplier));
+        Assert.That(DestructibleMaterialCatalog.Get("glass").fragility,Is.GreaterThan(.7f));
     }
 
     [Test] public void TestJ_ImpactContractStable(){

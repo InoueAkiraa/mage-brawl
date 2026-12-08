@@ -22,8 +22,15 @@
   "silhouette": "robust_octagons_broad_stone_readable_sky",
   "detail_density": "medium_chamfer_not_dense_microgeo",
   "wear": {
-    "edge_chip_probability": 0.12,
-    "height_jitter_m": 0.018,
-    "interior_darken": 0.18
+    "edge_chip_probability": 0.14,
+    "height_jitter_m": 0.02,
+    "interior_darken": 0.2,
+    "mortar_erosion": 0.08,
+    "silhouette_noise": 0.015
+  },
+  "destruction_visual": {
+    "broken_interior": "#6E6358",
+    "dust_tint": "#918479",
+    "splinter_wood": "#78513B"
   }
 }

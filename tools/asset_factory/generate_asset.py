@@ -38,6 +38,7 @@ def main(argv=None):
             "stairs",
             "door",
             "window",
+            "foundation",
         ],
     )
     p.add_argument("--seed", type=int, default=42)
@@ -182,6 +183,16 @@ def main(argv=None):
             width=1.2 if args.width == 4.0 else max(0.8, args.width * 0.3),
             height=1.5 if args.height == 2.8 else max(1.0, args.height * 0.55),
             thickness=0.08,
+            profile=profile,
+        )
+    elif args.type == "foundation":
+        from generators.foundation import plan_foundation as plan_wall, build_blender
+
+        plan = plan_wall(
+            seed=args.seed,
+            width=args.width,
+            height=0.55 if args.height == 2.8 else min(1.2, args.height),
+            thickness=max(args.thickness, args.width),
             profile=profile,
         )
     else:

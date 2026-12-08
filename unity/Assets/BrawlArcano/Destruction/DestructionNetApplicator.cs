@@ -39,10 +39,13 @@ namespace BrawlArcano.Destruction {
         }
 
         static DestructibleBuilding FindBuilding(string structureId){
+            if(string.IsNullOrEmpty(structureId))return null;
             foreach(var b in Object.FindObjectsByType<DestructibleBuilding>(FindObjectsSortMode.None)){
                 if(!b)continue;
-                if(b.name==structureId||b.AssetId==structureId)return b;
+                if(b.AssetId==structureId||b.name==structureId)return b;
                 if(b.gameObject.name.Contains(structureId))return b;
+                var st=b.GetComponent<BrawlArcano.World.StructureView>();
+                if(st&&st.spec!=null&&st.spec.id==structureId)return b;
             }
             return null;
         }

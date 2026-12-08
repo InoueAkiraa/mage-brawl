@@ -40,6 +40,7 @@ Matches `BrawlArcano.Destruction.DestructionNetEvent`:
 Clients with `DestructibleBuilding` call `DestructionNetApplicator.TryApply(id, payload)`.
 
 Wire via `DestructionSessionHook.Bind(session)` (Networking) → `DestructionNetBridge.HandleMessage` (Runtime).
+`ColyseusSession.DestructionJoined` fires after join; call `OnlineDestructionBootstrap.BindSession(session)` from the match host.
 
 Late join (future): compacted `brokenChunkIds` per building or ordered event log — not required to change HP schema.
 

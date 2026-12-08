@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "mode": "blender",
+  "fbx": "unity/Assets/BrawlArcano/Art/Generated/Buildings/foundation_02.fbx",
+  "manifest": "unity/Assets/BrawlArcano/Art/Generated/Buildings/foundation_02.manifest.json",
+  "chunks": 19,
+  "bonds": 12,
+  "seed": 2,
+  "type": "foundation"
+}

@@ -3,8 +3,9 @@ using BrawlArcano.World;
 
 namespace BrawlArcano.Destruction {
     /// <summary>
-    /// Makes staged Citadel structures participate in the Destruction Engine when they expose Block_* meshes.
-    /// Does not replace StructureView HP authority — localized holes open on chunks; stage HP still drives cover.
+    /// Makes every non-fixed StructureView participate in the Destruction Engine.
+    /// Prefers authored Block_* ashlar; otherwise builds RuntimeMeshChunker cells.
+    /// Does not replace StructureView HP authority or arena collision envelopes.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class StructureDestructibleBootstrap : MonoBehaviour {
@@ -17,20 +18,51 @@ namespace BrawlArcano.Destruction {
         }
 
         public static DestructibleBuilding TryBind(StructureView st){
-            if(!st)return null;
+            if(!st||st.spec==null||st.spec.@fixed)return null;
+
             var existing=st.GetComponent<DestructibleBuilding>()??st.GetComponentInChildren<DestructibleBuilding>(true);
             if(existing)return existing;
+
             Transform root=st.visual?st.visual:st.transform;
-            bool hasBlocks=false;
-            var blocks=root.GetComponentsInChildren<Transform>(true);
-            for(int i=0;i<blocks.Length;i++){
-                var n=blocks[i].name;
-                if(n.StartsWith("Block_")||n.StartsWith("Chunk_")){hasBlocks=true;break;}
+            if(CountAuthored(root)<4){
+                string kind=MaterialKind(st);
+                float cell=st.spec.kind=="tower"||st.spec.kind=="column"?.48f:.58f;
+                int budget=st.spec.kind=="tower"?96:48;
+                RuntimeMeshChunker.EnsureChunks(root,kind,cell,budget);
             }
-            if(!hasBlocks)return null;
+
             var building=st.gameObject.AddComponent<DestructibleBuilding>();
-            building.BindFromChildren(st.spec!=null?st.spec.kind:"structure",0);
+            building.MaterialProfile=DestructibleMaterialCatalog.Get(MaterialKind(st));
+            building.BindFromChildren(st.spec.id,Hash(st.spec.id));
             return building;
+        }
+
+        static int CountAuthored(Transform root){
+            int n=0;
+            var all=root.GetComponentsInChildren<Transform>(true);
+            for(int i=0;i<all.Length;i++){
+                var name=all[i].name;
+                if(name.StartsWith("Block_")||name.StartsWith("Chunk_"))n++;
+            }
+            return n;
+        }
+
+        static string MaterialKind(StructureView st){
+            var k=st.spec.kind??"";
+            if(k=="tree"||k=="bigtree")return "wood";
+            if(k=="icepillar"||k.Contains("ice")||k.Contains("glacier"))return "ice";
+            if(k=="crystal")return "crystal";
+            if(k=="basalt")return "stone";
+            return "stone";
+        }
+
+        static int Hash(string id){
+            unchecked{
+                int h=17;
+                if(id==null)return h;
+                for(int i=0;i<id.Length;i++)h=h*31+id[i];
+                return h;
+            }
         }
     }
 }
