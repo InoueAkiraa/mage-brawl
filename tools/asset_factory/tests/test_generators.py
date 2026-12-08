@@ -53,11 +53,24 @@ def test_bridge():
     assert b["bonds"]
 
 
+def test_ruins_and_gate():
+    from generators.ruins import plan_ruins
+    from generators.gate import plan_gate
+
+    r = plan_ruins(seed=88)
+    g = plan_gate(seed=33)
+    assert r["generator"] == "ruins" and r["anchors"]
+    assert any(c["role"] == "door" for c in g["chunks"])
+    assert any(c["role"] == "beam_primary" for c in g["chunks"])
+    assert g["bonds"]
+
+
 def main():
     test_stone_repro()
     test_wood_and_pillar()
     test_wizard_tower_interior()
     test_bridge()
+    test_ruins_and_gate()
     print("asset_factory_tests_ok")
 
 

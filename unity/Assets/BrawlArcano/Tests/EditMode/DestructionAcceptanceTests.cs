@@ -1,0 +1,108 @@
+using NUnit.Framework;
+using UnityEngine;
+using BrawlArcano.Destruction;
+
+/// <summary>
+/// Graph-level acceptance coverage for scenarios A/C/E/G/J/K-style invariants that do not need PlayMode PhysX.
+/// Localized hole + physics falling still require lab PlayMode on a licensed Unity editor.
+/// </summary>
+public sealed class DestructionAcceptanceTests {
+    StructuralGraph PillarStack(int drums=7){
+        var g=new StructuralGraph();
+        for(int i=0;i<drums;i++)
+            g.AddNode($"d{i}",new Vector3(0,i,0),i==0?1.4f:1f,2f,true,i==0);
+        for(int i=0;i<drums-1;i++)g.AddBond($"d{i}",$"d{i+1}",1f,.2f);
+        return g;
+    }
+
+    [Test] public void TestA_LocalizedImpactOnlyNearbyChunks(){
+        var hash=new ChunkSpatialHash(.4f);
+        var centers=new Vector3[20];
+        for(int i=0;i<20;i++)centers[i]=new Vector3(i*.5f,1f,0);
+        hash.Rebuild(centers,20);
+        var hits=new System.Collections.Generic.List<int>();
+        hash.QuerySphere(new Vector3(2f,1f,0),.55f,hits);
+        Assert.That(hits.Count,Is.GreaterThan(0));
+        Assert.That(hits.Count,Is.LessThan(8),"impact must not query the whole wall");
+        Assert.That(hits,Does.Not.Contain(19));
+    }
+
+    [Test] public void TestC_RemoveSupportPillarDropsUpper(){
+        var g=PillarStack();
+        g.Kill(0); // foundation
+        var supported=new bool[7];
+        g.ComputeSupport(supported);
+        for(int i=1;i<7;i++)Assert.That(supported[i],Is.False,$"drum {i} should fall");
+    }
+
+    [Test] public void TestE_FullCollapseWhenAllAnchorsGone(){
+        var g=new StructuralGraph();
+        g.AddNode("a",Vector3.zero,1,1,true,true);
+        g.AddNode("b",new Vector3(1,0,0),1,1,true,true);
+        g.AddNode("roof",new Vector3(.5f,2,0),1,3,true,false);
+        g.AddBond("a","roof",1,.2f);g.AddBond("b","roof",1,.2f);
+        g.Kill(0);g.Kill(1);
+        var supported=new bool[3];
+        g.ComputeSupport(supported);
+        Assert.That(supported[2],Is.False);
+        var comps=g.ConnectedComponents(true,supported);
+        Assert.That(comps.Count,Is.EqualTo(1));
+        Assert.That(comps[0],Does.Contain(2));
+    }
+
+    [Test] public void TestG_MaterialProfilesDiffer(){
+        var stone=ScriptableObject.CreateInstance<DestructibleMaterialProfile>();
+        stone.id="stone";stone.fragility=.35f;stone.fireMultiplier=1f;
+        var wood=ScriptableObject.CreateInstance<DestructibleMaterialProfile>();
+        wood.id="wood";wood.fragility=.55f;wood.fireMultiplier=1.8f;
+        var glass=ScriptableObject.CreateInstance<DestructibleMaterialProfile>();
+        glass.id="glass";glass.fragility=.92f;glass.impactStrength=.18f;
+        Assert.That(wood.ElementScale("fire"),Is.GreaterThan(stone.ElementScale("fire")));
+        Assert.That(glass.fragility,Is.GreaterThan(stone.fragility));
+        Object.DestroyImmediate(stone);Object.DestroyImmediate(wood);Object.DestroyImmediate(glass);
+    }
+
+    [Test] public void TestJ_ImpactContractStable(){
+        var a=DestructionImpact.FromSpell(Vector3.one,Vector3.up,Vector3.zero,20f,1f,"fire");
+        var b=DestructionImpact.FromSpell(Vector3.one,Vector3.up,Vector3.zero,20f,1f,"fire");
+        Assert.That(a.intensity,Is.EqualTo(b.intensity));
+        Assert.That(a.radius,Is.EqualTo(b.radius));
+        Assert.That(a.impulse,Is.EqualTo(b.impulse));
+    }
+
+    [Test] public void TestK_ClusterSplitKeepsDistinctComponents(){
+        var g=PillarStack(5);
+        g.DamageBond(1,5f); // break between 1-2
+        var supported=new bool[5];
+        g.ComputeSupport(supported);
+        Assert.That(supported[0],Is.True);
+        Assert.That(supported[1],Is.True);
+        Assert.That(supported[2],Is.False);
+        var comps=g.ConnectedComponents(true,supported);
+        Assert.That(comps.Count,Is.EqualTo(1));
+        Assert.That(comps[0].Count,Is.EqualTo(3));
+    }
+
+    [Test] public void TestLoadApproxBreaksAbsurdTinySupport(){
+        var g=new StructuralGraph();
+        g.AddNode("pin",Vector3.zero,1f,.2f,true,true);
+        g.AddNode("mass",new Vector3(3f,4f,0),1f,80f,true,false);
+        g.AddBond("pin","mass",.05f,.01f); // tiny bond, heavy offset mass
+        int broken=g.ApplyApproximateLoad();
+        Assert.That(broken,Is.GreaterThan(0));
+        Assert.That(g.Bonds[0].Intact,Is.False);
+    }
+
+    [Test] public void PoseRegistryRoundTrip(){
+        var root=new GameObject("root");
+        var a=new GameObject("Block_Damage_000");
+        a.transform.SetParent(root.transform);
+        a.transform.localPosition=new Vector3(1,2,3);
+        var reg=new FragmentPoseRegistry();
+        reg.Capture(root.transform,new[]{a.transform});
+        a.transform.localPosition=Vector3.zero;
+        Assert.That(reg.RestoreExisting(root.transform,new[]{a.transform},new[]{true}),Is.EqualTo(1));
+        Assert.That(a.transform.localPosition,Is.EqualTo(new Vector3(1,2,3)));
+        Object.DestroyImmediate(root);
+    }
+}

@@ -1,0 +1,65 @@
+using System.IO;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using BrawlArcano.Destruction;
+
+namespace BrawlArcano.EditorTools {
+    /// <summary>Creates Sandbox/DestructionLaboratory scene populated with generated prefabs/FBX.</summary>
+    public static class DestructionLabBuilder {
+        const string ScenePath="Assets/BrawlArcano/Sandbox/DestructionLaboratory.unity";
+        const string Gen="Assets/BrawlArcano/Art/Generated/Buildings";
+
+        [MenuItem("Brawl Arcano/Destruction/Create / Refresh Laboratory Scene")]
+        public static void Build(){
+            Directory.CreateDirectory(Path.Combine(Application.dataPath,"BrawlArcano/Sandbox"));
+            var scene=EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects,NewSceneMode.Single);
+            var labGo=new GameObject("DestructionLaboratory");
+            var lab=labGo.AddComponent<DestructionLaboratory>();
+            labGo.AddComponent<StructureDestructibleBootstrap>();
+
+            Place("WallStone",$"{Gen}/wall_stone_42.fbx",new Vector3(-6,0,0));
+            Place("WallWood",$"{Gen}/wall_wood_07.fbx",new Vector3(-1,0,0));
+            Place("Pillar",$"{Gen}/pillar_11.fbx",new Vector3(3,0,0));
+            Place("Tower",$"{Gen}/wizard_tower_99.fbx",new Vector3(8,0,4));
+            Place("Bridge",$"{Gen}/bridge_21.fbx",new Vector3(-4,0,8));
+            Place("House",$"{Gen}/house_55.fbx",new Vector3(10,0,-6));
+            Place("Glass",$"{Gen}/glass_03.fbx",new Vector3(0,0,-4));
+            Place("Gate",$"{Gen}/gate_33.fbx",new Vector3(-10,0,4));
+            Place("Ruins",$"{Gen}/ruins_88.fbx",new Vector3(4,0,-10));
+            Place("Curtain",$"{Gen}/curtain_77.fbx",new Vector3(0,0,14));
+
+            var cam=Camera.main;
+            if(cam){cam.transform.position=new Vector3(0,8,-14);cam.transform.rotation=Quaternion.Euler(25,0,0);}
+            var light=Object.FindFirstObjectByType<Light>();
+            if(light){light.color=new Color(1f,.95f,.88f);light.intensity=1.1f;}
+
+            EditorSceneManager.SaveScene(scene,ScenePath);
+            AssetDatabase.Refresh();
+            Debug.Log($"Laboratory saved → {ScenePath}. Click chunks and press Fire/click to ApplyImpact.");
+        }
+
+        static void Place(string name,string fbxPath,Vector3 pos){
+            var model=AssetDatabase.LoadAssetAtPath<GameObject>(fbxPath);
+            GameObject go;
+            if(model)go=PrefabUtility.InstantiatePrefab(model) as GameObject;
+            else{
+                go=new GameObject(name+" (missing FBX)");
+                Debug.LogWarning("Missing "+fbxPath);
+            }
+            go.name=name;
+            go.transform.position=pos;
+            var building=go.GetComponent<DestructibleBuilding>()??go.AddComponent<DestructibleBuilding>();
+            // Prefer manifest beside FBX
+            var manPath=fbxPath.Replace(".fbx",".manifest.json");
+            var abs=Path.Combine(Directory.GetParent(Application.dataPath)!.FullName,manPath);
+            var chunks=new System.Collections.Generic.List<Transform>();
+            foreach(var t in go.GetComponentsInChildren<Transform>(true))
+                if(t.name.StartsWith("Block_")||t.name.StartsWith("Chunk_"))chunks.Add(t);
+            if(File.Exists(abs)&&DestructibleManifest.TryParse(File.ReadAllText(abs),out var man)&&chunks.Count>0)
+                building.BindFromManifest(man,chunks.ToArray());
+            else if(chunks.Count>0)building.BindChunks(chunks.ToArray());
+            else building.BindFromChildren(name,0);
+        }
+    }
+}

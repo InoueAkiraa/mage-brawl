@@ -54,9 +54,18 @@ namespace BrawlArcano.Destruction {
             nodes[index].alive=false;
         }
 
+        public void Revive(int index){
+            if(index<0||index>=nodes.Count)return;
+            nodes[index].alive=true;
+        }
+
         public void DamageBond(int bondIndex,float amount){
             if(bondIndex<0||bondIndex>=bonds.Count)return;
             bonds[bondIndex].damage+=amount;
+        }
+
+        public void ResetBondDamage(){
+            for(int i=0;i<bonds.Count;i++)bonds[i].damage=0f;
         }
 
         /// <summary>Mark nodes that still have a path through intact bonds to any anchored alive node.</summary>
@@ -104,6 +113,40 @@ namespace BrawlArcano.Destruction {
                 result.Add(comp);
             }
             return result;
+        }
+
+        /// <summary>
+        /// Approximate vertical load + overhang torque. Marks overloaded bonds by adding damage.
+        /// Not FEM — gameplay-grade: tiny residual supports under heavy mass will fail.
+        /// </summary>
+        public int ApplyApproximateLoad(float gravity=9.81f,float torqueFailFactor=.55f){
+            int broken=0;
+            // O(bonds): carried ≈ upper mass + immediate higher neighbors (no full path flood).
+            for(int bi=0;bi<bonds.Count;bi++){
+                var bond=bonds[bi];
+                if(!bond.Intact)continue;
+                var na=nodes[bond.a];var nb=nodes[bond.b];
+                if(!na.alive||!nb.alive)continue;
+                Node lower=na.center.y<=nb.center.y?na:nb;
+                Node upper=na.center.y<=nb.center.y?nb:na;
+                float carried=upper.mass;
+                for(int b=0;b<upper.bonds.Count;b++){
+                    var ub=bonds[upper.bonds[b]];
+                    if(!ub.Intact)continue;
+                    int v=ub.a==upper.index?ub.b:ub.a;
+                    if(nodes[v].alive&&nodes[v].center.y>upper.center.y)carried+=nodes[v].mass*.5f;
+                }
+                float compression=carried*gravity;
+                float capacity=bond.strength*Mathf.Max(.05f,bond.area)*2200f;
+                float lateral=Mathf.Abs(upper.center.x-lower.center.x)+Mathf.Abs(upper.center.z-lower.center.z);
+                float torque=carried*gravity*lateral;
+                float torqueCap=capacity*torqueFailFactor*Mathf.Max(.2f,bond.area);
+                if(compression>capacity*4f||torque>torqueCap*3f){
+                    bond.damage=bond.strength+1f;
+                    broken++;
+                }
+            }
+            return broken;
         }
     }
 }

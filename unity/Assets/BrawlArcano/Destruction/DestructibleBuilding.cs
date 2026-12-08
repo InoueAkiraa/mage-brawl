@@ -25,16 +25,20 @@ namespace BrawlArcano.Destruction {
         bool[] dynamic;
         readonly List<int> query=new List<int>(64);
         readonly List<Rigidbody> activeBodies=new List<Rigidbody>(32);
+        readonly FragmentPoseRegistry poses=new FragmentPoseRegistry();
         IFractureBackend fracture=NullFractureBackend.Instance;
         int aliveStructural;
         string assetId;
         int seed;
+        bool[] overloaded;
 
         public string AssetId=>assetId;
         public int Seed=>seed;
         public int AliveChunkCount{get{int n=0;for(int i=0;i<(alive?.Length??0);i++)if(alive[i])n++;return n;}}
         public StructuralGraph Graph=>graph;
+        public FragmentPoseRegistry Poses=>poses;
         public DestructibleMaterialProfile MaterialProfile{get=>materialProfile;set=>materialProfile=value;}
+        public bool[] AliveFlags=>alive;
 
         public void SetFractureBackend(IFractureBackend backend)=>fracture=backend??NullFractureBackend.Instance;
         public void ApplyQuality(DestructionQualityProfile quality){
@@ -97,15 +101,19 @@ namespace BrawlArcano.Destruction {
                     }
                 }
             }
-            hash=new ChunkSpatialHash(.4f);hash.Rebuild(centers,n);aliveStructural=n;RecomputeSupport();
+            hash=new ChunkSpatialHash(.4f);hash.Rebuild(centers,n);aliveStructural=n;
+            poses.Capture(transform,chunks);
+            RecomputeSupport();
         }
 
-        /// <summary>Bind child chunk transforms named like factory FBX (Chunk_*). Builds graph from sibling contact.</summary>
+        /// <summary>Bind nested chunk transforms named like factory FBX (Block_*/Chunk_*). Builds graph from sibling contact.</summary>
         public void BindFromChildren(string id="runtime",int generationSeed=0){
             assetId=id;seed=generationSeed;
             var kids=new List<Transform>();
-            for(int i=0;i<transform.childCount;i++){
-                var c=transform.GetChild(i);
+            var all=GetComponentsInChildren<Transform>(true);
+            for(int i=0;i<all.Length;i++){
+                var c=all[i];
+                if(c==transform)continue;
                 if(c.name.StartsWith("Chunk_")||c.name.StartsWith("Block_"))kids.Add(c);
             }
             if(kids.Count==0){
@@ -156,7 +164,25 @@ namespace BrawlArcano.Destruction {
             hash=new ChunkSpatialHash(.4f);
             hash.Rebuild(centers,n);
             aliveStructural=n;
+            poses.Capture(transform,chunks);
             RecomputeSupport();
+        }
+
+        /// <summary>Magical reconstruction hook — restores still-existing chunk transforms and rebinds support.</summary>
+        public int TryReconstruct(){
+            if(chunkTransforms==null)return 0;
+            int n=poses.RestoreExisting(transform,chunkTransforms,alive);
+            graph.ResetBondDamage();
+            for(int i=0;i<chunkTransforms.Length;i++){
+                if(!alive[i]||!chunkTransforms[i])continue;
+                dynamic[i]=false;
+                graph.Revive(i);
+                centers[i]=chunkTransforms[i].position;
+            }
+            hash.Rebuild(centers,chunkTransforms.Length);
+            aliveStructural=AliveChunkCount;
+            RecomputeSupport();
+            return n;
         }
 
         /// <summary>Apply localized spell/impact destruction. Returns true if anything broke.</summary>
@@ -199,7 +225,9 @@ namespace BrawlArcano.Destruction {
                 any=true;
             }
             if(any){
-                RecomputeSupport();
+                // Tiny residual supports under heavy mass should fail (approximate load).
+                if(graph.ApplyApproximateLoad()>0)RecomputeSupport();
+                else RecomputeSupport();
                 ReleaseUnsupported(impact);
             }
             return any;
@@ -238,7 +266,9 @@ namespace BrawlArcano.Destruction {
         }
 
         void RecomputeSupport(){
+            if(supported==null||supported.Length!=graph.Nodes.Count)supported=new bool[graph.Nodes.Count];
             graph.ComputeSupport(supported);
+            if(overloaded==null||overloaded.Length!=supported.Length)overloaded=new bool[supported.Length];
         }
 
         void ReleaseUnsupported(in DestructionImpact impact){

@@ -1,0 +1,85 @@
+using System.IO;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace BrawlArcano.EditorTools {
+    /// <summary>UI Toolkit Building Studio — all actions also available via DestructibleBuildingStudio.RunFactory.</summary>
+    public sealed class BuildingStudioWindow : EditorWindow {
+        string assetType="stone_wall";
+        int seed=42;
+        float width=4f,height=2.8f,thickness=.55f;
+        int floors=3;
+        Label log;
+
+        [MenuItem("Brawl Arcano/Destruction/Building Studio")]
+        public static void Open()=>GetWindow<BuildingStudioWindow>("Destructible Building Studio");
+
+        void CreateGUI(){
+            var root=rootVisualElement;
+            root.style.paddingLeft=root.style.paddingRight=root.style.paddingTop=root.style.paddingBottom=10;
+
+            root.Add(new Label("Destructible Asset Factory"){style={unityFontStyleAndWeight=FontStyle.Bold,fontSize=16,marginBottom=8}});
+            root.Add(new HelpBox("Geração via Blender headless. Mesmas operações existem em scripts/menu para agentes de IA.",HelpBoxMessageType.Info));
+
+            var typeField=new DropdownField("Tipo",new System.Collections.Generic.List<string>{
+                "stone_wall","wood_wall","pillar","wizard_tower","bridge","glass_panel","medieval_house","curtain_wall","ruins","gate"
+            },0);
+            typeField.RegisterValueChangedCallback(e=>assetType=e.newValue);
+            root.Add(typeField);
+
+            var seedField=new IntegerField("Seed"){value=seed};
+            seedField.RegisterValueChangedCallback(e=>seed=e.newValue);
+            root.Add(seedField);
+
+            var widthField=new FloatField("Width / length"){value=width};
+            widthField.RegisterValueChangedCallback(e=>width=e.newValue);
+            root.Add(widthField);
+
+            var heightField=new FloatField("Height"){value=height};
+            heightField.RegisterValueChangedCallback(e=>height=e.newValue);
+            root.Add(heightField);
+
+            var thickField=new FloatField("Thickness"){value=thickness};
+            thickField.RegisterValueChangedCallback(e=>thickness=e.newValue);
+            root.Add(thickField);
+
+            var floorsField=new IntegerField("Floors (tower)"){value=floors};
+            floorsField.RegisterValueChangedCallback(e=>floors=Mathf.Max(1,e.newValue));
+            root.Add(floorsField);
+
+            var row=new VisualElement{style={flexDirection=FlexDirection.Row,marginTop=8}};
+            var gen=new Button(Generate){text="Gerar (Blender)"};gen.style.flexGrow=1;
+            var bind=new Button(BindSelection){text="Bind seleção"};bind.style.flexGrow=1;
+            var prefabs=new Button(()=>DestructiblePrefabBuilder.BuildAll()){text="Build prefabs"};prefabs.style.flexGrow=1;
+            row.Add(gen);row.Add(bind);row.Add(prefabs);
+            root.Add(row);
+
+            var debugRow=new VisualElement{style={flexDirection=FlexDirection.Row,marginTop=6}};
+            debugRow.Add(new Button(()=>SceneView.RepaintAll()){text="Refresh SceneView",style={flexGrow=1}});
+            debugRow.Add(new Button(OpenDocs){text="Abrir docs",style={flexGrow=1}});
+            root.Add(debugRow);
+
+            log=new Label("Pronto."){style={whiteSpace=WhiteSpace.Normal,marginTop=10}};
+            root.Add(log);
+        }
+
+        void Generate(){
+            var stem=$"Assets/BrawlArcano/Art/Generated/Buildings/{assetType}_{seed:D2}";
+            log.text=$"Gerando {assetType} seed={seed}…";
+            int code=DestructibleBuildingStudio.RunFactory(assetType,seed,stem,width,height);
+            log.text=code==0?$"OK → {stem}.fbx + manifest":$"Falhou exit={code}. Verifique Blender / BRAWL_BLENDER.";
+        }
+
+        void BindSelection(){
+            DestructibleBuildingStudio.BindSelected();
+            log.text="Bind aplicado na seleção.";
+        }
+
+        void OpenDocs(){
+            var path=Path.GetFullPath(Path.Combine(Application.dataPath,"../../docs/DESTRUCTIBLE_ASSET_FACTORY.md"));
+            if(File.Exists(path))EditorUtility.OpenWithDefaultApp(path);
+            else log.text="docs/DESTRUCTIBLE_ASSET_FACTORY.md não encontrado.";
+        }
+    }
+}

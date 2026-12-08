@@ -33,6 +33,8 @@ def main(argv=None):
             "glass_panel",
             "medieval_house",
             "curtain_wall",
+            "ruins",
+            "gate",
         ],
     )
     p.add_argument("--seed", type=int, default=42)
@@ -130,6 +132,26 @@ def main(argv=None):
         height = 4.5 if args.height == 2.8 else max(3.5, args.height)
         thickness = 0.9 if args.thickness == 0.55 else max(0.7, args.thickness)
         plan = plan_wall(seed=args.seed, length=length, height=height, thickness=thickness, profile=profile)
+    elif args.type == "ruins":
+        from generators.ruins import plan_ruins as plan_wall, build_blender
+
+        plan = plan_wall(
+            seed=args.seed,
+            width=6.0 if args.width == 4.0 else args.width,
+            depth=5.0,
+            height=args.height,
+            profile=profile,
+        )
+    elif args.type == "gate":
+        from generators.gate import plan_gate as plan_wall, build_blender
+
+        plan = plan_wall(
+            seed=args.seed,
+            opening=2.4 if args.width == 4.0 else max(1.6, args.width * 0.6),
+            height=3.6 if args.height == 2.8 else args.height,
+            thickness=0.7 if args.thickness == 0.55 else args.thickness,
+            profile=profile,
+        )
     else:
         raise SystemExit(f"Unknown type {args.type}")
 

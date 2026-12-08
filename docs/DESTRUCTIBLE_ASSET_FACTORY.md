@@ -20,7 +20,13 @@ blender --background --factory-startup --python tools/asset_factory/generate_ass
   --type pillar --seed 11 --height 4.2 --out unity/Assets/BrawlArcano/Art/Generated/Buildings/pillar_11
 ```
 
-Tipos atuais: `stone_wall`, `wood_wall`, `pillar`, `wizard_tower`, `bridge`, `glass_panel`, `medieval_house`, `curtain_wall`. Mesma seed + params + `generator_version` ⇒ mesmo `input_hash` e geometria.
+Tipos atuais: `stone_wall`, `wood_wall`, `pillar`, `wizard_tower`, `bridge`, `glass_panel`, `medieval_house`, `curtain_wall`, `ruins`, `gate`. Mesma seed + params + `generator_version` ⇒ mesmo `input_hash` e geometria.
+
+```bash
+# Assets externos → manifesto + validação (ready=false sem --roles-json)
+blender --background --factory-startup --python tools/asset_factory/convert_external.py -- \
+  --input path/model.fbx --out unity/Assets/BrawlArcano/Art/Generated/External/foo --seed 1
+```
 
 ## Unity
 
@@ -30,9 +36,11 @@ Tipos atuais: `stone_wall`, `wood_wall`, `pillar`, `wizard_tower`, `bridge`, `gl
   - `DestructionImpact` — contrato magia → engine (`SpellCombat.DamageStructure` já encaminha)
   - `ExistingAssetAdapter` — liga `Block_*` existentes
   - `IFractureBackend` — OpenFracture opcional (null por padrão)
-- Editor: `Brawl Arcano/Destruction/*` (`DestructibleBuildingStudio`)
+- Editor: **Building Studio** (`Brawl Arcano/Destruction/Building Studio`), menus, `DestructiblePrefabBuilder`, `DestructionLabBuilder`
+- Lab: `Brawl Arcano/Destruction/Create / Refresh Laboratory Scene`
 - Arte: `ArtStyleProfile` em `tools/asset_factory/art_style/citadel_profile.json`
 - Arquitetura: `docs/unity/DESTRUCTION_ARCHITECTURE.md`
+- Aceitação (EditMode graph): `DestructionAcceptanceTests` (A/C/E/G/J/K + load/poses)
 
 ## Novo gerador
 
@@ -49,11 +57,24 @@ Tipos atuais: `stone_wall`, `wood_wall`, `pillar`, `wizard_tower`, `bridge`, `gl
 
 Adicionar `ExistingAssetAdapter` (ou menu **Bind Selected**) no root com filhos `Block_*` / `Chunk_*`.
 
+## Pedido em linguagem natural → fábrica
+
+Exemplo: *"torre de mago antiga, 3 andares, pedra irregular, vigas de madeira, telhado, interior explorável"*
+
+```bash
+blender --background --factory-startup --python tools/asset_factory/generate_asset.py -- \
+  --type wizard_tower --seed 99 --floors 3 \
+  --out unity/Assets/BrawlArcano/Art/Generated/Buildings/wizard_tower_99
+```
+
+Depois no Unity: **Build Prefabs From Generated FBX** ou `DestructiblePrefabBuilder.BuildAll()`, colocar no lab/arena, magia → `DestructionImpact`.
+
 ## Validação
 
-- EditMode: `DestructionGraphTests`
-- Repro: gerar duas vezes com mesma seed e comparar `input_hash`
-- Lab (em progresso): parede de pedra/madeira + pilar com impactos pontuais
+- `python3 tools/asset_factory/tests/test_generators.py`
+- EditMode: `DestructionGraphTests`, `DestructionAcceptanceTests`
+- Repro: mesma seed ⇒ mesmo `input_hash`
+- Lab: menu **Create / Refresh Laboratory Scene** (F/click impacto, E elemento, R reconstruir)
 
 ## Dependências
 
