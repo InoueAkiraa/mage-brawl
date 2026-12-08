@@ -4,7 +4,7 @@ using UnityEngine;
 namespace BrawlArcano.Destruction {
     /// <summary>
     /// Builds Block_* children from renderer bounds when an authored ashlar hierarchy is missing.
-    /// Preserves shared materials; keeps envelope collision on StructureView untouched.
+    /// Citadel-leaning ashlar cells with mortar gaps; preserves shared materials; keeps StructureView envelopes untouched.
     /// </summary>
     public static class RuntimeMeshChunker {
         public static int EnsureChunks(Transform visualRoot,string kind="stone",float cell=.55f,int maxChunks=64){
@@ -39,8 +39,13 @@ namespace BrawlArcano.Destruction {
             for(int i=0;i<renderers.Length;i++){
                 if(renderers[i]&&renderers[i].sharedMaterial){mat=renderers[i].sharedMaterial;break;}
             }
+            if(!mat)mat=FallbackMaterial(kind);
 
             cell=Mathf.Clamp(cell,.28f,1.2f);
+            // Wood/crystal prefer slightly different grain.
+            if(kind=="wood")cell=Mathf.Clamp(cell*1.15f,.35f,1.3f);
+            if(kind=="crystal"||kind=="glass")cell=Mathf.Clamp(cell*.85f,.25f,1f);
+
             Vector3 size=world.size;
             int nx=Mathf.Clamp(Mathf.CeilToInt(size.x/cell),1,8);
             int ny=Mathf.Clamp(Mathf.CeilToInt(size.y/cell),1,10);
@@ -56,24 +61,57 @@ namespace BrawlArcano.Destruction {
             host.transform.SetParent(visualRoot,false);
             host.transform.position=world.center-world.extents;
             int id=0;
+            // Mortar gap: leave ~4% between ashlar faces (Citadel look) without shrinking gameplay hole budget.
+            const float mortar=.04f;
             for(int y=0;y<ny;y++)
             for(int z=0;z<nz;z++)
             for(int x=0;x<nx;x++){
                 var go=GameObject.CreatePrimitive(PrimitiveType.Cube);
-                Object.Destroy(go.GetComponent<Collider>());
+                // Keep BoxCollider — BindChunks will reuse it; convex mesh not required for cells.
                 go.name=$"Block_Damage_{id:000}";
                 go.transform.SetParent(host.transform,false);
                 Vector3 local=new Vector3((x+.5f)*step.x,(y+.5f)*step.y,(z+.5f)*step.z);
                 go.transform.localPosition=local;
-                go.transform.localScale=step*0.96f;
+                // Ashlar jitter + mortar: deterministic from id (no Random — net-stable shapes).
+                float jx=((id*37)%7)*.004f;
+                float jy=((id*53)%5)*.003f;
+                float jz=((id*19)%7)*.004f;
+                go.transform.localScale=new Vector3(
+                    step.x*(1f-mortar)+jx,
+                    step.y*(1f-mortar*.6f)+jy,
+                    step.z*(1f-mortar)+jz);
                 var mr=go.GetComponent<MeshRenderer>();
-                if(mat)mr.sharedMaterial=mat;
-                // Slight ashlar jitter for Citadel silhouette without breaking contact bonds.
-                float j=(id%5)*.008f;
-                go.transform.localScale=new Vector3(step.x*(.94f+j),step.y*.96f,step.z*(.94f+(1f-j)));
+                if(mr){
+                    mr.sharedMaterial=mat;
+                    // Mild interior-ish darkening on alternate courses for depth without new textures.
+                    if((x+y+z)%3==0&&mr.sharedMaterial){
+                        var inst=new Material(mr.sharedMaterial);
+                        if(inst.HasProperty("_BaseColor")){
+                            var c=inst.GetColor("_BaseColor");
+                            inst.SetColor("_BaseColor",c*new Color(.92f,.9f,.88f,1f));
+                        }
+                        mr.sharedMaterial=inst;
+                    }
+                }
                 id++;
             }
             return id;
+        }
+
+        static Material FallbackMaterial(string kind){
+            var sh=Shader.Find("Universal Render Pipeline/Lit")??Shader.Find("Standard");
+            var m=new Material(sh);
+            m.name="RuntimeChunk_"+kind;
+            Color c=kind switch{
+                "wood"=>new Color(.42f,.3f,.18f),
+                "ice"=>new Color(.65f,.78f,.9f),
+                "crystal"=>new Color(.25f,.55f,.52f),
+                "glass"=>new Color(.7f,.82f,.85f),
+                _=>new Color(.57f,.52f,.47f) // Citadel ashlar #918479-ish
+            };
+            if(m.HasProperty("_BaseColor"))m.SetColor("_BaseColor",c);
+            else m.color=c;
+            return m;
         }
     }
 }

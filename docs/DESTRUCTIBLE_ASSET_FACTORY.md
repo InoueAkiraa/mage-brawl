@@ -166,8 +166,9 @@ Skill dedicada: `.agents/skills/destructible-asset-factory/SKILL.md`.
 4. Import Unity: `DestructiblePrefabBuilder` / Studio **Generate**.
 5. Validar: `simulate_destruction.py` (A/C/E) + `test_acceptance_am.py` + `structure_coverage_report.py`.
 6. Magias novas: só emitir `DestructionImpact` / helpers (`TryTelekinesisRip`, `ApplyIceBrittle`, `ApplyFireWeaken`, `ApplyWaterSoak`, `ApplyThunderShock`, `ApplyDirectionalCut`).
-7. Online: `OnlineDestructionBootstrap.BindSession(session)` após join.
+7. Online: `ColyseusSession.JoinAsync` chama `OnlineDestructionBootstrap.NotifyJoined` automaticamente (struct_hit → buracos locais).
 8. Cobertura de arenas (headless): `docs/unity/destruction_structure_coverage.json` lista todas as estruturas elegíveis (não-`fixed`) esperadas como destrutíveis.
+9. Arenas sem Block_* autorados: `RuntimeMeshChunker` gera cantaria runtime (envelope de colisão da StructureView intacto).
 
 ## Dependências
 

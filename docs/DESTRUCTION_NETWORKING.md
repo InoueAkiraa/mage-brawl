@@ -39,8 +39,11 @@ Matches `BrawlArcano.Destruction.DestructionNetEvent`:
 
 Clients with `DestructibleBuilding` call `DestructionNetApplicator.TryApply(id, payload)`.
 
-Wire via `DestructionSessionHook.Bind(session)` (Networking) → `DestructionNetBridge.HandleMessage` (Runtime).
-`ColyseusSession.DestructionJoined` fires after join; call `OnlineDestructionBootstrap.BindSession(session)` from the match host.
+Wire path (automatic on join):
+
+`ColyseusSession.JoinAsync` → `OnlineDestructionBootstrap.NotifyJoined` → `DestructionSessionHook` → `DestructionNetBridge.HandleMessage` → `DestructionNetApplicator.TryApply` (+ `StructureDestructibleBootstrap.BindAll`).
+
+`DestructionJoined` / `AnyDestructionJoined` remain available for custom hosts.
 
 Late join: `DestructionStateLog.ExportSnapshotJson` / `ImportSnapshotJson` + `ApplyTo(building)` — compacted broken ids per building, **without** changing `StructureState` schema. Room can ferry the JSON as an opaque string later.
 

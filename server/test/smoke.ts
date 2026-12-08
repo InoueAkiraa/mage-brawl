@@ -13,9 +13,13 @@ const client = new Client(`ws://localhost:${process.env.PORT}`);
 const room: any = await client.joinOrCreate("brawl", { mode: "2v2", name: "Tester" });
 
 const seen: Record<string, number> = {};
+const structPayloads: any[] = [];
 for (const t of ["cast_rejected","reaction","wall_placed","wall_break","cataclysm","cataclysm_impact"]) room.onMessage(t,()=>{});
 for (const type of ["hit", "impact", "kill", "knock", "respawn", "heal", "match_end", "struct_hit", "struct_break"]) {
-  room.onMessage(type, () => { seen[type] = (seen[type] ?? 0) + 1; });
+  room.onMessage(type, (payload: any) => {
+    seen[type] = (seen[type] ?? 0) + 1;
+    if (type === "struct_hit" || type === "struct_break") structPayloads.push(payload);
+  });
 }
 const knocks: { x: number; y: number; z: number }[] = [];
 room.onMessage("knock", (k: any) => knocks.push(k));
@@ -56,6 +60,12 @@ for (let i = 0; i < 40 && room.state.structures.get(column.id).hp > 0; i++) {
 }
 const colHp = room.state.structures.get(column.id).hp;
 console.log(`column ${column.id} hp after rocks: ${colHp}`);
+const destructionHit = structPayloads.find((p) => p && p.id === column.id && typeof p.intensity === "number");
+if (!destructionHit) fail("struct_hit/break for column must include destruction intensity");
+for (const key of ["ox", "oy", "oz", "dx", "dz", "intensity", "radius", "impulse", "element"]) {
+  if (destructionHit[key] === undefined || destructionHit[key] === null) fail(`destruction payload missing ${key}`);
+}
+console.log(`destruction payload ok intensity=${destructionHit.intensity} radius=${destructionHit.radius}`);
 
 room.send("fill_bots");
 await wait(300);

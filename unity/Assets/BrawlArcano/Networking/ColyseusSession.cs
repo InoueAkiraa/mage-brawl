@@ -37,10 +37,15 @@ namespace BrawlArcano.Networking {
                 candidate.OnMessage<Dictionary<string,object>>(t,payload=>{if(room==candidate)Message?.Invoke(new WireEvent(t,payload));});
             }
             if(candidate.State!=null)StateChanged?.Invoke(candidate.State);
+            // Auto-wire destruction net bridge (Networking→Runtime) without Runtime→Networking cycle.
+            OnlineDestructionBootstrap.NotifyJoined(this);
+            AnyDestructionJoined?.Invoke(this);
             DestructionJoined?.Invoke(this);
         }
         /// <summary>Fired after JoinAsync succeeds so hosts can Bind DestructionSessionHook.</summary>
         public event Action<IOnlineSession> DestructionJoined;
+        /// <summary>Optional extra listeners (tests / custom hosts).</summary>
+        public static event Action<IOnlineSession> AnyDestructionJoined;
         Room<BrawlState> RequireRoom()=>room??throw new InvalidOperationException("Not connected.");
         public Task Move(MoveCommand m)=>RequireRoom().Send("move",new Dictionary<string,object>{{"x",m.x},{"y",m.y},{"z",m.z},{"ry",m.ry}});
         public Task Cast(CastCommand c)=>RequireRoom().Send("cast",new Dictionary<string,object>{{"spell",c.spell},{"x",c.x},{"y",c.y},{"z",c.z}});

@@ -231,4 +231,44 @@ public sealed class DestructionAcceptanceTests {
         Assert.That(json,Does.Contain("activeRB"));
         Object.DestroyImmediate(host);
     }
+
+    [Test] public void RuntimeMeshChunkerBuildsAshlarCells(){
+        var root=new GameObject("struct");
+        var visual=new GameObject("visual");
+        visual.transform.SetParent(root.transform);
+        var box=GameObject.CreatePrimitive(PrimitiveType.Cube);
+        box.transform.SetParent(visual.transform,false);
+        box.transform.localScale=new Vector3(2f,3f,1f);
+        int n=RuntimeMeshChunker.EnsureChunks(visual.transform,"stone",.55f,48);
+        Assert.That(n,Is.GreaterThanOrEqualTo(4));
+        int blocks=0;
+        foreach(var t in visual.GetComponentsInChildren<Transform>(true))
+            if(t.name.StartsWith("Block_"))blocks++;
+        Assert.That(blocks,Is.EqualTo(n));
+        Assert.That(box.GetComponent<MeshRenderer>().enabled,Is.False,"monolith hidden under ashlar");
+        Object.DestroyImmediate(root);
+    }
+
+    [Test] public void NetApplicatorFindsStructureBySpecId(){
+        var root=new GameObject("s0");
+        var st=root.AddComponent<BrawlArcano.World.StructureView>();
+        st.spec=new BrawlArcano.Core.StructureSpec{id="s0",kind="column",h=4f,hp=100};
+        var building=root.AddComponent<DestructibleBuilding>();
+        var chunks=new Transform[3];
+        for(int i=0;i<3;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_Damage_{i:000}";
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(0,i+.5f,0);
+            chunks[i]=g.transform;
+        }
+        building.BindChunks(chunks);
+        var payload=new System.Collections.Generic.Dictionary<string,object>{
+            {"id","s0"},{"ox",0f},{"oy",.5f},{"oz",0f},{"dx",0f},{"dz",1f},
+            {"intensity",40f},{"radius",.6f},{"impulse",6f},{"element","fire"}
+        };
+        Assert.That(DestructionNetApplicator.TryApply("s0",payload),Is.True);
+        Assert.That(building.AliveChunkCount,Is.LessThan(3));
+        Object.DestroyImmediate(root);
+    }
 }

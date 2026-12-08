@@ -22,7 +22,7 @@ Pedidos de muro, torre, casa, ponte, ruína, portão, parede cortina, conversão
 4. Validar: `simulate_destruction.py`, `test_acceptance_am.py`, `stress_destruction.py`, `goal_audit_report.py`
 5. Cobertura de arenas (headless): `python3 tools/asset_factory/structure_coverage_report.py`
 6. Unity: Building Studio / `DestructiblePrefabBuilder` / Lab; magias só via `DestructionImpact`
-7. Online: `OnlineDestructionBootstrap.BindSession` — sem mudar schema `StructureState`
+7. Online: `ColyseusSession.JoinAsync` → `OnlineDestructionBootstrap.NotifyJoined` (automático) — sem mudar schema `StructureState`
 
 ## Regras duras
 - Não substituir `SpellCombat`, URP, Colyseus schema, nem envelopes de colisão de cover HP.
