@@ -24,7 +24,7 @@ public sealed class DestructionAcceptanceTests {
         hash.QuerySphere(new Vector3(2f,1f,0),.55f,hits);
         Assert.That(hits.Count,Is.GreaterThan(0));
         Assert.That(hits.Count,Is.LessThan(8),"impact must not query the whole wall");
-        Assert.That(hits,Does.Not.Contain(19));
+        Assert.That(hits.Contains(19),Is.False);
     }
 
     [Test] public void TestC_RemoveSupportPillarDropsUpper(){

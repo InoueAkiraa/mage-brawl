@@ -304,7 +304,7 @@ public sealed class DestructionLabSmoke {
         var host=new GameObject("metrics");
         var m=host.AddComponent<DestructionMetrics>();
         var building=GridWall(out var wall);
-        wall.ApplyImpact(DestructionImpact.FromSpell(wall.transform.GetChild(2).position,Vector3.back,Vector3.back,40f,.5f,"fire"));
+        building.ApplyImpact(DestructionImpact.FromSpell(wall.transform.GetChild(2).position,Vector3.back,Vector3.back,40f,.5f,"fire"));
         m.NoteImpact();
         yield return null;
         yield return new WaitForSecondsRealtime(.2f);

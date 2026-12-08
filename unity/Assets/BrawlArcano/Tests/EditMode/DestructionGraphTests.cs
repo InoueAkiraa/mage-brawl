@@ -61,7 +61,7 @@ public sealed class DestructionGraphTests {
         hash.QuerySphere(Vector3.zero,.6f,hits);
         Assert.That(hits,Does.Contain(0));
         Assert.That(hits,Does.Contain(2));
-        Assert.That(hits,Does.Not.Contain(1));
+        Assert.That(hits.Contains(1),Is.False);
     }
 
     [Test] public void ImpactContractScalesRadiusAndImpulse(){

@@ -148,13 +148,13 @@ namespace BrawlArcano.Destruction {
             if(path==null||world.size.sqrMagnitude<.01f)return 0;
             var prefab=Resources.Load<GameObject>(path);
             if(!prefab)return 0;
-            var temp=Object.Instantiate(prefab);
+            var temp=UnityEngine.Object.Instantiate(prefab);
             temp.name="damage_kit_tmp";
             temp.transform.position=Vector3.zero;
             temp.transform.rotation=Quaternion.identity;
             temp.transform.localScale=Vector3.one;
             int n=AdoptDamageKitBlocks(visualRoot,temp.transform,world,maxChunks);
-            Object.Destroy(temp);
+            UnityEngine.Object.Destroy(temp);
             return n;
         }
 
@@ -167,13 +167,13 @@ namespace BrawlArcano.Destruction {
             if(stem==null||world.size.sqrMagnitude<.01f)return 0;
             var prefab=Resources.Load<GameObject>("Destruction/Factory/"+stem);
             if(!prefab)return 0;
-            var temp=Object.Instantiate(prefab);
+            var temp=UnityEngine.Object.Instantiate(prefab);
             temp.name="factory_building_tmp";
             temp.transform.position=Vector3.zero;
             temp.transform.rotation=Quaternion.identity;
             temp.transform.localScale=Vector3.one;
             int n=AdoptDamageKitBlocks(visualRoot,temp.transform,world,maxChunks);
-            Object.Destroy(temp);
+            UnityEngine.Object.Destroy(temp);
             return n;
         }
 

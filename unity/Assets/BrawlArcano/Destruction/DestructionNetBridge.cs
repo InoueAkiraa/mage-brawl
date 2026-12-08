@@ -1,5 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
+using BrawlArcano.Art;
+using BrawlArcano.Core;
 using BrawlArcano.World;
 using UnityEngine;
 

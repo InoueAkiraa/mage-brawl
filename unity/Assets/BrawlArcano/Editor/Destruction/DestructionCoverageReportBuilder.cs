@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using BrawlArcano.Data;
+using BrawlArcano.Destruction;
 using BrawlArcano.World;
 using UnityEditor;
 using UnityEditor.SceneManagement;
