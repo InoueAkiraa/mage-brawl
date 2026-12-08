@@ -262,7 +262,8 @@ namespace BrawlArcano.Destruction {
                 ReleaseUnsupported(impact);
                 PublishNet(impact);
                 var matId=materialProfile?materialProfile.id:(impact.element??"stone");
-                DestructionFeedback.Burst(impact.point,impact.normal,matId,Mathf.Clamp(brokenIds.Count*2,4,14));
+                float fxScale=1f; // Quality particleScale applied by lab/callers via DestructionFeedback when needed
+                DestructionFeedback.Burst(impact.point,impact.normal,matId,Mathf.Clamp(brokenIds.Count*2,4,14),fxScale);
             }
             return any;
         }

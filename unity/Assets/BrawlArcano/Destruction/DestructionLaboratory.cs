@@ -12,17 +12,24 @@ namespace BrawlArcano.Destruction {
         [SerializeField] KeyCode reconstructKey=KeyCode.R;
         [SerializeField] KeyCode suiteKey=KeyCode.T;
         [SerializeField] bool drawGizmos=true;
+        [SerializeField] DestructionQualityTier qualityTier=DestructionQualityTier.High;
+        [SerializeField] float cameraShakeAmp=.08f;
+        [SerializeField] float cameraShakeTime=.12f;
         static readonly string[] Elements={"fire","wind","ice","thunder","gravity","rock","water"};
         int elementIndex;
         Camera cam;
         DestructionMetrics metrics;
+        DestructionQualityProfile quality;
         int lastHits;
         float lastImpactTime;
         string lastSuite="—";
+        float shakeUntil;
+        Vector3 shakeBase;
 
         public int LastHits=>lastHits;
         public string CurrentElement=>element;
         public string LastSuiteReport=>lastSuite;
+        public DestructionQualityProfile Quality=>quality;
 
         void Awake(){
             cam=Camera.main;
@@ -31,9 +38,18 @@ namespace BrawlArcano.Destruction {
             metrics=GetComponent<DestructionMetrics>()??gameObject.AddComponent<DestructionMetrics>();
             if(!GetComponent<DestructionLodController>())gameObject.AddComponent<DestructionLodController>();
             if(!GetComponent<DestructionStateLog>())gameObject.AddComponent<DestructionStateLog>();
+            quality=DestructionQualityProfile.CreateRuntime(qualityTier);
+            ApplyQualityToBuildings();
+        }
+
+        void ApplyQualityToBuildings(){
+            if(!quality)return;
+            foreach(var b in FindObjectsByType<DestructibleBuilding>(FindObjectsSortMode.None))
+                b.ApplyQuality(quality);
         }
 
         void Update(){
+            TickCameraShake();
             if(Input.GetKeyDown(cycleElementKey)){
                 elementIndex=(elementIndex+1)%Elements.Length;
                 element=Elements[elementIndex];
@@ -49,6 +65,21 @@ namespace BrawlArcano.Destruction {
             FireAt(hit.point,hit.normal,hit.collider);
         }
 
+        void TickCameraShake(){
+            if(!cam||Time.time>=shakeUntil)return;
+            float t=1f-(shakeUntil-Time.time)/Mathf.Max(.01f,cameraShakeTime);
+            float damp=1f-t;
+            cam.transform.localPosition=shakeBase+Random.insideUnitSphere*(cameraShakeAmp*damp);
+            if(Time.time>=shakeUntil-.001f)cam.transform.localPosition=shakeBase;
+        }
+
+        void PulseCameraShake(float intensity){
+            if(!cam||cameraShakeAmp<=0f)return;
+            if(Time.time>=shakeUntil)shakeBase=cam.transform.localPosition;
+            shakeUntil=Time.time+cameraShakeTime;
+            cameraShakeAmp=Mathf.Clamp(.04f+intensity*.002f,.04f,.14f);
+        }
+
         public bool FireAt(Vector3 point,Vector3 normal,Collider col,float intensity=-1f,float radius=-1f,string el=null){
             var building=col?col.GetComponentInParent<DestructibleBuilding>():null;
             if(!building){
@@ -59,10 +90,12 @@ namespace BrawlArcano.Destruction {
             if(!building)return false;
             int before=building.AliveChunkCount;
             var impact=DestructionImpact.FromSpell(point,normal,point-normal,intensity>0?intensity:defaultIntensity,radius>0?radius:defaultRadius,el??element);
+            if(quality)building.ApplyQuality(quality);
             bool any=building.ApplyImpact(impact);
             lastHits=before-building.AliveChunkCount;
             lastImpactTime=Time.time;
             metrics?.NoteImpact();
+            if(any)PulseCameraShake(impact.intensity);
             Debug.Log($"[Lab] hit {building.name} broke={lastHits} alive={building.AliveChunkCount} element={impact.element}");
             return any;
         }
