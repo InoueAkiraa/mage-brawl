@@ -132,8 +132,11 @@ def main(argv=None):
             (min(ys) + max(ys)) * 0.5,
             (min(zs) + max(zs)) * 0.5,
         ]
+        # Radius scales with median chunk footprint so sparse floors still get a local hole.
+        spans = sorted(max(c["size"][0], c["size"][2]) for c in plan["chunks"])
+        radius = max(0.7, spans[len(spans) // 2] * 0.85)
         before = sim.alive_count()
-        broken = sim.apply_impact(point, radius=0.85, intensity=40)
+        broken = sim.apply_impact(point, radius=radius, intensity=40)
         after = sim.alive_count()
         results["A"] = {
             "broken": len(broken),
