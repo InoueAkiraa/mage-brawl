@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "plans": [
+    {
+      "kind": "column",
+      "chunks": 8,
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/Plans/column.json"
+    },
+    {
+      "kind": "basalt",
+      "chunks": 8,
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/Plans/basalt.json"
+    },
+    {
+      "kind": "icepillar",
+      "chunks": 7,
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/Plans/icepillar.json"
+    },
+    {
+      "kind": "wall",
+      "chunks": 33,
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/Plans/wall.json"
+    },
+    {
+      "kind": "parapet",
+      "chunks": 27,
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/Plans/parapet.json"
+    },
+    {
+      "kind": "arcade",
+      "chunks": 26,
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/Plans/arcade.json"
+    },
+    {
+      "kind": "ruin",
+      "chunks": 48,
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/Plans/ruin.json"
+    },
+    {
+      "kind": "shrine",
+      "chunks": 48,
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/Plans/shrine.json"
+    },
+    {
+      "kind": "reliquary",
+      "chunks": 48,
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/Plans/reliquary.json"
+    },
+    {
+      "kind": "tower",
+      "chunks": 48,
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/Plans/tower.json"
+    },
+    {
+      "kind": "boulder",
+      "chunks": 19,
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/Plans/boulder.json"
+    },
+    {
+      "kind": "crystal",
+      "chunks": 4,
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/Plans/crystal.json"
+    }
+  ]
+}

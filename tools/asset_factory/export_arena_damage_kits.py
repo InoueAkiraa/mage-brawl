@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""Blender: export damage_<kind>.fbx with Damage*/Block_* for arena StructureSpec kinds.
+
+Run:
+  blender --background --factory-startup --python tools/asset_factory/export_arena_damage_kits.py -- \\
+    unity/Assets/BrawlArcano/Generated/Models docs/unity/destruction_arena_damage_kits.json
+
+ArtCatalog picks these up on the next ProjectBuilder pass (licensed Editor).
+Until then, RuntimeMeshChunker uses Resources/Destruction/Plans/{kind}.json.
+"""
+from __future__ import annotations
+
+import json
+import random
+import sys
+from pathlib import Path
+
+# Blender injects -- script args after --
+ARGS = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
+OUT = Path(ARGS[0]) if ARGS else Path("unity/Assets/BrawlArcano/Generated/Models")
+REPORT = Path(ARGS[1]) if len(ARGS) > 1 else Path("docs/unity/destruction_arena_damage_kits.json")
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools/unity_pipeline"))
+sys.path.insert(0, str(ROOT / "tools/art_pipeline"))
+from staged_blocks import StagedMasonry, export_staged  # noqa: E402
+
+
+def stage_for(z: float, height: float) -> str:
+    t = z / max(0.01, height)
+    if t < 0.12:
+        return "RuinBase"
+    if t < 0.42:
+        return "DamageLower"
+    if t < 0.78:
+        return "DamageMiddle"
+    return "DamageTop"
+
+
+def kit_column(*, seed: int = 11, height: float = 4.0, radius: float = 0.42, drums: int = 8) -> StagedMasonry:
+    rng = random.Random(seed)
+    staged = StagedMasonry()
+    pitch = height / drums
+    staged.block("RuinBase", (0, 0, 0.12), (radius * 2.5, radius * 2.5, 0.22), "StoneDark", 0.05)
+    for i in range(drums):
+        z = pitch * (i + 0.5)
+        r = radius * (1.0 + rng.uniform(-0.03, 0.03))
+        if i == 0:
+            r *= 1.12
+        if i == drums - 1:
+            r *= 1.08
+        mat = "Sandstone" if i % 2 == 0 else "StoneLight"
+        staged.block(stage_for(z, height), (0, 0, z), (r * 2, r * 2, pitch - 0.03), mat, 0.04)
+    return staged
+
+
+def kit_wall(*, seed: int = 42, width: float = 4.0, height: float = 2.8, depth: float = 0.55) -> StagedMasonry:
+    rng = random.Random(seed)
+    staged = StagedMasonry()
+    rows = max(3, int(height / 0.38))
+    pitch = height / rows
+    cols = max(4, int(width / 0.55))
+    staged.block("RuinBase", (0, 0, 0.1), (width + 0.2, depth + 0.25, 0.18), "StoneDark", 0.04)
+    for i in range(rows):
+        z = pitch * (i + 0.5)
+        stage = stage_for(z, height)
+        count = cols + (1 if i % 2 else 0)
+        for j in range(count):
+            x = -width / 2 + width * (j + 0.5) / count
+            w = width / count - 0.04
+            staged.block(
+                stage,
+                (x, rng.uniform(-0.012, 0.012), z),
+                (w, depth, pitch - 0.03),
+                rng.choice(["Sandstone", "StoneLight", "StoneDark"]),
+                0.03,
+            )
+    return staged
+
+
+def kit_boulder(*, seed: int = 2) -> StagedMasonry:
+    rng = random.Random(seed)
+    staged = StagedMasonry()
+    staged.block("RuinBase", (0, 0, 0.15), (1.6, 1.4, 0.28), "StoneDark", 0.06)
+    for i in range(9):
+        x = rng.uniform(-0.55, 0.55)
+        y = rng.uniform(-0.45, 0.45)
+        z = 0.35 + (i % 3) * 0.32
+        staged.block(
+            stage_for(z, 1.4),
+            (x, y, z),
+            (rng.uniform(0.35, 0.7), rng.uniform(0.3, 0.6), rng.uniform(0.25, 0.45)),
+            rng.choice(["Sandstone", "StoneDark"]),
+            0.05,
+        )
+    return staged
+
+
+def kit_crystal(*, seed: int = 3) -> StagedMasonry:
+    rng = random.Random(seed)
+    staged = StagedMasonry()
+    staged.block("RuinBase", (0, 0, 0.08), (0.9, 0.9, 0.12), "StoneDark", 0.02)
+    for i in range(8):
+        z = 0.25 + i * 0.22
+        s = 0.55 - i * 0.04
+        staged.block(stage_for(z, 2.0), (rng.uniform(-0.05, 0.05), 0, z), (s, s * 0.7, 0.2), "Crystal", 0.02)
+    return staged
+
+
+def kit_arcade(*, seed: int = 33) -> StagedMasonry:
+    # Pier + lintel ashlar — opening stays empty (playable gate).
+    rng = random.Random(seed)
+    staged = StagedMasonry()
+    opening, height, depth = 2.4, 3.4, 0.7
+    staged.block("RuinBase", (0, 0, 0.12), (opening + 2.2, depth + 0.4, 0.22), "StoneDark", 0.05)
+    for side in (-1, 1):
+        x = side * (opening * 0.5 + 0.35)
+        for i in range(6):
+            z = 0.4 + i * 0.45
+            staged.block(stage_for(z, height), (x, 0, z), (0.55, depth, 0.42), rng.choice(["Sandstone", "StoneLight"]), 0.04)
+    for j in range(5):
+        x = -opening * 0.4 + j * (opening * 0.8 / 4)
+        staged.block("DamageTop", (x, 0, height - 0.2), (opening * 0.22, depth + 0.1, 0.35), "StoneLight", 0.035)
+    return staged
+
+
+KITS = {
+    "column": lambda: kit_column(seed=11),
+    "basalt": lambda: kit_column(seed=12, height=3.6, radius=0.48, drums=7),
+    "icepillar": lambda: kit_column(seed=13, height=3.4, radius=0.34, drums=7),
+    "wall": lambda: kit_wall(seed=42),
+    "parapet": lambda: kit_wall(seed=77, width=3.5, height=1.6, depth=0.45),
+    "arcade": kit_arcade,
+    "ruin": lambda: kit_wall(seed=88, width=5.0, height=2.2, depth=0.6),
+    "shrine": lambda: kit_wall(seed=55, width=2.8, height=2.4, depth=2.2),
+    "reliquary": lambda: kit_wall(seed=56, width=2.2, height=2.0, depth=1.8),
+    "tower": lambda: kit_column(seed=99, height=5.5, radius=0.7, drums=10),
+    "boulder": kit_boulder,
+    "crystal": kit_crystal,
+}
+
+
+def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for kind, factory in KITS.items():
+        staged = factory()
+        dest = OUT / f"damage_{kind}.fbx"
+        row = export_staged(staged, dest, budget=12000)
+        row["kind"] = kind
+        rows.append(row)
+        print("DAMAGE_KIT", kind, row.get("blocks"), dest, flush=True)
+    REPORT.parent.mkdir(parents=True, exist_ok=True)
+    REPORT.write_text(json.dumps(rows, indent=2) + "\n")
+    print("WROTE", REPORT, len(rows), flush=True)
+
+
+if __name__ == "__main__":
+    main()

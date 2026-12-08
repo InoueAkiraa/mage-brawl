@@ -1,6 +1,6 @@
 # Destruction Goal Audit (Headless Evidence)
 
-- Generated at (UTC): `2026-12-08T22:23:51.195650+00:00`
+- Generated at (UTC): `2026-12-08T22:26:08.746630+00:00`
 - Overall headless OK: **True**
 
 ## Tests
@@ -46,6 +46,10 @@
 - `✅` `docs.collapse_pillar_e`
 - `✅` `docs.collapse_tower_d`
 - `✅` `docs.demos_batch`
+- `✅` `docs.runtime_plans`
+- `✅` `docs.arena_damage_kits`
+- `✅` `docs.damage_column_fbx`
+- `✅` `docs.plan_column_json`
 - `✅` `editor_hooks.building_studio`
 - `✅` `editor_hooks.coverage_report_builder`
 - `✅` `editor_hooks.structure_audit`
@@ -54,9 +58,10 @@
 - FBX metas: **17/17** (`✅`)
 
 ## Fidelity (eligible arena structures)
-- `authored_damage_blocks`: **8**
-- `factory_prefab_available`: **74**
-- `runtime_mesh_chunker_fallback`: **49**
+- `authored_damage_blocks`: **91**
+- `factory_plan_runtime`: **0**
+- `factory_prefab_available`: **0**
+- `runtime_mesh_chunker_fallback`: **40**
 
 ## PhysX status
 - Completed on this VM: **False**

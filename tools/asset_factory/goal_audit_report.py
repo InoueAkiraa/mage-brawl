@@ -94,6 +94,14 @@ def gather() -> dict:
         "collapse_pillar_e": file_exists(ROOT / "docs/unity/media/pillar_11_destruction_e_after.png"),
         "collapse_tower_d": file_exists(ROOT / "docs/unity/media/wizard_tower_99_destruction_d_after.png"),
         "demos_batch": file_exists(ROOT / "docs/unity/media/destruction_demos_batch.json"),
+        "runtime_plans": file_exists(ROOT / "docs/unity/destruction_runtime_plans.json"),
+        "arena_damage_kits": file_exists(ROOT / "docs/unity/destruction_arena_damage_kits.json"),
+        "damage_column_fbx": file_exists(
+            ROOT / "unity/Assets/BrawlArcano/Generated/Models/damage_column.fbx"
+        ),
+        "plan_column_json": file_exists(
+            ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/Plans/column.json"
+        ),
     }
     # Count factory FBX metas (import readiness)
     fbx_metas = list(GEN.glob("*.fbx.meta"))
@@ -183,7 +191,12 @@ def to_markdown(report: dict) -> str:
     lines.append("")
     lines.append("## Fidelity (eligible arena structures)")
     fid = report.get("fidelity_summary") or {}
-    for k in ("authored_damage_blocks", "factory_prefab_available", "runtime_mesh_chunker_fallback"):
+    for k in (
+        "authored_damage_blocks",
+        "factory_plan_runtime",
+        "factory_prefab_available",
+        "runtime_mesh_chunker_fallback",
+    ):
         if k in fid:
             lines.append(f"- `{k}`: **{fid[k]}**")
     lines.append("")

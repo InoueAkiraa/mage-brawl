@@ -1,0 +1,508 @@
+{
+  "schema": "destruction.runtime_plan.v1",
+  "kind": "arcade",
+  "generator": "gate",
+  "seed": 33,
+  "chunks": [
+    {
+      "id": "gate_00000021_0000",
+      "name": "Block_Damage_000",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.35,
+      "center": [
+        -1.585,
+        0.0,
+        0.35
+      ],
+      "size": [
+        0.7,
+        0.6649999999999999,
+        0.58
+      ]
+    },
+    {
+      "id": "gate_00000021_0001",
+      "name": "Block_Damage_001",
+      "role": "pillar",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.15,
+      "center": [
+        -1.585,
+        0.0,
+        0.95
+      ],
+      "size": [
+        0.7,
+        0.6649999999999999,
+        0.58
+      ]
+    },
+    {
+      "id": "gate_00000021_0002",
+      "name": "Block_Damage_002",
+      "role": "pillar",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.15,
+      "center": [
+        -1.585,
+        0.0,
+        1.55
+      ],
+      "size": [
+        0.7,
+        0.6649999999999999,
+        0.58
+      ]
+    },
+    {
+      "id": "gate_00000021_0003",
+      "name": "Block_Damage_003",
+      "role": "pillar",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.15,
+      "center": [
+        -1.585,
+        0.0,
+        2.15
+      ],
+      "size": [
+        0.7,
+        0.6649999999999999,
+        0.58
+      ]
+    },
+    {
+      "id": "gate_00000021_0004",
+      "name": "Block_Damage_004",
+      "role": "pillar",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.15,
+      "center": [
+        -1.585,
+        0.0,
+        2.75
+      ],
+      "size": [
+        0.7,
+        0.6649999999999999,
+        0.58
+      ]
+    },
+    {
+      "id": "gate_00000021_0005",
+      "name": "Block_Damage_005",
+      "role": "pillar",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.15,
+      "center": [
+        -1.585,
+        0.0,
+        3.35
+      ],
+      "size": [
+        0.7,
+        0.6649999999999999,
+        0.58
+      ]
+    },
+    {
+      "id": "gate_00000021_0006",
+      "name": "Block_Damage_006",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.35,
+      "center": [
+        1.585,
+        0.0,
+        0.35
+      ],
+      "size": [
+        0.7,
+        0.6649999999999999,
+        0.58
+      ]
+    },
+    {
+      "id": "gate_00000021_0007",
+      "name": "Block_Damage_007",
+      "role": "pillar",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.15,
+      "center": [
+        1.585,
+        0.0,
+        0.95
+      ],
+      "size": [
+        0.7,
+        0.6649999999999999,
+        0.58
+      ]
+    },
+    {
+      "id": "gate_00000021_0008",
+      "name": "Block_Damage_008",
+      "role": "pillar",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.15,
+      "center": [
+        1.585,
+        0.0,
+        1.55
+      ],
+      "size": [
+        0.7,
+        0.6649999999999999,
+        0.58
+      ]
+    },
+    {
+      "id": "gate_00000021_0009",
+      "name": "Block_Damage_009",
+      "role": "pillar",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.15,
+      "center": [
+        1.585,
+        0.0,
+        2.15
+      ],
+      "size": [
+        0.7,
+        0.6649999999999999,
+        0.58
+      ]
+    },
+    {
+      "id": "gate_00000021_0010",
+      "name": "Block_Damage_010",
+      "role": "pillar",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.15,
+      "center": [
+        1.585,
+        0.0,
+        2.75
+      ],
+      "size": [
+        0.7,
+        0.6649999999999999,
+        0.58
+      ]
+    },
+    {
+      "id": "gate_00000021_0011",
+      "name": "Block_Damage_011",
+      "role": "pillar",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.15,
+      "center": [
+        1.585,
+        0.0,
+        3.35
+      ],
+      "size": [
+        0.7,
+        0.6649999999999999,
+        0.58
+      ]
+    },
+    {
+      "id": "gate_00000021_0012",
+      "name": "Block_Damage_012",
+      "role": "beam_primary",
+      "material": "Timber",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        0.0,
+        0.0,
+        3.45
+      ],
+      "size": [
+        3.2399999999999998,
+        0.48999999999999994,
+        0.28
+      ]
+    },
+    {
+      "id": "gate_00000021_0013",
+      "name": "Block_Damage_013",
+      "role": "ornament",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.8,
+      "center": [
+        -0.84,
+        0.0,
+        3.7
+      ],
+      "size": [
+        0.45,
+        0.42,
+        0.35
+      ]
+    },
+    {
+      "id": "gate_00000021_0014",
+      "name": "Block_Damage_014",
+      "role": "ornament",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.8,
+      "center": [
+        -0.42,
+        0.0,
+        3.775
+      ],
+      "size": [
+        0.45,
+        0.42,
+        0.35
+      ]
+    },
+    {
+      "id": "gate_00000021_0015",
+      "name": "Block_Damage_015",
+      "role": "ornament",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.8,
+      "center": [
+        0.0,
+        0.0,
+        3.85
+      ],
+      "size": [
+        0.45,
+        0.42,
+        0.35
+      ]
+    },
+    {
+      "id": "gate_00000021_0016",
+      "name": "Block_Damage_016",
+      "role": "ornament",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.8,
+      "center": [
+        0.42,
+        0.0,
+        3.775
+      ],
+      "size": [
+        0.45,
+        0.42,
+        0.35
+      ]
+    },
+    {
+      "id": "gate_00000021_0017",
+      "name": "Block_Damage_017",
+      "role": "ornament",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.8,
+      "center": [
+        0.84,
+        0.0,
+        3.7
+      ],
+      "size": [
+        0.45,
+        0.42,
+        0.35
+      ]
+    },
+    {
+      "id": "gate_00000021_0020",
+      "name": "Block_Damage_020",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.0,
+      "center": [
+        -2.18,
+        0.0,
+        0.4
+      ],
+      "size": [
+        0.85,
+        0.7,
+        0.5
+      ]
+    },
+    {
+      "id": "gate_00000021_0021",
+      "name": "Block_Damage_021",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.0,
+      "center": [
+        -2.18,
+        0.0,
+        0.95
+      ],
+      "size": [
+        0.85,
+        0.7,
+        0.5
+      ]
+    },
+    {
+      "id": "gate_00000021_0022",
+      "name": "Block_Damage_022",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.0,
+      "center": [
+        -2.18,
+        0.0,
+        1.5
+      ],
+      "size": [
+        0.85,
+        0.7,
+        0.5
+      ]
+    },
+    {
+      "id": "gate_00000021_0023",
+      "name": "Block_Damage_023",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.0,
+      "center": [
+        -2.18,
+        0.0,
+        2.05
+      ],
+      "size": [
+        0.85,
+        0.7,
+        0.5
+      ]
+    },
+    {
+      "id": "gate_00000021_0024",
+      "name": "Block_Damage_024",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.0,
+      "center": [
+        2.18,
+        0.0,
+        0.4
+      ],
+      "size": [
+        0.85,
+        0.7,
+        0.5
+      ]
+    },
+    {
+      "id": "gate_00000021_0025",
+      "name": "Block_Damage_025",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.0,
+      "center": [
+        2.18,
+        0.0,
+        0.95
+      ],
+      "size": [
+        0.85,
+        0.7,
+        0.5
+      ]
+    },
+    {
+      "id": "gate_00000021_0026",
+      "name": "Block_Damage_026",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.0,
+      "center": [
+        2.18,
+        0.0,
+        1.5
+      ],
+      "size": [
+        0.85,
+        0.7,
+        0.5
+      ]
+    },
+    {
+      "id": "gate_00000021_0027",
+      "name": "Block_Damage_027",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.0,
+      "center": [
+        2.18,
+        0.0,
+        2.05
+      ],
+      "size": [
+        0.85,
+        0.7,
+        0.5
+      ]
+    }
+  ],
+  "anchors": [
+    "gate_00000021_0000",
+    "gate_00000021_0006",
+    "gate_00000021_0020",
+    "gate_00000021_0024"
+  ]
+}

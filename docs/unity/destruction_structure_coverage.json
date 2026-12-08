@@ -1,7 +1,7 @@
 {
-  "schema": "destruction.structure_coverage.v2",
-  "generated_at_utc": "2026-12-08T22:23:51.164377+00:00",
-  "source": "data/arenas/*.json + ArenaFactory art-key heuristics",
+  "schema": "destruction.structure_coverage.v3",
+  "generated_at_utc": "2026-12-08T22:26:08.713725+00:00",
+  "source": "data/arenas/*.json + ArenaFactory + Resources/Destruction/Plans",
   "policy": {
     "bind_temporary": true,
     "bind_trees": true,
@@ -11,9 +11,10 @@
     "notes": "Mirrors StructureDestructionPolicy defaults; runtime bind verified in Unity when licensed."
   },
   "fidelity_legend": {
-    "authored_damage_blocks": "True localized ashlar holes via Damage*/Block_*",
-    "factory_prefab_available": "Factory asset ready; arena still on legacy mesh \u2192 chunker until wired",
-    "runtime_mesh_chunker_fallback": "Proxy cube cells \u2014 valid gameplay, not masonry-faithful"
+    "authored_damage_blocks": "True localized ashlar holes via Damage*/Block_* FBX",
+    "factory_plan_runtime": "Factory AABB plan scaled into bounds (Resources) \u2014 localized holes without ArtCatalog rebuild",
+    "factory_prefab_available": "Factory asset ready; not yet used at runtime",
+    "runtime_mesh_chunker_fallback": "Grid proxy cells (trees/statues)"
   },
   "summary": {
     "arenas": 5,
@@ -23,12 +24,14 @@
     "all_eligible_expected_destructible": true,
     "runtime_physx_verified": false,
     "fidelity": {
-      "authored_damage_blocks": 8,
-      "factory_prefab_available": 74,
-      "runtime_mesh_chunker_fallback": 49
+      "authored_damage_blocks": 91,
+      "factory_plan_runtime": 0,
+      "factory_prefab_available": 0,
+      "runtime_mesh_chunker_fallback": 40
     },
-    "true_ashlar_eligible_ratio": 0.061068702290076333,
-    "chunker_fallback_ratio": 0.37404580152671757
+    "true_ashlar_eligible_ratio": 0.6946564885496184,
+    "localized_plan_or_ashlar_ratio": 0.6946564885496184,
+    "chunker_fallback_ratio": 0.3053435114503817
   },
   "arenas": [
     {
@@ -38,9 +41,10 @@
       "eligible": 47,
       "skipped_fixed_or_excluded": 41,
       "fidelity_counts": {
-        "authored_damage_blocks": 0,
-        "factory_prefab_available": 4,
-        "runtime_mesh_chunker_fallback": 43
+        "authored_damage_blocks": 13,
+        "factory_plan_runtime": 0,
+        "factory_prefab_available": 0,
+        "runtime_mesh_chunker_fallback": 34
       },
       "eligible_structures": [
         {
@@ -50,13 +54,14 @@
           "hp": 40,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_crystal",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s42",
@@ -65,13 +70,14 @@
           "hp": 40,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_crystal",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s43",
@@ -80,13 +86,14 @@
           "hp": 40,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_crystal",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s44",
@@ -95,13 +102,14 @@
           "hp": 40,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_crystal",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s45",
@@ -110,11 +118,12 @@
           "hp": 160,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_boulder",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s46",
@@ -123,11 +132,12 @@
           "hp": 160,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_boulder",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s47",
@@ -136,11 +146,12 @@
           "hp": 160,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_boulder",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s48",
@@ -149,11 +160,12 @@
           "hp": 160,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_boulder",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s49",
@@ -162,11 +174,12 @@
           "hp": 160,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_boulder",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s50",
@@ -175,11 +188,12 @@
           "hp": 160,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_boulder",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s51",
@@ -188,11 +202,12 @@
           "hp": 160,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_boulder",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s52",
@@ -201,11 +216,12 @@
           "hp": 160,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_boulder",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s53",
@@ -214,11 +230,12 @@
           "hp": 160,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "runtime_mesh_chunker_fallback",
-          "hole_quality": "proxy_cube_cells",
-          "art_key_hint": "hero_or_kind_mesh",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_boulder",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s54",
@@ -231,7 +248,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s55",
@@ -244,7 +262,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s56",
@@ -257,7 +276,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s57",
@@ -270,7 +290,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s58",
@@ -283,7 +304,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s59",
@@ -296,7 +318,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s60",
@@ -309,7 +332,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s61",
@@ -322,7 +346,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s62",
@@ -335,7 +360,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s63",
@@ -348,7 +374,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s64",
@@ -361,7 +388,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s65",
@@ -374,7 +402,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s66",
@@ -387,7 +416,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s67",
@@ -400,7 +430,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s68",
@@ -413,7 +444,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s69",
@@ -426,7 +458,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s70",
@@ -439,7 +472,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s71",
@@ -452,7 +486,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s72",
@@ -465,7 +500,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s73",
@@ -478,7 +514,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s74",
@@ -491,7 +528,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s75",
@@ -504,7 +542,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s76",
@@ -517,7 +556,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s77",
@@ -530,7 +570,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s78",
@@ -543,7 +584,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s79",
@@ -556,7 +598,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s80",
@@ -569,7 +612,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s81",
@@ -582,7 +626,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s82",
@@ -595,7 +640,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s83",
@@ -608,7 +654,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s84",
@@ -621,7 +668,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s85",
@@ -634,7 +682,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s86",
@@ -647,7 +696,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s87",
@@ -660,7 +710,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         }
       ],
       "skipped_structures": [
@@ -1002,8 +1053,9 @@
       "eligible": 12,
       "skipped_fixed_or_excluded": 0,
       "fidelity_counts": {
-        "authored_damage_blocks": 0,
-        "factory_prefab_available": 12,
+        "authored_damage_blocks": 12,
+        "factory_plan_runtime": 0,
+        "factory_prefab_available": 0,
         "runtime_mesh_chunker_fallback": 0
       },
       "eligible_structures": [
@@ -1014,14 +1066,15 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_icepillar",
           "factory_prefabs_available": [
             "pillar_11.fbx",
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s1",
@@ -1030,14 +1083,15 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_icepillar",
           "factory_prefabs_available": [
             "pillar_11.fbx",
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s2",
@@ -1046,13 +1100,14 @@
           "hp": 40,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_crystal",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s3",
@@ -1061,14 +1116,15 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_icepillar",
           "factory_prefabs_available": [
             "pillar_11.fbx",
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s4",
@@ -1077,14 +1133,15 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_icepillar",
           "factory_prefabs_available": [
             "pillar_11.fbx",
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s5",
@@ -1093,14 +1150,15 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_icepillar",
           "factory_prefabs_available": [
             "pillar_11.fbx",
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s6",
@@ -1109,13 +1167,14 @@
           "hp": 40,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_crystal",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s7",
@@ -1124,14 +1183,15 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_icepillar",
           "factory_prefabs_available": [
             "pillar_11.fbx",
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s8",
@@ -1140,13 +1200,14 @@
           "hp": 40,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_crystal",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s9",
@@ -1155,14 +1216,15 @@
           "hp": 110,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_icepillar",
           "factory_prefabs_available": [
             "pillar_11.fbx",
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s10",
@@ -1171,14 +1233,15 @@
           "hp": 110,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_icepillar",
           "factory_prefabs_available": [
             "pillar_11.fbx",
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s11",
@@ -1187,14 +1250,15 @@
           "hp": 110,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_icepillar",
           "factory_prefabs_available": [
             "pillar_11.fbx",
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         }
       ],
       "skipped_structures": [],
@@ -1207,8 +1271,9 @@
       "eligible": 37,
       "skipped_fixed_or_excluded": 0,
       "fidelity_counts": {
-        "authored_damage_blocks": 0,
-        "factory_prefab_available": 33,
+        "authored_damage_blocks": 33,
+        "factory_plan_runtime": 0,
+        "factory_prefab_available": 0,
         "runtime_mesh_chunker_fallback": 4
       },
       "eligible_structures": [
@@ -1219,13 +1284,14 @@
           "hp": 320,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_tower",
           "factory_prefabs_available": [
             "wizard_tower_99.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s1",
@@ -1234,13 +1300,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_column",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s2",
@@ -1249,13 +1316,14 @@
           "hp": 95,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_reliquary",
           "factory_prefabs_available": [
             "house_55.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s3",
@@ -1264,13 +1332,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_column",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s4",
@@ -1279,13 +1348,14 @@
           "hp": 95,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_reliquary",
           "factory_prefabs_available": [
             "house_55.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s5",
@@ -1294,13 +1364,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_column",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s6",
@@ -1309,13 +1380,14 @@
           "hp": 95,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_reliquary",
           "factory_prefabs_available": [
             "house_55.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s7",
@@ -1324,14 +1396,15 @@
           "hp": 150,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_arcade",
           "factory_prefabs_available": [
             "gate_33.fbx",
             "bridge_21.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s8",
@@ -1340,14 +1413,15 @@
           "hp": 150,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_arcade",
           "factory_prefabs_available": [
             "gate_33.fbx",
             "bridge_21.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s9",
@@ -1356,14 +1430,15 @@
           "hp": 150,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_arcade",
           "factory_prefabs_available": [
             "gate_33.fbx",
             "bridge_21.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s10",
@@ -1372,14 +1447,15 @@
           "hp": 150,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_arcade",
           "factory_prefabs_available": [
             "gate_33.fbx",
             "bridge_21.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s11",
@@ -1392,7 +1468,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s12",
@@ -1405,7 +1482,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s13",
@@ -1418,7 +1496,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s14",
@@ -1431,7 +1510,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s15",
@@ -1440,13 +1520,14 @@
           "hp": 60,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_crystal",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s16",
@@ -1455,13 +1536,14 @@
           "hp": 60,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_crystal",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s17",
@@ -1470,13 +1552,14 @@
           "hp": 60,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_crystal",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s18",
@@ -1485,13 +1568,14 @@
           "hp": 60,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_crystal",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s19",
@@ -1500,13 +1584,14 @@
           "hp": 60,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_crystal",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s20",
@@ -1515,13 +1600,14 @@
           "hp": 60,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_crystal",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s21",
@@ -1530,13 +1616,14 @@
           "hp": 140,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_shrine",
           "factory_prefabs_available": [
             "house_55.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s22",
@@ -1545,14 +1632,15 @@
           "hp": 78,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_parapet",
           "factory_prefabs_available": [
             "curtain_77.fbx",
             "wall_stone_42.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s23",
@@ -1561,13 +1649,14 @@
           "hp": 140,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_shrine",
           "factory_prefabs_available": [
             "house_55.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s24",
@@ -1576,14 +1665,15 @@
           "hp": 78,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_parapet",
           "factory_prefabs_available": [
             "curtain_77.fbx",
             "wall_stone_42.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s25",
@@ -1592,13 +1682,14 @@
           "hp": 140,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_shrine",
           "factory_prefabs_available": [
             "house_55.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s26",
@@ -1607,14 +1698,15 @@
           "hp": 78,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_parapet",
           "factory_prefabs_available": [
             "curtain_77.fbx",
             "wall_stone_42.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s27",
@@ -1623,13 +1715,14 @@
           "hp": 140,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_shrine",
           "factory_prefabs_available": [
             "house_55.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s28",
@@ -1638,14 +1731,15 @@
           "hp": 78,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_parapet",
           "factory_prefabs_available": [
             "curtain_77.fbx",
             "wall_stone_42.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s29",
@@ -1654,13 +1748,14 @@
           "hp": 75,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_ruin",
           "factory_prefabs_available": [
             "ruins_88.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s30",
@@ -1669,13 +1764,14 @@
           "hp": 75,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_ruin",
           "factory_prefabs_available": [
             "ruins_88.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s31",
@@ -1684,13 +1780,14 @@
           "hp": 75,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_ruin",
           "factory_prefabs_available": [
             "ruins_88.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s32",
@@ -1699,13 +1796,14 @@
           "hp": 75,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_ruin",
           "factory_prefabs_available": [
             "ruins_88.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s33",
@@ -1714,13 +1812,14 @@
           "hp": 54,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_crystal",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s34",
@@ -1729,13 +1828,14 @@
           "hp": 54,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_crystal",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s35",
@@ -1744,13 +1844,14 @@
           "hp": 54,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_crystal",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s36",
@@ -1759,13 +1860,14 @@
           "hp": 54,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_crystal",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         }
       ],
       "skipped_structures": [],
@@ -1778,8 +1880,9 @@
       "eligible": 17,
       "skipped_fixed_or_excluded": 0,
       "fidelity_counts": {
-        "authored_damage_blocks": 4,
-        "factory_prefab_available": 11,
+        "authored_damage_blocks": 15,
+        "factory_plan_runtime": 0,
+        "factory_prefab_available": 0,
         "runtime_mesh_chunker_fallback": 2
       },
       "eligible_structures": [
@@ -1790,13 +1893,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_column",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s1",
@@ -1809,7 +1913,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s2",
@@ -1826,6 +1931,7 @@
             "wall_wood_07.fbx",
             "curtain_77.fbx"
           ],
+          "runtime_plan": true,
           "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
@@ -1835,13 +1941,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_column",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s4",
@@ -1850,13 +1957,14 @@
           "hp": 40,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_crystal",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s5",
@@ -1873,6 +1981,7 @@
             "wall_wood_07.fbx",
             "curtain_77.fbx"
           ],
+          "runtime_plan": true,
           "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
@@ -1882,13 +1991,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_column",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s7",
@@ -1901,7 +2011,8 @@
           "hole_quality": "proxy_cube_cells",
           "art_key_hint": "hero_or_kind_mesh",
           "factory_prefabs_available": [],
-          "notes": "RuntimeMeshChunker \u2014 aspect-aware running-bond/drums proxy cells; gameplay-valid, not surface-scanned masonry."
+          "runtime_plan": false,
+          "notes": "RuntimeMeshChunker grid \u2014 trees/statues; gameplay-valid, not masonry-faithful."
         },
         {
           "id": "s8",
@@ -1918,6 +2029,7 @@
             "wall_wood_07.fbx",
             "curtain_77.fbx"
           ],
+          "runtime_plan": true,
           "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
@@ -1927,13 +2039,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_column",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s10",
@@ -1942,13 +2055,14 @@
           "hp": 40,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_crystal",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s11",
@@ -1965,6 +2079,7 @@
             "wall_wood_07.fbx",
             "curtain_77.fbx"
           ],
+          "runtime_plan": true,
           "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
@@ -1974,13 +2089,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_column",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s13",
@@ -1989,13 +2105,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_column",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s14",
@@ -2004,13 +2121,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_column",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s15",
@@ -2019,13 +2137,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_column",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s16",
@@ -2034,13 +2153,14 @@
           "hp": 40,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_crystal",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         }
       ],
       "skipped_structures": [],
@@ -2053,8 +2173,9 @@
       "eligible": 18,
       "skipped_fixed_or_excluded": 0,
       "fidelity_counts": {
-        "authored_damage_blocks": 4,
-        "factory_prefab_available": 14,
+        "authored_damage_blocks": 18,
+        "factory_plan_runtime": 0,
+        "factory_prefab_available": 0,
         "runtime_mesh_chunker_fallback": 0
       },
       "eligible_structures": [
@@ -2065,13 +2186,14 @@
           "hp": 140,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_basalt",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s1",
@@ -2080,13 +2202,14 @@
           "hp": 140,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_basalt",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s2",
@@ -2095,13 +2218,14 @@
           "hp": 140,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_basalt",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s3",
@@ -2110,13 +2234,14 @@
           "hp": 140,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_basalt",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s4",
@@ -2125,13 +2250,14 @@
           "hp": 140,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_basalt",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s5",
@@ -2140,13 +2266,14 @@
           "hp": 140,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_basalt",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s6",
@@ -2155,13 +2282,14 @@
           "hp": 140,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_basalt",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s7",
@@ -2170,13 +2298,14 @@
           "hp": 140,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_basalt",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s8",
@@ -2185,13 +2314,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_basalt",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s9",
@@ -2208,6 +2338,7 @@
             "wall_wood_07.fbx",
             "curtain_77.fbx"
           ],
+          "runtime_plan": true,
           "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
@@ -2217,13 +2348,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_basalt",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s11",
@@ -2240,6 +2372,7 @@
             "wall_wood_07.fbx",
             "curtain_77.fbx"
           ],
+          "runtime_plan": true,
           "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
@@ -2249,13 +2382,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_basalt",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s13",
@@ -2272,6 +2406,7 @@
             "wall_wood_07.fbx",
             "curtain_77.fbx"
           ],
+          "runtime_plan": true,
           "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
@@ -2281,13 +2416,14 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_basalt",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s15",
@@ -2304,6 +2440,7 @@
             "wall_wood_07.fbx",
             "curtain_77.fbx"
           ],
+          "runtime_plan": true,
           "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
@@ -2313,13 +2450,14 @@
           "hp": 40,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_crystal",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         },
         {
           "id": "s17",
@@ -2328,13 +2466,14 @@
           "hp": 40,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_prefab_available",
-          "hole_quality": "authored_when_prefab_wired",
-          "art_key_hint": "legacy_model_or_kind",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_crystal",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
-          "notes": "Factory FBX+manifest exists but ArenaFactory does not instantiate it yet; runtime uses chunker until wired."
+          "runtime_plan": true,
+          "notes": "Prefers Damage*/Block_* children; RuntimeMeshChunker only if <4 blocks."
         }
       ],
       "skipped_structures": [],

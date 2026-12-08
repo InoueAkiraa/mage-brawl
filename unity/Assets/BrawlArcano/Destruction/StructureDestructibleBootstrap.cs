@@ -62,10 +62,12 @@ namespace BrawlArcano.Destruction {
 
             Transform root=st.visual?st.visual:st.transform;
             if(CountAuthored(root)<4){
-                string kind=MaterialKind(st);
+                // Prefer StructureSpec.kind so Resources/Destruction/Plans/{kind} can match
+                // (column→drums, wall→ashlar). Material kind remains for PhysX profiles.
+                string planKind=!string.IsNullOrEmpty(st.spec.kind)?st.spec.kind:MaterialKind(st);
                 float cell=policy.CellFor(st);
                 int budget=policy.BudgetFor(st);
-                RuntimeMeshChunker.EnsureChunks(root,kind,cell,budget);
+                RuntimeMeshChunker.EnsureChunks(root,planKind,cell,budget);
             }
 
             var building=st.gameObject.AddComponent<DestructibleBuilding>();

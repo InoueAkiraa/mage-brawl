@@ -1,20 +1,30 @@
-using System.Collections.Generic;
+using System;
 using UnityEngine;
 
 namespace BrawlArcano.Destruction {
     /// <summary>
-    /// Builds Block_* children from renderer bounds when an authored ashlar hierarchy is missing.
-    /// Citadel-leaning ashlar cells with mortar gaps; preserves shared materials; keeps StructureView envelopes untouched.
+    /// Builds Block_* children when an authored ashlar hierarchy is missing.
+    /// Prefers factory runtime plans under Resources/Destruction/Plans/{kind}
+    /// (scaled into the visual bounds). Falls back to aspect-aware running-bond grid.
+    /// Keeps StructureView envelopes untouched.
     /// </summary>
     public static class RuntimeMeshChunker {
+        [Serializable] sealed class RuntimePlan {
+            public string schema,kind,generator;
+            public int seed;
+            public RuntimePlanChunk[] chunks;
+        }
+        [Serializable] sealed class RuntimePlanChunk {
+            public string id,name,role,material;
+            public bool structural=true,anchored;
+            public float strength=1f;
+            public float[] center;
+            public float[] size;
+        }
+
         public static int EnsureChunks(Transform visualRoot,string kind="stone",float cell=.55f,int maxChunks=64){
             if(!visualRoot)return 0;
-            int authored=0;
-            var existing=visualRoot.GetComponentsInChildren<Transform>(true);
-            for(int i=0;i<existing.Length;i++){
-                var n=existing[i].name;
-                if(n.StartsWith("Block_")||n.StartsWith("Chunk_"))authored++;
-            }
+            int authored=CountBlocks(visualRoot);
             if(authored>=4)return authored;
 
             var renderers=visualRoot.GetComponentsInChildren<Renderer>(true);
@@ -26,7 +36,26 @@ namespace BrawlArcano.Destruction {
             }
             if(world.size.sqrMagnitude<.01f)return 0;
 
-            // Hide monolithic meshes so Block_* become the visible shell; keep original for ruin/stage tools.
+            HideMonolith(renderers);
+            Material mat=PickMaterial(renderers,kind);
+
+            int fromPlan=TrySpawnFromPlan(visualRoot,kind,world,mat,maxChunks);
+            if(fromPlan>=4)return fromPlan;
+
+            return SpawnGrid(visualRoot,kind,world,mat,cell,maxChunks);
+        }
+
+        static int CountBlocks(Transform visualRoot){
+            int authored=0;
+            var existing=visualRoot.GetComponentsInChildren<Transform>(true);
+            for(int i=0;i<existing.Length;i++){
+                var n=existing[i].name;
+                if(n.StartsWith("Block_")||n.StartsWith("Chunk_"))authored++;
+            }
+            return authored;
+        }
+
+        static void HideMonolith(Renderer[] renderers){
             for(int i=0;i<renderers.Length;i++){
                 var r=renderers[i];
                 if(!r)continue;
@@ -34,21 +63,104 @@ namespace BrawlArcano.Destruction {
                 if(n.StartsWith("Block_")||n.StartsWith("Chunk_")||n.StartsWith("Ruin"))continue;
                 r.enabled=false;
             }
+        }
 
-            Material mat=null;
+        static Material PickMaterial(Renderer[] renderers,string kind){
             for(int i=0;i<renderers.Length;i++){
-                if(renderers[i]&&renderers[i].sharedMaterial){mat=renderers[i].sharedMaterial;break;}
+                if(renderers[i]&&renderers[i].sharedMaterial)return renderers[i].sharedMaterial;
             }
-            if(!mat)mat=FallbackMaterial(kind);
+            return FallbackMaterial(kind);
+        }
 
+        /// <summary>Map StructureSpec.kind / material kind → Resources plan stem.</summary>
+        public static string PlanKeyFor(string kind){
+            if(string.IsNullOrEmpty(kind))return null;
+            kind=kind.Trim().ToLowerInvariant();
+            return kind switch{
+                "stone"=>"wall",
+                "wood" or "tree" or "bigtree"=>null, // organic stay on grain grid
+                "column" or "basalt" or "icepillar" or "wall" or "parapet" or "arcade"
+                    or "ruin" or "shrine" or "reliquary" or "tower" or "boulder" or "crystal"
+                    or "curtain"=>kind,
+                "glass"=>"crystal",
+                "ice" or "icewall"=>"icepillar",
+                _=>null
+            };
+        }
+
+        static int TrySpawnFromPlan(Transform visualRoot,string kind,Bounds world,Material mat,int maxChunks){
+            var key=PlanKeyFor(kind);
+            if(key==null)return 0;
+            var ta=Resources.Load<TextAsset>("Destruction/Plans/"+key);
+            if(!ta||string.IsNullOrEmpty(ta.text))return 0;
+            RuntimePlan plan=null;
+            try{plan=JsonUtility.FromJson<RuntimePlan>(ta.text);}
+            catch{return 0;}
+            if(plan?.chunks==null||plan.chunks.Length<4)return 0;
+
+            // Plan local AABB (factory uses Z-up; Unity world Y-up — plans already authored with Z height in factory).
+            // Factory center = [x, y, z] with z vertical in Blender export; manifests use z as height axis.
+            float minX=float.PositiveInfinity,minY=float.PositiveInfinity,minZ=float.PositiveInfinity;
+            float maxX=float.NegativeInfinity,maxY=float.NegativeInfinity,maxZ=float.NegativeInfinity;
+            int usable=0;
+            for(int i=0;i<plan.chunks.Length&&usable<maxChunks;i++){
+                var c=plan.chunks[i];
+                if(c?.center==null||c.center.Length<3||c.size==null||c.size.Length<3)continue;
+                usable++;
+                // Map factory (x,y,z_up) → Unity (x,z_up→y,y→z) when size suggests z is vertical (stone wall convention).
+                float cx=c.center[0],cy=c.center[2],cz=c.center[1];
+                float sx=c.size[0],sy=c.size[2],sz=c.size[1];
+                minX=Mathf.Min(minX,cx-sx*.5f);maxX=Mathf.Max(maxX,cx+sx*.5f);
+                minY=Mathf.Min(minY,cy-sy*.5f);maxY=Mathf.Max(maxY,cy+sy*.5f);
+                minZ=Mathf.Min(minZ,cz-sz*.5f);maxZ=Mathf.Max(maxZ,cz+sz*.5f);
+            }
+            if(usable<4||float.IsInfinity(minX))return 0;
+            Vector3 planSize=new Vector3(Mathf.Max(.01f,maxX-minX),Mathf.Max(.01f,maxY-minY),Mathf.Max(.01f,maxZ-minZ));
+            Vector3 planMin=new Vector3(minX,minY,minZ);
+            Vector3 scale=new Vector3(
+                world.size.x/planSize.x,
+                world.size.y/planSize.y,
+                world.size.z/planSize.z);
+
+            var host=new GameObject("RuntimeChunks_Plan_"+key);
+            host.transform.SetParent(visualRoot,false);
+            host.transform.position=world.min;
+
+            const float mortar=.035f;
+            int id=0;
+            for(int i=0;i<plan.chunks.Length&&id<maxChunks;i++){
+                var c=plan.chunks[i];
+                if(c?.center==null||c.center.Length<3||c.size==null||c.size.Length<3)continue;
+                float cx=c.center[0],cy=c.center[2],cz=c.center[1];
+                float sx=c.size[0],sy=c.size[2],sz=c.size[1];
+                Vector3 local=new Vector3(
+                    (cx-planMin.x)*scale.x,
+                    (cy-planMin.y)*scale.y,
+                    (cz-planMin.z)*scale.z);
+                Vector3 scaleCell=new Vector3(
+                    Mathf.Max(.05f,sx*scale.x*(1f-mortar)),
+                    Mathf.Max(.05f,sy*scale.y*(1f-mortar*.6f)),
+                    Mathf.Max(.05f,sz*scale.z*(1f-mortar)));
+                var go=GameObject.CreatePrimitive(PrimitiveType.Cube);
+                go.name=string.IsNullOrEmpty(c.name)?$"Block_Damage_{id:000}":c.name;
+                if(!go.name.StartsWith("Block_"))go.name=$"Block_Damage_{id:000}";
+                go.transform.SetParent(host.transform,false);
+                go.transform.localPosition=local;
+                go.transform.localScale=scaleCell;
+                var mr=go.GetComponent<MeshRenderer>();
+                if(mr)mr.sharedMaterial=mat;
+                id++;
+            }
+            return id;
+        }
+
+        static int SpawnGrid(Transform visualRoot,string kind,Bounds world,Material mat,float cell,int maxChunks){
             cell=Mathf.Clamp(cell,.28f,1.2f);
-            // Wood/crystal prefer slightly different grain.
             if(kind=="wood")cell=Mathf.Clamp(cell*1.15f,.35f,1.3f);
             if(kind=="crystal"||kind=="glass")cell=Mathf.Clamp(cell*.85f,.25f,1f);
             if(kind=="ice")cell=Mathf.Clamp(cell*.9f,.28f,1.1f);
 
             Vector3 size=world.size;
-            // Aspect-aware: tall-thin → drum stack; long-low → wall courses; otherwise box grid.
             bool pillarLike=size.y>size.x*1.6f&&size.y>size.z*1.6f;
             bool wallLike=size.x>size.z*1.8f||size.z>size.x*1.8f;
             int nx,ny,nz;
@@ -80,38 +192,27 @@ namespace BrawlArcano.Destruction {
             host.transform.SetParent(visualRoot,false);
             host.transform.position=world.center-world.extents;
             int id=0;
-            // Mortar gap: leave ~4% between ashlar faces (Citadel look) without shrinking gameplay hole budget.
             const float mortar=.04f;
-            // Running bond on wall-like masses: odd courses shift half a brick (deterministic).
             bool runningBond=wallLike&&nx>=3;
             for(int y=0;y<ny;y++){
                 float xOff=runningBond&&(y%2==1)?step.x*.5f:0f;
                 int xCount=nx;
-                // Trim the shifted course so blocks stay inside the bounds volume.
                 if(runningBond&&y%2==1&&nx>1)xCount=nx-1;
                 for(int z=0;z<nz;z++)
                 for(int x=0;x<xCount;x++){
                     var go=GameObject.CreatePrimitive(PrimitiveType.Cube);
-                    // Keep BoxCollider — BindChunks will reuse it; convex mesh not required for cells.
                     go.name=$"Block_Damage_{id:000}";
                     go.transform.SetParent(host.transform,false);
-                    Vector3 local=new Vector3((x+.5f)*step.x+xOff,(y+.5f)*step.y,(z+.5f)*step.z);
-                    go.transform.localPosition=local;
-                    // Ashlar jitter + mortar: deterministic from id (no Random — net-stable shapes).
+                    go.transform.localPosition=new Vector3((x+.5f)*step.x+xOff,(y+.5f)*step.y,(z+.5f)*step.z);
                     float jx=((id*37)%7)*.004f;
                     float jy=((id*53)%5)*.003f;
                     float jz=((id*19)%7)*.004f;
-                    // End-of-course stretch on running-bond edges for irregular masonry.
                     float sx=step.x*(1f-mortar)+jx;
                     if(runningBond&&(x==0||x==xCount-1))sx*=1.04f;
-                    go.transform.localScale=new Vector3(
-                        sx,
-                        step.y*(1f-mortar*.6f)+jy,
-                        step.z*(1f-mortar)+jz);
+                    go.transform.localScale=new Vector3(sx,step.y*(1f-mortar*.6f)+jy,step.z*(1f-mortar)+jz);
                     var mr=go.GetComponent<MeshRenderer>();
                     if(mr){
                         mr.sharedMaterial=mat;
-                        // Mild interior-ish darkening on alternate courses for depth without new textures.
                         if((x+y+z)%3==0&&mr.sharedMaterial){
                             var inst=new Material(mr.sharedMaterial);
                             if(inst.HasProperty("_BaseColor")){
@@ -136,7 +237,7 @@ namespace BrawlArcano.Destruction {
                 "ice"=>new Color(.65f,.78f,.9f),
                 "crystal"=>new Color(.25f,.55f,.52f),
                 "glass"=>new Color(.7f,.82f,.85f),
-                _=>new Color(.57f,.52f,.47f) // Citadel ashlar #918479-ish
+                _=>new Color(.57f,.52f,.47f)
             };
             if(m.HasProperty("_BaseColor"))m.SetColor("_BaseColor",c);
             else m.color=c;
