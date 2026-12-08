@@ -72,8 +72,8 @@ for (const key of ["ox", "oy", "oz", "dx", "dz", "intensity", "radius", "impulse
 if (!Array.isArray(destructionHit.brokenChunkIds) || destructionHit.brokenChunkIds.length < 1) {
   fail("struct_hit must include brokenChunkIds for authoritative holes");
 }
-if (!String(destructionHit.brokenChunkIds[0]).startsWith("Block_Damage_")) {
-  fail(`brokenChunkIds[0] should be Block_Damage_* got ${destructionHit.brokenChunkIds[0]}`);
+if (!String(destructionHit.brokenChunkIds[0]).startsWith("Block_")) {
+  fail(`brokenChunkIds[0] should be Block_* got ${destructionHit.brokenChunkIds[0]}`);
 }
 if (!Array.isArray(destructionHit.brokenCenters) || destructionHit.brokenCenters.length < 1) {
   fail("struct_hit must include brokenCenters for authored ashlar mapping");

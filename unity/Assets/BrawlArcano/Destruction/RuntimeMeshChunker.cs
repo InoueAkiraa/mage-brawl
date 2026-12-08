@@ -5,9 +5,9 @@ using UnityEngine;
 namespace BrawlArcano.Destruction {
     /// <summary>
     /// Builds Block_* children when an authored ashlar hierarchy is missing.
-    /// With StructureSpec: uses the same envelope/grid as server destructionChunks.ts
-    /// so brokenChunkIds line up. Trees keep canopy renderers; only trunk is chunked.
-    /// Without spec: Resources plans, then aspect-aware grid.
+    /// With StructureSpec: same envelope as server destructionChunks.ts so brokenChunkIds line up.
+    /// Prefers KitLayouts (Block_DamageLower_*), then Plans (Block_Damage_###), then grid.
+    /// Trees keep canopy renderers; only trunk is chunked.
     /// </summary>
     public static class RuntimeMeshChunker {
         [Serializable] sealed class RuntimePlan {
@@ -44,11 +44,12 @@ namespace BrawlArcano.Destruction {
             Material mat=PickMaterial(renderers,kind);
 
             // Net-sync path: same envelope as server destructionChunks.destructibleEnvelope.
-            // Prefer factory ashlar plans scaled into the envelope (matches server layoutFromPlan);
-            // fall back to the shared aspect-aware grid.
+            // KitLayouts (stage names) → Plans → aspect-aware grid.
             if(spec!=null){
                 var env=EnvelopeFromSpec(spec);
                 if(env.size.sqrMagnitude>.01f){
+                    int fromKitEnv=TrySpawnFromKitLayout(visualRoot,kind,env,mat,maxChunks);
+                    if(fromKitEnv>=4)return fromKitEnv;
                     int fromPlanEnv=TrySpawnFromPlan(visualRoot,kind,env,mat,maxChunks);
                     if(fromPlanEnv>=4)return fromPlanEnv;
                     int synced=SpawnGrid(visualRoot,kind,env,mat,cell,maxChunks);
@@ -57,6 +58,8 @@ namespace BrawlArcano.Destruction {
             }
 
             Bounds layout=DestructibleVisualBounds(world,kind);
+            int fromKit=TrySpawnFromKitLayout(visualRoot,kind,layout,mat,maxChunks);
+            if(fromKit>=4)return fromKit;
             int fromPlan=TrySpawnFromPlan(visualRoot,kind,layout,mat,maxChunks);
             if(fromPlan>=4)return fromPlan;
 
@@ -150,18 +153,25 @@ namespace BrawlArcano.Destruction {
             };
         }
 
-        static int TrySpawnFromPlan(Transform visualRoot,string kind,Bounds world,Material mat,int maxChunks){
+        static int TrySpawnFromKitLayout(Transform visualRoot,string kind,Bounds world,Material mat,int maxChunks)=>
+            TrySpawnFromLayoutAsset(visualRoot,kind,world,mat,maxChunks,"Destruction/KitLayouts/","Kit",true);
+
+        static int TrySpawnFromPlan(Transform visualRoot,string kind,Bounds world,Material mat,int maxChunks)=>
+            TrySpawnFromLayoutAsset(visualRoot,kind,world,mat,maxChunks,"Destruction/Plans/","Plan",false);
+
+        static int TrySpawnFromLayoutAsset(
+            Transform visualRoot,string kind,Bounds world,Material mat,int maxChunks,
+            string resourcesPrefix,string hostTag,bool preserveNames){
             var key=PlanKeyFor(kind);
             if(key==null)return 0;
-            var ta=Resources.Load<TextAsset>("Destruction/Plans/"+key);
+            var ta=Resources.Load<TextAsset>(resourcesPrefix+key);
             if(!ta||string.IsNullOrEmpty(ta.text))return 0;
             RuntimePlan plan=null;
             try{plan=DestructionJson.FromJson<RuntimePlan>(ta.text);}
             catch{return 0;}
             if(plan?.chunks==null||plan.chunks.Length<4)return 0;
 
-            // Plan local AABB (factory uses Z-up; Unity world Y-up — plans already authored with Z height in factory).
-            // Factory center = [x, y, z] with z vertical in Blender export; manifests use z as height axis.
+            // Factory center = [x, y, z] with z vertical (Blender); map → Unity Y-up.
             float minX=float.PositiveInfinity,minY=float.PositiveInfinity,minZ=float.PositiveInfinity;
             float maxX=float.NegativeInfinity,maxY=float.NegativeInfinity,maxZ=float.NegativeInfinity;
             int usable=0;
@@ -173,7 +183,6 @@ namespace BrawlArcano.Destruction {
                    &&Mathf.Approximately(size[0],0)&&Mathf.Approximately(size[1],0)&&Mathf.Approximately(size[2],0))
                     continue;
                 usable++;
-                // Map factory (x,y,z_up) → Unity (x,z_up→y,y→z) when size suggests z is vertical (stone wall convention).
                 float cx=center[0],cy=center[2],cz=center[1];
                 float sx=size[0],sy=size[2],sz=size[1];
                 minX=Mathf.Min(minX,cx-sx*.5f);maxX=Mathf.Max(maxX,cx+sx*.5f);
@@ -188,7 +197,7 @@ namespace BrawlArcano.Destruction {
                 world.size.y/planSize.y,
                 world.size.z/planSize.z);
 
-            var host=new GameObject("RuntimeChunks_Plan_"+key);
+            var host=new GameObject("RuntimeChunks_"+hostTag+"_"+key);
             host.transform.SetParent(visualRoot,false);
             host.transform.position=world.min;
 
@@ -210,8 +219,9 @@ namespace BrawlArcano.Destruction {
                     Mathf.Max(.05f,sy*scale.y*(1f-mortar*.6f)),
                     Mathf.Max(.05f,sz*scale.z*(1f-mortar)));
                 var go=GameObject.CreatePrimitive(PrimitiveType.Cube);
-                // Sequential names must match server destructionChunks.layoutFromPlan order.
-                go.name=$"Block_Damage_{id:000}";
+                string fallback=$"Block_Damage_{id:000}";
+                string raw=!string.IsNullOrEmpty(c.name)?c.name:(!string.IsNullOrEmpty(c.id)?c.id:fallback);
+                go.name=preserveNames&&raw.StartsWith("Block_")?raw:fallback;
                 go.transform.SetParent(host.transform,false);
                 go.transform.localPosition=local;
                 go.transform.localScale=scaleCell;

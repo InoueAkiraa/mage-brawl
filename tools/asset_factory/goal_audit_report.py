@@ -248,6 +248,7 @@ def to_markdown(report: dict) -> str:
     fid = report.get("fidelity_summary") or {}
     for k in (
         "authored_damage_blocks",
+        "factory_kit_layout_runtime",
         "factory_plan_runtime",
         "factory_prefab_available",
         "runtime_mesh_chunker_fallback",

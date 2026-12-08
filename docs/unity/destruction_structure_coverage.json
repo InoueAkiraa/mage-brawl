@@ -1,7 +1,7 @@
 {
-  "schema": "destruction.structure_coverage.v3",
-  "generated_at_utc": "2026-12-08T23:20:11.320999+00:00",
-  "source": "data/arenas/*.json + ArenaFactory + Resources/Destruction/Plans",
+  "schema": "destruction.structure_coverage.v4",
+  "generated_at_utc": "2026-12-08T23:24:07.302214+00:00",
+  "source": "data/arenas/*.json + ArenaFactory + KitLayouts/Plans",
   "policy": {
     "bind_temporary": true,
     "bind_trees": true,
@@ -12,6 +12,7 @@
   },
   "fidelity_legend": {
     "authored_damage_blocks": "True localized ashlar holes via Damage*/Block_* FBX",
+    "factory_kit_layout_runtime": "KitLayouts Block_DamageLower_* scaled into bounds (preferred over Plans)",
     "factory_plan_runtime": "Factory AABB plan scaled into bounds (Resources) \u2014 localized holes without ArtCatalog rebuild",
     "factory_prefab_available": "Factory asset ready; not yet used at runtime",
     "runtime_mesh_chunker_fallback": "Grid proxy cells (trees/statues)"
@@ -25,7 +26,8 @@
     "runtime_physx_verified": false,
     "fidelity": {
       "authored_damage_blocks": 51,
-      "factory_plan_runtime": 80,
+      "factory_kit_layout_runtime": 80,
+      "factory_plan_runtime": 0,
       "factory_prefab_available": 0,
       "runtime_mesh_chunker_fallback": 0
     },
@@ -42,7 +44,8 @@
       "skipped_fixed_or_excluded": 41,
       "fidelity_counts": {
         "authored_damage_blocks": 9,
-        "factory_plan_runtime": 38,
+        "factory_kit_layout_runtime": 38,
+        "factory_plan_runtime": 0,
         "factory_prefab_available": 0,
         "runtime_mesh_chunker_fallback": 0
       },
@@ -54,14 +57,15 @@
           "hp": 40,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s42",
@@ -70,14 +74,15 @@
           "hp": 40,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s43",
@@ -86,14 +91,15 @@
           "hp": 40,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s44",
@@ -102,14 +108,15 @@
           "hp": 40,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s45",
@@ -123,6 +130,7 @@
           "art_key_hint": "damage_boulder",
           "factory_prefabs_available": [],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -137,6 +145,7 @@
           "art_key_hint": "damage_boulder",
           "factory_prefabs_available": [],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -151,6 +160,7 @@
           "art_key_hint": "damage_boulder",
           "factory_prefabs_available": [],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -165,6 +175,7 @@
           "art_key_hint": "damage_boulder",
           "factory_prefabs_available": [],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -179,6 +190,7 @@
           "art_key_hint": "damage_boulder",
           "factory_prefabs_available": [],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -193,6 +205,7 @@
           "art_key_hint": "damage_boulder",
           "factory_prefabs_available": [],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -207,6 +220,7 @@
           "art_key_hint": "damage_boulder",
           "factory_prefabs_available": [],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -221,6 +235,7 @@
           "art_key_hint": "damage_boulder",
           "factory_prefabs_available": [],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -235,6 +250,7 @@
           "art_key_hint": "damage_boulder",
           "factory_prefabs_available": [],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -244,12 +260,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s55",
@@ -258,12 +275,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s56",
@@ -272,12 +290,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s57",
@@ -286,12 +305,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s58",
@@ -300,12 +320,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s59",
@@ -314,12 +335,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s60",
@@ -328,12 +350,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s61",
@@ -342,12 +365,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s62",
@@ -356,12 +380,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s63",
@@ -370,12 +395,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s64",
@@ -384,12 +410,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s65",
@@ -398,12 +425,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s66",
@@ -412,12 +440,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s67",
@@ -426,12 +455,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s68",
@@ -440,12 +470,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s69",
@@ -454,12 +485,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s70",
@@ -468,12 +500,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s71",
@@ -482,12 +515,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s72",
@@ -496,12 +530,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s73",
@@ -510,12 +545,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s74",
@@ -524,12 +560,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s75",
@@ -538,12 +575,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s76",
@@ -552,12 +590,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s77",
@@ -566,12 +605,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s78",
@@ -580,12 +620,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s79",
@@ -594,12 +635,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s80",
@@ -608,12 +650,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s81",
@@ -622,12 +665,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s82",
@@ -636,12 +680,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s83",
@@ -650,12 +695,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s84",
@@ -664,12 +710,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s85",
@@ -678,12 +725,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s86",
@@ -692,12 +740,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s87",
@@ -706,12 +755,13 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         }
       ],
       "skipped_structures": [
@@ -1054,7 +1104,8 @@
       "skipped_fixed_or_excluded": 0,
       "fidelity_counts": {
         "authored_damage_blocks": 3,
-        "factory_plan_runtime": 9,
+        "factory_kit_layout_runtime": 9,
+        "factory_plan_runtime": 0,
         "factory_prefab_available": 0,
         "runtime_mesh_chunker_fallback": 0
       },
@@ -1066,15 +1117,16 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx",
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s1",
@@ -1083,15 +1135,16 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx",
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s2",
@@ -1107,6 +1160,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1116,15 +1170,16 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx",
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s4",
@@ -1133,15 +1188,16 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx",
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s5",
@@ -1150,15 +1206,16 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx",
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s6",
@@ -1174,6 +1231,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1183,15 +1241,16 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx",
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s8",
@@ -1207,6 +1266,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1216,15 +1276,16 @@
           "hp": 110,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx",
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s10",
@@ -1233,15 +1294,16 @@
           "hp": 110,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx",
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s11",
@@ -1250,15 +1312,16 @@
           "hp": 110,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx",
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         }
       ],
       "skipped_structures": [],
@@ -1272,7 +1335,8 @@
       "skipped_fixed_or_excluded": 0,
       "fidelity_counts": {
         "authored_damage_blocks": 29,
-        "factory_plan_runtime": 8,
+        "factory_kit_layout_runtime": 8,
+        "factory_plan_runtime": 0,
         "factory_prefab_available": 0,
         "runtime_mesh_chunker_fallback": 0
       },
@@ -1284,14 +1348,15 @@
           "hp": 320,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "wizard_tower_99.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s1",
@@ -1300,14 +1365,15 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s2",
@@ -1323,6 +1389,7 @@
             "house_55.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1332,14 +1399,15 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s4",
@@ -1355,6 +1423,7 @@
             "house_55.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1364,14 +1433,15 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s6",
@@ -1387,6 +1457,7 @@
             "house_55.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1404,6 +1475,7 @@
             "bridge_21.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1421,6 +1493,7 @@
             "bridge_21.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1438,6 +1511,7 @@
             "bridge_21.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1455,6 +1529,7 @@
             "bridge_21.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1464,12 +1539,13 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s12",
@@ -1478,12 +1554,13 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s13",
@@ -1492,12 +1569,13 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s14",
@@ -1506,12 +1584,13 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s15",
@@ -1527,6 +1606,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1543,6 +1623,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1559,6 +1640,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1575,6 +1657,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1591,6 +1674,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1607,6 +1691,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1623,6 +1708,7 @@
             "house_55.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1640,6 +1726,7 @@
             "wall_stone_42.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1656,6 +1743,7 @@
             "house_55.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1673,6 +1761,7 @@
             "wall_stone_42.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1689,6 +1778,7 @@
             "house_55.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1706,6 +1796,7 @@
             "wall_stone_42.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1722,6 +1813,7 @@
             "house_55.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1739,6 +1831,7 @@
             "wall_stone_42.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1755,6 +1848,7 @@
             "ruins_88.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1771,6 +1865,7 @@
             "ruins_88.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1787,6 +1882,7 @@
             "ruins_88.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1803,6 +1899,7 @@
             "ruins_88.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1819,6 +1916,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1835,6 +1933,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1851,6 +1950,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1867,6 +1967,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         }
       ],
@@ -1881,7 +1982,8 @@
       "skipped_fixed_or_excluded": 0,
       "fidelity_counts": {
         "authored_damage_blocks": 4,
-        "factory_plan_runtime": 13,
+        "factory_kit_layout_runtime": 13,
+        "factory_plan_runtime": 0,
         "factory_prefab_available": 0,
         "runtime_mesh_chunker_fallback": 0
       },
@@ -1893,14 +1995,15 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s1",
@@ -1909,12 +2012,13 @@
           "hp": 120,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s2",
@@ -1932,6 +2036,7 @@
             "curtain_77.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1941,14 +2046,15 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s4",
@@ -1957,14 +2063,15 @@
           "hp": 40,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s5",
@@ -1982,6 +2089,7 @@
             "curtain_77.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -1991,14 +2099,15 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s7",
@@ -2007,12 +2116,13 @@
           "hp": 120,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s8",
@@ -2030,6 +2140,7 @@
             "curtain_77.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -2039,14 +2150,15 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s10",
@@ -2055,14 +2167,15 @@
           "hp": 40,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s11",
@@ -2080,6 +2193,7 @@
             "curtain_77.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -2089,14 +2203,15 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s13",
@@ -2105,14 +2220,15 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s14",
@@ -2121,14 +2237,15 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s15",
@@ -2137,14 +2254,15 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s16",
@@ -2153,14 +2271,15 @@
           "hp": 40,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         }
       ],
       "skipped_structures": [],
@@ -2174,7 +2293,8 @@
       "skipped_fixed_or_excluded": 0,
       "fidelity_counts": {
         "authored_damage_blocks": 6,
-        "factory_plan_runtime": 12,
+        "factory_kit_layout_runtime": 12,
+        "factory_plan_runtime": 0,
         "factory_prefab_available": 0,
         "runtime_mesh_chunker_fallback": 0
       },
@@ -2186,14 +2306,15 @@
           "hp": 140,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s1",
@@ -2202,14 +2323,15 @@
           "hp": 140,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s2",
@@ -2218,14 +2340,15 @@
           "hp": 140,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s3",
@@ -2234,14 +2357,15 @@
           "hp": 140,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s4",
@@ -2250,14 +2374,15 @@
           "hp": 140,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s5",
@@ -2266,14 +2391,15 @@
           "hp": 140,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s6",
@@ -2282,14 +2408,15 @@
           "hp": 140,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s7",
@@ -2298,14 +2425,15 @@
           "hp": 140,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s8",
@@ -2314,14 +2442,15 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s9",
@@ -2339,6 +2468,7 @@
             "curtain_77.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -2348,14 +2478,15 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s11",
@@ -2373,6 +2504,7 @@
             "curtain_77.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -2382,14 +2514,15 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s13",
@@ -2407,6 +2540,7 @@
             "curtain_77.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -2416,14 +2550,15 @@
           "hp": 100,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_plan_runtime",
-          "hole_quality": "factory_aabb_scaled_blocks",
-          "art_key_hint": "hero_mesh+Resources_plan",
+          "fidelity": "factory_kit_layout_runtime",
+          "hole_quality": "stage_named_ashlar_aabb",
+          "art_key_hint": "hero_mesh+Resources_kit_layout",
           "factory_prefabs_available": [
             "pillar_11.fbx"
           ],
           "runtime_plan": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales plan into bounds."
+          "kit_layout": true,
+          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*)."
         },
         {
           "id": "s15",
@@ -2441,6 +2576,7 @@
             "curtain_77.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -2457,6 +2593,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         },
         {
@@ -2473,6 +2610,7 @@
             "glass_03.fbx"
           ],
           "runtime_plan": true,
+          "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         }
       ],

@@ -11,9 +11,10 @@ Policy mirror (StructureDestructionPolicy defaults):
 
 Fidelity classes (honest — headless ≠ PhysX):
 - authored_damage_blocks: ArenaFactory loads damage_* FBX with Damage*/Block_* ashlar.
-- factory_plan_runtime: Citadel/biome hero mesh kept; Resources plan supplies Block_*.
+- factory_kit_layout_runtime: hero/mesh kept; KitLayouts supply Block_DamageLower_* (preferred).
+- factory_plan_runtime: Citadel/biome hero mesh kept; Resources plan supplies Block_Damage_###.
 - factory_prefab_available: factory Building FBX exists but not selected as art key.
-- runtime_mesh_chunker_fallback: grid proxy only (should be rare after plans).
+- runtime_mesh_chunker_fallback: grid proxy only (should be rare after kits/plans).
 
 Runtime binding is expected for every eligible structure when arenas load.
 This report proves eligibility inventory + expected fidelity from data, not PhysX.
@@ -32,6 +33,7 @@ FACTORY = ROOT / "unity/Assets/BrawlArcano/Art/Generated/Buildings"
 GEN_MODELS = ROOT / "unity/Assets/BrawlArcano/Generated/Models"
 DAMAGE_KITS = ROOT / "unity/Assets/BrawlArcano/Art/Generated/DamageKits"
 RUNTIME_PLANS = ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/Plans"
+KIT_LAYOUTS = ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts"
 
 # Kinds for which ArenaFactory prefers damage_<kind> or damage_wing_wall / citadel heroes
 # that ship discrete Block_* under Damage* layers (see citadel_architecture.py + ArenaFactory).
@@ -96,6 +98,10 @@ def has_runtime_plan(kind: str) -> bool:
     return (RUNTIME_PLANS / f"{kind}.json").is_file()
 
 
+def has_kit_layout(kind: str) -> bool:
+    return (KIT_LAYOUTS / f"{kind}.json").is_file()
+
+
 def uses_biome_or_citadel_hero(arena_id: str, kind: str) -> bool:
     """Mirrors ArenaFactory.ResolveStructureArtKey hero-first branches (assume heroes exist in catalog)."""
     kind = (kind or "").strip()
@@ -137,6 +143,26 @@ def classify(kind: str, arena_id: str = "") -> dict:
     if kind in ("tree", "bigtree", "statue", "column", "basalt", "icepillar", "crystal", "tower"):
         plan_kind = kind
 
+    if uses_biome_or_citadel_hero(arena_id, kind) and has_kit_layout(plan_kind):
+        return {
+            "fidelity": "factory_kit_layout_runtime",
+            "hole_quality": "stage_named_ashlar_aabb",
+            "art_key_hint": "hero_mesh+Resources_kit_layout",
+            "factory_prefabs_available": factory,
+            "runtime_plan": True,
+            "kit_layout": True,
+            "notes": "Citadel/biome hero preserved; RuntimeMeshChunker scales KitLayouts (Block_DamageLower_*).",
+        }
+    if uses_biome_or_citadel_hero(arena_id, kind) and has_kit_layout("column") and kind in ("column", "basalt"):
+        return {
+            "fidelity": "factory_kit_layout_runtime",
+            "hole_quality": "stage_named_ashlar_aabb",
+            "art_key_hint": "hero_mesh+column_kit_layout",
+            "factory_prefabs_available": factory,
+            "runtime_plan": True,
+            "kit_layout": True,
+            "notes": "Hero preserved; KitLayouts column drums via PlanKeyFor.",
+        }
     if uses_biome_or_citadel_hero(arena_id, kind) and has_runtime_plan(plan_kind):
         return {
             "fidelity": "factory_plan_runtime",
@@ -163,7 +189,18 @@ def classify(kind: str, arena_id: str = "") -> dict:
             "art_key_hint": f"damage_{kind}" if kind != "wall" else "damage_wing_wall|damage_wall",
             "factory_prefabs_available": factory,
             "runtime_plan": has_runtime_plan(kind),
+            "kit_layout": has_kit_layout(kind),
             "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar.",
+        }
+    if has_kit_layout(kind):
+        return {
+            "fidelity": "factory_kit_layout_runtime",
+            "hole_quality": "stage_named_ashlar_aabb",
+            "art_key_hint": "mesh+Resources_kit_layout",
+            "factory_prefabs_available": factory,
+            "runtime_plan": True,
+            "kit_layout": True,
+            "notes": "RuntimeMeshChunker scales Resources/Destruction/KitLayouts/{kind}.json into bounds.",
         }
     if has_runtime_plan(kind):
         return {
@@ -215,6 +252,7 @@ def scan_arena(path: Path) -> dict:
     skipped = []
     fidelity_counts = {
         "authored_damage_blocks": 0,
+        "factory_kit_layout_runtime": 0,
         "factory_plan_runtime": 0,
         "factory_prefab_available": 0,
         "runtime_mesh_chunker_fallback": 0,
@@ -261,6 +299,7 @@ def build_report() -> dict:
     skipped = sum(a["skipped_fixed_or_excluded"] for a in arenas)
     fidelity = {
         "authored_damage_blocks": 0,
+        "factory_kit_layout_runtime": 0,
         "factory_plan_runtime": 0,
         "factory_prefab_available": 0,
         "runtime_mesh_chunker_fallback": 0,
@@ -268,11 +307,15 @@ def build_report() -> dict:
     for a in arenas:
         for k, v in a.get("fidelity_counts", {}).items():
             fidelity[k] = fidelity.get(k, 0) + v
-    ashlarish = fidelity["authored_damage_blocks"] + fidelity["factory_plan_runtime"]
+    ashlarish = (
+        fidelity["authored_damage_blocks"]
+        + fidelity.get("factory_kit_layout_runtime", 0)
+        + fidelity["factory_plan_runtime"]
+    )
     return {
-        "schema": "destruction.structure_coverage.v3",
+        "schema": "destruction.structure_coverage.v4",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
-        "source": "data/arenas/*.json + ArenaFactory + Resources/Destruction/Plans",
+        "source": "data/arenas/*.json + ArenaFactory + KitLayouts/Plans",
         "policy": {
             "bind_temporary": True,
             "bind_trees": True,
@@ -283,6 +326,7 @@ def build_report() -> dict:
         },
         "fidelity_legend": {
             "authored_damage_blocks": "True localized ashlar holes via Damage*/Block_* FBX",
+            "factory_kit_layout_runtime": "KitLayouts Block_DamageLower_* scaled into bounds (preferred over Plans)",
             "factory_plan_runtime": "Factory AABB plan scaled into bounds (Resources) — localized holes without ArtCatalog rebuild",
             "factory_prefab_available": "Factory asset ready; not yet used at runtime",
             "runtime_mesh_chunker_fallback": "Grid proxy cells (trees/statues)",

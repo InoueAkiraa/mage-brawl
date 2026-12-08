@@ -1,6 +1,6 @@
 # Destruction Goal Audit (Headless Evidence)
 
-- Generated at (UTC): `2026-12-08T23:20:12.211465+00:00`
+- Generated at (UTC): `2026-12-08T23:24:08.168870+00:00`
 - Overall headless OK: **True**
 
 ## Tests
@@ -78,7 +78,8 @@
 
 ## Fidelity (eligible arena structures)
 - `authored_damage_blocks`: **51**
-- `factory_plan_runtime`: **80**
+- `factory_kit_layout_runtime`: **80**
+- `factory_plan_runtime`: **0**
 - `factory_prefab_available`: **0**
 - `runtime_mesh_chunker_fallback`: **0**
 

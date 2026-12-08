@@ -1,8 +1,8 @@
 /**
  * Deterministic chunk layout + impact break prediction for structure destruction sync.
- * Names match Unity RuntimeMeshChunker / BindChunks: Block_Damage_000 …
- * Prefers factory runtime plans (ashlar) scaled into the StructureDef envelope;
- * falls back to the shared aspect-aware grid. Clients must use the same order.
+ * Prefers KitLayouts (Block_DamageLower_* stage names) then Plans (Block_Damage_###),
+ * both scaled into the StructureDef envelope; falls back to the aspect-aware grid.
+ * Clients must use the same order (RuntimeMeshChunker).
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -21,6 +21,7 @@ export type ChunkCell = {
 type SizedCell = ChunkCell & { hx: number; hy: number; hz: number };
 
 type PlanChunk = {
+  id?: string;
   name?: string;
   strength?: number;
   center?: number[];
@@ -38,8 +39,13 @@ const PLAN_DIR = path.resolve(
   __dirname,
   "../../unity/Assets/BrawlArcano/Resources/Destruction/Plans",
 );
+const KIT_DIR = path.resolve(
+  __dirname,
+  "../../unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts",
+);
 
 const planCache = new Map<string, RuntimePlan | null>();
+const kitCache = new Map<string, RuntimePlan | null>();
 const layoutCache = new Map<string, SizedCell[]>();
 
 function hashId(id: string): number {
@@ -84,21 +90,29 @@ export function planKeyFor(kind: string | undefined | null): string | null {
   }
 }
 
-function loadPlan(key: string): RuntimePlan | null {
-  if (planCache.has(key)) return planCache.get(key) ?? null;
-  const file = path.join(PLAN_DIR, `${key}.json`);
+function loadJsonLayout(dir: string, key: string, cache: Map<string, RuntimePlan | null>): RuntimePlan | null {
+  if (cache.has(key)) return cache.get(key) ?? null;
+  const file = path.join(dir, `${key}.json`);
   if (!fs.existsSync(file)) {
-    planCache.set(key, null);
+    cache.set(key, null);
     return null;
   }
   try {
     const plan = JSON.parse(fs.readFileSync(file, "utf8")) as RuntimePlan;
-    planCache.set(key, plan);
+    cache.set(key, plan);
     return plan;
   } catch {
-    planCache.set(key, null);
+    cache.set(key, null);
     return null;
   }
+}
+
+function loadPlan(key: string): RuntimePlan | null {
+  return loadJsonLayout(PLAN_DIR, key, planCache);
+}
+
+function loadKit(key: string): RuntimePlan | null {
+  return loadJsonLayout(KIT_DIR, key, kitCache);
 }
 
 /** Destructible volume in world space (Y-up). Trees/statues use trunk/body subset. */
@@ -189,17 +203,25 @@ function layoutCacheKey(sd: StructureDef, maxChunks: number): string {
 }
 
 /**
- * Scale factory plan (Blender Z-up centers) into world envelope — mirrors
- * Unity RuntimeMeshChunker.TrySpawnFromPlan axis map + AABB fit.
+ * Scale factory/kit layout (Blender Z-up centers) into world envelope — mirrors
+ * Unity RuntimeMeshChunker axis map + AABB fit.
+ * @param preserveNames when true, keep Block_DamageLower_* (kits); else Block_Damage_### (plans).
  */
-function layoutFromPlan(sd: StructureDef, maxChunks: number): SizedCell[] | null {
-  const key = planKeyFor(sd.kind);
-  if (!key) return null;
-  const plan = loadPlan(key);
+function layoutFromSource(
+  sd: StructureDef,
+  plan: RuntimePlan,
+  maxChunks: number,
+  preserveNames: boolean,
+): SizedCell[] | null {
   if (!plan?.chunks || plan.chunks.length < 4) return null;
 
   const env = destructibleEnvelope(sd);
-  type Local = { lx: number; ly: number; lz: number; sx: number; sy: number; sz: number; strength: number };
+  type Local = {
+    name: string;
+    lx: number; ly: number; lz: number;
+    sx: number; sy: number; sz: number;
+    strength: number;
+  };
   const locals: Local[] = [];
   let minX = Infinity, minY = Infinity, minZ = Infinity;
   let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
@@ -214,7 +236,9 @@ function layoutFromPlan(sd: StructureDef, maxChunks: number): SizedCell[] | null
     const sx = Math.max(0.05, c.size[0]);
     const sy = Math.max(0.05, c.size[2]);
     const sz = Math.max(0.05, c.size[1]);
+    const raw = (c.name || c.id || "").trim();
     locals.push({
+      name: raw,
       lx: cx, ly: cy, lz: cz, sx, sy, sz,
       strength: typeof c.strength === "number" ? c.strength : 1,
     });
@@ -245,14 +269,32 @@ function layoutFromPlan(sd: StructureDef, maxChunks: number): SizedCell[] | null
     const hx = Math.max(0.025, c.sx * scaleX * (1 - mortar) * 0.5);
     const hy = Math.max(0.025, c.sy * scaleY * (1 - mortar * 0.6) * 0.5);
     const hz = Math.max(0.025, c.sz * scaleZ * (1 - mortar) * 0.5);
+    const fallback = `Block_Damage_${String(i).padStart(3, "0")}`;
+    const name = preserveNames && c.name.startsWith("Block_") ? c.name : fallback;
     cells.push({
-      name: `Block_Damage_${String(i).padStart(3, "0")}`,
+      name,
       x: wx, y: wy, z: wz,
       strength: c.strength,
       hx, hy, hz,
     });
   }
   return cells.length >= 4 ? cells : null;
+}
+
+function layoutFromKit(sd: StructureDef, maxChunks: number): SizedCell[] | null {
+  const key = planKeyFor(sd.kind);
+  if (!key) return null;
+  const kit = loadKit(key);
+  if (!kit) return null;
+  return layoutFromSource(sd, kit, maxChunks, true);
+}
+
+function layoutFromPlan(sd: StructureDef, maxChunks: number): SizedCell[] | null {
+  const key = planKeyFor(sd.kind);
+  if (!key) return null;
+  const plan = loadPlan(key);
+  if (!plan) return null;
+  return layoutFromSource(sd, plan, maxChunks, false);
 }
 
 function layoutFromGrid(sd: StructureDef, maxChunks: number): SizedCell[] {
@@ -288,11 +330,16 @@ function layoutFromGrid(sd: StructureDef, maxChunks: number): SizedCell[] {
   return cells;
 }
 
-/** Half-extents of each cell (plan ashlar or grid). */
+/** Half-extents of each cell (kit ashlar, plan ashlar, or grid). */
 export function layoutChunksWithSize(sd: StructureDef, maxChunks = 64): SizedCell[] {
   const key = layoutCacheKey(sd, maxChunks);
   const hit = layoutCache.get(key);
   if (hit) return hit;
+  const fromKit = layoutFromKit(sd, maxChunks);
+  if (fromKit && fromKit.length >= 4) {
+    layoutCache.set(key, fromKit);
+    return fromKit;
+  }
   const fromPlan = layoutFromPlan(sd, maxChunks);
   const cells = fromPlan && fromPlan.length >= 4 ? fromPlan : layoutFromGrid(sd, maxChunks);
   layoutCache.set(key, cells);

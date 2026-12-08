@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Shared ashlar plan→envelope layout (mirrors server destructionChunks.layoutFromPlan).
+"""Shared ashlar kit/plan→envelope layout (mirrors server destructionChunks).
 
-Used by headless parity tests so Block_Damage_* centers match Unity RuntimeMeshChunker
+Prefers KitLayouts (Block_DamageLower_*) then Plans (Block_Damage_###).
+Used by headless parity tests so centers/names match Unity RuntimeMeshChunker
 and server predictBrokenChunkIds.
 """
 from __future__ import annotations
@@ -12,6 +13,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 PLAN_DIR = ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/Plans"
+KIT_DIR = ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts"
 
 
 def plan_key_for(kind: str | None) -> str | None:
@@ -87,23 +89,32 @@ def destructible_envelope(sd: dict[str, Any]) -> dict[str, float]:
     }
 
 
-def load_plan(key: str) -> dict[str, Any] | None:
-    path = PLAN_DIR / f"{key}.json"
+def _load_json(path: Path) -> dict[str, Any] | None:
     if not path.is_file():
         return None
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def layout_from_plan(sd: dict[str, Any], max_chunks: int = 64) -> list[dict[str, Any]] | None:
-    key = plan_key_for(sd.get("kind"))
-    if not key:
-        return None
-    plan = load_plan(key)
+def load_plan(key: str) -> dict[str, Any] | None:
+    return _load_json(PLAN_DIR / f"{key}.json")
+
+
+def load_kit(key: str) -> dict[str, Any] | None:
+    return _load_json(KIT_DIR / f"{key}.json")
+
+
+def _layout_from_source(
+    sd: dict[str, Any],
+    plan: dict[str, Any],
+    *,
+    max_chunks: int,
+    preserve_names: bool,
+) -> list[dict[str, Any]] | None:
     if not plan or not plan.get("chunks") or len(plan["chunks"]) < 4:
         return None
 
     env = destructible_envelope(sd)
-    locals_: list[tuple[float, float, float, float, float, float, float]] = []
+    locals_: list[tuple[str, float, float, float, float, float, float, float]] = []
     min_x = min_y = min_z = float("inf")
     max_x = max_y = max_z = float("-inf")
     for c in plan["chunks"]:
@@ -116,7 +127,8 @@ def layout_from_plan(sd: dict[str, Any], max_chunks: int = 64) -> list[dict[str,
         sy = max(0.05, float(c["size"][2]))
         sz = max(0.05, float(c["size"][1]))
         strength = float(c["strength"]) if isinstance(c.get("strength"), (int, float)) else 1.0
-        locals_.append((cx, cy, cz, sx, sy, sz, strength))
+        raw = str(c.get("name") or c.get("id") or "").strip()
+        locals_.append((raw, cx, cy, cz, sx, sy, sz, strength))
         min_x = min(min_x, cx - sx * 0.5)
         max_x = max(max_x, cx + sx * 0.5)
         min_y = min(min_y, cy - sy * 0.5)
@@ -136,10 +148,12 @@ def layout_from_plan(sd: dict[str, Any], max_chunks: int = 64) -> list[dict[str,
     scale_z = env["sizeZ"] / plan_size_z
     mortar = 0.035
     cells: list[dict[str, Any]] = []
-    for i, (lx, ly, lz, csx, csy, csz, strength) in enumerate(locals_[:max_chunks]):
+    for i, (raw, lx, ly, lz, csx, csy, csz, strength) in enumerate(locals_[:max_chunks]):
+        fallback = f"Block_Damage_{i:03d}"
+        name = raw if preserve_names and raw.startswith("Block_") else fallback
         cells.append(
             {
-                "name": f"Block_Damage_{i:03d}",
+                "name": name,
                 "x": env["minX"] + (lx - min_x) * scale_x,
                 "y": env["minY"] + (ly - min_y) * scale_y,
                 "z": env["minZ"] + (lz - min_z) * scale_z,
@@ -150,3 +164,27 @@ def layout_from_plan(sd: dict[str, Any], max_chunks: int = 64) -> list[dict[str,
             }
         )
     return cells if len(cells) >= 4 else None
+
+
+def layout_from_kit(sd: dict[str, Any], max_chunks: int = 64) -> list[dict[str, Any]] | None:
+    key = plan_key_for(sd.get("kind"))
+    if not key:
+        return None
+    kit = load_kit(key)
+    if not kit:
+        return None
+    return _layout_from_source(sd, kit, max_chunks=max_chunks, preserve_names=True)
+
+
+def layout_from_plan(sd: dict[str, Any], max_chunks: int = 64) -> list[dict[str, Any]] | None:
+    """Prefer kit layouts (stage Block_* names), else classic Plans."""
+    from_kit = layout_from_kit(sd, max_chunks)
+    if from_kit and len(from_kit) >= 4:
+        return from_kit
+    key = plan_key_for(sd.get("kind"))
+    if not key:
+        return None
+    plan = load_plan(key)
+    if not plan:
+        return None
+    return _layout_from_source(sd, plan, max_chunks=max_chunks, preserve_names=False)

@@ -43,14 +43,16 @@ if (planKeyFor("glass") !== "crystal") fail("planKeyFor glass→crystal");
 
 const cells = layoutChunks(column);
 if (cells.length < 4) fail(`column layout too small: ${cells.length}`);
-if (cells[0].name !== "Block_Damage_000") fail(`expected Block_Damage_000 got ${cells[0].name}`);
-// column.json ashlar plan should win over the coarse grid (≥ drums, irregular spacing).
-if (cells.length < 8) fail(`column plan ashlar expected denser layout, got ${cells.length}`);
+// KitLayouts prefer stage names (Block_RuinBase_*/Block_DamageLower_*); Plans use Block_Damage_###.
+if (!cells[0].name.startsWith("Block_")) fail(`expected Block_* got ${cells[0].name}`);
+if (cells.length < 8) fail(`column kit/plan ashlar expected denser layout, got ${cells.length}`);
+const stageNamed = cells.some((c) => /Block_(RuinBase|DamageLower|DamageMiddle|DamageTop)_\d{3}/.test(c.name));
+if (!stageNamed) fail("column kit layout should preserve stage Block_* names");
 
 const hit = predictBrokenChunkIds(column, column.x, column.h * 0.5, column.z, 0.9, 40);
 if (hit.length < 1) fail("column impact should break at least one chunk");
 for (const name of hit) {
-  if (!/^Block_Damage_\d{3}$/.test(name)) fail(`bad chunk name ${name}`);
+  if (!/^Block_/.test(name)) fail(`bad chunk name ${name}`);
 }
 const full = predictBrokenChunks(column, column.x, column.h * 0.5, column.z, 0.9, 40);
 if (full.centers.length !== full.ids.length) fail("centers must match ids");
