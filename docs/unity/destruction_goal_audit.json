@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-08T23:06:47.975462+00:00",
+  "generated_at_utc": "2026-12-08T23:08:44.510024+00:00",
   "tests": [
     {
       "cmd": "python3 tools/asset_factory/tests/test_nl_request.py",
@@ -19,7 +19,7 @@
       "cmd": "python3 tools/asset_factory/tests/test_acceptance_am.py",
       "exit_code": 0,
       "ok": true,
-      "stdout_tail": "drop_m\": 1.977,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            0.01,\n            -2.011,\n            1.854\n          ]\n        },\n        {\n          \"chunks\": 70,\n          \"mass\": 19.687,\n          \"lever_m\": 0.0,\n          \"com_drop_m\": 1.943,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            0.018,\n            -2.011,\n            7.817\n          ]\n        },\n        {\n          \"chunks\": 67,\n          \"mass\": 18.735,\n          \"lever_m\": 0.0,\n          \"com_drop_m\": 1.964,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            -0.176,\n            -2.012,\n            4.771\n          ]\n        },\n        {\n          \"chunks\": 2,\n          \"mass\": 0.581,\n          \"lever_m\": 0.0,\n          \"com_drop_m\": 0.0,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            0.0,\n            0.05,\n            2.225\n          ]\n        },\n        {\n          \"chunks\": 3,\n          \"mass\": 0.977,\n          \"lever_m\": 0.0,\n          \"com_drop_m\": 0.0,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            2.055,\n            0.598,\n            5.624\n          ]\n        }\n      ],\n      \"ok\": true\n    }\n  }\n}\ntest_m_plan_ms=10.3\nacceptance_am_ok\n",
+      "stdout_tail": "drop_m\": 1.977,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            0.01,\n            -2.011,\n            1.854\n          ]\n        },\n        {\n          \"chunks\": 67,\n          \"mass\": 18.735,\n          \"lever_m\": 0.0,\n          \"com_drop_m\": 1.964,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            -0.176,\n            -2.012,\n            4.771\n          ]\n        },\n        {\n          \"chunks\": 70,\n          \"mass\": 19.687,\n          \"lever_m\": 0.0,\n          \"com_drop_m\": 1.943,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            0.018,\n            -2.011,\n            7.817\n          ]\n        },\n        {\n          \"chunks\": 2,\n          \"mass\": 0.581,\n          \"lever_m\": 0.0,\n          \"com_drop_m\": 0.0,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            0.0,\n            0.05,\n            2.225\n          ]\n        },\n        {\n          \"chunks\": 3,\n          \"mass\": 0.977,\n          \"lever_m\": 0.0,\n          \"com_drop_m\": 0.0,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            2.055,\n            0.598,\n            5.624\n          ]\n        }\n      ],\n      \"ok\": true\n    }\n  }\n}\ntest_m_plan_ms=10.1\nacceptance_am_ok\n",
       "stderr_tail": ""
     },
     {
@@ -47,7 +47,7 @@
       "cmd": "python3 tools/asset_factory/simulate_rigid_collapse.py --type wizard_tower --seed 99 --scenario both --out docs/unity/destruction_rigid_collapse.json",
       "exit_code": 0,
       "ok": true,
-      "stdout_tail": "      \"lever_m\": 0.0,\n          \"com_drop_m\": 1.977,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            0.01,\n            -2.011,\n            1.854\n          ]\n        },\n        {\n          \"chunks\": 70,\n          \"mass\": 19.687,\n          \"lever_m\": 0.0,\n          \"com_drop_m\": 1.943,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            0.018,\n            -2.011,\n            7.817\n          ]\n        },\n        {\n          \"chunks\": 67,\n          \"mass\": 18.735,\n          \"lever_m\": 0.0,\n          \"com_drop_m\": 1.964,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            -0.176,\n            -2.012,\n            4.771\n          ]\n        },\n        {\n          \"chunks\": 3,\n          \"mass\": 0.977,\n          \"lever_m\": 0.0,\n          \"com_drop_m\": 0.0,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            2.055,\n            0.598,\n            5.624\n          ]\n        },\n        {\n          \"chunks\": 2,\n          \"mass\": 0.581,\n          \"lever_m\": 0.0,\n          \"com_drop_m\": 0.0,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            0.0,\n            0.05,\n            2.225\n          ]\n        }\n      ],\n      \"ok\": true\n    }\n  }\n}\n",
+      "stdout_tail": "      \"lever_m\": 0.0,\n          \"com_drop_m\": 1.964,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            -0.176,\n            -2.012,\n            4.771\n          ]\n        },\n        {\n          \"chunks\": 64,\n          \"mass\": 17.855,\n          \"lever_m\": 0.0,\n          \"com_drop_m\": 1.977,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            0.01,\n            -2.011,\n            1.854\n          ]\n        },\n        {\n          \"chunks\": 70,\n          \"mass\": 19.687,\n          \"lever_m\": 0.0,\n          \"com_drop_m\": 1.943,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            0.018,\n            -2.011,\n            7.817\n          ]\n        },\n        {\n          \"chunks\": 3,\n          \"mass\": 0.977,\n          \"lever_m\": 0.0,\n          \"com_drop_m\": 0.0,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            2.055,\n            0.598,\n            5.624\n          ]\n        },\n        {\n          \"chunks\": 2,\n          \"mass\": 0.581,\n          \"lever_m\": 0.0,\n          \"com_drop_m\": 0.0,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            0.0,\n            0.05,\n            2.225\n          ]\n        }\n      ],\n      \"ok\": true\n    }\n  }\n}\n",
       "stderr_tail": ""
     },
     {
@@ -76,6 +76,20 @@
       "exit_code": 0,
       "ok": true,
       "stdout_tail": "ok wall chunks=33 delta=0.0\nok column chunks=8 delta=0.0\nok tower chunks=48 delta=0.0\nplan_layout_parity_ok\n",
+      "stderr_tail": ""
+    },
+    {
+      "cmd": "python3 tools/asset_factory/nl_demo_acceptance.py",
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "WROTE /agent/repos/mage-brawl/docs/unity/destruction_nl_demo.json\n{\n  \"ok\": true,\n  \"artifacts\": {\n    \"fbx\": true,\n    \"manifest\": true,\n    \"preview\": true,\n    \"resources_factory\": true,\n    \"rigid_collapse\": true\n  }\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "cmd": "python3 tools/asset_factory/benchmark_generation.py",
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "  {\n      \"type\": \"gate\",\n      \"seed\": 33,\n      \"plan_ms\": 0.618,\n      \"chunks\": 28,\n      \"bonds\": 55,\n      \"hash\": \"65650d39053a6933\"\n    },\n    {\n      \"type\": \"stairs\",\n      \"seed\": 14,\n      \"plan_ms\": 0.491,\n      \"chunks\": 12,\n      \"bonds\": 29,\n      \"hash\": \"d3410e57d0a9979c\"\n    },\n    {\n      \"type\": \"door\",\n      \"seed\": 5,\n      \"plan_ms\": 0.476,\n      \"chunks\": 9,\n      \"bonds\": 14,\n      \"hash\": \"a675de6447645a48\"\n    },\n    {\n      \"type\": \"window\",\n      \"seed\": 8,\n      \"plan_ms\": 0.525,\n      \"chunks\": 24,\n      \"bonds\": 77,\n      \"hash\": \"c9290c6a7d9b8962\"\n    },\n    {\n      \"type\": \"foundation\",\n      \"seed\": 2,\n      \"plan_ms\": 0.499,\n      \"chunks\": 19,\n      \"bonds\": 13,\n      \"hash\": \"10704a5b5f971fcf\"\n    },\n    {\n      \"type\": \"beam\",\n      \"seed\": 17,\n      \"plan_ms\": 0.167,\n      \"chunks\": 6,\n      \"bonds\": 5,\n      \"hash\": \"2daba801894f1014\"\n    },\n    {\n      \"type\": \"roof\",\n      \"seed\": 19,\n      \"plan_ms\": 0.499,\n      \"chunks\": 54,\n      \"bonds\": 93,\n      \"hash\": \"b60752dfcac4f5a7\"\n    },\n    {\n      \"type\": \"floor\",\n      \"seed\": 27,\n      \"plan_ms\": 0.474,\n      \"chunks\": 16,\n      \"bonds\": 24,\n      \"hash\": \"937603644344cdfa\"\n    }\n  ]\n}\n",
       "stderr_tail": ""
     }
   ],
@@ -124,7 +138,9 @@
     "rigid_collapse_proxy": true,
     "damage_kits_resources": true,
     "factory_buildings_resources": true,
-    "factory_runtime_spawn": true
+    "factory_runtime_spawn": true,
+    "nl_demo": true,
+    "plan_budget_m": true
   },
   "docs_ok": true,
   "editor_hooks": {

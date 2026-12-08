@@ -1,0 +1,62 @@
+{
+  "generated_at_utc": "2026-12-08T23:08:44.447344+00:00",
+  "request": "torre de mago antiga, três andares, pedra irregular, seed 99",
+  "nl": {
+    "ok": true,
+    "request": "torre de mago antiga, três andares, pedra irregular, seed 99",
+    "params": {
+      "type": "wizard_tower",
+      "seed": 99,
+      "out": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/wizard_tower_99",
+      "profile": "citadel",
+      "notes": [
+        "wear/irregularity via citadel_profile ashlar_irregularity"
+      ],
+      "floors": 3
+    },
+    "blender_cmd": [
+      "blender",
+      "--background",
+      "--factory-startup",
+      "--python",
+      "/agent/repos/mage-brawl/tools/asset_factory/generate_asset.py",
+      "--",
+      "--type",
+      "wizard_tower",
+      "--seed",
+      "99",
+      "--out",
+      "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/wizard_tower_99",
+      "--floors",
+      "3"
+    ]
+  },
+  "steps": [
+    {
+      "cmd": "python3 tools/asset_factory/nl_request.py torre de mago antiga, três andares, pedra irregular, seed 99",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "cmd": "python3 tools/asset_factory/simulate_destruction.py --type wizard_tower --seed 99 --scenario all",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "cmd": "python3 tools/asset_factory/simulate_rigid_collapse.py --type wizard_tower --seed 99 --scenario both --out docs/unity/destruction_rigid_collapse.json",
+      "ok": true,
+      "exit_code": 0
+    }
+  ],
+  "artifacts": {
+    "fbx": true,
+    "manifest": true,
+    "preview": true,
+    "resources_factory": true,
+    "rigid_collapse": true
+  },
+  "physx_required": true,
+  "physx_completed": false,
+  "note": "Headless NL→plan→sim→tip proxy. Licensed PlayMode still required for PhysX A–M.",
+  "ok": true
+}

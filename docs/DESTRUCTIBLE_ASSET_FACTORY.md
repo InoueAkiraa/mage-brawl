@@ -26,7 +26,8 @@ Lab: tecla **T** roda `DestructionLaboratory.RunAcceptanceSuite` (A/B/C/G/L best
 Sem prefabs do Editor, o lab usa `FactoryRuntimeSpawn` + `Resources/Destruction/Factory` (sync: `python3 tools/unity_pipeline/sync_factory_buildings_to_resources.py`).  
 Auditoria de cobertura: tecla **Y** (`StructureDestructionAudit`) imprime quantas `StructureView` elegíveis estão efetivamente destrutíveis.
 
-Matriz A–M: `docs/unity/DESTRUCTION_ACCEPTANCE.md`.
+Matriz A–M: `docs/unity/DESTRUCTION_ACCEPTANCE.md`.  
+Demo NL (evidência headless): `python3 tools/asset_factory/nl_demo_acceptance.py` → `docs/unity/destruction_nl_demo.json`.
 
 Arena: `ArenaFactory.CreateStructure` + `StructureDestructibleBootstrap` / `StructureDestructionPolicy` tornam toda `StructureView` não-`fixed` destrutível (inclui ice walls temporárias em `arena.Cover`) com Block_* autorados ou `RuntimeMeshChunker`.
 

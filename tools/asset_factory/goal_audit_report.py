@@ -63,6 +63,8 @@ def gather() -> dict:
         run(["python3", "tools/unity_pipeline/sync_damage_kits_to_resources.py", "--check"]),
         run(["python3", "tools/unity_pipeline/sync_factory_buildings_to_resources.py", "--check"]),
         run(["python3", "tools/asset_factory/tests/test_plan_layout_parity.py"]),
+        run(["python3", "tools/asset_factory/nl_demo_acceptance.py"]),
+        run(["python3", "tools/asset_factory/benchmark_generation.py"]),
     ]
     all_test_ok = all(t["ok"] for t in tests)
 
@@ -130,6 +132,8 @@ def gather() -> dict:
         "factory_runtime_spawn": file_exists(
             ROOT / "unity/Assets/BrawlArcano/Destruction/FactoryRuntimeSpawn.cs"
         ),
+        "nl_demo": file_exists(ROOT / "docs/unity/destruction_nl_demo.json"),
+        "plan_budget_m": file_exists(ROOT / "docs/unity/destruction_test_m_plan_budget.json"),
     }
     # Count factory FBX metas (import readiness)
     fbx_metas = list(GEN.glob("*.fbx.meta"))

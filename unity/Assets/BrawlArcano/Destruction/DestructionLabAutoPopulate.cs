@@ -58,6 +58,10 @@ namespace BrawlArcano.Destruction {
                 light.intensity=1.1f;
                 lightGo.transform.rotation=Quaternion.Euler(50,-30,0);
             }
+            if(!Object.FindFirstObjectByType<DestructionMetrics>()){
+                var metrics=new GameObject("LabMetrics");
+                metrics.AddComponent<DestructionMetrics>();
+            }
         }
 
         static void AliasIfPresent(string stem,string alias){

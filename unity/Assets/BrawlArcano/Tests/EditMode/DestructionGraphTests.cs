@@ -71,4 +71,31 @@ public sealed class DestructionGraphTests {
         Assert.That(i.impulse,Is.GreaterThan(1f));
         Assert.That(i.element,Is.EqualTo("fire"));
     }
+
+    [Test] public void ApproximateLoadBreaksTinyResidualUnderHeavyOverhang(){
+        var g=new StructuralGraph();
+        // Single thin residual support under a heavy laterally offset mass (tombamento / Test D-ish).
+        g.AddNode("foot",new Vector3(0,0,0),1f,2f,true,true);
+        g.AddNode("heavy",new Vector3(2.5f,3f,0),1f,40f,true,false);
+        g.AddBond("foot","heavy",.4f,.05f);
+        int broken=g.ApplyApproximateLoad();
+        Assert.That(broken,Is.GreaterThan(0),"overhang torque must fail a tiny residual bond");
+        var supported=new bool[2];
+        g.ComputeSupport(supported);
+        Assert.That(supported[1],Is.False,"unsupported after residual bond fails");
+    }
+
+    [Test] public void ApproximateLoadKeepsIntactColumnStable(){
+        var g=new StructuralGraph();
+        g.AddNode("a",new Vector3(0,0,0),1.4f,2f,true,true);
+        g.AddNode("b",new Vector3(0,1,0),1f,1.5f,true,false);
+        g.AddNode("c",new Vector3(0,2,0),1f,1.5f,true,false);
+        g.AddBond("a","b",1.2f,.25f);
+        g.AddBond("b","c",1.1f,.22f);
+        int broken=g.ApplyApproximateLoad();
+        Assert.That(broken,Is.EqualTo(0),"intact centered stack must not spontaneously overload");
+        var supported=new bool[3];
+        g.ComputeSupport(supported);
+        Assert.That(supported[2],Is.True);
+    }
 }
