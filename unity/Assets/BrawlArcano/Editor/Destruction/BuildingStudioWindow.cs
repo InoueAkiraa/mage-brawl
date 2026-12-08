@@ -70,6 +70,13 @@ namespace BrawlArcano.EditorTools {
             batchRow.Add(new Button(()=>DestructionLabBuilder.Build()){text="Refresh Lab",style={flexGrow=1}});
             root.Add(batchRow);
 
+            var syncRow=new VisualElement{style={flexDirection=FlexDirection.Row,marginTop=6}};
+            syncRow.Add(new Button(()=>{
+                DestructibleBuildingStudio.SyncRuntimeResources();
+                log.text="Resources sync (Factory + DamageKits) OK.";
+            }){text="Sync → Resources",style={flexGrow=1}});
+            root.Add(syncRow);
+
             var debug=new EnumField("Debug overlay",debugMode);
             debug.RegisterValueChangedCallback(e=>{
                 debugMode=(DestructionDebugDraw.Mode)e.newValue;

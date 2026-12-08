@@ -59,7 +59,9 @@ namespace BrawlArcano.EditorTools {
             var py=Path.Combine(root,"tools","asset_factory","nl_request.py");
             var flag=blender?"--run-blender":"--run-plan";
             var escaped=request.Replace("\"","\\\"");
-            return RunPython(py,$"\"{escaped}\" {flag}");
+            int code=RunPython(py,$"\"{escaped}\" {flag}");
+            if(code==0&&blender)SyncRuntimeResources();
+            return code;
         }
 
         /// <summary>Lab-aligned stem: stone_wall→wall_stone_42, medieval_house→house_55, etc.</summary>
@@ -107,8 +109,23 @@ namespace BrawlArcano.EditorTools {
             var stderr=p.StandardError.ReadToEnd();
             p.WaitForExit();
             UnityEngine.Debug.Log($"[AssetFactory] exit={p.ExitCode}\n{stdout}\n{stderr}");
+            if(p.ExitCode==0)SyncRuntimeResources();
             AssetDatabase.Refresh();
             return p.ExitCode;
+        }
+
+        /// <summary>Mirror Generated Buildings/DamageKits into Resources so Lab/runtime work without ProjectBuilder.</summary>
+        public static void SyncRuntimeResources(){
+            var root=RepoRoot;
+            RunPython(Path.Combine(root,"tools","unity_pipeline","sync_factory_buildings_to_resources.py"),"");
+            RunPython(Path.Combine(root,"tools","unity_pipeline","sync_damage_kits_to_resources.py"),"");
+        }
+
+        [MenuItem(Menu+"Sync Factory/DamageKits → Resources")]
+        public static void MenuSyncResources(){
+            SyncRuntimeResources();
+            AssetDatabase.Refresh();
+            UnityEngine.Debug.Log("[AssetFactory] Resources sync done.");
         }
 
         static string FindBlender(){

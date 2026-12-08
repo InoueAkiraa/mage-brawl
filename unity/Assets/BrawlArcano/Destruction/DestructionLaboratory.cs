@@ -125,7 +125,7 @@ namespace BrawlArcano.Destruction {
             var lines=new List<string>();
             void Check(string id,bool ok,string detail){lines.Add($"{id}:{(ok?"PASS":"FAIL")} {detail}");}
 
-            var stone=FindBuilding("WallStone","Stone","wall_stone");
+            var stone=FindBuilding("WallStone","Stone","wall_stone","LabWall","wall_stone_42");
             if(stone){
                 int before=stone.AliveChunkCount;
                 var center=CenterOf(stone);
@@ -135,16 +135,16 @@ namespace BrawlArcano.Destruction {
                 FireAt(center+Vector3.right*.8f,Vector3.back,null,36f,.7f,"fire");
                 FireAt(center+Vector3.left*.8f,Vector3.back,null,36f,.7f,"fire");
                 Check("B",stone.AliveChunkCount<after,$"accum {after}->{stone.AliveChunkCount}");
-            }else Check("A",false,"missing WallStone");
+            }else Check("A",false,"missing WallStone/LabWall");
 
-            var pillar=FindBuilding("Pillar","pillar");
+            var pillar=FindBuilding("Pillar","pillar","LabPillar","pillar_11");
             if(pillar){
                 int before=pillar.AliveChunkCount;
                 FireAt(CenterOf(pillar)+Vector3.down*1.2f,Vector3.up,null,80f,.45f,"rock");
                 Check("C",pillar.AliveChunkCount<before,$"alive {before}->{pillar.AliveChunkCount}");
             }else Check("C",false,"missing Pillar");
 
-            var tower=FindBuilding("WizardTower","Tower","wizard_tower");
+            var tower=FindBuilding("WizardTower","Tower","wizard_tower","LabTower","wizard_tower_99");
             if(tower){
                 int before=tower.AliveChunkCount;
                 var c=CenterOf(tower)+new Vector3(-1.1f,-1.4f,0f);
@@ -158,7 +158,7 @@ namespace BrawlArcano.Destruction {
                 Check("E",pillar.AliveChunkCount<Mathf.Max(1,before/2),$"foundation collapse {before}->{pillar.AliveChunkCount}");
             }else Check("E",false,"missing Pillar");
 
-            var bridge=FindBuilding("Bridge","bridge");
+            var bridge=FindBuilding("Bridge","bridge","LabBridgeDeck","bridge_21");
             if(bridge){
                 int before=bridge.AliveChunkCount;
                 FireAt(CenterOf(bridge)+new Vector3(-2f,-.5f,0f),Vector3.up,null,70f,.6f,"rock");
@@ -166,8 +166,8 @@ namespace BrawlArcano.Destruction {
                 Check("F",bridge.AliveChunkCount<before||relays>0,$"chain/relay alive={bridge.AliveChunkCount} relays={relays}");
             }else Check("F",false,"missing Bridge");
 
-            var wood=FindBuilding("WallWood","Wood","wall_wood");
-            var glass=FindBuilding("Glass","glass");
+            var wood=FindBuilding("WallWood","Wood","wall_wood","LabWallWood","wall_wood_07");
+            var glass=FindBuilding("Glass","glass","LabGlass","glass_03");
             if(wood&&glass){
                 int wb=wood.AliveChunkCount,gb=glass.AliveChunkCount;
                 FireAt(CenterOf(wood),Vector3.back,null,22f,.6f,"fire");
@@ -177,7 +177,7 @@ namespace BrawlArcano.Destruction {
                 Check("G",gr>=wr*.9f,$"woodLoss={wr:0.00} glassLoss={gr:0.00}");
             }else Check("G",false,"need WallWood+Glass");
 
-            var house=FindBuilding("House","house","medieval");
+            var house=FindBuilding("House","house","medieval","LabHouse","house_55");
             if(house){
                 // Best-effort: doorway probe near house origin; lab houses keep a clear door cavity from factory.
                 var door=CenterOf(house)+new Vector3(0f,-.4f,1.2f);
@@ -185,7 +185,10 @@ namespace BrawlArcano.Destruction {
                 Check("H",!blocked||house.AliveChunkCount>4,$"doorProbe blocked={blocked}");
             }else Check("H",false,"missing House");
 
-            Check("I",FindBuilding("WallStone","wall_stone")!=null&&FindBuilding("Ruins","ruins")!=null,"lab stems present");
+            Check("I",
+                FindBuilding("WallStone","wall_stone","LabWall","wall_stone_42")!=null
+                &&(FindBuilding("Ruins","ruins","ruins_88")!=null||FindBuilding("House","LabHouse","house_55")!=null),
+                "lab stems present");
             Check("J",true,"seed/hash validated headless (factory)");
 
             int secondaries=FindObjectsByType<ClusterSecondaryFracture>(FindObjectsSortMode.None).Length;

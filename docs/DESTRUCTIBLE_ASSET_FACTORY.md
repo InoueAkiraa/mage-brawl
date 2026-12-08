@@ -56,7 +56,7 @@ blender --background --factory-startup --python tools/asset_factory/convert_exte
   - `DestructionImpact` — contrato magia → engine (`SpellCombat.DamageStructure` já encaminha)
   - `ExistingAssetAdapter` — liga `Block_*` existentes
   - `IFractureBackend` — OpenFracture opcional (null por padrão)
-- Editor: **Building Studio** (`Brawl Arcano/Destruction/Building Studio`), menus, `DestructiblePrefabBuilder`, `DestructionLabBuilder`
+- Editor: **Building Studio** (`Brawl Arcano/Destruction/Building Studio`), menus, `DestructiblePrefabBuilder`, `DestructionLabBuilder`, **Sync → Resources** (após gerar, espelha Factory/DamageKits para o Lab sem ProjectBuilder)
 - Lab: `Brawl Arcano/Destruction/Create / Refresh Laboratory Scene`
 - Arte: `ArtStyleProfile` em `tools/asset_factory/art_style/citadel_profile.json`
 - Arquitetura: `docs/unity/DESTRUCTION_ARCHITECTURE.md`

@@ -272,6 +272,34 @@ public sealed class DestructionAcceptanceTests {
         Object.DestroyImmediate(root);
     }
 
+    [Test] public void NetApplicatorUsesBrokenCentersWhenIdsMismatch(){
+        var root=new GameObject("s_kit");
+        var st=root.AddComponent<BrawlArcano.World.StructureView>();
+        st.spec=new BrawlArcano.Core.StructureSpec{id="s_kit",kind="column",h=4f,hp=100};
+        var building=root.AddComponent<DestructibleBuilding>();
+        var chunks=new Transform[3];
+        for(int i=0;i<3;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_DamageLower_{i+1:000}";
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(0,i+.5f,0);
+            chunks[i]=g.transform;
+        }
+        building.BindChunks(chunks);
+        var centers=new System.Collections.Generic.List<object>{
+            new System.Collections.Generic.Dictionary<string,object>{{"x",chunks[1].position.x},{"y",chunks[1].position.y},{"z",chunks[1].position.z}},
+        };
+        var payload=new System.Collections.Generic.Dictionary<string,object>{
+            {"id","s_kit"},{"ox",0f},{"oy",1.5f},{"oz",0f},{"dx",0f},{"dz",1f},
+            {"intensity",40f},{"radius",.6f},{"impulse",6f},{"element","rock"},
+            {"brokenChunkIds",new[]{"Block_Damage_001"}},
+            {"brokenCenters",centers}
+        };
+        Assert.That(DestructionNetApplicator.TryApply("s_kit",payload),Is.True);
+        Assert.That(building.AliveChunkCount,Is.EqualTo(2));
+        Object.DestroyImmediate(root);
+    }
+
     [Test] public void AuthoritativeCentersBreakAuthoredDamageKitNames(){
         // Server sends Block_Damage_### but kits use Block_DamageLower_* — centers must open the hole.
         var root=new GameObject("kit_col");
