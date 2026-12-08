@@ -1,0 +1,70 @@
+using System.IO;
+using NUnit.Framework;
+using UnityEngine;
+using BrawlArcano.Destruction;
+
+public sealed class FactoryRuntimeSpawnTests {
+    [Test] public void LabHeroListCoversAcceptanceAssets(){
+        Assert.That(FactoryRuntimeSpawn.LabHeroes,Does.Contain("wall_stone_42"));
+        Assert.That(FactoryRuntimeSpawn.LabHeroes,Does.Contain("wizard_tower_99"));
+        Assert.That(FactoryRuntimeSpawn.LabHeroes,Does.Contain("bridge_21"));
+        Assert.That(FactoryRuntimeSpawn.LabHeroes,Does.Contain("glass_03"));
+        Assert.That(FactoryRuntimeSpawn.LabHeroes.Length,Is.GreaterThanOrEqualTo(8));
+    }
+
+    [Test] public void DestructionJsonParsesFactoryNumberArrays(){
+        const string json="{\"chunks\":[{\"name\":\"Block_Damage_000\",\"center\":[1.25,-0.5,2.0],\"size\":[0.9,0.4,0.35]}]}";
+        string norm=DestructionJson.NormalizeVec3Arrays(json);
+        Assert.That(norm,Does.Contain("\"x\":1.25"));
+        Assert.That(norm,Does.Contain("\"y\":-0.5"));
+        Assert.That(norm,Does.Contain("\"z\":2.0"));
+    }
+
+    [Test] public void TryParseReadsRealWallStoneManifestFromDisk(){
+        var path=Path.GetFullPath(Path.Combine(Application.dataPath,"BrawlArcano/Art/Generated/Buildings/wall_stone_42.manifest.json"));
+        Assert.That(File.Exists(path),Is.True,path);
+        var json=File.ReadAllText(path);
+        Assert.That(DestructibleManifest.TryParse(json,out var man),Is.True);
+        Assert.That(man.chunks.Count,Is.GreaterThan(8));
+        Assert.That(man.chunks[0].center,Is.Not.Null);
+        Assert.That(man.chunks[0].center.Length,Is.EqualTo(3));
+        Assert.That(man.chunks[0].size[0],Is.GreaterThan(0.05f));
+        Assert.That(string.IsNullOrEmpty(man.input_hash),Is.False);
+    }
+
+    [Test] public void HierarchyManifestBinderBindsInlineFactoryManifest(){
+        var root=new GameObject("inline_wall");
+        var building=root.AddComponent<DestructibleBuilding>();
+        // Minimal destruction.manifest.v1 shape with two ashlar blocks.
+        string json=@"{
+  ""schema_version"":1,
+  ""schema"":""destruction.manifest.v1"",
+  ""chunks"":[
+    {""id"":""Block_Damage_000"",""name"":""Block_Damage_000"",""center"":[0,0,0.5],""size"":[0.9,0.5,0.9],""strength"":1,""anchored"":true},
+    {""id"":""Block_Damage_001"",""name"":""Block_Damage_001"",""center"":[0,0,1.5],""size"":[0.9,0.5,0.9],""strength"":1,""parent"":""Block_Damage_000""}
+  ],
+  ""bonds"":[{""a"":""Block_Damage_000"",""b"":""Block_Damage_001"",""strength"":1}],
+  ""anchors"":[""Block_Damage_000""]
+}";
+        Assert.That(HierarchyManifestBinder.TryBind(root,json,building,out var spawned),Is.True);
+        Assert.That(spawned,Is.GreaterThanOrEqualTo(2));
+        Assert.That(building.AliveChunkCount,Is.GreaterThanOrEqualTo(2));
+        Object.DestroyImmediate(root);
+    }
+
+    [Test] public void MaterialWeakenZonesExistForElementMagic(){
+        var root=new GameObject("magic_wall");
+        var building=root.AddComponent<DestructibleBuilding>();
+        building.MaterialProfile=DestructibleMaterialCatalog.Get("wood");
+        var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+        g.name="Block_Damage_000";
+        g.transform.SetParent(root.transform,false);
+        building.BindChunks(new[]{g.transform});
+        building.ApplyIceBrittle(g.transform.position,.8f,.4f,2f);
+        building.ApplyFireWeaken(g.transform.position,.8f,.3f,2f);
+        building.ApplyWaterSoak(g.transform.position,.8f,.25f,2f);
+        building.ApplyThunderShock(g.transform.position,.8f,.4f,2f);
+        Assert.That(root.GetComponent<MaterialWeakenZone>(),Is.Not.Null);
+        Object.DestroyImmediate(root);
+    }
+}

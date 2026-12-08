@@ -19,8 +19,10 @@ namespace BrawlArcano.Destruction {
             public string id,name,role,material;
             public bool structural=true,anchored;
             public float strength=1f;
-            public float[] center;
-            public float[] size;
+            public DestructionJson.Vec3 center;
+            public DestructionJson.Vec3 size;
+            public float[] CenterArr=>center.ToArray();
+            public float[] SizeArr=>size.ToArray();
         }
 
         public static int EnsureChunks(Transform visualRoot,string kind="stone",float cell=.55f,int maxChunks=64,StructureSpec spec=null){
@@ -149,7 +151,7 @@ namespace BrawlArcano.Destruction {
             var ta=Resources.Load<TextAsset>("Destruction/Plans/"+key);
             if(!ta||string.IsNullOrEmpty(ta.text))return 0;
             RuntimePlan plan=null;
-            try{plan=JsonUtility.FromJson<RuntimePlan>(ta.text);}
+            try{plan=DestructionJson.FromJson<RuntimePlan>(ta.text);}
             catch{return 0;}
             if(plan?.chunks==null||plan.chunks.Length<4)return 0;
 
@@ -160,11 +162,15 @@ namespace BrawlArcano.Destruction {
             int usable=0;
             for(int i=0;i<plan.chunks.Length&&usable<maxChunks;i++){
                 var c=plan.chunks[i];
-                if(c?.center==null||c.center.Length<3||c.size==null||c.size.Length<3)continue;
+                var center=c?.CenterArr;var size=c?.SizeArr;
+                if(center==null||center.Length<3||size==null||size.Length<3)continue;
+                if(Mathf.Approximately(center[0],0)&&Mathf.Approximately(center[1],0)&&Mathf.Approximately(center[2],0)
+                   &&Mathf.Approximately(size[0],0)&&Mathf.Approximately(size[1],0)&&Mathf.Approximately(size[2],0))
+                    continue;
                 usable++;
                 // Map factory (x,y,z_up) → Unity (x,z_up→y,y→z) when size suggests z is vertical (stone wall convention).
-                float cx=c.center[0],cy=c.center[2],cz=c.center[1];
-                float sx=c.size[0],sy=c.size[2],sz=c.size[1];
+                float cx=center[0],cy=center[2],cz=center[1];
+                float sx=size[0],sy=size[2],sz=size[1];
                 minX=Mathf.Min(minX,cx-sx*.5f);maxX=Mathf.Max(maxX,cx+sx*.5f);
                 minY=Mathf.Min(minY,cy-sy*.5f);maxY=Mathf.Max(maxY,cy+sy*.5f);
                 minZ=Mathf.Min(minZ,cz-sz*.5f);maxZ=Mathf.Max(maxZ,cz+sz*.5f);
@@ -185,9 +191,11 @@ namespace BrawlArcano.Destruction {
             int id=0;
             for(int i=0;i<plan.chunks.Length&&id<maxChunks;i++){
                 var c=plan.chunks[i];
-                if(c?.center==null||c.center.Length<3||c.size==null||c.size.Length<3)continue;
-                float cx=c.center[0],cy=c.center[2],cz=c.center[1];
-                float sx=c.size[0],sy=c.size[2],sz=c.size[1];
+                var center=c?.CenterArr;var size=c?.SizeArr;
+                if(center==null||center.Length<3||size==null||size.Length<3)continue;
+                if(Mathf.Approximately(size[0],0)&&Mathf.Approximately(size[1],0)&&Mathf.Approximately(size[2],0))continue;
+                float cx=center[0],cy=center[2],cz=center[1];
+                float sx=size[0],sy=size[2],sz=size[1];
                 Vector3 local=new Vector3(
                     (cx-planMin.x)*scale.x,
                     (cy-planMin.y)*scale.y,

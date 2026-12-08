@@ -61,6 +61,7 @@ def gather() -> dict:
         ),
         run(["python3", "tools/unity_pipeline/write_factory_import_meta.py", "--check"]),
         run(["python3", "tools/unity_pipeline/sync_damage_kits_to_resources.py", "--check"]),
+        run(["python3", "tools/unity_pipeline/sync_factory_buildings_to_resources.py", "--check"]),
     ]
     all_test_ok = all(t["ok"] for t in tests)
 
@@ -121,6 +122,12 @@ def gather() -> dict:
         "rigid_collapse_proxy": file_exists(ROOT / "docs/unity/destruction_rigid_collapse.json"),
         "damage_kits_resources": file_exists(
             ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/DamageKits/damage_column.fbx"
+        ),
+        "factory_buildings_resources": file_exists(
+            ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/Factory/wall_stone_42.fbx"
+        ),
+        "factory_runtime_spawn": file_exists(
+            ROOT / "unity/Assets/BrawlArcano/Destruction/FactoryRuntimeSpawn.cs"
         ),
     }
     # Count factory FBX metas (import readiness)

@@ -1,6 +1,6 @@
 # Destruction Goal Audit (Headless Evidence)
 
-- Generated at (UTC): `2026-12-08T22:56:04.881097+00:00`
+- Generated at (UTC): `2026-12-08T22:59:52.081021+00:00`
 - Overall headless OK: **True**
 
 ## Tests
@@ -13,6 +13,7 @@
 - `✅` `python3 tools/asset_factory/simulate_rigid_collapse.py --type wizard_tower --seed 99 --scenario both --out docs/unity/destruction_rigid_collapse.json` (exit=0)
 - `✅` `python3 tools/unity_pipeline/write_factory_import_meta.py --check` (exit=0)
 - `✅` `python3 tools/unity_pipeline/sync_damage_kits_to_resources.py --check` (exit=0)
+- `✅` `python3 tools/unity_pipeline/sync_factory_buildings_to_resources.py --check` (exit=0)
 
 ## Generated assets
 - `✅` `wall_stone_42.fbx`
@@ -55,6 +56,8 @@
 - `✅` `docs.plan_column_json`
 - `✅` `docs.rigid_collapse_proxy`
 - `✅` `docs.damage_kits_resources`
+- `✅` `docs.factory_buildings_resources`
+- `✅` `docs.factory_runtime_spawn`
 - `✅` `editor_hooks.building_studio`
 - `✅` `editor_hooks.coverage_report_builder`
 - `✅` `editor_hooks.structure_audit`

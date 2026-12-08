@@ -22,19 +22,32 @@ namespace BrawlArcano.Destruction {
             var ground=GameObject.CreatePrimitive(PrimitiveType.Plane);
             ground.name="LabGround";
             ground.transform.position=Vector3.zero;
-            ground.transform.localScale=new Vector3(3,1,3);
+            ground.transform.localScale=new Vector3(4,1,4);
             Object.Destroy(ground.GetComponent<Collider>());
 
-            PlaceWall("LabWall",new Vector3(-4,0,0),5,3);
-            PlacePillar("LabPillar",new Vector3(2,0,0),6);
-            PlaceTower("LabTower",new Vector3(6,0,3),4);
-            PlaceWall("LabBridgeDeck",new Vector3(-2,0,6),6,2);
+            // Prefer factory Resources heroes (true ashlar/FBX) when synced; else primitive grid.
+            int factory=FactoryRuntimeSpawn.SpawnLabHeroes(new Vector3(-12f,0,-4f),7f);
+            if(factory<=0){
+                PlaceWall("LabWall",new Vector3(-4,0,0),5,3);
+                PlacePillar("LabPillar",new Vector3(2,0,0),6);
+                PlaceTower("LabTower",new Vector3(6,0,3),4);
+                PlaceWall("LabBridgeDeck",new Vector3(-2,0,6),6,2);
+            }else{
+                // Stable named aliases for Laboratory acceptance suite T key.
+                AliasIfPresent("wall_stone_42","LabWall");
+                AliasIfPresent("pillar_11","LabPillar");
+                AliasIfPresent("wizard_tower_99","LabTower");
+                AliasIfPresent("bridge_21","LabBridgeDeck");
+                AliasIfPresent("wall_wood_07","LabWallWood");
+                AliasIfPresent("glass_03","LabGlass");
+                AliasIfPresent("house_55","LabHouse");
+            }
 
             if(!Camera.main){
                 var camGo=new GameObject("LabCamera");
                 var cam=camGo.AddComponent<Camera>();
                 cam.tag="MainCamera";
-                camGo.transform.position=new Vector3(0,7,-12);
+                camGo.transform.position=new Vector3(0,10,-16);
                 camGo.transform.rotation=Quaternion.Euler(28,0,0);
             }
             if(!Object.FindFirstObjectByType<Light>()){
@@ -45,6 +58,11 @@ namespace BrawlArcano.Destruction {
                 light.intensity=1.1f;
                 lightGo.transform.rotation=Quaternion.Euler(50,-30,0);
             }
+        }
+
+        static void AliasIfPresent(string stem,string alias){
+            var go=GameObject.Find(stem);
+            if(go&&go.name!=alias)go.name=alias;
         }
 
         static void PlaceWall(string name,Vector3 pos,int cols,int rows){

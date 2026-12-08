@@ -41,6 +41,8 @@ Auditoria consolidada (headless):
 ```bash
 python3 tools/asset_factory/structure_coverage_report.py
 python3 tools/asset_factory/batch_destruction_demos.py   # A/C/D/E Blender before/after pack
+python3 tools/unity_pipeline/sync_damage_kits_to_resources.py --check
+python3 tools/unity_pipeline/sync_factory_buildings_to_resources.py --check
 python3 tools/asset_factory/goal_audit_report.py
 ```
 Gera:
@@ -48,6 +50,7 @@ Gera:
 - `docs/unity/media/*_destruction_*_{before,after}.png` (buraco A + colapso C/D/E)
 - `docs/unity/media/destruction_demos_batch.json`
 - `docs/unity/destruction_goal_audit.json` / `.md`
+- Resources: `Destruction/DamageKits` + `Destruction/Factory` (heroes lab sem ProjectBuilder)
 
 ## Blockers on cloud VM
 

@@ -1,0 +1,4963 @@
+{
+  "schema_version": 1,
+  "schema": "destruction.manifest.v1",
+  "generator": "wood_wall+hierarchy",
+  "generator_version": 1,
+  "params": {
+    "type": "wood_wall",
+    "seed": 7,
+    "width": 4.0,
+    "height": 2.8,
+    "thickness": 0.32,
+    "profile": "citadel"
+  },
+  "input_hash": "df67fd7f52fdf27a",
+  "chunks": [
+    {
+      "id": "wood_00000007_0000",
+      "name": "Block_Damage_000",
+      "role": "structural_wall",
+      "structural": true,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        -1.8638,
+        0.0,
+        1.4
+      ],
+      "size": [
+        0.2604,
+        0.32,
+        2.72
+      ],
+      "bevel": 0.02,
+      "strength": 0.78,
+      "density": 650.0,
+      "anchored": true,
+      "fiber": "vertical",
+      "expanded": true,
+      "shell": true
+    },
+    {
+      "id": "wood_00000007_0000_f000",
+      "name": "Block_Frag_wood_00000007_0000_000",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15888905109380255,
+        1.3804812675722444
+      ],
+      "center": [
+        -1.9506693445347592,
+        -0.06416484898022792,
+        0.7911176087494665
+      ],
+      "parent": "wood_00000007_0000"
+    },
+    {
+      "id": "wood_00000007_0000_f001",
+      "name": "Block_Frag_wood_00000007_0000_001",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.14985670039179813,
+        1.2804690495461344
+      ],
+      "center": [
+        -1.9443862690242881,
+        -0.08092581819447768,
+        2.0849807907451434
+      ],
+      "parent": "wood_00000007_0000"
+    },
+    {
+      "id": "wood_00000007_0000_f002",
+      "name": "Block_Frag_wood_00000007_0000_002",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15880150148919636,
+        1.3050184952552162
+      ],
+      "center": [
+        -1.9449914902227352,
+        0.07307816458610264,
+        0.7177608907079488
+      ],
+      "parent": "wood_00000007_0000"
+    },
+    {
+      "id": "wood_00000007_0000_f003",
+      "name": "Block_Frag_wood_00000007_0000_003",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15850405966721973,
+        1.3128507840279044
+      ],
+      "center": [
+        -1.9511697104227828,
+        0.0656214305134784,
+        2.0700839452270423
+      ],
+      "parent": "wood_00000007_0000"
+    },
+    {
+      "id": "wood_00000007_0000_f004",
+      "name": "Block_Frag_wood_00000007_0000_004",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16031041887826025,
+        1.406588802031018
+      ],
+      "center": [
+        -1.869610194927391,
+        -0.08835230616890928,
+        0.7347479238913732
+      ],
+      "parent": "wood_00000007_0000"
+    },
+    {
+      "id": "wood_00000007_0000_f005",
+      "name": "Block_Frag_wood_00000007_0000_005",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15497574287219135,
+        1.2299147590404675
+      ],
+      "center": [
+        -1.8616906610753405,
+        -0.09051481059265763,
+        2.2121116612077594
+      ],
+      "parent": "wood_00000007_0000"
+    },
+    {
+      "id": "wood_00000007_0000_f006",
+      "name": "Block_Frag_wood_00000007_0000_006",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15501958037897876,
+        1.2680050265259506
+      ],
+      "center": [
+        -1.871391821297625,
+        0.09002545206746185,
+        0.744553623711094
+      ],
+      "parent": "wood_00000007_0000"
+    },
+    {
+      "id": "wood_00000007_0000_f007",
+      "name": "Block_Frag_wood_00000007_0000_007",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16673805098713973,
+        1.300181827433072
+      ],
+      "center": [
+        -1.862452161488084,
+        0.08059478556020745,
+        2.2169900475951687
+      ],
+      "parent": "wood_00000007_0000"
+    },
+    {
+      "id": "wood_00000007_0000_f008",
+      "name": "Block_Frag_wood_00000007_0000_008",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16656542588294304,
+        1.267128693427517
+      ],
+      "center": [
+        -1.7793354841455407,
+        -0.06910470773910553,
+        0.7289996850916973
+      ],
+      "parent": "wood_00000007_0000"
+    },
+    {
+      "id": "wood_00000007_0000_f009",
+      "name": "Block_Frag_wood_00000007_0000_009",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.14504239074077468,
+        1.3536733047374512
+      ],
+      "center": [
+        -1.7764326327418793,
+        -0.08427328315443451,
+        2.181396734468082
+      ],
+      "parent": "wood_00000007_0000"
+    },
+    {
+      "id": "wood_00000007_0000_f010",
+      "name": "Block_Frag_wood_00000007_0000_010",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15555667961645087,
+        1.3362090405435323
+      ],
+      "center": [
+        -1.7741785319766636,
+        0.0796675008236446,
+        0.7214243073936862
+      ],
+      "parent": "wood_00000007_0000"
+    },
+    {
+      "id": "wood_00000007_0000_f011",
+      "name": "Block_Frag_wood_00000007_0000_011",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15839494792378003,
+        1.2527548950165013
+      ],
+      "center": [
+        -1.771991804935228,
+        0.09708266123125414,
+        2.1369943101826117
+      ],
+      "parent": "wood_00000007_0000"
+    },
+    {
+      "id": "wood_00000007_0001",
+      "name": "Block_Damage_001",
+      "role": "structural_wall",
+      "structural": true,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        -1.6001,
+        0.0,
+        1.4
+      ],
+      "size": [
+        0.2431,
+        0.32,
+        2.72
+      ],
+      "bevel": 0.02,
+      "strength": 0.78,
+      "density": 650.0,
+      "anchored": true,
+      "fiber": "vertical",
+      "expanded": true,
+      "shell": true
+    },
+    {
+      "id": "wood_00000007_0001_f000",
+      "name": "Block_Frag_wood_00000007_0001_000",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16219118109741634,
+        1.275805224200745
+      ],
+      "center": [
+        -1.687681102772917,
+        -0.0863276786139377,
+        0.8156412555748356
+      ],
+      "parent": "wood_00000007_0001"
+    },
+    {
+      "id": "wood_00000007_0001_f001",
+      "name": "Block_Frag_wood_00000007_0001_001",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15173500167611947,
+        1.2678256126383893
+      ],
+      "center": [
+        -1.679932158679945,
+        -0.09490826673385043,
+        1.93850870543085
+      ],
+      "parent": "wood_00000007_0001"
+    },
+    {
+      "id": "wood_00000007_0001_f002",
+      "name": "Block_Frag_wood_00000007_0001_002",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1524178513796739,
+        1.2497210975747017
+      ],
+      "center": [
+        -1.6875423640873748,
+        0.06929658546834924,
+        0.70715694148921
+      ],
+      "parent": "wood_00000007_0001"
+    },
+    {
+      "id": "wood_00000007_0001_f003",
+      "name": "Block_Frag_wood_00000007_0001_003",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16619671662227345,
+        1.3446643219015775
+      ],
+      "center": [
+        -1.6878342414078797,
+        0.08866253113049324,
+        2.200567793633655
+      ],
+      "parent": "wood_00000007_0001"
+    },
+    {
+      "id": "wood_00000007_0001_f004",
+      "name": "Block_Frag_wood_00000007_0001_004",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15507841679922227,
+        1.3493965751169923
+      ],
+      "center": [
+        -1.6080524771775409,
+        -0.09725532856981782,
+        0.615299787341323
+      ],
+      "parent": "wood_00000007_0001"
+    },
+    {
+      "id": "wood_00000007_0001_f005",
+      "name": "Block_Frag_wood_00000007_0001_005",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.14485047986235786,
+        1.3289341995174442
+      ],
+      "center": [
+        -1.6048228377913998,
+        -0.08808314227874697,
+        2.139130495411847
+      ],
+      "parent": "wood_00000007_0001"
+    },
+    {
+      "id": "wood_00000007_0001_f006",
+      "name": "Block_Frag_wood_00000007_0001_006",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.14738574893990625,
+        1.374892408816201
+      ],
+      "center": [
+        -1.5984340564635688,
+        0.06760871119289245,
+        0.6548800021666675
+      ],
+      "parent": "wood_00000007_0001"
+    },
+    {
+      "id": "wood_00000007_0001_f007",
+      "name": "Block_Frag_wood_00000007_0001_007",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15946821362244917,
+        1.2299546968230992
+      ],
+      "center": [
+        -1.6040869145383694,
+        0.08962451979714868,
+        2.218414255059395
+      ],
+      "parent": "wood_00000007_0001"
+    },
+    {
+      "id": "wood_00000007_0001_f008",
+      "name": "Block_Frag_wood_00000007_0001_008",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1598884786620635,
+        1.3508808645325496
+      ],
+      "center": [
+        -1.5258037373987365,
+        -0.0968202273128934,
+        0.7350344667969225
+      ],
+      "parent": "wood_00000007_0001"
+    },
+    {
+      "id": "wood_00000007_0001_f009",
+      "name": "Block_Frag_wood_00000007_0001_009",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15796228033200674,
+        1.347310515500963
+      ],
+      "center": [
+        -1.527245915365179,
+        -0.06710944516310548,
+        2.1977008409222405
+      ],
+      "parent": "wood_00000007_0001"
+    },
+    {
+      "id": "wood_00000007_0001_f010",
+      "name": "Block_Frag_wood_00000007_0001_010",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16700984200388938,
+        1.3619335046291723
+      ],
+      "center": [
+        -1.518135206188944,
+        0.06419937798703379,
+        0.5887056588303896
+      ],
+      "parent": "wood_00000007_0001"
+    },
+    {
+      "id": "wood_00000007_0001_f011",
+      "name": "Block_Frag_wood_00000007_0001_011",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1507510337233418,
+        1.2509524053841194
+      ],
+      "center": [
+        -1.5152993820373113,
+        0.0727714285666298,
+        1.992831919162567
+      ],
+      "parent": "wood_00000007_0001"
+    },
+    {
+      "id": "wood_00000007_0002",
+      "name": "Block_Damage_002",
+      "role": "infill_wall",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        -1.32,
+        0.0,
+        1.4
+      ],
+      "size": [
+        0.2931,
+        0.32,
+        2.72
+      ],
+      "bevel": 0.02,
+      "strength": 0.55,
+      "density": 650.0,
+      "anchored": true,
+      "fiber": "vertical",
+      "expanded": true,
+      "shell": true
+    },
+    {
+      "id": "wood_00000007_0002_f000",
+      "name": "Block_Frag_wood_00000007_0002_000",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15852966518863493,
+        1.3020340887792226
+      ],
+      "center": [
+        -1.4077375763970597,
+        -0.08031728889925245,
+        0.814710200215541
+      ],
+      "parent": "wood_00000007_0002"
+    },
+    {
+      "id": "wood_00000007_0002_f001",
+      "name": "Block_Frag_wood_00000007_0002_001",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.161008329059255,
+        1.2505422564816828
+      ],
+      "center": [
+        -1.4183584532490519,
+        -0.08115678817339937,
+        1.9344720662786155
+      ],
+      "parent": "wood_00000007_0002"
+    },
+    {
+      "id": "wood_00000007_0002_f002",
+      "name": "Block_Frag_wood_00000007_0002_002",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16568728460707408,
+        1.3012111662051051
+      ],
+      "center": [
+        -1.4210124394753296,
+        0.08223507747293014,
+        0.64069547120104
+      ],
+      "parent": "wood_00000007_0002"
+    },
+    {
+      "id": "wood_00000007_0002_f003",
+      "name": "Block_Frag_wood_00000007_0002_003",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.14842916385694932,
+        1.352267679599294
+      ],
+      "center": [
+        -1.417613010113362,
+        0.09755280082492575,
+        2.106402061985269
+      ],
+      "parent": "wood_00000007_0002"
+    },
+    {
+      "id": "wood_00000007_0002_f004",
+      "name": "Block_Frag_wood_00000007_0002_004",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15140087039318686,
+        1.248055325030879
+      ],
+      "center": [
+        -1.3289432964093737,
+        -0.08738803605426265,
+        0.7792149252189893
+      ],
+      "parent": "wood_00000007_0002"
+    },
+    {
+      "id": "wood_00000007_0002_f005",
+      "name": "Block_Frag_wood_00000007_0002_005",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16670953260896418,
+        1.3457066899264167
+      ],
+      "center": [
+        -1.3162803157261536,
+        -0.0763042218783633,
+        2.128129037150835
+      ],
+      "parent": "wood_00000007_0002"
+    },
+    {
+      "id": "wood_00000007_0002_f006",
+      "name": "Block_Frag_wood_00000007_0002_006",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1486575290483111,
+        1.318367066991144
+      ],
+      "center": [
+        -1.3223056146866798,
+        0.09694127322618235,
+        0.8232607869650175
+      ],
+      "parent": "wood_00000007_0002"
+    },
+    {
+      "id": "wood_00000007_0002_f007",
+      "name": "Block_Frag_wood_00000007_0002_007",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.157792206627482,
+        1.2664135158125533
+      ],
+      "center": [
+        -1.3219880789041563,
+        0.0924435514296582,
+        2.055126097123314
+      ],
+      "parent": "wood_00000007_0002"
+    },
+    {
+      "id": "wood_00000007_0002_f008",
+      "name": "Block_Frag_wood_00000007_0002_008",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15205639395725784,
+        1.2391473121950556
+      ],
+      "center": [
+        -1.2254502539833283,
+        -0.0948714004827145,
+        0.6486781148632723
+      ],
+      "parent": "wood_00000007_0002"
+    },
+    {
+      "id": "wood_00000007_0002_f009",
+      "name": "Block_Frag_wood_00000007_0002_009",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16218979309112158,
+        1.287544719293877
+      ],
+      "center": [
+        -1.2140426256561576,
+        -0.0644034767563128,
+        1.9892287800333823
+      ],
+      "parent": "wood_00000007_0002"
+    },
+    {
+      "id": "wood_00000007_0002_f010",
+      "name": "Block_Frag_wood_00000007_0002_010",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16217353747978638,
+        1.3764234169100011
+      ],
+      "center": [
+        -1.231654965390688,
+        0.07548131816053945,
+        0.7797212654467608
+      ],
+      "parent": "wood_00000007_0002"
+    },
+    {
+      "id": "wood_00000007_0002_f011",
+      "name": "Block_Frag_wood_00000007_0002_011",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16258863915311128,
+        1.3924744016946757
+      ],
+      "center": [
+        -1.214731528517873,
+        0.07003222162709596,
+        2.0135057276891417
+      ],
+      "parent": "wood_00000007_0002"
+    },
+    {
+      "id": "wood_00000007_0003",
+      "name": "Block_Damage_003",
+      "role": "structural_wall",
+      "structural": true,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        -1.0438,
+        0.0,
+        1.4
+      ],
+      "size": [
+        0.2352,
+        0.32,
+        2.72
+      ],
+      "bevel": 0.02,
+      "strength": 0.78,
+      "density": 650.0,
+      "anchored": true,
+      "fiber": "vertical",
+      "expanded": true,
+      "shell": true
+    },
+    {
+      "id": "wood_00000007_0003_f000",
+      "name": "Block_Frag_wood_00000007_0003_000",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16415164227005977,
+        1.3327679644881252
+      ],
+      "center": [
+        -1.1239267212714226,
+        -0.09550969191825563,
+        0.7313094544759043
+      ],
+      "parent": "wood_00000007_0003"
+    },
+    {
+      "id": "wood_00000007_0003_f001",
+      "name": "Block_Frag_wood_00000007_0003_001",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.14580300498383905,
+        1.2514079882888751
+      ],
+      "center": [
+        -1.116696208805493,
+        -0.07038976886894105,
+        2.031746692436402
+      ],
+      "parent": "wood_00000007_0003"
+    },
+    {
+      "id": "wood_00000007_0003_f002",
+      "name": "Block_Frag_wood_00000007_0003_002",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15397708520484313,
+        1.2249242032596912
+      ],
+      "center": [
+        -1.1154249131080962,
+        0.07160660309116017,
+        0.8535394265910524
+      ],
+      "parent": "wood_00000007_0003"
+    },
+    {
+      "id": "wood_00000007_0003_f003",
+      "name": "Block_Frag_wood_00000007_0003_003",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.14834788561348577,
+        1.3235641987618239
+      ],
+      "center": [
+        -1.1185920293488374,
+        0.07919037965939077,
+        2.04906149460458
+      ],
+      "parent": "wood_00000007_0003"
+    },
+    {
+      "id": "wood_00000007_0003_f004",
+      "name": "Block_Frag_wood_00000007_0003_004",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16068489269190903,
+        1.4021644651889598
+      ],
+      "center": [
+        -1.0505608440261527,
+        -0.06961055108195881,
+        0.6393014359258354
+      ],
+      "parent": "wood_00000007_0003"
+    },
+    {
+      "id": "wood_00000007_0003_f005",
+      "name": "Block_Frag_wood_00000007_0003_005",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15238006157743286,
+        1.345747739032605
+      ],
+      "center": [
+        -1.050502582470566,
+        -0.07004403750944371,
+        2.082607609438499
+      ],
+      "parent": "wood_00000007_0003"
+    },
+    {
+      "id": "wood_00000007_0003_f006",
+      "name": "Block_Frag_wood_00000007_0003_006",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15824285347203457,
+        1.3010753614191921
+      ],
+      "center": [
+        -1.0402690326407802,
+        0.0949102112294924,
+        0.6344893552575039
+      ],
+      "parent": "wood_00000007_0003"
+    },
+    {
+      "id": "wood_00000007_0003_f007",
+      "name": "Block_Frag_wood_00000007_0003_007",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1633504430787062,
+        1.3618110775946553
+      ],
+      "center": [
+        -1.0512580035897567,
+        0.07335298860132486,
+        2.078374167938604
+      ],
+      "parent": "wood_00000007_0003"
+    },
+    {
+      "id": "wood_00000007_0003_f008",
+      "name": "Block_Frag_wood_00000007_0003_008",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15564627840409298,
+        1.3953885923433262
+      ],
+      "center": [
+        -0.9710752200087712,
+        -0.08193931688234772,
+        0.7842652407937936
+      ],
+      "parent": "wood_00000007_0003"
+    },
+    {
+      "id": "wood_00000007_0003_f009",
+      "name": "Block_Frag_wood_00000007_0003_009",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15064637283780827,
+        1.3172890075130208
+      ],
+      "center": [
+        -0.9638994676778906,
+        -0.08867172545749193,
+        1.990065399769432
+      ],
+      "parent": "wood_00000007_0003"
+    },
+    {
+      "id": "wood_00000007_0003_f010",
+      "name": "Block_Frag_wood_00000007_0003_010",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.14610429964204213,
+        1.3786505158054756
+      ],
+      "center": [
+        -0.9589839768883758,
+        0.0766562791363342,
+        0.8267890701269996
+      ],
+      "parent": "wood_00000007_0003"
+    },
+    {
+      "id": "wood_00000007_0003_f011",
+      "name": "Block_Frag_wood_00000007_0003_011",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1565847932216389,
+        1.3692216510449287
+      ],
+      "center": [
+        -0.9717936843065668,
+        0.07253697777461676,
+        1.9434111698805758
+      ],
+      "parent": "wood_00000007_0003"
+    },
+    {
+      "id": "wood_00000007_0004",
+      "name": "Block_Damage_004",
+      "role": "structural_wall",
+      "structural": true,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        -0.7734,
+        0.0,
+        1.4
+      ],
+      "size": [
+        0.2816,
+        0.32,
+        2.72
+      ],
+      "bevel": 0.02,
+      "strength": 0.78,
+      "density": 650.0,
+      "anchored": true,
+      "fiber": "vertical",
+      "expanded": true,
+      "shell": true
+    },
+    {
+      "id": "wood_00000007_0004_f000",
+      "name": "Block_Frag_wood_00000007_0004_000",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16281986374779098,
+        1.279363054775722
+      ],
+      "center": [
+        -0.8643378219354493,
+        -0.09753851223284962,
+        0.697678290292194
+      ],
+      "parent": "wood_00000007_0004"
+    },
+    {
+      "id": "wood_00000007_0004_f001",
+      "name": "Block_Frag_wood_00000007_0004_001",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16775660187659533,
+        1.3380631629695217
+      ],
+      "center": [
+        -0.8749930042642351,
+        -0.08547121923962099,
+        1.978024410449814
+      ],
+      "parent": "wood_00000007_0004"
+    },
+    {
+      "id": "wood_00000007_0004_f002",
+      "name": "Block_Frag_wood_00000007_0004_002",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1642696419065122,
+        1.2998459067157866
+      ],
+      "center": [
+        -0.8628710692314212,
+        0.09689060286485106,
+        0.75276842418902
+      ],
+      "parent": "wood_00000007_0004"
+    },
+    {
+      "id": "wood_00000007_0004_f003",
+      "name": "Block_Frag_wood_00000007_0004_003",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16681909877178364,
+        1.404952944434824
+      ],
+      "center": [
+        -0.8704372403325383,
+        0.0698164976523469,
+        2.2203502146277914
+      ],
+      "parent": "wood_00000007_0004"
+    },
+    {
+      "id": "wood_00000007_0004_f004",
+      "name": "Block_Frag_wood_00000007_0004_004",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15213564048127035,
+        1.3793677117145007
+      ],
+      "center": [
+        -0.7705113822288014,
+        -0.09282222370269963,
+        0.7095618388402106
+      ],
+      "parent": "wood_00000007_0004"
+    },
+    {
+      "id": "wood_00000007_0004_f005",
+      "name": "Block_Frag_wood_00000007_0004_005",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15192852926720615,
+        1.3171067516383663
+      ],
+      "center": [
+        -0.7834944363520041,
+        -0.09622124946649366,
+        2.1785503529563695
+      ],
+      "parent": "wood_00000007_0004"
+    },
+    {
+      "id": "wood_00000007_0004_f006",
+      "name": "Block_Frag_wood_00000007_0004_006",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15571486459474768,
+        1.3126594046225781
+      ],
+      "center": [
+        -0.7737723108401876,
+        0.08281821452616271,
+        0.6615779761708357
+      ],
+      "parent": "wood_00000007_0004"
+    },
+    {
+      "id": "wood_00000007_0004_f007",
+      "name": "Block_Frag_wood_00000007_0004_007",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1592990379331646,
+        1.3510676180725998
+      ],
+      "center": [
+        -0.7635439025295898,
+        0.07664750850581138,
+        2.143551601570473
+      ],
+      "parent": "wood_00000007_0004"
+    },
+    {
+      "id": "wood_00000007_0004_f008",
+      "name": "Block_Frag_wood_00000007_0004_008",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15342661915710992,
+        1.3963230937255258
+      ],
+      "center": [
+        -0.6888152926994714,
+        -0.07113316076417883,
+        0.814209587152891
+      ],
+      "parent": "wood_00000007_0004"
+    },
+    {
+      "id": "wood_00000007_0004_f009",
+      "name": "Block_Frag_wood_00000007_0004_009",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.14765643859577773,
+        1.2998450372606014
+      ],
+      "center": [
+        -0.6752649807429068,
+        -0.0642949119779489,
+        2.1659412394334843
+      ],
+      "parent": "wood_00000007_0004"
+    },
+    {
+      "id": "wood_00000007_0004_f010",
+      "name": "Block_Frag_wood_00000007_0004_010",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.14577225181889192,
+        1.235020410740624
+      ],
+      "center": [
+        -0.6772567266390692,
+        0.08191622422383305,
+        0.8688279385513826
+      ],
+      "parent": "wood_00000007_0004"
+    },
+    {
+      "id": "wood_00000007_0004_f011",
+      "name": "Block_Frag_wood_00000007_0004_011",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1526037217914742,
+        1.4040859204854914
+      ],
+      "center": [
+        -0.6849240087914373,
+        0.08863192667227039,
+        2.0553789562959426
+      ],
+      "parent": "wood_00000007_0004"
+    },
+    {
+      "id": "wood_00000007_0005",
+      "name": "Block_Damage_005",
+      "role": "structural_wall",
+      "structural": true,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        -0.4883,
+        0.0,
+        1.4
+      ],
+      "size": [
+        0.2646,
+        0.32,
+        2.72
+      ],
+      "bevel": 0.02,
+      "strength": 0.78,
+      "density": 650.0,
+      "anchored": true,
+      "fiber": "vertical",
+      "expanded": true,
+      "shell": true
+    },
+    {
+      "id": "wood_00000007_0005_f000",
+      "name": "Block_Frag_wood_00000007_0005_000",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16700835814520382,
+        1.282408681346829
+      ],
+      "center": [
+        -0.58271161032838,
+        -0.08905402868625797,
+        0.717890606666981
+      ],
+      "parent": "wood_00000007_0005"
+    },
+    {
+      "id": "wood_00000007_0005_f001",
+      "name": "Block_Frag_wood_00000007_0005_001",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16072272454722522,
+        1.2680297088811068
+      ],
+      "center": [
+        -0.5841833362646162,
+        -0.0815443475640124,
+        2.2190576926359973
+      ],
+      "parent": "wood_00000007_0005"
+    },
+    {
+      "id": "wood_00000007_0005_f002",
+      "name": "Block_Frag_wood_00000007_0005_002",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15776642457452897,
+        1.3639200708403008
+      ],
+      "center": [
+        -0.5773052239876368,
+        0.09662078842203378,
+        0.8269710987346124
+      ],
+      "parent": "wood_00000007_0005"
+    },
+    {
+      "id": "wood_00000007_0005_f003",
+      "name": "Block_Frag_wood_00000007_0005_003",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15810434634525194,
+        1.2837512511445361
+      ],
+      "center": [
+        -0.576983367658529,
+        0.07212006053813946,
+        2.2064414690016596
+      ],
+      "parent": "wood_00000007_0005"
+    },
+    {
+      "id": "wood_00000007_0005_f004",
+      "name": "Block_Frag_wood_00000007_0005_004",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.14723794310563323,
+        1.3649006270114923
+      ],
+      "center": [
+        -0.4939154983516524,
+        -0.08967135439961776,
+        0.8205659368471807
+      ],
+      "parent": "wood_00000007_0005"
+    },
+    {
+      "id": "wood_00000007_0005_f005",
+      "name": "Block_Frag_wood_00000007_0005_005",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1497990188723025,
+        1.2286026719531211
+      ],
+      "center": [
+        -0.49713122615694577,
+        -0.07671907598284895,
+        2.0980035350859136
+      ],
+      "parent": "wood_00000007_0005"
+    },
+    {
+      "id": "wood_00000007_0005_f006",
+      "name": "Block_Frag_wood_00000007_0005_006",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1521390772518769,
+        1.267006712702534
+      ],
+      "center": [
+        -0.481688384486619,
+        0.06838422007551906,
+        0.8407516538555662
+      ],
+      "parent": "wood_00000007_0005"
+    },
+    {
+      "id": "wood_00000007_0005_f007",
+      "name": "Block_Frag_wood_00000007_0005_007",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16022344134617683,
+        1.426304918390309
+      ],
+      "center": [
+        -0.48733861039404364,
+        0.06801723216801855,
+        2.194527560875327
+      ],
+      "parent": "wood_00000007_0005"
+    },
+    {
+      "id": "wood_00000007_0005_f008",
+      "name": "Block_Frag_wood_00000007_0005_008",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.14468231069998683,
+        1.4237807446431778
+      ],
+      "center": [
+        -0.39327312335155745,
+        -0.08895467163297345,
+        0.5901875349964252
+      ],
+      "parent": "wood_00000007_0005"
+    },
+    {
+      "id": "wood_00000007_0005_f009",
+      "name": "Block_Frag_wood_00000007_0005_009",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15812738849326777,
+        1.3303863699616336
+      ],
+      "center": [
+        -0.4064426881007865,
+        -0.06288093328611348,
+        2.1681588296503875
+      ],
+      "parent": "wood_00000007_0005"
+    },
+    {
+      "id": "wood_00000007_0005_f010",
+      "name": "Block_Frag_wood_00000007_0005_010",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.14451198754832603,
+        1.2868571363848176
+      ],
+      "center": [
+        -0.40955494223934596,
+        0.09553143807728677,
+        0.7461446858396333
+      ],
+      "parent": "wood_00000007_0005"
+    },
+    {
+      "id": "wood_00000007_0005_f011",
+      "name": "Block_Frag_wood_00000007_0005_011",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1529944148685707,
+        1.250781332740981
+      ],
+      "center": [
+        -0.4047881297316522,
+        0.08758514852119652,
+        2.119388244301685
+      ],
+      "parent": "wood_00000007_0005"
+    },
+    {
+      "id": "wood_00000007_0006",
+      "name": "Block_Damage_006",
+      "role": "infill_wall",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        -0.2271,
+        0.0,
+        1.4
+      ],
+      "size": [
+        0.2338,
+        0.32,
+        2.72
+      ],
+      "bevel": 0.02,
+      "strength": 0.55,
+      "density": 650.0,
+      "anchored": true,
+      "fiber": "vertical",
+      "expanded": true,
+      "shell": true
+    },
+    {
+      "id": "wood_00000007_0006_f000",
+      "name": "Block_Frag_wood_00000007_0006_000",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16637146542472844,
+        1.2529783654518274
+      ],
+      "center": [
+        -0.30276036136457185,
+        -0.07970185248935327,
+        0.586201506379821
+      ],
+      "parent": "wood_00000007_0006"
+    },
+    {
+      "id": "wood_00000007_0006_f001",
+      "name": "Block_Frag_wood_00000007_0006_001",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15512874351744718,
+        1.3971362053632013
+      ],
+      "center": [
+        -0.300783186594836,
+        -0.09331235249536766,
+        2.0028156730177664
+      ],
+      "parent": "wood_00000007_0006"
+    },
+    {
+      "id": "wood_00000007_0006_f002",
+      "name": "Block_Frag_wood_00000007_0006_002",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.14434922137993347,
+        1.304674667760218
+      ],
+      "center": [
+        -0.301643652265191,
+        0.06549581000517131,
+        0.7830731793105569
+      ],
+      "parent": "wood_00000007_0006"
+    },
+    {
+      "id": "wood_00000007_0006_f003",
+      "name": "Block_Frag_wood_00000007_0006_003",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16531619153201454,
+        1.270448796060492
+      ],
+      "center": [
+        -0.31325789066083387,
+        0.06336609078714973,
+        2.042983128788636
+      ],
+      "parent": "wood_00000007_0006"
+    },
+    {
+      "id": "wood_00000007_0006_f004",
+      "name": "Block_Frag_wood_00000007_0006_004",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1601734621134653,
+        1.3999030568656219
+      ],
+      "center": [
+        -0.22504781248891353,
+        -0.09036278337289604,
+        0.716169647880195
+      ],
+      "parent": "wood_00000007_0006"
+    },
+    {
+      "id": "wood_00000007_0006_f005",
+      "name": "Block_Frag_wood_00000007_0006_005",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16772022846930315,
+        1.285392882498252
+      ],
+      "center": [
+        -0.2218344103782299,
+        -0.08530262974195296,
+        1.9460269337835856
+      ],
+      "parent": "wood_00000007_0006"
+    },
+    {
+      "id": "wood_00000007_0006_f006",
+      "name": "Block_Frag_wood_00000007_0006_006",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.14827628467676288,
+        1.2440531522762885
+      ],
+      "center": [
+        -0.23127388859989761,
+        0.0723902785655329,
+        0.8550413275634514
+      ],
+      "parent": "wood_00000007_0006"
+    },
+    {
+      "id": "wood_00000007_0006_f007",
+      "name": "Block_Frag_wood_00000007_0006_007",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15038599075728434,
+        1.2408622098215634
+      ],
+      "center": [
+        -0.22274080376702685,
+        0.08163569943922244,
+        2.04119855705648
+      ],
+      "parent": "wood_00000007_0006"
+    },
+    {
+      "id": "wood_00000007_0006_f008",
+      "name": "Block_Frag_wood_00000007_0006_008",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16294113613273203,
+        1.2900632786239903
+      ],
+      "center": [
+        -0.14641680009889926,
+        -0.09157009558230797,
+        0.6657980394758454
+      ],
+      "parent": "wood_00000007_0006"
+    },
+    {
+      "id": "wood_00000007_0006_f009",
+      "name": "Block_Frag_wood_00000007_0006_009",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15428124561069909,
+        1.4091219441544334
+      ],
+      "center": [
+        -0.1429484981965769,
+        -0.09451041147905517,
+        2.0671032708440964
+      ],
+      "parent": "wood_00000007_0006"
+    },
+    {
+      "id": "wood_00000007_0006_f010",
+      "name": "Block_Frag_wood_00000007_0006_010",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1664481264985106,
+        1.422587292788124
+      ],
+      "center": [
+        -0.14461017361673342,
+        0.07052678118826933,
+        0.770513728774071
+      ],
+      "parent": "wood_00000007_0006"
+    },
+    {
+      "id": "wood_00000007_0006_f011",
+      "name": "Block_Frag_wood_00000007_0006_011",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15920280629193387,
+        1.2831748428083585
+      ],
+      "center": [
+        -0.15145429451794779,
+        0.07829105268680044,
+        2.0458524139838623
+      ],
+      "parent": "wood_00000007_0006"
+    },
+    {
+      "id": "wood_00000007_0007",
+      "name": "Block_Damage_007",
+      "role": "structural_wall",
+      "structural": true,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        0.0411,
+        0.0,
+        1.4
+      ],
+      "size": [
+        0.2787,
+        0.32,
+        2.72
+      ],
+      "bevel": 0.02,
+      "strength": 0.78,
+      "density": 650.0,
+      "anchored": true,
+      "fiber": "vertical",
+      "expanded": true,
+      "shell": true
+    },
+    {
+      "id": "wood_00000007_0007_f000",
+      "name": "Block_Frag_wood_00000007_0007_000",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1621927233027623,
+        1.4212450891633863
+      ],
+      "center": [
+        -0.05850525690996526,
+        -0.09607708038652193,
+        0.7250619585453045
+      ],
+      "parent": "wood_00000007_0007"
+    },
+    {
+      "id": "wood_00000007_0007_f001",
+      "name": "Block_Frag_wood_00000007_0007_001",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1529897351134252,
+        1.3506150890192312
+      ],
+      "center": [
+        -0.04350029707392479,
+        -0.078256083333903,
+        2.0846558010139384
+      ],
+      "parent": "wood_00000007_0007"
+    },
+    {
+      "id": "wood_00000007_0007_f002",
+      "name": "Block_Frag_wood_00000007_0007_002",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.14963588477978998,
+        1.2511613240000414
+      ],
+      "center": [
+        -0.04217746848720979,
+        0.08836462936917963,
+        0.5802888436134809
+      ],
+      "parent": "wood_00000007_0007"
+    },
+    {
+      "id": "wood_00000007_0007_f003",
+      "name": "Block_Frag_wood_00000007_0007_003",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16286843982076574,
+        1.342852717601887
+      ],
+      "center": [
+        -0.05555954430714664,
+        0.08641475215041519,
+        2.2170691258680812
+      ],
+      "parent": "wood_00000007_0007"
+    },
+    {
+      "id": "wood_00000007_0007_f004",
+      "name": "Block_Frag_wood_00000007_0007_004",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1664058667171199,
+        1.2972053659646055
+      ],
+      "center": [
+        0.051249995652762795,
+        -0.09318106947101013,
+        0.8275318380244325
+      ],
+      "parent": "wood_00000007_0007"
+    },
+    {
+      "id": "wood_00000007_0007_f005",
+      "name": "Block_Frag_wood_00000007_0007_005",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15835284370353261,
+        1.3927477228832896
+      ],
+      "center": [
+        0.041839244115389286,
+        -0.0670382943877264,
+        1.9753257781221774
+      ],
+      "parent": "wood_00000007_0007"
+    },
+    {
+      "id": "wood_00000007_0007_f006",
+      "name": "Block_Frag_wood_00000007_0007_006",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16604488570153728,
+        1.3852857249121007
+      ],
+      "center": [
+        0.05092734457903215,
+        0.0929813588738749,
+        0.7270303936622176
+      ],
+      "parent": "wood_00000007_0007"
+    },
+    {
+      "id": "wood_00000007_0007_f007",
+      "name": "Block_Frag_wood_00000007_0007_007",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15214109759583225,
+        1.352466810159277
+      ],
+      "center": [
+        0.037306552626693044,
+        0.08521354460191981,
+        1.970087801825341
+      ],
+      "parent": "wood_00000007_0007"
+    },
+    {
+      "id": "wood_00000007_0007_f008",
+      "name": "Block_Frag_wood_00000007_0007_008",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1503841710949755,
+        1.3773060585629546
+      ],
+      "center": [
+        0.14258922562460255,
+        -0.08243015341372438,
+        0.7306158761251829
+      ],
+      "parent": "wood_00000007_0007"
+    },
+    {
+      "id": "wood_00000007_0007_f009",
+      "name": "Block_Frag_wood_00000007_0007_009",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16437386098321735,
+        1.4135272481318737
+      ],
+      "center": [
+        0.14077909775354513,
+        -0.09073463913386112,
+        2.110750821970777
+      ],
+      "parent": "wood_00000007_0007"
+    },
+    {
+      "id": "wood_00000007_0007_f010",
+      "name": "Block_Frag_wood_00000007_0007_010",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16251222003410923,
+        1.2276383648497107
+      ],
+      "center": [
+        0.13481084201895413,
+        0.06394254897408515,
+        0.7543471883017817
+      ],
+      "parent": "wood_00000007_0007"
+    },
+    {
+      "id": "wood_00000007_0007_f011",
+      "name": "Block_Frag_wood_00000007_0007_011",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1649486433957548,
+        1.3198223483747966
+      ],
+      "center": [
+        0.12764862514493622,
+        0.08368066533124965,
+        1.9637254474891703
+      ],
+      "parent": "wood_00000007_0007"
+    },
+    {
+      "id": "wood_00000007_0008",
+      "name": "Block_Damage_008",
+      "role": "structural_wall",
+      "structural": true,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        0.3084,
+        0.0,
+        1.4
+      ],
+      "size": [
+        0.2317,
+        0.32,
+        2.72
+      ],
+      "bevel": 0.02,
+      "strength": 0.78,
+      "density": 650.0,
+      "anchored": true,
+      "fiber": "vertical",
+      "expanded": true,
+      "shell": true
+    },
+    {
+      "id": "wood_00000007_0008_f000",
+      "name": "Block_Frag_wood_00000007_0008_000",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16270058518335787,
+        1.421360183981678
+      ],
+      "center": [
+        0.22476628401651735,
+        -0.09352130012480159,
+        0.7159582589791309
+      ],
+      "parent": "wood_00000007_0008"
+    },
+    {
+      "id": "wood_00000007_0008_f001",
+      "name": "Block_Frag_wood_00000007_0008_001",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15736253929554178,
+        1.4064771802829936
+      ],
+      "center": [
+        0.23174267962816836,
+        -0.09288329419893651,
+        2.085801898255589
+      ],
+      "parent": "wood_00000007_0008"
+    },
+    {
+      "id": "wood_00000007_0008_f002",
+      "name": "Block_Frag_wood_00000007_0008_002",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1627180466078163,
+        1.390568353824561
+      ],
+      "center": [
+        0.23313106382321072,
+        0.07107432455525632,
+        0.8322834415271265
+      ],
+      "parent": "wood_00000007_0008"
+    },
+    {
+      "id": "wood_00000007_0008_f003",
+      "name": "Block_Frag_wood_00000007_0008_003",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.14578012902877954,
+        1.290398863665275
+      ],
+      "center": [
+        0.23854333032419364,
+        0.08890659067919583,
+        2.0252790957367264
+      ],
+      "parent": "wood_00000007_0008"
+    },
+    {
+      "id": "wood_00000007_0008_f004",
+      "name": "Block_Frag_wood_00000007_0008_004",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1473154341146793,
+        1.40944261668281
+      ],
+      "center": [
+        0.31533083466272094,
+        -0.07796273085175644,
+        0.8206480172734031
+      ],
+      "parent": "wood_00000007_0008"
+    },
+    {
+      "id": "wood_00000007_0008_f005",
+      "name": "Block_Frag_wood_00000007_0008_005",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15704571387516447,
+        1.248743830388443
+      ],
+      "center": [
+        0.3113784525777274,
+        -0.07886754924067298,
+        2.1878065772976205
+      ],
+      "parent": "wood_00000007_0008"
+    },
+    {
+      "id": "wood_00000007_0008_f006",
+      "name": "Block_Frag_wood_00000007_0008_006",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15038325849156928,
+        1.3460520532894682
+      ],
+      "center": [
+        0.31629374439305236,
+        0.08254846791852494,
+        0.688927889489535
+      ],
+      "parent": "wood_00000007_0008"
+    },
+    {
+      "id": "wood_00000007_0008_f007",
+      "name": "Block_Frag_wood_00000007_0008_007",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.14646530621912024,
+        1.2986737015465928
+      ],
+      "center": [
+        0.3046769050314713,
+        0.07499621378515298,
+        2.0271946585927294
+      ],
+      "parent": "wood_00000007_0008"
+    },
+    {
+      "id": "wood_00000007_0008_f008",
+      "name": "Block_Frag_wood_00000007_0008_008",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15041492622049796,
+        1.2579195582922447
+      ],
+      "center": [
+        0.38557672376180147,
+        -0.06472307322708888,
+        0.712633333210331
+      ],
+      "parent": "wood_00000007_0008"
+    },
+    {
+      "id": "wood_00000007_0008_f009",
+      "name": "Block_Frag_wood_00000007_0008_009",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15621761763778394,
+        1.3775716863490708
+      ],
+      "center": [
+        0.3786277194477947,
+        -0.07578244621702551,
+        2.1393445092031347
+      ],
+      "parent": "wood_00000007_0008"
+    },
+    {
+      "id": "wood_00000007_0008_f010",
+      "name": "Block_Frag_wood_00000007_0008_010",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15835316815112685,
+        1.2922460757990937
+      ],
+      "center": [
+        0.3846716892513322,
+        0.06726717620478954,
+        0.6976008343339986
+      ],
+      "parent": "wood_00000007_0008"
+    },
+    {
+      "id": "wood_00000007_0008_f011",
+      "name": "Block_Frag_wood_00000007_0008_011",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.14848232951272994,
+        1.387566652000598
+      ],
+      "center": [
+        0.38432790874589307,
+        0.06315246064613227,
+        1.9539489036289637
+      ],
+      "parent": "wood_00000007_0008"
+    },
+    {
+      "id": "wood_00000007_0009",
+      "name": "Block_Damage_009",
+      "role": "structural_wall",
+      "structural": true,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        0.5719,
+        0.0,
+        1.4
+      ],
+      "size": [
+        0.2714,
+        0.32,
+        2.72
+      ],
+      "bevel": 0.02,
+      "strength": 0.78,
+      "density": 650.0,
+      "anchored": true,
+      "fiber": "vertical",
+      "expanded": true,
+      "shell": true
+    },
+    {
+      "id": "wood_00000007_0009_f000",
+      "name": "Block_Frag_wood_00000007_0009_000",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15485588631257127,
+        1.228806012768615
+      ],
+      "center": [
+        0.48734198484293734,
+        -0.07638297623970411,
+        0.8374771027223076
+      ],
+      "parent": "wood_00000007_0009"
+    },
+    {
+      "id": "wood_00000007_0009_f001",
+      "name": "Block_Frag_wood_00000007_0009_001",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16117625760271045,
+        1.2357144541934602
+      ],
+      "center": [
+        0.4837112749530697,
+        -0.08201051561663193,
+        2.10590628946281
+      ],
+      "parent": "wood_00000007_0009"
+    },
+    {
+      "id": "wood_00000007_0009_f002",
+      "name": "Block_Frag_wood_00000007_0009_002",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1516473754671443,
+        1.2546355943529155
+      ],
+      "center": [
+        0.4810253761513688,
+        0.0967709952799797,
+        0.7684321117628978
+      ],
+      "parent": "wood_00000007_0009"
+    },
+    {
+      "id": "wood_00000007_0009_f003",
+      "name": "Block_Frag_wood_00000007_0009_003",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16277014644434115,
+        1.3260156073712663
+      ],
+      "center": [
+        0.4716330478405372,
+        0.08112369945984829,
+        2.0725440418920753
+      ],
+      "parent": "wood_00000007_0009"
+    },
+    {
+      "id": "wood_00000007_0009_f004",
+      "name": "Block_Frag_wood_00000007_0009_004",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15546320965739974,
+        1.411549005583849
+      ],
+      "center": [
+        0.5720505709365399,
+        -0.06580741255268761,
+        0.5896416270223988
+      ],
+      "parent": "wood_00000007_0009"
+    },
+    {
+      "id": "wood_00000007_0009_f005",
+      "name": "Block_Frag_wood_00000007_0009_005",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.14845195488657653,
+        1.3290496904644054
+      ],
+      "center": [
+        0.5816206809750954,
+        -0.09016878803877007,
+        2.1173285856195934
+      ],
+      "parent": "wood_00000007_0009"
+    },
+    {
+      "id": "wood_00000007_0009_f006",
+      "name": "Block_Frag_wood_00000007_0009_006",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.14878111473738767,
+        1.2693123273504356
+      ],
+      "center": [
+        0.56677197663553,
+        0.06768835571925912,
+        0.6488056846737739
+      ],
+      "parent": "wood_00000007_0009"
+    },
+    {
+      "id": "wood_00000007_0009_f007",
+      "name": "Block_Frag_wood_00000007_0009_007",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1517321162006317,
+        1.3666073290217309
+      ],
+      "center": [
+        0.5813794663784577,
+        0.06395394411174127,
+        1.9617612250262217
+      ],
+      "parent": "wood_00000007_0009"
+    },
+    {
+      "id": "wood_00000007_0009_f008",
+      "name": "Block_Frag_wood_00000007_0009_008",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.14882131595894388,
+        1.3259930574830154
+      ],
+      "center": [
+        0.6594392166733329,
+        -0.06448494787464872,
+        0.8058210783544695
+      ],
+      "parent": "wood_00000007_0009"
+    },
+    {
+      "id": "wood_00000007_0009_f009",
+      "name": "Block_Frag_wood_00000007_0009_009",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15678226630970524,
+        1.3944754050729677
+      ],
+      "center": [
+        0.6715357985279545,
+        -0.08808797605835358,
+        2.123331078287339
+      ],
+      "parent": "wood_00000007_0009"
+    },
+    {
+      "id": "wood_00000007_0009_f010",
+      "name": "Block_Frag_wood_00000007_0009_010",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1664302013466255,
+        1.384232984327798
+      ],
+      "center": [
+        0.6606746132652762,
+        0.06262897174019136,
+        0.8462588844325416
+      ],
+      "parent": "wood_00000007_0009"
+    },
+    {
+      "id": "wood_00000007_0009_f011",
+      "name": "Block_Frag_wood_00000007_0009_011",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.14773110752155658,
+        1.3878090798927012
+      ],
+      "center": [
+        0.6678642538966515,
+        0.0895147504523239,
+        2.18669433237354
+      ],
+      "parent": "wood_00000007_0009"
+    },
+    {
+      "id": "wood_00000007_0010",
+      "name": "Block_Damage_010",
+      "role": "infill_wall",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        0.8371,
+        0.0,
+        1.4
+      ],
+      "size": [
+        0.235,
+        0.32,
+        2.72
+      ],
+      "bevel": 0.02,
+      "strength": 0.55,
+      "density": 650.0,
+      "anchored": true,
+      "fiber": "vertical",
+      "expanded": true,
+      "shell": true
+    },
+    {
+      "id": "wood_00000007_0010_f000",
+      "name": "Block_Frag_wood_00000007_0010_000",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1644640113330394,
+        1.349014615412703
+      ],
+      "center": [
+        0.7658678078864792,
+        -0.09404799036080669,
+        0.7812811110856874
+      ],
+      "parent": "wood_00000007_0010"
+    },
+    {
+      "id": "wood_00000007_0010_f001",
+      "name": "Block_Frag_wood_00000007_0010_001",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16658432032667686,
+        1.3858552499766015
+      ],
+      "center": [
+        0.7672876021591871,
+        -0.08640299368640737,
+        2.0996898496321323
+      ],
+      "parent": "wood_00000007_0010"
+    },
+    {
+      "id": "wood_00000007_0010_f002",
+      "name": "Block_Frag_wood_00000007_0010_002",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1490019033704114,
+        1.3427319718324882
+      ],
+      "center": [
+        0.7612000806313812,
+        0.08044339347222434,
+        0.846330083065117
+      ],
+      "parent": "wood_00000007_0010"
+    },
+    {
+      "id": "wood_00000007_0010_f003",
+      "name": "Block_Frag_wood_00000007_0010_003",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1452770122287046,
+        1.3020889649932306
+      ],
+      "center": [
+        0.7502458189777756,
+        0.08930712861852154,
+        2.074777604422157
+      ],
+      "parent": "wood_00000007_0010"
+    },
+    {
+      "id": "wood_00000007_0010_f004",
+      "name": "Block_Frag_wood_00000007_0010_004",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1517457665020019,
+        1.2924283160451229
+      ],
+      "center": [
+        0.8409063697420218,
+        -0.08564160101231003,
+        0.5704536330550531
+      ],
+      "parent": "wood_00000007_0010"
+    },
+    {
+      "id": "wood_00000007_0010_f005",
+      "name": "Block_Frag_wood_00000007_0010_005",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15937463550267336,
+        1.2496469923364046
+      ],
+      "center": [
+        0.8285575229148292,
+        -0.06963562442398172,
+        2.1569253337739505
+      ],
+      "parent": "wood_00000007_0010"
+    },
+    {
+      "id": "wood_00000007_0010_f006",
+      "name": "Block_Frag_wood_00000007_0010_006",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1593945842156694,
+        1.2726441693705082
+      ],
+      "center": [
+        0.8293475607771561,
+        0.06828931556866534,
+        0.6001156518272053
+      ],
+      "parent": "wood_00000007_0010"
+    },
+    {
+      "id": "wood_00000007_0010_f007",
+      "name": "Block_Frag_wood_00000007_0010_007",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.146836375498896,
+        1.245620742850905
+      ],
+      "center": [
+        0.8322439681032545,
+        0.07256630541414603,
+        2.2278757521662946
+      ],
+      "parent": "wood_00000007_0010"
+    },
+    {
+      "id": "wood_00000007_0010_f008",
+      "name": "Block_Frag_wood_00000007_0010_008",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1605314890565025,
+        1.3666156239993907
+      ],
+      "center": [
+        0.9097004478774444,
+        -0.07690141013036955,
+        0.7711982898542961
+      ],
+      "parent": "wood_00000007_0010"
+    },
+    {
+      "id": "wood_00000007_0010_f009",
+      "name": "Block_Frag_wood_00000007_0010_009",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16627236513294036,
+        1.3500184376940552
+      ],
+      "center": [
+        0.9111147090225227,
+        -0.06918492289021486,
+        2.1221317826831885
+      ],
+      "parent": "wood_00000007_0010"
+    },
+    {
+      "id": "wood_00000007_0010_f010",
+      "name": "Block_Frag_wood_00000007_0010_010",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.14548281033674845,
+        1.2625374538605798
+      ],
+      "center": [
+        0.9194832091655444,
+        0.08366858609596815,
+        0.7549455996121673
+      ],
+      "parent": "wood_00000007_0010"
+    },
+    {
+      "id": "wood_00000007_0010_f011",
+      "name": "Block_Frag_wood_00000007_0010_011",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16436193378915287,
+        1.2989472663205042
+      ],
+      "center": [
+        0.9216205115250866,
+        0.07638607273425553,
+        2.0072239310047126
+      ],
+      "parent": "wood_00000007_0010"
+    },
+    {
+      "id": "wood_00000007_0011",
+      "name": "Block_Damage_011",
+      "role": "structural_wall",
+      "structural": true,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        1.0851,
+        0.0,
+        1.4
+      ],
+      "size": [
+        0.2371,
+        0.32,
+        2.72
+      ],
+      "bevel": 0.02,
+      "strength": 0.78,
+      "density": 650.0,
+      "anchored": true,
+      "fiber": "vertical",
+      "expanded": true,
+      "shell": true
+    },
+    {
+      "id": "wood_00000007_0011_f000",
+      "name": "Block_Frag_wood_00000007_0011_000",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15183144072557092,
+        1.2490544048373924
+      ],
+      "center": [
+        1.008145533490065,
+        -0.0968028947937291,
+        0.8185747005742784
+      ],
+      "parent": "wood_00000007_0011"
+    },
+    {
+      "id": "wood_00000007_0011_f001",
+      "name": "Block_Frag_wood_00000007_0011_001",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15180198768026196,
+        1.3039449138496353
+      ],
+      "center": [
+        1.0144412344465212,
+        -0.06394095002094659,
+        2.03130195788834
+      ],
+      "parent": "wood_00000007_0011"
+    },
+    {
+      "id": "wood_00000007_0011_f002",
+      "name": "Block_Frag_wood_00000007_0011_002",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.15694828871200636,
+        1.257995466457167
+      ],
+      "center": [
+        1.0003394526894487,
+        0.08198691076600371,
+        0.750425689878212
+      ],
+      "parent": "wood_00000007_0011"
+    },
+    {
+      "id": "wood_00000007_0011_f003",
+      "name": "Block_Frag_wood_00000007_0011_003",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1525736643470109,
+        1.2315209214226044
+      ],
+      "center": [
+        1.009288343362505,
+        0.079623911143177,
+        2.219432642212979
+      ],
+      "parent": "wood_00000007_0011"
+    },
+    {
+      "id": "wood_00000007_0011_f004",
+      "name": "Block_Frag_wood_00000007_0011_004",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1492444880030458,
+        1.407223533837603
+      ],
+      "center": [
+        1.0840171602804503,
+        -0.08958702821685649,
+        0.8493363525140636
+      ],
+      "parent": "wood_00000007_0011"
+    },
+    {
+      "id": "wood_00000007_0011_f005",
+      "name": "Block_Frag_wood_00000007_0011_005",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1528827497494358,
+        1.2829898525393126
+      ],
+      "center": [
+        1.092242649306378,
+        -0.09077444384401293,
+        2.094849722378798
+      ],
+      "parent": "wood_00000007_0011"
+    },
+    {
+      "id": "wood_00000007_0011_f006",
+      "name": "Block_Frag_wood_00000007_0011_006",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.14468087383247757,
+        1.2949110208215517
+      ],
+      "center": [
+        1.0883104706462081,
+        0.07493320644084589,
+        0.8511407544008032
+      ],
+      "parent": "wood_00000007_0011"
+    },
+    {
+      "id": "wood_00000007_0011_f007",
+      "name": "Block_Frag_wood_00000007_0011_007",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1623325571450817,
+        1.3530855272477702
+      ],
+      "center": [
+        1.0898193369681002,
+        0.08892608299888824,
+        2.116572841474316
+      ],
+      "parent": "wood_00000007_0011"
+    },
+    {
+      "id": "wood_00000007_0011_f008",
+      "name": "Block_Frag_wood_00000007_0011_008",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.14875156353070482,
+        1.3047868569021237
+      ],
+      "center": [
+        1.1658181104870031,
+        -0.08672965123702334,
+        0.7412935043790448
+      ],
+      "parent": "wood_00000007_0011"
+    },
+    {
+      "id": "wood_00000007_0011_f009",
+      "name": "Block_Frag_wood_00000007_0011_009",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.1615284377994784,
+        1.381133581399615
+      ],
+      "center": [
+        1.162148880130808,
+        -0.06301956567954675,
+        1.9611235328948995
+      ],
+      "parent": "wood_00000007_0011"
+    },
+    {
+      "id": "wood_00000007_0011_f010",
+      "name": "Block_Frag_wood_00000007_0011_010",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.14987222744286283,
+        1.3747300699576197
+      ],
+      "center": [
+        1.16215765503478,
+        0.08085907135666197,
+        0.5744553220987787
+      ],
+      "parent": "wood_00000007_0011"
+    },
+    {
+      "id": "wood_00000007_0011_f011",
+      "name": "Block_Frag_wood_00000007_0011_011",
+      "role": "fragment",
+      "material": "Timber",
+      "structural": false,
+      "anchored": false,
+      "level": 4,
+      "strength": 0.55,
+      "density": 2200.0,
+      "size": [
+        0.18,
+        0.16490772165922493,
+        1.3893731123346333
+      ],
+      "center": [
+        1.1658357500462992,
+        0.06921839457745656,
+        1.949603595423995
+      ],
+      "parent": "wood_00000007_0011"
+    },
+    {
+      "id": "wood_00000007_0012",
+      "name": "Block_Damage_012",
+      "role": "structural_wall",
+      "structural": true,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        1.3509,
+        0.0,
+        1.4
+      ],
+      "size": [
+        0.2705,
+        0.32,
+        2.72
+      ],
+      "bevel": 0.02,
+      "strength": 0.78,
+      "density": 650.0,
+      "anchored": true,
+      "fiber": "vertical"
+    },
+    {
+      "id": "wood_00000007_0013",
+      "name": "Block_Damage_013",
+      "role": "structural_wall",
+      "structural": true,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        1.6535,
+        0.0,
+        1.4
+      ],
+      "size": [
+        0.3107,
+        0.32,
+        2.72
+      ],
+      "bevel": 0.02,
+      "strength": 0.78,
+      "density": 650.0,
+      "anchored": true,
+      "fiber": "vertical"
+    },
+    {
+      "id": "wood_00000007_0014",
+      "name": "Block_Damage_014",
+      "role": "infill_wall",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        1.9074,
+        0.0,
+        1.4
+      ],
+      "size": [
+        0.1732,
+        0.32,
+        2.72
+      ],
+      "bevel": 0.02,
+      "strength": 0.55,
+      "density": 650.0,
+      "anchored": true,
+      "fiber": "vertical"
+    },
+    {
+      "id": "wood_00000007_0015",
+      "name": "Block_Damage_015",
+      "role": "foundation",
+      "structural": true,
+      "material": "Bark",
+      "level": 2,
+      "center": [
+        0.0,
+        0.0,
+        0.06
+      ],
+      "size": [
+        3.96,
+        0.36,
+        0.12
+      ],
+      "bevel": 0.015,
+      "strength": 1.1,
+      "density": 700.0,
+      "anchored": true,
+      "fiber": "horizontal"
+    },
+    {
+      "id": "wood_00000007_0016",
+      "name": "Block_Damage_016",
+      "role": "beam_primary",
+      "structural": true,
+      "material": "Bark",
+      "level": 2,
+      "center": [
+        0.0,
+        0.0,
+        2.7199999999999998
+      ],
+      "size": [
+        3.96,
+        0.36,
+        0.12
+      ],
+      "bevel": 0.015,
+      "strength": 0.95,
+      "density": 700.0,
+      "anchored": false,
+      "fiber": "horizontal"
+    }
+  ],
+  "bonds": [
+    {
+      "a": "wood_00000007_0000",
+      "b": "wood_00000007_0001",
+      "kind": "timber",
+      "strength": 0.5459999999999999,
+      "area": 0.0389
+    },
+    {
+      "a": "wood_00000007_0000",
+      "b": "wood_00000007_0015",
+      "kind": "timber",
+      "strength": 0.5459999999999999,
+      "area": 0.0417
+    },
+    {
+      "a": "wood_00000007_0000",
+      "b": "wood_00000007_0016",
+      "kind": "timber",
+      "strength": 0.5459999999999999,
+      "area": 0.0417
+    },
+    {
+      "a": "wood_00000007_0001",
+      "b": "wood_00000007_0002",
+      "kind": "timber",
+      "strength": 0.385,
+      "area": 0.0389
+    },
+    {
+      "a": "wood_00000007_0001",
+      "b": "wood_00000007_0015",
+      "kind": "timber",
+      "strength": 0.5459999999999999,
+      "area": 0.0389
+    },
+    {
+      "a": "wood_00000007_0001",
+      "b": "wood_00000007_0016",
+      "kind": "timber",
+      "strength": 0.5459999999999999,
+      "area": 0.0389
+    },
+    {
+      "a": "wood_00000007_0002",
+      "b": "wood_00000007_0003",
+      "kind": "timber",
+      "strength": 0.385,
+      "area": 0.0376
+    },
+    {
+      "a": "wood_00000007_0002",
+      "b": "wood_00000007_0015",
+      "kind": "timber",
+      "strength": 0.385,
+      "area": 0.0469
+    },
+    {
+      "a": "wood_00000007_0002",
+      "b": "wood_00000007_0016",
+      "kind": "timber",
+      "strength": 0.385,
+      "area": 0.0469
+    },
+    {
+      "a": "wood_00000007_0003",
+      "b": "wood_00000007_0004",
+      "kind": "timber",
+      "strength": 0.5459999999999999,
+      "area": 0.0376
+    },
+    {
+      "a": "wood_00000007_0003",
+      "b": "wood_00000007_0015",
+      "kind": "timber",
+      "strength": 0.5459999999999999,
+      "area": 0.0376
+    },
+    {
+      "a": "wood_00000007_0003",
+      "b": "wood_00000007_0016",
+      "kind": "timber",
+      "strength": 0.5459999999999999,
+      "area": 0.0376
+    },
+    {
+      "a": "wood_00000007_0004",
+      "b": "wood_00000007_0005",
+      "kind": "timber",
+      "strength": 0.5459999999999999,
+      "area": 0.0423
+    },
+    {
+      "a": "wood_00000007_0004",
+      "b": "wood_00000007_0015",
+      "kind": "timber",
+      "strength": 0.5459999999999999,
+      "area": 0.0451
+    },
+    {
+      "a": "wood_00000007_0004",
+      "b": "wood_00000007_0016",
+      "kind": "timber",
+      "strength": 0.5459999999999999,
+      "area": 0.0451
+    },
+    {
+      "a": "wood_00000007_0005",
+      "b": "wood_00000007_0006",
+      "kind": "timber",
+      "strength": 0.385,
+      "area": 0.0374
+    },
+    {
+      "a": "wood_00000007_0005",
+      "b": "wood_00000007_0015",
+      "kind": "timber",
+      "strength": 0.5459999999999999,
+      "area": 0.0423
+    },
+    {
+      "a": "wood_00000007_0005",
+      "b": "wood_00000007_0016",
+      "kind": "timber",
+      "strength": 0.5459999999999999,
+      "area": 0.0423
+    },
+    {
+      "a": "wood_00000007_0006",
+      "b": "wood_00000007_0007",
+      "kind": "timber",
+      "strength": 0.385,
+      "area": 0.0374
+    },
+    {
+      "a": "wood_00000007_0006",
+      "b": "wood_00000007_0015",
+      "kind": "timber",
+      "strength": 0.385,
+      "area": 0.0374
+    },
+    {
+      "a": "wood_00000007_0006",
+      "b": "wood_00000007_0016",
+      "kind": "timber",
+      "strength": 0.385,
+      "area": 0.0374
+    },
+    {
+      "a": "wood_00000007_0007",
+      "b": "wood_00000007_0008",
+      "kind": "timber",
+      "strength": 0.5459999999999999,
+      "area": 0.0371
+    },
+    {
+      "a": "wood_00000007_0007",
+      "b": "wood_00000007_0015",
+      "kind": "timber",
+      "strength": 0.5459999999999999,
+      "area": 0.0446
+    },
+    {
+      "a": "wood_00000007_0007",
+      "b": "wood_00000007_0016",
+      "kind": "timber",
+      "strength": 0.5459999999999999,
+      "area": 0.0446
+    },
+    {
+      "a": "wood_00000007_0008",
+      "b": "wood_00000007_0009",
+      "kind": "timber",
+      "strength": 0.5459999999999999,
+      "area": 0.0371
+    },
+    {
+      "a": "wood_00000007_0008",
+      "b": "wood_00000007_0015",
+      "kind": "timber",
+      "strength": 0.5459999999999999,
+      "area": 0.0371
+    },
+    {
+      "a": "wood_00000007_0008",
+      "b": "wood_00000007_0016",
+      "kind": "timber",
+      "strength": 0.5459999999999999,
+      "area": 0.0371
+    },
+    {
+      "a": "wood_00000007_0009",
+      "b": "wood_00000007_0010",
+      "kind": "timber",
+      "strength": 0.385,
+      "area": 0.0376
+    },
+    {
+      "a": "wood_00000007_0009",
+      "b": "wood_00000007_0015",
+      "kind": "timber",
+      "strength": 0.5459999999999999,
+      "area": 0.0434
+    },
+    {
+      "a": "wood_00000007_0009",
+      "b": "wood_00000007_0016",
+      "kind": "timber",
+      "strength": 0.5459999999999999,
+      "area": 0.0434
+    },
+    {
+      "a": "wood_00000007_0010",
+      "b": "wood_00000007_0011",
+      "kind": "timber",
+      "strength": 0.385,
+      "area": 0.0376
+    },
+    {
+      "a": "wood_00000007_0010",
+      "b": "wood_00000007_0015",
+      "kind": "timber",
+      "strength": 0.385,
+      "area": 0.0376
+    },
+    {
+      "a": "wood_00000007_0010",
+      "b": "wood_00000007_0016",
+      "kind": "timber",
+      "strength": 0.385,
+      "area": 0.0376
+    },
+    {
+      "a": "wood_00000007_0011",
+      "b": "wood_00000007_0012",
+      "kind": "timber",
+      "strength": 0.5459999999999999,
+      "area": 0.0379
+    },
+    {
+      "a": "wood_00000007_0011",
+      "b": "wood_00000007_0015",
+      "kind": "timber",
+      "strength": 0.5459999999999999,
+      "area": 0.0379
+    },
+    {
+      "a": "wood_00000007_0011",
+      "b": "wood_00000007_0016",
+      "kind": "timber",
+      "strength": 0.5459999999999999,
+      "area": 0.0379
+    },
+    {
+      "a": "wood_00000007_0012",
+      "b": "wood_00000007_0013",
+      "kind": "timber",
+      "strength": 0.5459999999999999,
+      "area": 0.0433
+    },
+    {
+      "a": "wood_00000007_0012",
+      "b": "wood_00000007_0015",
+      "kind": "timber",
+      "strength": 0.5459999999999999,
+      "area": 0.0433
+    },
+    {
+      "a": "wood_00000007_0012",
+      "b": "wood_00000007_0016",
+      "kind": "timber",
+      "strength": 0.5459999999999999,
+      "area": 0.0433
+    },
+    {
+      "a": "wood_00000007_0013",
+      "b": "wood_00000007_0014",
+      "kind": "timber",
+      "strength": 0.385,
+      "area": 0.0277
+    },
+    {
+      "a": "wood_00000007_0013",
+      "b": "wood_00000007_0015",
+      "kind": "timber",
+      "strength": 0.5459999999999999,
+      "area": 0.0497
+    },
+    {
+      "a": "wood_00000007_0013",
+      "b": "wood_00000007_0016",
+      "kind": "timber",
+      "strength": 0.5459999999999999,
+      "area": 0.0497
+    },
+    {
+      "a": "wood_00000007_0014",
+      "b": "wood_00000007_0015",
+      "kind": "timber",
+      "strength": 0.385,
+      "area": 0.0277
+    },
+    {
+      "a": "wood_00000007_0014",
+      "b": "wood_00000007_0016",
+      "kind": "timber",
+      "strength": 0.385,
+      "area": 0.0277
+    },
+    {
+      "a": "wood_00000007_0000",
+      "b": "wood_00000007_0000_f000",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0000",
+      "b": "wood_00000007_0000_f001",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0000",
+      "b": "wood_00000007_0000_f002",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0000",
+      "b": "wood_00000007_0000_f003",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0000",
+      "b": "wood_00000007_0000_f004",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0000",
+      "b": "wood_00000007_0000_f005",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0000",
+      "b": "wood_00000007_0000_f006",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0000",
+      "b": "wood_00000007_0000_f007",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0000",
+      "b": "wood_00000007_0000_f008",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0000",
+      "b": "wood_00000007_0000_f009",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0000",
+      "b": "wood_00000007_0000_f010",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0000",
+      "b": "wood_00000007_0000_f011",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0001",
+      "b": "wood_00000007_0001_f000",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0001",
+      "b": "wood_00000007_0001_f001",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0001",
+      "b": "wood_00000007_0001_f002",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0001",
+      "b": "wood_00000007_0001_f003",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0001",
+      "b": "wood_00000007_0001_f004",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0001",
+      "b": "wood_00000007_0001_f005",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0001",
+      "b": "wood_00000007_0001_f006",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0001",
+      "b": "wood_00000007_0001_f007",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0001",
+      "b": "wood_00000007_0001_f008",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0001",
+      "b": "wood_00000007_0001_f009",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0001",
+      "b": "wood_00000007_0001_f010",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0001",
+      "b": "wood_00000007_0001_f011",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0002",
+      "b": "wood_00000007_0002_f000",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0002",
+      "b": "wood_00000007_0002_f001",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0002",
+      "b": "wood_00000007_0002_f002",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0002",
+      "b": "wood_00000007_0002_f003",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0002",
+      "b": "wood_00000007_0002_f004",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0002",
+      "b": "wood_00000007_0002_f005",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0002",
+      "b": "wood_00000007_0002_f006",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0002",
+      "b": "wood_00000007_0002_f007",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0002",
+      "b": "wood_00000007_0002_f008",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0002",
+      "b": "wood_00000007_0002_f009",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0002",
+      "b": "wood_00000007_0002_f010",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0002",
+      "b": "wood_00000007_0002_f011",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0003",
+      "b": "wood_00000007_0003_f000",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0003",
+      "b": "wood_00000007_0003_f001",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0003",
+      "b": "wood_00000007_0003_f002",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0003",
+      "b": "wood_00000007_0003_f003",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0003",
+      "b": "wood_00000007_0003_f004",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0003",
+      "b": "wood_00000007_0003_f005",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0003",
+      "b": "wood_00000007_0003_f006",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0003",
+      "b": "wood_00000007_0003_f007",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0003",
+      "b": "wood_00000007_0003_f008",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0003",
+      "b": "wood_00000007_0003_f009",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0003",
+      "b": "wood_00000007_0003_f010",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0003",
+      "b": "wood_00000007_0003_f011",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0004",
+      "b": "wood_00000007_0004_f000",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0004",
+      "b": "wood_00000007_0004_f001",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0004",
+      "b": "wood_00000007_0004_f002",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0004",
+      "b": "wood_00000007_0004_f003",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0004",
+      "b": "wood_00000007_0004_f004",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0004",
+      "b": "wood_00000007_0004_f005",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0004",
+      "b": "wood_00000007_0004_f006",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0004",
+      "b": "wood_00000007_0004_f007",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0004",
+      "b": "wood_00000007_0004_f008",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0004",
+      "b": "wood_00000007_0004_f009",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0004",
+      "b": "wood_00000007_0004_f010",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0004",
+      "b": "wood_00000007_0004_f011",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0005",
+      "b": "wood_00000007_0005_f000",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0005",
+      "b": "wood_00000007_0005_f001",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0005",
+      "b": "wood_00000007_0005_f002",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0005",
+      "b": "wood_00000007_0005_f003",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0005",
+      "b": "wood_00000007_0005_f004",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0005",
+      "b": "wood_00000007_0005_f005",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0005",
+      "b": "wood_00000007_0005_f006",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0005",
+      "b": "wood_00000007_0005_f007",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0005",
+      "b": "wood_00000007_0005_f008",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0005",
+      "b": "wood_00000007_0005_f009",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0005",
+      "b": "wood_00000007_0005_f010",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0005",
+      "b": "wood_00000007_0005_f011",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0006",
+      "b": "wood_00000007_0006_f000",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0006",
+      "b": "wood_00000007_0006_f001",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0006",
+      "b": "wood_00000007_0006_f002",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0006",
+      "b": "wood_00000007_0006_f003",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0006",
+      "b": "wood_00000007_0006_f004",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0006",
+      "b": "wood_00000007_0006_f005",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0006",
+      "b": "wood_00000007_0006_f006",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0006",
+      "b": "wood_00000007_0006_f007",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0006",
+      "b": "wood_00000007_0006_f008",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0006",
+      "b": "wood_00000007_0006_f009",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0006",
+      "b": "wood_00000007_0006_f010",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0006",
+      "b": "wood_00000007_0006_f011",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0007",
+      "b": "wood_00000007_0007_f000",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0007",
+      "b": "wood_00000007_0007_f001",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0007",
+      "b": "wood_00000007_0007_f002",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0007",
+      "b": "wood_00000007_0007_f003",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0007",
+      "b": "wood_00000007_0007_f004",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0007",
+      "b": "wood_00000007_0007_f005",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0007",
+      "b": "wood_00000007_0007_f006",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0007",
+      "b": "wood_00000007_0007_f007",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0007",
+      "b": "wood_00000007_0007_f008",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0007",
+      "b": "wood_00000007_0007_f009",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0007",
+      "b": "wood_00000007_0007_f010",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0007",
+      "b": "wood_00000007_0007_f011",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0008",
+      "b": "wood_00000007_0008_f000",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0008",
+      "b": "wood_00000007_0008_f001",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0008",
+      "b": "wood_00000007_0008_f002",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0008",
+      "b": "wood_00000007_0008_f003",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0008",
+      "b": "wood_00000007_0008_f004",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0008",
+      "b": "wood_00000007_0008_f005",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0008",
+      "b": "wood_00000007_0008_f006",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0008",
+      "b": "wood_00000007_0008_f007",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0008",
+      "b": "wood_00000007_0008_f008",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0008",
+      "b": "wood_00000007_0008_f009",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0008",
+      "b": "wood_00000007_0008_f010",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0008",
+      "b": "wood_00000007_0008_f011",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0009",
+      "b": "wood_00000007_0009_f000",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0009",
+      "b": "wood_00000007_0009_f001",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0009",
+      "b": "wood_00000007_0009_f002",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0009",
+      "b": "wood_00000007_0009_f003",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0009",
+      "b": "wood_00000007_0009_f004",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0009",
+      "b": "wood_00000007_0009_f005",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0009",
+      "b": "wood_00000007_0009_f006",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0009",
+      "b": "wood_00000007_0009_f007",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0009",
+      "b": "wood_00000007_0009_f008",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0009",
+      "b": "wood_00000007_0009_f009",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0009",
+      "b": "wood_00000007_0009_f010",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0009",
+      "b": "wood_00000007_0009_f011",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0010",
+      "b": "wood_00000007_0010_f000",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0010",
+      "b": "wood_00000007_0010_f001",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0010",
+      "b": "wood_00000007_0010_f002",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0010",
+      "b": "wood_00000007_0010_f003",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0010",
+      "b": "wood_00000007_0010_f004",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0010",
+      "b": "wood_00000007_0010_f005",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0010",
+      "b": "wood_00000007_0010_f006",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0010",
+      "b": "wood_00000007_0010_f007",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0010",
+      "b": "wood_00000007_0010_f008",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0010",
+      "b": "wood_00000007_0010_f009",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0010",
+      "b": "wood_00000007_0010_f010",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0010",
+      "b": "wood_00000007_0010_f011",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0011",
+      "b": "wood_00000007_0011_f000",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0011",
+      "b": "wood_00000007_0011_f001",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0011",
+      "b": "wood_00000007_0011_f002",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0011",
+      "b": "wood_00000007_0011_f003",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0011",
+      "b": "wood_00000007_0011_f004",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0011",
+      "b": "wood_00000007_0011_f005",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0011",
+      "b": "wood_00000007_0011_f006",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0011",
+      "b": "wood_00000007_0011_f007",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0011",
+      "b": "wood_00000007_0011_f008",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0011",
+      "b": "wood_00000007_0011_f009",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0011",
+      "b": "wood_00000007_0011_f010",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    },
+    {
+      "a": "wood_00000007_0011",
+      "b": "wood_00000007_0011_f011",
+      "kind": "hierarchy",
+      "strength": 0.55,
+      "area": 0.05
+    }
+  ],
+  "anchors": [
+    "wood_00000007_0000",
+    "wood_00000007_0001",
+    "wood_00000007_0002",
+    "wood_00000007_0003",
+    "wood_00000007_0004",
+    "wood_00000007_0005",
+    "wood_00000007_0006",
+    "wood_00000007_0007",
+    "wood_00000007_0008",
+    "wood_00000007_0009",
+    "wood_00000007_0010",
+    "wood_00000007_0011",
+    "wood_00000007_0012",
+    "wood_00000007_0013",
+    "wood_00000007_0014",
+    "wood_00000007_0015"
+  ],
+  "materials": [
+    "Timber",
+    "Bark",
+    "BrokenInterior"
+  ],
+  "hierarchy_bake": {
+    "schema": "destruction.hierarchy.v1",
+    "expanded_parents": [
+      "wood_00000007_0000",
+      "wood_00000007_0001",
+      "wood_00000007_0002",
+      "wood_00000007_0003",
+      "wood_00000007_0004",
+      "wood_00000007_0005",
+      "wood_00000007_0006",
+      "wood_00000007_0007",
+      "wood_00000007_0008",
+      "wood_00000007_0009",
+      "wood_00000007_0010",
+      "wood_00000007_0011"
+    ],
+    "roles": [
+      "infill_wall",
+      "structural_wall"
+    ],
+    "seed": 0
+  }
+}

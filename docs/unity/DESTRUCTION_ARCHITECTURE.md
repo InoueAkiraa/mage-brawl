@@ -30,6 +30,7 @@
 ## Schema
 
 Manifest `destruction.manifest.v1` (JSON next to FBX): seed, generator version, chunks[], bonds[], anchors[], materials[].
+Parsed via `DestructionJson` (rewrites `center`/`size` `[x,y,z]` arrays for JsonUtility) → `DestructibleManifest.TryParse` / runtime plans.
 
 ## Implementation status
 

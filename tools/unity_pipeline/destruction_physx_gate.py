@@ -25,6 +25,24 @@ def license_ready() -> bool:
     return subprocess.run([sys.executable, str(LICENSE), "status"]).returncode == 0
 
 
+def try_install_from_env() -> bool:
+    """If UNITY_LICENSE / artifact .ulf appeared, install before declaring blocked."""
+    import os
+
+    if license_ready():
+        return True
+    env = os.environ.get("UNITY_LICENSE", "").strip()
+    candidates = [
+        Path("/opt/cursor/artifacts/Unity_lic.ulf"),
+        Path.home() / ".local/share/unity3d/Unity/Unity_lic.ulf",
+    ]
+    if env or any(c.is_file() for c in candidates):
+        print("PHYSX_GATE: attempting install-lic from UNITY_LICENSE / artifacts")
+        code = subprocess.run([sys.executable, str(LICENSE), "install-lic"]).returncode
+        return code == 0 and license_ready()
+    return False
+
+
 def parse_nunit(xml_path: Path) -> dict:
     if not xml_path.is_file():
         return {"present": False, "passed": 0, "failed": 0, "total": 0, "cases": []}
@@ -58,7 +76,7 @@ def main() -> None:
     p.add_argument("--skip-playmode", action="store_true")
     a = p.parse_args()
 
-    if not license_ready():
+    if not try_install_from_env():
         blocked = {
             "schema": 1,
             "method": "Unity Test Framework EditMode+PlayMode after Personal license",

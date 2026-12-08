@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "schema": "destruction.manifest.v1",
+  "generator": "pillar+hierarchy",
+  "generator_version": 1,
+  "params": {
+    "type": "pillar",
+    "seed": 11,
+    "height": 4.2,
+    "radius": 0.38,
+    "drums": 7,
+    "profile": "citadel"
+  },
+  "input_hash": "db314d8723beb283",
+  "chunks": [
+    {
+      "id": "pillar_0000000b_0000",
+      "name": "Block_Damage_000",
+      "role": "foundation",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        0.0,
+        0.0,
+        0.3
+      ],
+      "size": [
+        0.8715,
+        0.8715,
+        0.58
+      ],
+      "bevel": 0.04,
+      "strength": 1.4,
+      "density": 2200.0,
+      "anchored": true
+    },
+    {
+      "id": "pillar_0000000b_0001",
+      "name": "Block_Damage_001",
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelRecess",
+      "level": 2,
+      "center": [
+        0.0,
+        0.0,
+        0.9
+      ],
+      "size": [
+        0.7627,
+        0.7627,
+        0.58
+      ],
+      "bevel": 0.04,
+      "strength": 1.05,
+      "density": 2200.0,
+      "anchored": false
+    },
+    {
+      "id": "pillar_0000000b_0002",
+      "name": "Block_Damage_002",
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        0.0,
+        0.0,
+        1.5
+      ],
+      "size": [
+        0.7793,
+        0.7793,
+        0.58
+      ],
+      "bevel": 0.04,
+      "strength": 1.05,
+      "density": 2200.0,
+      "anchored": false
+    },
+    {
+      "id": "pillar_0000000b_0003",
+      "name": "Block_Damage_003",
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelRecess",
+      "level": 2,
+      "center": [
+        0.0,
+        0.0,
+        2.1
+      ],
+      "size": [
+        0.7584,
+        0.7584,
+        0.58
+      ],
+      "bevel": 0.04,
+      "strength": 1.05,
+      "density": 2200.0,
+      "anchored": false
+    },
+    {
+      "id": "pillar_0000000b_0004",
+      "name": "Block_Damage_004",
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        0.0,
+        0.0,
+        2.7
+      ],
+      "size": [
+        0.7604,
+        0.7604,
+        0.58
+      ],
+      "bevel": 0.04,
+      "strength": 1.05,
+      "density": 2200.0,
+      "anchored": false
+    },
+    {
+      "id": "pillar_0000000b_0005",
+      "name": "Block_Damage_005",
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelRecess",
+      "level": 2,
+      "center": [
+        0.0,
+        0.0,
+        3.3
+      ],
+      "size": [
+        0.764,
+        0.764,
+        0.58
+      ],
+      "bevel": 0.04,
+      "strength": 1.05,
+      "density": 2200.0,
+      "anchored": false
+    },
+    {
+      "id": "pillar_0000000b_0006",
+      "name": "Block_Damage_006",
+      "role": "capital",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        0.0,
+        0.0,
+        3.9
+      ],
+      "size": [
+        0.8053,
+        0.8053,
+        0.58
+      ],
+      "bevel": 0.04,
+      "strength": 0.85,
+      "density": 2200.0,
+      "anchored": false
+    }
+  ],
+  "bonds": [
+    {
+      "a": "pillar_0000000b_0000",
+      "b": "pillar_0000000b_0001",
+      "kind": "vertical",
+      "strength": 0.9974999999999999,
+      "area": 0.1454
+    },
+    {
+      "a": "pillar_0000000b_0001",
+      "b": "pillar_0000000b_0002",
+      "kind": "vertical",
+      "strength": 0.9974999999999999,
+      "area": 0.1454
+    },
+    {
+      "a": "pillar_0000000b_0002",
+      "b": "pillar_0000000b_0003",
+      "kind": "vertical",
+      "strength": 0.9974999999999999,
+      "area": 0.1438
+    },
+    {
+      "a": "pillar_0000000b_0003",
+      "b": "pillar_0000000b_0004",
+      "kind": "vertical",
+      "strength": 0.9974999999999999,
+      "area": 0.1438
+    },
+    {
+      "a": "pillar_0000000b_0004",
+      "b": "pillar_0000000b_0005",
+      "kind": "vertical",
+      "strength": 0.9974999999999999,
+      "area": 0.1446
+    },
+    {
+      "a": "pillar_0000000b_0005",
+      "b": "pillar_0000000b_0006",
+      "kind": "vertical",
+      "strength": 0.8075,
+      "area": 0.1459
+    }
+  ],
+  "anchors": [
+    "pillar_0000000b_0000"
+  ],
+  "materials": [
+    "CitadelAshlar",
+    "CitadelRecess",
+    "BrokenInterior"
+  ],
+  "hierarchy_bake": {
+    "schema": "destruction.hierarchy.v1",
+    "expanded_parents": [],
+    "roles": [
+      "infill_wall",
+      "structural_wall"
+    ],
+    "seed": 0
+  }
+}

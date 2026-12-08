@@ -22,6 +22,7 @@ Pedidos de muro, torre, casa, ponte, ruína, portão, parede cortina, conversão
 4. Validar: `simulate_destruction.py`, `test_acceptance_am.py`, `stress_destruction.py`, `goal_audit_report.py`
 5. Cobertura de arenas (headless): `python3 tools/asset_factory/structure_coverage_report.py`
 6. Unity: Building Studio / `DestructiblePrefabBuilder` / Lab; magias só via `DestructionImpact`
+   - Sem ProjectBuilder: `sync_damage_kits_to_resources.py` + `sync_factory_buildings_to_resources.py` → `FactoryRuntimeSpawn`
 7. Online: `ColyseusSession.JoinAsync` → `OnlineDestructionBootstrap.NotifyJoined`; late join recebe `destruction_sync` (replay de impactos) — sem mudar schema `StructureState`
 8. Evidência visual headless A/C/D/E: `python3 tools/asset_factory/batch_destruction_demos.py`
 9. Lab Unity: menu **Create / Refresh Laboratory Scene** (ver `unity/Assets/BrawlArcano/Sandbox/README.md`)

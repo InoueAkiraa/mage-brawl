@@ -23,6 +23,7 @@ blender --background --factory-startup --python tools/asset_factory/generate_ass
 Tipos atuais: `stone_wall`, `wood_wall`, `pillar`, `wizard_tower`, `bridge`, `glass_panel`, `medieval_house`, `curtain_wall`, `ruins`, `gate`, `stairs`, `door`, `window`, `foundation`, `beam`, `roof`, `floor`. Mesma seed + params + `generator_version` ⇒ mesmo `input_hash` e geometria.
 
 Lab: tecla **T** roda `DestructionLaboratory.RunAcceptanceSuite` (A/B/C/G/L best-effort sobre props nomeadas).  
+Sem prefabs do Editor, o lab usa `FactoryRuntimeSpawn` + `Resources/Destruction/Factory` (sync: `python3 tools/unity_pipeline/sync_factory_buildings_to_resources.py`).  
 Auditoria de cobertura: tecla **Y** (`StructureDestructionAudit`) imprime quantas `StructureView` elegíveis estão efetivamente destrutíveis.
 
 Matriz A–M: `docs/unity/DESTRUCTION_ACCEPTANCE.md`.

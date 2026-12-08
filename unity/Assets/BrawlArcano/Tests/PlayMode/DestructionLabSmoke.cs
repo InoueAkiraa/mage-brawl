@@ -256,6 +256,27 @@ public sealed class DestructionLabSmoke {
         yield return null;
     }
 
+    [UnityTest] public IEnumerator TestI_ProceduralBlocksUseStableDamageIds(){
+        var building=GridWall(out var root,4,3);
+        int named=0;
+        foreach(Transform t in root.transform){
+            if(t.name.StartsWith("Block_Damage_"))named++;
+        }
+        Assert.That(named,Is.EqualTo(12),"factory/lab chunks must keep Block_Damage_* ids for net sync");
+        Assert.That(building.AliveChunkCount,Is.EqualTo(12));
+        Object.Destroy(root);
+        yield return null;
+    }
+
+    [UnityTest] public IEnumerator TestJ_IdenticalLayoutsReproduceChunkCounts(){
+        var a=GridWall(out var ra,5,3);
+        var b=GridWall(out var rb,5,3);
+        Assert.That(a.AliveChunkCount,Is.EqualTo(b.AliveChunkCount));
+        Assert.That(ra.transform.childCount,Is.EqualTo(rb.transform.childCount));
+        Object.Destroy(ra);Object.Destroy(rb);
+        yield return null;
+    }
+
     [UnityTest] public IEnumerator TestK_ClusterSecondaryFractureComponentAttaches(){
         var building=GridWall(out var root,5,3);
         // Hit hard enough to release a multi-chunk unsupported cluster
