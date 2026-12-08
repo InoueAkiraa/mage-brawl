@@ -168,7 +168,7 @@ Skill dedicada: `.agents/skills/destructible-asset-factory/SKILL.md`.
 6. Magias novas: só emitir `DestructionImpact` / helpers (`TryTelekinesisRip`, `ApplyIceBrittle`, `ApplyFireWeaken`, `ApplyWaterSoak`, `ApplyThunderShock`, `ApplyDirectionalCut`).
 7. Online: `ColyseusSession.JoinAsync` chama `OnlineDestructionBootstrap.NotifyJoined` automaticamente (struct_hit → buracos locais).
 8. Cobertura de arenas (headless): `docs/unity/destruction_structure_coverage.json` lista todas as estruturas elegíveis (não-`fixed`) esperadas como destrutíveis.
-9. Arenas sem Block_* autorados: `RuntimeMeshChunker` gera cantaria runtime (envelope de colisão da StructureView intacto).
+9. Arenas sem Block_* autorados: `RuntimeMeshChunker` gera cantaria runtime; após bind, colliders de chunk abrem buracos (envelope StructureView desativado). Servidor: `brokenChunks` + `sweepStructureSolid`.
 
 ## Dependências
 

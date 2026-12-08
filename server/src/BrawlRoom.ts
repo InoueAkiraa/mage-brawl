@@ -9,8 +9,13 @@ import {
   type ArenaDef, type SpellDef, type StructureDef, type TrapDef,
 } from "./data.js";
 import { floorAt, floorOffset, nearestFloor, type FloorHit } from "./floors.js";
-import { contains, pushOut, surfaceDistance, sweepStructure } from "./structures.js";
-import { predictBrokenChunkIds } from "./destructionChunks.js";
+import { pushOut, surfaceDistance } from "./structures.js";
+import {
+  predictBrokenChunkIds,
+  containsSolid,
+  pushOutSolid,
+  sweepStructureSolid,
+} from "./destructionChunks.js";
 
 const TICK_MS = 1000 / 30;
 const GRAVITY = 25;
@@ -91,6 +96,8 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
   private arena: ArenaDef = ARENAS.get(DEFAULT_ARENA)!;
   private structDefs = new Map<string, StructureDef>();
   private brokenAt = new Map<string, number>();
+  /** Authoritative playable holes: structure id → broken Block_Damage_* names. */
+  private brokenChunks = new Map<string, Set<string>>();
   private traps: TrapRun[] = [];
   /** Opaque late-join ferry: recent structure destruction impacts (no StructureState schema change). */
   private destructionEvents: Array<Record<string, unknown>> = [];
@@ -590,7 +597,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       let stop=1.001, obstacle:StructureDef|undefined;
       for(const sd of this.liveCover()){
         if(sd.id===meta.ignore)continue;
-        const t=sweepStructure(sd,ox,oy,oz,proj.x,proj.y,proj.z,def.radius*0.5);
+        const t=this.sweepCoverSolid(sd,ox,oy,oz,proj.x,proj.y,proj.z,def.radius*0.5);
         if(t!==null && t<stop){stop=t;obstacle=sd;}
       }
       const victims:{id:string,p:PlayerT,t:number}[]=[];
@@ -752,11 +759,11 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     for(const s of this.liveCover()){
       if(s.id===ignore) {
         // An explosion on the front face of a wall must not hit through it.
-        const mid=(t:number)=>contains(s,ax+(bx-ax)*t,ay+(by-ay)*t,az+(bz-az)*t,0);
+        const mid=(t:number)=>this.containsCoverSolid(s,ax+(bx-ax)*t,ay+(by-ay)*t,az+(bz-az)*t,0);
         if(mid(0.15)&&mid(0.35))return true;
         continue;
       }
-      const t=sweepStructure(s,ax,ay,az,bx,by,bz,0);
+      const t=this.sweepCoverSolid(s,ax,ay,az,bx,by,bz,0);
       if(t!==null && t>0.001 && t<0.98)return true;
     }
     return false;
@@ -907,6 +914,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     const intensity = Math.round(amount * 10) / 10;
     const radius = Math.max(0.35, Math.min(1.8, amount * 0.035 + 0.35));
     const brokenChunkIds = predictBrokenChunkIds(sd, ox, oy, oz, radius, intensity);
+    this.rememberBrokenChunks(id, brokenChunkIds);
     const destruction = {
       ox, oy, oz, dx, dz,
       intensity,
@@ -923,6 +931,38 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     this.brokenAt.set(id, this.time);
     this.broadcast("struct_break", { id, kind: cause, x: ox, y: oy, z: oz, dx, dz, ...destruction });
     if (sd.kind === "crystal") this.crystalBurst(sd, by);
+  }
+
+  private rememberBrokenChunks(id: string, ids: string[]) {
+    if (!ids?.length) return;
+    let set = this.brokenChunks.get(id);
+    if (!set) {
+      set = new Set();
+      this.brokenChunks.set(id, set);
+    }
+    for (const name of ids) set.add(name);
+  }
+
+  private brokenFor(sd: StructureDef): ReadonlySet<string> | null {
+    if (sd.kind === "icewall" || this.state.walls.has(sd.id)) return null;
+    return this.brokenChunks.get(sd.id) ?? null;
+  }
+
+  private sweepCoverSolid(
+    sd: StructureDef,
+    ax: number, ay: number, az: number,
+    bx: number, by: number, bz: number,
+    pad: number,
+  ) {
+    return sweepStructureSolid(sd, ax, ay, az, bx, by, bz, pad, this.brokenFor(sd));
+  }
+
+  private pushCoverSolid(sd: StructureDef, x: number, z: number, pad: number) {
+    return pushOutSolid(sd, x, z, pad, this.brokenFor(sd));
+  }
+
+  private containsCoverSolid(sd: StructureDef, x: number, y: number, z: number, pad: number) {
+    return containsSolid(sd, x, y, z, pad, this.brokenFor(sd));
   }
 
   private recordDestructionEvent(evt: Record<string, unknown>) {
@@ -972,6 +1012,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       if (!all && sd && [...this.state.players.values()].some((p) => p.alive && pushOut(sd, p.x, p.z, 0.8))) return;
       st.hp = st.maxHp;
       this.brokenAt.delete(id);
+      this.brokenChunks.delete(id);
     });
   }
 
@@ -1216,7 +1257,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     }
     for (const sd of this.arena.structures) {
       if (!this.structureAlive(sd.id)) continue;
-      const out = pushOut(sd, p.x, p.z, 1.5);
+      const out = this.pushCoverSolid(sd, p.x, p.z, 1.5);
       if (!out) continue;
       const dx = out.x - p.x, dz = out.z - p.z, d = Math.hypot(dx, dz);
       if (d > 0.01) { wx += (dx / d) * 1.5; wz += (dz / d) * 1.5; }
@@ -1250,7 +1291,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     }
     for (const sd of this.liveCover()) {
       if (p.y >= (sd.y??0)+sd.h || p.y+1.8<(sd.y??0)) continue;
-      const out = pushOut(sd, p.x, p.z, 0.5);
+      const out = this.pushCoverSolid(sd, p.x, p.z, 0.5);
       if (out) { p.x = out.x; p.z = out.z; }
     }
 

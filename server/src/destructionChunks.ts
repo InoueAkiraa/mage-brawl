@@ -5,6 +5,7 @@
  * envelope when spawning proxy chunks so brokenChunkIds line up.
  */
 import type { StructureDef } from "./data.js";
+import { contains, pushOut, sweepStructure } from "./structures.js";
 
 export type ChunkCell = {
   name: string;
@@ -98,6 +99,11 @@ function gridCounts(sizeX: number, sizeY: number, sizeZ: number, kind: string, m
 
 /** Same nested loop order as Unity RuntimeMeshChunker.SpawnGrid (y,z,x). */
 export function layoutChunks(sd: StructureDef, maxChunks = 64): ChunkCell[] {
+  return layoutChunksWithSize(sd, maxChunks).map(({ name, x, y, z, strength }) => ({ name, x, y, z, strength }));
+}
+
+/** Half-extents of each grid cell (tiles the destructible envelope without gaps). */
+export function layoutChunksWithSize(sd: StructureDef, maxChunks = 64): Array<ChunkCell & { hx: number; hy: number; hz: number }> {
   const env = destructibleEnvelope(sd);
   const { nx, ny, nz } = gridCounts(env.sizeX, env.sizeY, env.sizeZ, sd.kind || "", maxChunks);
   const stepX = env.sizeX / nx;
@@ -106,7 +112,7 @@ export function layoutChunks(sd: StructureDef, maxChunks = 64): ChunkCell[] {
   const wallLike = env.sizeX > env.sizeZ * 1.8 || env.sizeZ > env.sizeX * 1.8;
   const runningBond = wallLike && nx >= 3;
   const seed = hashId(sd.id);
-  const cells: ChunkCell[] = [];
+  const cells: Array<ChunkCell & { hx: number; hy: number; hz: number }> = [];
   let id = 0;
   for (let y = 0; y < ny; y++) {
     const xOff = runningBond && y % 2 === 1 ? stepX * 0.5 : 0;
@@ -120,10 +126,8 @@ export function layoutChunks(sd: StructureDef, maxChunks = 64): ChunkCell[] {
         const strength = y === 0 ? 1.35 : 1.0 + ((seed + id) % 7) * 0.02;
         cells.push({
           name: `Block_Damage_${String(id).padStart(3, "0")}`,
-          x: cx,
-          y: cy,
-          z: cz,
-          strength,
+          x: cx, y: cy, z: cz, strength,
+          hx: stepX * 0.5, hy: stepY * 0.5, hz: stepZ * 0.5,
         });
         id++;
       }
@@ -131,6 +135,83 @@ export function layoutChunks(sd: StructureDef, maxChunks = 64): ChunkCell[] {
   }
   return cells;
 }
+
+/** True when (x,y,z) still hits intact masonry (broken Block_* = playable holes). */
+export function intactSolidAt(
+  sd: StructureDef,
+  x: number,
+  y: number,
+  z: number,
+  pad: number,
+  broken?: ReadonlySet<string> | null,
+): boolean {
+  if (!contains(sd, x, y, z, pad)) return false;
+  if (!broken || broken.size === 0) return true;
+  const cells = layoutChunksWithSize(sd);
+  let inAnyCell = false;
+  for (const c of cells) {
+    const inside =
+      Math.abs(x - c.x) <= c.hx + pad &&
+      Math.abs(y - c.y) <= c.hy + pad &&
+      Math.abs(z - c.z) <= c.hz + pad;
+    if (!inside) continue;
+    inAnyCell = true;
+    if (!broken.has(c.name)) return true;
+  }
+  // Outside the chunk grid but still in the StructureDef envelope (bond gaps / canopy) stays solid.
+  if (!inAnyCell) return true;
+  return false;
+}
+
+/** Envelope contains, but open through broken chunk holes. */
+export function containsSolid(
+  sd: StructureDef,
+  x: number,
+  y: number,
+  z: number,
+  pad: number,
+  broken?: ReadonlySet<string> | null,
+): boolean {
+  return intactSolidAt(sd, x, y, z, pad, broken);
+}
+
+/** Push out of intact masonry only; standing in a hole returns null (clear). */
+export function pushOutSolid(
+  sd: StructureDef,
+  x: number,
+  z: number,
+  pad: number,
+  broken?: ReadonlySet<string> | null,
+  y = (sd.y ?? 0) + Math.min(1.0, sd.h * 0.45),
+): { x: number; z: number } | null {
+  if (!broken || broken.size === 0) return pushOut(sd, x, z, pad);
+  if (!intactSolidAt(sd, x, y, z, pad, broken)) return null;
+  return pushOut(sd, x, z, pad);
+}
+
+/** Segment sweep that ignores broken chunk volumes (projectiles pass through holes). */
+export function sweepStructureSolid(
+  sd: StructureDef,
+  ax: number, ay: number, az: number,
+  bx: number, by: number, bz: number,
+  pad: number,
+  broken?: ReadonlySet<string> | null,
+): number | null {
+  if (!broken || broken.size === 0) return sweepStructure(sd, ax, ay, az, bx, by, bz, pad);
+  const bound = sd.shape === "cyl" ? (sd.r ?? 1) : Math.hypot(sd.w ?? 1, sd.d ?? 1) * 0.5;
+  const horizontal = Math.hypot(bx - ax, bz - az);
+  if (Math.hypot(ax - sd.x, az - sd.z) > bound + horizontal + pad) return null;
+  const n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay, bz - az) / 0.12));
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    const x = ax + (bx - ax) * t;
+    const y = ay + (by - ay) * t;
+    const z = az + (bz - az) * t;
+    if (intactSolidAt(sd, x, y, z, pad, broken)) return t;
+  }
+  return null;
+}
+
 
 /** Predict which Block_* names break for a structure impact (mirrors Sim.apply_impact falloff). */
 export function predictBrokenChunkIds(

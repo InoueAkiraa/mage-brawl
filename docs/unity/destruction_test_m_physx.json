@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "method": "Unity Test Framework EditMode+PlayMode after Personal license",
+  "license": "missing",
+  "overall_ok": false,
+  "blocker": "Unity Editor license entitlement unavailable",
+  "alf": "/opt/cursor/artifacts/Unity_v6000.3.30f1.alf",
+  "manual_portal": "https://license.unity3d.com/manual",
+  "apply": "python3 tools/unity_pipeline/unity_personal_license.py apply --ulf /caminho.ulf"
+}

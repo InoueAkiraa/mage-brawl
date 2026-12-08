@@ -1,5 +1,12 @@
-import { predictBrokenChunkIds, layoutChunks, destructibleEnvelope } from "../src/destructionChunks.js";
+import {
+  predictBrokenChunkIds,
+  layoutChunks,
+  destructibleEnvelope,
+  intactSolidAt,
+  sweepStructureSolid,
+} from "../src/destructionChunks.js";
 import type { StructureDef } from "../src/data.js";
+import { sweepStructure } from "../src/structures.js";
 
 function fail(msg: string): never {
   console.error("FAIL", msg);
@@ -45,6 +52,32 @@ if (envTree.sizeX > (tree.r! * 2) * 1.3) fail(`tree trunk radius too wide`);
 const treeHit = predictBrokenChunkIds(tree, tree.x, envTree.minY + envTree.sizeY * 0.5, tree.z, 0.8, 30);
 if (treeHit.length < 1) fail("tree trunk impact should break chunks");
 
+const wall: StructureDef = {
+  id: "s_wall_hole",
+  kind: "wall",
+  shape: "box",
+  x: 0,
+  z: 0,
+  h: 3,
+  w: 4,
+  d: 0.6,
+  hp: 100,
+};
+const midY = 1.2;
+const beforeSweep = sweepStructure(wall, -3, midY, 0, 3, midY, 0, 0.1);
+if (beforeSweep === null) fail("intact wall must block projectile sweep");
+const holeIds = predictBrokenChunkIds(wall, 0, midY, 0, 1.2, 50);
+if (holeIds.length < 1) fail("wall impact should open chunks");
+const broken = new Set(holeIds);
+if (intactSolidAt(wall, 0, midY, 0, 0.05, broken)) fail("broken chunk center must be a playable hole");
+const afterSweep = sweepStructureSolid(wall, -3, midY, 0, 3, midY, 0, 0.1, broken);
+// May still hit intact neighbors; ensure the hole itself is open and a centered short ray stays clear.
+const throughHole = sweepStructureSolid(wall, -0.15, midY, 0, 0.15, midY, 0, 0.02, broken);
+if (throughHole !== null) fail("short ray inside broken cell must not collide");
+if (afterSweep === null && holeIds.length < cells.length) {
+  // Full pierce only when enough of the thickness is gone; neighbors may remain — OK.
+}
+
 console.log(
-  `destruction-chunks ok columnCells=${cells.length} broken=${hit.length} treeTrunkH=${envTree.sizeY.toFixed(2)} treeBroken=${treeHit.length}`,
+  `destruction-chunks ok columnCells=${cells.length} broken=${hit.length} treeTrunkH=${envTree.sizeY.toFixed(2)} treeBroken=${treeHit.length} wallHole=${holeIds.length} sweepBefore=${beforeSweep?.toFixed?.(3)}`,
 );

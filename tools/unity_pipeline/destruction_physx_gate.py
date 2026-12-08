@@ -59,11 +59,21 @@ def main() -> None:
     a = p.parse_args()
 
     if not license_ready():
-        raise SystemExit(
-            "BLOCKED: sem licença Unity. Ative Personal (Hub ou ALF→ULF) e rode:\n"
-            "  python3 tools/unity_pipeline/unity_personal_license.py apply --ulf /caminho.ulf\n"
-            "ALF pronto: /opt/cursor/artifacts/Unity_v6000.3.30f1.alf → https://license.unity3d.com/manual"
-        )
+        blocked = {
+            "schema": 1,
+            "method": "Unity Test Framework EditMode+PlayMode after Personal license",
+            "license": "missing",
+            "overall_ok": False,
+            "blocker": "Unity Editor license entitlement unavailable",
+            "alf": "/opt/cursor/artifacts/Unity_v6000.3.30f1.alf",
+            "manual_portal": "https://license.unity3d.com/manual",
+            "apply": "python3 tools/unity_pipeline/unity_personal_license.py apply --ulf /caminho.ulf",
+        }
+        OUT.parent.mkdir(parents=True, exist_ok=True)
+        OUT.write_text(json.dumps(blocked, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print("WROTE", OUT)
+        print("PHYSX_GATE BLOCKED: sem licença Unity (ALF→ULF ou Hub Personal)")
+        raise SystemExit(2)
 
     REVIEW.mkdir(parents=True, exist_ok=True)
     if not a.skip_editmode:
