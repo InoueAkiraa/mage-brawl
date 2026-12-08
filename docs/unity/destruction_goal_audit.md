@@ -1,6 +1,6 @@
 # Destruction Goal Audit (Headless Evidence)
 
-- Generated at (UTC): `2026-12-08T23:30:37.001880+00:00`
+- Generated at (UTC): `2026-12-08T23:39:02.962877+00:00`
 - Overall headless OK: **True**
 
 ## Tests
@@ -65,6 +65,12 @@
 - `✅` `docs.blender_bullet_collapse_e`
 - `✅` `docs.blender_bullet_collapse_d`
 - `✅` `docs.blender_bullet_collapse_bridge_f`
+- `✅` `docs.blender_bullet_still_e_before`
+- `✅` `docs.blender_bullet_still_e_after`
+- `✅` `docs.blender_bullet_still_f_before`
+- `✅` `docs.blender_bullet_still_f_after`
+- `✅` `docs.blender_bullet_still_d_before`
+- `✅` `docs.blender_bullet_still_d_after`
 - `✅` `docs.damage_kits_resources`
 - `✅` `docs.factory_buildings_resources`
 - `✅` `docs.factory_runtime_spawn`

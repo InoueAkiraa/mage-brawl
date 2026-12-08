@@ -1,14 +1,16 @@
 using System.Collections;
 using System.Collections.Generic;
+using BrawlArcano.World;
 using UnityEngine;
 
 namespace BrawlArcano.Destruction {
     /// <summary>
     /// Applies online struct_hit/struct_break/destruction_sync payloads. Call HandleMessage from the session host
-    /// (avoids Runtime↔Networking asmdef cycles).
+    /// (avoids Runtime↔Networking asmdef cycles). Also spawns/despawns temporary ice cover from wall_placed/wall_break.
     /// </summary>
     public sealed class DestructionNetBridge : MonoBehaviour {
         DestructionStateLog log;
+        readonly Dictionary<string,StructureView> onlineIce=new Dictionary<string,StructureView>();
 
         void Awake(){
             log=GetComponent<DestructionStateLog>()??gameObject.AddComponent<DestructionStateLog>();
@@ -20,8 +22,88 @@ namespace BrawlArcano.Destruction {
                 ApplySync(payload);
                 return;
             }
+            if(type=="wall_placed"){
+                EnsureOnlineIceWall(payload);
+                return;
+            }
+            if(type=="wall_break"){
+                // Apply final ashlar holes if present, then despawn the temporary cover.
+                ApplyOne(payload);
+                DespawnOnlineIceWall(payload);
+                return;
+            }
             if(type!="struct_hit"&&type!="struct_break")return;
+            // Only temporary ice cover uses wall ids (w*); never spawn/despawn permanent arena structures here.
+            if(IsTempWallId(ReadS(payload,"id"))){
+                if(type=="struct_hit")EnsureOnlineIceWall(payload); // late packet if wall_placed was missed
+                ApplyOne(payload);
+                if(type=="struct_break")DespawnOnlineIceWall(payload);
+                return;
+            }
             ApplyOne(payload);
+        }
+
+        static bool IsTempWallId(string id)=>!string.IsNullOrEmpty(id)&&id.StartsWith("w");
+
+        void EnsureOnlineIceWall(IReadOnlyDictionary<string,object> payload){
+            string id=ReadS(payload,"id");
+            if(string.IsNullOrEmpty(id))return;
+            if(onlineIce.TryGetValue(id,out var existing)&&existing)return;
+            if(FindStructure(id))return; // already present (local caster / prior spawn)
+            var art=ResolveArt();
+            var arena=Object.FindFirstObjectByType<ArenaRuntime>();
+            if(!art||!arena)return;
+            float x=ReadF(payload,"x"),y=ReadF(payload,"y"),z=ReadF(payload,"z");
+            float ry=ReadF(payload,"ry"),w=ReadF(payload,"w",3.2f),d=ReadF(payload,"d",.55f),h=ReadF(payload,"h",2.4f);
+            float hp=ReadF(payload,"hp",80f);
+            // Minimal wall_placed / struct_hit may omit size — keep a playable default envelope.
+            if(w<.1f)w=3.2f;if(d<.05f)d=.55f;if(h<.1f)h=2.4f;
+            var spec=new StructureSpec{
+                id=id,kind="icewall",shape="box",
+                x=x,y=y,z=z,ry=ry,w=w,d=d,h=h,hp=hp
+            };
+            var view=ArenaFactory.CreateStructure(spec,art,arena.transform,true);
+            view.Initialize();
+            arena.Cover.Add(view);
+            onlineIce[id]=view;
+        }
+
+        void DespawnOnlineIceWall(IReadOnlyDictionary<string,object> payload){
+            string id=ReadS(payload,"id");
+            if(!IsTempWallId(id))return;
+            StructureView view=null;
+            if(onlineIce.TryGetValue(id,out var tracked))view=tracked;
+            if(!view){
+                view=FindStructure(id);
+                if(view&&!view.temporary)view=null;
+            }
+            onlineIce.Remove(id);
+            if(!view)return;
+            var arena=Object.FindFirstObjectByType<ArenaRuntime>();
+            arena?.Cover.Remove(view);
+            if(view.collision)view.collision.enabled=false;
+            Object.Destroy(view.gameObject);
+        }
+
+        static StructureView FindStructure(string id){
+            foreach(var st in Object.FindObjectsByType<StructureView>(FindObjectsSortMode.None))
+                if(st&&st.spec!=null&&st.spec.id==id)return st;
+            return null;
+        }
+
+        static ArtCatalog ResolveArt(){
+            var session=Object.FindFirstObjectByType<BrawlArcano.Gameplay.TrainingSession>();
+            if(session&&session.art)return session.art;
+            return Resources.Load<ArtCatalog>("ArtCatalog");
+        }
+
+        static float ReadF(IReadOnlyDictionary<string,object> p,string key,float fallback=0f){
+            if(!p.TryGetValue(key,out var v)||v==null)return fallback;
+            try{return System.Convert.ToSingle(v);}catch{return fallback;}
+        }
+        static string ReadS(IReadOnlyDictionary<string,object> p,string key){
+            if(!p.TryGetValue(key,out var v)||v==null)return "";
+            return v.ToString();
         }
 
         void ApplySync(IReadOnlyDictionary<string,object> payload){

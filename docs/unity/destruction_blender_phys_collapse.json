@@ -37,5 +37,6 @@
   "tip_deg_approx": 1.35,
   "lever_m": 0.1158,
   "note": "Blender Bullet evidence \u2014 Unity PhysX PlayMode still required for destruction_physx_gate.py",
-  "blender": "4.3.2"
+  "blender": "4.3.2",
+  "renders": null
 }

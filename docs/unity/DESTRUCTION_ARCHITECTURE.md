@@ -39,7 +39,7 @@ Online: client prefers `Resources/Destruction/DamageKits/damage_{kind}` FBX (`Bl
 | Phase | Status | Evidence |
 |---|---|---|
 | 1 Foundation | Done | `tools/asset_factory/*`, `citadel_profile.json`, Generated Buildings FBX+manifest |
-| 2 Localized destruction | Done (code+visual) | `ApplyImpact` + sim A/B/C/E; Blender demos; PlayMode PhysX pending. Arena 100% eligible. Net+server: `brokenChunks` open `sweep`/`pushOut` holes; client envelope→chunks. Trees trunk-only. Lab scene versioned. **Headless ≠ PhysX.** |
+| 2 Localized destruction | Done (code+visual) | `ApplyImpact` + sim A/B/C/E; Blender demos + Bullet stills; PlayMode PhysX pending. Arena 100% eligible. Net+server: `brokenChunks` open `sweep`/`pushOut` holes (incl. temporary `icewall`); client envelope→chunks + `wall_placed` spawn. Trees trunk-only. Lab scene versioned. **Headless ≠ PhysX.** |
 | 3 Structural graph | Done (code+visual) | Graph + clusters + tip torque; Blender demos; kinematic proxy + **Blender Bullet** `simulate_blender_phys_collapse.py` (real RB drop) — PhysX PlayMode still required |
 | 4 Factory generators | Done | walls, pillar, tower, bridge, house, curtain, ruins, gate, stairs, door, window, foundation, glass |
 | 5 OpenFracture / advanced | Partial | OpenFracture **6d0ddff** wind cut slices largest readable chunk in slab + detaches neighbors; telekinesis/ice; CoACD deferred |

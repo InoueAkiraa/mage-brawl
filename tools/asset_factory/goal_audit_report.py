@@ -127,10 +127,27 @@ def gather() -> dict:
         ),
         "rigid_collapse_proxy": file_exists(ROOT / "docs/unity/destruction_rigid_collapse.json"),
         "rigid_collapse_bridge_f": file_exists(ROOT / "docs/unity/destruction_rigid_collapse_bridge_f.json"),
-        "blender_bullet_collapse_e": file_exists(ROOT / "docs/unity/destruction_blender_phys_collapse.json"),
-        "blender_bullet_collapse_d": file_exists(ROOT / "docs/unity/destruction_blender_phys_collapse_d.json"),
+        "blender_bullet_collapse_e": file_exists(ROOT / "docs/unity/destruction_blender_phys_collapse.json")
+        or file_exists(ROOT / "docs/unity/destruction_blender_phys_collapse_E.json"),
+        "blender_bullet_collapse_d": file_exists(ROOT / "docs/unity/destruction_blender_phys_collapse_d.json")
+        or file_exists(ROOT / "docs/unity/destruction_blender_phys_collapse_D.json"),
         "blender_bullet_collapse_bridge_f": file_exists(
             ROOT / "docs/unity/destruction_blender_phys_collapse_bridge_f.json"
+        )
+        or file_exists(ROOT / "docs/unity/destruction_blender_phys_collapse_F.json"),
+        "blender_bullet_still_e_before": file_exists(
+            ROOT / "docs/unity/media/wizard_tower_99_E_before.png"
+        ),
+        "blender_bullet_still_e_after": file_exists(
+            ROOT / "docs/unity/media/wizard_tower_99_E_after.png"
+        ),
+        "blender_bullet_still_f_before": file_exists(ROOT / "docs/unity/media/bridge_21_F_before.png"),
+        "blender_bullet_still_f_after": file_exists(ROOT / "docs/unity/media/bridge_21_F_after.png"),
+        "blender_bullet_still_d_before": file_exists(
+            ROOT / "docs/unity/media/wizard_tower_99_D_before.png"
+        ),
+        "blender_bullet_still_d_after": file_exists(
+            ROOT / "docs/unity/media/wizard_tower_99_D_after.png"
         ),
         "damage_kits_resources": file_exists(
             ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/DamageKits/damage_column.fbx"

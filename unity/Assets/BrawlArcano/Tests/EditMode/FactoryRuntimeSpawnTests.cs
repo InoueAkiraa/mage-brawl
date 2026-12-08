@@ -87,6 +87,14 @@ public sealed class FactoryRuntimeSpawnTests {
         Assert.That(RuntimeMeshChunker.DamageKitResourcePath("nope"),Is.Null);
     }
 
+    [Test] public void IceKindsMapToIcepillarPlanAndTint(){
+        Assert.That(RuntimeMeshChunker.IsIceKind("icewall"),Is.True);
+        Assert.That(RuntimeMeshChunker.IsIceKind("icepillar"),Is.True);
+        Assert.That(RuntimeMeshChunker.IsIceKind("wall"),Is.False);
+        Assert.That(RuntimeMeshChunker.PlanKeyFor("icewall"),Is.EqualTo("icepillar"));
+        Assert.That(RuntimeMeshChunker.PlanKeyFor("ice"),Is.EqualTo("icepillar"));
+    }
+
     [Test] public void AdoptDamageKitBlocksFitsStageNamedAshlarIntoEnvelope(){
         var visual=new GameObject("Visual");
         var kit=new GameObject("damage_wall_tmp");

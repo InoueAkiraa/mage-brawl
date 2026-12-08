@@ -624,7 +624,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       if(obstacle){
         const hx=ox+(proj.x-ox)*stop,hy=oy+(proj.y-oy)*stop,hz=oz+(proj.z-oz)*stop;
         const len=Math.hypot(proj.vx,proj.vz)||1;
-        if(this.state.walls.has(obstacle.id))this.damageWall(obstacle.id,def.structure??0,def.id);
+        if(this.state.walls.has(obstacle.id))this.damageWall(obstacle.id,def.structure??0,def.id,hx,hy,hz,proj.vx/len,proj.vz/len);
         else this.damageStructure(obstacle.id,def.structure??0,def.id,proj.owner,hx,hy,hz,proj.vx/len,proj.vz/len);
         this.explode(pid,proj,def,hx,hy,hz,"",obstacle.id);
         toRemove.push(pid);return;
@@ -784,26 +784,71 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       if(surfaceDistance(other,x,z)<spec.width*0.5+0.35 && Math.abs((other.y??0)-floor.y)<spec.height)return false;
     }
     for(const [,o] of this.state.players)if(o.alive && Math.abs(o.y-floor.y)<2.9 && pushOut(box,o.x,o.z,0.7))return false;
-    for(const [wid,w] of this.state.walls)if(w.owner===id)this.state.walls.delete(wid);
+    for(const [wid,w] of this.state.walls)if(w.owner===id){
+      this.state.walls.delete(wid);
+      this.brokenChunks.delete(wid);
+    }
+    const wid=`w${this.nextId++}`;
     const w=new IceWall();w.owner=id;w.x=x;w.y=floor.y;w.z=z;w.ry=ry;w.w=spec.width;w.d=spec.depth;w.h=spec.height;w.hp=spec.hp;w.maxHp=spec.hp;w.ttl=spec.time;
-    this.state.walls.set(`w${this.nextId++}`,w);
+    this.state.walls.set(wid,w);
     this.broadcast("impact",{kind:def.id,x,y:floor.y+0.1,z,r:spec.width*0.5});
+    this.broadcast("wall_placed",{id:wid,x,y:floor.y,z,ry,w:spec.width,d:spec.depth,h:spec.height,hp:spec.hp,owner:id});
     return true;
   }
-  private damageWall(id:string,amount:number,kind:string){
+  private damageWall(
+    id:string,amount:number,kind:string,
+    ox?:number,oy?:number,oz?:number,dx=0,dz=0,
+  ){
     const w=this.state.walls.get(id);if(!w || amount<=0)return;
     const e=SPELLS.get(kind)?.element;
-    w.hp-=amount*(e==="fire"?1.8:e==="rock"?1.35:e==="ice"?0.35:1);
-    if(w.hp<=0){this.state.walls.delete(id);this.broadcast("wall_break",{x:w.x,y:w.y,z:w.z,ry:w.ry});}
+    const applied=amount*(e==="fire"?1.8:e==="rock"?1.35:e==="ice"?0.35:1);
+    w.hp-=applied;
+    // Same localized hole contract as permanent structures (ice ashlar / kit icepillar).
+    const sd:StructureDef={
+      id,kind:"icewall",shape:"box",
+      x:w.x,y:w.y,z:w.z,ry:w.ry,w:w.w,d:w.d,h:w.h,hp:w.hp,
+    };
+    const hx=ox??w.x;
+    const hy=oy??(w.y+w.h*.45);
+    const hz=oz??w.z;
+    const intensity=Math.round(applied*10)/10;
+    const radius=Math.max(0.35,Math.min(1.8,applied*0.035+0.35));
+    const hit=predictBrokenChunks(sd,hx,hy,hz,radius,intensity);
+    this.rememberBrokenChunks(id,hit.ids);
+    const destruction={
+      ox:hx,oy:hy,oz:hz,dx,dz,
+      intensity,
+      radius,
+      impulse:Math.max(1.5,Math.min(14,applied*0.22)),
+      element:e??kind,
+      brokenChunkIds:hit.ids,
+      brokenCenters:hit.centers,
+    };
+    this.recordDestructionEvent({id,kind:e??kind,...destruction});
+    if(w.hp<=0){
+      this.state.walls.delete(id);
+      this.brokenChunks.delete(id);
+      this.broadcast("wall_break",{id,x:w.x,y:w.y,z:w.z,ry:w.ry,...destruction});
+      // Clients that already bound DestructibleBuilding on the temporary wall apply ashlar holes then despawn.
+      this.broadcast("struct_break",{id,kind:e??kind,x:w.x,y:w.y,z:w.z,...destruction});
+      return;
+    }
+    this.broadcast("struct_hit",{id,amount:Math.round(applied),kind:e??kind,...destruction});
   }
   private damageWallsInRadius(x:number,y:number,z:number,r:number,damage:number,kind:string,ignore=""){
     for(const sd of this.liveCover()){
       if(sd.id===ignore || sd.kind!=="icewall" || Math.abs(y-(sd.y??0))>sd.h+r)continue;
-      const d=surfaceDistance(sd,x,z);if(d<r)this.damageWall(sd.id,damage*(1-d/r*0.5),kind);
+      const d=surfaceDistance(sd,x,z);if(d<r)this.damageWall(sd.id,damage*(1-d/r*0.5),kind,x,y,z);
     }
   }
   private updateWalls(dt:number){
-    for(const [id,w] of this.state.walls){w.ttl-=dt;if(w.ttl<=0)this.state.walls.delete(id);}
+    for(const [id,w] of this.state.walls){
+      w.ttl-=dt;
+      if(w.ttl<=0){
+        this.state.walls.delete(id);
+        this.brokenChunks.delete(id);
+      }
+    }
   }
 
   // ---------------------------------------------------------------- cataclysms
@@ -948,7 +993,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
   }
 
   private brokenFor(sd: StructureDef): ReadonlySet<string> | null {
-    if (sd.kind === "icewall" || this.state.walls.has(sd.id)) return null;
+    // Temporary ice walls use the same ashlar hole set as permanent cover.
     return this.brokenChunks.get(sd.id) ?? null;
   }
 

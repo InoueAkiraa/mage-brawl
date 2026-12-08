@@ -91,6 +91,28 @@ if (afterSweep === null && holeIds.length < cells.length) {
   // Full pierce only when enough of the thickness is gone; neighbors may remain — OK.
 }
 
+const icewall: StructureDef = {
+  id: "w_ice_1",
+  kind: "icewall",
+  shape: "box",
+  x: 0,
+  y: 0,
+  z: 0,
+  h: 2.4,
+  w: 3.5,
+  d: 0.55,
+  hp: 80,
+};
+if (planKeyFor("icewall") !== "icepillar") fail("icewall should map to icepillar kit/plan");
+const iceCells = layoutChunks(icewall);
+if (iceCells.length < 4) fail(`icewall layout too small: ${iceCells.length}`);
+const iceHit = predictBrokenChunks(icewall, 0, 1.1, 0, 1.0, 45);
+if (iceHit.ids.length < 1) fail("icewall impact should open ashlar chunks");
+const iceBroken = new Set(iceHit.ids);
+if (intactSolidAt(icewall, 0, 1.1, 0, 0.05, iceBroken)) fail("icewall broken center must be a playable hole");
+const iceRay = sweepStructureSolid(icewall, -0.12, 1.1, 0, 0.12, 1.1, 0, 0.02, iceBroken);
+if (iceRay !== null) fail("short ray through icewall hole must not collide");
+
 console.log(
-  `destruction-chunks ok columnCells=${cells.length} broken=${hit.length} treeTrunkH=${envTree.sizeY.toFixed(2)} treeBroken=${treeHit.length} wallHole=${holeIds.length} sweepBefore=${beforeSweep?.toFixed?.(3)}`,
+  `destruction-chunks ok columnCells=${cells.length} broken=${hit.length} treeTrunkH=${envTree.sizeY.toFixed(2)} treeBroken=${treeHit.length} wallHole=${holeIds.length} iceHole=${iceHit.ids.length} sweepBefore=${beforeSweep?.toFixed?.(3)}`,
 );

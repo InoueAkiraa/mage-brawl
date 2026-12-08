@@ -34,7 +34,8 @@ Pedidos de muro, torre, casa, ponte, ruína, portão, parede cortina, conversão
 - Com `DestructibleBuilding` bound, `StructureView.PresentStage` **não** esconde bandas Damage* por HP — ashlar localizado vive nos `Block_*`.
 - Online: DamageKits FBX ashlar → KitLayouts → Plans → grid; ids `Block_DamageLower_*`; `brokenCenters` fallback.
 - Layouts: `kit_layout.py` + `sync_damage_kits_to_resources.py` (FBX em Resources para bind sem ProjectBuilder).
-- Colapso físico headless: `simulate_blender_phys_collapse.py` (Bullet) + proxy cinemático; **não** substitui PhysX PlayMode.
+- Colapso físico headless: `simulate_blender_phys_collapse.py` (Bullet, `--render-dir` → stills D/E/F) + proxy cinemático; **não** substitui PhysX PlayMode.
+- Muros de gelo temporários (`icewall`): ashlar tintada no cliente + `brokenChunks`/`struct_hit` no servidor (mesmo contrato de furos que cover permanente).
 - PhysX PlayMode exige Unity Personal via **Hub** → copiar `Unity_lic.ulf` para a VM → `unity_personal_license.py install-lic` (ALF manual não cobre Personal no Unity 6; secret de app publish não chega nesta VM).
 - CoACD só se colliders de chunk forem insuficientes; OpenFracture atrás de `IFractureBackend` (corta o maior chunk legível na laje).
 
