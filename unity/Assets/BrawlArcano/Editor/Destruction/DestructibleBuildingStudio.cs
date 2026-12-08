@@ -53,6 +53,27 @@ namespace BrawlArcano.EditorTools {
             return RunPython(py,$"--manifest \"{man}\" --max-chunks {maxChunks}");
         }
 
+        /// <summary>AI/agent NL entry — maps Portuguese/English request via nl_request.py then Blender generate.</summary>
+        public static int RunFromNaturalLanguage(string request,bool blender=true){
+            var root=RepoRoot;
+            var py=Path.Combine(root,"tools","asset_factory","nl_request.py");
+            var flag=blender?"--run-blender":"--run-plan";
+            var escaped=request.Replace("\"","\\\"");
+            return RunPython(py,$"\"{escaped}\" {flag}");
+        }
+
+        /// <summary>Lab-aligned stem: stone_wall→wall_stone_42, medieval_house→house_55, etc.</summary>
+        public static string StemFor(string type,int seed){
+            switch(type){
+                case "stone_wall":return $"wall_stone_{seed:D2}";
+                case "wood_wall":return $"wall_wood_{seed:D2}";
+                case "glass_panel":return $"glass_{seed:D2}";
+                case "medieval_house":return $"house_{seed:D2}";
+                case "curtain_wall":return $"curtain_{seed:D2}";
+                default:return $"{type}_{seed:D2}";
+            }
+        }
+
         static int RunPython(string script,string args){
             var root=RepoRoot;
             var psi=new ProcessStartInfo("python3",$"\"{script}\" {args}"){
@@ -68,7 +89,7 @@ namespace BrawlArcano.EditorTools {
         }
 
         /// <summary>Programmatic entry for AI/agents — same as menu.</summary>
-        public static int RunFactory(string type,int seed,string unityRelativeStem,float width=4f,float height=2.8f){
+        public static int RunFactory(string type,int seed,string unityRelativeStem,float width=4f,float height=2.8f,int floors=3){
             var root=RepoRoot;
             var outStem=Path.Combine(root,"unity",unityRelativeStem.Replace('\\','/'));
             Directory.CreateDirectory(Path.GetDirectoryName(outStem)!);
@@ -78,7 +99,8 @@ namespace BrawlArcano.EditorTools {
                 UnityEngine.Debug.LogError("Blender not found. Install Blender 4.x or set BRAWL_BLENDER.");
                 return 1;
             }
-            var args=$"--background --factory-startup --python \"{py}\" -- --type {type} --seed {seed} --width {width} --height {height} --out \"{outStem}\"";
+            var floorsArg=type=="wizard_tower"?$" --floors {Mathf.Max(1,floors)}":"";
+            var args=$"--background --factory-startup --python \"{py}\" -- --type {type} --seed {seed} --width {width} --height {height}{floorsArg} --out \"{outStem}\"";
             var psi=new ProcessStartInfo(blender,args){WorkingDirectory=root,RedirectStandardOutput=true,RedirectStandardError=true,UseShellExecute=false};
             using var p=Process.Start(psi);
             var stdout=p.StandardOutput.ReadToEnd();

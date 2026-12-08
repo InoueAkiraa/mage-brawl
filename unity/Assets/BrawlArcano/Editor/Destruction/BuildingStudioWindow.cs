@@ -11,6 +11,7 @@ namespace BrawlArcano.EditorTools {
         int seed=42;
         float width=4f,height=2.8f,thickness=.55f;
         int floors=3;
+        string nlRequest="torre de mago antiga, três andares, pedra irregular";
         Label log;
         DestructionDebugDraw.Mode debugMode=DestructionDebugDraw.Mode.All;
 
@@ -50,11 +51,17 @@ namespace BrawlArcano.EditorTools {
             floorsField.RegisterValueChangedCallback(e=>floors=Mathf.Max(1,e.newValue));
             root.Add(floorsField);
 
+            var nlField=new TextField("Pedido NL"){value=nlRequest,multiline=true};
+            nlField.style.minHeight=48;
+            nlField.RegisterValueChangedCallback(e=>nlRequest=e.newValue);
+            root.Add(nlField);
+
             var row=new VisualElement{style={flexDirection=FlexDirection.Row,marginTop=8}};
             var gen=new Button(Generate){text="Gerar (Blender)"};gen.style.flexGrow=1;
+            var nl=new Button(GenerateFromNl){text="Gerar via NL"};nl.style.flexGrow=1;
             var bind=new Button(BindSelection){text="Bind seleção"};bind.style.flexGrow=1;
             var prefabs=new Button(()=>DestructiblePrefabBuilder.BuildAll()){text="Build prefabs"};prefabs.style.flexGrow=1;
-            row.Add(gen);row.Add(bind);row.Add(prefabs);
+            row.Add(gen);row.Add(nl);row.Add(bind);row.Add(prefabs);
             root.Add(row);
 
             var batchRow=new VisualElement{style={flexDirection=FlexDirection.Row,marginTop=6}};
@@ -81,10 +88,17 @@ namespace BrawlArcano.EditorTools {
         }
 
         void Generate(){
-            var stem=$"Assets/BrawlArcano/Art/Generated/Buildings/{assetType}_{seed:D2}";
+            var stemName=DestructibleBuildingStudio.StemFor(assetType,seed);
+            var stem=$"Assets/BrawlArcano/Art/Generated/Buildings/{stemName}";
             log.text=$"Gerando {assetType} seed={seed}…";
-            int code=DestructibleBuildingStudio.RunFactory(assetType,seed,stem,width,height);
+            int code=DestructibleBuildingStudio.RunFactory(assetType,seed,stem,width,height,floors);
             log.text=code==0?$"OK → {stem}.fbx + manifest":$"Falhou exit={code}. Verifique Blender / BRAWL_BLENDER.";
+        }
+
+        void GenerateFromNl(){
+            log.text="NL → fábrica…";
+            int code=DestructibleBuildingStudio.RunFromNaturalLanguage(nlRequest,true);
+            log.text=code==0?"NL generate OK (ver Console / Generated/Buildings).":$"NL generate falhou exit={code}";
         }
 
         void BatchPlan(){
@@ -94,7 +108,8 @@ namespace BrawlArcano.EditorTools {
         }
 
         void BakeHierarchy(){
-            var stem=$"Assets/BrawlArcano/Art/Generated/Buildings/{assetType}_{seed:D2}.manifest.json";
+            var stemName=DestructibleBuildingStudio.StemFor(assetType,seed);
+            var stem=$"Assets/BrawlArcano/Art/Generated/Buildings/{stemName}.manifest.json";
             log.text="Bake hierarchy…";
             int code=DestructibleBuildingStudio.RunHierarchyBake(stem);
             log.text=code==0?$"Hierarchy bake OK for {stem}":$"Hierarchy bake falhou exit={code}";
