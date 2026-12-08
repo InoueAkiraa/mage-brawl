@@ -36,7 +36,7 @@ Manifest `destruction.manifest.v1` (JSON next to FBX): seed, generator version, 
 | Phase | Status | Evidence |
 |---|---|---|
 | 1 Foundation | Done | `tools/asset_factory/*`, `citadel_profile.json`, Generated Buildings FBX+manifest |
-| 2 Localized destruction | Done (code) | `ApplyImpact` + spatial hash + SpellCombat; headless `simulate_destruction` A/C/E; PlayMode PhysX pending license |
+| 2 Localized destruction | Done (code+visual) | `ApplyImpact` + sim A/C/E; Blender before/after hole demo; PlayMode PhysX pending license |
 | 3 Structural graph | Done (code) | `StructuralGraph` + clusters + `DebrisImpactRelay` + `ClusterSecondaryFracture` + load approx |
 | 4 Factory generators | Done | walls, pillar, tower, bridge, house, curtain, ruins, gate, stairs, door, window, foundation, glass |
 | 5 OpenFracture / advanced | Partial | OpenFracture **6d0ddff** + wind cut; telekinesis/ice hooks; CoACD deferred |

@@ -15,10 +15,12 @@ const room: any = await client.joinOrCreate("brawl", { mode: "2v2", name: "Teste
 const seen: Record<string, number> = {};
 const structPayloads: any[] = [];
 for (const t of ["cast_rejected","reaction","wall_placed","wall_break","cataclysm","cataclysm_impact"]) room.onMessage(t,()=>{});
-for (const type of ["hit", "impact", "kill", "knock", "respawn", "heal", "match_end", "struct_hit", "struct_break"]) {
+let destructionSync: any = null;
+for (const type of ["hit", "impact", "kill", "knock", "respawn", "heal", "match_end", "struct_hit", "struct_break", "destruction_sync"]) {
   room.onMessage(type, (payload: any) => {
     seen[type] = (seen[type] ?? 0) + 1;
     if (type === "struct_hit" || type === "struct_break") structPayloads.push(payload);
+    if (type === "destruction_sync") destructionSync = payload;
   });
 }
 const knocks: { x: number; y: number; z: number }[] = [];
@@ -66,6 +68,19 @@ for (const key of ["ox", "oy", "oz", "dx", "dz", "intensity", "radius", "impulse
   if (destructionHit[key] === undefined || destructionHit[key] === null) fail(`destruction payload missing ${key}`);
 }
 console.log(`destruction payload ok intensity=${destructionHit.intensity} radius=${destructionHit.radius}`);
+
+// Late-join ferry: second client must receive destruction_sync with prior structure hits.
+const late: any = await client.joinOrCreate("brawl", { mode: "2v2", name: "LateJoin" });
+let lateSync: any = null;
+late.onMessage("destruction_sync", (p: any) => { lateSync = p; });
+await wait(400);
+if (!lateSync || !Array.isArray(lateSync.events) || lateSync.events.length < 1) {
+  fail("late join must receive destruction_sync with prior events");
+}
+const syncHasColumn = lateSync.events.some((e: any) => e && e.id === column.id && typeof e.intensity === "number");
+if (!syncHasColumn) fail("destruction_sync must include prior column destruction");
+console.log(`destruction_sync ok events=${lateSync.events.length}`);
+await late.leave();
 
 room.send("fill_bots");
 await wait(300);

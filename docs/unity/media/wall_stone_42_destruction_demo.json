@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "fbx": "unity/Assets/BrawlArcano/Art/Generated/Buildings/wall_stone_42.fbx",
+  "broken_chunks": 7,
+  "removed_meshes": 7,
+  "before": "docs/unity/media/wall_stone_42_destruction_before.png",
+  "after": "docs/unity/media/wall_stone_42_destruction_after.png",
+  "impact": {
+    "point": [
+      0.017858139534883685,
+      0.0007069767441860468,
+      1.3565139534883721
+    ],
+    "radius": 0.75,
+    "intensity": 36.0
+  },
+  "localized": true
+}

@@ -91,6 +91,9 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
   private structDefs = new Map<string, StructureDef>();
   private brokenAt = new Map<string, number>();
   private traps: TrapRun[] = [];
+  /** Opaque late-join ferry: recent structure destruction impacts (no StructureState schema change). */
+  private destructionEvents: Array<Record<string, number | string>> = [];
+  private static readonly DESTRUCTION_EVENT_CAP = 240;
 
   messages = {
     move: (client: Client, m: { x: number; y: number; z: number; ry: number }) => {
@@ -163,6 +166,10 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     const name = String(options?.name ?? "").trim().slice(0, 14) || `Mago ${this.clients.length}`;
     this.addPlayer(client.sessionId, name, false, resolveLoadout(options?.loadout), String(options?.ultimate ?? DEFAULT_ULTIMATE));
     if (!this.state.host) this.state.host = client.sessionId;
+    // Late join: replay localized destruction impacts so holes match peers (clients ignore if no DestructibleBuilding).
+    if (this.destructionEvents.length > 0) {
+      client.send("destruction_sync", { events: this.destructionEvents });
+    }
   }
 
   onLeave(client: Client) {
@@ -186,6 +193,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     this.state.structures.clear();
     this.structDefs.clear();
     this.brokenAt.clear();
+    this.destructionEvents = [];
     for (const d of this.arena.structures) {
       const st = new StructureState();
       st.hp = d.hp;
@@ -902,6 +910,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       impulse: Math.max(1.5, Math.min(14, amount * 0.22)),
       element: cause,
     };
+    this.recordDestructionEvent({ id, kind: cause, ...destruction });
     if (st.hp > 0) {
       this.broadcast("struct_hit", { id, amount: Math.round(amount), kind: cause, ...destruction });
       return;
@@ -909,6 +918,13 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     this.brokenAt.set(id, this.time);
     this.broadcast("struct_break", { id, kind: cause, x: ox, y: oy, z: oz, dx, dz, ...destruction });
     if (sd.kind === "crystal") this.crystalBurst(sd, by);
+  }
+
+  private recordDestructionEvent(evt: Record<string, number | string>) {
+    this.destructionEvents.push(evt);
+    if (this.destructionEvents.length > BrawlRoom.DESTRUCTION_EVENT_CAP) {
+      this.destructionEvents.splice(0, this.destructionEvents.length - BrawlRoom.DESTRUCTION_EVENT_CAP);
+    }
   }
 
   /**

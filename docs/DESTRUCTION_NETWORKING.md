@@ -45,7 +45,12 @@ Wire path (automatic on join):
 
 `DestructionJoined` / `AnyDestructionJoined` remain available for custom hosts.
 
-Late join: `DestructionStateLog.ExportSnapshotJson` / `ImportSnapshotJson` + `ApplyTo(building)` — compacted broken ids per building, **without** changing `StructureState` schema. Room can ferry the JSON as an opaque string later.
+Late join (live):
+
+- Server keeps a capped ring of destruction impact events (`destructionEvents`, cap 240).
+- On `onJoin`, sends `destruction_sync` `{ events: [...] }` with the same fields as `struct_hit` (`id,ox,oy,oz,dx,dz,intensity,radius,impulse,element`).
+- Client `DestructionNetBridge` replays via `DestructionNetApplicator.TryApply` (no `StructureState` schema change).
+- Optional local compact log: `DestructionStateLog.ExportSnapshotJson` / `ImportSnapshotJson` for lab/tests.
 
 ## Local sink
 

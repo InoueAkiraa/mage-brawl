@@ -16,7 +16,7 @@ namespace BrawlArcano.Networking {
         public event Action<WireEvent> Message;
         public event Action<string> Disconnected;
         public event Action<string> Error;
-        static readonly string[] EventTypes={"respawn","knock","hit","heal","impact","reaction","struct_hit","struct_break","wall_placed","wall_break","cast_rejected","trap","kill","match_end","cataclysm","cataclysm_impact"};
+        static readonly string[] EventTypes={"respawn","knock","hit","heal","impact","reaction","struct_hit","struct_break","destruction_sync","wall_placed","wall_break","cast_rejected","trap","kill","match_end","cataclysm","cataclysm_impact"};
         public async Task JoinAsync(Uri endpoint,JoinRequest request,CancellationToken cancellation){
             if(disposed)throw new ObjectDisposedException(nameof(ColyseusSession));
             if(endpoint==null||(endpoint.Scheme!="ws"&&endpoint.Scheme!="wss"&&endpoint.Scheme!="http"&&endpoint.Scheme!="https"))

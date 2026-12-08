@@ -80,6 +80,8 @@ def gather() -> dict:
         "dependencies": file_exists(ROOT / "docs/DESTRUCTION_DEPENDENCIES.md"),
         "agent_skill": file_exists(ROOT / ".agents/skills/destructible-asset-factory/SKILL.md"),
         "structure_coverage": file_exists(ROOT / "docs/unity/destruction_structure_coverage.json"),
+        "localized_visual_demo": file_exists(ROOT / "docs/unity/media/wall_stone_42_destruction_after.png"),
+        "localized_visual_report": file_exists(ROOT / "docs/unity/media/wall_stone_42_destruction_demo.json"),
     }
 
     editor_hooks = {
