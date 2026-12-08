@@ -114,6 +114,8 @@ python3 tools/asset_factory/stress_destruction.py
 
 No Editor: `DestructibleBuildingStudio.RunFactory` / `RunBatchPlanOnly` / `RunHierarchyBake`. Debug overlay: `DestructionDebugDraw`.
 
+`HierarchyManifestBinder` prefere `*.hier.manifest.json`, spawna shards `Block_Frag_*` ausentes e desativa shells expandidos ao montar prefabs/lab.
+
 ## Fragmentação (bake)
 
 ```bash

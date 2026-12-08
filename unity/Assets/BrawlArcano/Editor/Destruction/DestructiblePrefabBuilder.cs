@@ -16,7 +16,9 @@ namespace BrawlArcano.EditorTools {
             }
             foreach(var fbx in Directory.GetFiles(Path.Combine(Application.dataPath,"BrawlArcano/Art/Generated/Buildings"),"*.fbx")){
                 var stem=Path.GetFileNameWithoutExtension(fbx);
-                BuildOne($"{GenRoot}/{stem}.fbx",$"{GenRoot}/{stem}.manifest.json",$"{GenRoot}/{stem}.prefab");
+                var fbxPath=$"{GenRoot}/{stem}.fbx";
+                var man=HierarchyManifestBinder.ResolveManifestAssetPath(fbxPath)??$"{GenRoot}/{stem}.manifest.json";
+                BuildOne(fbxPath,man,$"{GenRoot}/{stem}.prefab");
             }
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
@@ -37,19 +39,24 @@ namespace BrawlArcano.EditorTools {
             }
             var building=instance.GetComponent<DestructibleBuilding>()??instance.AddComponent<DestructibleBuilding>();
             string json=null;
-            var absManifest=Path.Combine(Directory.GetParent(Application.dataPath)!.FullName,manifestAssetPath);
+            var resolved=HierarchyManifestBinder.ResolveManifestAssetPath(fbxAssetPath)??manifestAssetPath;
+            var absManifest=Path.Combine(Directory.GetParent(Application.dataPath)!.FullName,resolved);
             if(File.Exists(absManifest))json=File.ReadAllText(absManifest);
             else{
-                var ta=AssetDatabase.LoadAssetAtPath<TextAsset>(manifestAssetPath);
+                var ta=AssetDatabase.LoadAssetAtPath<TextAsset>(resolved);
                 if(ta)json=ta.text;
             }
-            var chunks=new System.Collections.Generic.List<Transform>();
-            foreach(var t in instance.GetComponentsInChildren<Transform>(true))
-                if(t.name.StartsWith("Block_")||t.name.StartsWith("Chunk_"))chunks.Add(t);
-            if(DestructibleManifest.TryParse(json,out var man)&&chunks.Count>0)
-                building.BindFromManifest(man,chunks.ToArray());
-            else
-                building.BindFromChildren(instance.name,0);
+            if(!string.IsNullOrEmpty(json)&&HierarchyManifestBinder.TryBind(instance,json,building,out _)){
+                // hierarchy / factory bind complete
+            }else{
+                var chunks=new System.Collections.Generic.List<Transform>();
+                foreach(var t in instance.GetComponentsInChildren<Transform>(true))
+                    if(t.name.StartsWith("Block_")||t.name.StartsWith("Chunk_"))chunks.Add(t);
+                if(DestructibleManifest.TryParse(json,out var man)&&chunks.Count>0)
+                    building.BindFromManifest(man,chunks.ToArray());
+                else
+                    building.BindFromChildren(instance.name,0);
+            }
             var prefab=PrefabUtility.SaveAsPrefabAsset(instance,prefabPath);
             Object.DestroyImmediate(instance);
             Debug.Log("Built destructible prefab "+prefabPath);

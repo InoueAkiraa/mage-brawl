@@ -57,16 +57,20 @@ namespace BrawlArcano.EditorTools {
             go.name=name;
             go.transform.position=pos;
             var building=go.GetComponent<DestructibleBuilding>()??go.AddComponent<DestructibleBuilding>();
-            // Prefer manifest beside FBX
-            var manPath=fbxPath.Replace(".fbx",".manifest.json");
+            if(!go.GetComponent<DestructionDebugDraw>())go.AddComponent<DestructionDebugDraw>();
+            var manPath=HierarchyManifestBinder.ResolveManifestAssetPath(fbxPath)??fbxPath.Replace(".fbx",".manifest.json");
             var abs=Path.Combine(Directory.GetParent(Application.dataPath)!.FullName,manPath);
-            var chunks=new System.Collections.Generic.List<Transform>();
-            foreach(var t in go.GetComponentsInChildren<Transform>(true))
-                if(t.name.StartsWith("Block_")||t.name.StartsWith("Chunk_"))chunks.Add(t);
-            if(File.Exists(abs)&&DestructibleManifest.TryParse(File.ReadAllText(abs),out var man)&&chunks.Count>0)
-                building.BindFromManifest(man,chunks.ToArray());
-            else if(chunks.Count>0)building.BindChunks(chunks.ToArray());
-            else building.BindFromChildren(name,0);
+            if(File.Exists(abs)&&HierarchyManifestBinder.TryBind(go,File.ReadAllText(abs),building,out _)){
+                // hierarchy-aware bind
+            }else{
+                var chunks=new System.Collections.Generic.List<Transform>();
+                foreach(var t in go.GetComponentsInChildren<Transform>(true))
+                    if(t.name.StartsWith("Block_")||t.name.StartsWith("Chunk_"))chunks.Add(t);
+                if(File.Exists(abs)&&DestructibleManifest.TryParse(File.ReadAllText(abs),out var man)&&chunks.Count>0)
+                    building.BindFromManifest(man,chunks.ToArray());
+                else if(chunks.Count>0)building.BindChunks(chunks.ToArray());
+                else building.BindFromChildren(name,0);
+            }
         }
     }
 }

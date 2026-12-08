@@ -20,8 +20,8 @@ namespace BrawlArcano.Destruction {
             public string type;public int seed;public float width,height,thickness;public string profile;
         }
         [Serializable] public sealed class ManifestChunk {
-            public string id,name,role,material;
-            public bool structural,anchored;
+            public string id,name,role,material,parent;
+            public bool structural,anchored,expanded,shell;
             public int level;
             public float strength,density;
             public float[] center,size;

@@ -50,7 +50,7 @@ namespace BrawlArcano.Destruction {
             maxActiveBodies=Mathf.Max(8,quality.maxActiveBodies);
         }
 
-        /// <summary>Prefer factory bonds when a parsed manifest is available.</summary>
+        /// <summary>Prefer factory bonds when a parsed manifest is available. Matches by chunk name/id, not array index.</summary>
         public void BindFromManifest(DestructibleManifest manifest,Transform[] chunks){
             if(manifest==null){BindChunks(chunks);return;}
             assetId=manifest.generator??"factory";
@@ -64,6 +64,14 @@ namespace BrawlArcano.Destruction {
             alive=new bool[n];supported=new bool[n];dynamic=new bool[n];
             graph=new StructuralGraph();
             float dens=materialProfile?materialProfile.density:2200f;
+            var byKey=new Dictionary<string,DestructibleManifest.ManifestChunk>(manifest.chunks.Count*2);
+            for(int c=0;c<manifest.chunks.Count;c++){
+                var mc=manifest.chunks[c];
+                if(mc==null)continue;
+                if(mc.expanded||mc.shell)continue; // shells not bound as physics nodes
+                if(!string.IsNullOrEmpty(mc.id)&&!byKey.ContainsKey(mc.id))byKey[mc.id]=mc;
+                if(!string.IsNullOrEmpty(mc.name)&&!byKey.ContainsKey(mc.name))byKey[mc.name]=mc;
+            }
             for(int i=0;i<n;i++){
                 var t=chunks[i];alive[i]=true;dynamic[i]=false;centers[i]=t.position;
                 chunkColliders[i]=EnsureCollider(t);
@@ -71,8 +79,9 @@ namespace BrawlArcano.Destruction {
                 chunkBodies[i]=t.GetComponent<Rigidbody>();
                 if(chunkBodies[i]){chunkBodies[i].isKinematic=true;chunkBodies[i].useGravity=false;}
                 float strength=1f;float mass=1f;bool anchored=false;bool structural=true;
-                if(i<manifest.chunks.Count){
-                    var mc=manifest.chunks[i];
+                DestructibleManifest.ManifestChunk mc=null;
+                byKey.TryGetValue(t.name,out mc);
+                if(mc!=null){
                     strength=mc.strength>0?mc.strength:1f;
                     dens=mc.density>0?mc.density:dens;
                     anchored=mc.anchored;

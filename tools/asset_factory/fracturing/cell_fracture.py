@@ -104,10 +104,11 @@ def procedural_box_shards(
                 cx = center[0] - sx * 0.5 + (ix + 0.5) * (sx / nx) + jx
                 cy = center[1] - sy * 0.5 + (iy + 0.5) * (sy / ny) + jy
                 cz = center[2] - sz * 0.5 + (iz + 0.5) * (sz / nz) + jz
+                safe = "".join(ch if ch.isalnum() or ch in "_-" else "_" for ch in parent_id)[-24:]
                 shards.append(
                     {
                         "id": f"{parent_id}_f{cid:03d}",
-                        "name": f"Block_Damage_{cid:03d}",
+                        "name": f"Block_Frag_{safe}_{cid:03d}",
                         "role": "fragment",
                         "material": material if material else "CitadelAshlar",
                         "structural": level <= 3,
