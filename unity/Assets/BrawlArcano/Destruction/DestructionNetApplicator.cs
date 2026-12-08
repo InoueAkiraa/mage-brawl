@@ -18,13 +18,15 @@ namespace BrawlArcano.Destruction {
             string element=ReadS(payload,"element");
             if(string.IsNullOrEmpty(element))element=ReadS(payload,"kind");
             // Authoritative hole set from server when present — avoids PhysX/impact divergence.
+            // brokenCenters map authored damage_* ashlar (Block_DamageLower_*) when ids do not match.
+            var ids=new System.Collections.Generic.List<string>();
             if(payload.TryGetValue("brokenChunkIds",out var raw)&&raw is System.Collections.IEnumerable list){
-                var ids=new System.Collections.Generic.List<string>();
                 foreach(var o in list)if(o!=null)ids.Add(o.ToString());
-                if(ids.Count>0){
-                    int n=building.ApplyBrokenChunkIds(ids);
-                    if(n>0)return true;
-                }
+            }
+            var centers=ReadCenters(payload,"brokenCenters");
+            if(ids.Count>0||centers.Count>0){
+                int n=building.ApplyAuthoritativeBreaks(ids,centers);
+                if(n>0)return true;
             }
             var impact=new DestructionImpact{
                 origin=point-dir,
@@ -64,6 +66,40 @@ namespace BrawlArcano.Destruction {
         static Vector3 ReadVec(IReadOnlyDictionary<string,object> p,string x,string y,string z,Vector3 fallback){
             if(!p.ContainsKey(x))return fallback;
             return new Vector3(ReadF(p,x,fallback.x),ReadF(p,y,fallback.y),ReadF(p,z,fallback.z));
+        }
+
+        static System.Collections.Generic.List<Vector3> ReadCenters(IReadOnlyDictionary<string,object> p,string key){
+            var result=new System.Collections.Generic.List<Vector3>();
+            if(!p.TryGetValue(key,out var raw)||raw==null)return result;
+            if(raw is System.Collections.IEnumerable list){
+                foreach(var item in list){
+                    if(item==null)continue;
+                    if(item is Vector3 v3){result.Add(v3);continue;}
+                    if(item is System.Collections.IDictionary dict){
+                        float x=DictF(dict,"x"),y=DictF(dict,"y"),z=DictF(dict,"z");
+                        result.Add(new Vector3(x,y,z));
+                        continue;
+                    }
+                    // Colyseus / JSON.NET often boxes as Dictionary<string,object>
+                    var props=item.GetType().GetProperties();
+                    float px=0,py=0,pz=0;bool ok=false;
+                    foreach(var prop in props){
+                        if(prop.Name=="x"||prop.Name=="X"){px=ToF(prop.GetValue(item));ok=true;}
+                        if(prop.Name=="y"||prop.Name=="Y")py=ToF(prop.GetValue(item));
+                        if(prop.Name=="z"||prop.Name=="Z")pz=ToF(prop.GetValue(item));
+                    }
+                    if(ok)result.Add(new Vector3(px,py,pz));
+                }
+            }
+            return result;
+        }
+
+        static float DictF(System.Collections.IDictionary dict,string key){
+            if(!dict.Contains(key)||dict[key]==null)return 0f;
+            return ToF(dict[key]);
+        }
+        static float ToF(object v){
+            try{return System.Convert.ToSingle(v);}catch{return 0f;}
         }
     }
 }

@@ -11,7 +11,7 @@ import {
 import { floorAt, floorOffset, nearestFloor, type FloorHit } from "./floors.js";
 import { pushOut, surfaceDistance } from "./structures.js";
 import {
-  predictBrokenChunkIds,
+  predictBrokenChunks,
   containsSolid,
   pushOutSolid,
   sweepStructureSolid,
@@ -913,7 +913,10 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     // use point/normal/intensity to open localized holes without changing StructureState schema.
     const intensity = Math.round(amount * 10) / 10;
     const radius = Math.max(0.35, Math.min(1.8, amount * 0.035 + 0.35));
-    const brokenChunkIds = predictBrokenChunkIds(sd, ox, oy, oz, radius, intensity);
+    // ids match plan/grid Block_Damage_###; centers let authored damage_* ashlar (Block_DamageLower_*) map by nearest point.
+    const hit = predictBrokenChunks(sd, ox, oy, oz, radius, intensity);
+    const brokenChunkIds = hit.ids;
+    const brokenCenters = hit.centers;
     this.rememberBrokenChunks(id, brokenChunkIds);
     const destruction = {
       ox, oy, oz, dx, dz,
@@ -922,6 +925,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       impulse: Math.max(1.5, Math.min(14, amount * 0.22)),
       element: cause,
       brokenChunkIds,
+      brokenCenters,
     };
     this.recordDestructionEvent({ id, kind: cause, ...destruction });
     if (st.hp > 0) {

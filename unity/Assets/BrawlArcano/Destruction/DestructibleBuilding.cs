@@ -306,6 +306,36 @@ namespace BrawlArcano.Destruction {
         }
 
         /// <summary>
+        /// Authoritative holes when client ashlar names differ (Block_DamageLower_* kits vs server Block_Damage_###).
+        /// Breaks the nearest alive chunk to each world center.
+        /// </summary>
+        public int ApplyBrokenCenters(IEnumerable<Vector3> worldCenters,float maxDist=1.25f){
+            if(graph==null||worldCenters==null||chunkTransforms==null||centers==null)return 0;
+            float maxSqr=maxDist*maxDist;
+            int n=0;
+            var dummy=new DestructionImpact{point=transform.position,normal=Vector3.up,direction=Vector3.up,intensity=8f,radius=.45f,impulse=2f,element="net"};
+            foreach(var c in worldCenters){
+                int best=-1;float bestD=maxSqr;
+                for(int i=0;i<centers.Length;i++){
+                    if(!alive[i]||dynamic[i])continue;
+                    float d=(centers[i]-c).sqrMagnitude;
+                    if(d<=bestD){bestD=d;best=i;}
+                }
+                if(best<0)continue;
+                DetachChunk(best,dummy);n++;
+            }
+            if(n>0){graph.ApplyApproximateLoad();RecomputeSupport();ReleaseUnsupported(dummy);}
+            return n;
+        }
+
+        /// <summary>Prefer id match; if authored kits use different Block_* names, fall back to centers.</summary>
+        public int ApplyAuthoritativeBreaks(IEnumerable<string> ids,IEnumerable<Vector3> worldCenters){
+            int n=ApplyBrokenChunkIds(ids);
+            if(n>0)return n;
+            return ApplyBrokenCenters(worldCenters);
+        }
+
+        /// <summary>
         /// Wind-blade / directional cut: detach chunks along a plane slab; optionally slice one mesh via IFractureBackend.
         /// </summary>
         public bool ApplyDirectionalCut(Vector3 origin,Vector3 direction,float length,float thickness,float intensity,string element="wind"){

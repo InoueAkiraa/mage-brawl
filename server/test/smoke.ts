@@ -62,7 +62,9 @@ for (let i = 0; i < 40 && room.state.structures.get(column.id).hp > 0; i++) {
 }
 const colHp = room.state.structures.get(column.id).hp;
 console.log(`column ${column.id} hp after rocks: ${colHp}`);
-const destructionHit = structPayloads.find((p) => p && p.id === column.id && typeof p.intensity === "number");
+const destructionHit = structPayloads.find(
+  (p) => p && p.id === column.id && typeof p.intensity === "number" && Array.isArray(p.brokenChunkIds) && p.brokenChunkIds.length > 0,
+) || structPayloads.find((p) => p && p.id === column.id && typeof p.intensity === "number");
 if (!destructionHit) fail("struct_hit/break for column must include destruction intensity");
 for (const key of ["ox", "oy", "oz", "dx", "dz", "intensity", "radius", "impulse", "element"]) {
   if (destructionHit[key] === undefined || destructionHit[key] === null) fail(`destruction payload missing ${key}`);
@@ -73,7 +75,17 @@ if (!Array.isArray(destructionHit.brokenChunkIds) || destructionHit.brokenChunkI
 if (!String(destructionHit.brokenChunkIds[0]).startsWith("Block_Damage_")) {
   fail(`brokenChunkIds[0] should be Block_Damage_* got ${destructionHit.brokenChunkIds[0]}`);
 }
-console.log(`destruction payload ok intensity=${destructionHit.intensity} radius=${destructionHit.radius} chunks=${destructionHit.brokenChunkIds.length}`);
+if (!Array.isArray(destructionHit.brokenCenters) || destructionHit.brokenCenters.length < 1) {
+  fail("struct_hit must include brokenCenters for authored ashlar mapping");
+}
+if (destructionHit.brokenCenters.length !== destructionHit.brokenChunkIds.length) {
+  fail("brokenCenters must align 1:1 with brokenChunkIds");
+}
+const c0 = destructionHit.brokenCenters[0];
+if (typeof c0?.x !== "number" || typeof c0?.y !== "number" || typeof c0?.z !== "number") {
+  fail("brokenCenters[0] must be {x,y,z}");
+}
+console.log(`destruction payload ok intensity=${destructionHit.intensity} radius=${destructionHit.radius} chunks=${destructionHit.brokenChunkIds.length} centers=${destructionHit.brokenCenters.length}`);
 
 // Late-join ferry: second client must receive destruction_sync with prior structure hits.
 const late: any = await client.joinOrCreate("brawl", { mode: "2v2", name: "LateJoin" });

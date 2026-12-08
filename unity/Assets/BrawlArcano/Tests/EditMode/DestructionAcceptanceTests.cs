@@ -271,4 +271,27 @@ public sealed class DestructionAcceptanceTests {
         Assert.That(building.AliveChunkCount,Is.LessThan(3));
         Object.DestroyImmediate(root);
     }
+
+    [Test] public void AuthoritativeCentersBreakAuthoredDamageKitNames(){
+        // Server sends Block_Damage_### but kits use Block_DamageLower_* — centers must open the hole.
+        var root=new GameObject("kit_col");
+        var building=root.AddComponent<DestructibleBuilding>();
+        var chunks=new Transform[4];
+        string[] names={"Block_RuinBase_001","Block_DamageLower_001","Block_DamageMiddle_001","Block_DamageTop_001"};
+        for(int i=0;i<4;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=names[i];
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(0,i+.5f,0);
+            chunks[i]=g.transform;
+        }
+        building.BindChunks(chunks);
+        int before=building.AliveChunkCount;
+        var ids=new[]{"Block_Damage_000","Block_Damage_001"}; // no name overlap
+        var centers=new[]{chunks[1].position,chunks[2].position};
+        int n=building.ApplyAuthoritativeBreaks(ids,centers);
+        Assert.That(n,Is.GreaterThanOrEqualTo(2));
+        Assert.That(building.AliveChunkCount,Is.LessThan(before));
+        Object.DestroyImmediate(root);
+    }
 }

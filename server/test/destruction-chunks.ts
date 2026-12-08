@@ -1,5 +1,6 @@
 import {
   predictBrokenChunkIds,
+  predictBrokenChunks,
   layoutChunks,
   destructibleEnvelope,
   intactSolidAt,
@@ -51,6 +52,9 @@ if (hit.length < 1) fail("column impact should break at least one chunk");
 for (const name of hit) {
   if (!/^Block_Damage_\d{3}$/.test(name)) fail(`bad chunk name ${name}`);
 }
+const full = predictBrokenChunks(column, column.x, column.h * 0.5, column.z, 0.9, 40);
+if (full.centers.length !== full.ids.length) fail("centers must match ids");
+if (typeof full.centers[0].x !== "number") fail("center needs x");
 
 const envTree = destructibleEnvelope(tree);
 if (envTree.sizeY > tree.h * 0.5) fail(`tree trunk envelope too tall: ${envTree.sizeY} vs h=${tree.h}`);

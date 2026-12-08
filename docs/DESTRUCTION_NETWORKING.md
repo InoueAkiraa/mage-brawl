@@ -37,6 +37,7 @@ Matches `BrawlArcano.Destruction.DestructionNetEvent`:
 
 - `struct_hit` / `struct_break` include `ox,oy,oz,dx,dz,intensity,radius,impulse,element`
 - **`brokenChunkIds`**: deterministic `Block_Damage_NNN` list from `server/src/destructionChunks.ts` — prefers the same ashlar `Resources/Destruction/Plans/{kind}.json` scaled into the StructureDef envelope as Unity `RuntimeMeshChunker.TrySpawnFromPlan` (grid only as fallback). Parity: `python3 tools/asset_factory/tests/test_plan_layout_parity.py`.
+- **`brokenCenters`**: world `{x,y,z}` parallel to `brokenChunkIds`. Authored `damage_*` kits use `Block_DamageLower_*` / `Block_RuinBase_*` names; clients `ApplyAuthoritativeBreaks` match ids first, then nearest chunk to each center so holes still open.
 
 Clients call `DestructionNetApplicator.TryApply`: **prefers `ApplyBrokenChunkIds`** when the list is present (authoritative holes); falls back to local `ApplyImpact` only if the list is empty/mismatched.
 

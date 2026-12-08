@@ -371,17 +371,23 @@ export function sweepStructureSolid(
   return null;
 }
 
-export function predictBrokenChunkIds(
+export type BrokenChunkHit = {
+  ids: string[];
+  /** World centers parallel to ids — clients map authored Block_DamageLower_* ashlar by nearest point. */
+  centers: Array<{ x: number; y: number; z: number }>;
+};
+
+export function predictBrokenChunks(
   sd: StructureDef,
   ox: number,
   oy: number,
   oz: number,
   radius: number,
   intensity: number,
-): string[] {
-  const cells = layoutChunks(sd);
+): BrokenChunkHit {
+  const cells = layoutChunksWithSize(sd);
   const r = Math.max(0.25, radius);
-  const broken: string[] = [];
+  const hits: SizedCell[] = [];
   for (const c of cells) {
     const dx = c.x - ox;
     const dy = c.y - oy;
@@ -390,9 +396,9 @@ export function predictBrokenChunkIds(
     if (dist > r) continue;
     const falloff = 1 - Math.min(1, dist / r);
     const need = c.strength * 0.55;
-    if (intensity * falloff >= need * 0.35) broken.push(c.name);
+    if (intensity * falloff >= need * 0.35) hits.push(c);
   }
-  if (broken.length === 0 && cells.length > 0 && intensity > 0.5) {
+  if (hits.length === 0 && cells.length > 0 && intensity > 0.5) {
     let best = cells[0];
     let bestD = Infinity;
     for (const c of cells) {
@@ -402,7 +408,21 @@ export function predictBrokenChunkIds(
         best = c;
       }
     }
-    if (bestD <= (r * 1.25) ** 2) broken.push(best.name);
+    if (bestD <= (r * 1.25) ** 2) hits.push(best);
   }
-  return broken;
+  return {
+    ids: hits.map((c) => c.name),
+    centers: hits.map((c) => ({ x: c.x, y: c.y, z: c.z })),
+  };
+}
+
+export function predictBrokenChunkIds(
+  sd: StructureDef,
+  ox: number,
+  oy: number,
+  oz: number,
+  radius: number,
+  intensity: number,
+): string[] {
+  return predictBrokenChunks(sd, ox, oy, oz, radius, intensity).ids;
 }
