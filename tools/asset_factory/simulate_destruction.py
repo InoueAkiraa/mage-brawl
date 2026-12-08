@@ -17,19 +17,12 @@ sys.path.insert(0, str(ROOT))
 def load_plan(path: Path | None, type_: str, seed: int) -> dict:
     if path and path.exists():
         return json.loads(path.read_text())
-    if type_ == "stone_wall":
-        from generators.stone_wall import plan_wall
+    from batch_generate import plan_for
 
-        return plan_wall(seed=seed)
-    if type_ == "pillar":
-        from generators.pillar import plan_pillar
-
-        return plan_pillar(seed=seed)
+    job = {"type": type_, "seed": seed}
     if type_ == "wizard_tower":
-        from generators.wizard_tower import plan_tower
-
-        return plan_tower(seed=seed, floors=3)
-    raise SystemExit(f"unsupported {type_}")
+        job["floors"] = 3
+    return plan_for(job)
 
 
 class Sim:

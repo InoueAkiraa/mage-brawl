@@ -39,6 +39,8 @@ def main(argv=None):
             "door",
             "window",
             "foundation",
+            "beam",
+            "roof",
         ],
     )
     p.add_argument("--seed", type=int, default=42)
@@ -193,6 +195,26 @@ def main(argv=None):
             width=args.width,
             height=0.55 if args.height == 2.8 else min(1.2, args.height),
             thickness=max(args.thickness, args.width),
+            profile=profile,
+        )
+    elif args.type == "beam":
+        from generators.beam import plan_beam as plan_wall, build_blender
+
+        plan = plan_wall(
+            seed=args.seed,
+            length=max(2.0, args.width),
+            width=0.22,
+            height=0.28 if args.height == 2.8 else min(0.4, args.height),
+            profile=profile,
+        )
+    elif args.type == "roof":
+        from generators.roof import plan_roof as plan_wall, build_blender
+
+        plan = plan_wall(
+            seed=args.seed,
+            width=5.0 if args.width == 4.0 else args.width,
+            depth=4.0,
+            pitch=0.55,
             profile=profile,
         )
     else:

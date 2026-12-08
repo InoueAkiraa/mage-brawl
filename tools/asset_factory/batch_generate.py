@@ -31,6 +31,8 @@ DEFAULT_JOBS = [
     {"type": "door", "seed": 5},
     {"type": "window", "seed": 8},
     {"type": "foundation", "seed": 2},
+    {"type": "beam", "seed": 17},
+    {"type": "roof", "seed": 19},
 ]
 
 
@@ -78,6 +80,12 @@ def plan_for(job: dict) -> dict:
         return plan(seed=seed)
     if t == "foundation":
         from generators.foundation import plan_foundation as plan
+        return plan(seed=seed)
+    if t == "beam":
+        from generators.beam import plan_beam as plan
+        return plan(seed=seed)
+    if t == "roof":
+        from generators.roof import plan_roof as plan
         return plan(seed=seed)
     raise SystemExit(f"unknown type {t}")
 

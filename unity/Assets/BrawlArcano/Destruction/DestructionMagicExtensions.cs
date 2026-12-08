@@ -36,6 +36,23 @@ namespace BrawlArcano.Destruction {
             host.Configure(building,point,radius,brittleExtra,duration);
         }
 
+        /// <summary>Quake: damage bonds near ground anchors (foundations) without instantly deleting the asset.</summary>
+        public static bool ApplyQuakeToFoundations(this DestructibleBuilding building,float intensity,float heightBand=1.1f){
+            if(!building||building.Graph==null)return false;
+            var impact=new DestructionImpact{
+                origin=building.transform.position,
+                point=building.transform.position+Vector3.up*.2f,
+                normal=Vector3.up,
+                direction=Vector3.up,
+                intensity=intensity,
+                radius=Mathf.Max(1.2f,heightBand*1.4f),
+                impulse=Mathf.Clamp(intensity*.15f,1.5f,10f),
+                element="rock",
+                damageKind="quake"
+            };
+            return building.ApplyImpact(impact);
+        }
+
         /// <summary>Fire softens flammable profiles (wood/ceramic) near the impact before further hits.</summary>
         public static void ApplyFireWeaken(this DestructibleBuilding building,Vector3 point,float radius,float weaken=.35f,float duration=8f){
             if(!building)return;

@@ -231,6 +231,9 @@ namespace BrawlArcano.Magic {
                         destructible.ApplyIceBrittle(hitPoint,Mathf.Max(.6f,s.spec.radius), .4f, 5.5f);
                     if(s.spec.element=="fire")
                         destructible.ApplyFireWeaken(hitPoint,Mathf.Max(.7f,s.spec.radius), .38f, 8f);
+                    if(s.spec.id=="rock_quake"||(s.spec.element=="rock"&&s.spec.id.IndexOf("quake",System.StringComparison.OrdinalIgnoreCase)>=0)){
+                        localized=destructible.ApplyQuakeToFoundations(amount,Mathf.Max(1f,s.spec.radius*1.5f));
+                    }
                     if(s.spec.element=="gravity"||s.spec.id.IndexOf("tele",System.StringComparison.OrdinalIgnoreCase)>=0){
                         Vector3 pull=origin.HasValue?(origin.Value-hitPoint):(owner?owner.Center-hitPoint:blast);
                         localized=destructible.TryTelekinesisRip(hitPoint,pull,amount,Mathf.Max(.5f,s.spec.radius));

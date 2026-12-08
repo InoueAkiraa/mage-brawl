@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "mode": "blender",
+  "fbx": "unity/Assets/BrawlArcano/Art/Generated/Buildings/beam_17.fbx",
+  "manifest": "unity/Assets/BrawlArcano/Art/Generated/Buildings/beam_17.manifest.json",
+  "chunks": 6,
+  "bonds": 5,
+  "seed": 17,
+  "type": "beam"
+}
