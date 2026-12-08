@@ -53,13 +53,23 @@ namespace BrawlArcano.Destruction {
             return building.ApplyImpact(impact);
         }
 
-        /// <summary>Fire softens flammable profiles (wood/ceramic) near the impact before further hits.</summary>
+        /// <summary>
+        /// Fire softens flammable profiles (wood/ceramic) near the impact.
+        /// Stone/ice get a milder heat-shock so SpellCombat fire is not a pure no-op on masonry.
+        /// </summary>
         public static void ApplyFireWeaken(this DestructibleBuilding building,Vector3 point,float radius,float weaken=.35f,float duration=8f){
             if(!building)return;
             var profile=building.MaterialProfile;
-            if(profile&&profile.fireMultiplier<1.05f&&profile.id!="wood"&&profile.id!="ceramic")return;
+            float amount=weaken;
+            if(profile){
+                var id=(profile.id??"").Trim().ToLowerInvariant();
+                bool flammable=id=="wood"||id=="ceramic"||profile.fireMultiplier>=1.05f;
+                bool masonry=id=="stone"||id=="ice"||id=="basalt"||id.Length==0;
+                if(!flammable&&!masonry)return;
+                if(!flammable&&masonry)amount=weaken*.42f; // heat shock, not burn-through
+            }
             var host=building.gameObject.GetComponent<MaterialWeakenZone>()??building.gameObject.AddComponent<MaterialWeakenZone>();
-            host.Configure(building,point,radius,weaken,duration,"fire");
+            host.Configure(building,point,radius,amount,duration,"fire");
         }
 
         /// <summary>Water soaks porous materials (wood/ceramic/stone) — temporary bond softener.</summary>

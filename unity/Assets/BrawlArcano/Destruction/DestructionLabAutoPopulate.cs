@@ -46,6 +46,10 @@ namespace BrawlArcano.Destruction {
                 AliasIfPresent("ruins_88","LabRuins");
                 AliasIfPresent("curtain_77","LabCurtain");
                 AliasIfPresent("icepillar_01","LabIceWall");
+                AliasIfPresent("door_05","LabDoor");
+                AliasIfPresent("window_08","LabWindow");
+                AliasIfPresent("stairs_14","LabStairs");
+                AliasIfPresent("foundation_02","LabFoundation");
                 if(!GameObject.Find("LabIceWall"))PlaceWall("LabIceWall",new Vector3(14,0,-4f),5,3,"ice");
             }
 

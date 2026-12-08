@@ -21,11 +21,13 @@ Pedidos de muro, torre, casa, ponte, ruína, portão, parede cortina, conversão
 3. Mesh: Blender headless `generate_asset.py` / `batch_generate.py` / `bake_hierarchy.py`
 4. Validar: `simulate_destruction.py`, `test_acceptance_am.py`, `stress_destruction.py`, `goal_audit_report.py`
 5. Cobertura de arenas (headless): `python3 tools/asset_factory/structure_coverage_report.py`
-6. Unity: Building Studio / `DestructiblePrefabBuilder` / Lab; magias só via `DestructionImpact`
-   - Sem ProjectBuilder: `sync_damage_kits_to_resources.py` + `sync_factory_buildings_to_resources.py` → `FactoryRuntimeSpawn`
-7. Online: `ColyseusSession.JoinAsync` → `OnlineDestructionBootstrap.NotifyJoined`; late join recebe `destruction_sync` (replay de impactos) — sem mudar schema `StructureState`
-8. Evidência visual headless A/C/D/E: `python3 tools/asset_factory/batch_destruction_demos.py`
-9. Lab Unity: menu **Create / Refresh Laboratory Scene** (ver `unity/Assets/BrawlArcano/Sandbox/README.md`)
+6. Unity: Building Studio / `DestructiblePrefabBuilder` / Lab; magias via `DestructionSpellRouter` → `DestructionImpact`
+   - Sem ProjectBuilder: `sync_factory_buildings_to_resources.py` (default: todos os FBX) + `sync_damage_kits_to_resources.py` + `kit_layout.py` → `FactoryRuntimeSpawn`
+   - Studio também tem **Run Coverage Report** / **Run Goal Audit**
+7. Online: `ColyseusSession.JoinAsync` → `OnlineDestructionBootstrap.NotifyJoined`; late join recebe `destruction_sync`; icewall: `wall_placed`/`struct_hit` — sem mudar schema `StructureState`
+8. Evidência visual headless A/C/D/E: `batch_destruction_demos.py`; colapso Bullet D/E/F: `simulate_blender_phys_collapse.py --render-dir docs/unity/media`
+9. Lab Unity: menu **Create / Refresh Laboratory Scene** (ver `unity/Assets/BrawlArcano/Sandbox/README.md`); `FireAt` usa o mesmo router elemental do combate
+10. Fidelidade de cover: `authored_damage_blocks` > `factory_kit_layout_runtime` > Plans > grid (`structure_coverage_report.py`). `factory_prefab_available=0` com kits presentes é esperado (Citadel/biome heroes preservados).
 
 ## Regras duras
 - Não substituir `SpellCombat`, URP, Colyseus schema, nem envelopes de colisão de cover HP.

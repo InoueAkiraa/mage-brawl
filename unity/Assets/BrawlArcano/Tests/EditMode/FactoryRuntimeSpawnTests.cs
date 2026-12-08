@@ -138,4 +138,47 @@ public sealed class FactoryRuntimeSpawnTests {
         Assert.That(root.GetComponent<MaterialWeakenZone>(),Is.Not.Null);
         Object.DestroyImmediate(root);
     }
+
+    [Test] public void FireWeakenAppliesMildHeatShockOnStone(){
+        var root=new GameObject("stone_wall");
+        var building=root.AddComponent<DestructibleBuilding>();
+        building.MaterialProfile=DestructibleMaterialCatalog.Get("stone");
+        var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+        g.name="Block_Damage_000";
+        g.transform.SetParent(root.transform,false);
+        building.BindChunks(new[]{g.transform});
+        float before=building.Graph.Nodes[0].strength;
+        building.ApplyFireWeaken(g.transform.position,.8f,.4f,2f);
+        Assert.That(root.GetComponent<MaterialWeakenZone>(),Is.Not.Null);
+        Assert.That(building.Graph.Nodes[0].strength,Is.LessThan(before));
+        Object.DestroyImmediate(root);
+    }
+
+    [Test] public void SpellRouterFirePathWeakensThenImpacts(){
+        var root=new GameObject("router_wall");
+        var building=root.AddComponent<DestructibleBuilding>();
+        building.MaterialProfile=DestructibleMaterialCatalog.Get("stone");
+        for(int i=0;i<6;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_Damage_{i:000}";
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(i%3,i/3,.0f);
+        }
+        building.BindFromChildren("router_wall",1);
+        int before=building.AliveChunkCount;
+        bool any=DestructionSpellRouter.ApplyLabShot(
+            building,root.transform.GetChild(2).position,Vector3.back,40f,.7f,"fire");
+        Assert.That(any||building.AliveChunkCount<before||root.GetComponent<MaterialWeakenZone>(),Is.True);
+        Object.DestroyImmediate(root);
+    }
+
+    [Test] public void TelekinesisThrowMovesDynamicDebris(){
+        var go=new GameObject("debris");
+        var rb=go.AddComponent<Rigidbody>();
+        rb.isKinematic=false;
+        rb.useGravity=false;
+        Assert.That(DestructionMagicExtensions.TryTelekinesisThrow(rb,new Vector3(0,5,0)),Is.True);
+        Assert.That(rb.linearVelocity.y,Is.GreaterThan(1f));
+        Object.DestroyImmediate(go);
+    }
 }

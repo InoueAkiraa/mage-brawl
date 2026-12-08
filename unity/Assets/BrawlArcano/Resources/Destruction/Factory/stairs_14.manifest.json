@@ -1,0 +1,498 @@
+{
+  "schema_version": 1,
+  "schema": "destruction.manifest.v1",
+  "generator": "stairs",
+  "generator_version": 1,
+  "params": {
+    "type": "stairs",
+    "seed": 14,
+    "steps": 10,
+    "tread": 0.32,
+    "rise": 0.18,
+    "width": 1.4,
+    "profile": "citadel"
+  },
+  "input_hash": "d3410e57d0a9979c",
+  "chunks": [
+    {
+      "role": "foundation",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 3,
+      "center": [
+        0.16,
+        0.0,
+        0.09
+      ],
+      "size": [
+        0.2921,
+        1.4,
+        0.17
+      ],
+      "bevel": 0.035,
+      "strength": 1.05,
+      "density": 2200.0,
+      "anchored": true,
+      "id": "stairs_0000000e_0000",
+      "name": "Block_Damage_000"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 3,
+      "center": [
+        0.48,
+        0.0,
+        0.27
+      ],
+      "size": [
+        0.3041,
+        1.4,
+        0.17
+      ],
+      "bevel": 0.035,
+      "strength": 1.05,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "stairs_0000000e_0001",
+      "name": "Block_Damage_001"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 3,
+      "center": [
+        0.8,
+        0.0,
+        0.45
+      ],
+      "size": [
+        0.303,
+        1.4,
+        0.17
+      ],
+      "bevel": 0.035,
+      "strength": 1.05,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "stairs_0000000e_0002",
+      "name": "Block_Damage_002"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 3,
+      "center": [
+        1.12,
+        0.0,
+        0.63
+      ],
+      "size": [
+        0.3088,
+        1.4,
+        0.17
+      ],
+      "bevel": 0.035,
+      "strength": 1.05,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "stairs_0000000e_0003",
+      "name": "Block_Damage_003"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 3,
+      "center": [
+        1.44,
+        0.0,
+        0.81
+      ],
+      "size": [
+        0.2954,
+        1.4,
+        0.17
+      ],
+      "bevel": 0.035,
+      "strength": 1.05,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "stairs_0000000e_0004",
+      "name": "Block_Damage_004"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 3,
+      "center": [
+        1.76,
+        0.0,
+        0.99
+      ],
+      "size": [
+        0.2951,
+        1.4,
+        0.17
+      ],
+      "bevel": 0.035,
+      "strength": 1.05,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "stairs_0000000e_0005",
+      "name": "Block_Damage_005"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 3,
+      "center": [
+        2.08,
+        0.0,
+        1.17
+      ],
+      "size": [
+        0.3047,
+        1.4,
+        0.17
+      ],
+      "bevel": 0.035,
+      "strength": 1.05,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "stairs_0000000e_0006",
+      "name": "Block_Damage_006"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 3,
+      "center": [
+        2.4,
+        0.0,
+        1.35
+      ],
+      "size": [
+        0.3032,
+        1.4,
+        0.17
+      ],
+      "bevel": 0.035,
+      "strength": 1.05,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "stairs_0000000e_0007",
+      "name": "Block_Damage_007"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 3,
+      "center": [
+        2.72,
+        0.0,
+        1.53
+      ],
+      "size": [
+        0.2961,
+        1.4,
+        0.17
+      ],
+      "bevel": 0.035,
+      "strength": 1.05,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "stairs_0000000e_0008",
+      "name": "Block_Damage_008"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 3,
+      "center": [
+        3.04,
+        0.0,
+        1.71
+      ],
+      "size": [
+        0.3037,
+        1.4,
+        0.17
+      ],
+      "bevel": 0.035,
+      "strength": 1.05,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "stairs_0000000e_0009",
+      "name": "Block_Damage_009"
+    },
+    {
+      "role": "beam_primary",
+      "structural": true,
+      "material": "CitadelRecess",
+      "level": 2,
+      "center": [
+        1.6,
+        -0.78,
+        0.81
+      ],
+      "size": [
+        3.2,
+        0.14,
+        1.62
+      ],
+      "bevel": 0.02,
+      "strength": 1.2,
+      "density": 2200.0,
+      "anchored": true,
+      "id": "stairs_0000000e_0010",
+      "name": "Block_Damage_010"
+    },
+    {
+      "role": "beam_primary",
+      "structural": true,
+      "material": "CitadelRecess",
+      "level": 2,
+      "center": [
+        1.6,
+        0.78,
+        0.81
+      ],
+      "size": [
+        3.2,
+        0.14,
+        1.62
+      ],
+      "bevel": 0.02,
+      "strength": 1.2,
+      "density": 2200.0,
+      "anchored": true,
+      "id": "stairs_0000000e_0011",
+      "name": "Block_Damage_011"
+    }
+  ],
+  "bonds": [
+    {
+      "a": "stairs_0000000e_0000",
+      "b": "stairs_0000000e_0001",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.06
+    },
+    {
+      "a": "stairs_0000000e_0000",
+      "b": "stairs_0000000e_0010",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.06
+    },
+    {
+      "a": "stairs_0000000e_0000",
+      "b": "stairs_0000000e_0011",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.06
+    },
+    {
+      "a": "stairs_0000000e_0001",
+      "b": "stairs_0000000e_0002",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.06
+    },
+    {
+      "a": "stairs_0000000e_0001",
+      "b": "stairs_0000000e_0010",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.06
+    },
+    {
+      "a": "stairs_0000000e_0001",
+      "b": "stairs_0000000e_0011",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.06
+    },
+    {
+      "a": "stairs_0000000e_0002",
+      "b": "stairs_0000000e_0003",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.06
+    },
+    {
+      "a": "stairs_0000000e_0002",
+      "b": "stairs_0000000e_0010",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.06
+    },
+    {
+      "a": "stairs_0000000e_0002",
+      "b": "stairs_0000000e_0011",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.06
+    },
+    {
+      "a": "stairs_0000000e_0003",
+      "b": "stairs_0000000e_0004",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.06
+    },
+    {
+      "a": "stairs_0000000e_0003",
+      "b": "stairs_0000000e_0010",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.06
+    },
+    {
+      "a": "stairs_0000000e_0003",
+      "b": "stairs_0000000e_0011",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.06
+    },
+    {
+      "a": "stairs_0000000e_0004",
+      "b": "stairs_0000000e_0005",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.06
+    },
+    {
+      "a": "stairs_0000000e_0004",
+      "b": "stairs_0000000e_0010",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.06
+    },
+    {
+      "a": "stairs_0000000e_0004",
+      "b": "stairs_0000000e_0011",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.06
+    },
+    {
+      "a": "stairs_0000000e_0005",
+      "b": "stairs_0000000e_0006",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.06
+    },
+    {
+      "a": "stairs_0000000e_0005",
+      "b": "stairs_0000000e_0010",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.06
+    },
+    {
+      "a": "stairs_0000000e_0005",
+      "b": "stairs_0000000e_0011",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.06
+    },
+    {
+      "a": "stairs_0000000e_0006",
+      "b": "stairs_0000000e_0007",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.06
+    },
+    {
+      "a": "stairs_0000000e_0006",
+      "b": "stairs_0000000e_0010",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.06
+    },
+    {
+      "a": "stairs_0000000e_0006",
+      "b": "stairs_0000000e_0011",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.06
+    },
+    {
+      "a": "stairs_0000000e_0007",
+      "b": "stairs_0000000e_0008",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.06
+    },
+    {
+      "a": "stairs_0000000e_0007",
+      "b": "stairs_0000000e_0010",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.06
+    },
+    {
+      "a": "stairs_0000000e_0007",
+      "b": "stairs_0000000e_0011",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.06
+    },
+    {
+      "a": "stairs_0000000e_0008",
+      "b": "stairs_0000000e_0009",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.06
+    },
+    {
+      "a": "stairs_0000000e_0008",
+      "b": "stairs_0000000e_0010",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.06
+    },
+    {
+      "a": "stairs_0000000e_0008",
+      "b": "stairs_0000000e_0011",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.06
+    },
+    {
+      "a": "stairs_0000000e_0009",
+      "b": "stairs_0000000e_0010",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.06
+    },
+    {
+      "a": "stairs_0000000e_0009",
+      "b": "stairs_0000000e_0011",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.06
+    }
+  ],
+  "anchors": [
+    "stairs_0000000e_0000",
+    "stairs_0000000e_0010",
+    "stairs_0000000e_0011"
+  ],
+  "materials": [
+    "CitadelAshlar",
+    "CitadelTrim",
+    "CitadelRecess",
+    "BrokenInterior"
+  ]
+}

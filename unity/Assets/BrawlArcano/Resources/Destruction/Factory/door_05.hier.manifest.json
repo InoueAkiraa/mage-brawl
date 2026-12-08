@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "schema": "destruction.manifest.v1",
+  "generator": "door+hierarchy",
+  "generator_version": 1,
+  "params": {
+    "type": "door",
+    "seed": 5,
+    "width": 1.1,
+    "height": 2.2,
+    "thickness": 0.12,
+    "profile": "citadel"
+  },
+  "input_hash": "a675de6447645a48",
+  "chunks": [
+    {
+      "role": "foundation",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        0,
+        0,
+        0.06
+      ],
+      "size": [
+        1.34,
+        0.18,
+        0.12
+      ],
+      "bevel": 0.015,
+      "strength": 1.0,
+      "density": 1800.0,
+      "anchored": true,
+      "id": "door_00000005_0000",
+      "name": "Block_Damage_000"
+    },
+    {
+      "role": "beam_primary",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        0,
+        0,
+        2.26
+      ],
+      "size": [
+        1.34,
+        0.18,
+        0.12
+      ],
+      "bevel": 0.015,
+      "strength": 1.0,
+      "density": 1800.0,
+      "anchored": false,
+      "id": "door_00000005_0001",
+      "name": "Block_Damage_001"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        -0.63,
+        0,
+        1.1
+      ],
+      "size": [
+        0.16,
+        0.18,
+        2.2
+      ],
+      "bevel": 0.015,
+      "strength": 1.0,
+      "density": 1800.0,
+      "anchored": true,
+      "id": "door_00000005_0002",
+      "name": "Block_Damage_002"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        0.63,
+        0,
+        1.1
+      ],
+      "size": [
+        0.16,
+        0.18,
+        2.2
+      ],
+      "bevel": 0.015,
+      "strength": 1.0,
+      "density": 1800.0,
+      "anchored": true,
+      "id": "door_00000005_0003",
+      "name": "Block_Damage_003"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        -0.36,
+        -0.012,
+        1.1
+      ],
+      "size": [
+        0.21,
+        0.12,
+        2.0
+      ],
+      "bevel": 0.01,
+      "strength": 0.4622901694889702,
+      "density": 650.0,
+      "anchored": false,
+      "fiber": "vertical",
+      "id": "door_00000005_0004",
+      "name": "Block_Damage_004"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        -0.14,
+        -0.012,
+        1.1
+      ],
+      "size": [
+        0.21,
+        0.12,
+        2.0
+      ],
+      "bevel": 0.01,
+      "strength": 0.47417869892607295,
+      "density": 650.0,
+      "anchored": false,
+      "fiber": "vertical",
+      "id": "door_00000005_0005",
+      "name": "Block_Damage_005"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        0.08,
+        -0.012,
+        1.1
+      ],
+      "size": [
+        0.21,
+        0.12,
+        2.0
+      ],
+      "bevel": 0.01,
+      "strength": 0.4795193565565697,
+      "density": 650.0,
+      "anchored": false,
+      "fiber": "vertical",
+      "id": "door_00000005_0006",
+      "name": "Block_Damage_006"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        0.3,
+        -0.012,
+        1.1
+      ],
+      "size": [
+        0.21,
+        0.12,
+        2.0
+      ],
+      "bevel": 0.01,
+      "strength": 0.49424502837770506,
+      "density": 650.0,
+      "anchored": false,
+      "fiber": "vertical",
+      "id": "door_00000005_0007",
+      "name": "Block_Damage_007"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        0.48,
+        -0.012,
+        1.1
+      ],
+      "size": [
+        0.13,
+        0.12,
+        2.0
+      ],
+      "bevel": 0.01,
+      "strength": 0.4739898574739931,
+      "density": 650.0,
+      "anchored": false,
+      "fiber": "vertical",
+      "id": "door_00000005_0008",
+      "name": "Block_Damage_008"
+    }
+  ],
+  "bonds": [
+    {
+      "a": "door_00000005_0000",
+      "b": "door_00000005_0002",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.04
+    },
+    {
+      "a": "door_00000005_0000",
+      "b": "door_00000005_0003",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.04
+    },
+    {
+      "a": "door_00000005_0000",
+      "b": "door_00000005_0004",
+      "kind": "hinge",
+      "strength": 0.3,
+      "area": 0.04
+    },
+    {
+      "a": "door_00000005_0000",
+      "b": "door_00000005_0005",
+      "kind": "hinge",
+      "strength": 0.3,
+      "area": 0.04
+    },
+    {
+      "a": "door_00000005_0000",
+      "b": "door_00000005_0006",
+      "kind": "hinge",
+      "strength": 0.3,
+      "area": 0.04
+    },
+    {
+      "a": "door_00000005_0000",
+      "b": "door_00000005_0007",
+      "kind": "hinge",
+      "strength": 0.3,
+      "area": 0.04
+    },
+    {
+      "a": "door_00000005_0000",
+      "b": "door_00000005_0008",
+      "kind": "hinge",
+      "strength": 0.3,
+      "area": 0.04
+    },
+    {
+      "a": "door_00000005_0001",
+      "b": "door_00000005_0002",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.04
+    },
+    {
+      "a": "door_00000005_0001",
+      "b": "door_00000005_0003",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.04
+    },
+    {
+      "a": "door_00000005_0003",
+      "b": "door_00000005_0008",
+      "kind": "hinge",
+      "strength": 0.3,
+      "area": 0.04
+    },
+    {
+      "a": "door_00000005_0004",
+      "b": "door_00000005_0005",
+      "kind": "hinge",
+      "strength": 0.3,
+      "area": 0.04
+    },
+    {
+      "a": "door_00000005_0005",
+      "b": "door_00000005_0006",
+      "kind": "hinge",
+      "strength": 0.3,
+      "area": 0.04
+    },
+    {
+      "a": "door_00000005_0006",
+      "b": "door_00000005_0007",
+      "kind": "hinge",
+      "strength": 0.3,
+      "area": 0.04
+    },
+    {
+      "a": "door_00000005_0007",
+      "b": "door_00000005_0008",
+      "kind": "hinge",
+      "strength": 0.3,
+      "area": 0.04
+    }
+  ],
+  "anchors": [
+    "door_00000005_0000",
+    "door_00000005_0002",
+    "door_00000005_0003"
+  ],
+  "materials": [
+    "Timber",
+    "CitadelTrim",
+    "BrokenInterior"
+  ],
+  "hierarchy_bake": {
+    "schema": "destruction.hierarchy.v1",
+    "expanded_parents": [],
+    "roles": [
+      "infill_wall",
+      "structural_wall"
+    ],
+    "seed": 0
+  }
+}

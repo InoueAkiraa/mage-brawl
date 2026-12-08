@@ -10,7 +10,8 @@ namespace BrawlArcano.Destruction {
 
         public static readonly string[] LabHeroes={
             "wall_stone_42","wall_wood_07","pillar_11","wizard_tower_99",
-            "bridge_21","house_55","glass_03","curtain_77","ruins_88","gate_33"
+            "bridge_21","house_55","glass_03","curtain_77","ruins_88","gate_33",
+            "door_05","window_08","stairs_14","foundation_02"
         };
 
         public static GameObject TryLoadModel(string stem){

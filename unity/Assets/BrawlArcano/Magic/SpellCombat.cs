@@ -219,36 +219,17 @@ namespace BrawlArcano.Magic {
             var destructible=st.GetComponent<DestructibleBuilding>()??st.GetComponentInChildren<DestructibleBuilding>(true);
             bool localized=false;
             if(destructible){
-                // Wind / blade-like spells prefer a directional cut (OpenFracture optional for single chunks).
-                bool windCut=s.spec.element=="wind"||s.spec.id.IndexOf("blade",System.StringComparison.OrdinalIgnoreCase)>=0
-                    ||s.spec.id.IndexOf("slash",System.StringComparison.OrdinalIgnoreCase)>=0;
-                if(windCut){
-                    Vector3 from=origin??(owner?owner.Center:hitPoint-blast);
-                    Vector3 dir=(hitPoint-from);if(dir.sqrMagnitude<.0001f)dir=blast;
-                    destructible.SetFractureBackend(new OpenFractureBackend());
-                    localized=destructible.ApplyDirectionalCut(hitPoint-dir.normalized*.2f,dir.normalized,Mathf.Max(1.2f,s.spec.radius*2.5f),.35f,amount,"wind");
-                }
-                if(!localized){
-                    if(s.spec.element=="ice")
-                        destructible.ApplyIceBrittle(hitPoint,Mathf.Max(.6f,s.spec.radius), .4f, 5.5f);
-                    if(s.spec.element=="fire")
-                        destructible.ApplyFireWeaken(hitPoint,Mathf.Max(.7f,s.spec.radius), .38f, 8f);
-                    if(s.spec.element=="water")
-                        destructible.ApplyWaterSoak(hitPoint,Mathf.Max(.7f,s.spec.radius), .28f, 7f);
-                    if(s.spec.element=="thunder")
-                        destructible.ApplyThunderShock(hitPoint,Mathf.Max(.55f,s.spec.radius), .42f, 3.5f);
-                    if(s.spec.id=="rock_quake"||(s.spec.element=="rock"&&s.spec.id.IndexOf("quake",System.StringComparison.OrdinalIgnoreCase)>=0)){
-                        localized=destructible.ApplyQuakeToFoundations(amount,Mathf.Max(1f,s.spec.radius*1.5f));
-                    }
-                    if(s.spec.element=="gravity"||s.spec.id.IndexOf("tele",System.StringComparison.OrdinalIgnoreCase)>=0){
-                        Vector3 pull=origin.HasValue?(origin.Value-hitPoint):(owner?owner.Center-hitPoint:blast);
-                        localized=destructible.TryTelekinesisRip(hitPoint,pull,amount,Mathf.Max(.5f,s.spec.radius));
-                    }
-                    if(!localized){
-                        var impact=DestructionImpact.FromSpell(hitPoint,normal??blast,origin??(owner?owner.Center:hitPoint-blast),amount,s.spec.radius,s.spec.element,owner?owner.gameObject:null);
-                        localized=destructible.ApplyImpact(impact);
-                    }
-                }
+                Vector3 from=origin??(owner?owner.Center:hitPoint-blast);
+                localized=DestructionSpellRouter.Apply(destructible,new DestructionSpellRouter.Request{
+                    hitPoint=hitPoint,
+                    blast=blast,
+                    origin=from,
+                    intensity=amount,
+                    radius=s.spec.radius,
+                    element=s.spec.element,
+                    spellId=s.spec.id,
+                    source=owner?owner.gameObject:null
+                });
             }
             bool collapsed=st.ApplyHp(st.Hp-amount,now,s.Color,blast,s.spec.element,hitPoint);
             if(!collapsed&&origin.HasValue)MarkStructureContact(st,s,origin.Value,normal,amount);

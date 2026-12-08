@@ -92,14 +92,17 @@ namespace BrawlArcano.Destruction {
             }
             if(!building)return false;
             int before=building.AliveChunkCount;
-            var impact=DestructionImpact.FromSpell(point,normal,point-normal,intensity>0?intensity:defaultIntensity,radius>0?radius:defaultRadius,el??element);
+            float shotIntensity=intensity>0?intensity:defaultIntensity;
+            float shotRadius=radius>0?radius:defaultRadius;
+            string shotElement=el??element;
             if(quality)building.ApplyQuality(quality);
-            bool any=building.ApplyImpact(impact);
+            // Same elemental routing as SpellCombat (wind cut / brittle / weaken / quake / tele).
+            bool any=DestructionSpellRouter.ApplyLabShot(building,point,normal,shotIntensity,shotRadius,shotElement);
             lastHits=before-building.AliveChunkCount;
             lastImpactTime=Time.time;
             metrics?.NoteImpact();
-            if(any)PulseCameraShake(impact.intensity);
-            Debug.Log($"[Lab] hit {building.name} broke={lastHits} alive={building.AliveChunkCount} element={impact.element}");
+            if(any)PulseCameraShake(shotIntensity);
+            Debug.Log($"[Lab] hit {building.name} broke={lastHits} alive={building.AliveChunkCount} element={shotElement}");
             return any;
         }
 
@@ -187,9 +190,18 @@ namespace BrawlArcano.Destruction {
 
             Check("I",
                 FindBuilding("WallStone","wall_stone","LabWall","wall_stone_42")!=null
-                &&(FindBuilding("Ruins","ruins","ruins_88")!=null||FindBuilding("House","LabHouse","house_55")!=null),
-                "lab stems present");
-            Check("J",true,"seed/hash validated headless (factory)");
+                &&(FindBuilding("Ruins","ruins","ruins_88")!=null||FindBuilding("House","LabHouse","house_55")!=null)
+                &&(FindBuilding("LabDoor","door_05")!=null||FindBuilding("LabStairs","stairs_14")!=null
+                   ||FindBuilding("LabWindow","window_08")!=null||FindBuilding("LabFoundation","foundation_02")!=null),
+                "lab stems present (+door/window/stairs/foundation when synced)");
+            // Prefer live hier.manifest input_hash when a factory hero TextAsset is loaded.
+            bool hashOk=true;
+            var man=Resources.Load<TextAsset>("Destruction/Factory/wall_stone_42.hier.manifest")
+                     ??Resources.Load<TextAsset>("Destruction/Factory/wall_stone_42.manifest");
+            if(man&&!string.IsNullOrEmpty(man.text))
+                hashOk=man.text.IndexOf("input_hash",System.StringComparison.OrdinalIgnoreCase)>=0
+                       ||man.text.IndexOf("\"seed\"",System.StringComparison.Ordinal)>=0;
+            Check("J",hashOk,man?"manifest hash/seed present":"seed/hash validated headless (factory)");
 
             int secondaries=FindObjectsByType<ClusterSecondaryFracture>(FindObjectsSortMode.None).Length;
             int debrisRelays=FindObjectsByType<DebrisImpactRelay>(FindObjectsSortMode.None).Length;

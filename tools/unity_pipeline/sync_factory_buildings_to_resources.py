@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "unity/Assets/BrawlArcano/Art/Generated/Buildings"
 DST = ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/Factory"
 
-# Lab / acceptance heroes (seeded demos + material contrast).
+# Shortlist used by --heroes-only (acceptance demos + material contrast).
 HEROES = (
     "wall_stone_42",
     "wall_wood_07",
@@ -30,6 +30,10 @@ HEROES = (
     "curtain_77",
     "ruins_88",
     "gate_33",
+    "door_05",
+    "window_08",
+    "stairs_14",
+    "foundation_02",
 )
 
 SUFFIXES = (
@@ -118,14 +122,25 @@ def sync_one(stem: str, check: bool) -> list[str]:
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--check", action="store_true")
-    p.add_argument("--all-fbx", action="store_true", help="Sync every *.fbx stem under Buildings")
+    p.add_argument(
+        "--all-fbx",
+        action="store_true",
+        help="Sync every *.fbx stem under Buildings (default when neither flag is set)",
+    )
+    p.add_argument(
+        "--heroes-only",
+        action="store_true",
+        help="Sync only the HEROES shortlist (acceptance stems)",
+    )
     args = p.parse_args()
 
     if not SRC.is_dir():
         raise SystemExit(f"missing {SRC}")
 
-    stems = list(HEROES)
-    if args.all_fbx:
+    if args.heroes_only and not args.all_fbx:
+        stems = list(HEROES)
+    else:
+        # Default (and --all-fbx): every Buildings/*.fbx so Lab/Studio see door/window/stairs/etc.
         stems = sorted({f.stem for f in SRC.glob("*.fbx")})
 
     missing_all: list[str] = []
@@ -133,9 +148,9 @@ def main() -> int:
         missing_all.extend(sync_one(stem, check=args.check))
 
     if args.check:
-        # Require FBX + at least one manifest for each hero
+        # Require FBX + at least one manifest for each stem
         data_missing = [m for m in missing_all if not m.endswith(".meta")]
-        print("HEROES", len(stems), "DATA_MISSING", len(data_missing))
+        print("STEMS", len(stems), "DATA_MISSING", len(data_missing))
         if data_missing:
             print("MISSING", ", ".join(data_missing[:20]))
             return 1

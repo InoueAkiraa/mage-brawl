@@ -114,11 +114,24 @@ namespace BrawlArcano.EditorTools {
             return p.ExitCode;
         }
 
-        /// <summary>Mirror Generated Buildings/DamageKits into Resources so Lab/runtime work without ProjectBuilder.</summary>
+        /// <summary>Mirror Generated Buildings/DamageKits + KitLayouts into Resources so Lab/runtime work without ProjectBuilder.</summary>
         public static void SyncRuntimeResources(){
             var root=RepoRoot;
-            RunPython(Path.Combine(root,"tools","unity_pipeline","sync_factory_buildings_to_resources.py"),"");
+            RunPython(Path.Combine(root,"tools","unity_pipeline","sync_factory_buildings_to_resources.py"),"--all-fbx");
             RunPython(Path.Combine(root,"tools","unity_pipeline","sync_damage_kits_to_resources.py"),"");
+            RunPython(Path.Combine(root,"tools","asset_factory","kit_layout.py"),"");
+        }
+
+        [MenuItem(Menu+"Run Coverage Report (headless)")]
+        public static void MenuCoverageReport(){
+            RunPython(Path.Combine(RepoRoot,"tools","asset_factory","structure_coverage_report.py"),"");
+            UnityEngine.Debug.Log("[AssetFactory] coverage report refreshed.");
+        }
+
+        [MenuItem(Menu+"Run Goal Audit (headless)")]
+        public static void MenuGoalAudit(){
+            RunPython(Path.Combine(RepoRoot,"tools","asset_factory","goal_audit_report.py"),"");
+            UnityEngine.Debug.Log("[AssetFactory] goal audit refreshed.");
         }
 
         [MenuItem(Menu+"Sync Factory/DamageKits → Resources")]
