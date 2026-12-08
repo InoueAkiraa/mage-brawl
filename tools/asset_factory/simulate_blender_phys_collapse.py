@@ -37,6 +37,13 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--scenario", choices=["D", "E", "F"], default="E")
     p.add_argument("--frames", type=int, default=48)
     p.add_argument("--out", type=Path, default=ROOT / "docs/unity/destruction_blender_phys_collapse.json")
+    p.add_argument(
+        "--render-dir",
+        type=Path,
+        default=None,
+        help="If set, write before/after PNG stills (EEVEE) into this directory.",
+    )
+    p.add_argument("--render-size", type=int, default=768)
     return p.parse_args(argv)
 
 
@@ -174,15 +181,83 @@ def _step(frames: int) -> None:
         bpy.context.view_layer.update()
 
 
+def _setup_camera_lights(bodies) -> None:
+    import bpy
+    from mathutils import Vector
+
+    if bpy.context.scene.world is None:
+        bpy.context.scene.world = bpy.data.worlds.new("World")
+    world = bpy.context.scene.world
+    world.use_nodes = True
+    bg = world.node_tree.nodes.get("Background")
+    if bg:
+        bg.inputs[0].default_value = (0.14, 0.13, 0.12, 1)
+        bg.inputs[1].default_value = 0.55
+
+    min_c = [1e9, 1e9, 1e9]
+    max_c = [-1e9, -1e9, -1e9]
+    for ob in bodies:
+        for corner in ob.bound_box:
+            w = ob.matrix_world @ Vector(corner)
+            for i in range(3):
+                min_c[i] = min(min_c[i], float(w[i]))
+                max_c[i] = max(max_c[i], float(w[i]))
+    cx = (min_c[0] + max_c[0]) * 0.5
+    cy = (min_c[1] + max_c[1]) * 0.5
+    cz = (min_c[2] + max_c[2]) * 0.5
+    extent = max(max_c[0] - min_c[0], max_c[1] - min_c[1], max_c[2] - min_c[2], 1.0)
+
+    key = bpy.data.lights.new("Key", "SUN")
+    key.energy = 2.4
+    key.color = (1.0, 0.94, 0.82)
+    key_ob = bpy.data.objects.new("Key", key)
+    bpy.context.collection.objects.link(key_ob)
+    key_ob.rotation_euler = (math.radians(48), math.radians(12), math.radians(28))
+
+    cam_data = bpy.data.cameras.new("CollapseCam")
+    cam = bpy.data.objects.new("CollapseCam", cam_data)
+    bpy.context.collection.objects.link(cam)
+    dist = extent * 2.35
+    cam.location = (cx + dist * 0.72, cy - dist * 0.55, cz + dist * 0.78)
+    direction = Vector((cx, cy, cz)) - cam.location
+    cam.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
+    bpy.context.scene.camera = cam
+
+
+def _render_still(path: Path, size: int) -> None:
+    import bpy
+
+    scene = bpy.context.scene
+    try:
+        scene.render.engine = "BLENDER_EEVEE_NEXT"
+    except Exception:
+        scene.render.engine = "BLENDER_WORKBENCH"
+    scene.render.resolution_x = size
+    scene.render.resolution_y = size
+    scene.render.filepath = str(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    bpy.ops.render.render(write_still=True)
+
+
 def run_in_blender(args: argparse.Namespace) -> dict:
     import bpy
 
     plan = load_plan(args.type, args.seed, args.floors)
     built = _build_scene(plan, args.scenario)
     bodies = built["bodies"]
+    renders: dict[str, str] = {}
+    if args.render_dir and bodies:
+        _setup_camera_lights(bodies)
+        before = Path(args.render_dir) / f"{args.type}_{args.seed}_{args.scenario}_before.png"
+        _render_still(before, args.render_size)
+        renders["before"] = str(before.relative_to(ROOT)) if before.is_relative_to(ROOT) else str(before)
     com0 = _center_mass(bodies)
     _step(args.frames)
     com1 = _center_mass(bodies)
+    if args.render_dir and bodies:
+        after = Path(args.render_dir) / f"{args.type}_{args.seed}_{args.scenario}_after.png"
+        _render_still(after, args.render_size)
+        renders["after"] = str(after.relative_to(ROOT)) if after.is_relative_to(ROOT) else str(after)
 
     drop = 0.0
     tip = 0.0
@@ -232,6 +307,7 @@ def run_in_blender(args: argparse.Namespace) -> dict:
         "lever_m": round(lever, 4),
         "note": "Blender Bullet evidence — Unity PhysX PlayMode still required for destruction_physx_gate.py",
         "blender": bpy.app.version_string,
+        "renders": renders or None,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

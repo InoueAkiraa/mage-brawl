@@ -39,9 +39,11 @@ namespace BrawlArcano.Destruction {
             }
             if(world.size.sqrMagnitude<.01f)return 0;
 
+            // Trees/statues keep hero meshes; ice walls replace fx monolith with tinted ashlar so holes are visible.
             bool keepVisual=kind=="tree"||kind=="bigtree"||kind=="statue";
             if(!keepVisual)HideMonolith(renderers);
             Material mat=PickMaterial(renderers,kind);
+            if(IsIceKind(kind))mat=IceAshlarMaterial(mat);
 
             // Net-sync path: same envelope as server destructionChunks.destructibleEnvelope.
             // DamageKits FBX (true ashlar Block_*) → KitLayouts cubes → Plans → grid.
@@ -49,7 +51,7 @@ namespace BrawlArcano.Destruction {
                 var env=EnvelopeFromSpec(spec);
                 if(env.size.sqrMagnitude>.01f){
                     int fromFbxEnv=TrySpawnFromDamageKit(visualRoot,kind,env,maxChunks);
-                    if(fromFbxEnv>=4)return fromFbxEnv;
+                    if(fromFbxEnv>=4){if(IsIceKind(kind))TintIceAshlar(visualRoot);return fromFbxEnv;}
                     int fromKitEnv=TrySpawnFromKitLayout(visualRoot,kind,env,mat,maxChunks);
                     if(fromKitEnv>=4)return fromKitEnv;
                     int fromPlanEnv=TrySpawnFromPlan(visualRoot,kind,env,mat,maxChunks);
@@ -61,13 +63,44 @@ namespace BrawlArcano.Destruction {
 
             Bounds layout=DestructibleVisualBounds(world,kind);
             int fromFbx=TrySpawnFromDamageKit(visualRoot,kind,layout,maxChunks);
-            if(fromFbx>=4)return fromFbx;
+            if(fromFbx>=4){if(IsIceKind(kind))TintIceAshlar(visualRoot);return fromFbx;}
             int fromKit=TrySpawnFromKitLayout(visualRoot,kind,layout,mat,maxChunks);
             if(fromKit>=4)return fromKit;
             int fromPlan=TrySpawnFromPlan(visualRoot,kind,layout,mat,maxChunks);
             if(fromPlan>=4)return fromPlan;
 
             return SpawnGrid(visualRoot,kind,layout,mat,cell,maxChunks);
+        }
+
+        public static bool IsIceKind(string kind){
+            if(string.IsNullOrEmpty(kind))return false;
+            kind=kind.Trim().ToLowerInvariant();
+            return kind=="ice"||kind=="icewall"||kind=="icepillar"||kind.Contains("glacier")||kind.Contains("ice");
+        }
+
+        static Material IceAshlarMaterial(Material source){
+            var ice=source?new Material(source):new Material(Shader.Find("Universal Render Pipeline/Lit")??Shader.Find("Standard"));
+            var c=new Color(.62f,.82f,.92f,.72f);
+            if(ice.HasProperty("_BaseColor"))ice.SetColor("_BaseColor",c);
+            if(ice.HasProperty("_Color"))ice.color=c;
+            if(ice.HasProperty("_Smoothness"))ice.SetFloat("_Smoothness",.85f);
+            return ice;
+        }
+
+        static void TintIceAshlar(Transform root){
+            if(!root)return;
+            var ice=new Color(.62f,.82f,.92f,.72f);
+            foreach(var r in root.GetComponentsInChildren<Renderer>(true)){
+                if(!r||!(r.name.StartsWith("Block_")||r.name.StartsWith("Chunk_")||(r.transform.parent&&r.transform.parent.name.StartsWith("RuntimeChunks"))))continue;
+                var mats=r.materials;
+                for(int i=0;i<mats.Length;i++){
+                    if(!mats[i])continue;
+                    if(mats[i].HasProperty("_BaseColor"))mats[i].SetColor("_BaseColor",ice);
+                    else if(mats[i].HasProperty("_Color"))mats[i].color=ice;
+                    if(mats[i].HasProperty("_Smoothness"))mats[i].SetFloat("_Smoothness",.85f);
+                }
+                r.materials=mats;
+            }
         }
 
         /// <summary>Resources path for authored damage_* ashlar FBX (null if kind unmapped).</summary>
@@ -423,15 +456,17 @@ namespace BrawlArcano.Destruction {
             var sh=Shader.Find("Universal Render Pipeline/Lit")??Shader.Find("Standard");
             var m=new Material(sh);
             m.name="RuntimeChunk_"+kind;
-            Color c=kind switch{
+            var k=(kind??"").Trim().ToLowerInvariant();
+            Color c=k switch{
                 "wood"=>new Color(.42f,.3f,.18f),
-                "ice"=>new Color(.65f,.78f,.9f),
+                "ice" or "icewall" or "icepillar"=>new Color(.62f,.82f,.92f,.72f),
                 "crystal"=>new Color(.25f,.55f,.52f),
                 "glass"=>new Color(.7f,.82f,.85f),
                 _=>new Color(.57f,.52f,.47f)
             };
             if(m.HasProperty("_BaseColor"))m.SetColor("_BaseColor",c);
             else m.color=c;
+            if(IsIceKind(k)&&m.HasProperty("_Smoothness"))m.SetFloat("_Smoothness",.85f);
             return m;
         }
     }

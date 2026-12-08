@@ -32,6 +32,7 @@ namespace BrawlArcano.Destruction {
                 PlacePillar("LabPillar",new Vector3(2,0,0),6);
                 PlaceTower("LabTower",new Vector3(6,0,3),4);
                 PlaceWall("LabBridgeDeck",new Vector3(-2,0,6),6,2);
+                PlaceWall("LabIceWall",new Vector3(10,0,0),5,3,"ice");
             }else{
                 // Stable named aliases for Laboratory acceptance suite T key.
                 AliasIfPresent("wall_stone_42","LabWall");
@@ -44,6 +45,8 @@ namespace BrawlArcano.Destruction {
                 AliasIfPresent("gate_33","LabGate");
                 AliasIfPresent("ruins_88","LabRuins");
                 AliasIfPresent("curtain_77","LabCurtain");
+                AliasIfPresent("icepillar_01","LabIceWall");
+                if(!GameObject.Find("LabIceWall"))PlaceWall("LabIceWall",new Vector3(14,0,-4f),5,3,"ice");
             }
 
             if(!Camera.main){
@@ -76,13 +79,15 @@ namespace BrawlArcano.Destruction {
             if(go&&go.name!=alias)go.name=alias;
         }
 
-        static void PlaceWall(string name,Vector3 pos,int cols,int rows){
+        static void PlaceWall(string name,Vector3 pos,int cols,int rows,string material="stone"){
             var root=new GameObject(name);
             root.transform.position=pos;
             var building=root.AddComponent<DestructibleBuilding>();
-            building.MaterialProfile=DestructibleMaterialCatalog.Get("stone");
+            building.MaterialProfile=DestructibleMaterialCatalog.Get(material);
             var chunks=new Transform[cols*rows];
             int n=0;
+            var ice=material=="ice";
+            var iceTint=new Color(.62f,.82f,.92f,.72f);
             for(int row=0;row<rows;row++)
             for(int col=0;col<cols;col++){
                 var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -90,6 +95,15 @@ namespace BrawlArcano.Destruction {
                 g.transform.SetParent(root.transform,false);
                 g.transform.localPosition=new Vector3(col-(cols-1)*.5f,row+.5f,0);
                 g.transform.localScale=new Vector3(.9f,.9f,.5f);
+                if(ice){
+                    var r=g.GetComponent<Renderer>();
+                    if(r&&r.sharedMaterial){
+                        var m=new Material(r.sharedMaterial);
+                        if(m.HasProperty("_BaseColor"))m.SetColor("_BaseColor",iceTint);
+                        else m.color=iceTint;
+                        r.sharedMaterial=m;
+                    }
+                }
                 chunks[n++]=g.transform;
             }
             building.BindChunks(chunks);
