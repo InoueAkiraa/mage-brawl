@@ -63,6 +63,8 @@ def gather() -> dict:
         run(["python3", "tools/unity_pipeline/sync_damage_kits_to_resources.py", "--check"]),
         run(["python3", "tools/unity_pipeline/sync_factory_buildings_to_resources.py", "--check"]),
         run(["python3", "tools/asset_factory/tests/test_plan_layout_parity.py"]),
+        run(["python3", "tools/asset_factory/tests/test_kit_layout.py"]),
+        run(["python3", "tools/asset_factory/kit_layout.py"]),
         run(["python3", "tools/asset_factory/nl_demo_acceptance.py"]),
         run(["python3", "tools/asset_factory/benchmark_generation.py"]),
     ]
@@ -134,6 +136,10 @@ def gather() -> dict:
         ),
         "nl_demo": file_exists(ROOT / "docs/unity/destruction_nl_demo.json"),
         "plan_budget_m": file_exists(ROOT / "docs/unity/destruction_test_m_plan_budget.json"),
+        "kit_layouts": file_exists(ROOT / "docs/unity/destruction_kit_layouts.json"),
+        "kit_layout_wall": file_exists(
+            ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/wall.json"
+        ),
     }
     # Count factory FBX metas (import readiness)
     fbx_metas = list(GEN.glob("*.fbx.meta"))

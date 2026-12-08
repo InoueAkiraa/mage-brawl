@@ -62,6 +62,10 @@ namespace BrawlArcano.Destruction {
                 var metrics=new GameObject("LabMetrics");
                 metrics.AddComponent<DestructionMetrics>();
             }
+            if(!Object.FindFirstObjectByType<DestructionLodController>()){
+                var lod=new GameObject("LabLod");
+                lod.AddComponent<DestructionLodController>();
+            }
         }
 
         static void AliasIfPresent(string stem,string alias){

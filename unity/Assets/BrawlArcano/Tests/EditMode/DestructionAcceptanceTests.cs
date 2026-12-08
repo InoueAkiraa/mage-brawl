@@ -112,6 +112,47 @@ public sealed class DestructionAcceptanceTests {
         Assert.That(g.Bonds[0].Intact,Is.False);
     }
 
+    [Test] public void AsymmetricFoundationLossMarksUpperUnsupported(){
+        // Scenario D graph: kill one base node → opposite upper loses support (tip path).
+        var g=new StructuralGraph();
+        g.AddNode("baseL",new Vector3(-1,0,0),1.4f,2f,true,true);
+        g.AddNode("baseR",new Vector3(1,0,0),1.4f,2f,true,true);
+        g.AddNode("midL",new Vector3(-1,1.2f,0),1f,1.5f,true,false);
+        g.AddNode("midR",new Vector3(1,1.2f,0),1f,1.5f,true,false);
+        g.AddNode("top",new Vector3(0,2.4f,0),1f,1.2f,true,false);
+        g.AddBond("baseL","midL",1f,.2f);
+        g.AddBond("baseR","midR",1f,.2f);
+        g.AddBond("midL","top",1f,.2f);
+        g.AddBond("midR","top",1f,.2f);
+        g.AddBond("midL","midR",.8f,.15f);
+        var supported=new bool[g.Nodes.Count];
+        g.ComputeSupport(supported);
+        Assert.That(supported[4],Is.True,"top supported while both bases alive");
+        g.Kill(0); // remove baseL
+        g.ComputeSupport(supported);
+        Assert.That(supported[2],Is.False,"midL unsupported after baseL loss");
+        Assert.That(supported[1],Is.True,"baseR still support root");
+    }
+
+    [Test] public void AuthoritativeBreaksPreferKitStageIds(){
+        var root=new GameObject("kit_wall");
+        var building=root.AddComponent<DestructibleBuilding>();
+        string[] names={"Block_RuinBase_001","Block_DamageLower_001","Block_DamageMiddle_001","Block_DamageTop_001"};
+        var chunks=new Transform[names.Length];
+        for(int i=0;i<names.Length;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=names[i];
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(0,i*.5f,0);
+            chunks[i]=g.transform;
+        }
+        building.BindChunks(chunks);
+        int n=building.ApplyAuthoritativeBreaks(new[]{"Block_DamageLower_001"},null);
+        Assert.That(n,Is.EqualTo(1),"kit stage id must match without centers");
+        Assert.That(building.AliveChunkCount,Is.EqualTo(3));
+        Object.DestroyImmediate(root);
+    }
+
     [Test] public void LateJoinBrokenIdsDetachMatchingChunks(){
         var root=new GameObject("wall");
         var building=root.AddComponent<DestructibleBuilding>();

@@ -1,0 +1,316 @@
+#!/usr/bin/env python3
+"""Pure-Python ashlar layouts matching export_arena_damage_kits Block_* naming.
+
+Produces Resources/Destruction/KitLayouts/{kind}.json so Lab/docs/tests can
+assert Block_DamageLower_* ids without Blender/FBX. Server net still uses Plans
++ brokenCenters (biome heroes share kinds with kits); these layouts document the
+authored ashlar topology.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import random
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts"
+REPORT = ROOT / "docs/unity/destruction_kit_layouts.json"
+
+STAGES = ("RuinBase", "DamageLower", "DamageMiddle", "DamageTop")
+
+
+def guid_for(rel_posix: str) -> str:
+    return hashlib.sha256(("brawl-arcano:" + rel_posix).encode()).hexdigest()[:32]
+
+
+META = """TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: """
+
+FOLDER_META = """folderAsset: yes
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: """
+
+
+def write_meta(path: Path, body: str) -> None:
+    unity = ROOT / "unity"
+    rel = path.relative_to(unity).as_posix()
+    dest = Path(str(path) + ".meta")
+    dest.write_text(
+        "fileFormatVersion: 2\nguid: "
+        + guid_for(rel)
+        + "\n"
+        + "\n".join(line.rstrip() for line in body.splitlines())
+        + "\n",
+        encoding="utf-8",
+    )
+
+
+def ensure_folders() -> None:
+    chain = [
+        ROOT / "unity/Assets/BrawlArcano/Resources",
+        ROOT / "unity/Assets/BrawlArcano/Resources/Destruction",
+        OUT,
+    ]
+    for folder in chain:
+        folder.mkdir(parents=True, exist_ok=True)
+        write_meta(folder, FOLDER_META)
+
+
+def stage_for(z: float, height: float) -> str:
+    t = z / max(0.01, height)
+    if t < 0.12:
+        return "RuinBase"
+    if t < 0.42:
+        return "DamageLower"
+    if t < 0.78:
+        return "DamageMiddle"
+    return "DamageTop"
+
+
+class KitLayout:
+    def __init__(self, kind: str):
+        self.kind = kind
+        self.chunks: list[dict] = []
+        self._counts = {s: 0 for s in STAGES}
+
+    def add(self, stage: str, center, size, *, strength: float = 1.0, anchored: bool = False):
+        if stage not in self._counts:
+            stage = "DamageMiddle"
+        self._counts[stage] += 1
+        name = f"Block_{stage}_{self._counts[stage]:03d}"
+        role = "foundation" if stage == "RuinBase" or anchored else stage.lower()
+        self.chunks.append(
+            {
+                "id": name,
+                "name": name,
+                "role": role,
+                "material": "CitadelAshlar",
+                "structural": True,
+                "anchored": bool(anchored or stage == "RuinBase"),
+                "strength": float(strength),
+                "center": [float(center[0]), float(center[1]), float(center[2])],
+                "size": [float(size[0]), float(size[1]), float(size[2])],
+            }
+        )
+
+    def payload(self, *, seed: int, generator: str) -> dict:
+        return {
+            "schema": "destruction.kit_layout.v1",
+            "kind": self.kind,
+            "generator": generator,
+            "seed": seed,
+            "chunks": self.chunks,
+            "anchors": [c["id"] for c in self.chunks if c.get("anchored")],
+            "block_counts": {k: v for k, v in self._counts.items() if v},
+        }
+
+
+def kit_column(kind: str, *, seed: int, height: float, radius: float, drums: int) -> KitLayout:
+    rng = random.Random(seed)
+    lay = KitLayout(kind)
+    pitch = height / drums
+    lay.add("RuinBase", (0, 0, 0.12), (radius * 2.5, radius * 2.5, 0.22), strength=1.4, anchored=True)
+    for i in range(drums):
+        z = pitch * (i + 0.5)
+        r = radius * (1.0 + rng.uniform(-0.03, 0.03))
+        if i == 0:
+            r *= 1.12
+        if i == drums - 1:
+            r *= 1.08
+        lay.add(stage_for(z, height), (0, 0, z), (r * 2, r * 2, pitch - 0.03), strength=1.05 if i else 1.25)
+    return lay
+
+
+def kit_wall(kind: str, *, seed: int, width: float, height: float, depth: float) -> KitLayout:
+    rng = random.Random(seed)
+    lay = KitLayout(kind)
+    rows = max(3, int(height / 0.38))
+    pitch = height / rows
+    cols = max(4, int(width / 0.55))
+    lay.add("RuinBase", (0, 0, 0.1), (width + 0.2, depth + 0.25, 0.18), strength=1.4, anchored=True)
+    for i in range(rows):
+        z = pitch * (i + 0.5)
+        stage = stage_for(z, height)
+        count = cols + (1 if i % 2 else 0)
+        for j in range(count):
+            x = -width / 2 + width * (j + 0.5) / count
+            w = width / count - 0.04
+            lay.add(
+                stage,
+                (x, rng.uniform(-0.012, 0.012), z),
+                (w, depth, pitch - 0.03),
+                strength=1.0 + (0.05 if stage == "DamageLower" else 0),
+            )
+    return lay
+
+
+def kit_boulder(*, seed: int = 2) -> KitLayout:
+    rng = random.Random(seed)
+    lay = KitLayout("boulder")
+    lay.add("RuinBase", (0, 0, 0.15), (1.6, 1.4, 0.28), strength=1.5, anchored=True)
+    for i in range(9):
+        x = rng.uniform(-0.55, 0.55)
+        y = rng.uniform(-0.45, 0.45)
+        z = 0.35 + (i % 3) * 0.32
+        lay.add(
+            stage_for(z, 1.4),
+            (x, y, z),
+            (rng.uniform(0.35, 0.7), rng.uniform(0.3, 0.6), rng.uniform(0.25, 0.45)),
+        )
+    return lay
+
+
+def kit_crystal(*, seed: int = 3) -> KitLayout:
+    rng = random.Random(seed)
+    lay = KitLayout("crystal")
+    lay.add("RuinBase", (0, 0, 0.08), (0.9, 0.9, 0.12), strength=1.2, anchored=True)
+    for i in range(8):
+        z = 0.25 + i * 0.22
+        s = 0.55 - i * 0.04
+        lay.add(stage_for(z, 2.0), (rng.uniform(-0.05, 0.05), 0, z), (s, s * 0.7, 0.2), strength=0.7)
+    return lay
+
+
+def kit_tree(kind: str, *, seed: int, height: float, radius: float, drums: int) -> KitLayout:
+    rng = random.Random(seed)
+    lay = KitLayout(kind)
+    pitch = height / drums
+    lay.add("RuinBase", (0, 0, 0.1), (radius * 2.8, radius * 2.8, 0.2), strength=1.3, anchored=True)
+    for i in range(drums):
+        z = pitch * (i + 0.5)
+        r = radius * (1.0 + rng.uniform(-0.04, 0.04)) * (1.05 if i == 0 else 1.0)
+        lay.add(stage_for(z, height), (0, 0, z), (r * 2, r * 2, pitch - 0.025), strength=0.95)
+    return lay
+
+
+def kit_statue(*, seed: int = 303) -> KitLayout:
+    rng = random.Random(seed)
+    lay = KitLayout("statue")
+    lay.add("RuinBase", (0, 0, 0.12), (1.2, 1.0, 0.22), strength=1.4, anchored=True)
+    for i in range(7):
+        z = 0.4 + i * 0.38
+        w = 0.7 - i * 0.04
+        lay.add(
+            stage_for(z, 3.0),
+            (rng.uniform(-0.04, 0.04), 0, z),
+            (w, w * 0.75, 0.34),
+        )
+    return lay
+
+
+def kit_arcade(*, seed: int = 33) -> KitLayout:
+    rng = random.Random(seed)
+    lay = KitLayout("arcade")
+    opening, height, depth = 2.4, 3.4, 0.7
+    lay.add("RuinBase", (0, 0, 0.12), (opening + 2.2, depth + 0.4, 0.22), strength=1.5, anchored=True)
+    for side in (-1, 1):
+        x = side * (opening * 0.5 + 0.35)
+        for i in range(6):
+            z = 0.4 + i * 0.45
+            lay.add(stage_for(z, height), (x, 0, z), (0.55, depth, 0.42))
+    for j in range(5):
+        x = -opening * 0.4 + j * (opening * 0.8 / 4)
+        lay.add("DamageTop", (x, 0, height - 0.2), (opening * 0.22, depth + 0.1, 0.35))
+    return lay
+
+
+def build(kind: str) -> tuple[KitLayout, int, str]:
+    if kind == "column":
+        return kit_column(kind, seed=11, height=4.0, radius=0.42, drums=8), 11, "pillar"
+    if kind == "basalt":
+        return kit_column(kind, seed=12, height=3.6, radius=0.48, drums=7), 12, "pillar"
+    if kind == "icepillar":
+        return kit_column(kind, seed=13, height=3.4, radius=0.34, drums=7), 13, "pillar"
+    if kind == "wall":
+        return kit_wall(kind, seed=42, width=4.0, height=2.8, depth=0.55), 42, "stone_wall"
+    if kind == "parapet":
+        return kit_wall(kind, seed=77, width=3.5, height=1.6, depth=0.45), 77, "stone_wall"
+    if kind == "arcade":
+        return kit_arcade(seed=33), 33, "gate"
+    if kind == "ruin":
+        return kit_wall(kind, seed=88, width=5.0, height=2.2, depth=0.6), 88, "stone_wall"
+    if kind == "shrine":
+        return kit_wall(kind, seed=55, width=2.8, height=2.4, depth=2.2), 55, "house"
+    if kind == "reliquary":
+        return kit_wall(kind, seed=56, width=2.2, height=2.0, depth=1.8), 56, "house"
+    if kind == "tower":
+        return kit_column(kind, seed=99, height=5.5, radius=0.7, drums=10), 99, "pillar"
+    if kind == "boulder":
+        return kit_boulder(seed=2), 2, "foundation"
+    if kind == "crystal":
+        return kit_crystal(seed=3), 3, "glass"
+    if kind == "tree":
+        return kit_tree(kind, seed=201, height=4.5, radius=0.34, drums=8), 201, "pillar"
+    if kind == "bigtree":
+        return kit_tree(kind, seed=202, height=6.8, radius=0.55, drums=10), 202, "pillar"
+    if kind == "statue":
+        return kit_statue(seed=303), 303, "pillar"
+    raise KeyError(kind)
+
+
+KINDS = (
+    "column",
+    "basalt",
+    "icepillar",
+    "wall",
+    "parapet",
+    "arcade",
+    "ruin",
+    "shrine",
+    "reliquary",
+    "tower",
+    "boulder",
+    "crystal",
+    "tree",
+    "bigtree",
+    "statue",
+)
+
+
+def export_all(kinds: list[str] | None = None) -> dict:
+    ensure_folders()
+    written = []
+    for kind in kinds or list(KINDS):
+        lay, seed, gen = build(kind)
+        payload = lay.payload(seed=seed, generator=gen)
+        path = OUT / f"{kind}.json"
+        path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        write_meta(path, META)
+        # Validate naming contract used by authored FBX kits.
+        for c in payload["chunks"]:
+            assert c["name"].startswith("Block_"), c["name"]
+            assert any(c["name"].startswith(f"Block_{s}_") for s in STAGES), c["name"]
+        written.append(
+            {
+                "kind": kind,
+                "chunks": len(payload["chunks"]),
+                "block_counts": payload["block_counts"],
+                "path": str(path.relative_to(ROOT)),
+            }
+        )
+        print("KIT_LAYOUT", kind, len(payload["chunks"]))
+    report = {"ok": True, "layouts": written, "naming": "Block_{RuinBase|DamageLower|DamageMiddle|DamageTop}_###"}
+    REPORT.parent.mkdir(parents=True, exist_ok=True)
+    REPORT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    return report
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--kinds", nargs="*", default=list(KINDS))
+    a = p.parse_args()
+    report = export_all(a.kinds)
+    print(json.dumps({"ok": report["ok"], "count": len(report["layouts"]), "report": str(REPORT)}))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

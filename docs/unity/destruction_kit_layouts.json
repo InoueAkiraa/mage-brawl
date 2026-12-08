@@ -1,0 +1,170 @@
+{
+  "ok": true,
+  "layouts": [
+    {
+      "kind": "column",
+      "chunks": 9,
+      "block_counts": {
+        "RuinBase": 2,
+        "DamageLower": 2,
+        "DamageMiddle": 3,
+        "DamageTop": 2
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/column.json"
+    },
+    {
+      "kind": "basalt",
+      "chunks": 8,
+      "block_counts": {
+        "RuinBase": 2,
+        "DamageLower": 2,
+        "DamageMiddle": 2,
+        "DamageTop": 2
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/basalt.json"
+    },
+    {
+      "kind": "icepillar",
+      "chunks": 8,
+      "block_counts": {
+        "RuinBase": 2,
+        "DamageLower": 2,
+        "DamageMiddle": 2,
+        "DamageTop": 2
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/icepillar.json"
+    },
+    {
+      "kind": "wall",
+      "chunks": 53,
+      "block_counts": {
+        "RuinBase": 8,
+        "DamageLower": 15,
+        "DamageMiddle": 15,
+        "DamageTop": 15
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/wall.json"
+    },
+    {
+      "kind": "parapet",
+      "chunks": 27,
+      "block_counts": {
+        "RuinBase": 1,
+        "DamageLower": 13,
+        "DamageMiddle": 6,
+        "DamageTop": 7
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/parapet.json"
+    },
+    {
+      "kind": "arcade",
+      "chunks": 18,
+      "block_counts": {
+        "RuinBase": 3,
+        "DamageLower": 4,
+        "DamageMiddle": 6,
+        "DamageTop": 5
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/arcade.json"
+    },
+    {
+      "kind": "ruin",
+      "chunks": 48,
+      "block_counts": {
+        "RuinBase": 10,
+        "DamageLower": 10,
+        "DamageMiddle": 19,
+        "DamageTop": 9
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/ruin.json"
+    },
+    {
+      "kind": "shrine",
+      "chunks": 34,
+      "block_counts": {
+        "RuinBase": 6,
+        "DamageLower": 11,
+        "DamageMiddle": 11,
+        "DamageTop": 6
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/shrine.json"
+    },
+    {
+      "kind": "reliquary",
+      "chunks": 23,
+      "block_counts": {
+        "RuinBase": 5,
+        "DamageLower": 5,
+        "DamageMiddle": 9,
+        "DamageTop": 4
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/reliquary.json"
+    },
+    {
+      "kind": "tower",
+      "chunks": 11,
+      "block_counts": {
+        "RuinBase": 2,
+        "DamageLower": 3,
+        "DamageMiddle": 4,
+        "DamageTop": 2
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/tower.json"
+    },
+    {
+      "kind": "boulder",
+      "chunks": 10,
+      "block_counts": {
+        "RuinBase": 1,
+        "DamageLower": 3,
+        "DamageMiddle": 6
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/boulder.json"
+    },
+    {
+      "kind": "crystal",
+      "chunks": 9,
+      "block_counts": {
+        "RuinBase": 1,
+        "DamageLower": 3,
+        "DamageMiddle": 3,
+        "DamageTop": 2
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/crystal.json"
+    },
+    {
+      "kind": "tree",
+      "chunks": 9,
+      "block_counts": {
+        "RuinBase": 2,
+        "DamageLower": 2,
+        "DamageMiddle": 3,
+        "DamageTop": 2
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/tree.json"
+    },
+    {
+      "kind": "bigtree",
+      "chunks": 11,
+      "block_counts": {
+        "RuinBase": 2,
+        "DamageLower": 3,
+        "DamageMiddle": 4,
+        "DamageTop": 2
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/bigtree.json"
+    },
+    {
+      "kind": "statue",
+      "chunks": 8,
+      "block_counts": {
+        "RuinBase": 1,
+        "DamageLower": 3,
+        "DamageMiddle": 3,
+        "DamageTop": 1
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/statue.json"
+    }
+  ],
+  "naming": "Block_{RuinBase|DamageLower|DamageMiddle|DamageTop}_###"
+}
