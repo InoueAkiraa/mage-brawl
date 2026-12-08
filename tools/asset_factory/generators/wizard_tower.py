@@ -81,7 +81,8 @@ def plan_tower(
                 am = a0 + math.pi / segments
                 r = outer_radius - wall_thickness * 0.5 + rng.uniform(-0.01, 0.01)
                 cx, cy = math.cos(am) * r, math.sin(am) * r
-                chord = 2 * (outer_radius - wall_thickness * 0.35) * math.sin(math.pi / segments)
+                # Slightly oversized chord so neighboring ashlar overlaps and closes the ring.
+                chord = 2 * outer_radius * math.sin(math.pi / segments) * 1.12
                 role = "structural_wall" if i % 3 != 1 else "infill_wall"
                 add(
                     {
@@ -92,7 +93,7 @@ def plan_tower(
                         "center": [round(cx, 4), round(cy, 4), round(z, 4)],
                         # Tangential width, radial thickness, course height — Mesh.block angle orients.
                         "size": [
-                            round(max(0.28, chord * 0.98 - gap), 4),
+                            round(max(0.32, chord - gap * 0.35), 4),
                             round(wall_thickness + rng.uniform(-0.015, 0.03), 4),
                             round(pitch - gap, 4),
                         ],
