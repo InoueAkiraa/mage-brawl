@@ -108,4 +108,40 @@ public sealed class StructureDestructionPolicyTests {
         Assert.That(envelope.enabled,Is.False,"PresentStage must not revive envelope while chunks own collision");
         Object.DestroyImmediate(wall.gameObject);
     }
+
+    [Test] public void PresentStageKeepsDamageBandsWhenChunkCollisionOwnsAshlar(){
+        var root=new GameObject("staged_wall");
+        var st=root.AddComponent<StructureView>();
+        st.spec=new StructureSpec{id="sw",kind="wall",h=3,w=4,d=.6f,hp=100};
+        var envelope=root.AddComponent<BoxCollider>();
+        envelope.center=Vector3.up*1.5f;envelope.size=new Vector3(4,3,.6f);
+        st.collision=envelope;
+        var visual=new GameObject("Visual");
+        visual.transform.SetParent(root.transform,false);
+        st.visual=visual.transform;
+        var top=new GameObject("DamageTop");
+        top.transform.SetParent(visual.transform,false);
+        var mid=new GameObject("DamageMiddle");
+        mid.transform.SetParent(visual.transform,false);
+        var low=new GameObject("DamageLower");
+        low.transform.SetParent(visual.transform,false);
+        st.top=top.transform;st.middle=mid.transform;st.lower=low.transform;
+        for(int i=0;i<6;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_DamageLower_{i:000}";
+            g.transform.SetParent(i<2?top.transform:i<4?mid.transform:low.transform,false);
+            g.transform.localPosition=new Vector3(i%2,0,0);
+        }
+        st.Initialize();
+        var bound=StructureDestructibleBootstrap.TryBind(st);
+        Assert.That(bound,Is.Not.Null);
+        Assert.That(bound.UsesChunkGameplayCollision,Is.True);
+        // Drop HP into mid stage — legacy path would SetActive(false) on DamageTop and wipe ashlar courses.
+        st.ApplyHp(st.spec.hp*.5f,0f,Color.white,Vector3.forward,"rock",root.transform.position+Vector3.up);
+        Assert.That(top.activeSelf,Is.True,"DamageTop must stay on so localized Block_* holes remain");
+        Assert.That(mid.activeSelf,Is.True);
+        Assert.That(low.activeSelf,Is.True);
+        Assert.That(envelope.enabled,Is.False);
+        Object.DestroyImmediate(root);
+    }
 }
