@@ -1,0 +1,1455 @@
+{
+  "schema": "destruction.structure_coverage.v1",
+  "generated_at_utc": "2026-12-08T22:01:38.975305+00:00",
+  "source": "data/arenas/*.json",
+  "policy": {
+    "bind_temporary": true,
+    "bind_trees": true,
+    "bind_crystals": true,
+    "exclude_kinds": [],
+    "skip_fixed": true,
+    "notes": "Mirrors StructureDestructionPolicy defaults; runtime bind verified in Unity when licensed."
+  },
+  "summary": {
+    "arenas": 5,
+    "total_structures": 172,
+    "eligible": 131,
+    "skipped": 41,
+    "all_eligible_expected_destructible": true,
+    "runtime_physx_verified": false
+  },
+  "arenas": [
+    {
+      "arena": "forest",
+      "name": "Floresta Arcana",
+      "total": 88,
+      "eligible": 47,
+      "skipped_fixed_or_excluded": 41,
+      "eligible_structures": [
+        {
+          "id": "s41",
+          "kind": "crystal",
+          "fixed": false,
+          "hp": 40,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s42",
+          "kind": "crystal",
+          "fixed": false,
+          "hp": 40,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s43",
+          "kind": "crystal",
+          "fixed": false,
+          "hp": 40,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s44",
+          "kind": "crystal",
+          "fixed": false,
+          "hp": 40,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s45",
+          "kind": "boulder",
+          "fixed": false,
+          "hp": 160,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s46",
+          "kind": "boulder",
+          "fixed": false,
+          "hp": 160,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s47",
+          "kind": "boulder",
+          "fixed": false,
+          "hp": 160,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s48",
+          "kind": "boulder",
+          "fixed": false,
+          "hp": 160,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s49",
+          "kind": "boulder",
+          "fixed": false,
+          "hp": 160,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s50",
+          "kind": "boulder",
+          "fixed": false,
+          "hp": 160,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s51",
+          "kind": "boulder",
+          "fixed": false,
+          "hp": 160,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s52",
+          "kind": "boulder",
+          "fixed": false,
+          "hp": 160,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s53",
+          "kind": "boulder",
+          "fixed": false,
+          "hp": 160,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s54",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s55",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s56",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s57",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s58",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s59",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s60",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s61",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s62",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s63",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s64",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s65",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s66",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s67",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s68",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s69",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s70",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s71",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s72",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s73",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s74",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s75",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s76",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s77",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s78",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s79",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s80",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s81",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s82",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s83",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s84",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s85",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s86",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s87",
+          "kind": "tree",
+          "fixed": false,
+          "hp": 80,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        }
+      ],
+      "skipped_structures": [
+        {
+          "id": "s0",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s1",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s2",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s3",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s4",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s5",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s6",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s7",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s8",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s9",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s10",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s11",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s12",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s13",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s14",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s15",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s16",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s17",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s18",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s19",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s20",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s21",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s22",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s23",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s24",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s25",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s26",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s27",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s28",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s29",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s30",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s31",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s32",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s33",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s34",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s35",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s36",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s37",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s38",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s39",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        },
+        {
+          "id": "s40",
+          "kind": "bigtree",
+          "fixed": true,
+          "hp": 9999,
+          "expected_bind": false,
+          "reason": "fixed"
+        }
+      ],
+      "expected_bound_ratio": 0.5340909090909091
+    },
+    {
+      "arena": "glacier",
+      "name": "Geleira Partida",
+      "total": 12,
+      "eligible": 12,
+      "skipped_fixed_or_excluded": 0,
+      "eligible_structures": [
+        {
+          "id": "s0",
+          "kind": "icepillar",
+          "fixed": false,
+          "hp": 90,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s1",
+          "kind": "icepillar",
+          "fixed": false,
+          "hp": 90,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s2",
+          "kind": "crystal",
+          "fixed": false,
+          "hp": 40,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s3",
+          "kind": "icepillar",
+          "fixed": false,
+          "hp": 90,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s4",
+          "kind": "icepillar",
+          "fixed": false,
+          "hp": 90,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s5",
+          "kind": "icepillar",
+          "fixed": false,
+          "hp": 90,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s6",
+          "kind": "crystal",
+          "fixed": false,
+          "hp": 40,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s7",
+          "kind": "icepillar",
+          "fixed": false,
+          "hp": 90,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s8",
+          "kind": "crystal",
+          "fixed": false,
+          "hp": 40,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s9",
+          "kind": "icepillar",
+          "fixed": false,
+          "hp": 110,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s10",
+          "kind": "icepillar",
+          "fixed": false,
+          "hp": 110,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s11",
+          "kind": "icepillar",
+          "fixed": false,
+          "hp": 110,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        }
+      ],
+      "skipped_structures": [],
+      "expected_bound_ratio": 1.0
+    },
+    {
+      "arena": "island",
+      "name": "Ilha Flutuante",
+      "total": 37,
+      "eligible": 37,
+      "skipped_fixed_or_excluded": 0,
+      "eligible_structures": [
+        {
+          "id": "s0",
+          "kind": "tower",
+          "fixed": false,
+          "hp": 320,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s1",
+          "kind": "column",
+          "fixed": false,
+          "hp": 100,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s2",
+          "kind": "reliquary",
+          "fixed": false,
+          "hp": 95,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s3",
+          "kind": "column",
+          "fixed": false,
+          "hp": 100,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s4",
+          "kind": "reliquary",
+          "fixed": false,
+          "hp": 95,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s5",
+          "kind": "column",
+          "fixed": false,
+          "hp": 100,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s6",
+          "kind": "reliquary",
+          "fixed": false,
+          "hp": 95,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s7",
+          "kind": "arcade",
+          "fixed": false,
+          "hp": 150,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s8",
+          "kind": "arcade",
+          "fixed": false,
+          "hp": 150,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s9",
+          "kind": "arcade",
+          "fixed": false,
+          "hp": 150,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s10",
+          "kind": "arcade",
+          "fixed": false,
+          "hp": 150,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s11",
+          "kind": "statue",
+          "fixed": false,
+          "hp": 90,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s12",
+          "kind": "statue",
+          "fixed": false,
+          "hp": 90,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s13",
+          "kind": "statue",
+          "fixed": false,
+          "hp": 90,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s14",
+          "kind": "statue",
+          "fixed": false,
+          "hp": 90,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s15",
+          "kind": "crystal",
+          "fixed": false,
+          "hp": 60,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s16",
+          "kind": "crystal",
+          "fixed": false,
+          "hp": 60,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s17",
+          "kind": "crystal",
+          "fixed": false,
+          "hp": 60,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s18",
+          "kind": "crystal",
+          "fixed": false,
+          "hp": 60,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s19",
+          "kind": "crystal",
+          "fixed": false,
+          "hp": 60,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s20",
+          "kind": "crystal",
+          "fixed": false,
+          "hp": 60,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s21",
+          "kind": "shrine",
+          "fixed": false,
+          "hp": 140,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s22",
+          "kind": "parapet",
+          "fixed": false,
+          "hp": 78,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s23",
+          "kind": "shrine",
+          "fixed": false,
+          "hp": 140,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s24",
+          "kind": "parapet",
+          "fixed": false,
+          "hp": 78,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s25",
+          "kind": "shrine",
+          "fixed": false,
+          "hp": 140,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s26",
+          "kind": "parapet",
+          "fixed": false,
+          "hp": 78,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s27",
+          "kind": "shrine",
+          "fixed": false,
+          "hp": 140,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s28",
+          "kind": "parapet",
+          "fixed": false,
+          "hp": 78,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s29",
+          "kind": "ruin",
+          "fixed": false,
+          "hp": 75,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s30",
+          "kind": "ruin",
+          "fixed": false,
+          "hp": 75,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s31",
+          "kind": "ruin",
+          "fixed": false,
+          "hp": 75,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s32",
+          "kind": "ruin",
+          "fixed": false,
+          "hp": 75,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s33",
+          "kind": "crystal",
+          "fixed": false,
+          "hp": 54,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s34",
+          "kind": "crystal",
+          "fixed": false,
+          "hp": 54,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s35",
+          "kind": "crystal",
+          "fixed": false,
+          "hp": 54,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s36",
+          "kind": "crystal",
+          "fixed": false,
+          "hp": 54,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        }
+      ],
+      "skipped_structures": [],
+      "expected_bound_ratio": 1.0
+    },
+    {
+      "arena": "sky",
+      "name": "Ru\u00ednas no C\u00e9u",
+      "total": 17,
+      "eligible": 17,
+      "skipped_fixed_or_excluded": 0,
+      "eligible_structures": [
+        {
+          "id": "s0",
+          "kind": "column",
+          "fixed": false,
+          "hp": 100,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s1",
+          "kind": "statue",
+          "fixed": false,
+          "hp": 120,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s2",
+          "kind": "wall",
+          "fixed": false,
+          "hp": 140,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s3",
+          "kind": "column",
+          "fixed": false,
+          "hp": 100,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s4",
+          "kind": "crystal",
+          "fixed": false,
+          "hp": 40,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s5",
+          "kind": "wall",
+          "fixed": false,
+          "hp": 140,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s6",
+          "kind": "column",
+          "fixed": false,
+          "hp": 100,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s7",
+          "kind": "statue",
+          "fixed": false,
+          "hp": 120,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s8",
+          "kind": "wall",
+          "fixed": false,
+          "hp": 140,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s9",
+          "kind": "column",
+          "fixed": false,
+          "hp": 100,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s10",
+          "kind": "crystal",
+          "fixed": false,
+          "hp": 40,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s11",
+          "kind": "wall",
+          "fixed": false,
+          "hp": 140,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s12",
+          "kind": "column",
+          "fixed": false,
+          "hp": 100,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s13",
+          "kind": "column",
+          "fixed": false,
+          "hp": 100,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s14",
+          "kind": "column",
+          "fixed": false,
+          "hp": 100,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s15",
+          "kind": "column",
+          "fixed": false,
+          "hp": 100,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s16",
+          "kind": "crystal",
+          "fixed": false,
+          "hp": 40,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        }
+      ],
+      "skipped_structures": [],
+      "expected_bound_ratio": 1.0
+    },
+    {
+      "arena": "volcano",
+      "name": "Templo Vulc\u00e2nico",
+      "total": 18,
+      "eligible": 18,
+      "skipped_fixed_or_excluded": 0,
+      "eligible_structures": [
+        {
+          "id": "s0",
+          "kind": "basalt",
+          "fixed": false,
+          "hp": 140,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s1",
+          "kind": "basalt",
+          "fixed": false,
+          "hp": 140,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s2",
+          "kind": "basalt",
+          "fixed": false,
+          "hp": 140,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s3",
+          "kind": "basalt",
+          "fixed": false,
+          "hp": 140,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s4",
+          "kind": "basalt",
+          "fixed": false,
+          "hp": 140,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s5",
+          "kind": "basalt",
+          "fixed": false,
+          "hp": 140,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s6",
+          "kind": "basalt",
+          "fixed": false,
+          "hp": 140,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s7",
+          "kind": "basalt",
+          "fixed": false,
+          "hp": 140,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s8",
+          "kind": "basalt",
+          "fixed": false,
+          "hp": 100,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s9",
+          "kind": "wall",
+          "fixed": false,
+          "hp": 160,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s10",
+          "kind": "basalt",
+          "fixed": false,
+          "hp": 100,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s11",
+          "kind": "wall",
+          "fixed": false,
+          "hp": 160,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s12",
+          "kind": "basalt",
+          "fixed": false,
+          "hp": 100,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s13",
+          "kind": "wall",
+          "fixed": false,
+          "hp": 160,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s14",
+          "kind": "basalt",
+          "fixed": false,
+          "hp": 100,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s15",
+          "kind": "wall",
+          "fixed": false,
+          "hp": 160,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s16",
+          "kind": "crystal",
+          "fixed": false,
+          "hp": 40,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        },
+        {
+          "id": "s17",
+          "kind": "crystal",
+          "fixed": false,
+          "hp": 40,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*"
+        }
+      ],
+      "skipped_structures": [],
+      "expected_bound_ratio": 1.0
+    }
+  ]
+}

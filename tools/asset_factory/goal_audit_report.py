@@ -43,6 +43,7 @@ def gather() -> dict:
         run(["python3", "tools/asset_factory/tests/test_bake_hierarchy.py"]),
         run(["python3", "tools/asset_factory/tests/test_acceptance_am.py"]),
         run(["python3", "tools/asset_factory/stress_destruction.py"]),
+        run(["python3", "tools/asset_factory/structure_coverage_report.py"]),
     ]
     all_test_ok = all(t["ok"] for t in tests)
 
@@ -77,6 +78,8 @@ def gather() -> dict:
         "architecture": file_exists(ROOT / "docs/unity/DESTRUCTION_ARCHITECTURE.md"),
         "factory_guide": file_exists(ROOT / "docs/DESTRUCTIBLE_ASSET_FACTORY.md"),
         "dependencies": file_exists(ROOT / "docs/DESTRUCTION_DEPENDENCIES.md"),
+        "agent_skill": file_exists(ROOT / ".agents/skills/destructible-asset-factory/SKILL.md"),
+        "structure_coverage": file_exists(ROOT / "docs/unity/destruction_structure_coverage.json"),
     }
 
     editor_hooks = {

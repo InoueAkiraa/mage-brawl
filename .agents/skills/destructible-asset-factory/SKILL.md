@@ -1,0 +1,43 @@
+---
+name: destructible-asset-factory
+description: Gerar construções destrutíveis Citadel-ready (fábrica Blender/Python) e integrar o Destruction Engine Unity sem quebrar URP/magias/Colyseus.
+---
+
+# destructible-asset-factory
+
+## Quando usar
+Pedidos de muro, torre, casa, ponte, ruína, portão, parede cortina, conversão de mesh externo, lab de destruição, buracos localizados, colapso estrutural, Building Studio, cobertura de estruturas, ou testes A–M de destruição.
+
+## Ler antes
+1. `docs/DESTRUCTIBLE_ASSET_FACTORY.md` — contrato de agentes + comandos
+2. `docs/unity/DESTRUCTION_ARCHITECTURE.md` — decisões e fases
+3. `docs/unity/DESTRUCTION_ACCEPTANCE.md` — matriz A–M + blockers
+4. `tools/asset_factory/art_style/citadel_profile.json` + `docs/ART_BIBLE.md`
+5. `docs/DESTRUCTION_DEPENDENCIES.md` / `docs/DESTRUCTION_NETWORKING.md` se tocar deps ou net
+
+## Processo (sem serviços pagos)
+1. NL → params: `python3 tools/asset_factory/nl_request.py "…"`
+2. Plano: `generate_asset.py --plan-only` ou `batch_generate.py --plan-only --with-hierarchy`
+3. Mesh: Blender headless `generate_asset.py` / `batch_generate.py` / `bake_hierarchy.py`
+4. Validar: `simulate_destruction.py`, `test_acceptance_am.py`, `stress_destruction.py`, `goal_audit_report.py`
+5. Cobertura de arenas (headless): `python3 tools/asset_factory/structure_coverage_report.py`
+6. Unity: Building Studio / `DestructiblePrefabBuilder` / Lab; magias só via `DestructionImpact`
+7. Online: `OnlineDestructionBootstrap.BindSession` — sem mudar schema `StructureState`
+
+## Regras duras
+- Não substituir `SpellCombat`, URP, Colyseus schema, nem envelopes de colisão de cover HP.
+- Nomes `Block_*` / manifests `destruction.manifest.v1`; seed+params ⇒ `input_hash` estável.
+- Cosmético (pó/chips) ≠ buraco jogável; buraco = chunk/collider removido.
+- PhysX PlayMode exige licença Unity Personal elegível; não inventar `.ulf`/tokens.
+- CoACD só se colliders de chunk forem insuficientes; OpenFracture atrás de `IFractureBackend`.
+
+## Exemplo verificável
+```sh
+python3 tools/asset_factory/nl_request.py "torre de mago três andares seed 99" --run-plan
+python3 tools/asset_factory/simulate_destruction.py --type wizard_tower --seed 99 --scenario D
+python3 tools/asset_factory/structure_coverage_report.py
+python3 tools/asset_factory/goal_audit_report.py
+```
+
+## Integração
+`procedural-3d-modeling`, `game-asset-pipeline`, `game-asset-licensing`, `modular-level-design`, `game-magic-vfx`, `game-multiplayer`.

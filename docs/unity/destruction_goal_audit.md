@@ -1,6 +1,6 @@
 # Destruction Goal Audit (Headless Evidence)
 
-- Generated at (UTC): `2026-12-08T21:48:00.848281+00:00`
+- Generated at (UTC): `2026-12-08T22:01:38.980465+00:00`
 - Overall headless OK: **True**
 
 ## Tests
@@ -8,6 +8,7 @@
 - `✅` `python3 tools/asset_factory/tests/test_bake_hierarchy.py` (exit=0)
 - `✅` `python3 tools/asset_factory/tests/test_acceptance_am.py` (exit=0)
 - `✅` `python3 tools/asset_factory/stress_destruction.py` (exit=0)
+- `✅` `python3 tools/asset_factory/structure_coverage_report.py` (exit=0)
 
 ## Generated assets
 - `✅` `wall_stone_42.fbx`
@@ -37,6 +38,8 @@
 - `✅` `docs.architecture`
 - `✅` `docs.factory_guide`
 - `✅` `docs.dependencies`
+- `✅` `docs.agent_skill`
+- `✅` `docs.structure_coverage`
 - `✅` `editor_hooks.building_studio`
 - `✅` `editor_hooks.coverage_report_builder`
 - `✅` `editor_hooks.structure_audit`

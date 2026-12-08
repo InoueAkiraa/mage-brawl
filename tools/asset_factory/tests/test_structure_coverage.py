@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "tools" / "asset_factory"))
+
+from structure_coverage_report import build_report, should_bind  # noqa: E402
+
+
+class StructureCoverageTests(unittest.TestCase):
+    def test_fixed_skipped(self):
+        self.assertFalse(should_bind({"id": "t", "kind": "bigtree", "fixed": True}))
+
+    def test_tower_eligible(self):
+        self.assertTrue(should_bind({"id": "s0", "kind": "tower", "hp": 100}))
+
+    def test_report_covers_arenas(self):
+        report = build_report()
+        self.assertEqual(report["schema"], "destruction.structure_coverage.v1")
+        self.assertGreaterEqual(report["summary"]["arenas"], 5)
+        self.assertGreater(report["summary"]["eligible"], 0)
+        self.assertTrue(report["summary"]["all_eligible_expected_destructible"])
+        # Forest border trees are fixed → skipped; island towers eligible
+        by_id = {a["arena"]: a for a in report["arenas"]}
+        self.assertIn("island", by_id)
+        self.assertGreater(by_id["island"]["eligible"], 0)
+        if "forest" in by_id:
+            self.assertGreater(by_id["forest"]["skipped_fixed_or_excluded"], 0)
+
+    def test_write_out(self):
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "coverage.json"
+            import structure_coverage_report as mod
+
+            self.assertEqual(mod.main(["--out", str(out)]), 0)
+            data = json.loads(out.read_text())
+            self.assertEqual(data["summary"]["eligible"], build_report()["summary"]["eligible"])
+
+
+if __name__ == "__main__":
+    unittest.main()

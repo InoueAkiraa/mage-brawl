@@ -231,6 +231,10 @@ namespace BrawlArcano.Magic {
                         destructible.ApplyIceBrittle(hitPoint,Mathf.Max(.6f,s.spec.radius), .4f, 5.5f);
                     if(s.spec.element=="fire")
                         destructible.ApplyFireWeaken(hitPoint,Mathf.Max(.7f,s.spec.radius), .38f, 8f);
+                    if(s.spec.element=="water")
+                        destructible.ApplyWaterSoak(hitPoint,Mathf.Max(.7f,s.spec.radius), .28f, 7f);
+                    if(s.spec.element=="thunder")
+                        destructible.ApplyThunderShock(hitPoint,Mathf.Max(.55f,s.spec.radius), .42f, 3.5f);
                     if(s.spec.id=="rock_quake"||(s.spec.element=="rock"&&s.spec.id.IndexOf("quake",System.StringComparison.OrdinalIgnoreCase)>=0)){
                         localized=destructible.ApplyQuakeToFoundations(amount,Mathf.Max(1f,s.spec.radius*1.5f));
                     }

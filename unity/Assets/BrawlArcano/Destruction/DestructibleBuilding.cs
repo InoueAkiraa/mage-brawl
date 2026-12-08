@@ -48,6 +48,7 @@ namespace BrawlArcano.Destruction {
         public void ApplyQuality(DestructionQualityProfile quality){
             if(!quality)return;
             maxActiveBodies=Mathf.Max(8,quality.maxActiveBodies);
+            DestructionFeedback.SetQuality(quality);
         }
 
         /// <summary>Prefer factory bonds when a parsed manifest is available. Matches by chunk name/id, not array index.</summary>
@@ -383,6 +384,7 @@ namespace BrawlArcano.Destruction {
             if(!t)return;
             // Soft-launch: enable physics on this shard, parent to world
             t.SetParent(null,true);
+            ApplyInteriorFractureTint(t);
             var rb=chunkBodies[i];
             if(!rb){rb=t.gameObject.AddComponent<Rigidbody>();chunkBodies[i]=rb;}
             rb.isKinematic=false;rb.useGravity=true;
@@ -397,7 +399,29 @@ namespace BrawlArcano.Destruction {
             if(!t.GetComponent<DebrisImpactRelay>())t.gameObject.AddComponent<DebrisImpactRelay>();
             dynamic[i]=true;
             TrackBody(rb);
-            // Secondary cosmetic: tiny chips already handled by ArcaneFx elsewhere
+        }
+
+        void ApplyInteriorFractureTint(Transform t){
+            if(!materialProfile||!t)return;
+            var mrs=t.GetComponentsInChildren<MeshRenderer>(true);
+            Color interior=materialProfile.interiorColor;
+            for(int i=0;i<mrs.Length;i++){
+                var mr=mrs[i];
+                if(!mr)continue;
+                // Instance material so intact neighbors keep ashlar albedo.
+                var mats=mr.materials;
+                for(int m=0;m<mats.Length;m++){
+                    if(!mats[m])continue;
+                    if(mats[m].HasProperty("_BaseColor")){
+                        var c=mats[m].GetColor("_BaseColor");
+                        mats[m].SetColor("_BaseColor",Color.Lerp(c,interior,.55f));
+                    }else if(mats[m].HasProperty("_Color")){
+                        var c=mats[m].color;
+                        mats[m].color=Color.Lerp(c,interior,.55f);
+                    }
+                }
+                mr.materials=mats;
+            }
         }
 
         void RecomputeSupport(){

@@ -58,22 +58,48 @@ namespace BrawlArcano.Destruction {
             if(!building)return;
             var profile=building.MaterialProfile;
             if(profile&&profile.fireMultiplier<1.05f&&profile.id!="wood"&&profile.id!="ceramic")return;
-            var host=building.gameObject.GetComponent<IceBrittleZone>();
-            if(!host)host=building.gameObject.AddComponent<IceBrittleZone>();
-            host.Configure(building,point,radius,weaken,duration);
+            var host=building.gameObject.GetComponent<MaterialWeakenZone>()??building.gameObject.AddComponent<MaterialWeakenZone>();
+            host.Configure(building,point,radius,weaken,duration,"fire");
+        }
+
+        /// <summary>Water soaks porous materials (wood/ceramic/stone) — temporary bond softener.</summary>
+        public static void ApplyWaterSoak(this DestructibleBuilding building,Vector3 point,float radius,float soften=.25f,float duration=7f){
+            if(!building)return;
+            var profile=building.MaterialProfile;
+            if(profile&&profile.waterMultiplier<.95f&&profile.id=="metal")return;
+            var host=building.gameObject.GetComponent<MaterialWeakenZone>()??building.gameObject.AddComponent<MaterialWeakenZone>();
+            host.Configure(building,point,radius,soften,duration,"water");
+        }
+
+        /// <summary>Thunder shock: brittle spike on glass/crystal/metal near point.</summary>
+        public static void ApplyThunderShock(this DestructibleBuilding building,Vector3 point,float radius,float brittle=.4f,float duration=3.5f){
+            if(!building)return;
+            var host=building.gameObject.GetComponent<MaterialWeakenZone>()??building.gameObject.AddComponent<MaterialWeakenZone>();
+            host.Configure(building,point,radius,brittle,duration,"thunder");
         }
     }
 
     [DisallowMultipleComponent]
     public sealed class IceBrittleZone : MonoBehaviour {
+        MaterialWeakenZone zone;
+        public void Configure(DestructibleBuilding b,Vector3 p,float r,float brittleExtra,float duration){
+            zone=GetComponent<MaterialWeakenZone>()??gameObject.AddComponent<MaterialWeakenZone>();
+            zone.Configure(b,p,r,brittleExtra,duration,"ice");
+        }
+    }
+
+    /// <summary>Temporary local strength reduction used by ice/fire/water/thunder modifiers.</summary>
+    [DisallowMultipleComponent]
+    public sealed class MaterialWeakenZone : MonoBehaviour {
         DestructibleBuilding building;
         Vector3 point;
         float radius,extra,until;
         float[] original;
+        string element;
 
-        public void Configure(DestructibleBuilding b,Vector3 p,float r,float brittleExtra,float duration){
-            building=b;point=p;radius=r;extra=brittleExtra;until=Time.time+duration;
-            if(building.Graph==null)return;
+        public void Configure(DestructibleBuilding b,Vector3 p,float r,float amount,float duration,string elem){
+            building=b;point=p;radius=r;extra=amount;until=Time.time+duration;element=elem??"ice";
+            if(building==null||building.Graph==null)return;
             var nodes=building.Graph.Nodes;
             if(original==null||original.Length!=nodes.Count){
                 original=new float[nodes.Count];
@@ -82,7 +108,9 @@ namespace BrawlArcano.Destruction {
             for(int i=0;i<nodes.Count;i++){
                 if(!nodes[i].alive)continue;
                 if((nodes[i].center-point).sqrMagnitude>radius*radius)continue;
-                nodes[i].strength=Mathf.Max(.08f,original[i]*(1f-extra));
+                float scale=1f-extra;
+                if(element=="thunder")scale=1f-extra*1.15f;
+                nodes[i].strength=Mathf.Max(.08f,original[i]*scale);
             }
         }
 

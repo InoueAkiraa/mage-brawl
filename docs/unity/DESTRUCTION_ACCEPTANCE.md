@@ -39,9 +39,11 @@ Gera `docs/unity/destruction_structure_coverage.json` com `total/eligible/bound/
 
 Auditoria consolidada (headless):
 ```bash
+python3 tools/asset_factory/structure_coverage_report.py
 python3 tools/asset_factory/goal_audit_report.py
 ```
 Gera:
+- `docs/unity/destruction_structure_coverage.json` (todas as estruturas elegíveis por arena)
 - `docs/unity/destruction_goal_audit.json`
 - `docs/unity/destruction_goal_audit.md`
 

@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-08T21:48:00.848281+00:00",
+  "generated_at_utc": "2026-12-08T22:01:38.980465+00:00",
   "tests": [
     {
       "cmd": "python3 tools/asset_factory/tests/test_nl_request.py",
@@ -19,7 +19,7 @@
       "cmd": "python3 tools/asset_factory/tests/test_acceptance_am.py",
       "exit_code": 0,
       "ok": true,
-      "stdout_tail": "test_m_plan_ms=10.1\nacceptance_am_ok\n",
+      "stdout_tail": "test_m_plan_ms=10.0\nacceptance_am_ok\n",
       "stderr_tail": ""
     },
     {
@@ -27,6 +27,13 @@
       "exit_code": 0,
       "ok": true,
       "stdout_tail": ",\n    {\n      \"type\": \"gate\",\n      \"seed\": 33,\n      \"chunks\": 28,\n      \"alive_before\": 28,\n      \"alive_after\": 25,\n      \"broken_direct\": 3\n    },\n    {\n      \"type\": \"stairs\",\n      \"seed\": 14,\n      \"chunks\": 12,\n      \"alive_before\": 12,\n      \"alive_after\": 3,\n      \"broken_direct\": 6\n    },\n    {\n      \"type\": \"door\",\n      \"seed\": 5,\n      \"chunks\": 9,\n      \"alive_before\": 9,\n      \"alive_after\": 1,\n      \"broken_direct\": 7\n    },\n    {\n      \"type\": \"window\",\n      \"seed\": 8,\n      \"chunks\": 24,\n      \"alive_before\": 24,\n      \"alive_after\": 0,\n      \"broken_direct\": 24\n    },\n    {\n      \"type\": \"foundation\",\n      \"seed\": 2,\n      \"chunks\": 19,\n      \"alive_before\": 19,\n      \"alive_after\": 5,\n      \"broken_direct\": 12\n    },\n    {\n      \"type\": \"beam\",\n      \"seed\": 17,\n      \"chunks\": 6,\n      \"alive_before\": 6,\n      \"alive_after\": 2,\n      \"broken_direct\": 2\n    },\n    {\n      \"type\": \"roof\",\n      \"seed\": 19,\n      \"chunks\": 54,\n      \"alive_before\": 54,\n      \"alive_after\": 46,\n      \"broken_direct\": 8\n    },\n    {\n      \"type\": \"floor\",\n      \"seed\": 27,\n      \"chunks\": 16,\n      \"alive_before\": 16,\n      \"alive_after\": 12,\n      \"broken_direct\": 4\n    }\n  ]\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "cmd": "python3 tools/asset_factory/structure_coverage_report.py",
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "{\"ok\": true, \"out\": \"/agent/repos/mage-brawl/docs/unity/destruction_structure_coverage.json\", \"arenas\": 5, \"eligible\": 131, \"total\": 172}\n",
       "stderr_tail": ""
     }
   ],
@@ -60,7 +67,9 @@
     "acceptance_matrix": true,
     "architecture": true,
     "factory_guide": true,
-    "dependencies": true
+    "dependencies": true,
+    "agent_skill": true,
+    "structure_coverage": true
   },
   "docs_ok": true,
   "editor_hooks": {

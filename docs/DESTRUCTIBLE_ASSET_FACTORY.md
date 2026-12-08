@@ -158,13 +158,16 @@ Hierarquia de chunks: `level` 1 módulo → 2 grandes → 3 físicos → 4 cosm�
 
 ## Contrato para agentes de IA
 
+Skill dedicada: `.agents/skills/destructible-asset-factory/SKILL.md`.
+
 1. Ler `citadel_profile.json` + este doc (não reinventar paleta).
 2. Mapear pedido NL → `--type` + params (`floors`, `seed`, `width`…).
 3. Rodar `generate_asset.py` (ou `batch_generate.py`); checar `report.json` / `ok`.
 4. Import Unity: `DestructiblePrefabBuilder` / Studio **Generate**.
-5. Validar: `simulate_destruction.py` (A/C/E) + `test_acceptance_am.py`.
-6. Magias novas: só emitir `DestructionImpact` / helpers (`TryTelekinesisRip`, `ApplyIceBrittle`, `ApplyFireWeaken`, `ApplyDirectionalCut`).
+5. Validar: `simulate_destruction.py` (A/C/E) + `test_acceptance_am.py` + `structure_coverage_report.py`.
+6. Magias novas: só emitir `DestructionImpact` / helpers (`TryTelekinesisRip`, `ApplyIceBrittle`, `ApplyFireWeaken`, `ApplyWaterSoak`, `ApplyThunderShock`, `ApplyDirectionalCut`).
 7. Online: `OnlineDestructionBootstrap.BindSession(session)` após join.
+8. Cobertura de arenas (headless): `docs/unity/destruction_structure_coverage.json` lista todas as estruturas elegíveis (não-`fixed`) esperadas como destrutíveis.
 
 ## Dependências
 

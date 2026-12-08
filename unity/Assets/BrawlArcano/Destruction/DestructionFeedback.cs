@@ -7,15 +7,21 @@ namespace BrawlArcano.Destruction {
     /// </summary>
     public static class DestructionFeedback {
         static Material dustMat;
+        static DestructionQualityProfile quality;
+
+        public static void SetQuality(DestructionQualityProfile profile)=>quality=profile;
 
         public static void Burst(Vector3 point,Vector3 normal,string materialOrElement,int shards,float scale=1f){
+            float qScale=quality?quality.particleScale:1f;
+            int maxLive=quality?quality.maxCosmeticDebris:64;
+            scale*=qScale;
             shards=Mathf.Clamp(Mathf.RoundToInt(shards*scale),2,18);
             EnsureMat();
             Color c=ColorFor(materialOrElement);
             Vector3 n=normal.sqrMagnitude>.0001f?normal.normalized:Vector3.up;
             DestructionAudio.PlayRupture(point,materialOrElement,shards);
             for(int i=0;i<shards;i++){
-                if(DestructionDebrisPool.LiveCount>64)break;
+                if(DestructionDebrisPool.LiveCount>maxLive)break;
                 var go=DestructionDebrisPool.RentChip();
                 go.transform.position=point+n*.05f+Random.insideUnitSphere*.08f;
                 float s=Random.Range(.04f,.12f)*scale;
@@ -33,7 +39,7 @@ namespace BrawlArcano.Destruction {
             }
             int dust=Mathf.Clamp(shards/2,2,8);
             for(int i=0;i<dust;i++){
-                if(DestructionDebrisPool.LiveCount>80)break;
+                if(DestructionDebrisPool.LiveCount>maxLive+16)break;
                 var go=DestructionDebrisPool.RentDust();
                 go.transform.position=point+Random.insideUnitSphere*.15f;
                 go.transform.localScale=Vector3.one*Random.Range(.15f,.4f)*scale;
