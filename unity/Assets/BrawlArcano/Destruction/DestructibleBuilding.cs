@@ -358,18 +358,34 @@ namespace BrawlArcano.Destruction {
                 if(dist>half+.25f)continue;
                 toDetach.Add(i);
             }
-            // Optional runtime slice on the nearest large chunk when backend accepts.
-            if(toDetach.Count==1&&fracture!=null&&fracture!=NullFractureBackend.Instance){
-                int i=toDetach[0];
-                var mf=chunkTransforms[i].GetComponent<MeshFilter>();
-                if(mf&&mf.sharedMesh&&fracture.CanFracture(mf.sharedMesh)){
+            // Optional runtime slice on the largest readable chunk in the cut slab (OpenFracture).
+            if(toDetach.Count>=1&&fracture!=null&&fracture!=NullFractureBackend.Instance){
+                int best=-1;float bestVol=-1f;
+                for(int t=0;t<toDetach.Count;t++){
+                    int i=toDetach[t];
+                    var mf=chunkTransforms[i]?chunkTransforms[i].GetComponent<MeshFilter>():null;
+                    if(!mf||!mf.sharedMesh||!fracture.CanFracture(mf.sharedMesh))continue;
+                    float vol=mf.sharedMesh.bounds.size.x*mf.sharedMesh.bounds.size.y*mf.sharedMesh.bounds.size.z;
+                    if(vol>bestVol){bestVol=vol;best=i;}
+                }
+                if(best>=0){
+                    var mf=chunkTransforms[best].GetComponent<MeshFilter>();
                     var cutPlane=new Plane(direction,origin);
                     if(fracture.TrySlice(mf.sharedMesh,cutPlane,out var pos,out var neg)&&pos&&neg){
-                        SpawnSlicedHalf(chunkTransforms[i],pos,origin,direction,intensity);
-                        SpawnSlicedHalf(chunkTransforms[i],neg,origin,-direction,intensity);
-                        DetachChunk(i,new DestructionImpact{point=origin,normal=direction,direction=direction,intensity=intensity,radius=thickness,impulse=intensity*.2f,element=element});
-                        brokenIds.Clear();brokenIds.Add(graph.Nodes[i].id);
-                        PublishNet(new DestructionImpact{point=origin,normal=direction,direction=direction,intensity=intensity,radius=thickness,impulse=intensity*.2f,element=element});
+                        SpawnSlicedHalf(chunkTransforms[best],pos,origin,direction,intensity);
+                        SpawnSlicedHalf(chunkTransforms[best],neg,origin,-direction,intensity);
+                        var sliceImpact=new DestructionImpact{point=origin,normal=direction,direction=direction,intensity=intensity,radius=thickness,impulse=intensity*.2f,element=element};
+                        brokenIds.Clear();
+                        brokenIds.Add(graph.Nodes[best].id);
+                        DetachChunk(best,sliceImpact);
+                        // Remaining cut-slab neighbors still detach as whole ashlar.
+                        for(int t=0;t<toDetach.Count;t++){
+                            int i=toDetach[t];
+                            if(i==best||!alive[i])continue;
+                            brokenIds.Add(graph.Nodes[i].id);
+                            DetachChunk(i,sliceImpact);
+                        }
+                        graph.ApplyApproximateLoad();RecomputeSupport();ReleaseUnsupported(sliceImpact);PublishNet(sliceImpact);
                         return true;
                     }
                 }

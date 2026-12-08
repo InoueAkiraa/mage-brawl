@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "method": "blender_bullet_rigidbody",
+  "type": "bridge",
+  "seed": 21,
+  "scenario": "F",
+  "frames": 48,
+  "killed_supports": [
+    "bridge_00000015_0000",
+    "bridge_00000015_0001",
+    "bridge_00000015_0002"
+  ],
+  "bodies": 12,
+  "active": 11,
+  "fallen": 7,
+  "com_before": [
+    1.1558,
+    0.0,
+    1.6247
+  ],
+  "com_after": [
+    1.1642,
+    -0.047,
+    0.5671
+  ],
+  "com_drop_m": 1.0576,
+  "tip_deg_approx": 1.68,
+  "lever_m": 0.0478,
+  "note": "Blender Bullet evidence \u2014 Unity PhysX PlayMode still required for destruction_physx_gate.py",
+  "blender": "4.3.2"
+}

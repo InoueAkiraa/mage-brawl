@@ -65,6 +65,7 @@ def gather() -> dict:
         run(["python3", "tools/asset_factory/tests/test_plan_layout_parity.py"]),
         run(["python3", "tools/asset_factory/tests/test_kit_layout.py"]),
         run(["python3", "tools/asset_factory/kit_layout.py"]),
+        run(["python3", "tools/asset_factory/tests/test_blender_phys_collapse.py"]),
         run(["python3", "tools/asset_factory/nl_demo_acceptance.py"]),
         run(["python3", "tools/asset_factory/benchmark_generation.py"]),
     ]
@@ -126,6 +127,11 @@ def gather() -> dict:
         ),
         "rigid_collapse_proxy": file_exists(ROOT / "docs/unity/destruction_rigid_collapse.json"),
         "rigid_collapse_bridge_f": file_exists(ROOT / "docs/unity/destruction_rigid_collapse_bridge_f.json"),
+        "blender_bullet_collapse_e": file_exists(ROOT / "docs/unity/destruction_blender_phys_collapse.json"),
+        "blender_bullet_collapse_d": file_exists(ROOT / "docs/unity/destruction_blender_phys_collapse_d.json"),
+        "blender_bullet_collapse_bridge_f": file_exists(
+            ROOT / "docs/unity/destruction_blender_phys_collapse_bridge_f.json"
+        ),
         "damage_kits_resources": file_exists(
             ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/DamageKits/damage_column.fbx"
         ),

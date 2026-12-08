@@ -1,6 +1,6 @@
 # Destruction Goal Audit (Headless Evidence)
 
-- Generated at (UTC): `2026-12-08T23:28:22.607309+00:00`
+- Generated at (UTC): `2026-12-08T23:30:37.001880+00:00`
 - Overall headless OK: **True**
 
 ## Tests
@@ -17,6 +17,7 @@
 - `✅` `python3 tools/asset_factory/tests/test_plan_layout_parity.py` (exit=0)
 - `✅` `python3 tools/asset_factory/tests/test_kit_layout.py` (exit=0)
 - `✅` `python3 tools/asset_factory/kit_layout.py` (exit=0)
+- `✅` `python3 tools/asset_factory/tests/test_blender_phys_collapse.py` (exit=0)
 - `✅` `python3 tools/asset_factory/nl_demo_acceptance.py` (exit=0)
 - `✅` `python3 tools/asset_factory/benchmark_generation.py` (exit=0)
 
@@ -61,6 +62,9 @@
 - `✅` `docs.plan_column_json`
 - `✅` `docs.rigid_collapse_proxy`
 - `✅` `docs.rigid_collapse_bridge_f`
+- `✅` `docs.blender_bullet_collapse_e`
+- `✅` `docs.blender_bullet_collapse_d`
+- `✅` `docs.blender_bullet_collapse_bridge_f`
 - `✅` `docs.damage_kits_resources`
 - `✅` `docs.factory_buildings_resources`
 - `✅` `docs.factory_runtime_spawn`

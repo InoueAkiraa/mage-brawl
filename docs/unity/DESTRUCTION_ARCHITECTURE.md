@@ -40,9 +40,9 @@ Online: client prefers `Resources/Destruction/DamageKits/damage_{kind}` FBX (`Bl
 |---|---|---|
 | 1 Foundation | Done | `tools/asset_factory/*`, `citadel_profile.json`, Generated Buildings FBX+manifest |
 | 2 Localized destruction | Done (code+visual) | `ApplyImpact` + sim A/B/C/E; Blender demos; PlayMode PhysX pending. Arena 100% eligible. Net+server: `brokenChunks` open `sweep`/`pushOut` holes; client envelope→chunks. Trees trunk-only. Lab scene versioned. **Headless ≠ PhysX.** |
-| 3 Structural graph | Done (code+visual) | Graph + clusters + tip torque on debris; Blender demos C/D/E; headless `simulate_rigid_collapse.py` (COM drop/tip) — PhysX PlayMode still required |
+| 3 Structural graph | Done (code+visual) | Graph + clusters + tip torque; Blender demos; kinematic proxy + **Blender Bullet** `simulate_blender_phys_collapse.py` (real RB drop) — PhysX PlayMode still required |
 | 4 Factory generators | Done | walls, pillar, tower, bridge, house, curtain, ruins, gate, stairs, door, window, foundation, glass |
-| 5 OpenFracture / advanced | Partial | OpenFracture **6d0ddff** + wind cut; telekinesis/ice hooks; CoACD deferred |
+| 5 OpenFracture / advanced | Partial | OpenFracture **6d0ddff** wind cut slices largest readable chunk in slab + detaches neighbors; telekinesis/ice; CoACD deferred |
 | 6 Building Studio | Done (v1) | UI Toolkit + prefab/lab builders + AI `RunFactory` |
 | 7 Perf / tests | Partial | Python A–M + sim; EditMode; PlayMode `DestructionLabSmoke` A–M + Lab suite T + `DestructionMetrics.ExportJson` — PhysX run needs license |
 | 8 Art refine | Ongoing | Citadel wear chips; previews; NL→params; pooled FX; interior tint; `damage_*` also via Resources (`sync_damage_kits_to_resources.py`) without ProjectBuilder; `KitLayouts` JSON mirrors `Block_DamageLower_*` naming (`kit_layout.py`) |
