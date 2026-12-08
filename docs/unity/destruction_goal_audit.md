@@ -1,6 +1,6 @@
 # Destruction Goal Audit (Headless Evidence)
 
-- Generated at (UTC): `2026-12-08T23:05:37.162702+00:00`
+- Generated at (UTC): `2026-12-08T23:06:47.975462+00:00`
 - Overall headless OK: **True**
 
 ## Tests
@@ -14,6 +14,7 @@
 - `✅` `python3 tools/unity_pipeline/write_factory_import_meta.py --check` (exit=0)
 - `✅` `python3 tools/unity_pipeline/sync_damage_kits_to_resources.py --check` (exit=0)
 - `✅` `python3 tools/unity_pipeline/sync_factory_buildings_to_resources.py --check` (exit=0)
+- `✅` `python3 tools/asset_factory/tests/test_plan_layout_parity.py` (exit=0)
 
 ## Generated assets
 - `✅` `wall_stone_42.fbx`

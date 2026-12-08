@@ -36,7 +36,7 @@ Matches `BrawlArcano.Destruction.DestructionNetEvent`:
 `BrawlRoom.damageStructure` enriches existing broadcasts:
 
 - `struct_hit` / `struct_break` include `ox,oy,oz,dx,dz,intensity,radius,impulse,element`
-- **`brokenChunkIds`**: deterministic `Block_Damage_NNN` list from `server/src/destructionChunks.ts` (same envelope/grid as Unity `RuntimeMeshChunker` when `StructureSpec` is passed)
+- **`brokenChunkIds`**: deterministic `Block_Damage_NNN` list from `server/src/destructionChunks.ts` — prefers the same ashlar `Resources/Destruction/Plans/{kind}.json` scaled into the StructureDef envelope as Unity `RuntimeMeshChunker.TrySpawnFromPlan` (grid only as fallback). Parity: `python3 tools/asset_factory/tests/test_plan_layout_parity.py`.
 
 Clients call `DestructionNetApplicator.TryApply`: **prefers `ApplyBrokenChunkIds`** when the list is present (authoritative holes); falls back to local `ApplyImpact` only if the list is empty/mismatched.
 

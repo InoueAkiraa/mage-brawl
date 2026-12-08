@@ -52,6 +52,33 @@ public sealed class FactoryRuntimeSpawnTests {
         Object.DestroyImmediate(root);
     }
 
+    [Test] public void DebrisImpactRelayResolvesStructureViewViaBootstrap(){
+        var root=new GameObject("relay_target");
+        var st=root.AddComponent<BrawlArcano.World.StructureView>();
+        st.spec=new BrawlArcano.Core.StructureSpec{id="relay_wall",kind="wall",h=2,w=2,d=.5f,hp=40};
+        var envelope=root.AddComponent<BoxCollider>();
+        envelope.center=new Vector3(0,1,0);envelope.size=new Vector3(2,2,.5f);
+        st.collision=envelope;
+        // Authored blocks so bootstrap binds without Resources plans.
+        for(int i=0;i<6;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_Damage_{i:000}";
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(i%3-1,i/3+.5f,0);
+        }
+        var debris=GameObject.CreatePrimitive(PrimitiveType.Cube);
+        debris.name="Debris";
+        var rb=debris.AddComponent<Rigidbody>();
+        rb.mass=5f;
+        var relay=debris.AddComponent<DebrisImpactRelay>();
+        Assert.That(relay,Is.Not.Null);
+        var bound=StructureDestructibleBootstrap.TryBind(st);
+        Assert.That(bound,Is.Not.Null);
+        Assert.That(bound.AliveChunkCount,Is.GreaterThanOrEqualTo(4));
+        Object.DestroyImmediate(debris);
+        Object.DestroyImmediate(root);
+    }
+
     [Test] public void MaterialWeakenZonesExistForElementMagic(){
         var root=new GameObject("magic_wall");
         var building=root.AddComponent<DestructibleBuilding>();

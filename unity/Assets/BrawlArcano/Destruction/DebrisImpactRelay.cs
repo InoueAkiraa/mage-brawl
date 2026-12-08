@@ -16,8 +16,10 @@ namespace BrawlArcano.Destruction {
             if(Time.time<next||!body)return;
             float speed=collision.relativeVelocity.magnitude;
             if(speed<minRelativeSpeed)return;
-            var other=collision.collider.GetComponentInParent<DestructibleBuilding>();
-            if(!other)return;
+            var other=ResolveTarget(collision.collider);
+            if(!other||other.gameObject==gameObject)return;
+            // Ignore self-cluster children hitting their own parent cluster root.
+            if(transform.IsChildOf(other.transform)||other.transform.IsChildOf(transform))return;
             next=Time.time+cooldown;
             var contact=collision.GetContact(0);
             float mass=Mathf.Max(.2f,body.mass);
@@ -36,6 +38,15 @@ namespace BrawlArcano.Destruction {
                 source=gameObject
             };
             other.ApplyImpact(impact);
+        }
+
+        static DestructibleBuilding ResolveTarget(Collider col){
+            if(!col)return null;
+            var building=col.GetComponentInParent<DestructibleBuilding>();
+            if(building)return building;
+            var st=col.GetComponentInParent<BrawlArcano.World.StructureView>();
+            if(!st||st.spec==null||st.spec.@fixed)return null;
+            return StructureDestructibleBootstrap.TryBind(st);
         }
     }
 }

@@ -62,6 +62,7 @@ def gather() -> dict:
         run(["python3", "tools/unity_pipeline/write_factory_import_meta.py", "--check"]),
         run(["python3", "tools/unity_pipeline/sync_damage_kits_to_resources.py", "--check"]),
         run(["python3", "tools/unity_pipeline/sync_factory_buildings_to_resources.py", "--check"]),
+        run(["python3", "tools/asset_factory/tests/test_plan_layout_parity.py"]),
     ]
     all_test_ok = all(t["ok"] for t in tests)
 
