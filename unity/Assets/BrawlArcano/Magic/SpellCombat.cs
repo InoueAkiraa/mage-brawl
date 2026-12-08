@@ -217,8 +217,19 @@ namespace BrawlArcano.Magic {
             var destructible=st.GetComponent<DestructibleBuilding>()??st.GetComponentInChildren<DestructibleBuilding>(true);
             bool localized=false;
             if(destructible){
-                var impact=DestructionImpact.FromSpell(hitPoint,normal??blast,origin??(owner?owner.Center:hitPoint-blast),amount,s.spec.radius,s.spec.element,owner?owner.gameObject:null);
-                localized=destructible.ApplyImpact(impact);
+                // Wind / blade-like spells prefer a directional cut (OpenFracture optional for single chunks).
+                bool windCut=s.spec.element=="wind"||s.spec.id.IndexOf("blade",System.StringComparison.OrdinalIgnoreCase)>=0
+                    ||s.spec.id.IndexOf("slash",System.StringComparison.OrdinalIgnoreCase)>=0;
+                if(windCut){
+                    Vector3 from=origin??(owner?owner.Center:hitPoint-blast);
+                    Vector3 dir=(hitPoint-from);if(dir.sqrMagnitude<.0001f)dir=blast;
+                    destructible.SetFractureBackend(new OpenFractureBackend());
+                    localized=destructible.ApplyDirectionalCut(hitPoint-dir.normalized*.2f,dir.normalized,Mathf.Max(1.2f,s.spec.radius*2.5f),.35f,amount,"wind");
+                }
+                if(!localized){
+                    var impact=DestructionImpact.FromSpell(hitPoint,normal??blast,origin??(owner?owner.Center:hitPoint-blast),amount,s.spec.radius,s.spec.element,owner?owner.gameObject:null);
+                    localized=destructible.ApplyImpact(impact);
+                }
             }
             bool collapsed=st.ApplyHp(st.Hp-amount,now,s.Color,blast,s.spec.element,hitPoint);
             if(!collapsed&&origin.HasValue)MarkStructureContact(st,s,origin.Value,normal,amount);

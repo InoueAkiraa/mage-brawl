@@ -29,7 +29,13 @@ namespace BrawlArcano.Destruction {
                 damageKind="net",
                 source=null
             };
-            return building.ApplyImpact(impact);
+            bool ok=building.ApplyImpact(impact);
+            if(payload.TryGetValue("brokenChunkIds",out var raw)&&raw is System.Collections.IEnumerable list){
+                var ids=new System.Collections.Generic.List<string>();
+                foreach(var o in list)if(o!=null)ids.Add(o.ToString());
+                if(ids.Count>0)building.ApplyBrokenChunkIds(ids);
+            }
+            return ok;
         }
 
         static DestructibleBuilding FindBuilding(string structureId){

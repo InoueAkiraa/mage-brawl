@@ -37,6 +37,9 @@ def plan_wall(
     gap = float(profile.get("mortar_gap_m", 0.018))
     irr = float(profile.get("ashlar_irregularity", 0.014))
     bevel = float(profile.get("bevel_m", 0.035))
+    wear = profile.get("wear") or {}
+    height_jitter = float(wear.get("height_jitter_m", 0.0))
+    chip_p = float(wear.get("edge_chip_probability", 0.0))
     rows = max(3, int(round(height / course_h)))
     pitch = height / rows
     chunks = []
@@ -56,6 +59,9 @@ def plan_wall(
             cx = x + w * 0.5 + rng.uniform(-irr, irr) * 0.2
             cy = rng.uniform(-irr, irr)
             cz = (z0 + z1) * 0.5 + rng.uniform(-irr * 0.3, irr * 0.3)
+            if height_jitter:
+                cz += rng.uniform(-height_jitter, height_jitter)
+            block_bevel = bevel * (0.7 if rng.random() < chip_p else 1.0)
             # Semantic role by height
             if row == 0:
                 role = "foundation"
@@ -85,7 +91,7 @@ def plan_wall(
                         round(thickness + rng.uniform(-0.02, 0.02), 4),
                         round(max(0.12, z1 - z0), 4),
                     ],
-                    "bevel": bevel,
+                    "bevel": round(block_bevel, 4),
                     "strength": strength,
                     "density": 2200.0,
                     "anchored": role == "foundation",

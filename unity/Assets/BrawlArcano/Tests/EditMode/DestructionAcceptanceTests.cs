@@ -93,6 +93,43 @@ public sealed class DestructionAcceptanceTests {
         Assert.That(g.Bonds[0].Intact,Is.False);
     }
 
+    [Test] public void LateJoinBrokenIdsDetachMatchingChunks(){
+        var root=new GameObject("wall");
+        var building=root.AddComponent<DestructibleBuilding>();
+        var chunks=new Transform[4];
+        for(int i=0;i<4;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_Damage_{i:000}";
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(i,0.5f,0);
+            chunks[i]=g.transform;
+        }
+        building.BindChunks(chunks);
+        // Graph node ids equal transform names when bound without manifest
+        int n=building.ApplyBrokenChunkIds(new[]{chunks[1].name,chunks[2].name});
+        Assert.That(n,Is.EqualTo(2));
+        Assert.That(building.AliveChunkCount,Is.EqualTo(2));
+        Object.DestroyImmediate(root);
+    }
+
+    [Test] public void DirectionalCutRemovesStrip(){
+        var root=new GameObject("wall");
+        var building=root.AddComponent<DestructibleBuilding>();
+        var chunks=new Transform[6];
+        for(int i=0;i<6;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_Damage_{i:000}";
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(i-2.5f,1f,0);
+            chunks[i]=g.transform;
+        }
+        building.BindChunks(chunks);
+        bool cut=building.ApplyDirectionalCut(new Vector3(-.5f,1f,0),Vector3.right,2.2f,.4f,30f,"wind");
+        Assert.That(cut,Is.True);
+        Assert.That(building.AliveChunkCount,Is.LessThan(6));
+        Object.DestroyImmediate(root);
+    }
+
     [Test] public void PoseRegistryRoundTrip(){
         var root=new GameObject("root");
         var a=new GameObject("Block_Damage_000");

@@ -72,9 +72,13 @@ Depois no Unity: **Build Prefabs From Generated FBX** ou `DestructiblePrefabBuil
 ## Validação
 
 - `python3 tools/asset_factory/tests/test_generators.py`
+- `python3 tools/asset_factory/tests/test_acceptance_am.py` — cobertura A–M (factory/grafo; PhysX no lab Unity)
 - EditMode: `DestructionGraphTests`, `DestructionAcceptanceTests`
+- PlayMode: `DestructionLabSmoke` (requer licença Unity)
 - Repro: mesma seed ⇒ mesmo `input_hash`
 - Lab: menu **Create / Refresh Laboratory Scene** (F/click impacto, E elemento, R reconstruir)
+- Late join: `DestructionStateLog` + `ApplyBrokenChunkIds`
+- Wind cut: `ApplyDirectionalCut` (+ OpenFracture opcional)
 
 ## Dependências
 

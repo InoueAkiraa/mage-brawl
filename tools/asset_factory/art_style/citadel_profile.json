@@ -15,10 +15,15 @@
     "Amber": "#FFBD6C",
     "BrokenInterior": "#6E6358"
   },
-  "bevel_m": 0.035,
-  "mortar_gap_m": 0.018,
-  "ashlar_irregularity": 0.014,
+  "bevel_m": 0.042,
+  "mortar_gap_m": 0.022,
+  "ashlar_irregularity": 0.022,
   "uv_scale": 0.72,
   "silhouette": "robust_octagons_broad_stone_readable_sky",
-  "detail_density": "medium_chamfer_not_dense_microgeo"
+  "detail_density": "medium_chamfer_not_dense_microgeo",
+  "wear": {
+    "edge_chip_probability": 0.12,
+    "height_jitter_m": 0.018,
+    "interior_darken": 0.18
+  }
 }

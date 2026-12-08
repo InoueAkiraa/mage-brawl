@@ -26,6 +26,7 @@ namespace BrawlArcano.Destruction {
                 gameObject.AddComponent<StructureDestructibleBootstrap>();
             metrics=GetComponent<DestructionMetrics>()??gameObject.AddComponent<DestructionMetrics>();
             if(!GetComponent<DestructionLodController>())gameObject.AddComponent<DestructionLodController>();
+            if(!GetComponent<DestructionStateLog>())gameObject.AddComponent<DestructionStateLog>();
         }
 
         void Update(){

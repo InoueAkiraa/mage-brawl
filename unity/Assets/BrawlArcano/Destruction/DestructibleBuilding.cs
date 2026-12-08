@@ -241,12 +241,85 @@ namespace BrawlArcano.Destruction {
             return any;
         }
 
+        /// <summary>Late-join / snapshot: mark listed chunk ids broken without inventing new geometry.</summary>
+        public int ApplyBrokenChunkIds(IEnumerable<string> ids){
+            if(graph==null||ids==null||chunkTransforms==null)return 0;
+            var set=new HashSet<string>(ids);
+            int n=0;
+            var dummy=new DestructionImpact{point=transform.position,normal=Vector3.up,direction=Vector3.up,intensity=8f,radius=.4f,impulse=2f,element="net"};
+            for(int i=0;i<graph.Nodes.Count;i++){
+                if(!alive[i])continue;
+                if(!set.Contains(graph.Nodes[i].id)&&!set.Contains(chunkTransforms[i]?chunkTransforms[i].name:""))continue;
+                DetachChunk(i,dummy);n++;
+            }
+            if(n>0){graph.ApplyApproximateLoad();RecomputeSupport();ReleaseUnsupported(dummy);}
+            return n;
+        }
+
+        /// <summary>
+        /// Wind-blade / directional cut: detach chunks along a plane slab; optionally slice one mesh via IFractureBackend.
+        /// </summary>
+        public bool ApplyDirectionalCut(Vector3 origin,Vector3 direction,float length,float thickness,float intensity,string element="wind"){
+            if(graph==null||chunkTransforms==null)return false;
+            direction=direction.sqrMagnitude>.0001f?direction.normalized:Vector3.forward;
+            var plane=new Plane(direction,origin);
+            float half=Mathf.Max(.08f,thickness*.5f);
+            var toDetach=new List<int>(16);
+            for(int i=0;i<centers.Length;i++){
+                if(!alive[i])continue;
+                float along=Vector3.Dot(centers[i]-origin,direction);
+                if(along<-.1f||along>length)continue;
+                float dist=Mathf.Abs(plane.GetDistanceToPoint(centers[i]));
+                if(dist>half+.25f)continue;
+                toDetach.Add(i);
+            }
+            // Optional runtime slice on the nearest large chunk when backend accepts.
+            if(toDetach.Count==1&&fracture!=null&&fracture!=NullFractureBackend.Instance){
+                int i=toDetach[0];
+                var mf=chunkTransforms[i].GetComponent<MeshFilter>();
+                if(mf&&mf.sharedMesh&&fracture.CanFracture(mf.sharedMesh)){
+                    var cutPlane=new Plane(direction,origin);
+                    if(fracture.TrySlice(mf.sharedMesh,cutPlane,out var pos,out var neg)&&pos&&neg){
+                        SpawnSlicedHalf(chunkTransforms[i],pos,origin,direction,intensity);
+                        SpawnSlicedHalf(chunkTransforms[i],neg,origin,-direction,intensity);
+                        DetachChunk(i,new DestructionImpact{point=origin,normal=direction,direction=direction,intensity=intensity,radius=thickness,impulse=intensity*.2f,element=element});
+                        brokenIds.Clear();brokenIds.Add(graph.Nodes[i].id);
+                        PublishNet(new DestructionImpact{point=origin,normal=direction,direction=direction,intensity=intensity,radius=thickness,impulse=intensity*.2f,element=element});
+                        return true;
+                    }
+                }
+            }
+            if(toDetach.Count==0)return false;
+            var impact=new DestructionImpact{point=origin+direction*(length*.5f),normal=direction,direction=direction,intensity=intensity,radius=Mathf.Max(thickness,length*.15f),impulse=Mathf.Clamp(intensity*.25f,2f,16f),element=element};
+            brokenIds.Clear();
+            for(int t=0;t<toDetach.Count;t++){brokenIds.Add(graph.Nodes[toDetach[t]].id);DetachChunk(toDetach[t],impact);}
+            graph.ApplyApproximateLoad();RecomputeSupport();ReleaseUnsupported(impact);PublishNet(impact);
+            return true;
+        }
+
+        void SpawnSlicedHalf(Transform source,Mesh mesh,Vector3 origin,Vector3 push,float intensity){
+            if(!source||!mesh)return;
+            var go=new GameObject(source.name+"_slice");
+            go.transform.SetPositionAndRotation(source.position,source.rotation);
+            go.transform.localScale=source.lossyScale;
+            var mf=go.AddComponent<MeshFilter>();mf.sharedMesh=mesh;
+            var mr=go.AddComponent<MeshRenderer>();
+            var srcMr=source.GetComponent<MeshRenderer>();
+            if(srcMr)mr.sharedMaterials=srcMr.sharedMaterials;
+            var mc=go.AddComponent<MeshCollider>();mc.sharedMesh=mesh;mc.convex=true;
+            var rb=go.AddComponent<Rigidbody>();
+            rb.mass=Mathf.Max(.08f,EstimateVolume(source)*.5f);
+            rb.AddForce(push.normalized*intensity*.3f+Vector3.up*.5f,ForceMode.Impulse);
+            go.AddComponent<DebrisImpactRelay>();
+            TrackBody(rb);
+        }
+
         void PublishNet(in DestructionImpact impact){
-            if(netSink==null||brokenIds.Count==0)return;
+            if(brokenIds.Count==0)return;
             netSequence++;
             var evt=new DestructionNetEvent{
                 assetId=assetId,
-                buildingInstanceId=gameObject.GetInstanceID().ToString(),
+                buildingInstanceId=string.IsNullOrEmpty(assetId)?name:assetId,
                 seed=seed,
                 point=impact.point,
                 normal=impact.normal,
@@ -257,7 +330,15 @@ namespace BrawlArcano.Destruction {
                 brokenChunkIds=brokenIds.ToArray(),
                 sequence=netSequence
             };
-            netSink.Publish(evt);
+            netSink?.Publish(evt);
+            var log=DestructionStateLog.Instance;
+            if(!log){
+                var host=FindFirstObjectByType<DestructionLaboratory>();
+                if(host)log=host.gameObject.AddComponent<DestructionStateLog>();
+            }
+            log?.Record(evt.buildingInstanceId,evt.brokenChunkIds,evt);
+            if(!string.IsNullOrEmpty(assetId)&&assetId!=evt.buildingInstanceId)
+                log?.Record(assetId,evt.brokenChunkIds,evt);
         }
 
         void WeakenBondsAt(int node,float amount){
