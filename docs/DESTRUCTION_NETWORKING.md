@@ -33,11 +33,12 @@ Matches `BrawlArcano.Destruction.DestructionNetEvent`:
 
 ## Live path (no `StructureState` schema change)
 
-`BrawlRoom.damageStructure` now enriches existing broadcasts:
+`BrawlRoom.damageStructure` enriches existing broadcasts:
 
 - `struct_hit` / `struct_break` include `ox,oy,oz,dx,dz,intensity,radius,impulse,element`
+- **`brokenChunkIds`**: deterministic `Block_Damage_NNN` list from `server/src/destructionChunks.ts` (same envelope/grid as Unity `RuntimeMeshChunker` when `StructureSpec` is passed)
 
-Clients with `DestructibleBuilding` call `DestructionNetApplicator.TryApply(id, payload)`.
+Clients call `DestructionNetApplicator.TryApply`: **prefers `ApplyBrokenChunkIds`** when the list is present (authoritative holes); falls back to local `ApplyImpact` only if the list is empty/mismatched.
 
 Wire path (automatic on join):
 
@@ -48,7 +49,7 @@ Wire path (automatic on join):
 Late join (live):
 
 - Server keeps a capped ring of destruction impact events (`destructionEvents`, cap 240).
-- On `onJoin`, sends `destruction_sync` `{ events: [...] }` with the same fields as `struct_hit` (`id,ox,oy,oz,dx,dz,intensity,radius,impulse,element`).
+- On `onJoin`, sends `destruction_sync` `{ events: [...] }` with the same fields as `struct_hit` (incl. `brokenChunkIds`).
 - Client `DestructionNetBridge` replays via `DestructionNetApplicator.TryApply` (no `StructureState` schema change).
 - Optional local compact log: `DestructionStateLog.ExportSnapshotJson` / `ImportSnapshotJson` for lab/tests.
 

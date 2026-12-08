@@ -67,7 +67,13 @@ if (!destructionHit) fail("struct_hit/break for column must include destruction 
 for (const key of ["ox", "oy", "oz", "dx", "dz", "intensity", "radius", "impulse", "element"]) {
   if (destructionHit[key] === undefined || destructionHit[key] === null) fail(`destruction payload missing ${key}`);
 }
-console.log(`destruction payload ok intensity=${destructionHit.intensity} radius=${destructionHit.radius}`);
+if (!Array.isArray(destructionHit.brokenChunkIds) || destructionHit.brokenChunkIds.length < 1) {
+  fail("struct_hit must include brokenChunkIds for authoritative holes");
+}
+if (!String(destructionHit.brokenChunkIds[0]).startsWith("Block_Damage_")) {
+  fail(`brokenChunkIds[0] should be Block_Damage_* got ${destructionHit.brokenChunkIds[0]}`);
+}
+console.log(`destruction payload ok intensity=${destructionHit.intensity} radius=${destructionHit.radius} chunks=${destructionHit.brokenChunkIds.length}`);
 
 // Late-join ferry: second client must receive destruction_sync with prior structure hits.
 const late: any = await client.joinOrCreate("brawl", { mode: "2v2", name: "LateJoin" });

@@ -1,0 +1,50 @@
+import { predictBrokenChunkIds, layoutChunks, destructibleEnvelope } from "../src/destructionChunks.js";
+import type { StructureDef } from "../src/data.js";
+
+function fail(msg: string): never {
+  console.error("FAIL", msg);
+  process.exit(1);
+}
+
+const column: StructureDef = {
+  id: "s_col_1",
+  kind: "column",
+  shape: "cyl",
+  x: 2,
+  z: -1,
+  h: 4,
+  r: 0.4,
+  hp: 100,
+};
+
+const tree: StructureDef = {
+  id: "s_tree_1",
+  kind: "tree",
+  shape: "cyl",
+  x: 0,
+  z: 0,
+  h: 8,
+  r: 0.5,
+  hp: 80,
+};
+
+const cells = layoutChunks(column);
+if (cells.length < 4) fail(`column layout too small: ${cells.length}`);
+if (cells[0].name !== "Block_Damage_000") fail(`expected Block_Damage_000 got ${cells[0].name}`);
+
+const hit = predictBrokenChunkIds(column, column.x, column.h * 0.5, column.z, 0.9, 40);
+if (hit.length < 1) fail("column impact should break at least one chunk");
+for (const name of hit) {
+  if (!/^Block_Damage_\d{3}$/.test(name)) fail(`bad chunk name ${name}`);
+}
+
+const envTree = destructibleEnvelope(tree);
+if (envTree.sizeY > tree.h * 0.5) fail(`tree trunk envelope too tall: ${envTree.sizeY} vs h=${tree.h}`);
+if (envTree.sizeX > (tree.r! * 2) * 1.3) fail(`tree trunk radius too wide`);
+
+const treeHit = predictBrokenChunkIds(tree, tree.x, envTree.minY + envTree.sizeY * 0.5, tree.z, 0.8, 30);
+if (treeHit.length < 1) fail("tree trunk impact should break chunks");
+
+console.log(
+  `destruction-chunks ok columnCells=${cells.length} broken=${hit.length} treeTrunkH=${envTree.sizeY.toFixed(2)} treeBroken=${treeHit.length}`,
+);

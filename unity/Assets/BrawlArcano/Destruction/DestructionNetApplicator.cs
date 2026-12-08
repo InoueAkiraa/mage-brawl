@@ -17,6 +17,15 @@ namespace BrawlArcano.Destruction {
             float impulse=Mathf.Max(1f,ReadF(payload,"impulse",4f));
             string element=ReadS(payload,"element");
             if(string.IsNullOrEmpty(element))element=ReadS(payload,"kind");
+            // Authoritative hole set from server when present — avoids PhysX/impact divergence.
+            if(payload.TryGetValue("brokenChunkIds",out var raw)&&raw is System.Collections.IEnumerable list){
+                var ids=new System.Collections.Generic.List<string>();
+                foreach(var o in list)if(o!=null)ids.Add(o.ToString());
+                if(ids.Count>0){
+                    int n=building.ApplyBrokenChunkIds(ids);
+                    if(n>0)return true;
+                }
+            }
             var impact=new DestructionImpact{
                 origin=point-dir,
                 point=point,
@@ -29,13 +38,7 @@ namespace BrawlArcano.Destruction {
                 damageKind="net",
                 source=null
             };
-            bool ok=building.ApplyImpact(impact);
-            if(payload.TryGetValue("brokenChunkIds",out var raw)&&raw is System.Collections.IEnumerable list){
-                var ids=new System.Collections.Generic.List<string>();
-                foreach(var o in list)if(o!=null)ids.Add(o.ToString());
-                if(ids.Count>0)building.ApplyBrokenChunkIds(ids);
-            }
-            return ok;
+            return building.ApplyImpact(impact);
         }
 
         static DestructibleBuilding FindBuilding(string structureId){

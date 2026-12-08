@@ -10,6 +10,7 @@ import {
 } from "./data.js";
 import { floorAt, floorOffset, nearestFloor, type FloorHit } from "./floors.js";
 import { contains, pushOut, surfaceDistance, sweepStructure } from "./structures.js";
+import { predictBrokenChunkIds } from "./destructionChunks.js";
 
 const TICK_MS = 1000 / 30;
 const GRAVITY = 25;
@@ -92,7 +93,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
   private brokenAt = new Map<string, number>();
   private traps: TrapRun[] = [];
   /** Opaque late-join ferry: recent structure destruction impacts (no StructureState schema change). */
-  private destructionEvents: Array<Record<string, number | string>> = [];
+  private destructionEvents: Array<Record<string, unknown>> = [];
   private static readonly DESTRUCTION_EVENT_CAP = 240;
 
   messages = {
@@ -903,12 +904,16 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     st.hp = Math.max(0, st.hp - amount);
     // Extra destruction fields are additive: old clients ignore them; DestructibleBuilding clients
     // use point/normal/intensity to open localized holes without changing StructureState schema.
+    const intensity = Math.round(amount * 10) / 10;
+    const radius = Math.max(0.35, Math.min(1.8, amount * 0.035 + 0.35));
+    const brokenChunkIds = predictBrokenChunkIds(sd, ox, oy, oz, radius, intensity);
     const destruction = {
       ox, oy, oz, dx, dz,
-      intensity: Math.round(amount * 10) / 10,
-      radius: Math.max(0.35, Math.min(1.8, amount * 0.035 + 0.35)),
+      intensity,
+      radius,
       impulse: Math.max(1.5, Math.min(14, amount * 0.22)),
       element: cause,
+      brokenChunkIds,
     };
     this.recordDestructionEvent({ id, kind: cause, ...destruction });
     if (st.hp > 0) {
@@ -920,7 +925,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     if (sd.kind === "crystal") this.crystalBurst(sd, by);
   }
 
-  private recordDestructionEvent(evt: Record<string, number | string>) {
+  private recordDestructionEvent(evt: Record<string, unknown>) {
     this.destructionEvents.push(evt);
     if (this.destructionEvents.length > BrawlRoom.DESTRUCTION_EVENT_CAP) {
       this.destructionEvents.splice(0, this.destructionEvents.length - BrawlRoom.DESTRUCTION_EVENT_CAP);

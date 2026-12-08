@@ -67,7 +67,7 @@ namespace BrawlArcano.Destruction {
                 string planKind=!string.IsNullOrEmpty(st.spec.kind)?st.spec.kind:MaterialKind(st);
                 float cell=policy.CellFor(st);
                 int budget=policy.BudgetFor(st);
-                RuntimeMeshChunker.EnsureChunks(root,planKind,cell,budget);
+                RuntimeMeshChunker.EnsureChunks(root,planKind,cell,budget,st.spec);
             }
 
             var building=st.gameObject.AddComponent<DestructibleBuilding>();

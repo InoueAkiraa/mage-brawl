@@ -1,12 +1,13 @@
 using System;
+using BrawlArcano.Core;
 using UnityEngine;
 
 namespace BrawlArcano.Destruction {
     /// <summary>
     /// Builds Block_* children when an authored ashlar hierarchy is missing.
-    /// Prefers factory runtime plans under Resources/Destruction/Plans/{kind}
-    /// (scaled into the visual bounds). Falls back to aspect-aware running-bond grid.
-    /// Keeps StructureView envelopes untouched.
+    /// With StructureSpec: uses the same envelope/grid as server destructionChunks.ts
+    /// so brokenChunkIds line up. Trees keep canopy renderers; only trunk is chunked.
+    /// Without spec: Resources plans, then aspect-aware grid.
     /// </summary>
     public static class RuntimeMeshChunker {
         [Serializable] sealed class RuntimePlan {
@@ -22,7 +23,7 @@ namespace BrawlArcano.Destruction {
             public float[] size;
         }
 
-        public static int EnsureChunks(Transform visualRoot,string kind="stone",float cell=.55f,int maxChunks=64){
+        public static int EnsureChunks(Transform visualRoot,string kind="stone",float cell=.55f,int maxChunks=64,StructureSpec spec=null){
             if(!visualRoot)return 0;
             int authored=CountBlocks(visualRoot);
             if(authored>=4)return authored;
@@ -36,13 +37,67 @@ namespace BrawlArcano.Destruction {
             }
             if(world.size.sqrMagnitude<.01f)return 0;
 
-            HideMonolith(renderers);
+            bool keepVisual=kind=="tree"||kind=="bigtree"||kind=="statue";
+            if(!keepVisual)HideMonolith(renderers);
             Material mat=PickMaterial(renderers,kind);
 
-            int fromPlan=TrySpawnFromPlan(visualRoot,kind,world,mat,maxChunks);
+            // Net-sync path: envelope from StructureSpec matches server predictBrokenChunkIds.
+            if(spec!=null){
+                var env=EnvelopeFromSpec(spec);
+                if(env.size.sqrMagnitude>.01f){
+                    int synced=SpawnGrid(visualRoot,kind,env,mat,cell,maxChunks);
+                    if(synced>=4)return synced;
+                }
+            }
+
+            Bounds layout=DestructibleVisualBounds(world,kind);
+            int fromPlan=TrySpawnFromPlan(visualRoot,kind,layout,mat,maxChunks);
             if(fromPlan>=4)return fromPlan;
 
-            return SpawnGrid(visualRoot,kind,world,mat,cell,maxChunks);
+            return SpawnGrid(visualRoot,kind,layout,mat,cell,maxChunks);
+        }
+
+        /// <summary>Mirrors server destructionChunks.destructibleEnvelope (Y-up world).</summary>
+        public static Bounds EnvelopeFromSpec(StructureSpec sd){
+            if(sd==null)return new Bounds();
+            float y0=sd.y;
+            string kind=sd.kind??"";
+            if(sd.shape=="cyl"){
+                float r=Mathf.Max(.2f,sd.r);
+                float h=Mathf.Max(.5f,sd.h);
+                float cy=y0+h*.5f;
+                if(kind=="tree"||kind=="bigtree"){
+                    h=Mathf.Max(.8f,sd.h*.42f);
+                    r=Mathf.Max(.15f,(sd.r>0?sd.r:.35f)*(kind=="bigtree"?1.1f:.95f));
+                    cy=y0+h*.5f;
+                }
+                return new Bounds(new Vector3(sd.x,cy,sd.z),new Vector3(r*2f,h,r*2f));
+            }
+            float w=Mathf.Max(.4f,sd.w);
+            float d=Mathf.Max(.4f,sd.d);
+            float hh=Mathf.Max(.5f,sd.h);
+            float cyy=y0+hh*.5f;
+            if(kind=="statue"){
+                hh=Mathf.Max(.8f,sd.h*.75f);
+                w*=.7f;d*=.7f;
+                cyy=y0+hh*.5f;
+            }
+            return new Bounds(new Vector3(sd.x,cyy,sd.z),new Vector3(w,hh,d));
+        }
+
+        static Bounds DestructibleVisualBounds(Bounds world,string kind){
+            if(kind=="tree"||kind=="bigtree"){
+                float trunkH=Mathf.Max(.8f,world.size.y*.42f);
+                float r=Mathf.Min(world.size.x,world.size.z)*.22f;
+                var c=new Vector3(world.center.x,world.min.y+trunkH*.5f,world.center.z);
+                return new Bounds(c,new Vector3(Mathf.Max(.3f,r*2f),trunkH,Mathf.Max(.3f,r*2f)));
+            }
+            if(kind=="statue"){
+                float bodyH=Mathf.Max(.8f,world.size.y*.75f);
+                var c=new Vector3(world.center.x,world.min.y+bodyH*.5f,world.center.z);
+                return new Bounds(c,new Vector3(world.size.x*.7f,bodyH,world.size.z*.7f));
+            }
+            return world;
         }
 
         static int CountBlocks(Transform visualRoot){
@@ -190,7 +245,10 @@ namespace BrawlArcano.Destruction {
             Vector3 step=new Vector3(size.x/nx,size.y/ny,size.z/nz);
             var host=new GameObject("RuntimeChunks_"+kind);
             host.transform.SetParent(visualRoot,false);
-            host.transform.position=world.center-world.extents;
+            // World-space host at envelope min so Block_Damage_* names/order match server grid.
+            host.transform.position=world.min;
+            host.transform.rotation=Quaternion.identity;
+            host.transform.localScale=Vector3.one;
             int id=0;
             const float mortar=.04f;
             bool runningBond=wallLike&&nx>=3;

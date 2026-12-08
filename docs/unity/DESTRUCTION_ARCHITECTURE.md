@@ -36,7 +36,7 @@ Manifest `destruction.manifest.v1` (JSON next to FBX): seed, generator version, 
 | Phase | Status | Evidence |
 |---|---|---|
 | 1 Foundation | Done | `tools/asset_factory/*`, `citadel_profile.json`, Generated Buildings FBX+manifest |
-| 2 Localized destruction | Done (code+visual) | `ApplyImpact` + sim A/B/C/E; Blender demos; PlayMode PhysX pending license. Arena: **100% eligible** localized — Citadel/biome **heroes preserved**, holes via Resources plans; generic cover uses `damage_*` ashlar. **Headless ≠ PhysX.** |
+| 2 Localized destruction | Done (code+visual) | `ApplyImpact` + sim A/B/C/E; Blender demos; PlayMode PhysX pending. Arena 100% eligible localized (heroes preserved). Net: authoritative `brokenChunkIds`. Trees: trunk-only chunks (canopy kept). **Headless ≠ PhysX.** |
 | 3 Structural graph | Done (code+visual) | Graph + clusters; Blender demos C/D/E (pillar/tower/bridge collapse) in `docs/unity/media/` |
 | 4 Factory generators | Done | walls, pillar, tower, bridge, house, curtain, ruins, gate, stairs, door, window, foundation, glass |
 | 5 OpenFracture / advanced | Partial | OpenFracture **6d0ddff** + wind cut; telekinesis/ice hooks; CoACD deferred |
