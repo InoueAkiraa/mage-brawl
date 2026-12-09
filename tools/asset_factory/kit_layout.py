@@ -428,18 +428,38 @@ def kit_statue(*, seed: int = 303) -> KitLayout:
 
 
 def kit_arcade(*, seed: int = 33) -> KitLayout:
+    """Pier + lintel ashlar with wedge pier rings for true localized holes (opening empty)."""
     rng = random.Random(seed)
     lay = KitLayout("arcade")
     opening, height, depth = 2.4, 3.4, 0.7
     lay.add("RuinBase", (0, 0, 0.12), (opening + 2.2, depth + 0.4, 0.22), strength=1.5, anchored=True)
+    lay.add("RuinBase", (-opening * 0.5 - 0.35, 0, 0.12), (0.7, depth + 0.25, 0.2), strength=1.45, anchored=True)
+    lay.add("RuinBase", (opening * 0.5 + 0.35, 0, 0.12), (0.7, depth + 0.25, 0.2), strength=1.45, anchored=True)
+    pier_r = 0.32
     for side in (-1, 1):
         x = side * (opening * 0.5 + 0.35)
-        for i in range(6):
-            z = 0.4 + i * 0.45
-            lay.add(stage_for(z, height), (x, 0, z), (0.55, depth, 0.42))
-    for j in range(5):
-        x = -opening * 0.4 + j * (opening * 0.8 / 4)
-        lay.add("DamageTop", (x, 0, height - 0.2), (opening * 0.22, depth + 0.1, 0.35))
+        for i in range(8):
+            z = 0.38 + i * 0.36
+            stage = stage_for(z, height)
+            # Four radial wedges per drum so a blast can punch a pier hole.
+            for wi, ang in enumerate((0.0, 1.57, 3.14, 4.71)):
+                if wi > 0 and i % 2 == 1 and wi % 2 == 1:
+                    continue  # alternate density without losing adjacency
+                ox = math.cos(ang) * pier_r * 0.35
+                oy = math.sin(ang) * pier_r * 0.35
+                lay.add(
+                    stage,
+                    (x + ox + rng.uniform(-0.01, 0.01), oy + rng.uniform(-0.01, 0.01), z),
+                    (0.42, depth * 0.72, 0.34),
+                    strength=1.15 if stage != "DamageTop" else 0.88,
+                )
+        # Outer buttress fins (secondary fracture targets)
+        lay.add("DamageLower", (side * (opening * 0.5 + 0.85), 0, 0.85), (0.28, depth * 0.55, 0.9), strength=1.05)
+        lay.add("DamageMiddle", (side * (opening * 0.5 + 0.9), 0, 1.85), (0.24, depth * 0.5, 0.7), strength=0.95)
+    for j in range(7):
+        x = -opening * 0.42 + j * (opening * 0.84 / 6)
+        lay.add("DamageTop", (x, 0, height - 0.22), (opening * 0.16, depth + 0.12, 0.32), strength=0.9)
+        lay.add("DamageTop", (x, 0, height - 0.55), (opening * 0.14, depth + 0.05, 0.28), strength=0.95)
     return lay
 
 
@@ -736,7 +756,19 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
     if kind == "parapet":
         return kit_wall(kind, seed=77, width=3.5, height=1.6, depth=0.45), 77, "stone_wall"
     if kind == "arcade":
+        # Authored damage_arcade art keys need layout↔FBX id parity (do NOT PreferFactory).
         return kit_arcade(seed=33), 33, "gate"
+    if kind == "curtain":
+        factory = (
+            ROOT
+            / "unity/Assets/BrawlArcano/Resources/Destruction/Factory/curtain_77.hier.manifest.json"
+        )
+        uplift = _layout_from_factory_manifest(
+            kind, factory, seed=77, generator="curtain_77_factory", max_chunks=64
+        )
+        if uplift:
+            return uplift
+        return kit_wall(kind, seed=77, width=5.5, height=3.2, depth=0.55), 77, "curtain_wall"
     if kind == "footprint":
         return kit_footprint(seed=404, floors=4), 404, "wizard_tower"
     if kind == "ruin":
@@ -780,7 +812,8 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
 
 
 # Kinds that PreferFactoryOverDamageKit (KitLayouts document factory ashlar, not thin drums).
-PREFER_FACTORY_KINDS = frozenset({"tower", "house", "ruin"})
+# arcade stays off PreferFactory: arena art keys are damage_arcade (layout↔FBX parity).
+PREFER_FACTORY_KINDS = frozenset({"tower", "house", "ruin", "curtain"})
 
 KINDS = (
     "column",
@@ -789,6 +822,7 @@ KINDS = (
     "wall",
     "parapet",
     "arcade",
+    "curtain",
     "footprint",
     "house",
     "astral_buttress",

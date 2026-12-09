@@ -11,6 +11,7 @@ Until then, RuntimeMeshChunker uses Resources/Destruction/Plans/{kind}.json.
 from __future__ import annotations
 
 import json
+import math
 import random
 import sys
 from pathlib import Path
@@ -252,19 +253,38 @@ def kit_statue(*, seed: int = 303) -> StagedMasonry:
 
 
 def kit_arcade(*, seed: int = 33) -> StagedMasonry:
-    # Pier + lintel ashlar — opening stays empty (playable gate).
+    """Pier + lintel with wedge pier rings — opening empty (playable gate)."""
     rng = random.Random(seed)
     staged = StagedMasonry()
     opening, height, depth = 2.4, 3.4, 0.7
+    ashlar = ["Sandstone", "StoneLight", "StoneDark"]
     staged.block("RuinBase", (0, 0, 0.12), (opening + 2.2, depth + 0.4, 0.22), "StoneDark", 0.05)
+    staged.block("RuinBase", (-opening * 0.5 - 0.35, 0, 0.12), (0.7, depth + 0.25, 0.2), "StoneDark", 0.05)
+    staged.block("RuinBase", (opening * 0.5 + 0.35, 0, 0.12), (0.7, depth + 0.25, 0.2), "StoneDark", 0.05)
+    pier_r = 0.32
     for side in (-1, 1):
         x = side * (opening * 0.5 + 0.35)
-        for i in range(6):
-            z = 0.4 + i * 0.45
-            staged.block(stage_for(z, height), (x, 0, z), (0.55, depth, 0.42), rng.choice(["Sandstone", "StoneLight"]), 0.04)
-    for j in range(5):
-        x = -opening * 0.4 + j * (opening * 0.8 / 4)
-        staged.block("DamageTop", (x, 0, height - 0.2), (opening * 0.22, depth + 0.1, 0.35), "StoneLight", 0.035)
+        for i in range(8):
+            z = 0.38 + i * 0.36
+            stage = stage_for(z, height)
+            for wi, ang in enumerate((0.0, 1.57, 3.14, 4.71)):
+                if wi > 0 and i % 2 == 1 and wi % 2 == 1:
+                    continue
+                ox = math.cos(ang) * pier_r * 0.35
+                oy = math.sin(ang) * pier_r * 0.35
+                staged.block(
+                    stage,
+                    (x + ox + rng.uniform(-0.01, 0.01), oy + rng.uniform(-0.01, 0.01), z),
+                    (0.42, depth * 0.72, 0.34),
+                    rng.choice(ashlar),
+                    0.035,
+                )
+        staged.block("DamageLower", (side * (opening * 0.5 + 0.85), 0, 0.85), (0.28, depth * 0.55, 0.9), "StoneLight", 0.04)
+        staged.block("DamageMiddle", (side * (opening * 0.5 + 0.9), 0, 1.85), (0.24, depth * 0.5, 0.7), "Sandstone", 0.035)
+    for j in range(7):
+        x = -opening * 0.42 + j * (opening * 0.84 / 6)
+        staged.block("DamageTop", (x, 0, height - 0.22), (opening * 0.16, depth + 0.12, 0.32), "StoneLight", 0.035)
+        staged.block("DamageTop", (x, 0, height - 0.55), (opening * 0.14, depth + 0.05, 0.28), "Sandstone", 0.03)
     return staged
 
 

@@ -186,6 +186,7 @@ namespace BrawlArcano.Destruction {
             var glass=FindBuilding("Glass","glass","LabGlass","glass_03");
             var tree=FindBuilding("Tree","tree","LabTree","bigtree");
             var crystal=FindBuilding("Crystal","crystal","LabCrystal","glass_03");
+            var statue=FindBuilding("LabStatue","Statue","statue");
             if(wood&&glass){
                 int wb=wood.AliveChunkCount,gb=glass.AliveChunkCount;
                 FireAt(CenterOf(wood),Vector3.back,null,22f,.6f,"fire");
@@ -204,7 +205,12 @@ namespace BrawlArcano.Destruction {
                     FireAt(CenterOf(crystal),Vector3.back,null,24f,.5f,"thunder");
                     elementOk=elementOk&&crystal.AliveChunkCount<cb;
                 }
-                Check("G",elementOk,$"woodLoss={wr:0.00} glassLoss={gr:0.00} tree={(tree?tree.AliveChunkCount:-1)} crystal={(crystal&&crystal!=glass?crystal.AliveChunkCount:-1)}");
+                if(statue){
+                    int sb=statue.AliveChunkCount;
+                    FireAt(CenterOf(statue)+Vector3.up*.4f,Vector3.back,null,36f,.55f,"rock");
+                    elementOk=elementOk&&statue.AliveChunkCount<sb;
+                }
+                Check("G",elementOk,$"woodLoss={wr:0.00} glassLoss={gr:0.00} tree={(tree?tree.AliveChunkCount:-1)} crystal={(crystal&&crystal!=glass?crystal.AliveChunkCount:-1)} statue={(statue?statue.AliveChunkCount:-1)}");
             }else Check("G",false,"need WallWood+Glass");
 
             var house=FindBuilding("House","house","medieval","LabHouse","house_55");
@@ -218,13 +224,15 @@ namespace BrawlArcano.Destruction {
                 Check("H",clear,$"doorwayClear={clear} houseAlive={house.AliveChunkCount}");
             }else Check("H",false,"missing House/LabHouse");
 
+            var curtain=FindBuilding("LabCurtain","curtain","curtain_77");
+            var gate=FindBuilding("LabGate","gate","gate_33","Arcade");
             Check("I",
                 FindBuilding("WallStone","wall_stone","LabWall","wall_stone_42")!=null
                 &&(FindBuilding("Ruins","ruins","ruins_88")!=null||house!=null)
                 &&(FindBuilding("LabDoor","door_05")!=null||FindBuilding("LabStairs","stairs_14")!=null
                    ||FindBuilding("LabWindow","window_08")!=null||FindBuilding("LabFoundation","foundation_02")!=null
-                   ||beam!=null||roof!=null||floor!=null),
-                "lab stems present (+door/window/stairs/foundation/beam/roof/floor when synced)");
+                   ||beam!=null||roof!=null||floor!=null||curtain!=null||gate!=null),
+                "lab stems present (+curtain/gate/door/window/stairs/foundation/beam/roof/floor when synced)");
             // Prefer live hier.manifest input_hash when a factory hero TextAsset is loaded.
             bool hashOk=true;
             var man=Resources.Load<TextAsset>("Destruction/Factory/wall_stone_42.hier.manifest")

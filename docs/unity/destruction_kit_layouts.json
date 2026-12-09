@@ -63,15 +63,22 @@
     },
     {
       "kind": "arcade",
-      "chunks": 18,
-      "bonds": 16,
+      "chunks": 69,
+      "bonds": 237,
       "block_counts": {
-        "RuinBase": 3,
-        "DamageLower": 4,
-        "DamageMiddle": 6,
-        "DamageTop": 5
+        "RuinBase": 11,
+        "DamageLower": 14,
+        "DamageMiddle": 26,
+        "DamageTop": 18
       },
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/arcade.json"
+    },
+    {
+      "kind": "curtain",
+      "chunks": 64,
+      "bonds": 164,
+      "block_counts": {},
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/curtain.json"
     },
     {
       "kind": "footprint",

@@ -60,11 +60,12 @@ namespace BrawlArcano.Destruction {
             return TrySpawnAshlarPipeline(visualRoot,kind,layout,mat,cell,maxChunks);
         }
 
-        /// <summary>tower/house/ruin use dense factory ashlar; thin damage_* kits stay fallback only.</summary>
+        /// <summary>tower/house/ruin/curtain use dense factory ashlar; thin damage_* kits stay fallback only.
+        /// Arcade stays off: authored damage_arcade art keys need FBX↔predict id parity.</summary>
         public static bool PreferFactoryOverDamageKit(string kind){
             if(string.IsNullOrEmpty(kind))return false;
             kind=kind.Trim().ToLowerInvariant();
-            return kind=="tower"||kind=="house"||kind=="ruin";
+            return kind=="tower"||kind=="house"||kind=="ruin"||kind=="curtain";
         }
 
         static int TrySpawnAshlarPipeline(Transform visualRoot,string kind,Bounds world,Material mat,float cell,int maxChunks){

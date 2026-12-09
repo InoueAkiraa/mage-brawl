@@ -18,10 +18,12 @@ DAMAGE_KIT_DIR = ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/DamageKi
 FACTORY_DIR = ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/Factory"
 
 # Mirrors server PREFER_FACTORY_STEM / RuntimeMeshChunker.PreferFactoryOverDamageKit.
+# arcade stays off PreferFactory (authored damage_arcade needs layout↔FBX parity).
 PREFER_FACTORY_STEM: dict[str, str] = {
     "tower": "wizard_tower_99",
     "house": "house_55",
     "ruin": "ruins_88",
+    "curtain": "curtain_77",
 }
 
 

@@ -136,6 +136,9 @@ public sealed class DestructionGraphTests {
     [Test] public void TowerPrefersFactoryHeroOverThinDamageKit(){
         Assert.That(RuntimeMeshChunker.PreferFactoryOverDamageKit("tower"),Is.True);
         Assert.That(RuntimeMeshChunker.FactoryStemFor("tower"),Is.EqualTo("wizard_tower_99"));
+        Assert.That(RuntimeMeshChunker.PreferFactoryOverDamageKit("curtain"),Is.True);
+        Assert.That(RuntimeMeshChunker.FactoryStemFor("curtain"),Is.EqualTo("curtain_77"));
+        Assert.That(RuntimeMeshChunker.PreferFactoryOverDamageKit("arcade"),Is.False);
         Assert.That(RuntimeMeshChunker.PreferFactoryOverDamageKit("wall"),Is.False);
     }
 

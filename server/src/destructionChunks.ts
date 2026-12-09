@@ -63,6 +63,7 @@ const PREFER_FACTORY_STEM: Record<string, string> = {
   tower: "wizard_tower_99",
   house: "house_55",
   ruin: "ruins_88",
+  curtain: "curtain_77",
 };
 
 const planCache = new Map<string, RuntimePlan | null>();
