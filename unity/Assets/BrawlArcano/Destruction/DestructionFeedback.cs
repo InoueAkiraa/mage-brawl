@@ -27,7 +27,7 @@ namespace BrawlArcano.Destruction {
                 float s=Random.Range(.04f,.12f)*scale;
                 go.transform.localScale=new Vector3(s,s*Random.Range(.4f,1.2f),s);
                 var mr=go.GetComponent<MeshRenderer>();
-                if(mr&&dustMat){mr.sharedMaterial=dustMat;mr.material.color=c;}
+                if(mr&&dustMat)TintShared(mr,c);
                 var rb=go.GetComponent<Rigidbody>();
                 if(rb){
                     rb.isKinematic=false;
@@ -46,8 +46,8 @@ namespace BrawlArcano.Destruction {
                 go.transform.rotation=Quaternion.LookRotation(Camera.main?Camera.main.transform.forward:Vector3.forward);
                 var mr=go.GetComponent<MeshRenderer>();
                 if(mr&&dustMat){
-                    mr.sharedMaterial=dustMat;
-                    var col=c;col.a=.35f;mr.material.color=col;
+                    var col=c;col.a=.35f;
+                    TintShared(mr,col);
                 }
                 var rb=go.GetComponent<Rigidbody>();
                 if(rb){rb.isKinematic=true;rb.useGravity=false;}
@@ -73,6 +73,16 @@ namespace BrawlArcano.Destruction {
             var sh=Shader.Find("Universal Render Pipeline/Unlit")??Shader.Find("Unlit/Color")??Shader.Find("Sprites/Default");
             dustMat=new Material(sh);
             dustMat.color=new Color(.45f,.4f,.36f,.8f);
+        }
+
+        /// <summary>sharedMaterial + MPB — avoids renderer.material clones that fail/leak in EditMode.</summary>
+        static void TintShared(Renderer mr,Color c){
+            mr.sharedMaterial=dustMat;
+            var block=new MaterialPropertyBlock();
+            mr.GetPropertyBlock(block);
+            if(dustMat.HasProperty("_BaseColor"))block.SetColor("_BaseColor",c);
+            else block.SetColor("_Color",c);
+            mr.SetPropertyBlock(block);
         }
     }
 }

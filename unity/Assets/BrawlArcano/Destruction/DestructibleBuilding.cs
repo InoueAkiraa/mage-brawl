@@ -731,19 +731,28 @@ namespace BrawlArcano.Destruction {
             for(int i=0;i<mrs.Length;i++){
                 var mr=mrs[i];
                 if(!mr)continue;
-                // Instance material so intact neighbors keep ashlar albedo.
-                var mats=mr.materials;
-                for(int m=0;m<mats.Length;m++){
-                    if(!mats[m])continue;
-                    if(mats[m].HasProperty("_BaseColor")){
-                        var c=mats[m].GetColor("_BaseColor");
-                        mats[m].SetColor("_BaseColor",Color.Lerp(c,interior,.55f));
-                    }else if(mats[m].HasProperty("_Color")){
-                        var c=mats[m].color;
-                        mats[m].color=Color.Lerp(c,interior,.55f);
+                if(Application.isPlaying){
+                    // Instance material so intact neighbors keep ashlar albedo.
+                    var mats=mr.materials;
+                    for(int m=0;m<mats.Length;m++){
+                        if(!mats[m])continue;
+                        if(mats[m].HasProperty("_BaseColor")){
+                            var c=mats[m].GetColor("_BaseColor");
+                            mats[m].SetColor("_BaseColor",Color.Lerp(c,interior,.55f));
+                        }else if(mats[m].HasProperty("_Color")){
+                            var c=mats[m].color;
+                            mats[m].color=Color.Lerp(c,interior,.55f);
+                        }
                     }
+                    mr.materials=mats;
+                }else{
+                    // EditMode: MPB avoids renderer.materials cloning imported assets.
+                    var block=new MaterialPropertyBlock();
+                    mr.GetPropertyBlock(block);
+                    block.SetColor("_BaseColor",interior);
+                    block.SetColor("_Color",interior);
+                    mr.SetPropertyBlock(block);
                 }
-                mr.materials=mats;
             }
         }
 

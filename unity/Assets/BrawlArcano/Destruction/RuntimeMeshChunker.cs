@@ -121,14 +121,25 @@ namespace BrawlArcano.Destruction {
             var ice=new Color(.62f,.82f,.92f,.72f);
             foreach(var r in root.GetComponentsInChildren<Renderer>(true)){
                 if(!r||!(r.name.StartsWith("Block_")||r.name.StartsWith("Chunk_")||(r.transform.parent&&r.transform.parent.name.StartsWith("RuntimeChunks"))))continue;
-                var mats=r.materials;
-                for(int i=0;i<mats.Length;i++){
-                    if(!mats[i])continue;
-                    if(mats[i].HasProperty("_BaseColor"))mats[i].SetColor("_BaseColor",ice);
-                    else if(mats[i].HasProperty("_Color"))mats[i].color=ice;
-                    if(mats[i].HasProperty("_Smoothness"))mats[i].SetFloat("_Smoothness",.85f);
+                if(Application.isPlaying){
+                    // Runtime: instance materials so shared FBX assets stay untouched.
+                    var mats=r.materials;
+                    for(int i=0;i<mats.Length;i++){
+                        if(!mats[i])continue;
+                        if(mats[i].HasProperty("_BaseColor"))mats[i].SetColor("_BaseColor",ice);
+                        else if(mats[i].HasProperty("_Color"))mats[i].color=ice;
+                        if(mats[i].HasProperty("_Smoothness"))mats[i].SetFloat("_Smoothness",.85f);
+                    }
+                    r.materials=mats;
+                }else{
+                    // EditMode: MPB avoids renderer.materials clones on imported assets.
+                    var block=new MaterialPropertyBlock();
+                    r.GetPropertyBlock(block);
+                    block.SetColor("_BaseColor",ice);
+                    block.SetColor("_Color",ice);
+                    block.SetFloat("_Smoothness",.85f);
+                    r.SetPropertyBlock(block);
                 }
-                r.materials=mats;
             }
         }
 
@@ -197,7 +208,7 @@ namespace BrawlArcano.Destruction {
             temp.transform.rotation=Quaternion.identity;
             temp.transform.localScale=Vector3.one;
             int n=AdoptDamageKitBlocks(visualRoot,temp.transform,world,maxChunks);
-            UnityEngine.Object.Destroy(temp);
+            DestroyTemp(temp);
             return n;
         }
 
@@ -221,8 +232,14 @@ namespace BrawlArcano.Destruction {
             if(PreferFactoryOverDamageKit(kind)&&structural!=null&&structural.Count>maxChunks)
                 maxChunks=structural.Count;
             int n=AdoptDamageKitBlocks(visualRoot,temp.transform,world,maxChunks,structural);
-            UnityEngine.Object.Destroy(temp);
+            DestroyTemp(temp);
             return n;
+        }
+
+        static void DestroyTemp(UnityEngine.Object obj){
+            if(!obj)return;
+            if(Application.isPlaying)UnityEngine.Object.Destroy(obj);
+            else UnityEngine.Object.DestroyImmediate(obj);
         }
 
         /// <summary>Structural Block_* names from Resources Factory hier.manifest (null = adopt all Block_*).</summary>

@@ -23,7 +23,7 @@ namespace BrawlArcano.Destruction {
         static void EnsureVoice(){
             if(voice)return;
             var go=new GameObject("DestructionAudioVoice");
-            Object.DontDestroyOnLoad(go);
+            if(Application.isPlaying)Object.DontDestroyOnLoad(go);
             voice=go.AddComponent<AudioSource>();
             voice.spatialBlend=.85f;
             voice.playOnAwake=false;

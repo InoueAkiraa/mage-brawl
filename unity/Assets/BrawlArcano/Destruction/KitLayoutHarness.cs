@@ -46,7 +46,8 @@ namespace BrawlArcano.Destruction {
                 chunks.Add(go.transform);
             }
             if(chunks.Count<4){
-                Object.Destroy(root);
+                if(Application.isPlaying)Object.Destroy(root);
+                else Object.DestroyImmediate(root);
                 building=null;root=null;
                 return false;
             }

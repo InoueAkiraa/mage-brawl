@@ -18,7 +18,8 @@ namespace BrawlArcano.Destruction {
             get{
                 if(host)return host;
                 var go=new GameObject("DestructionDebrisPool");
-                Object.DontDestroyOnLoad(go);
+                // EditMode tests hit Burst → Rent; DontDestroyOnLoad is invalid outside play mode.
+                if(Application.isPlaying)Object.DontDestroyOnLoad(go);
                 host=go.transform;
                 return host;
             }
@@ -57,7 +58,10 @@ namespace BrawlArcano.Destruction {
         static GameObject CreatePrimitive(PrimitiveType type,string name){
             var go=GameObject.CreatePrimitive(type);
             var col=go.GetComponent<Collider>();
-            if(col)Object.Destroy(col);
+            if(col){
+                if(Application.isPlaying)Object.Destroy(col);
+                else Object.DestroyImmediate(col);
+            }
             go.name=name;
             go.transform.SetParent(Host,false);
             var rb=go.AddComponent<Rigidbody>();
