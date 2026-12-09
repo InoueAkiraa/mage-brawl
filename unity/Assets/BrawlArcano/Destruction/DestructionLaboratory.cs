@@ -549,13 +549,14 @@ namespace BrawlArcano.Destruction {
 
         /// <summary>
         /// True if a player-sized box (≥1.1×~1.8 clear) fits in a facade opening or local door cavity.
-        /// Half-extents keep the probe above typical floor slabs.
+        /// Walk height uses house pivot (not renderer min — house_55 RuinBase sits ~−2m and false-fails).
+        /// Ignores debris RBs from earlier suite letters (F splash) so PhysX rubble cannot block H.
         /// </summary>
         static bool DoorwayClear(DestructibleBuilding house){
             if(!house)return false;
             var half=new Vector3(.55f,.9f,.12f);
             var rb=WorldBounds(house);
-            float y=rb.min.y+1.05f;
+            float y=house.transform.position.y+1.05f;
             var probes=new List<Vector3>{
                 new Vector3(rb.center.x,y,rb.min.z+.22f),
                 new Vector3(rb.center.x,y,rb.max.z-.22f),
@@ -568,9 +569,22 @@ namespace BrawlArcano.Destruction {
             if(labDoor)probes.Add(labDoor.transform.position+Vector3.up*1.05f);
             Physics.SyncTransforms();
             for(int i=0;i<probes.Count;i++){
-                if(!Physics.CheckBox(probes[i],half,Quaternion.identity))return true;
+                if(ProbeVolumeClearOfStaticMasonry(probes[i],half))return true;
             }
             return false;
+        }
+
+        static bool ProbeVolumeClearOfStaticMasonry(Vector3 center,Vector3 halfExtents){
+            var hits=Physics.OverlapBox(center,halfExtents,Quaternion.identity);
+            for(int i=0;i<hits.Length;i++){
+                var col=hits[i];
+                if(!col||!col.enabled)continue;
+                var rb=col.attachedRigidbody;
+                if(rb&&IsDebrisBody(rb))continue;
+                if(col.GetComponentInParent<DebrisImpactRelay>())continue;
+                return false;
+            }
+            return true;
         }
 
         public void ResetAll(){
