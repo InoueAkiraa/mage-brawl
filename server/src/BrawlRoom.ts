@@ -836,6 +836,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     this.rememberBrokenChunks(id,hit.ids);
     // Include wall pose so clients that missed wall_placed can spawn at the real envelope (not blast ox).
     const pose={x:w.x,y:w.y,z:w.z,ry:w.ry,w:w.w,d:w.d,h:w.h,hp:w.hp};
+    const softPayload=this.softenerNetPayload(id);
     const destruction={
       ox:hx,oy:hy,oz:hz,dx,dz,
       intensity,
@@ -845,6 +846,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       spellId,
       brokenChunkIds:hit.ids,
       brokenCenters:hit.centers,
+      ...softPayload,
       ...pose,
     };
     this.recordDestructionEvent({id,kind:e??kind,...destruction});
@@ -1004,6 +1006,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     const brokenChunkIds = hit.ids;
     const brokenCenters = hit.centers;
     this.rememberBrokenChunks(id, brokenChunkIds);
+    const softPayload = this.softenerNetPayload(id);
     const destruction = {
       ox, oy, oz, dx, dz,
       intensity,
@@ -1013,6 +1016,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       spellId,
       brokenChunkIds,
       brokenCenters,
+      ...softPayload,
     };
     this.recordDestructionEvent({ id, kind: cause, ...destruction });
     // Suite F (authoritative): large ashlar cascade sprays neighbors — DebrisImpactRelay is PhysX-local only.
@@ -1080,6 +1084,34 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     this.chunkSoften.delete(id);
     this.chunkSoftenBondHealth.delete(id);
     this.chunkSoftenSevered.delete(id);
+  }
+
+  /**
+   * Compact softener residual for clients / late-join (additive fields; old clients ignore).
+   * Scales are absolute chunkSoften multipliers; severedBonds use bondEdgeKey "a|b".
+   */
+  private softenerNetPayload(id: string): {
+    softenScales?: Array<{ name: string; scale: number }>;
+    severedBonds?: string[];
+  } {
+    const out: {
+      softenScales?: Array<{ name: string; scale: number }>;
+      severedBonds?: string[];
+    } = {};
+    const soft = this.chunkSoften.get(id);
+    if (soft && soft.size > 0) {
+      const scales: Array<{ name: string; scale: number }> = [];
+      for (const [name, scale] of soft) {
+        if (scale < 0.999) scales.push({ name, scale: Math.round(scale * 1000) / 1000 });
+        if (scales.length >= 64) break;
+      }
+      if (scales.length) out.softenScales = scales;
+    }
+    const severed = this.chunkSoftenSevered.get(id);
+    if (severed && severed.size > 0) {
+      out.severedBonds = [...severed].slice(0, 96);
+    }
+    return out;
   }
 
   /** Leave residual mortar weaken for the next hit (parity with client MaterialWeakenZone). */

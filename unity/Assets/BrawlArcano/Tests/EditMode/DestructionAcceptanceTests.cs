@@ -550,6 +550,36 @@ public sealed class DestructionAcceptanceTests {
         Object.DestroyImmediate(root);
     }
 
+    [Test] public void AuthoritativeSoftenerAppliesScaleAndSeversBond(){
+        var root=new GameObject("auth_soft");
+        var building=root.AddComponent<DestructibleBuilding>();
+        var chunks=new Transform[2];
+        for(int i=0;i<2;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_Damage_{i:000}";
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(i*0.5f,0.5f,0);
+            chunks[i]=g.transform;
+        }
+        building.BindChunks(chunks);
+        float base0=building.Graph.Nodes[0].originalStrength;
+        string a=building.Graph.Nodes[0].id;
+        string b=building.Graph.Nodes[1].id;
+        if(building.Graph.Bonds.Count<1)building.Graph.AddBond(a,b,1f,.2f);
+        Assert.That(building.Graph.Bonds.Count,Is.GreaterThanOrEqualTo(1));
+        var scales=new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string,float>>{
+            new System.Collections.Generic.KeyValuePair<string,float>(a,0.5f)
+        };
+        string key=string.CompareOrdinal(a,b)<0?$"{a}|{b}":$"{b}|{a}";
+        int n=building.ApplyAuthoritativeSoftener(scales,new[]{key});
+        Assert.That(n,Is.GreaterThanOrEqualTo(2));
+        Assert.That(building.Graph.Nodes[0].strength,Is.EqualTo(base0*0.5f).Within(1e-3f));
+        bool anySevered=false;
+        for(int i=0;i<building.Graph.Bonds.Count;i++)if(!building.Graph.Bonds[i].Intact)anySevered=true;
+        Assert.That(anySevered,Is.True,"severed bond must not stay Intact");
+        Object.DestroyImmediate(root);
+    }
+
     [Test] public void SuccessiveSoftenerAccumulatesLikeServer(){
         // Server: scale = max(0.08, prev * (1 - amount)). Client MaterialWeakenZone must match.
         // Use chaos (no masonry amount cut) so the residual math is unambiguous.

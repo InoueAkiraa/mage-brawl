@@ -13,6 +13,8 @@ namespace BrawlArcano.Destruction {
             /// <summary>0 intact shell, 1 module, 2 large fragment, 3 physical shard, 4 cosmetic.</summary>
             public int level=3;
             public float strength=1f;
+            /// <summary>Strength at bind — authoritative softener scales multiply this, not residual.</summary>
+            public float originalStrength=1f;
             public float mass=1f;
             public Vector3 center;
             public readonly List<int> bonds=new List<int>(8);
@@ -35,7 +37,8 @@ namespace BrawlArcano.Destruction {
 
         public int AddNode(string id,Vector3 center,float strength,float mass,bool structural,bool anchored,int level=3){
             int i=nodes.Count;
-            var n=new Node{id=id,index=i,center=center,strength=strength,mass=mass,structural=structural,anchored=anchored,level=Mathf.Clamp(level,0,4)};
+            float s=Mathf.Max(.08f,strength);
+            var n=new Node{id=id,index=i,center=center,strength=s,originalStrength=s,mass=mass,structural=structural,anchored=anchored,level=Mathf.Clamp(level,0,4)};
             nodes.Add(n);byId[id]=i;return i;
         }
 
@@ -74,6 +77,21 @@ namespace BrawlArcano.Destruction {
         public void DamageBond(int bondIndex,float amount){
             if(bondIndex<0||bondIndex>=bonds.Count)return;
             bonds[bondIndex].damage+=amount;
+        }
+
+        /// <summary>Sever undirected bond by chunk ids (server bondEdgeKey "a|b" with a&lt;b).</summary>
+        public bool SeverBondByIds(string a,string b){
+            if(string.IsNullOrEmpty(a)||string.IsNullOrEmpty(b)||!byId.TryGetValue(a,out int ia)||!byId.TryGetValue(b,out int ib)||ia==ib)
+                return false;
+            for(int k=0;k<nodes[ia].bonds.Count;k++){
+                int bi=nodes[ia].bonds[k];
+                var bond=bonds[bi];
+                if((bond.a==ia&&bond.b==ib)||(bond.a==ib&&bond.b==ia)){
+                    bond.damage=Mathf.Max(bond.damage,bond.strength);
+                    return true;
+                }
+            }
+            return false;
         }
 
         public void ResetBondDamage(){

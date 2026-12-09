@@ -27,8 +27,14 @@ namespace BrawlArcano.Destruction {
             }
             var centers=ReadCenters(payload,"brokenCenters");
             if(ids.Count>0||centers.Count>0){
-                // Soften surviving masonry before holes (online magic parity with local SpellCombat).
-                DestructionSpellRouter.ApplyElementPrep(building,point,radius,element);
+                // Authoritative softener residual from server (late-join / multi-hit mortar parity).
+                // When present, skip local ApplyElementPrep to avoid double-weakening survivors.
+                var scales=ReadSoftenerScales(payload,"softenScales");
+                var severed=ReadStringList(payload,"severedBonds");
+                if(scales.Count>0||severed.Count>0)
+                    building.ApplyAuthoritativeSoftener(scales,severed);
+                else
+                    DestructionSpellRouter.ApplyElementPrep(building,point,radius,element);
                 int n=building.ApplyAuthoritativeBreaks(ids,centers);
                 if(n>0)return true;
             }
@@ -117,6 +123,50 @@ namespace BrawlArcano.Destruction {
         }
         static float ToF(object v){
             try{return System.Convert.ToSingle(v);}catch{return 0f;}
+        }
+
+        static System.Collections.Generic.List<string> ReadStringList(IReadOnlyDictionary<string,object> p,string key){
+            var result=new System.Collections.Generic.List<string>();
+            if(!p.TryGetValue(key,out var raw)||raw==null)return result;
+            if(raw is System.Collections.IEnumerable list){
+                foreach(var o in list)if(o!=null)result.Add(o.ToString());
+            }
+            return result;
+        }
+
+        /// <summary>Accepts [{name,scale}|{n,s}, ...] or { name: scale } maps from Colyseus/JSON.</summary>
+        static System.Collections.Generic.List<KeyValuePair<string,float>> ReadSoftenerScales(
+            IReadOnlyDictionary<string,object> p,string key
+        ){
+            var result=new System.Collections.Generic.List<KeyValuePair<string,float>>();
+            if(!p.TryGetValue(key,out var raw)||raw==null)return result;
+            if(raw is System.Collections.IDictionary map){
+                foreach(System.Collections.DictionaryEntry e in map){
+                    if(e.Key==null||e.Value==null)continue;
+                    result.Add(new KeyValuePair<string,float>(e.Key.ToString(),ToF(e.Value)));
+                }
+                return result;
+            }
+            if(raw is System.Collections.IEnumerable list){
+                foreach(var item in list){
+                    if(item==null)continue;
+                    if(item is System.Collections.IDictionary dict){
+                        string name=dict.Contains("name")&&dict["name"]!=null?dict["name"].ToString()
+                            :(dict.Contains("n")&&dict["n"]!=null?dict["n"].ToString():"");
+                        float scale=dict.Contains("scale")?DictF(dict,"scale"):DictF(dict,"s");
+                        if(!string.IsNullOrEmpty(name))result.Add(new KeyValuePair<string,float>(name,scale));
+                        continue;
+                    }
+                    var props=item.GetType().GetProperties();
+                    string nm="";float sc=1f;
+                    foreach(var prop in props){
+                        if(prop.Name=="name"||prop.Name=="n"||prop.Name=="Name")nm=prop.GetValue(item)?.ToString()??"";
+                        if(prop.Name=="scale"||prop.Name=="s"||prop.Name=="Scale")sc=ToF(prop.GetValue(item));
+                    }
+                    if(!string.IsNullOrEmpty(nm))result.Add(new KeyValuePair<string,float>(nm,sc));
+                }
+            }
+            return result;
         }
     }
 }

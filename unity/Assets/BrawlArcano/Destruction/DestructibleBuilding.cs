@@ -335,6 +335,51 @@ namespace BrawlArcano.Destruction {
         }
 
         /// <summary>
+        /// Apply server chunkSoften residuals + severed mortar keys before authoritative holes.
+        /// Scales are multipliers on current node strength (floor 0.08); keys use "a|b" (a&lt;b).
+        /// </summary>
+        public int ApplyAuthoritativeSoftener(
+            IEnumerable<KeyValuePair<string,float>> scales,
+            IEnumerable<string> severedBondKeys
+        ){
+            if(graph==null)return 0;
+            int n=0;
+            if(scales!=null){
+                foreach(var kv in scales){
+                    if(string.IsNullOrEmpty(kv.Key))continue;
+                    float scale=Mathf.Clamp(kv.Value,.08f,1f);
+                    if(scale>=.999f)continue;
+                    if(!graph.TryGet(kv.Key,out var node)){
+                        // Fallback: match transform name when id differs.
+                        bool found=false;
+                        if(chunkTransforms!=null){
+                            for(int i=0;i<chunkTransforms.Length;i++){
+                                if(!chunkTransforms[i]||chunkTransforms[i].name!=kv.Key)continue;
+                                node=graph.Nodes[i];found=true;break;
+                            }
+                        }
+                        if(!found)continue;
+                    }
+                    if(!node.alive)continue;
+                    // Absolute residual vs bind strength (server chunkSoften), not stacked on local prep.
+                    node.strength=Mathf.Max(.08f,node.originalStrength*scale);
+                    n++;
+                }
+            }
+            if(severedBondKeys!=null){
+                foreach(var key in severedBondKeys){
+                    if(string.IsNullOrEmpty(key))continue;
+                    int bar=key.IndexOf('|');
+                    if(bar<=0||bar>=key.Length-1)continue;
+                    string a=key.Substring(0,bar);
+                    string b=key.Substring(bar+1);
+                    if(graph.SeverBondByIds(a,b))n++;
+                }
+            }
+            return n;
+        }
+
+        /// <summary>
         /// Match ids first, then apply centers for remaining/mismatched ashlar names.
         /// Clusters connected authoritative breaks into SpawnCluster for tip torque.
         /// </summary>
