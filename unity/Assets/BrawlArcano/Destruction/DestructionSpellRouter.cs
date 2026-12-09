@@ -36,6 +36,20 @@ namespace BrawlArcano.Destruction {
             return Apply(building,req);
         }
 
+        /// <summary>
+        /// Elemental softeners only (ice/fire/water/thunder). Used before authoritative net holes
+        /// so online magic still leaves residual weaken zones on surviving masonry.
+        /// </summary>
+        public static void ApplyElementPrep(DestructibleBuilding building,Vector3 hitPoint,float radius,string element){
+            if(!building)return;
+            element=(element??"").Trim().ToLowerInvariant();
+            float r=Mathf.Max(.2f,radius);
+            if(element=="ice")building.ApplyIceBrittle(hitPoint,Mathf.Max(.6f,r),.4f,5.5f);
+            if(element=="fire")building.ApplyFireWeaken(hitPoint,Mathf.Max(.7f,r),.38f,8f);
+            if(element=="water")building.ApplyWaterSoak(hitPoint,Mathf.Max(.7f,r),.28f,7f);
+            if(element=="thunder")building.ApplyThunderShock(hitPoint,Mathf.Max(.55f,r),.42f,3.5f);
+        }
+
         public static bool Apply(DestructibleBuilding building,in Request req){
             if(!building)return false;
             string element=(req.element??"").Trim().ToLowerInvariant();
@@ -58,14 +72,7 @@ namespace BrawlArcano.Destruction {
             }
 
             if(!localized){
-                if(element=="ice")
-                    building.ApplyIceBrittle(hitPoint,Mathf.Max(.6f,radius),.4f,5.5f);
-                if(element=="fire")
-                    building.ApplyFireWeaken(hitPoint,Mathf.Max(.7f,radius),.38f,8f);
-                if(element=="water")
-                    building.ApplyWaterSoak(hitPoint,Mathf.Max(.7f,radius),.28f,7f);
-                if(element=="thunder")
-                    building.ApplyThunderShock(hitPoint,Mathf.Max(.55f,radius),.42f,3.5f);
+                ApplyElementPrep(building,hitPoint,radius,element);
 
                 bool quake=spellId=="rock_quake"
                     ||(element=="rock"&&spellId.IndexOf("quake",System.StringComparison.OrdinalIgnoreCase)>=0);

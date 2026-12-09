@@ -17,6 +17,8 @@ namespace BrawlArcano.Destruction {
             float impulse=Mathf.Max(1f,ReadF(payload,"impulse",4f));
             string element=ReadS(payload,"element");
             if(string.IsNullOrEmpty(element))element=ReadS(payload,"kind");
+            string spellId=ReadS(payload,"spellId");
+            if(string.IsNullOrEmpty(spellId))spellId=ReadS(payload,"kind");
             // Authoritative hole set from server when present — avoids PhysX/impact divergence.
             // brokenCenters map authored damage_* ashlar (Block_DamageLower_*) when ids do not match.
             var ids=new System.Collections.Generic.List<string>();
@@ -25,12 +27,12 @@ namespace BrawlArcano.Destruction {
             }
             var centers=ReadCenters(payload,"brokenCenters");
             if(ids.Count>0||centers.Count>0){
+                // Soften surviving masonry before holes (online magic parity with local SpellCombat).
+                DestructionSpellRouter.ApplyElementPrep(building,point,radius,element);
                 int n=building.ApplyAuthoritativeBreaks(ids,centers);
                 if(n>0)return true;
             }
-            // Same elemental prep / wind cut / quake / tele path as SpellCombat + Lab.
-            string spellId=ReadS(payload,"spellId");
-            if(string.IsNullOrEmpty(spellId))spellId=ReadS(payload,"kind");
+            // Same wind cut / quake / tele path as SpellCombat + Lab when hole list empty/mismatched.
             var req=new DestructionSpellRouter.Request{
                 hitPoint=point,
                 blast=dir,

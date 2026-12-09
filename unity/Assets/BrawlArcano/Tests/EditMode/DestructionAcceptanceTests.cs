@@ -462,6 +462,38 @@ public sealed class DestructionAcceptanceTests {
         Object.DestroyImmediate(root);
     }
 
+    [Test] public void NetApplicatorAuthoritativeStillAppliesFireSoftener(){
+        var root=new GameObject("s_auth_fire");
+        var st=root.AddComponent<BrawlArcano.World.StructureView>();
+        st.spec=new BrawlArcano.Core.StructureSpec{id="s_auth_fire",kind="column",h=4f,hp=100};
+        var building=root.AddComponent<DestructibleBuilding>();
+        building.MaterialProfile=DestructibleMaterialCatalog.Get("wood");
+        var chunks=new Transform[3];
+        for(int i=0;i<3;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_Damage_{i:000}";
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(0,i+.5f,0);
+            chunks[i]=g.transform;
+        }
+        building.BindChunks(chunks);
+        var payload=new System.Collections.Generic.Dictionary<string,object>{
+            {"id","s_auth_fire"},{"ox",0f},{"oy",.5f},{"oz",0f},{"dx",0f},{"dz",1f},
+            {"intensity",40f},{"radius",.7f},{"impulse",6f},
+            {"element","fire"},{"spellId","fire_meteor"},
+            {"brokenChunkIds",new[]{"Block_Damage_000"}},
+            {"brokenCenters",new System.Collections.Generic.List<object>{
+                new System.Collections.Generic.Dictionary<string,object>{
+                    {"x",chunks[0].position.x},{"y",chunks[0].position.y},{"z",chunks[0].position.z}
+                }
+            }}
+        };
+        Assert.That(DestructionNetApplicator.TryApply("s_auth_fire",payload),Is.True);
+        Assert.That(building.AliveChunkCount,Is.EqualTo(2));
+        Assert.That(root.GetComponent<MaterialWeakenZone>(),Is.Not.Null,"authoritative holes still leave fire softener");
+        Object.DestroyImmediate(root);
+    }
+
     [Test] public void NetApplicatorUsesBrokenCentersWhenIdsMismatch(){
         var root=new GameObject("s_kit");
         var st=root.AddComponent<BrawlArcano.World.StructureView>();
