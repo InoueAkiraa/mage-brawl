@@ -73,8 +73,9 @@ namespace BrawlArcano.Destruction {
 
             var building=st.gameObject.AddComponent<DestructibleBuilding>();
             building.MaterialProfile=DestructibleMaterialCatalog.Get(MaterialKind(st));
-            // Factory hier.manifest bonds first, then KitLayout, else proximity BindFromChildren.
+            // Factory → DamageKit companion → KitLayout; else proximity BindFromChildren.
             if(TryBindFromFactoryManifest(building,root,planKind)
+               ||TryBindFromDamageKitManifest(building,root,planKind)
                ||TryBindFromKitLayout(building,root,planKind))
                 building.SetIdentity(st.spec.id,Hash(st.spec.id));
             else
@@ -98,6 +99,25 @@ namespace BrawlArcano.Destruction {
         }
 
         /// <summary>
+        /// Bind Resources/Destruction/DamageKits/damage_{kind}.json when Block_* names overlap.
+        /// Citadel wing/gate FBX outnumber arcade/wall KitLayouts — companion manifests fix that.
+        /// </summary>
+        public static bool TryBindFromDamageKitManifest(DestructibleBuilding building,Transform root,string kind){
+            if(!building||!root||string.IsNullOrEmpty(kind))return false;
+            var path=RuntimeMeshChunker.DamageKitResourcePath(kind);
+            if(string.IsNullOrEmpty(path))return false;
+            var ta=Resources.Load<TextAsset>(path);
+            if(!ta||string.IsNullOrEmpty(ta.text)){
+                // Fall back to PlanKey stem (damage_wall for curtain, etc.).
+                var key=RuntimeMeshChunker.PlanKeyFor(kind);
+                if(string.IsNullOrEmpty(key))return false;
+                ta=Resources.Load<TextAsset>("Destruction/DamageKits/damage_"+key);
+            }
+            if(!ta||string.IsNullOrEmpty(ta.text))return false;
+            return TryBindFromManifestText(building,root,ta.text);
+        }
+
+        /// <summary>
         /// Rebind graph from Resources/Destruction/KitLayouts/{kind}.json when enough
         /// Block_* names overlap — authored ashlar gets contact bonds instead of proximity-only.
         /// </summary>
@@ -107,7 +127,11 @@ namespace BrawlArcano.Destruction {
             if(string.IsNullOrEmpty(key))return false;
             var ta=Resources.Load<TextAsset>("Destruction/KitLayouts/"+key);
             if(!ta||string.IsNullOrEmpty(ta.text))return false;
-            if(!DestructibleManifest.TryParse(ta.text,out var man)||man.bonds==null||man.bonds.Count==0)
+            return TryBindFromManifestText(building,root,ta.text);
+        }
+
+        static bool TryBindFromManifestText(DestructibleBuilding building,Transform root,string json){
+            if(!DestructibleManifest.TryParse(json,out var man)||man.bonds==null||man.bonds.Count==0)
                 return false;
 
             var chunks=new System.Collections.Generic.List<Transform>(32);

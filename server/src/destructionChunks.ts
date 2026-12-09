@@ -29,9 +29,15 @@ type PlanChunk = {
   structural?: boolean;
 };
 
+type PlanBond = {
+  a?: string;
+  b?: string;
+};
+
 type RuntimePlan = {
   kind?: string;
   chunks?: PlanChunk[];
+  bonds?: PlanBond[];
 };
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -43,10 +49,17 @@ const KIT_DIR = path.resolve(
   __dirname,
   "../../unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts",
 );
+const DAMAGE_KIT_DIR = path.resolve(
+  __dirname,
+  "../../unity/Assets/BrawlArcano/Resources/Destruction/DamageKits",
+);
 
 const planCache = new Map<string, RuntimePlan | null>();
 const kitCache = new Map<string, RuntimePlan | null>();
+const damageKitCache = new Map<string, RuntimePlan | null>();
 const layoutCache = new Map<string, SizedCell[]>();
+/** Bond adjacency for kit/damage-kit layouts (null → AABB cascade). */
+const bondAdjCache = new Map<string, Map<string, string[]> | null>();
 
 function hashId(id: string): number {
   let h = 17;
@@ -81,7 +94,7 @@ export function planKeyFor(kind: string | undefined | null): string | null {
     case "bigtree":
     case "statue":
       return k === "curtain" ? "wall" : k;
-    // Citadel Fit kinds → KitLayouts (dedicated DamageKits FBX stay client-side).
+    // Citadel Fit kinds: DamageKits/damage_{kind}.json is preferred; KitLayouts alias below.
     case "wing_wall":
       return "wall";
     case "observatory_gate":
@@ -123,6 +136,30 @@ function loadPlan(key: string): RuntimePlan | null {
 
 function loadKit(key: string): RuntimePlan | null {
   return loadJsonLayout(KIT_DIR, key, kitCache);
+}
+
+/** Companion JSON next to damage_*.fbx (`damage_{kind}.json`). */
+function loadDamageKit(kind: string): RuntimePlan | null {
+  if (!kind) return null;
+  return loadJsonLayout(DAMAGE_KIT_DIR, `damage_${kind}`, damageKitCache);
+}
+
+function sourcePlanFor(sd: StructureDef): RuntimePlan | null {
+  const kind = (sd.kind || "").trim().toLowerCase();
+  const key = planKeyFor(kind);
+  return (
+    (kind ? loadDamageKit(kind) : null) ||
+    (key ? loadDamageKit(key) : null) ||
+    (key ? loadKit(key) : null)
+  );
+}
+
+function adoptPriority(name: string): number {
+  if (name.includes("RuinBase") || name.includes("Foundation")) return 0;
+  if (name.includes("DamageLower")) return 1;
+  if (name.includes("DamageMiddle")) return 2;
+  if (name.includes("DamageTop")) return 3;
+  return 4;
 }
 
 /** Destructible volume in world space (Y-up). Trees/statues use trunk/body subset. */
@@ -252,13 +289,22 @@ function layoutFromSource(
       lx: cx, ly: cy, lz: cz, sx, sy, sz,
       strength: typeof c.strength === "number" ? c.strength : 1,
     });
-    minX = Math.min(minX, cx - sx * 0.5);
-    maxX = Math.max(maxX, cx + sx * 0.5);
-    minY = Math.min(minY, cy - sy * 0.5);
-    maxY = Math.max(maxY, cy + sy * 0.5);
-    minZ = Math.min(minZ, cz - sz * 0.5);
-    maxZ = Math.max(maxZ, cz + sz * 0.5);
-    if (locals.length >= maxChunks) break;
+  }
+  // Prefer foundations when truncating under budget (mirrors RuntimeMeshChunker.AdoptPriority).
+  locals.sort((a, b) => {
+    const pa = adoptPriority(a.name);
+    const pb = adoptPriority(b.name);
+    if (pa !== pb) return pa - pb;
+    return a.name.localeCompare(b.name);
+  });
+  if (locals.length > maxChunks) locals.length = maxChunks;
+  for (const c of locals) {
+    minX = Math.min(minX, c.lx - c.sx * 0.5);
+    maxX = Math.max(maxX, c.lx + c.sx * 0.5);
+    minY = Math.min(minY, c.ly - c.sy * 0.5);
+    maxY = Math.max(maxY, c.ly + c.sy * 0.5);
+    minZ = Math.min(minZ, c.lz - c.sz * 0.5);
+    maxZ = Math.max(maxZ, c.lz + c.sz * 0.5);
   }
   if (locals.length < 4 || !Number.isFinite(minX)) return null;
 
@@ -291,12 +337,49 @@ function layoutFromSource(
   return cells.length >= 4 ? cells : null;
 }
 
+function layoutFromDamageKit(sd: StructureDef, maxChunks: number): SizedCell[] | null {
+  const kind = (sd.kind || "").trim().toLowerCase();
+  const key = planKeyFor(kind);
+  const kit = (kind ? loadDamageKit(kind) : null) || (key ? loadDamageKit(key) : null);
+  if (!kit) return null;
+  return layoutFromSource(sd, kit, maxChunks, true);
+}
+
 function layoutFromKit(sd: StructureDef, maxChunks: number): SizedCell[] | null {
   const key = planKeyFor(sd.kind);
   if (!key) return null;
   const kit = loadKit(key);
   if (!kit) return null;
   return layoutFromSource(sd, kit, maxChunks, true);
+}
+
+/** Authored contact bonds for the active layout source (DamageKit → KitLayout). */
+function bondAdjacencyFor(
+  sd: StructureDef,
+  maxChunks: number,
+  cells: SizedCell[],
+): Map<string, string[]> | null {
+  const cacheKey = layoutCacheKey(sd, maxChunks);
+  if (bondAdjCache.has(cacheKey)) return bondAdjCache.get(cacheKey) ?? null;
+  const src = sourcePlanFor(sd);
+  if (!src?.bonds?.length) {
+    bondAdjCache.set(cacheKey, null);
+    return null;
+  }
+  const names = new Set(cells.map((c) => c.name));
+  const adj = new Map<string, string[]>();
+  for (const b of src.bonds) {
+    const a = (b.a || "").trim();
+    const bb = (b.b || "").trim();
+    if (!a || !bb || !names.has(a) || !names.has(bb) || a === bb) continue;
+    if (!adj.has(a)) adj.set(a, []);
+    if (!adj.has(bb)) adj.set(bb, []);
+    adj.get(a)!.push(bb);
+    adj.get(bb)!.push(a);
+  }
+  const result = adj.size > 0 ? adj : null;
+  bondAdjCache.set(cacheKey, result);
+  return result;
 }
 
 function layoutFromPlan(sd: StructureDef, maxChunks: number): SizedCell[] | null {
@@ -340,11 +423,16 @@ function layoutFromGrid(sd: StructureDef, maxChunks: number): SizedCell[] {
   return cells;
 }
 
-/** Half-extents of each cell (kit ashlar, plan ashlar, or grid). */
+/** Half-extents of each cell (DamageKits → KitLayouts → Plans → grid). */
 export function layoutChunksWithSize(sd: StructureDef, maxChunks = 64): SizedCell[] {
   const key = layoutCacheKey(sd, maxChunks);
   const hit = layoutCache.get(key);
   if (hit) return hit;
+  const fromDamage = layoutFromDamageKit(sd, maxChunks);
+  if (fromDamage && fromDamage.length >= 4) {
+    layoutCache.set(key, fromDamage);
+    return fromDamage;
+  }
   const fromKit = layoutFromKit(sd, maxChunks);
   if (fromKit && fromKit.length >= 4) {
     layoutCache.set(key, fromKit);
@@ -449,6 +537,7 @@ function aabbTouch(a: SizedCell, b: SizedCell, pad = CHUNK_CONTACT_PAD): boolean
 function unsupportedAfterBreaks(
   cells: SizedCell[],
   broken: ReadonlySet<string>,
+  adj: Map<string, string[]> | null = null,
 ): SizedCell[] {
   if (cells.length === 0) return [];
   const byName = new Map(cells.map((c) => [c.name, c]));
@@ -471,11 +560,21 @@ function unsupportedAfterBreaks(
     const n = q.pop()!;
     const a = byName.get(n);
     if (!a) continue;
-    for (const c of cells) {
-      if (broken.has(c.name) || supported.has(c.name)) continue;
-      if (aabbTouch(a, c)) {
-        supported.add(c.name);
-        q.push(c.name);
+    if (adj) {
+      // Authored KitLayout / DamageKit contact bonds (parity with DestructibleBuilding graph).
+      for (const m of adj.get(n) || []) {
+        if (broken.has(m) || supported.has(m)) continue;
+        if (!byName.has(m)) continue;
+        supported.add(m);
+        q.push(m);
+      }
+    } else {
+      for (const c of cells) {
+        if (broken.has(c.name) || supported.has(c.name)) continue;
+        if (aabbTouch(a, c)) {
+          supported.add(c.name);
+          q.push(c.name);
+        }
       }
     }
   }
@@ -531,7 +630,8 @@ export function predictBrokenChunks(
   }
   const allBroken = new Set<string>(priorBroken ?? []);
   for (const n of hitNames) allBroken.add(n);
-  for (const c of unsupportedAfterBreaks(cells, allBroken)) {
+  const adj = bondAdjacencyFor(sd, 64, cells);
+  for (const c of unsupportedAfterBreaks(cells, allBroken, adj)) {
     if (hitNames.has(c.name)) continue;
     hits.push(c);
     hitNames.add(c.name);

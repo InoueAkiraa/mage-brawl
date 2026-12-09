@@ -3,20 +3,30 @@
 Each Damage* stage is an empty parenting discrete Block_* ashlar meshes so Unity
 can throw the real construction stones under elemental magic, matching the sheet's
 progressive damage / missing-masonry frames.
+
+`masonry(kind, staged=...)` is Blender-free when `staged` is supplied (manifest export).
 """
-import bpy, sys, json, math, random
+from __future__ import annotations
+
+import json
+import random
+import sys
+from math import cos, pi, sin
 from pathlib import Path
-from math import pi, cos, sin
 
 sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, str(Path(__file__).parent.parent / "art_pipeline"))
-from models import make_materials, STONE
-from staged_blocks import StagedMasonry, export_staged, STAGES
+
+# Palette names only — avoid importing Blender `models` at module load.
+STONE = ("StoneDark", "Sandstone", "StoneLight", "Patina")
 
 
-def masonry(kind):
+def masonry(kind, staged=None):
+    if staged is None:
+        from staged_blocks import StagedMasonry
+
+        staged = StagedMasonry()
     rng = random.Random(492 if kind == "observatory_gate" else 859)
-    staged = StagedMasonry()
     gate = kind == "observatory_gate"
     width = 6.5
     deep = 1.8 if gate else 1.28
@@ -116,6 +126,9 @@ def masonry(kind):
 
 
 def main(out, report):
+    import bpy  # noqa: F401 — Blender runtime only
+    from staged_blocks import export_staged
+
     out, report = Path(out), Path(report)
     out.mkdir(parents=True, exist_ok=True)
     rows = []

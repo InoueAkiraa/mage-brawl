@@ -1,0 +1,90 @@
+{
+  "kits": [
+    {
+      "kind": "arcade",
+      "chunks": 18,
+      "bonds": 16
+    },
+    {
+      "kind": "basalt",
+      "chunks": 8,
+      "bonds": 7
+    },
+    {
+      "kind": "bigtree",
+      "chunks": 11,
+      "bonds": 10
+    },
+    {
+      "kind": "boulder",
+      "chunks": 10,
+      "bonds": 17
+    },
+    {
+      "kind": "column",
+      "chunks": 9,
+      "bonds": 8
+    },
+    {
+      "kind": "crystal",
+      "chunks": 9,
+      "bonds": 8
+    },
+    {
+      "kind": "icepillar",
+      "chunks": 8,
+      "bonds": 7
+    },
+    {
+      "kind": "parapet",
+      "chunks": 27,
+      "bonds": 64
+    },
+    {
+      "kind": "reliquary",
+      "chunks": 23,
+      "bonds": 53
+    },
+    {
+      "kind": "ruin",
+      "chunks": 48,
+      "bonds": 131
+    },
+    {
+      "kind": "shrine",
+      "chunks": 34,
+      "bonds": 82
+    },
+    {
+      "kind": "statue",
+      "chunks": 8,
+      "bonds": 7
+    },
+    {
+      "kind": "tower",
+      "chunks": 11,
+      "bonds": 10
+    },
+    {
+      "kind": "tree",
+      "chunks": 9,
+      "bonds": 8
+    },
+    {
+      "kind": "wall",
+      "chunks": 53,
+      "bonds": 148
+    },
+    {
+      "kind": "observatory_gate",
+      "chunks": 119,
+      "bonds": 402
+    },
+    {
+      "kind": "wing_wall",
+      "chunks": 51,
+      "bonds": 152
+    }
+  ],
+  "contact_pad": 0.12
+}

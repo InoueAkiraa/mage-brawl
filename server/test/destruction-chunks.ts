@@ -126,6 +126,40 @@ if (CHUNK_CONTACT_PAD !== 0.12) {
   fail(`CHUNK_CONTACT_PAD must stay 0.12 (Unity ContactPad parity), got ${CHUNK_CONTACT_PAD}`);
 }
 
+// Citadel wing/gate prefer dedicated DamageKit manifests (not wall/arcade KitLayout counts).
+const gate: StructureDef = {
+  id: "s_gate_1",
+  kind: "observatory_gate",
+  shape: "box",
+  x: 0,
+  z: 0,
+  h: 5,
+  w: 6.5,
+  d: 1.8,
+  hp: 120,
+};
+const gateCells = layoutChunks(gate);
+if (gateCells.length < 20) fail(`observatory_gate DamageKit layout too sparse: ${gateCells.length}`);
+if (!gateCells.some((c) => c.name.includes("RuinBase"))) fail("gate layout needs RuinBase anchors");
+const gateHit = predictBrokenChunks(gate, 0, 2.4, -0.9, 0.9, 70);
+if (gateHit.ids.length < 2) fail(`gate mid hit should cascade via bonds, got ${gateHit.ids.length}`);
+
+const wing: StructureDef = {
+  id: "s_wing_1",
+  kind: "wing_wall",
+  shape: "box",
+  x: 0,
+  z: 0,
+  h: 2.5,
+  w: 6.5,
+  d: 1.3,
+  hp: 100,
+};
+const wingCells = layoutChunks(wing);
+if (wingCells.length < 16) fail(`wing_wall DamageKit layout too sparse: ${wingCells.length}`);
+const wingHit = predictBrokenChunks(wing, 0, 1.4, 0, 0.85, 55);
+if (wingHit.ids.length < 1) fail("wing_wall impact should break ashlar");
+
 console.log(
-  `destruction-chunks ok columnCells=${cells.length} broken=${hit.length} treeTrunkH=${envTree.sizeY.toFixed(2)} treeBroken=${treeHit.length} wallHole=${holeIds.length} iceHole=${iceHit.ids.length} sweepBefore=${beforeSweep?.toFixed?.(3)} contactPad=${CHUNK_CONTACT_PAD}`,
+  `destruction-chunks ok columnCells=${cells.length} broken=${hit.length} treeTrunkH=${envTree.sizeY.toFixed(2)} treeBroken=${treeHit.length} wallHole=${holeIds.length} iceHole=${iceHit.ids.length} gateCells=${gateCells.length} gateBroken=${gateHit.ids.length} wingCells=${wingCells.length} sweepBefore=${beforeSweep?.toFixed?.(3)} contactPad=${CHUNK_CONTACT_PAD}`,
 );
