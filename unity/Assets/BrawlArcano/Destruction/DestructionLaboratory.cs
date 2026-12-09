@@ -163,22 +163,28 @@ namespace BrawlArcano.Destruction {
                 Check("C",pillar.AliveChunkCount<before,$"alive {before}->{pillar.AliveChunkCount}");
             }else Check("C",false,"missing Pillar");
 
-            var tower=FindBuilding("WizardTower","Tower","wizard_tower","LabTower","wizard_tower_99");
+            // Prefer LabTipTower (kit_footprint 2×2) — same harness as PlayMode TestD.
+            var tower=FindBuilding("LabTipTower","WizardTower","Tower","wizard_tower","LabTower","wizard_tower_99");
             if(tower){
                 int before=tower.AliveChunkCount;
-                var c=CenterOf(tower)+new Vector3(-1.1f,-1.4f,0f);
-                FireAt(c,Vector3.up,null,95f,.55f,"rock");
-                // Acceptance D needs PhysX tip/fall, not only chunk removal.
-                SimulatePhysXSteps(6);
+                var corner=FindLowestCornerChunk(tower);
+                Vector3 c=corner?corner.position:CenterOf(tower)+new Vector3(-1.1f,-1.4f,0f);
+                // Tight radius kills one RuinBase pad so the opposite lever tips under PhysX.
+                FireAt(c,Vector3.up,null,110f,.42f,"rock");
+                SimulatePhysXSteps(8);
                 bool tipped=AnyMovingDebris()||CountDynamicDebris()>0;
                 Check("D",tower.AliveChunkCount<before&&tipped,
-                    $"asymmetric base {before}->{tower.AliveChunkCount} moving={tipped}");
-            }else Check("D",false,"missing WizardTower");
+                    $"asymmetric base {before}->{tower.AliveChunkCount} corner={(corner?corner.name:"approx")} moving={tipped}");
+            }else Check("D",false,"missing LabTipTower/WizardTower");
 
             if(pillar){
                 int before=pillar.AliveChunkCount;
-                FireAt(CenterOf(pillar)+Vector3.down*1.5f,Vector3.up,null,120f,.7f,"rock");
-                SimulatePhysXSteps(6);
+                var foundation=FindLowestCornerChunk(pillar);
+                Vector3 c=foundation?foundation.position:CenterOf(pillar)+Vector3.down*1.5f;
+                FireAt(c,Vector3.up,null,130f,.55f,"rock");
+                // Second pulse clears remaining plinth pads so the stack loses all anchors.
+                FireAt(c+Vector3.right*.35f,Vector3.up,null,110f,.5f,"rock");
+                SimulatePhysXSteps(8);
                 bool collapsed=pillar.AliveChunkCount<Mathf.Max(1,before/2);
                 bool falling=AnyFallingDebris();
                 Check("E",collapsed&&(falling||CountDynamicDebris()>0),
@@ -357,6 +363,25 @@ namespace BrawlArcano.Destruction {
             Physics.SyncTransforms();
             for(int i=0;i<steps;i++)Physics.Simulate(1f/50f);
             Physics.SyncTransforms();
+        }
+
+        /// <summary>Lowest corner Block_* (prefers RuinBase) for asymmetric suite D tip.</summary>
+        static Transform FindLowestCornerChunk(DestructibleBuilding b){
+            if(!b)return null;
+            Transform best=null;float score=float.PositiveInfinity;
+            var bounds=WorldBounds(b);
+            Vector3 cornerHint=new Vector3(bounds.min.x,bounds.min.y,bounds.min.z);
+            foreach(Transform t in b.GetComponentsInChildren<Transform>()){
+                if(!t||t==b.transform)continue;
+                var n=t.name??"";
+                if(!n.StartsWith("Block_"))continue;
+                float y=t.position.y;
+                float lateral=(t.position-cornerHint).sqrMagnitude;
+                // Prefer RuinBase pads; otherwise lowest + toward min corner.
+                float s=y*100f+lateral+(n.IndexOf("RuinBase",System.StringComparison.Ordinal)>=0?0f:50f);
+                if(s<score){score=s;best=t;}
+            }
+            return best;
         }
 
         static bool IsDebrisBody(Rigidbody rb){

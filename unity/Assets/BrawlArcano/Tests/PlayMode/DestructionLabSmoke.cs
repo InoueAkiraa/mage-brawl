@@ -445,9 +445,9 @@ public sealed class DestructionLabSmoke {
         }
         foreach(var name in new[]{
             "LabGround","LabCamera","LabLight","LabMetrics","LabLod","LabIceWall",
-            "LabWall","LabPillar","LabTower","LabBridgeDeck","LabWallWood","LabGlass",
+            "LabWall","LabPillar","LabTower","LabTipTower","LabBridgeDeck","LabWallWood","LabGlass",
             "LabHouse","LabGate","LabRuins","LabCurtain","LabDoor","LabWindow","LabStairs",
-            "LabFoundation","LabBeam","LabRoof","LabFloor"
+            "LabFoundation","LabBeam","LabRoof","LabFloor","LabTree","LabCrystal","LabStatue"
         }){
             var go=GameObject.Find(name);
             if(go)Object.Destroy(go);

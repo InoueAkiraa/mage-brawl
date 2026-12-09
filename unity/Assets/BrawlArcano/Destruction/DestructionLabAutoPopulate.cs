@@ -63,6 +63,11 @@ namespace BrawlArcano.Destruction {
                 if(!GameObject.Find("LabIceWall"))PlaceWall("LabIceWall",new Vector3(14,0,-4f),5,3,"ice");
             }
 
+            // Dedicated 2×2 footprint for Lab/PhysX suite D (asymmetric tip). Dense wizard_tower heroes
+            // resist off-center blasts; PlayMode TestD already uses kit_footprint — Lab must match.
+            if(!GameObject.Find("LabTipTower"))
+                KitLayoutHarness.TrySpawn("footprint",new Vector3(16f,0,4f),out _,out _,"LabTipTower","stone");
+
             // Magic×material probes for Lab suite G (fire-on-wood tree, thunder-on-crystal) + statue ashlar.
             if(!GameObject.Find("LabTree")&&!GameObject.Find("Tree"))
                 KitLayoutHarness.TrySpawn("tree",new Vector3(-14f,0,6f),out _,out _,"LabTree","wood");
