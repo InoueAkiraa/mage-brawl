@@ -62,21 +62,27 @@ Unity EditMode/PlayMode PhysX: **no Editor license entitlement** on this agent. 
 
 ### Ativar Unity Personal (elegível)
 
-Não versionar `.ulf`/tokens (estão no `.gitignore`). Personal só se a conta for elegível ([termos](https://unity.com/products/unity-personal)).
+Não versionar licenças/tokens (estão no `.gitignore`). Personal só se a conta for elegível ([termos](https://unity.com/products/unity-personal)).
 
-**Unity 6:** Personal **só** ativa pelo **Unity Hub** (ALF→ULF manual não cobre Personal).
+**Unity 6 + Hub moderno:** a licença Personal fica em `UnityEntitlementLicense.xml` (entitlement). O `.ulf` é o formato **legado** (serial / ativação manual). Hub da Microsoft Store **não** cria `C:\ProgramData\Unity\Unity_lic.ulf`.
 
-1. **No desktop:** Unity Hub → Sign in → Licenses → Add → **Unity Personal**.
-2. Copie o arquivo gerado para esta VM:
-   - Linux: `~/.local/share/unity3d/Unity/Unity_lic.ulf`
-   - macOS: `/Library/Application Support/Unity/Unity_lic.ulf`
-   - Windows: `C:\ProgramData\Unity\Unity_lic.ulf`
-3. Instale na VM (arquivo **ou** secret `UNITY_LICENSE` com o conteúdo do `.ulf` no formulário seguro / secrets do ambiente):
-   ```sh
-   python3 tools/unity_pipeline/unity_personal_license.py install-lic --ulf /caminho/Unity_lic.ulf
-   # ou: export UNITY_LICENSE="$(cat Unity_lic.ulf)" && python3 tools/unity_pipeline/unity_personal_license.py install-lic
-   python3 tools/unity_pipeline/unity_personal_license.py status   # LICENSE OK
-   ```
+1. **No desktop:** Unity Hub → Sign in → Licenses → **Unity Personal** (já ativo).
+2. Onde o Hub guarda a licença:
+   - **Windows Store Hub:** `%LOCALAPPDATA%\Packages\UnityTechnologies.UnityHub_*\LocalCache\Local\Unity\licenses\UnityEntitlementLicense.xml`
+   - **Windows Hub clássico:** `%LOCALAPPDATA%\Unity\licenses\UnityEntitlementLicense.xml`
+   - **Linux:** `~/.config/unity3d/Unity/licenses/UnityEntitlementLicense.xml`
+   - Legacy `.ulf` (só se existir): `C:\ProgramData\Unity\Unity_lic.ulf` / macOS `/Library/Application Support/Unity/Unity_lic.ulf`
+3. Entregue à VM Cloud Agent (não cole no chat):
+   - **Preferido (online):** secrets `UNITY_EMAIL` + `UNITY_PASSWORD` (+ `UNITY_SERIAL` se houver)
+     ```sh
+     python3 tools/unity_pipeline/unity_personal_license.py activate
+     python3 tools/unity_pipeline/unity_personal_license.py status   # LICENSE OK
+     ```
+   - **Arquivo:** secret `UNITY_LICENSE` = XML entitlement (ou `.ulf` legado), ou copie para `/opt/cursor/artifacts/UnityEntitlementLicense.xml`
+     ```sh
+     python3 tools/unity_pipeline/unity_personal_license.py install-lic --file /caminho/UnityEntitlementLicense.xml
+     ```
+   - Só copiar o XML **sem** token de acesso costuma falhar headless — por isso email/senha é o caminho mais confiável nesta VM.
 4. Readiness (sem licença): `python3 tools/unity_pipeline/destruction_physx_readiness.py` → `docs/unity/destruction_physx_readiness.json` (`headless_ready`).
 5. Gate PhysX A–M: `python3 tools/unity_pipeline/destruction_physx_gate.py` → EditMode+PlayMode + `destruction_lab_suite_t.json` (`failed: 0`, **`physx: true`**, **`proxy: false`**) + metrics `destruction.test_m.physx.v1` em `docs/unity/destruction_test_m_physx_metrics.json` (summary em `destruction_test_m_physx.json`). O proxy headless (`write_lab_suite_t_proxy.py`) **não** satisfaz o gate.
 

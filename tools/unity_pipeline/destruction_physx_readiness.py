@@ -100,9 +100,9 @@ def main() -> int:
     blockers = []
     if not license_ok:
         blockers.append(
-            "Unity Personal: Hub → Unity_lic.ulf → "
-            "python3 tools/unity_pipeline/unity_personal_license.py install-lic "
-            "(or secret UNITY_LICENSE)"
+            "Unity Personal: UNITY_EMAIL+UNITY_PASSWORD → "
+            "python3 tools/unity_pipeline/unity_personal_license.py activate "
+            "(or UNITY_LICENSE / UnityEntitlementLicense.xml — .ulf is legacy)"
         )
     if license_ok and not physx_artifacts:
         blockers.append(

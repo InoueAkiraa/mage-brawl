@@ -13,6 +13,8 @@ art-review/
 # Unity license request/response files (machine-bound; never commit)
 *.alf
 *.ulf
+UnityEntitlementLicense.xml
+**/UnityEntitlementLicense.xml
 
 # Unity local/editor products
 unity/Library/

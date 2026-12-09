@@ -29,26 +29,46 @@ def license_ready() -> bool:
 
 
 def try_install_from_env() -> bool:
-    """If UNITY_LICENSE / artifact .ulf appeared, install before declaring blocked."""
+    """If credentials / UNITY_LICENSE / entitlement xml / .ulf appeared, activate first."""
     import os
 
     if license_ready():
         return True
+    email = os.environ.get("UNITY_EMAIL", "").strip()
+    password = os.environ.get("UNITY_PASSWORD", "").strip()
+    if email and password:
+        print("PHYSX_GATE: attempting online activate via UNITY_EMAIL")
+        if subprocess.run([sys.executable, str(LICENSE), "activate"]).returncode == 0 and license_ready():
+            return True
     env = os.environ.get("UNITY_LICENSE", "").strip()
     candidates = [
+        Path("/opt/cursor/artifacts/UnityEntitlementLicense.xml"),
         Path("/opt/cursor/artifacts/Unity_lic.ulf"),
+        Path("/agent/UnityEntitlementLicense.xml"),
         Path("/agent/Unity_lic.ulf"),
+        Path("/tmp/UnityEntitlementLicense.xml"),
         Path("/tmp/Unity_lic.ulf"),
+        Path.home() / ".config/unity3d/Unity/licenses/UnityEntitlementLicense.xml",
         Path.home() / ".local/share/unity3d/Unity/Unity_lic.ulf",
+        ROOT / "UnityEntitlementLicense.xml",
         ROOT / "Unity_lic.ulf",
+        ROOT / "secrets" / "UnityEntitlementLicense.xml",
         ROOT / "secrets" / "Unity_lic.ulf",
     ]
-    ulf = next((c for c in candidates if c.is_file()), None)
-    if env or ulf:
-        print("PHYSX_GATE: attempting install-lic from UNITY_LICENSE /", ulf or "env")
+    artifacts = Path("/opt/cursor/artifacts")
+    if artifacts.is_dir():
+        candidates.extend(sorted(artifacts.glob("*.ulf")))
+        candidates.extend(sorted(artifacts.glob("*Entitlement*.xml")))
+    for folder in (Path("/tmp"), Path("/agent")):
+        if folder.is_dir():
+            candidates.extend(sorted(folder.glob("Unity*.ulf")))
+            candidates.extend(sorted(folder.glob("*Entitlement*.xml")))
+    lic = next((c for c in candidates if c.is_file()), None)
+    if env or lic:
+        print("PHYSX_GATE: attempting install-lic from UNITY_LICENSE /", lic or "env")
         cmd = [sys.executable, str(LICENSE), "install-lic"]
-        if ulf and not env:
-            cmd.extend(["--ulf", str(ulf)])
+        if lic and not env:
+            cmd.extend(["--file", str(lic)])
         code = subprocess.run(cmd).returncode
         return code == 0 and license_ready()
     return False
@@ -119,20 +139,24 @@ def main() -> None:
             "license": "missing",
             "overall_ok": False,
             "blocker": "Unity Editor license entitlement unavailable",
-            "personal_path": "Unity Hub → Personal → copy Unity_lic.ulf → install-lic",
-            "install": "python3 tools/unity_pipeline/unity_personal_license.py install-lic --ulf /caminho/Unity_lic.ulf",
-            "secret": "UNITY_LICENSE (full .ulf contents) via Cursor secure form / environment secrets",
+            "personal_path": "Hub Personal → UnityEntitlementLicense.xml (not .ulf) OR UNITY_EMAIL+UNITY_PASSWORD activate",
+            "install": "python3 tools/unity_pipeline/unity_personal_license.py activate",
+            "secret": "UNITY_EMAIL + UNITY_PASSWORD (preferred); or UNITY_LICENSE = entitlement XML / legacy .ulf",
+            "windows_store_hub": "%LOCALAPPDATA%\\Packages\\UnityTechnologies.UnityHub_*\\LocalCache\\Local\\Unity\\licenses\\UnityEntitlementLicense.xml",
             "after_license": [
                 "python3 tools/unity_pipeline/unity_personal_license.py status",
                 "python3 tools/unity_pipeline/destruction_physx_gate.py",
             ],
             "artifacts": artifacts,
-            "note": "Unity 6 Personal is Hub-only; ALF→ULF is not for Personal. Headless Bullet ≠ PhysX.",
+            "note": "Modern Hub Personal uses entitlement XML, not .ulf. Copying XML alone often fails headless without access token. Headless Bullet ≠ PhysX.",
         }
         OUT.parent.mkdir(parents=True, exist_ok=True)
         OUT.write_text(json.dumps(blocked, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print("WROTE", OUT)
-        print("PHYSX_GATE BLOCKED: Unity Personal via Hub → Unity_lic.ulf → install-lic (or UNITY_LICENSE secret)")
+        print(
+            "PHYSX_GATE BLOCKED: set UNITY_EMAIL+UNITY_PASSWORD (activate) "
+            "or UNITY_LICENSE / UnityEntitlementLicense.xml — .ulf is legacy"
+        )
         raise SystemExit(2)
 
     REVIEW.mkdir(parents=True, exist_ok=True)
