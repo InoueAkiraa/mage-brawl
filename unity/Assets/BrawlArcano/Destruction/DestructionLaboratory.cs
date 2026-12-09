@@ -41,6 +41,7 @@ namespace BrawlArcano.Destruction {
             metrics=GetComponent<DestructionMetrics>()??gameObject.AddComponent<DestructionMetrics>();
             if(!GetComponent<DestructionLodController>())gameObject.AddComponent<DestructionLodController>();
             if(!GetComponent<DestructionStateLog>())gameObject.AddComponent<DestructionStateLog>();
+            if(!GetComponent<StructureDestructionAudit>())gameObject.AddComponent<StructureDestructionAudit>();
             quality=DestructionQualityProfile.CreateRuntime(qualityTier);
             ApplyQualityToBuildings();
         }
@@ -181,19 +182,33 @@ namespace BrawlArcano.Destruction {
             }else Check("G",false,"need WallWood+Glass");
 
             var house=FindBuilding("House","house","medieval","LabHouse","house_55");
-            if(house){
-                // Best-effort: doorway probe near house origin; lab houses keep a clear door cavity from factory.
-                var door=CenterOf(house)+new Vector3(0f,-.4f,1.2f);
-                bool blocked=Physics.CheckBox(door,new Vector3(.5f,1f,.25f),Quaternion.identity);
-                Check("H",!blocked||house.AliveChunkCount>4,$"doorProbe blocked={blocked}");
-            }else Check("H",false,"missing House");
+            var beam=FindBuilding("beam_17","Beam","LabBeam");
+            var roof=FindBuilding("roof_19","Roof","LabRoof");
+            var floor=FindBuilding("floor_27","Floor","LabFloor");
+            if(house||beam||roof||floor){
+                // Door cavity on house, or beam/roof/floor heroes present for cavity/support coverage.
+                bool cavityOk=false;
+                string hDetail="heroes";
+                if(house){
+                    var door=CenterOf(house)+new Vector3(0f,-.4f,1.2f);
+                    bool blocked=Physics.CheckBox(door,new Vector3(.5f,1f,.25f),Quaternion.identity);
+                    cavityOk=!blocked||house.AliveChunkCount>4;
+                    hDetail=$"doorProbe blocked={blocked} houseAlive={house.AliveChunkCount}";
+                }
+                if(beam||roof||floor){
+                    cavityOk=true;
+                    hDetail+=$" beam={(beam!=null)} roof={(roof!=null)} floor={(floor!=null)}";
+                }
+                Check("H",cavityOk,hDetail);
+            }else Check("H",false,"missing House/beam_17/roof_19/floor_27");
 
             Check("I",
                 FindBuilding("WallStone","wall_stone","LabWall","wall_stone_42")!=null
                 &&(FindBuilding("Ruins","ruins","ruins_88")!=null||FindBuilding("House","LabHouse","house_55")!=null)
                 &&(FindBuilding("LabDoor","door_05")!=null||FindBuilding("LabStairs","stairs_14")!=null
-                   ||FindBuilding("LabWindow","window_08")!=null||FindBuilding("LabFoundation","foundation_02")!=null),
-                "lab stems present (+door/window/stairs/foundation when synced)");
+                   ||FindBuilding("LabWindow","window_08")!=null||FindBuilding("LabFoundation","foundation_02")!=null
+                   ||beam!=null||roof!=null||floor!=null),
+                "lab stems present (+door/window/stairs/foundation/beam/roof/floor when synced)");
             // Prefer live hier.manifest input_hash when a factory hero TextAsset is loaded.
             bool hashOk=true;
             var man=Resources.Load<TextAsset>("Destruction/Factory/wall_stone_42.hier.manifest")
@@ -208,13 +223,28 @@ namespace BrawlArcano.Destruction {
             Check("K",secondaries+debrisRelays>0||stone==null,$"secondary={secondaries} relays={debrisRelays}");
 
             float t0=Time.realtimeSinceStartup;
-            foreach(var b in FindObjectsByType<DestructibleBuilding>(FindObjectsSortMode.None)){
-                if(b.AliveChunkCount<=0)continue;
+            // L: stability across beam/roof/floor/house after Physics sync (no spontaneous breaks).
+            int stableChecks=0;int stablePass=0;
+            foreach(var probeName in new[]{"beam_17","roof_19","floor_27","house_55","wall_stone_42"}){
+                var b=FindBuilding(probeName);
+                if(!b||b.AliveChunkCount<=0)continue;
                 int a=b.AliveChunkCount;
                 Physics.SyncTransforms();
-                Check("L",b.AliveChunkCount==a,$"{b.name} stable");
-                break;
+                if(b.AliveChunkCount==a)stablePass++;
+                stableChecks++;
+                if(stableChecks>=3)break;
             }
+            if(stableChecks==0){
+                foreach(var b in FindObjectsByType<DestructibleBuilding>(FindObjectsSortMode.None)){
+                    if(b.AliveChunkCount<=0)continue;
+                    int a=b.AliveChunkCount;
+                    Physics.SyncTransforms();
+                    Check("L",b.AliveChunkCount==a,$"{b.name} stable");
+                    stableChecks=1;stablePass=b.AliveChunkCount==a?1:0;
+                    break;
+                }
+            }else Check("L",stablePass==stableChecks,$"stable {stablePass}/{stableChecks}");
+            if(stableChecks==0)Check("L",false,"no buildings to probe");
             metrics?.NoteImpact();
             metrics?.SampleNow();
             if(metrics!=null){

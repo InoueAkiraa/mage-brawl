@@ -39,7 +39,7 @@ Matches `BrawlArcano.Destruction.DestructionNetEvent`:
 - **`brokenChunkIds`**: deterministic `Block_*` list from `server/src/destructionChunks.ts` — same order as Unity runtime: **DamageKits FBX / KitLayouts → Plans → grid** (`layoutChunks`). Parity: `python3 tools/asset_factory/tests/test_plan_layout_parity.py` + `test_kit_layout.py`. Temporary `icewall` uses the same set (server `brokenFor` + `struct_hit`).
 - **`brokenCenters`**: world `{x,y,z}` parallel to `brokenChunkIds`. Authored `damage_*` kits use `Block_DamageLower_*` / `Block_RuinBase_*` names; clients `ApplyAuthoritativeBreaks` match ids first, then nearest chunk to each center so holes still open.
 
-Clients call `DestructionNetApplicator.TryApply`: **prefers authoritative breaks** when the list is present; falls back to local `ApplyImpact` only if the list is empty/mismatched. `DestructionNetBridge` also handles `wall_placed` / `wall_break` to spawn/despawn temporary ice cover.
+Clients call `DestructionNetApplicator.TryApply`: **prefers authoritative breaks** when the list is present; falls back to `DestructionSpellRouter` (element + `spellId` softeners) and only then raw `ApplyImpact` if the list is empty/mismatched. Server `struct_hit` / `struct_break` carry real `element` (from `SPELLS`) separate from `spellId`/`kind`. `DestructionNetBridge` also handles `wall_placed` / `wall_break` to spawn/despawn temporary ice cover.
 
 Wire path (automatic on join):
 

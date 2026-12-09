@@ -65,12 +65,26 @@ def test_ruins_and_gate():
     assert g["bonds"]
 
 
+def test_beam_roof_floor_generators_exist():
+    """Studio convert stems beam/roof/floor stay registered for lab heroes."""
+    from generators.beam import plan_beam
+    from generators.roof import plan_roof
+    from generators.floor import plan_floor
+
+    b = plan_beam(seed=17)
+    r = plan_roof(seed=19)
+    f = plan_floor(seed=27)
+    assert b.get("chunks") and r.get("chunks") and f.get("chunks")
+    assert b.get("anchors") and f.get("anchors")
+
+
 def main():
     test_stone_repro()
     test_wood_and_pillar()
     test_wizard_tower_interior()
     test_bridge()
     test_ruins_and_gate()
+    test_beam_roof_floor_generators_exist()
     print("asset_factory_tests_ok")
 
 

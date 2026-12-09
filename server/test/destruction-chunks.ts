@@ -57,6 +57,12 @@ for (const name of hit) {
 const full = predictBrokenChunks(column, column.x, column.h * 0.5, column.z, 0.9, 40);
 if (full.centers.length !== full.ids.length) fail("centers must match ids");
 if (typeof full.centers[0].x !== "number") fail("center needs x");
+// Mid-column break should cascade unsupported upper drums into the same payload.
+const mid = predictBrokenChunks(column, column.x, column.h * 0.45, column.z, 0.55, 80);
+if (mid.ids.length < 2) fail(`mid-column hit should cascade unsupported chunks, got ${mid.ids.length}`);
+const prior = new Set(mid.ids.slice(0, 1));
+const withPrior = predictBrokenChunks(column, column.x, column.h * 0.45, column.z, 0.55, 80, prior);
+if (withPrior.ids.includes([...prior][0])) fail("predictBrokenChunks must not re-list already broken ids");
 
 const envTree = destructibleEnvelope(tree);
 if (envTree.sizeY > tree.h * 0.5) fail(`tree trunk envelope too tall: ${envTree.sizeY} vs h=${tree.h}`);

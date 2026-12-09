@@ -424,6 +424,55 @@ export type BrokenChunkHit = {
   centers: Array<{ x: number; y: number; z: number }>;
 };
 
+function aabbTouch(a: SizedCell, b: SizedCell, pad = 0.12): boolean {
+  return (
+    Math.abs(a.x - b.x) <= a.hx + b.hx + pad &&
+    Math.abs(a.y - b.y) <= a.hy + b.hy + pad &&
+    Math.abs(a.z - b.z) <= a.hz + b.hz + pad
+  );
+}
+
+/** Cells that lose all support paths to ground/anchors after direct hits — cascade collapse. */
+function unsupportedAfterBreaks(
+  cells: SizedCell[],
+  broken: ReadonlySet<string>,
+): SizedCell[] {
+  if (cells.length === 0) return [];
+  const byName = new Map(cells.map((c) => [c.name, c]));
+  const minFoot = Math.min(...cells.map((c) => c.y - c.hy));
+  const groundBand = minFoot + 0.4;
+  const supported = new Set<string>();
+  const q: string[] = [];
+  for (const c of cells) {
+    if (broken.has(c.name)) continue;
+    const anchored =
+      c.name.includes("RuinBase") ||
+      c.name.includes("Foundation") ||
+      c.y - c.hy <= groundBand + 0.05;
+    if (anchored) {
+      supported.add(c.name);
+      q.push(c.name);
+    }
+  }
+  while (q.length) {
+    const n = q.pop()!;
+    const a = byName.get(n);
+    if (!a) continue;
+    for (const c of cells) {
+      if (broken.has(c.name) || supported.has(c.name)) continue;
+      if (aabbTouch(a, c)) {
+        supported.add(c.name);
+        q.push(c.name);
+      }
+    }
+  }
+  const extra: SizedCell[] = [];
+  for (const c of cells) {
+    if (!broken.has(c.name) && !supported.has(c.name)) extra.push(c);
+  }
+  return extra;
+}
+
 export function predictBrokenChunks(
   sd: StructureDef,
   ox: number,
@@ -431,11 +480,14 @@ export function predictBrokenChunks(
   oz: number,
   radius: number,
   intensity: number,
+  priorBroken: ReadonlySet<string> | null = null,
 ): BrokenChunkHit {
   const cells = layoutChunksWithSize(sd);
   const r = Math.max(0.25, radius);
   const hits: SizedCell[] = [];
+  const hitNames = new Set<string>();
   for (const c of cells) {
+    if (priorBroken?.has(c.name)) continue;
     const dx = c.x - ox;
     const dy = c.y - oy;
     const dz = c.z - oz;
@@ -443,19 +495,33 @@ export function predictBrokenChunks(
     if (dist > r) continue;
     const falloff = 1 - Math.min(1, dist / r);
     const need = c.strength * 0.55;
-    if (intensity * falloff >= need * 0.35) hits.push(c);
+    if (intensity * falloff >= need * 0.35) {
+      hits.push(c);
+      hitNames.add(c.name);
+    }
   }
   if (hits.length === 0 && cells.length > 0 && intensity > 0.5) {
     let best = cells[0];
     let bestD = Infinity;
     for (const c of cells) {
+      if (priorBroken?.has(c.name)) continue;
       const d = (c.x - ox) ** 2 + (c.y - oy) ** 2 + (c.z - oz) ** 2;
       if (d < bestD) {
         bestD = d;
         best = c;
       }
     }
-    if (bestD <= (r * 1.25) ** 2) hits.push(best);
+    if (bestD <= (r * 1.25) ** 2 && !priorBroken?.has(best.name)) {
+      hits.push(best);
+      hitNames.add(best.name);
+    }
+  }
+  const allBroken = new Set<string>(priorBroken ?? []);
+  for (const n of hitNames) allBroken.add(n);
+  for (const c of unsupportedAfterBreaks(cells, allBroken)) {
+    if (hitNames.has(c.name)) continue;
+    hits.push(c);
+    hitNames.add(c.name);
   }
   return {
     ids: hits.map((c) => c.name),

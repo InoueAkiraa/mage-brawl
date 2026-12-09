@@ -81,7 +81,16 @@ class KitLayout:
         self.chunks: list[dict] = []
         self._counts = {s: 0 for s in STAGES}
 
-    def add(self, stage: str, center, size, *, strength: float = 1.0, anchored: bool = False):
+    def add(
+        self,
+        stage: str,
+        center,
+        size,
+        *,
+        strength: float = 1.0,
+        anchored: bool = False,
+        material: str = "CitadelAshlar",
+    ):
         if stage not in self._counts:
             stage = "DamageMiddle"
         self._counts[stage] += 1
@@ -92,7 +101,7 @@ class KitLayout:
                 "id": name,
                 "name": name,
                 "role": role,
-                "material": "CitadelAshlar",
+                "material": material,
                 "structural": True,
                 "anchored": bool(anchored or stage == "RuinBase"),
                 "strength": float(strength),
@@ -182,12 +191,26 @@ def kit_crystal(*, seed: int = 3) -> KitLayout:
 def kit_tree(kind: str, *, seed: int, height: float, radius: float, drums: int) -> KitLayout:
     rng = random.Random(seed)
     lay = KitLayout(kind)
+    wood = "Wood"
     pitch = height / drums
-    lay.add("RuinBase", (0, 0, 0.1), (radius * 2.8, radius * 2.8, 0.2), strength=1.3, anchored=True)
+    lay.add(
+        "RuinBase",
+        (0, 0, 0.1),
+        (radius * 2.8, radius * 2.8, 0.2),
+        strength=1.3,
+        anchored=True,
+        material=wood,
+    )
     for i in range(drums):
         z = pitch * (i + 0.5)
         r = radius * (1.0 + rng.uniform(-0.04, 0.04)) * (1.05 if i == 0 else 1.0)
-        lay.add(stage_for(z, height), (0, 0, z), (r * 2, r * 2, pitch - 0.025), strength=0.95)
+        lay.add(
+            stage_for(z, height),
+            (0, 0, z),
+            (r * 2, r * 2, pitch - 0.025),
+            strength=0.95,
+            material=wood,
+        )
     return lay
 
 

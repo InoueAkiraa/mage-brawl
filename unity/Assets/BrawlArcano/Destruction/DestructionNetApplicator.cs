@@ -28,6 +28,21 @@ namespace BrawlArcano.Destruction {
                 int n=building.ApplyAuthoritativeBreaks(ids,centers);
                 if(n>0)return true;
             }
+            // Same elemental prep / wind cut / quake / tele path as SpellCombat + Lab.
+            string spellId=ReadS(payload,"spellId");
+            if(string.IsNullOrEmpty(spellId))spellId=ReadS(payload,"kind");
+            var req=new DestructionSpellRouter.Request{
+                hitPoint=point,
+                blast=dir,
+                origin=point-dir,
+                intensity=intensity,
+                radius=radius,
+                element=element,
+                spellId=spellId,
+                source=null
+            };
+            if(DestructionSpellRouter.Apply(building,req))return true;
+            // Last resort if router declined (e.g. zero intensity): raw impact with impulse.
             var impact=new DestructionImpact{
                 origin=point-dir,
                 point=point,

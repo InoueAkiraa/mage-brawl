@@ -71,7 +71,7 @@ blender --background --factory-startup --python tools/asset_factory/convert_exte
 
 ## Integrar magia
 
-`SpellCombat` monta `DestructionImpact.FromSpell(...)` e chama `DestructibleBuilding.ApplyImpact`. Não acoplar magias a fragmentos internos.
+`SpellCombat` e o Lab passam por `DestructionSpellRouter` (softeners elementais, wind cut, quake, telekinesis → `DestructionImpact.FromSpell` / `ApplyImpact` só no fallback). Online: servidor manda `element` + `spellId` + `brokenChunkIds`; `DestructionNetApplicator` aplica buracos autoritativos, senão o mesmo router. Não acoplar magias a fragmentos internos.
 
 ## Assets existentes
 

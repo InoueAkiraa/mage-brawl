@@ -32,6 +32,13 @@ class KitLayoutTests(unittest.TestCase):
         lowers = [c for c in payload["chunks"] if c["name"].startswith("Block_DamageLower_")]
         self.assertGreaterEqual(len(lowers), 2)
 
+    def test_tree_kits_use_wood_material(self):
+        for kind in ("tree", "bigtree"):
+            lay, seed, gen = build(kind)
+            payload = lay.payload(seed=seed, generator=gen)
+            mats = {c["material"] for c in payload["chunks"]}
+            self.assertEqual(mats, {"Wood"}, f"{kind} materials={mats}")
+
     def test_export_writes_resources(self):
         report = export_all(["column", "wall"])
         self.assertTrue(report["ok"])

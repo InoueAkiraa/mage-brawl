@@ -12,7 +12,7 @@
 | Destruição atual | Buracos jogáveis via chunks/colliders; `MasonryBreakaway` só cosmético quando não há engine bound |
 | Arte | `docs/ART_BIBLE.md` — cantaria `#918479`, bronze, cristal; Blender Z-up |
 | Arena | Procedural `ArenaFactory` / Citadel*; envelopes de colisão preservados |
-| Multiplayer | Colyseus; HP no servidor; `brokenChunkIds`/`brokenCenters` + pose em `struct_hit` (icewall); TTL→`wall_break`; late-join seed `walls` + sync sem fantasmas; sem mudar schema `StructureState` |
+| Multiplayer | Colyseus; HP no servidor; `element`+`spellId`+`brokenChunkIds`/`brokenCenters` + pose em `struct_hit` (icewall); cascade unsupported no servidor; TTL→`wall_break`; late-join seed `walls` + sync sem fantasmas; sem mudar schema `StructureState` |
 | Ferramentas | `tools/asset_factory/*`, `tools/unity_pipeline/*`, Blender headless |
 | Limite atual | **PhysX PlayMode A–M** bloqueado sem `Unity_lic.ulf` (Hub Personal). Headless Bullet/proxy ≠ PhysX |
 

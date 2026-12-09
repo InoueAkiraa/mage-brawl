@@ -9,6 +9,9 @@ public sealed class FactoryRuntimeSpawnTests {
         Assert.That(FactoryRuntimeSpawn.LabHeroes,Does.Contain("wizard_tower_99"));
         Assert.That(FactoryRuntimeSpawn.LabHeroes,Does.Contain("bridge_21"));
         Assert.That(FactoryRuntimeSpawn.LabHeroes,Does.Contain("glass_03"));
+        Assert.That(FactoryRuntimeSpawn.LabHeroes,Does.Contain("beam_17"));
+        Assert.That(FactoryRuntimeSpawn.LabHeroes,Does.Contain("roof_19"));
+        Assert.That(FactoryRuntimeSpawn.LabHeroes,Does.Contain("floor_27"));
         Assert.That(FactoryRuntimeSpawn.LabHeroes.Length,Is.GreaterThanOrEqualTo(8));
     }
 
@@ -194,6 +197,9 @@ public sealed class FactoryRuntimeSpawnTests {
         Assert.That(FactoryRuntimeSpawn.MaterialForStem("wall_wood_07"),Is.EqualTo("wood"));
         Assert.That(FactoryRuntimeSpawn.MaterialForStem("glass_03"),Is.EqualTo("glass"));
         Assert.That(FactoryRuntimeSpawn.MaterialForStem("curtain_77"),Is.EqualTo("wood"));
+        Assert.That(FactoryRuntimeSpawn.MaterialForStem("beam_17"),Is.EqualTo("wood"));
+        Assert.That(FactoryRuntimeSpawn.MaterialForStem("roof_19"),Is.EqualTo("wood"));
+        Assert.That(FactoryRuntimeSpawn.MaterialForStem("floor_27"),Is.EqualTo("wood"));
         Assert.That(FactoryRuntimeSpawn.MaterialForStem("icepillar_01"),Is.EqualTo("ice"));
         Assert.That(FactoryRuntimeSpawn.MaterialForStem("wall_stone_42"),Is.EqualTo("stone"));
     }

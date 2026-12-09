@@ -813,16 +813,21 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     const hz=oz??w.z;
     const intensity=Math.round(applied*10)/10;
     const radius=Math.max(0.35,Math.min(1.8,applied*0.035+0.35));
-    const hit=predictBrokenChunks(sd,hx,hy,hz,radius,intensity);
+    const prior=this.brokenChunks.get(id)??null;
+    const hit=predictBrokenChunks(sd,hx,hy,hz,radius,intensity,prior);
     this.rememberBrokenChunks(id,hit.ids);
     // Include wall pose so clients that missed wall_placed can spawn at the real envelope (not blast ox).
     const pose={x:w.x,y:w.y,z:w.z,ry:w.ry,w:w.w,d:w.d,h:w.h,hp:w.hp};
+    const spell=SPELLS.get(kind);
+    const spellId=spell?.id??kind;
+    const element=spell?.element??(e??kind);
     const destruction={
       ox:hx,oy:hy,oz:hz,dx,dz,
       intensity,
       radius,
       impulse:Math.max(1.5,Math.min(14,applied*0.22)),
-      element:e??kind,
+      element,
+      spellId,
       brokenChunkIds:hit.ids,
       brokenCenters:hit.centers,
       ...pose,
@@ -939,9 +944,9 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       if(st.phase!=="playing")break;
       for(const sd of this.arena.structures){
         if(!this.structureAlive(sd.id) || surfaceDistance(sd,mark.x,mark.z)>mark.radius)continue;
-        this.damageStructure(sd.id,def.id==="meteorfall"?58:def.id==="astral_shift"?28:14,def.element,st.cataclysmOwner,mark.x,mark.y,mark.z,0,0);
+        this.damageStructure(sd.id,def.id==="meteorfall"?58:def.id==="astral_shift"?28:14,def.id,st.cataclysmOwner,mark.x,mark.y,mark.z,0,0);
       }
-      this.damageWallsInRadius(mark.x,mark.y,mark.z,mark.radius,def.id==="meteorfall"?58:20,def.element);
+      this.damageWallsInRadius(mark.x,mark.y,mark.z,mark.radius,def.id==="meteorfall"?58:20,def.id);
       st.marks.delete(id);
       if(st.phase!=="playing")break;
     }
@@ -967,16 +972,22 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     const intensity = Math.round(amount * 10) / 10;
     const radius = Math.max(0.35, Math.min(1.8, amount * 0.035 + 0.35));
     // ids match plan/grid Block_Damage_###; centers let authored damage_* ashlar (Block_DamageLower_*) map by nearest point.
-    const hit = predictBrokenChunks(sd, ox, oy, oz, radius, intensity);
+    const prior = this.brokenChunks.get(id) ?? null;
+    const hit = predictBrokenChunks(sd, ox, oy, oz, radius, intensity, prior);
     const brokenChunkIds = hit.ids;
     const brokenCenters = hit.centers;
     this.rememberBrokenChunks(id, brokenChunkIds);
+    // `cause` is usually the spell id; clients need real element for softener/router paths.
+    const spell = SPELLS.get(cause);
+    const spellId = spell?.id ?? cause;
+    const element = spell?.element ?? cause;
     const destruction = {
       ox, oy, oz, dx, dz,
       intensity,
       radius,
       impulse: Math.max(1.5, Math.min(14, amount * 0.22)),
-      element: cause,
+      element,
+      spellId,
       brokenChunkIds,
       brokenCenters,
     };

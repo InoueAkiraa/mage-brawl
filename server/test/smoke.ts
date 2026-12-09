@@ -66,8 +66,14 @@ const destructionHit = structPayloads.find(
   (p) => p && p.id === column.id && typeof p.intensity === "number" && Array.isArray(p.brokenChunkIds) && p.brokenChunkIds.length > 0,
 ) || structPayloads.find((p) => p && p.id === column.id && typeof p.intensity === "number");
 if (!destructionHit) fail("struct_hit/break for column must include destruction intensity");
-for (const key of ["ox", "oy", "oz", "dx", "dz", "intensity", "radius", "impulse", "element"]) {
+for (const key of ["ox", "oy", "oz", "dx", "dz", "intensity", "radius", "impulse", "element", "spellId"]) {
   if (destructionHit[key] === undefined || destructionHit[key] === null) fail(`destruction payload missing ${key}`);
+}
+if (destructionHit.element !== "rock") {
+  fail(`struct_hit element should be spell element 'rock', got ${destructionHit.element}`);
+}
+if (destructionHit.spellId !== "rock") {
+  fail(`struct_hit spellId should be 'rock', got ${destructionHit.spellId}`);
 }
 if (!Array.isArray(destructionHit.brokenChunkIds) || destructionHit.brokenChunkIds.length < 1) {
   fail("struct_hit must include brokenChunkIds for authoritative holes");
