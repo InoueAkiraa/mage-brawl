@@ -398,7 +398,9 @@ public sealed class DestructionLabSmoke {
         Assert.That(System.IO.File.Exists(suitePath),Is.True,"suite T should write destruction_lab_suite_t.json");
         string suiteJson=System.IO.File.ReadAllText(suitePath);
         Assert.That(suiteJson.Contains("destruction.lab_suite_t.v1"),Is.True);
-        Assert.That(suiteJson.Contains("physx"),Is.True);
+        // Gate rejects headless proxy artifacts — Lab suite must claim real PhysX.
+        Assert.That(suiteJson,Does.Contain("\"physx\": true"));
+        Assert.That(suiteJson,Does.Contain("\"proxy\": false"));
         Assert.That(suiteJson,Does.Contain("\"failed\": 0"));
         Assert.That(report,Does.Not.Contain(":FAIL"));
         var metricsPath=System.IO.Path.GetFullPath(

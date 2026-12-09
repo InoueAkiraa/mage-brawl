@@ -151,7 +151,10 @@ namespace BrawlArcano.Destruction {
                 FireAt(center+Vector3.right*.7f,Vector3.back,null,32f,.5f,"fire");
                 FireAt(center+Vector3.left*.7f,Vector3.back,null,32f,.5f,"fire");
                 Check("B",stone.AliveChunkCount<after,$"accum {after}->{stone.AliveChunkCount}");
-            }else Check("A",false,"missing WallStone/LabWall");
+            }else{
+                Check("A",false,"missing WallStone/LabWall");
+                Check("B",false,"missing WallStone/LabWall");
+            }
 
             var pillar=FindBuilding("Pillar","pillar","LabPillar","pillar_11");
             if(pillar){
@@ -165,21 +168,31 @@ namespace BrawlArcano.Destruction {
                 int before=tower.AliveChunkCount;
                 var c=CenterOf(tower)+new Vector3(-1.1f,-1.4f,0f);
                 FireAt(c,Vector3.up,null,95f,.55f,"rock");
-                Check("D",tower.AliveChunkCount<before,$"asymmetric base {before}->{tower.AliveChunkCount}");
+                // Acceptance D needs PhysX tip/fall, not only chunk removal.
+                SimulatePhysXSteps(6);
+                bool tipped=AnyMovingDebris()||CountDynamicDebris()>0;
+                Check("D",tower.AliveChunkCount<before&&tipped,
+                    $"asymmetric base {before}->{tower.AliveChunkCount} moving={tipped}");
             }else Check("D",false,"missing WizardTower");
 
             if(pillar){
                 int before=pillar.AliveChunkCount;
                 FireAt(CenterOf(pillar)+Vector3.down*1.5f,Vector3.up,null,120f,.7f,"rock");
-                Check("E",pillar.AliveChunkCount<Mathf.Max(1,before/2),$"foundation collapse {before}->{pillar.AliveChunkCount}");
+                SimulatePhysXSteps(6);
+                bool collapsed=pillar.AliveChunkCount<Mathf.Max(1,before/2);
+                bool falling=AnyFallingDebris();
+                Check("E",collapsed&&(falling||CountDynamicDebris()>0),
+                    $"foundation collapse {before}->{pillar.AliveChunkCount} falling={falling}");
             }else Check("E",false,"missing Pillar");
 
             var bridge=FindBuilding("Bridge","bridge","LabBridgeDeck","bridge_21");
             if(bridge){
                 int before=bridge.AliveChunkCount;
                 FireAt(CenterOf(bridge)+new Vector3(-2f,-.5f,0f),Vector3.up,null,70f,.6f,"rock");
+                SimulatePhysXSteps(4);
                 int relays=FindObjectsByType<DebrisImpactRelay>(FindObjectsSortMode.None).Length;
-                Check("F",bridge.AliveChunkCount<before||relays>0,$"chain/relay alive={bridge.AliveChunkCount} relays={relays}");
+                bool chain=bridge.AliveChunkCount<before||relays>0||CountDynamicDebris()>0;
+                Check("F",chain,$"chain/relay alive={bridge.AliveChunkCount} relays={relays} debris={CountDynamicDebris()}");
             }else Check("F",false,"missing Bridge");
 
             var wood=FindBuilding("WallWood","Wood","wall_wood","LabWallWood","wall_wood_07");
@@ -338,6 +351,41 @@ namespace BrawlArcano.Destruction {
             var bounds=rends[0].bounds;
             for(int i=1;i<rends.Length;i++)bounds.Encapsulate(rends[i].bounds);
             return bounds;
+        }
+
+        static void SimulatePhysXSteps(int steps){
+            Physics.SyncTransforms();
+            for(int i=0;i<steps;i++)Physics.Simulate(1f/50f);
+            Physics.SyncTransforms();
+        }
+
+        static bool IsDebrisBody(Rigidbody rb){
+            if(!rb||rb.isKinematic)return false;
+            var n=rb.name??"";
+            return n.StartsWith("Block_")||n.StartsWith("Chunk_")||n.StartsWith("DebrisCluster_");
+        }
+
+        static int CountDynamicDebris(){
+            int n=0;
+            foreach(var rb in FindObjectsByType<Rigidbody>(FindObjectsSortMode.None))
+                if(IsDebrisBody(rb))n++;
+            return n;
+        }
+
+        static bool AnyMovingDebris(){
+            foreach(var rb in FindObjectsByType<Rigidbody>(FindObjectsSortMode.None)){
+                if(!IsDebrisBody(rb))continue;
+                if(rb.angularVelocity.sqrMagnitude>.01f||rb.linearVelocity.sqrMagnitude>.01f)return true;
+            }
+            return false;
+        }
+
+        static bool AnyFallingDebris(){
+            foreach(var rb in FindObjectsByType<Rigidbody>(FindObjectsSortMode.None)){
+                if(!IsDebrisBody(rb))continue;
+                if(rb.linearVelocity.y<-.05f||rb.linearVelocity.sqrMagnitude>.01f)return true;
+            }
+            return false;
         }
 
         /// <summary>

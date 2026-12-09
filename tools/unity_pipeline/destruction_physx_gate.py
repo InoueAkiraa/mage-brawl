@@ -63,6 +63,17 @@ def load_json(path: Path) -> dict | None:
         return None
 
 
+def suite_physx_ok(suite: dict | None) -> bool:
+    """True only for Lab PhysX suite T — headless proxy (proxy:true) never qualifies."""
+    if not suite:
+        return False
+    if suite.get("schema") != "destruction.lab_suite_t.v1":
+        return False
+    if int(suite.get("failed") or 0) != 0:
+        return False
+    return suite.get("physx") is True and suite.get("proxy") is False
+
+
 def parse_nunit(xml_path: Path) -> dict:
     if not xml_path.is_file():
         return {"present": False, "passed": 0, "failed": 0, "total": 0, "cases": []}
@@ -143,7 +154,7 @@ def main() -> None:
     smoke_failed = sum(1 for c in smoke if c.get("result") not in ("Passed", "Skipped", ""))
     suite_failed = int((suite or {}).get("failed") or 0)
     metrics_ok = bool(metrics and "avgMs" in metrics and metrics.get("schema") == "destruction.test_m.physx.v1")
-    suite_ok = bool(suite and suite.get("schema") == "destruction.lab_suite_t.v1" and suite_failed == 0)
+    suite_ok = suite_physx_ok(suite)
     edit_ok = a.skip_editmode or (bool(edit.get("present")) and edit.get("failed", 1) == 0)
     play_ok = a.skip_playmode or (bool(play.get("present")) and play.get("failed", 1) == 0 and smoke_failed == 0)
     overall = edit_ok and play_ok and suite_ok and metrics_ok
