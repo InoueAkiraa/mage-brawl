@@ -14,6 +14,9 @@ const cases: Array<{ id: string; element: string }> = [
   { id: "rock_quake", element: "rock" },
   { id: "water_wave", element: "water" },
   { id: "thunder_storm", element: "thunder" },
+  { id: "wind_gust", element: "wind" },
+  { id: "ice_nova", element: "ice" },
+  { id: "gravity_repulse", element: "gravity" },
 ];
 
 for (const c of cases) {

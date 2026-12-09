@@ -37,7 +37,7 @@ namespace BrawlArcano.Destruction {
         }
 
         /// <summary>
-        /// Elemental softeners only (ice/fire/water/thunder). Used before authoritative net holes
+        /// Elemental softeners (ice/fire/water/thunder/chaos). Used before authoritative net holes
         /// so online magic still leaves residual weaken zones on surviving masonry.
         /// </summary>
         public static void ApplyElementPrep(DestructibleBuilding building,Vector3 hitPoint,float radius,string element){

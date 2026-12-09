@@ -17,8 +17,8 @@ namespace BrawlArcano.Destruction {
         [SerializeField] float cameraShakeAmp=.08f;
         [SerializeField] float cameraShakeTime=.12f;
         static readonly string[] Elements={"fire","wind","ice","thunder","gravity","rock","water","chaos","chaos_neutral"};
-        /// <summary>Optional spell ids cycled with Shift+E so Lab exercises quake/blade paths.</summary>
-        static readonly string[] SpellIds={"","rock_quake","wind_blade","gravity_tele","fire_meteor"};
+        /// <summary>Real spell ids from data/spells.json (Shift+E). Wind cut also fires when element=wind.</summary>
+        static readonly string[] SpellIds={"","rock_quake","wind_gust","gravity_repulse","fire_meteor","ice_nova","water_wave"};
         int elementIndex;
         int spellIndex;
         string spellId="";

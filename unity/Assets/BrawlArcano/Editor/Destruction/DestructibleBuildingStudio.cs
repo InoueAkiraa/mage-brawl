@@ -15,23 +15,80 @@ namespace BrawlArcano.EditorTools {
             }
         }
 
-        [MenuItem(Menu+"Generate Stone Wall (seed 42)")]
+        [MenuItem(Menu+"Generate/Stone Wall (seed 42)")]
         public static void GenerateStoneWall()=>RunFactory("stone_wall",42,"Assets/BrawlArcano/Art/Generated/Buildings/wall_stone_42");
 
-        [MenuItem(Menu+"Generate Wood Wall (seed 7)")]
+        [MenuItem(Menu+"Generate/Wood Wall (seed 7)")]
         public static void GenerateWoodWall()=>RunFactory("wood_wall",7,"Assets/BrawlArcano/Art/Generated/Buildings/wall_wood_07");
 
-        [MenuItem(Menu+"Generate Pillar (seed 11)")]
+        [MenuItem(Menu+"Generate/Pillar (seed 11)")]
         public static void GeneratePillar()=>RunFactory("pillar",11,"Assets/BrawlArcano/Art/Generated/Buildings/pillar_11");
 
-        [MenuItem(Menu+"Generate Beam (seed 17)")]
+        [MenuItem(Menu+"Generate/Wizard Tower (seed 99)")]
+        public static void GenerateWizardTower()=>RunFactory("wizard_tower",99,"Assets/BrawlArcano/Art/Generated/Buildings/wizard_tower_99",4f,8f,4);
+
+        [MenuItem(Menu+"Generate/Bridge (seed 21)")]
+        public static void GenerateBridge()=>RunFactory("bridge",21,"Assets/BrawlArcano/Art/Generated/Buildings/bridge_21",8f,2.2f,1);
+
+        [MenuItem(Menu+"Generate/Glass Panel (seed 3)")]
+        public static void GenerateGlass()=>RunFactory("glass_panel",3,"Assets/BrawlArcano/Art/Generated/Buildings/glass_03");
+
+        [MenuItem(Menu+"Generate/Medieval House (seed 55)")]
+        public static void GenerateHouse()=>RunFactory("medieval_house",55,"Assets/BrawlArcano/Art/Generated/Buildings/house_55",5f,3.2f,2);
+
+        [MenuItem(Menu+"Generate/Curtain Wall (seed 77)")]
+        public static void GenerateCurtain()=>RunFactory("curtain_wall",77,"Assets/BrawlArcano/Art/Generated/Buildings/curtain_77");
+
+        [MenuItem(Menu+"Generate/Ruins (seed 88)")]
+        public static void GenerateRuins()=>RunFactory("ruins",88,"Assets/BrawlArcano/Art/Generated/Buildings/ruins_88");
+
+        [MenuItem(Menu+"Generate/Gate (seed 33)")]
+        public static void GenerateGate()=>RunFactory("gate",33,"Assets/BrawlArcano/Art/Generated/Buildings/gate_33");
+
+        [MenuItem(Menu+"Generate/Stairs (seed 14)")]
+        public static void GenerateStairs()=>RunFactory("stairs",14,"Assets/BrawlArcano/Art/Generated/Buildings/stairs_14");
+
+        [MenuItem(Menu+"Generate/Door (seed 5)")]
+        public static void GenerateDoor()=>RunFactory("door",5,"Assets/BrawlArcano/Art/Generated/Buildings/door_05");
+
+        [MenuItem(Menu+"Generate/Window (seed 8)")]
+        public static void GenerateWindow()=>RunFactory("window",8,"Assets/BrawlArcano/Art/Generated/Buildings/window_08");
+
+        [MenuItem(Menu+"Generate/Foundation (seed 2)")]
+        public static void GenerateFoundation()=>RunFactory("foundation",2,"Assets/BrawlArcano/Art/Generated/Buildings/foundation_02");
+
+        [MenuItem(Menu+"Generate/Beam (seed 17)")]
         public static void GenerateBeam()=>RunFactory("beam",17,"Assets/BrawlArcano/Art/Generated/Buildings/beam_17");
 
-        [MenuItem(Menu+"Generate Roof (seed 19)")]
+        [MenuItem(Menu+"Generate/Roof (seed 19)")]
         public static void GenerateRoof()=>RunFactory("roof",19,"Assets/BrawlArcano/Art/Generated/Buildings/roof_19");
 
-        [MenuItem(Menu+"Generate Floor (seed 27)")]
+        [MenuItem(Menu+"Generate/Floor (seed 27)")]
         public static void GenerateFloor()=>RunFactory("floor",27,"Assets/BrawlArcano/Art/Generated/Buildings/floor_27");
+
+        [MenuItem(Menu+"Generate From Natural Language (default prompt)")]
+        public static void MenuGenerateFromNl(){
+            // Custom prompts: Building Studio window or RunFromNaturalLanguage(request,true) for agents.
+            const string request="torre de mago antiga, três andares, pedra irregular";
+            int code=RunFromNaturalLanguage(request,true);
+            EditorUtility.DisplayDialog("Asset Factory NL",
+                code==0?"OK — ver Console / Generated/Buildings.\n(Prompt custom: Building Studio ou RunFromNaturalLanguage.)":$"Falhou exit={code}",
+                "OK");
+        }
+
+        [MenuItem(Menu+"Bake Hierarchy L→L+1…")]
+        public static void MenuBakeHierarchy(){
+            var path=EditorUtility.OpenFilePanel("Factory manifest",Path.Combine(RepoRoot,"unity/Assets/BrawlArcano/Art/Generated/Buildings"),"json");
+            if(string.IsNullOrEmpty(path))return;
+            var root=RepoRoot.Replace('\\','/');
+            var full=path.Replace('\\','/');
+            string rel;
+            if(full.StartsWith(root+"/unity/"))rel=full.Substring((root+"/unity/").Length);
+            else if(full.StartsWith(root+"/"))rel=full.Substring(root.Length+1);
+            else rel=full;
+            int code=RunHierarchyBake(rel);
+            EditorUtility.DisplayDialog("Bake hierarchy",code==0?"OK":$"Falhou exit={code}","OK");
+        }
 
         [MenuItem(Menu+"Bind Selected To DestructibleBuilding")]
         public static void BindSelected(){

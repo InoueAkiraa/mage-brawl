@@ -413,6 +413,53 @@ public sealed class DestructionAcceptanceTests {
         Object.DestroyImmediate(root);
     }
 
+    [Test] public void DirectionalCutWithOpenFractureBackendStillDetaches(){
+        var root=new GameObject("wall_of");
+        var building=root.AddComponent<DestructibleBuilding>();
+        var chunks=new Transform[5];
+        for(int i=0;i<5;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_Damage_{i:000}";
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(i-2f,1f,0);
+            // Readable mesh so OpenFractureBackend.CanFracture can succeed when Unity marks it readable.
+            var mf=g.GetComponent<MeshFilter>();
+            if(mf&&mf.sharedMesh){
+                var copy=Object.Instantiate(mf.sharedMesh);
+                copy.name=$"readable_{i}";
+                copy.UploadMeshData(false);
+                mf.sharedMesh=copy;
+            }
+            chunks[i]=g.transform;
+        }
+        building.BindChunks(chunks);
+        building.SetFractureBackend(new OpenFractureBackend());
+        int before=building.AliveChunkCount;
+        Assert.That(building.ApplyDirectionalCut(new Vector3(-.5f,1f,0),Vector3.right,2f,.4f,35f,"wind"),Is.True);
+        Assert.That(building.AliveChunkCount,Is.LessThan(before));
+        Object.DestroyImmediate(root);
+    }
+
+    [Test] public void OpenFractureBackendRejectsNullAndAcceptsReadableMesh(){
+        var backend=new OpenFractureBackend();
+        Assert.That(backend.CanFracture(null),Is.False);
+        var mesh=new Mesh{
+            name="slice_probe",
+            vertices=new[]{Vector3.zero,Vector3.right,Vector3.up,new Vector3(1,1,0)},
+            triangles=new[]{0,2,1,1,2,3}
+        };
+        mesh.RecalculateBounds();
+        Assert.That(backend.CanFracture(mesh),Is.True);
+        var plane=new Plane(Vector3.right,.5f);
+        bool sliced=backend.TrySlice(mesh,plane,out var pos,out var neg);
+        Assert.That(sliced,Is.True);
+        Assert.That(pos,Is.Not.Null);
+        Assert.That(neg,Is.Not.Null);
+        Object.DestroyImmediate(mesh);
+        if(pos)Object.DestroyImmediate(pos);
+        if(neg)Object.DestroyImmediate(neg);
+    }
+
     [Test] public void HierarchyPrefersFinerLevels(){
         var g=new StructuralGraph();
         g.AddNode("mod",new Vector3(0,1,0),1f,5f,true,true,1);

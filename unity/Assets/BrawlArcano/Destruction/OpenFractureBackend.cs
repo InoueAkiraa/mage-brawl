@@ -22,10 +22,12 @@ namespace BrawlArcano.Destruction {
             if(!CanFracture(mesh))return false;
             try{
                 var data=new FragmentData(mesh);
+                // Point on the cut plane near the mesh (not world origin — avoids degenerate offsets).
+                Vector3 pointOnPlane=plane.ClosestPointOnPlane(mesh.bounds.center);
                 MeshSlicer.Slice(
                     data,
                     plane.normal,
-                    plane.ClosestPointOnPlane(Vector3.zero),
+                    pointOnPlane,
                     Vector2.one,
                     Vector2.zero,
                     out var top,

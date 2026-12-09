@@ -3,7 +3,7 @@
 Optional runtime mesh-slicing backend for magic cuts / secondary fracture.
 
 - Upstream: https://github.com/dgreenheck/OpenFracture
-- License: verify MIT (or current upstream license) before vendoring
+- License: **MIT** (see `unity/Packages/com.dgreenheck.openfracture/LICENSE.md`, pin 6d0ddff)
 - Integration point: `BrawlArcano.Destruction.OpenFractureBackend` → `IFractureBackend`
 - **Not required** for localized destruction (precomputed `Block_*` chunks + structural graph)
 

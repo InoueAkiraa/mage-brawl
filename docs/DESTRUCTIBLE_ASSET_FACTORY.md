@@ -56,7 +56,7 @@ blender --background --factory-startup --python tools/asset_factory/convert_exte
   - `DestructionImpact` — contrato magia → engine (`SpellCombat.DamageStructure` já encaminha)
   - `ExistingAssetAdapter` — liga `Block_*` existentes
   - `IFractureBackend` — OpenFracture opcional (null por padrão)
-- Editor: **Building Studio** (`Brawl Arcano/Destruction/Building Studio`), menus, `DestructiblePrefabBuilder`, `DestructionLabBuilder`, **Sync → Resources** (após gerar, espelha Factory/DamageKits para o Lab sem ProjectBuilder)
+- Editor: **Building Studio** (`Brawl Arcano/Destruction/Building Studio`) + menus `Generate/*` (17 tipos Lab), NL, Bake hierarchy, `DestructiblePrefabBuilder`, `DestructionLabBuilder`, **Sync → Resources** / **Run Coverage Report (headless)** / **Run Goal Audit**
 - Lab: `Brawl Arcano/Destruction/Create / Refresh Laboratory Scene`
 - Arte: `ArtStyleProfile` em `tools/asset_factory/art_style/citadel_profile.json`
 - Arquitetura: `docs/unity/DESTRUCTION_ARCHITECTURE.md`
@@ -71,7 +71,13 @@ blender --background --factory-startup --python tools/asset_factory/convert_exte
 
 ## Integrar magia
 
-`SpellCombat` e o Lab passam por `DestructionSpellRouter` (softeners elementais, wind cut, quake, telekinesis → `DestructionImpact.FromSpell` / `ApplyImpact` só no fallback). Online: servidor manda `element` + `spellId` + `brokenChunkIds`; `DestructionNetApplicator` aplica buracos autoritativos, senão o mesmo router. Não acoplar magias a fragmentos internos.
+`SpellCombat` e o Lab passam por `DestructionSpellRouter`:
+- Softeners: ice / fire / water / thunder / **chaos** (`ApplyElementPrep`)
+- Wind cut (+ OpenFracture opcional) quando `element=wind` ou `spellId` contém blade/slash
+- Quake: `rock_quake`; telekinesis: `element=gravity` ou spellId com `tele`
+- Fallback: `DestructionImpact.FromSpell` → `ApplyImpact`
+
+Online: servidor manda `element` + `spellId` + `brokenChunkIds`; `DestructionNetApplicator` aplica buracos autoritativos + softener, senão o mesmo router. Não acoplar magias a fragmentos internos.
 
 ## Assets existentes
 
@@ -135,7 +141,7 @@ No Editor: `DestructibleBuildingStudio.RunFactory` / `RunBatchPlanOnly` / `RunHi
 `HierarchyManifestBinder` prefere `*.hier.manifest.json`, spawna shards `Block_Frag_*` ausentes e desativa shells expandidos ao montar prefabs/lab.
 
 Cobertura de arenas (todas as estruturas elegíveis): menu  
-`Brawl Arcano/Destruction/Generate Structure Coverage Report`  
+`Brawl Arcano/Destruction/Generate Structure Coverage Report` (Editor inspector path) **ou** `Run Coverage Report (headless)` / Studio **Coverage** (mesmo `structure_coverage_report.py`). 
 → `docs/unity/destruction_structure_coverage.json`.
 
 ## Fragmentação (bake)
