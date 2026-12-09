@@ -94,6 +94,10 @@ namespace BrawlArcano.Destruction {
         }
 
         static void PlaceWall(string name,Vector3 pos,int cols,int rows,string material="stone"){
+            // Prefer KitLayout ashlar+bonds (same topology as arena DamageKits) for PhysX suite A/B/F/G.
+            string kitKind=material=="ice"?"icepillar":material=="wood"?"tree":material=="glass"?"crystal":"wall";
+            if(KitLayoutHarness.TrySpawn(kitKind,pos,out _,out var kitRoot,name,material))return;
+
             var root=new GameObject(name);
             root.transform.position=pos;
             var building=root.AddComponent<DestructibleBuilding>();
@@ -125,6 +129,7 @@ namespace BrawlArcano.Destruction {
         }
 
         static void PlacePillar(string name,Vector3 pos,int height){
+            if(KitLayoutHarness.TrySpawn("column",pos,out _,out _,name,"stone"))return;
             var root=new GameObject(name);
             root.transform.position=pos;
             var building=root.AddComponent<DestructibleBuilding>();
@@ -142,6 +147,7 @@ namespace BrawlArcano.Destruction {
         }
 
         static void PlaceTower(string name,Vector3 pos,int floors){
+            if(KitLayoutHarness.TrySpawn("tower",pos,out _,out _,name,"stone"))return;
             var root=new GameObject(name);
             root.transform.position=pos;
             var building=root.AddComponent<DestructibleBuilding>();

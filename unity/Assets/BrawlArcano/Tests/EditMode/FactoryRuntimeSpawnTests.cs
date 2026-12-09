@@ -100,6 +100,15 @@ public sealed class FactoryRuntimeSpawnTests {
         Assert.That(man.chunks.Exists(c=>c.anchored),Is.True);
     }
 
+    [Test] public void KitLayoutHarnessSpawnsColumnWithBonds(){
+        Assert.That(KitLayoutHarness.TrySpawn("column",Vector3.zero,out var building,out var root,"HarnessCol"),Is.True);
+        Assert.That(building.AliveChunkCount,Is.GreaterThanOrEqualTo(4));
+        Assert.That(building.Graph.Bonds.Count,Is.GreaterThanOrEqualTo(building.AliveChunkCount-1));
+        Assert.That(building.Graph.TryGet("Block_RuinBase_001",out var baseNode),Is.True);
+        Assert.That(baseNode.anchored,Is.True);
+        Object.DestroyImmediate(root);
+    }
+
     [Test] public void BootstrapBindsKitLayoutBondsWhenBlockNamesMatch(){
         var root=new GameObject("kit_column");
         var st=root.AddComponent<BrawlArcano.World.StructureView>();

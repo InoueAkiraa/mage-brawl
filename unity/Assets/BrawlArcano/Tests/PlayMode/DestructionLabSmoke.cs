@@ -10,6 +10,9 @@ using BrawlArcano.Destruction;
 /// </summary>
 public sealed class DestructionLabSmoke {
     static DestructibleBuilding GridWall(out GameObject root,int cols=5,int rows=3){
+        // Prefer KitLayout wall ashlar+bonds — same path as arena DamageKits / Lab harness.
+        if(KitLayoutHarness.TrySpawn("wall",Vector3.zero,out var kitBuilding,out root,"Wall","stone"))
+            return kitBuilding;
         root=new GameObject("Wall");
         var building=root.AddComponent<DestructibleBuilding>();
         building.MaterialProfile=DestructibleMaterialCatalog.Get("stone");
@@ -30,6 +33,8 @@ public sealed class DestructionLabSmoke {
     }
 
     static DestructibleBuilding Pillar(out GameObject root,int height=5){
+        if(KitLayoutHarness.TrySpawn("column",Vector3.zero,out var kitBuilding,out root,"Pillar","stone"))
+            return kitBuilding;
         root=new GameObject("Pillar");
         var building=root.AddComponent<DestructibleBuilding>();
         building.MaterialProfile=DestructibleMaterialCatalog.Get("stone");
@@ -45,8 +50,10 @@ public sealed class DestructionLabSmoke {
         return building;
     }
 
-    /// <summary>Tower with 2×2 base footprint for asymmetric tipping (Test D).</summary>
+    /// <summary>Tower ashlar (KitLayout) or 2×2 footprint fallback for asymmetric tipping (Test D).</summary>
     static DestructibleBuilding TowerFootprint(out GameObject root,int floors=4){
+        if(KitLayoutHarness.TrySpawn("tower",Vector3.zero,out var kitBuilding,out root,"Tower","stone"))
+            return kitBuilding;
         root=new GameObject("Tower");
         var building=root.AddComponent<DestructibleBuilding>();
         building.MaterialProfile=DestructibleMaterialCatalog.Get("stone");
@@ -70,11 +77,13 @@ public sealed class DestructionLabSmoke {
     [UnityTest] public IEnumerator TestA_LocalizedHoleRemovesOnlyNearbyChunks(){
         var building=GridWall(out var root);
         int before=building.AliveChunkCount;
-        var center=root.transform.GetChild(before/2).position;
+        var center=root.transform.GetChild(Mathf.Clamp(before/2,0,root.transform.childCount-1)).position;
         Assert.That(building.ApplyImpact(DestructionImpact.FromSpell(center,Vector3.back,center+Vector3.back,40f,.55f,"fire")),Is.True);
         yield return new WaitForFixedUpdate();
-        Assert.That(building.AliveChunkCount,Is.LessThan(before));
-        Assert.That(building.AliveChunkCount,Is.GreaterThan(before-8),"must not vaporize the whole wall");
+        int after=building.AliveChunkCount;
+        Assert.That(after,Is.LessThan(before));
+        // KitLayout walls are denser than the old 5×3 grid — keep Lab suite A ratio (hole, not vaporize).
+        Assert.That(after,Is.GreaterThan(before*.35f),"must not vaporize the whole wall");
         Object.Destroy(root);
         yield return null;
     }
@@ -110,7 +119,10 @@ public sealed class DestructionLabSmoke {
         CleanupLabHarness();
         var building=TowerFootprint(out var root,4);
         int before=building.AliveChunkCount;
-        var leftBase=root.transform.Find("Block_Damage_000");
+        // KitLayout tower uses Block_RuinBase_*; primitive fallback uses Block_Damage_000.
+        var leftBase=root.transform.Find("Block_RuinBase_001")
+            ??root.transform.Find("Block_Damage_000")
+            ??FindLowestChunk(root.transform);
         Assert.That(leftBase,Is.Not.Null);
         building.ApplyImpact(DestructionImpact.FromSpell(leftBase.position,Vector3.up,leftBase.position,90f,.55f,"rock"));
         yield return new WaitForFixedUpdate();
@@ -124,6 +136,16 @@ public sealed class DestructionLabSmoke {
         CleanupLabHarness();
         Object.Destroy(root);
         yield return null;
+    }
+
+    static Transform FindLowestChunk(Transform root){
+        Transform best=null;float y=float.PositiveInfinity;
+        for(int i=0;i<root.childCount;i++){
+            var c=root.GetChild(i);
+            if(!c.name.StartsWith("Block_"))continue;
+            if(c.position.y<y){y=c.position.y;best=c;}
+        }
+        return best;
     }
 
     [UnityTest] public IEnumerator TestE_FullFoundationLossCollapses(){
