@@ -257,6 +257,44 @@ public sealed class DestructionAcceptanceTests {
         Object.DestroyImmediate(debris);
     }
 
+    [Test] public void TestF_MasonryCascadeSplashMatchesServerFormula(){
+        // Mirror server planMasonryCascadeSplash numbers (chunkCount≥8 sprays near cover).
+        Assert.That(MasonryCascadeSplash.SplashRadius(8),Is.EqualTo(Mathf.Min(4.5f,2.2f+8*0.045f)).Within(1e-5f));
+        Assert.That(MasonryCascadeSplash.SplashEnergy(10,40f),Is.EqualTo(Mathf.Min(48f,12f+10*1.05f+40f*0.12f)).Within(1e-4f));
+        var thin=MasonryCascadeSplash.Plan(
+            "src",Vector3.zero,
+            new System.Collections.Generic.List<(string,Vector3,bool)>{("near",new Vector3(3.2f,0,0),false)},
+            3,Vector3.zero,40f);
+        Assert.That(thin.Count,Is.EqualTo(0),"below MinChunks must not splash");
+        var fat=MasonryCascadeSplash.Plan(
+            "src",Vector3.zero,
+            new System.Collections.Generic.List<(string,Vector3,bool)>{
+                ("near",new Vector3(3.2f,0,0),false),
+                ("far",new Vector3(20f,0,0),false),
+                ("fixed",new Vector3(2.5f,0,0),true)
+            },
+            12,Vector3.zero,40f);
+        Assert.That(fat.Count,Is.EqualTo(1),"only near non-fixed neighbor");
+        Assert.That(fat[0].id,Is.EqualTo("near"));
+        Assert.That(fat[0].damage,Is.GreaterThan(4f));
+
+        var house=new GameObject("LabHouse");
+        var building=house.AddComponent<DestructibleBuilding>();
+        for(int i=0;i<8;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_Damage_{i:000}";
+            g.transform.SetParent(house.transform,false);
+            g.transform.localPosition=new Vector3(i%4,i/4,0);
+        }
+        building.BindFromChildren("LabHouse",4);
+        building.SetIdentity("LabHouse",4);
+        int before=building.AliveChunkCount;
+        int applied=MasonryCascadeSplash.ApplyToBuildings(fat,id=>id=="near"||id=="LabHouse"?building:null);
+        Assert.That(applied,Is.GreaterThanOrEqualTo(1));
+        Assert.That(building.AliveChunkCount,Is.LessThan(before));
+        Object.DestroyImmediate(house);
+    }
+
     [Test] public void DestructionSyncDoesNotSpawnGhostFromOxOnlyEvent(){
         var host=new GameObject("net_bridge_host");
         var bridge=host.AddComponent<DestructionNetBridge>();

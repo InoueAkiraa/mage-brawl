@@ -29,7 +29,53 @@ PREFER_FACTORY_STEM: dict[str, str] = {
     "pillar": "pillar_11",
     "basalt": "pillar_11",
     "icepillar": "pillar_11",
+    "gate": "gate_33",
+    "stairs": "stairs_14",
+    "window": "window_08",
+    "door": "door_05",
+    "foundation": "foundation_02",
 }
+
+
+def chunk_budget_for(kind: str | None) -> int:
+    """Mirrors server chunkBudgetFor / StructureDestructionPolicy.BudgetForKind."""
+    raw = (kind or "").strip().lower()
+    key = plan_key_for(raw) or raw
+    budgets = {
+        "tower": 200,
+        "curtain": 180,
+        "house": 160,
+        "ruin": 120,
+        "bridge": 96,
+        "column": 80,
+        "pillar": 80,
+        "basalt": 80,
+        "icepillar": 80,
+        "wall": 80,
+        "arcade": 80,
+        "parapet": 96,
+        "tree": 100,
+        "bigtree": 100,
+        "statue": 80,
+        "crystal": 64,
+        "footprint": 48,
+        "astral_buttress": 96,
+        "glacier_buttress": 96,
+        "glacier_portal": 240,
+        "sanctuary_portal": 240,
+        "volcano_portal": 240,
+        "shrine": 96,
+        "reliquary": 96,
+        "sky_winch": 96,
+        "sanctuary_brazier": 96,
+        "boulder": 96,
+        "gate": 96,
+        "stairs": 64,
+        "window": 64,
+        "door": 32,
+        "foundation": 160,
+    }
+    return budgets.get(key, 96)
 
 
 def plan_key_for(kind: str | None) -> str | None:
@@ -228,8 +274,9 @@ def load_factory_manifest(stem: str) -> dict[str, Any] | None:
     return None
 
 
-def layout_from_factory(sd: dict[str, Any], max_chunks: int = 64) -> list[dict[str, Any]] | None:
+def layout_from_factory(sd: dict[str, Any], max_chunks: int | None = None) -> list[dict[str, Any]] | None:
     kind = (sd.get("kind") or "").strip().lower()
+    budget = max_chunks if max_chunks is not None else chunk_budget_for(kind)
     key = plan_key_for(kind)
     stem = PREFER_FACTORY_STEM.get(kind) or (PREFER_FACTORY_STEM.get(key) if key else None)
     if not stem:
@@ -237,14 +284,15 @@ def layout_from_factory(sd: dict[str, Any], max_chunks: int = 64) -> list[dict[s
     plan = load_factory_manifest(stem)
     if not plan:
         return None
-    return _layout_from_source(sd, plan, max_chunks=max_chunks, preserve_names=True)
+    return _layout_from_source(sd, plan, max_chunks=budget, preserve_names=True)
 
 
-def layout_from_damage_kit(sd: dict[str, Any], max_chunks: int = 64) -> list[dict[str, Any]] | None:
+def layout_from_damage_kit(sd: dict[str, Any], max_chunks: int | None = None) -> list[dict[str, Any]] | None:
     kind = (sd.get("kind") or "").strip().lower()
+    budget = max_chunks if max_chunks is not None else chunk_budget_for(kind)
     key = plan_key_for(kind)
     if kind in PREFER_FACTORY_STEM or (key and key in PREFER_FACTORY_STEM):
-        from_factory = layout_from_factory(sd, max_chunks)
+        from_factory = layout_from_factory(sd, budget)
         if from_factory and len(from_factory) >= 4:
             return from_factory
     kit = load_damage_kit(kind) if kind else None
@@ -252,25 +300,29 @@ def layout_from_damage_kit(sd: dict[str, Any], max_chunks: int = 64) -> list[dic
         kit = load_damage_kit(key)
     if not kit:
         return None
-    return _layout_from_source(sd, kit, max_chunks=max_chunks, preserve_names=True)
+    # PreferFactory kits keep unclipped structural ashlar (server preferFactoryKind).
+    prefer = kind in PREFER_FACTORY_STEM or (key is not None and key in PREFER_FACTORY_STEM)
+    return _layout_from_source(sd, kit, max_chunks=budget, preserve_names=True)
 
 
-def layout_from_kit(sd: dict[str, Any], max_chunks: int = 64) -> list[dict[str, Any]] | None:
+def layout_from_kit(sd: dict[str, Any], max_chunks: int | None = None) -> list[dict[str, Any]] | None:
     key = plan_key_for(sd.get("kind"))
     if not key:
         return None
+    budget = max_chunks if max_chunks is not None else chunk_budget_for(sd.get("kind"))
     kit = load_kit(key)
     if not kit:
         return None
-    return _layout_from_source(sd, kit, max_chunks=max_chunks, preserve_names=True)
+    return _layout_from_source(sd, kit, max_chunks=budget, preserve_names=True)
 
 
-def layout_from_plan(sd: dict[str, Any], max_chunks: int = 64) -> list[dict[str, Any]] | None:
+def layout_from_plan(sd: dict[str, Any], max_chunks: int | None = None) -> list[dict[str, Any]] | None:
     """Mirror server: PreferFactory → DamageKit → KitLayout → Plans."""
-    from_damage = layout_from_damage_kit(sd, max_chunks)
+    budget = max_chunks if max_chunks is not None else chunk_budget_for(sd.get("kind"))
+    from_damage = layout_from_damage_kit(sd, budget)
     if from_damage and len(from_damage) >= 4:
         return from_damage
-    from_kit = layout_from_kit(sd, max_chunks)
+    from_kit = layout_from_kit(sd, budget)
     if from_kit and len(from_kit) >= 4:
         return from_kit
     key = plan_key_for(sd.get("kind"))
@@ -279,4 +331,4 @@ def layout_from_plan(sd: dict[str, Any], max_chunks: int = 64) -> list[dict[str,
     plan = load_plan(key)
     if not plan:
         return None
-    return _layout_from_source(sd, plan, max_chunks=max_chunks, preserve_names=False)
+    return _layout_from_source(sd, plan, max_chunks=budget, preserve_names=False)

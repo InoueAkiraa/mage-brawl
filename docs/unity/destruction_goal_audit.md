@@ -1,6 +1,6 @@
 # Destruction Goal Audit (Headless Evidence)
 
-- Generated at (UTC): `2026-12-09T03:07:08.145822+00:00`
+- Generated at (UTC): `2026-12-09T03:39:01.108526+00:00`
 - Overall headless OK: **True**
 
 ## Tests
@@ -11,6 +11,7 @@
 - `✅` `python3 tools/asset_factory/tests/test_structure_coverage.py` (exit=0)
 - `✅` `python3 tools/asset_factory/tests/test_generators.py` (exit=0)
 - `✅` `python3 tools/asset_factory/tests/test_fracture.py` (exit=0)
+- `✅` `python3 tools/asset_factory/tests/test_factory_structural_parity.py` (exit=0)
 - `✅` `python3 tools/asset_factory/stress_destruction.py` (exit=0)
 - `✅` `python3 tools/asset_factory/structure_coverage_report.py` (exit=0)
 - `✅` `python3 tools/unity_pipeline/compile_references.py` (exit=0)
@@ -106,13 +107,13 @@
 - FBX metas: **17/17** (`✅`)
 
 ## Fidelity (eligible arena structures)
-- `authored_damage_blocks`: **111**
-- `factory_kit_layout_runtime`: **101**
+- `authored_damage_blocks`: **95**
+- `factory_kit_layout_runtime`: **64**
 - `factory_plan_runtime`: **0**
 - `factory_prefab_available`: **0**
 - `runtime_mesh_chunker_fallback`: **0**
-- `true_ashlar_eligible_ratio`: **1.0** (212/212)
-- `authored_ashlar_ratio`: **0.5235849056603774**
+- `true_ashlar_eligible_ratio`: **1.0** (220/220)
+- `authored_ashlar_ratio`: **0.4318181818181818**
 
 ## PhysX status
 - Completed on this VM: **False**

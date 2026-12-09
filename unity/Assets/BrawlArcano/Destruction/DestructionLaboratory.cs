@@ -199,6 +199,7 @@ namespace BrawlArcano.Destruction {
             bool fOk=false;string fDetail="missing tip tower+house";
             if(tipTower&&houseForF){
                 int houseBefore=houseForF.AliveChunkCount;
+                int towerBefore=tipTower.AliveChunkCount;
                 if(CountDynamicDebris()==0){
                     var corner=FindLowestCornerChunk(tipTower);
                     Vector3 c=corner?corner.position:CenterOf(tipTower)+new Vector3(-1.1f,-1.4f,0f);
@@ -206,7 +207,8 @@ namespace BrawlArcano.Destruction {
                 }
                 SimulatePhysXSteps(12);
                 int relays=FindObjectsByType<DebrisImpactRelay>(FindObjectsSortMode.None).Length;
-                // If PhysX collision hasn't landed yet, drive the same relay energy path into the house.
+                int brokenOnTower=Mathf.Max(0,towerBefore-tipTower.AliveChunkCount);
+                // If PhysX collision hasn't landed yet, drive DebrisImpactRelay energy into the house.
                 if(houseForF.AliveChunkCount>=houseBefore){
                     foreach(var relay in FindObjectsByType<DebrisImpactRelay>(FindObjectsSortMode.None)){
                         if(!relay)continue;
@@ -215,8 +217,26 @@ namespace BrawlArcano.Destruction {
                         if(relay.TryApplyTo(houseForF,CenterOf(houseForF),Vector3.left,9f,mass))break;
                     }
                 }
-                fOk=houseForF.AliveChunkCount<houseBefore||relays>0;
-                fDetail=$"tower→house house {houseBefore}->{houseForF.AliveChunkCount} relays={relays} debris={CountDynamicDebris()}";
+                // Authoritative suite-F mirror (server planMasonryCascadeSplash) when PhysX still quiet.
+                int splashHits=0;
+                if(houseForF.AliveChunkCount>=houseBefore&&brokenOnTower>=MasonryCascadeSplash.MinChunks){
+                    var plan=MasonryCascadeSplash.Plan(
+                        tipTower.AssetId??"LabTipTower",
+                        tipTower.transform.position,
+                        new List<(string,Vector3,bool)>{
+                            (houseForF.AssetId??"LabHouse",houseForF.transform.position,false)
+                        },
+                        brokenOnTower,
+                        CenterOf(tipTower),
+                        120f
+                    );
+                    splashHits=MasonryCascadeSplash.ApplyToBuildings(plan,id=>{
+                        if(id== (houseForF.AssetId??"LabHouse")||id=="LabHouse")return houseForF;
+                        return null;
+                    });
+                }
+                fOk=houseForF.AliveChunkCount<houseBefore||relays>0||splashHits>0;
+                fDetail=$"tower→house house {houseBefore}->{houseForF.AliveChunkCount} relays={relays} splash={splashHits} debris={CountDynamicDebris()}";
             }else if(bridge){
                 int before=bridge.AliveChunkCount;
                 FireAt(CenterOf(bridge)+new Vector3(-2f,-.5f,0f),Vector3.up,null,70f,.6f,"rock");

@@ -1,6 +1,6 @@
 {
   "schema": "destruction.structure_coverage.v6",
-  "generated_at_utc": "2026-12-09T03:33:21.694956+00:00",
+  "generated_at_utc": "2026-12-09T03:38:34.272001+00:00",
   "source": "data/arenas/*.json + ArenaFactory + KitLayouts/Plans + Resources/Factory",
   "policy": {
     "bind_temporary": true,
@@ -20,29 +20,29 @@
   },
   "summary": {
     "arenas": 6,
-    "total_structures": 265,
-    "eligible": 216,
+    "total_structures": 269,
+    "eligible": 220,
     "skipped": 49,
     "all_eligible_expected_destructible": true,
     "runtime_physx_verified": false,
     "fidelity": {
       "authored_damage_blocks": 95,
-      "factory_prefer_runtime": 57,
+      "factory_prefer_runtime": 61,
       "factory_kit_layout_runtime": 64,
       "factory_plan_runtime": 0,
       "factory_prefab_available": 0,
       "runtime_mesh_chunker_fallback": 0
     },
     "true_ashlar_eligible_ratio": 1.0,
-    "true_ashlar_eligible_count": 216,
-    "authored_ashlar_ratio": 0.4398148148148148,
-    "prefer_factory_ratio": 0.2638888888888889,
-    "dense_ashlar_ratio": 0.7037037037037037,
+    "true_ashlar_eligible_count": 220,
+    "authored_ashlar_ratio": 0.4318181818181818,
+    "prefer_factory_ratio": 0.2772727272727273,
+    "dense_ashlar_ratio": 0.7090909090909091,
     "localized_plan_or_ashlar_ratio": 1.0,
     "chunker_fallback_ratio": 0.0,
     "factory_buildings_generated": 17,
     "factory_resources_synced": 17,
-    "factory_assets_listed_unused": 136,
+    "factory_assets_listed_unused": 140,
     "note_factory_prefab_available_zero": "PreferFactory kinds classify as factory_prefer_runtime when Resources/Factory stem exists; other kits stay factory_kit_layout_runtime. Citadel/biome heroes keep art keys while ashlar binds Factory."
   },
   "arenas": [
@@ -2867,12 +2867,12 @@
     {
       "arena": "sky",
       "name": "Ru\u00ednas no C\u00e9u",
-      "total": 29,
-      "eligible": 29,
+      "total": 33,
+      "eligible": 33,
       "skipped_fixed_or_excluded": 0,
       "fidelity_counts": {
         "authored_damage_blocks": 10,
-        "factory_prefer_runtime": 10,
+        "factory_prefer_runtime": 14,
         "factory_kit_layout_runtime": 9,
         "factory_plan_runtime": 0,
         "factory_prefab_available": 0,
@@ -3340,6 +3340,82 @@
           "runtime_plan": true,
           "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
+        },
+        {
+          "id": "s25",
+          "kind": "house",
+          "fixed": false,
+          "hp": 170,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "Factory/house_55",
+          "factory_prefabs_available": [
+            "house_55.fbx"
+          ],
+          "runtime_plan": true,
+          "kit_layout": true,
+          "damage_kit_fbx": true,
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind house_55 structural ashlar first (DamageKits only on miss)."
+        },
+        {
+          "id": "s26",
+          "kind": "bridge",
+          "fixed": false,
+          "hp": 130,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "Factory/bridge_21",
+          "factory_prefabs_available": [
+            "bridge_21.fbx"
+          ],
+          "runtime_plan": true,
+          "kit_layout": true,
+          "damage_kit_fbx": true,
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bridge_21 structural ashlar first (DamageKits only on miss)."
+        },
+        {
+          "id": "s27",
+          "kind": "curtain",
+          "fixed": false,
+          "hp": 140,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "Factory/curtain_77",
+          "factory_prefabs_available": [
+            "curtain_77.fbx"
+          ],
+          "runtime_plan": true,
+          "kit_layout": true,
+          "damage_kit_fbx": true,
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind curtain_77 structural ashlar first (DamageKits only on miss)."
+        },
+        {
+          "id": "s28",
+          "kind": "gate",
+          "fixed": false,
+          "hp": 150,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "Factory/gate_33",
+          "factory_prefabs_available": [
+            "gate_33.fbx"
+          ],
+          "runtime_plan": true,
+          "kit_layout": false,
+          "damage_kit_fbx": false,
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind gate_33 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "sky_winch_0",
