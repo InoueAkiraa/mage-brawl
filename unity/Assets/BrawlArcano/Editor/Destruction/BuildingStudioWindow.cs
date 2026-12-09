@@ -112,6 +112,21 @@ namespace BrawlArcano.EditorTools {
             }){text="PhysX gate",style={flexGrow=1}});
             root.Add(validateRow);
 
+            var kitRow=new VisualElement{style={flexDirection=FlexDirection.Row,marginTop=6}};
+            kitRow.Add(new Button(()=>{
+                DestructionCoverageReportBuilder.Generate();
+                log.text="Structure bind audit → docs/unity/destruction_structure_bind_audit.json (Editor).";
+            }){text="Bind audit",style={flexGrow=1}});
+            kitRow.Add(new Button(()=>{
+                DestructibleBuildingStudio.MenuExportDamageKits();
+                log.text="Arena DamageKits export (Blender) + Resources sync.";
+            }){text="Export arena kits",style={flexGrow=1}});
+            kitRow.Add(new Button(()=>{
+                DestructibleBuildingStudio.MenuExportBiomeDamageKits();
+                log.text="Biome DamageKits export (Blender) + Resources sync.";
+            }){text="Export biome kits",style={flexGrow=1}});
+            root.Add(kitRow);
+
             var debug=new EnumField("Debug overlay",debugMode);
             debug.RegisterValueChangedCallback(e=>{
                 debugMode=(DestructionDebugDraw.Mode)e.newValue;

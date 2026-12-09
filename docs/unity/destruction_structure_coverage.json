@@ -1,6 +1,6 @@
 {
   "schema": "destruction.structure_coverage.v6",
-  "generated_at_utc": "2026-12-09T04:16:08.410289+00:00",
+  "generated_at_utc": "2026-12-09T04:22:36.892804+00:00",
   "source": "data/arenas/*.json + ArenaFactory + KitLayouts/Plans + Resources/Factory",
   "policy": {
     "bind_temporary": true,
@@ -43,6 +43,7 @@
     "factory_buildings_generated": 29,
     "factory_resources_synced": 29,
     "factory_assets_listed_unused": 259,
+    "note_factory_assets_listed_unused": "Metadata dual-path count only (hero art + Factory ashlar already bound). Do not treat this as unwired Factory FBX inventory.",
     "note_factory_prefab_available_zero": "PreferFactory kinds classify as factory_prefer_runtime when Resources/Factory stem exists; other kits stay factory_kit_layout_runtime. Citadel/biome heroes keep art keys while ashlar binds Factory."
   },
   "arenas": [

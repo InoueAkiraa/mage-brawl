@@ -23,6 +23,20 @@ CASES = (
     ("window_08", "window", 46),
     ("door_05", "door", 14),
     ("foundation_02", "foundation", 128),
+    # PreferFactory hero / biome stems (server layoutChunks ≡ Factory hier structural ids)
+    ("tree_201", "tree", 72),
+    ("bigtree_202", "bigtree", 92),
+    ("statue_303", "statue", 63),
+    ("obelisk_404", "obelisk", 62),
+    ("crystal_301", "crystal", 56),
+    ("glass_03", "glass", 46),
+    ("astral_buttress_501", "astral_buttress", 82),
+    ("glacier_buttress_502", "glacier_buttress", 82),
+    ("glacier_portal_511", "glacier_portal", 227),
+    ("volcano_portal_512", "volcano_portal", 227),
+    ("sanctuary_portal_513", "sanctuary_portal", 227),
+    ("sky_winch_521", "sky_winch", 69),
+    ("sanctuary_brazier_531", "sanctuary_brazier", 52),
 )
 
 

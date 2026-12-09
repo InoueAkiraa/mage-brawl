@@ -35,6 +35,8 @@ namespace BrawlArcano.Destruction {
         bool[] overloaded;
         readonly List<string> brokenIds=new List<string>(32);
         Collider adoptedEnvelope;
+        /// <summary>Depth-1 guard for offline MasonryCascadeSplash (mirrors server suite F).</summary>
+        static int offlineCascadeDepth;
 
         public string AssetId=>assetId;
         public int Seed=>seed;
@@ -576,6 +578,50 @@ namespace BrawlArcano.Destruction {
             log?.Record(evt.buildingInstanceId,evt.brokenChunkIds,evt);
             if(!string.IsNullOrEmpty(assetId)&&assetId!=evt.buildingInstanceId)
                 log?.Record(assetId,evt.brokenChunkIds,evt);
+            // Offline training / Lab: suite-F neighbor splash when PhysX relay is quiet.
+            // Online rooms use server planMasonryCascadeSplash — skip when a custom net sink is set.
+            TryOfflineMasonryCascadeSplash(impact,evt.brokenChunkIds.Length);
+        }
+
+        void TryOfflineMasonryCascadeSplash(in DestructionImpact impact,int chunkCount){
+            if(offlineCascadeDepth>0)return;
+            if(!ReferenceEquals(netSink,LocalDestructionNetSink.Instance))return;
+            if(chunkCount<MasonryCascadeSplash.MinChunks)return;
+            var kind=(impact.damageKind??"").Trim().ToLowerInvariant();
+            if(kind=="debris_cascade"||kind=="net")return;
+            var sourceId=string.IsNullOrEmpty(assetId)?name:assetId;
+            var sourceXZ=transform.position;
+            var neighbors=new System.Collections.Generic.List<(string id,Vector3 xz,bool fixedCover)>(8);
+            var all=FindObjectsByType<DestructibleBuilding>(FindObjectsSortMode.None);
+            for(int i=0;i<all.Length;i++){
+                var b=all[i];
+                if(!b||b==this)continue;
+                var st=b.GetComponent<BrawlArcano.World.StructureView>();
+                bool fixedCover=st&&st.spec!=null&&st.spec.@fixed;
+                string id=!string.IsNullOrEmpty(b.AssetId)?b.AssetId:b.name;
+                if(st&&st.spec!=null&&!string.IsNullOrEmpty(st.spec.id))id=st.spec.id;
+                neighbors.Add((id,b.transform.position,fixedCover));
+            }
+            if(neighbors.Count==0)return;
+            var plan=MasonryCascadeSplash.Plan(
+                sourceId,sourceXZ,neighbors,chunkCount,impact.point,impact.intensity);
+            if(plan==null||plan.Count==0)return;
+            offlineCascadeDepth++;
+            try{
+                MasonryCascadeSplash.ApplyToBuildings(plan,id=>{
+                    for(int i=0;i<all.Length;i++){
+                        var b=all[i];
+                        if(!b||b==this)continue;
+                        if(!string.IsNullOrEmpty(b.AssetId)&&b.AssetId==id)return b;
+                        if(b.name==id)return b;
+                        var st=b.GetComponent<BrawlArcano.World.StructureView>();
+                        if(st&&st.spec!=null&&st.spec.id==id)return b;
+                    }
+                    return null;
+                });
+            }finally{
+                offlineCascadeDepth--;
+            }
         }
 
         void WeakenBondsAt(int node,float amount){

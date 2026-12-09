@@ -648,7 +648,14 @@ def build_report() -> dict:
             "chunker_fallback_ratio": (fidelity["runtime_mesh_chunker_fallback"] / eligible) if eligible else 0.0,
             "factory_buildings_generated": len(factory_fbx),
             "factory_resources_synced": len(resources_synced),
+            # Count of eligible structures that *list* a Factory stem in metadata while already
+            # classified as authored_damage_blocks or factory_prefer_runtime — NOT 259 missing FBX
+            # to wire. factory_prefab_available fidelity class stays 0 by design when PreferFactory binds.
             "factory_assets_listed_unused": listed_unused,
+            "note_factory_assets_listed_unused": (
+                "Metadata dual-path count only (hero art + Factory ashlar already bound). "
+                "Do not treat this as unwired Factory FBX inventory."
+            ),
             "note_factory_prefab_available_zero": (
                 "PreferFactory kinds classify as factory_prefer_runtime when Resources/Factory stem exists; "
                 "other kits stay factory_kit_layout_runtime. Citadel/biome heroes keep art keys while ashlar binds Factory."

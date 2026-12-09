@@ -827,6 +827,104 @@ public sealed class DestructionAcceptanceTests {
         Object.DestroyImmediate(root);
     }
 
+    [Test] public void NetApplicatorSoftenerScalesSkipLocalElementPrep(){
+        // Server softenScales residual must not double ApplyElementPrep on survivors.
+        var root=new GameObject("s_soften");
+        var st=root.AddComponent<BrawlArcano.World.StructureView>();
+        st.spec=new BrawlArcano.Core.StructureSpec{id="s_soften",kind="column",h=4f,hp=100};
+        var building=root.AddComponent<DestructibleBuilding>();
+        building.MaterialProfile=DestructibleMaterialCatalog.Get("wood");
+        var chunks=new Transform[3];
+        for(int i=0;i<3;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_Damage_{i:000}";
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(0,i+.5f,0);
+            chunks[i]=g.transform;
+        }
+        building.BindChunks(chunks);
+        float before=building.Graph.Nodes[1].strength;
+        var payload=new System.Collections.Generic.Dictionary<string,object>{
+            {"id","s_soften"},{"ox",0f},{"oy",.5f},{"oz",0f},{"dx",0f},{"dz",1f},
+            {"intensity",40f},{"radius",.7f},{"impulse",6f},
+            {"element","fire"},{"spellId","fire_meteor"},
+            {"brokenChunkIds",new[]{"Block_Damage_000"}},
+            {"softenScales",new System.Collections.Generic.Dictionary<string,object>{
+                {"Block_Damage_001",0.55f},{"Block_Damage_002",0.7f}
+            }}
+        };
+        Assert.That(DestructionNetApplicator.TryApply("s_soften",payload),Is.True);
+        Assert.That(building.AliveChunkCount,Is.EqualTo(2));
+        Assert.That(root.GetComponent<MaterialWeakenZone>(),Is.Null,
+            "softenScales path must skip local ApplyElementPrep (no MaterialWeakenZone)");
+        Assert.That(building.Graph.Nodes[1].strength,Is.LessThan(before*.9f));
+        Object.DestroyImmediate(root);
+    }
+
+    [Test] public void NetApplicatorWindSpellWithoutBrokenIdsUsesRouterCut(){
+        var root=new GameObject("s_wind");
+        var st=root.AddComponent<BrawlArcano.World.StructureView>();
+        st.spec=new BrawlArcano.Core.StructureSpec{id="s_wind",kind="column",h=4f,hp=100};
+        var building=root.AddComponent<DestructibleBuilding>();
+        building.MaterialProfile=DestructibleMaterialCatalog.Get("wood");
+        var chunks=new Transform[5];
+        for(int i=0;i<5;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_Damage_{i:000}";
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(0,i+.5f,0);
+            chunks[i]=g.transform;
+        }
+        building.BindChunks(chunks);
+        int before=building.AliveChunkCount;
+        var payload=new System.Collections.Generic.Dictionary<string,object>{
+            {"id","s_wind"},{"ox",0f},{"oy",1.5f},{"oz",0f},{"dx",1f},{"dz",0f},
+            {"intensity",55f},{"radius",.6f},{"impulse",7f},
+            {"element","wind"},{"spellId","wind_blade"}
+        };
+        Assert.That(DestructionNetApplicator.TryApply("s_wind",payload),Is.True);
+        Assert.That(building.AliveChunkCount,Is.LessThan(before),"wind cut must remove chunks without brokenChunkIds");
+        Object.DestroyImmediate(root);
+    }
+
+    [Test] public void OfflinePublishNetCascadesSplashOntoNeighbor(){
+        // LocalDestructionNetSink path: ≥8 breaks plan MasonryCascadeSplash onto nearby cover.
+        var sourceRoot=new GameObject("src_tower");
+        var source=sourceRoot.AddComponent<DestructibleBuilding>();
+        source.SetIdentity("src_tower",1);
+        var srcChunks=new Transform[12];
+        for(int i=0;i<12;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_Damage_{i:000}";
+            g.transform.SetParent(sourceRoot.transform,false);
+            g.transform.localPosition=new Vector3((i%4)-1.5f,(i/4)*.9f,0);
+            srcChunks[i]=g.transform;
+        }
+        source.BindChunks(srcChunks);
+
+        var nearRoot=new GameObject("near_house");
+        nearRoot.transform.position=new Vector3(1.6f,0,0);
+        var near=nearRoot.AddComponent<DestructibleBuilding>();
+        near.SetIdentity("near_house",2);
+        var nearChunks=new Transform[6];
+        for(int i=0;i<6;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_Damage_{i:000}";
+            g.transform.SetParent(nearRoot.transform,false);
+            g.transform.localPosition=new Vector3((i%3)-1f,(i/3)*.9f,0);
+            nearChunks[i]=g.transform;
+        }
+        near.BindChunks(nearChunks);
+        int nearBefore=near.AliveChunkCount;
+
+        var center=srcChunks[5].position;
+        Assert.That(source.ApplyImpact(DestructionImpact.FromSpell(center,Vector3.back,center+Vector3.back,120f,2.2f,"rock")),Is.True);
+        Assert.That(source.AliveChunkCount,Is.LessThanOrEqualTo(12-MasonryCascadeSplash.MinChunks));
+        Assert.That(near.AliveChunkCount,Is.LessThan(nearBefore),"offline suite F splash must hit neighbor");
+        Object.DestroyImmediate(sourceRoot);
+        Object.DestroyImmediate(nearRoot);
+    }
+
     [Test] public void NetApplicatorUsesBrokenCentersWhenIdsMismatch(){
         var root=new GameObject("s_kit");
         var st=root.AddComponent<BrawlArcano.World.StructureView>();

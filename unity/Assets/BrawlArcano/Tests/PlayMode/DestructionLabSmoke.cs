@@ -89,6 +89,24 @@ public sealed class DestructionLabSmoke {
         yield return null;
     }
 
+    [UnityTest] public IEnumerator TestA_LabShotRouterOpensLocalizedHole(){
+        // Same SpellCombat / Lab path (DestructionSpellRouter.ApplyLabShot), not raw FromSpell.
+        var building=GridWall(out var root);
+        building.MaterialProfile=DestructibleMaterialCatalog.Get("stone");
+        int before=building.AliveChunkCount;
+        var center=root.transform.GetChild(Mathf.Clamp(before/2,0,root.transform.childCount-1)).position;
+        Assert.That(
+            DestructionSpellRouter.ApplyLabShot(building,center,Vector3.back,48f,.6f,"fire","fire_meteor"),
+            Is.True);
+        yield return new WaitForFixedUpdate();
+        int after=building.AliveChunkCount;
+        Assert.That(after,Is.LessThan(before));
+        Assert.That(after,Is.GreaterThan(before*.35f),"router must open a hole, not vaporize the wall");
+        Assert.That(root.GetComponent<MaterialWeakenZone>(),Is.Not.Null,"fire softener from router prep");
+        Object.Destroy(root);
+        yield return null;
+    }
+
     [UnityTest] public IEnumerator TestB_SuccessiveHitsAccumulate(){
         var building=GridWall(out var root,6,3);
         var a=root.transform.GetChild(4).position;

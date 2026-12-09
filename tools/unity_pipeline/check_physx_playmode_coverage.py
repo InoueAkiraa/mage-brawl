@@ -23,6 +23,8 @@ REQUIRED = (
     "TestF_TowerDebrisDamagesNeighborHouse",
     "TestG_GlassBreaksMoreThanStone",
     "TestH_DoorClearanceHoleIsPlayable",
+    "TestH_ImpactHoleOpensThroughChunkColliders",
+    "TestA_LabShotRouterOpensLocalizedHole",
     "TestI_ProceduralBlocksUseStableDamageIds",
     "TestJ_IdenticalLayoutsReproduceChunkCounts",
     "TestK_ClusterSecondaryFractureComponentAttaches",

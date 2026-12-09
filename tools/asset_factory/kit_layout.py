@@ -1156,6 +1156,7 @@ PREFER_FACTORY_KINDS = frozenset(
         "curtain",
         "bridge",
         "column",
+        "pillar",  # alias of column → pillar_11 (parity with server/C#)
         "basalt",
         "icepillar",
         "gate",
