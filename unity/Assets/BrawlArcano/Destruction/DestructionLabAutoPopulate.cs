@@ -63,6 +63,14 @@ namespace BrawlArcano.Destruction {
                 if(!GameObject.Find("LabIceWall"))PlaceWall("LabIceWall",new Vector3(14,0,-4f),5,3,"ice");
             }
 
+            // Magic×material probes for Lab suite G (fire-on-wood tree, thunder-on-crystal) + statue ashlar.
+            if(!GameObject.Find("LabTree")&&!GameObject.Find("Tree"))
+                KitLayoutHarness.TrySpawn("tree",new Vector3(-14f,0,6f),out _,out _,"LabTree","wood");
+            if(!GameObject.Find("LabCrystal")&&!GameObject.Find("Crystal"))
+                KitLayoutHarness.TrySpawn("crystal",new Vector3(12f,0,6f),out _,out _,"LabCrystal","crystal");
+            if(!GameObject.Find("LabStatue")&&!GameObject.Find("Statue"))
+                KitLayoutHarness.TrySpawn("statue",new Vector3(2f,0,12f),out _,out _,"LabStatue","stone");
+
             if(!Camera.main){
                 var camGo=new GameObject("LabCamera");
                 var cam=camGo.AddComponent<Camera>();

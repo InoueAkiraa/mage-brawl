@@ -18,6 +18,7 @@ import {
   layoutChunksWithSize,
   isSoftenElement,
   softenAmountForElement,
+  applySoftenBondCuts,
 } from "./destructionChunks.js";
 
 const TICK_MS = 1000 / 30;
@@ -103,6 +104,10 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
   private brokenChunks = new Map<string, Set<string>>();
   /** Residual strength scales from elemental softeners (structure id → chunk → 0..1). */
   private chunkSoften = new Map<string, Map<string, number>>();
+  /** Softener mortar health (structure id → bondEdgeKey → remaining). */
+  private chunkSoftenBondHealth = new Map<string, Map<string, number>>();
+  /** Softener-severed contact bonds (structure id → bondEdgeKey set). */
+  private chunkSoftenSevered = new Map<string, Set<string>>();
   private traps: TrapRun[] = [];
   /** Opaque late-join ferry: recent structure destruction impacts (no StructureState schema change). */
   private destructionEvents: Array<Record<string, unknown>> = [];
@@ -792,7 +797,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     for(const [wid,w] of this.state.walls)if(w.owner===id){
       this.state.walls.delete(wid);
       this.brokenChunks.delete(wid);
-      this.chunkSoften.delete(wid);
+      this.clearSoften(wid);
     }
     const wid=`w${this.nextId++}`;
     const w=new IceWall();w.owner=id;w.x=x;w.y=floor.y;w.z=z;w.ry=ry;w.w=spec.width;w.d=spec.depth;w.h=spec.height;w.hp=spec.hp;w.maxHp=spec.hp;w.ttl=spec.time;
@@ -823,7 +828,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     const spellId=spell?.id??kind;
     const element=spell?.element??(e??kind);
     const prior=this.brokenChunks.get(id)??null;
-    const hit=predictBrokenChunks(sd,hx,hy,hz,radius,intensity,prior,element,this.chunkSoften.get(id)??null);
+    const hit=predictBrokenChunks(sd,hx,hy,hz,radius,intensity,prior,element,this.chunkSoften.get(id)??null,this.chunkSoftenSevered.get(id)??null);
     this.rememberBrokenChunks(id,hit.ids);
     this.applySoftenResidual(sd,hx,hy,hz,radius,element);
     // Include wall pose so clients that missed wall_placed can spawn at the real envelope (not blast ox).
@@ -843,7 +848,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     if(w.hp<=0){
       this.state.walls.delete(id);
       this.brokenChunks.delete(id);
-      this.chunkSoften.delete(id);
+      this.clearSoften(id);
       this.broadcast("wall_break",{id,...pose,...destruction});
       // Clients that already bound DestructibleBuilding on the temporary wall apply ashlar holes then despawn.
       this.broadcast("struct_break",{id,kind:e??kind,...pose,...destruction});
@@ -868,7 +873,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
         });
         this.state.walls.delete(id);
         this.brokenChunks.delete(id);
-        this.chunkSoften.delete(id);
+        this.clearSoften(id);
       }
     }
   }
@@ -987,7 +992,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     // ids match plan/grid Block_Damage_###; centers let authored damage_* ashlar (Block_DamageLower_*) map by nearest point.
     // Pass element so fire-on-wood / thunder-on-glass match client ElementScale.
     const prior = this.brokenChunks.get(id) ?? null;
-    const hit = predictBrokenChunks(sd, ox, oy, oz, radius, intensity, prior, element, this.chunkSoften.get(id) ?? null);
+    const hit = predictBrokenChunks(sd, ox, oy, oz, radius, intensity, prior, element, this.chunkSoften.get(id) ?? null, this.chunkSoftenSevered.get(id) ?? null);
     const brokenChunkIds = hit.ids;
     const brokenCenters = hit.centers;
     this.rememberBrokenChunks(id, brokenChunkIds);
@@ -1025,6 +1030,12 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     if (soft) for (const name of ids) soft.delete(name);
   }
 
+  private clearSoften(id: string) {
+    this.chunkSoften.delete(id);
+    this.chunkSoftenBondHealth.delete(id);
+    this.chunkSoftenSevered.delete(id);
+  }
+
   /** Leave residual mortar weaken for the next hit (parity with client MaterialWeakenZone). */
   private applySoftenResidual(
     sd: StructureDef,
@@ -1052,6 +1063,18 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       const prev = map.get(c.name) ?? 1;
       map.set(c.name, Math.max(0.08, prev * (1 - amount)));
     }
+    // Softener mortar cuts (MaterialWeakenZone DamageBond) — cascade uses severed edges.
+    let health = this.chunkSoftenBondHealth.get(sd.id);
+    if (!health) {
+      health = new Map();
+      this.chunkSoftenBondHealth.set(sd.id, health);
+    }
+    let severed = this.chunkSoftenSevered.get(sd.id);
+    if (!severed) {
+      severed = new Set();
+      this.chunkSoftenSevered.set(sd.id, severed);
+    }
+    applySoftenBondCuts(sd, ox, oy, oz, radius, element, health, severed);
   }
 
   private brokenFor(sd: StructureDef): ReadonlySet<string> | null {
@@ -1124,7 +1147,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       st.hp = st.maxHp;
       this.brokenAt.delete(id);
       this.brokenChunks.delete(id);
-      this.chunkSoften.delete(id);
+      this.clearSoften(id);
     });
   }
 

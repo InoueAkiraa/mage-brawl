@@ -686,6 +686,71 @@ export function softenAmountForElement(element: string | undefined | null): numb
   return 0;
 }
 
+/** Bond damage fraction — mirrors MaterialWeakenZone bondMul × amount. */
+export function softenBondDamageForElement(element: string | undefined | null, amount: number): number {
+  const e = (element || "").trim().toLowerCase();
+  const bondMul = e === "water" ? 0.62 : e === "thunder" ? 0.72 : e === "wind" ? 0.35 : 0.42;
+  return Math.max(0.05, Math.min(0.85, amount * bondMul));
+}
+
+export function bondEdgeKey(a: string, b: string): string {
+  return a < b ? `${a}|${b}` : `${b}|${a}`;
+}
+
+/** Drop severed edges from authored adjacency (client DamageBond → support path cut). */
+export function filterBondAdjacency(
+  adj: Map<string, string[]> | null,
+  severed: ReadonlySet<string> | null | undefined,
+): Map<string, string[]> | null {
+  if (!adj || !severed || severed.size === 0) return adj;
+  const out = new Map<string, string[]>();
+  for (const [a, list] of adj) {
+    const kept = list.filter((b) => !severed.has(bondEdgeKey(a, b)));
+    if (kept.length) out.set(a, kept);
+  }
+  return out.size > 0 ? out : null;
+}
+
+/**
+ * Softener mortar cut — parity with MaterialWeakenZone DamageBond.
+ * Mutates bondHealth (edge → remaining 0..1) and severed (edge keys).
+ */
+export function applySoftenBondCuts(
+  sd: StructureDef,
+  ox: number,
+  oy: number,
+  oz: number,
+  radius: number,
+  element: string | undefined | null,
+  bondHealth: Map<string, number>,
+  severed: Set<string>,
+): void {
+  if (!isSoftenElement(element)) return;
+  const amount = softenAmountForElement(element);
+  if (amount <= 0) return;
+  const bondDmg = softenBondDamageForElement(element, amount);
+  const cells = layoutChunksWithSize(sd);
+  const adj = bondAdjacencyFor(sd, 64, cells);
+  if (!adj || adj.size === 0) return;
+  const r2 = (Math.max(0.35, radius) * 1.35) ** 2;
+  const inRadius = new Set<string>();
+  for (const c of cells) {
+    const d2 = (c.x - ox) ** 2 + (c.y - oy) ** 2 + (c.z - oz) ** 2;
+    if (d2 <= r2) inRadius.add(c.name);
+  }
+  for (const a of inRadius) {
+    for (const b of adj.get(a) || []) {
+      if (!inRadius.has(b) || a >= b) continue; // undirected once
+      const key = bondEdgeKey(a, b);
+      if (severed.has(key)) continue;
+      const prev = bondHealth.get(key) ?? 1;
+      const next = Math.max(0, prev - bondDmg);
+      bondHealth.set(key, next);
+      if (next < 0.15) severed.add(key);
+    }
+  }
+}
+
 export function predictBrokenChunks(
   sd: StructureDef,
   ox: number,
@@ -697,6 +762,8 @@ export function predictBrokenChunks(
   element: string | null = null,
   /** Residual strength scales from prior elemental softeners (name → 0..1 multiplier). */
   strengthScale: ReadonlyMap<string, number> | null = null,
+  /** Softener-severed contact bonds (edge keys from bondEdgeKey). */
+  severedBonds: ReadonlySet<string> | null = null,
 ): BrokenChunkHit {
   const cells = layoutChunksWithSize(sd);
   const r = Math.max(0.25, radius);
@@ -736,7 +803,7 @@ export function predictBrokenChunks(
   }
   const allBroken = new Set<string>(priorBroken ?? []);
   for (const n of hitNames) allBroken.add(n);
-  const adj = bondAdjacencyFor(sd, 64, cells);
+  const adj = filterBondAdjacency(bondAdjacencyFor(sd, 64, cells), severedBonds);
   for (const c of unsupportedAfterBreaks(cells, allBroken, adj)) {
     if (hitNames.has(c.name)) continue;
     hits.push(c);

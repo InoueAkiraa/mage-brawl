@@ -9,6 +9,8 @@ import {
   planKeyFor,
   elementIntensityScale,
   isSoftenElement,
+  softenBondDamageForElement,
+  applySoftenBondCuts,
 } from "../src/destructionChunks.js";
 import type { StructureDef } from "../src/data.js";
 import { sweepStructure } from "../src/structures.js";
@@ -295,6 +297,32 @@ const unsoft = predictBrokenChunks(column, column.x, column.h * 0.5, column.z, 0
 const soft = predictBrokenChunks(column, column.x, column.h * 0.5, column.z, 0.55, 8, null, "rock", softScale);
 if (soft.ids.length < unsoft.ids.length) {
   fail(`softened column should break ≥ raw (${soft.ids.length} < ${unsoft.ids.length})`);
+}
+
+// Softener mortar cuts (MaterialWeakenZone DamageBond parity) — thunder severs contacts → more cascade.
+if (softenBondDamageForElement("thunder", 0.42) < 0.25) fail("thunder bond damage too weak");
+if (!isSoftenElement("chaos")) fail("chaos should soften");
+const wallSoft: StructureDef = {
+  id: "s_wall_soft",
+  kind: "wall",
+  shape: "box",
+  x: 0,
+  z: 0,
+  h: 3,
+  w: 4,
+  d: 0.6,
+  hp: 100,
+};
+const bondHealth = new Map<string, number>();
+const severed = new Set<string>();
+for (let i = 0; i < 4; i++) {
+  applySoftenBondCuts(wallSoft, 0, 1.2, 0, 2.5, "thunder", bondHealth, severed);
+}
+if (severed.size < 1) fail("repeated thunder softener should sever mortar bonds");
+const rawHit = predictBrokenChunks(wallSoft, 0, 1.5, 0, 0.7, 18, null, "rock");
+const cutHit = predictBrokenChunks(wallSoft, 0, 1.5, 0, 0.7, 18, null, "rock", null, severed);
+if (cutHit.ids.length < rawHit.ids.length) {
+  fail(`severed bonds should cascade ≥ raw (${cutHit.ids.length} < ${rawHit.ids.length})`);
 }
 
 console.log(
