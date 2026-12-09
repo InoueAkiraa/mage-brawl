@@ -1,17 +1,18 @@
 {
   "schema": "destruction.manifest.v1",
   "schema_version": 1,
-  "generator": "beam+hierarchy",
-  "generator_version": 1,
+  "generator": "beam",
+  "generator_version": 2,
   "art_style": "citadel",
   "params": {
     "seed": 17,
     "length": 4.0,
     "width": 0.22,
     "height": 0.28,
-    "segments": 6
+    "segments": 12,
+    "twins": 2
   },
-  "input_hash": "2daba801894f1014",
+  "input_hash": "826938d544cf13e2",
   "chunks": [
     {
       "id": "beam_000",
@@ -20,19 +21,21 @@
       "material": "Wood",
       "structural": true,
       "anchored": true,
-      "strength": 0.85,
+      "level": 2,
+      "strength": 0.9,
       "density": 700,
-      "bevel": 0.02,
+      "bevel": 0.018,
       "size": [
-        0.6399999999999999,
-        0.28,
-        0.220058037521641
+        0.31999999999999995,
+        0.28003077747359756,
+        0.22004836460136748
       ],
       "center": [
-        -1.6666666666666667,
+        -1.8333333333333333,
         0.14,
-        0.0
-      ]
+        -0.1265
+      ],
+      "fiber": "horizontal"
     },
     {
       "id": "beam_001",
@@ -41,19 +44,21 @@
       "material": "Wood",
       "structural": true,
       "anchored": false,
-      "strength": 0.7,
+      "level": 2,
+      "strength": 0.72,
       "density": 700,
-      "bevel": 0.02,
+      "bevel": 0.018,
       "size": [
-        0.6399999999999999,
-        0.28,
-        0.22080966365159332
+        0.31999999999999995,
+        0.2804293670879662,
+        0.22067471970966113
       ],
       "center": [
-        -1.0,
+        -1.5,
         0.14,
-        0.0
-      ]
+        -0.1265
+      ],
+      "fiber": "horizontal"
     },
     {
       "id": "beam_002",
@@ -62,19 +67,21 @@
       "material": "Wood",
       "structural": true,
       "anchored": false,
-      "strength": 0.7,
+      "level": 2,
+      "strength": 0.72,
       "density": 700,
-      "bevel": 0.02,
+      "bevel": 0.018,
       "size": [
-        0.6399999999999999,
-        0.28,
-        0.22121570620421505
+        0.31999999999999995,
+        0.28064469268405345,
+        0.22101308850351253
       ],
       "center": [
-        -0.3333333333333335,
+        -1.1666666666666667,
         0.14,
-        0.0
-      ]
+        -0.1265
+      ],
+      "fiber": "horizontal"
     },
     {
       "id": "beam_003",
@@ -83,19 +90,21 @@
       "material": "Wood",
       "structural": true,
       "anchored": false,
-      "strength": 0.7,
+      "level": 2,
+      "strength": 0.72,
       "density": 700,
-      "bevel": 0.02,
+      "bevel": 0.018,
       "size": [
-        0.6399999999999999,
-        0.28,
-        0.2194446109972982
+        0.31999999999999995,
+        0.27970547552887026,
+        0.21953717583108184
       ],
       "center": [
-        0.33333333333333304,
+        -0.8333333333333335,
         0.14,
-        0.0
-      ]
+        -0.1265
+      ],
+      "fiber": "horizontal"
     },
     {
       "id": "beam_004",
@@ -104,72 +113,878 @@
       "material": "Wood",
       "structural": true,
       "anchored": false,
-      "strength": 0.7,
+      "level": 2,
+      "strength": 0.72,
       "density": 700,
-      "bevel": 0.02,
+      "bevel": 0.018,
       "size": [
-        0.6399999999999999,
-        0.28,
-        0.22070252363578663
+        0.31999999999999995,
+        0.28037255041291714,
+        0.2205854363631555
       ],
       "center": [
-        1.0,
+        -0.5,
         0.14,
-        0.0
-      ]
+        -0.1265
+      ],
+      "fiber": "horizontal"
     },
     {
       "id": "beam_005",
       "name": "Block_Damage_005",
+      "role": "beam_secondary",
+      "material": "Wood",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.72,
+      "density": 700,
+      "bevel": 0.018,
+      "size": [
+        0.31999999999999995,
+        0.2802859078135808,
+        0.2204492837070555
+      ],
+      "center": [
+        -0.16666666666666674,
+        0.14,
+        -0.1265
+      ],
+      "fiber": "horizontal"
+    },
+    {
+      "id": "beam_006",
+      "name": "Block_Damage_006",
+      "role": "beam_secondary",
+      "material": "Wood",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.72,
+      "density": 700,
+      "bevel": 0.018,
+      "size": [
+        0.31999999999999995,
+        0.2802259362801134,
+        0.22035504272589246
+      ],
+      "center": [
+        0.16666666666666652,
+        0.14,
+        -0.1265
+      ],
+      "fiber": "horizontal"
+    },
+    {
+      "id": "beam_007",
+      "name": "Block_Damage_007",
+      "role": "beam_secondary",
+      "material": "Wood",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.72,
+      "density": 700,
+      "bevel": 0.018,
+      "size": [
+        0.31999999999999995,
+        0.27945422686848415,
+        0.21914235650761787
+      ],
+      "center": [
+        0.5,
+        0.14,
+        -0.1265
+      ],
+      "fiber": "horizontal"
+    },
+    {
+      "id": "beam_008",
+      "name": "Block_Damage_008",
+      "role": "beam_secondary",
+      "material": "Wood",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.72,
+      "density": 700,
+      "bevel": 0.018,
+      "size": [
+        0.31999999999999995,
+        0.27933771149030673,
+        0.21895926091333917
+      ],
+      "center": [
+        0.833333333333333,
+        0.14,
+        -0.1265
+      ],
+      "fiber": "horizontal"
+    },
+    {
+      "id": "beam_009",
+      "name": "Block_Damage_009",
+      "role": "beam_secondary",
+      "material": "Wood",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.72,
+      "density": 700,
+      "bevel": 0.018,
+      "size": [
+        0.31999999999999995,
+        0.27983783954636204,
+        0.21974517642999744
+      ],
+      "center": [
+        1.1666666666666665,
+        0.14,
+        -0.1265
+      ],
+      "fiber": "horizontal"
+    },
+    {
+      "id": "beam_010",
+      "name": "Block_Damage_010",
+      "role": "beam_secondary",
+      "material": "Wood",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.72,
+      "density": 700,
+      "bevel": 0.018,
+      "size": [
+        0.31999999999999995,
+        0.28034495327463294,
+        0.22054206943156604
+      ],
+      "center": [
+        1.5,
+        0.14,
+        -0.1265
+      ],
+      "fiber": "horizontal"
+    },
+    {
+      "id": "beam_011",
+      "name": "Block_Damage_011",
       "role": "beam_primary",
       "material": "Wood",
       "structural": true,
       "anchored": false,
-      "strength": 0.85,
+      "level": 2,
+      "strength": 0.9,
       "density": 700,
-      "bevel": 0.02,
+      "bevel": 0.018,
       "size": [
-        0.6399999999999999,
-        0.28,
-        0.22053914044846662
+        0.31999999999999995,
+        0.2796533372745186,
+        0.21945524428852908
       ],
       "center": [
-        1.6666666666666665,
+        1.833333333333333,
         0.14,
+        -0.1265
+      ],
+      "fiber": "horizontal"
+    },
+    {
+      "id": "beam_012",
+      "name": "Block_Damage_012",
+      "role": "beam_primary",
+      "material": "Wood",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.9,
+      "density": 700,
+      "bevel": 0.018,
+      "size": [
+        0.31999999999999995,
+        0.2800022437387953,
+        0.22000352587524968
+      ],
+      "center": [
+        -1.8333333333333333,
+        0.14,
+        0.1265
+      ],
+      "fiber": "horizontal"
+    },
+    {
+      "id": "beam_013",
+      "name": "Block_Damage_013",
+      "role": "beam_secondary",
+      "material": "Wood",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.72,
+      "density": 700,
+      "bevel": 0.018,
+      "size": [
+        0.31999999999999995,
+        0.27974440912676407,
+        0.21959835719920065
+      ],
+      "center": [
+        -1.5,
+        0.14,
+        0.1265
+      ],
+      "fiber": "horizontal"
+    },
+    {
+      "id": "beam_014",
+      "name": "Block_Damage_014",
+      "role": "beam_secondary",
+      "material": "Wood",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.72,
+      "density": 700,
+      "bevel": 0.018,
+      "size": [
+        0.31999999999999995,
+        0.2804848589327798,
+        0.22076192118008253
+      ],
+      "center": [
+        -1.1666666666666667,
+        0.14,
+        0.1265
+      ],
+      "fiber": "horizontal"
+    },
+    {
+      "id": "beam_015",
+      "name": "Block_Damage_015",
+      "role": "beam_secondary",
+      "material": "Wood",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.72,
+      "density": 700,
+      "bevel": 0.018,
+      "size": [
+        0.31999999999999995,
+        0.28062327148030686,
+        0.22097942661191075
+      ],
+      "center": [
+        -0.8333333333333335,
+        0.14,
+        0.1265
+      ],
+      "fiber": "horizontal"
+    },
+    {
+      "id": "beam_016",
+      "name": "Block_Damage_016",
+      "role": "beam_secondary",
+      "material": "Wood",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.72,
+      "density": 700,
+      "bevel": 0.018,
+      "size": [
+        0.31999999999999995,
+        0.279862227311675,
+        0.21978350006120348
+      ],
+      "center": [
+        -0.5,
+        0.14,
+        0.1265
+      ],
+      "fiber": "horizontal"
+    },
+    {
+      "id": "beam_017",
+      "name": "Block_Damage_017",
+      "role": "beam_secondary",
+      "material": "Wood",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.72,
+      "density": 700,
+      "bevel": 0.018,
+      "size": [
+        0.31999999999999995,
+        0.2806978258071218,
+        0.22109658341119143
+      ],
+      "center": [
+        -0.16666666666666674,
+        0.14,
+        0.1265
+      ],
+      "fiber": "horizontal"
+    },
+    {
+      "id": "beam_018",
+      "name": "Block_Damage_018",
+      "role": "beam_secondary",
+      "material": "Wood",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.72,
+      "density": 700,
+      "bevel": 0.018,
+      "size": [
+        0.31999999999999995,
+        0.27938706990775347,
+        0.21903682414075537
+      ],
+      "center": [
+        0.16666666666666652,
+        0.14,
+        0.1265
+      ],
+      "fiber": "horizontal"
+    },
+    {
+      "id": "beam_019",
+      "name": "Block_Damage_019",
+      "role": "beam_secondary",
+      "material": "Wood",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.72,
+      "density": 700,
+      "bevel": 0.018,
+      "size": [
+        0.31999999999999995,
+        0.2804376526006183,
+        0.22068773980097153
+      ],
+      "center": [
+        0.5,
+        0.14,
+        0.1265
+      ],
+      "fiber": "horizontal"
+    },
+    {
+      "id": "beam_020",
+      "name": "Block_Damage_020",
+      "role": "beam_secondary",
+      "material": "Wood",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.72,
+      "density": 700,
+      "bevel": 0.018,
+      "size": [
+        0.31999999999999995,
+        0.28052544310297967,
+        0.2208256963046822
+      ],
+      "center": [
+        0.833333333333333,
+        0.14,
+        0.1265
+      ],
+      "fiber": "horizontal"
+    },
+    {
+      "id": "beam_021",
+      "name": "Block_Damage_021",
+      "role": "beam_secondary",
+      "material": "Wood",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.72,
+      "density": 700,
+      "bevel": 0.018,
+      "size": [
+        0.31999999999999995,
+        0.2795112816723878,
+        0.21923201405660936
+      ],
+      "center": [
+        1.1666666666666665,
+        0.14,
+        0.1265
+      ],
+      "fiber": "horizontal"
+    },
+    {
+      "id": "beam_022",
+      "name": "Block_Damage_022",
+      "role": "beam_secondary",
+      "material": "Wood",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.72,
+      "density": 700,
+      "bevel": 0.018,
+      "size": [
+        0.31999999999999995,
+        0.28028779606182874,
+        0.2204522509543023
+      ],
+      "center": [
+        1.5,
+        0.14,
+        0.1265
+      ],
+      "fiber": "horizontal"
+    },
+    {
+      "id": "beam_023",
+      "name": "Block_Damage_023",
+      "role": "beam_primary",
+      "material": "Wood",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.9,
+      "density": 700,
+      "bevel": 0.018,
+      "size": [
+        0.31999999999999995,
+        0.2800824486160466,
+        0.2201295621109303
+      ],
+      "center": [
+        1.833333333333333,
+        0.14,
+        0.1265
+      ],
+      "fiber": "horizontal"
+    },
+    {
+      "id": "beam_024",
+      "name": "Block_Damage_024",
+      "role": "beam_secondary",
+      "material": "Timber",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.65,
+      "density": 680,
+      "bevel": 0.012,
+      "size": [
+        0.13333333333333333,
+        0.196,
+        0.24200000000000002
+      ],
+      "center": [
+        -1.8333333333333333,
+        0.12600000000000003,
         0.0
-      ]
+      ],
+      "fiber": "horizontal"
+    },
+    {
+      "id": "beam_025",
+      "name": "Block_Damage_025",
+      "role": "beam_secondary",
+      "material": "Timber",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.65,
+      "density": 680,
+      "bevel": 0.012,
+      "size": [
+        0.13333333333333333,
+        0.196,
+        0.24200000000000002
+      ],
+      "center": [
+        -1.1666666666666667,
+        0.12600000000000003,
+        0.0
+      ],
+      "fiber": "horizontal"
+    },
+    {
+      "id": "beam_026",
+      "name": "Block_Damage_026",
+      "role": "beam_secondary",
+      "material": "Timber",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.65,
+      "density": 680,
+      "bevel": 0.012,
+      "size": [
+        0.13333333333333333,
+        0.196,
+        0.24200000000000002
+      ],
+      "center": [
+        -0.5,
+        0.12600000000000003,
+        0.0
+      ],
+      "fiber": "horizontal"
+    },
+    {
+      "id": "beam_027",
+      "name": "Block_Damage_027",
+      "role": "beam_secondary",
+      "material": "Timber",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.65,
+      "density": 680,
+      "bevel": 0.012,
+      "size": [
+        0.13333333333333333,
+        0.196,
+        0.24200000000000002
+      ],
+      "center": [
+        0.16666666666666652,
+        0.12600000000000003,
+        0.0
+      ],
+      "fiber": "horizontal"
+    },
+    {
+      "id": "beam_028",
+      "name": "Block_Damage_028",
+      "role": "beam_secondary",
+      "material": "Timber",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.65,
+      "density": 680,
+      "bevel": 0.012,
+      "size": [
+        0.13333333333333333,
+        0.196,
+        0.24200000000000002
+      ],
+      "center": [
+        0.833333333333333,
+        0.12600000000000003,
+        0.0
+      ],
+      "fiber": "horizontal"
+    },
+    {
+      "id": "beam_029",
+      "name": "Block_Damage_029",
+      "role": "beam_secondary",
+      "material": "Timber",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.65,
+      "density": 680,
+      "bevel": 0.012,
+      "size": [
+        0.13333333333333333,
+        0.196,
+        0.24200000000000002
+      ],
+      "center": [
+        1.5,
+        0.12600000000000003,
+        0.0
+      ],
+      "fiber": "horizontal"
     }
   ],
   "bonds": [
     {
       "a": "beam_000",
       "b": "beam_001",
-      "strength": 0.9,
+      "kind": "timber",
+      "strength": 0.92,
       "area": 0.06160000000000001
     },
     {
       "a": "beam_001",
       "b": "beam_002",
-      "strength": 0.9,
+      "kind": "timber",
+      "strength": 0.92,
       "area": 0.06160000000000001
     },
     {
       "a": "beam_002",
       "b": "beam_003",
-      "strength": 0.9,
+      "kind": "timber",
+      "strength": 0.92,
       "area": 0.06160000000000001
     },
     {
       "a": "beam_003",
       "b": "beam_004",
-      "strength": 0.9,
+      "kind": "timber",
+      "strength": 0.92,
       "area": 0.06160000000000001
     },
     {
       "a": "beam_004",
       "b": "beam_005",
-      "strength": 0.9,
+      "kind": "timber",
+      "strength": 0.92,
       "area": 0.06160000000000001
+    },
+    {
+      "a": "beam_005",
+      "b": "beam_006",
+      "kind": "timber",
+      "strength": 0.92,
+      "area": 0.06160000000000001
+    },
+    {
+      "a": "beam_006",
+      "b": "beam_007",
+      "kind": "timber",
+      "strength": 0.92,
+      "area": 0.06160000000000001
+    },
+    {
+      "a": "beam_007",
+      "b": "beam_008",
+      "kind": "timber",
+      "strength": 0.92,
+      "area": 0.06160000000000001
+    },
+    {
+      "a": "beam_008",
+      "b": "beam_009",
+      "kind": "timber",
+      "strength": 0.92,
+      "area": 0.06160000000000001
+    },
+    {
+      "a": "beam_009",
+      "b": "beam_010",
+      "kind": "timber",
+      "strength": 0.92,
+      "area": 0.06160000000000001
+    },
+    {
+      "a": "beam_010",
+      "b": "beam_011",
+      "kind": "timber",
+      "strength": 0.92,
+      "area": 0.06160000000000001
+    },
+    {
+      "a": "beam_012",
+      "b": "beam_013",
+      "kind": "timber",
+      "strength": 0.92,
+      "area": 0.06160000000000001
+    },
+    {
+      "a": "beam_013",
+      "b": "beam_014",
+      "kind": "timber",
+      "strength": 0.92,
+      "area": 0.06160000000000001
+    },
+    {
+      "a": "beam_014",
+      "b": "beam_015",
+      "kind": "timber",
+      "strength": 0.92,
+      "area": 0.06160000000000001
+    },
+    {
+      "a": "beam_015",
+      "b": "beam_016",
+      "kind": "timber",
+      "strength": 0.92,
+      "area": 0.06160000000000001
+    },
+    {
+      "a": "beam_016",
+      "b": "beam_017",
+      "kind": "timber",
+      "strength": 0.92,
+      "area": 0.06160000000000001
+    },
+    {
+      "a": "beam_017",
+      "b": "beam_018",
+      "kind": "timber",
+      "strength": 0.92,
+      "area": 0.06160000000000001
+    },
+    {
+      "a": "beam_018",
+      "b": "beam_019",
+      "kind": "timber",
+      "strength": 0.92,
+      "area": 0.06160000000000001
+    },
+    {
+      "a": "beam_019",
+      "b": "beam_020",
+      "kind": "timber",
+      "strength": 0.92,
+      "area": 0.06160000000000001
+    },
+    {
+      "a": "beam_020",
+      "b": "beam_021",
+      "kind": "timber",
+      "strength": 0.92,
+      "area": 0.06160000000000001
+    },
+    {
+      "a": "beam_021",
+      "b": "beam_022",
+      "kind": "timber",
+      "strength": 0.92,
+      "area": 0.06160000000000001
+    },
+    {
+      "a": "beam_022",
+      "b": "beam_023",
+      "kind": "timber",
+      "strength": 0.92,
+      "area": 0.06160000000000001
+    },
+    {
+      "a": "beam_000",
+      "b": "beam_012",
+      "kind": "timber",
+      "strength": 0.7,
+      "area": 0.028
+    },
+    {
+      "a": "beam_024",
+      "b": "beam_000",
+      "kind": "timber",
+      "strength": 0.6,
+      "area": 0.03
+    },
+    {
+      "a": "beam_024",
+      "b": "beam_012",
+      "kind": "timber",
+      "strength": 0.6,
+      "area": 0.03
+    },
+    {
+      "a": "beam_002",
+      "b": "beam_014",
+      "kind": "timber",
+      "strength": 0.7,
+      "area": 0.028
+    },
+    {
+      "a": "beam_025",
+      "b": "beam_002",
+      "kind": "timber",
+      "strength": 0.6,
+      "area": 0.03
+    },
+    {
+      "a": "beam_025",
+      "b": "beam_014",
+      "kind": "timber",
+      "strength": 0.6,
+      "area": 0.03
+    },
+    {
+      "a": "beam_004",
+      "b": "beam_016",
+      "kind": "timber",
+      "strength": 0.7,
+      "area": 0.028
+    },
+    {
+      "a": "beam_026",
+      "b": "beam_004",
+      "kind": "timber",
+      "strength": 0.6,
+      "area": 0.03
+    },
+    {
+      "a": "beam_026",
+      "b": "beam_016",
+      "kind": "timber",
+      "strength": 0.6,
+      "area": 0.03
+    },
+    {
+      "a": "beam_006",
+      "b": "beam_018",
+      "kind": "timber",
+      "strength": 0.7,
+      "area": 0.028
+    },
+    {
+      "a": "beam_027",
+      "b": "beam_006",
+      "kind": "timber",
+      "strength": 0.6,
+      "area": 0.03
+    },
+    {
+      "a": "beam_027",
+      "b": "beam_018",
+      "kind": "timber",
+      "strength": 0.6,
+      "area": 0.03
+    },
+    {
+      "a": "beam_008",
+      "b": "beam_020",
+      "kind": "timber",
+      "strength": 0.7,
+      "area": 0.028
+    },
+    {
+      "a": "beam_028",
+      "b": "beam_008",
+      "kind": "timber",
+      "strength": 0.6,
+      "area": 0.03
+    },
+    {
+      "a": "beam_028",
+      "b": "beam_020",
+      "kind": "timber",
+      "strength": 0.6,
+      "area": 0.03
+    },
+    {
+      "a": "beam_010",
+      "b": "beam_022",
+      "kind": "timber",
+      "strength": 0.7,
+      "area": 0.028
+    },
+    {
+      "a": "beam_029",
+      "b": "beam_010",
+      "kind": "timber",
+      "strength": 0.6,
+      "area": 0.03
+    },
+    {
+      "a": "beam_029",
+      "b": "beam_022",
+      "kind": "timber",
+      "strength": 0.6,
+      "area": 0.03
     }
   ],
   "anchors": [
@@ -179,14 +994,5 @@
     "Wood",
     "Timber",
     "BrokenInterior"
-  ],
-  "hierarchy_bake": {
-    "schema": "destruction.hierarchy.v1",
-    "expanded_parents": [],
-    "roles": [
-      "infill_wall",
-      "structural_wall"
-    ],
-    "seed": 0
-  }
+  ]
 }

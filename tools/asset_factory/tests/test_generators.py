@@ -77,6 +77,24 @@ def test_beam_roof_floor_generators_exist():
     f = plan_floor(seed=27)
     assert b.get("chunks") and r.get("chunks") and f.get("chunks")
     assert b.get("anchors") and f.get("anchors")
+    assert len(b["chunks"]) >= 24  # twin segmented beam v2
+    assert len(f["chunks"]) >= 64  # denser floor ashlar v2
+
+
+def test_door_stairs_foundation_dense():
+    from generators.door import plan_door
+    from generators.stairs import plan_stairs
+    from generators.foundation import plan_foundation
+    from generators.window import plan_window
+
+    d = plan_door(seed=5)
+    s = plan_stairs(seed=14)
+    fnd = plan_foundation(seed=2)
+    w = plan_window(seed=8)
+    assert len(d["chunks"]) >= 30 and d["bonds"] and d["anchors"]
+    assert len(s["chunks"]) >= 36 and s["anchors"]
+    assert len(fnd["chunks"]) >= 48 and all(c.get("anchored") for c in fnd["chunks"])
+    assert len(w["chunks"]) >= 40  # glass_panel v2 panes
 
 
 def main():

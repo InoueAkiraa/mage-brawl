@@ -1,8 +1,8 @@
 {
   "ok": true,
   "buildings": 17,
-  "plan_ms": 38.26,
-  "sim_ms": 24.36,
+  "plan_ms": 40.01,
+  "sim_ms": 30.36,
   "note": "Not PhysX \u2014 structural graph stress only. PlayMode DestructionMetrics required for FPS/CPU.",
   "results": [
     {
@@ -88,18 +88,18 @@
     {
       "type": "stairs",
       "seed": 14,
-      "chunks": 12,
-      "alive_before": 12,
-      "alive_after": 3,
-      "broken_direct": 6
+      "chunks": 42,
+      "alive_before": 42,
+      "alive_after": 12,
+      "broken_direct": 17
     },
     {
       "type": "door",
       "seed": 5,
-      "chunks": 9,
-      "alive_before": 9,
-      "alive_after": 1,
-      "broken_direct": 7
+      "chunks": 41,
+      "alive_before": 41,
+      "alive_after": 3,
+      "broken_direct": 34
     },
     {
       "type": "window",
@@ -112,18 +112,18 @@
     {
       "type": "foundation",
       "seed": 2,
-      "chunks": 19,
-      "alive_before": 19,
-      "alive_after": 5,
-      "broken_direct": 11
+      "chunks": 128,
+      "alive_before": 128,
+      "alive_after": 96,
+      "broken_direct": 32
     },
     {
       "type": "beam",
       "seed": 17,
-      "chunks": 6,
-      "alive_before": 6,
-      "alive_after": 2,
-      "broken_direct": 2
+      "chunks": 30,
+      "alive_before": 30,
+      "alive_after": 8,
+      "broken_direct": 15
     },
     {
       "type": "roof",
@@ -136,10 +136,10 @@
     {
       "type": "floor",
       "seed": 27,
-      "chunks": 16,
-      "alive_before": 16,
-      "alive_after": 12,
-      "broken_direct": 4
+      "chunks": 81,
+      "alive_before": 81,
+      "alive_after": 69,
+      "broken_direct": 12
     }
   ]
 }

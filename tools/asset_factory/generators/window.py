@@ -7,10 +7,11 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from generators.glass_panel import plan_panel
 
-GENERATOR_VERSION = 1
+GENERATOR_VERSION = 2
 
 
 def plan_window(*, seed: int = 8, width: float = 1.2, height: float = 1.5, thickness: float = 0.08, profile: dict | None = None) -> dict:
+    # Inherits denser glass_panel v2 panes; mark as window for Studio/Lab stems.
     plan = plan_panel(seed=seed, width=width, height=height, thickness=thickness, profile=profile)
     plan["generator"] = "window"
     plan["generator_version"] = GENERATOR_VERSION

@@ -9,16 +9,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "art_pipeline"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from art_style.load_profile import load as load_profile
 
-GENERATOR_VERSION = 1
+GENERATOR_VERSION = 2
 SCHEMA = "destruction.manifest.v1"
 
 
 def plan_stairs(
     *,
     seed: int = 14,
-    steps: int = 10,
-    tread: float = 0.32,
-    rise: float = 0.18,
+    steps: int = 12,
+    tread: float = 0.3,
+    rise: float = 0.16,
     width: float = 1.4,
     profile: dict | None = None,
 ) -> dict:
@@ -36,37 +36,66 @@ def plan_stairs(
         cid += 1
 
     for i in range(steps):
-        z = rise * (i + 0.5)
+        z_base = rise * i
         x = tread * (i + 0.5)
+        # riser face
         add(
-            role="foundation" if i == 0 else "floor",
+            role="foundation" if i == 0 else "wall",
             structural=True,
-            material="CitadelAshlar" if i % 2 == 0 else "CitadelTrim",
+            material="CitadelRecess" if i % 2 else "CitadelTrim",
             level=3,
-            center=[round(x, 4), 0.0, round(z, 4)],
-            size=[round(tread - 0.02 + rng.uniform(-0.01, 0.01), 4), round(width, 4), round(rise - 0.01, 4)],
-            bevel=bevel,
-            strength=1.05,
+            center=[round(x - tread * 0.42, 4), 0.0, round(z_base + rise * 0.45, 4)],
+            size=[round(0.08 + rng.uniform(-0.01, 0.01), 4), round(width * 0.98, 4), round(rise * 0.9, 4)],
+            bevel=bevel * 0.5,
+            strength=1.1,
             density=2200.0,
             anchored=i == 0,
         )
+        # tread plate (split into 2 width-wise for localized holes)
+        for half in (-1.0, 1.0):
+            add(
+                role="floor",
+                structural=True,
+                material="CitadelAshlar" if i % 2 == 0 else "CitadelTrim",
+                level=3,
+                center=[
+                    round(x, 4),
+                    round(half * width * 0.25, 4),
+                    round(z_base + rise - 0.03, 4),
+                ],
+                size=[
+                    round(tread - 0.02 + rng.uniform(-0.008, 0.008), 4),
+                    round(width * 0.48, 4),
+                    0.06,
+                ],
+                bevel=bevel * 0.4,
+                strength=1.0,
+                density=2100.0,
+                anchored=False,
+            )
 
-    # Stringers
+    # Segmented stringers (3 pieces per side)
     length = steps * tread
     height = steps * rise
-    for side in (-1, 1):
-        add(
-            role="beam_primary",
-            structural=True,
-            material="CitadelRecess",
-            level=2,
-            center=[round(length * 0.5, 4), round(side * (width * 0.5 + 0.08), 4), round(height * 0.45, 4)],
-            size=[round(length, 4), 0.14, round(height * 0.9, 4)],
-            bevel=0.02,
-            strength=1.2,
-            density=2200.0,
-            anchored=True,
-        )
+    segs = 3
+    for side in (-1.0, 1.0):
+        for s in range(segs):
+            t0 = s / segs
+            t1 = (s + 1) / segs
+            cx = length * (t0 + t1) * 0.5
+            cz = height * (t0 + t1) * 0.45
+            add(
+                role="beam_primary",
+                structural=True,
+                material="CitadelRecess",
+                level=2,
+                center=[round(cx, 4), round(side * (width * 0.5 + 0.08), 4), round(cz, 4)],
+                size=[round(length / segs * 1.02, 4), 0.12, round(height * 0.55 / segs + height * 0.2, 4)],
+                bevel=0.015,
+                strength=1.25,
+                density=2200.0,
+                anchored=s == 0,
+            )
 
     bonds = []
     for i, a in enumerate(chunks):
@@ -74,9 +103,9 @@ def plan_stairs(
             b = chunks[j]
             ax, ay, az = a["center"]
             bx, by, bz = b["center"]
-            sx = (a["size"][0] + b["size"][0]) * 0.5 + 0.05
-            sy = (a["size"][1] + b["size"][1]) * 0.5 + 0.05
-            sz = (a["size"][2] + b["size"][2]) * 0.5 + 0.05
+            sx = (a["size"][0] + b["size"][0]) * 0.5 + 0.06
+            sy = (a["size"][1] + b["size"][1]) * 0.5 + 0.06
+            sz = (a["size"][2] + b["size"][2]) * 0.5 + 0.06
             if abs(ax - bx) <= sx and abs(ay - by) <= sy and abs(az - bz) <= sz:
                 bonds.append(
                     {
@@ -84,7 +113,7 @@ def plan_stairs(
                         "b": b["id"],
                         "kind": "contact",
                         "strength": 0.9 * min(a["strength"], b["strength"]),
-                        "area": 0.06,
+                        "area": 0.05,
                     }
                 )
 

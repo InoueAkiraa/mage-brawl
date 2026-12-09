@@ -164,7 +164,7 @@ def main(argv=None):
 
         plan = plan_wall(
             seed=args.seed,
-            steps=10 if args.width == 4.0 else max(6, int(args.width * 2)),
+            steps=12 if args.width == 4.0 else max(8, int(args.width * 2)),
             width=1.4 if args.thickness == 0.55 else max(1.0, args.thickness * 2),
             profile=profile,
         )

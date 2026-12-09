@@ -2,7 +2,7 @@
   "schema_version": 1,
   "schema": "destruction.manifest.v1",
   "generator": "door",
-  "generator_version": 1,
+  "generator_version": 2,
   "params": {
     "type": "door",
     "seed": 5,
@@ -17,43 +17,43 @@
       "role": "foundation",
       "structural": true,
       "material": "CitadelTrim",
-      "level": 2,
+      "level": 1,
       "center": [
-        0,
-        0,
-        0.06
+        0.0,
+        0.0,
+        0.05
       ],
       "size": [
-        1.34,
-        0.18,
-        0.12
+        1.38,
+        0.2,
+        0.095
       ],
-      "bevel": 0.015,
-      "strength": 1.0,
-      "density": 1800.0,
+      "bevel": 0.012,
+      "strength": 1.15,
+      "density": 2000.0,
       "anchored": true,
       "id": "door_00000005_0000",
       "name": "Block_Damage_000"
     },
     {
-      "role": "beam_primary",
+      "role": "foundation",
       "structural": true,
       "material": "CitadelTrim",
-      "level": 2,
+      "level": 1,
       "center": [
-        0,
-        0,
-        2.26
+        0.0,
+        0.0,
+        0.15
       ],
       "size": [
-        1.34,
-        0.18,
-        0.12
+        1.38,
+        0.2,
+        0.095
       ],
-      "bevel": 0.015,
-      "strength": 1.0,
-      "density": 1800.0,
-      "anchored": false,
+      "bevel": 0.012,
+      "strength": 1.15,
+      "density": 2000.0,
+      "anchored": true,
       "id": "door_00000005_0001",
       "name": "Block_Damage_001"
     },
@@ -63,17 +63,17 @@
       "material": "CitadelTrim",
       "level": 2,
       "center": [
-        -0.63,
-        0,
-        1.1
+        -0.638,
+        0.0,
+        0.42
       ],
       "size": [
         0.16,
-        0.18,
-        2.2
+        0.2,
+        0.4224
       ],
-      "bevel": 0.015,
-      "strength": 1.0,
+      "bevel": 0.012,
+      "strength": 1.05,
       "density": 1800.0,
       "anchored": true,
       "id": "door_00000005_0002",
@@ -82,24 +82,244 @@
     {
       "role": "pillar",
       "structural": true,
-      "material": "CitadelTrim",
+      "material": "CitadelAshlar",
       "level": 2,
       "center": [
-        0.63,
-        0,
-        1.1
+        -0.638,
+        0.0,
+        0.86
       ],
       "size": [
         0.16,
-        0.18,
-        2.2
+        0.2,
+        0.4224
       ],
-      "bevel": 0.015,
-      "strength": 1.0,
+      "bevel": 0.012,
+      "strength": 1.05,
       "density": 1800.0,
-      "anchored": true,
+      "anchored": false,
       "id": "door_00000005_0003",
       "name": "Block_Damage_003"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        -0.638,
+        0.0,
+        1.3
+      ],
+      "size": [
+        0.16,
+        0.2,
+        0.4224
+      ],
+      "bevel": 0.012,
+      "strength": 1.05,
+      "density": 1800.0,
+      "anchored": false,
+      "id": "door_00000005_0004",
+      "name": "Block_Damage_004"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        -0.638,
+        0.0,
+        1.74
+      ],
+      "size": [
+        0.16,
+        0.2,
+        0.4224
+      ],
+      "bevel": 0.012,
+      "strength": 1.05,
+      "density": 1800.0,
+      "anchored": false,
+      "id": "door_00000005_0005",
+      "name": "Block_Damage_005"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        -0.638,
+        0.0,
+        2.18
+      ],
+      "size": [
+        0.16,
+        0.2,
+        0.4224
+      ],
+      "bevel": 0.012,
+      "strength": 1.05,
+      "density": 1800.0,
+      "anchored": false,
+      "id": "door_00000005_0006",
+      "name": "Block_Damage_006"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        0.638,
+        0.0,
+        0.42
+      ],
+      "size": [
+        0.16,
+        0.2,
+        0.4224
+      ],
+      "bevel": 0.012,
+      "strength": 1.05,
+      "density": 1800.0,
+      "anchored": true,
+      "id": "door_00000005_0007",
+      "name": "Block_Damage_007"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        0.638,
+        0.0,
+        0.86
+      ],
+      "size": [
+        0.16,
+        0.2,
+        0.4224
+      ],
+      "bevel": 0.012,
+      "strength": 1.05,
+      "density": 1800.0,
+      "anchored": false,
+      "id": "door_00000005_0008",
+      "name": "Block_Damage_008"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        0.638,
+        0.0,
+        1.3
+      ],
+      "size": [
+        0.16,
+        0.2,
+        0.4224
+      ],
+      "bevel": 0.012,
+      "strength": 1.05,
+      "density": 1800.0,
+      "anchored": false,
+      "id": "door_00000005_0009",
+      "name": "Block_Damage_009"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        0.638,
+        0.0,
+        1.74
+      ],
+      "size": [
+        0.16,
+        0.2,
+        0.4224
+      ],
+      "bevel": 0.012,
+      "strength": 1.05,
+      "density": 1800.0,
+      "anchored": false,
+      "id": "door_00000005_0010",
+      "name": "Block_Damage_010"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        0.638,
+        0.0,
+        2.18
+      ],
+      "size": [
+        0.16,
+        0.2,
+        0.4224
+      ],
+      "bevel": 0.012,
+      "strength": 1.05,
+      "density": 1800.0,
+      "anchored": false,
+      "id": "door_00000005_0011",
+      "name": "Block_Damage_011"
+    },
+    {
+      "role": "beam_primary",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        0.0,
+        0.0,
+        2.435
+      ],
+      "size": [
+        1.46,
+        0.2,
+        0.08
+      ],
+      "bevel": 0.012,
+      "strength": 1.0,
+      "density": 1800.0,
+      "anchored": false,
+      "id": "door_00000005_0012",
+      "name": "Block_Damage_012"
+    },
+    {
+      "role": "beam_primary",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        0.0,
+        0.0,
+        2.505
+      ],
+      "size": [
+        1.46,
+        0.2,
+        0.08
+      ],
+      "bevel": 0.012,
+      "strength": 1.0,
+      "density": 1800.0,
+      "anchored": false,
+      "id": "door_00000005_0013",
+      "name": "Block_Damage_013"
     },
     {
       "role": "door",
@@ -107,22 +327,137 @@
       "material": "Timber",
       "level": 3,
       "center": [
-        -0.36,
+        -0.42,
         -0.012,
-        1.1
+        0.6344
       ],
       "size": [
-        0.21,
+        0.13,
         0.12,
-        2.0
+        0.6556
       ],
-      "bevel": 0.01,
-      "strength": 0.4622901694889702,
+      "bevel": 0.008,
+      "strength": 0.4247482033867642,
       "density": 650.0,
       "anchored": false,
       "fiber": "vertical",
-      "id": "door_00000005_0004",
-      "name": "Block_Damage_004"
+      "id": "door_00000005_0014",
+      "name": "Block_Damage_014"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        -0.42,
+        -0.012,
+        1.3
+      ],
+      "size": [
+        0.13,
+        0.12,
+        0.7388
+      ],
+      "bevel": 0.008,
+      "strength": 0.43901443871128754,
+      "density": 650.0,
+      "anchored": false,
+      "fiber": "vertical",
+      "id": "door_00000005_0015",
+      "name": "Block_Damage_015"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        -0.42,
+        -0.012,
+        1.9656
+      ],
+      "size": [
+        0.13,
+        0.12,
+        0.6556
+      ],
+      "bevel": 0.008,
+      "strength": 0.4454232278678836,
+      "density": 650.0,
+      "anchored": false,
+      "fiber": "vertical",
+      "id": "door_00000005_0016",
+      "name": "Block_Damage_016"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        -0.28,
+        -0.012,
+        0.6344
+      ],
+      "size": [
+        0.13,
+        0.12,
+        0.6556
+      ],
+      "bevel": 0.008,
+      "strength": 0.463094034053246,
+      "density": 650.0,
+      "anchored": false,
+      "fiber": "vertical",
+      "id": "door_00000005_0017",
+      "name": "Block_Damage_017"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        -0.28,
+        -0.012,
+        1.3
+      ],
+      "size": [
+        0.13,
+        0.12,
+        0.7388
+      ],
+      "bevel": 0.008,
+      "strength": 0.43878782896879165,
+      "density": 650.0,
+      "anchored": false,
+      "fiber": "vertical",
+      "id": "door_00000005_0018",
+      "name": "Block_Damage_018"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        -0.28,
+        -0.012,
+        1.9656
+      ],
+      "size": [
+        0.13,
+        0.12,
+        0.6556
+      ],
+      "bevel": 0.008,
+      "strength": 0.46067899959985004,
+      "density": 650.0,
+      "anchored": false,
+      "fiber": "vertical",
+      "id": "door_00000005_0019",
+      "name": "Block_Damage_019"
     },
     {
       "role": "door",
@@ -132,199 +467,1264 @@
       "center": [
         -0.14,
         -0.012,
-        1.1
-      ],
-      "size": [
-        0.21,
-        0.12,
-        2.0
-      ],
-      "bevel": 0.01,
-      "strength": 0.47417869892607295,
-      "density": 650.0,
-      "anchored": false,
-      "fiber": "vertical",
-      "id": "door_00000005_0005",
-      "name": "Block_Damage_005"
-    },
-    {
-      "role": "door",
-      "structural": false,
-      "material": "Timber",
-      "level": 3,
-      "center": [
-        0.08,
-        -0.012,
-        1.1
-      ],
-      "size": [
-        0.21,
-        0.12,
-        2.0
-      ],
-      "bevel": 0.01,
-      "strength": 0.4795193565565697,
-      "density": 650.0,
-      "anchored": false,
-      "fiber": "vertical",
-      "id": "door_00000005_0006",
-      "name": "Block_Damage_006"
-    },
-    {
-      "role": "door",
-      "structural": false,
-      "material": "Timber",
-      "level": 3,
-      "center": [
-        0.3,
-        -0.012,
-        1.1
-      ],
-      "size": [
-        0.21,
-        0.12,
-        2.0
-      ],
-      "bevel": 0.01,
-      "strength": 0.49424502837770506,
-      "density": 650.0,
-      "anchored": false,
-      "fiber": "vertical",
-      "id": "door_00000005_0007",
-      "name": "Block_Damage_007"
-    },
-    {
-      "role": "door",
-      "structural": false,
-      "material": "Timber",
-      "level": 3,
-      "center": [
-        0.48,
-        -0.012,
-        1.1
+        0.6344
       ],
       "size": [
         0.13,
         0.12,
-        2.0
+        0.6556
       ],
-      "bevel": 0.01,
-      "strength": 0.4739898574739931,
+      "bevel": 0.008,
+      "strength": 0.35348062739403374,
       "density": 650.0,
       "anchored": false,
       "fiber": "vertical",
-      "id": "door_00000005_0008",
-      "name": "Block_Damage_008"
+      "id": "door_00000005_0020",
+      "name": "Block_Damage_020"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        -0.14,
+        -0.012,
+        1.3
+      ],
+      "size": [
+        0.13,
+        0.12,
+        0.7388
+      ],
+      "bevel": 0.008,
+      "strength": 0.4058747185253726,
+      "density": 650.0,
+      "anchored": false,
+      "fiber": "vertical",
+      "id": "door_00000005_0021",
+      "name": "Block_Damage_021"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        -0.14,
+        -0.012,
+        1.9656
+      ],
+      "size": [
+        0.13,
+        0.12,
+        0.6556
+      ],
+      "bevel": 0.008,
+      "strength": 0.46320280603979763,
+      "density": 650.0,
+      "anchored": false,
+      "fiber": "vertical",
+      "id": "door_00000005_0022",
+      "name": "Block_Damage_022"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        0.0,
+        -0.012,
+        0.6344
+      ],
+      "size": [
+        0.13,
+        0.12,
+        0.6556
+      ],
+      "bevel": 0.008,
+      "strength": 0.42787694637643087,
+      "density": 650.0,
+      "anchored": false,
+      "fiber": "vertical",
+      "id": "door_00000005_0023",
+      "name": "Block_Damage_023"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        0.0,
+        -0.012,
+        1.3
+      ],
+      "size": [
+        0.13,
+        0.12,
+        0.7388
+      ],
+      "bevel": 0.008,
+      "strength": 0.4581080590100747,
+      "density": 650.0,
+      "anchored": false,
+      "fiber": "vertical",
+      "id": "door_00000005_0024",
+      "name": "Block_Damage_024"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        0.0,
+        -0.012,
+        1.9656
+      ],
+      "size": [
+        0.13,
+        0.12,
+        0.6556
+      ],
+      "bevel": 0.008,
+      "strength": 0.3635847157583773,
+      "density": 650.0,
+      "anchored": false,
+      "fiber": "vertical",
+      "id": "door_00000005_0025",
+      "name": "Block_Damage_025"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        0.14,
+        -0.012,
+        0.6344
+      ],
+      "size": [
+        0.13,
+        0.12,
+        0.6556
+      ],
+      "bevel": 0.008,
+      "strength": 0.4062882857338596,
+      "density": 650.0,
+      "anchored": false,
+      "fiber": "vertical",
+      "id": "door_00000005_0026",
+      "name": "Block_Damage_026"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        0.14,
+        -0.012,
+        1.3
+      ],
+      "size": [
+        0.13,
+        0.12,
+        0.7388
+      ],
+      "bevel": 0.008,
+      "strength": 0.37958873991437964,
+      "density": 650.0,
+      "anchored": false,
+      "fiber": "vertical",
+      "id": "door_00000005_0027",
+      "name": "Block_Damage_027"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        0.14,
+        -0.012,
+        1.9656
+      ],
+      "size": [
+        0.13,
+        0.12,
+        0.6556
+      ],
+      "bevel": 0.008,
+      "strength": 0.4152513031083116,
+      "density": 650.0,
+      "anchored": false,
+      "fiber": "vertical",
+      "id": "door_00000005_0028",
+      "name": "Block_Damage_028"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        0.28,
+        -0.012,
+        0.6344
+      ],
+      "size": [
+        0.13,
+        0.12,
+        0.6556
+      ],
+      "bevel": 0.008,
+      "strength": 0.4188729425513721,
+      "density": 650.0,
+      "anchored": false,
+      "fiber": "vertical",
+      "id": "door_00000005_0029",
+      "name": "Block_Damage_029"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        0.28,
+        -0.012,
+        1.3
+      ],
+      "size": [
+        0.13,
+        0.12,
+        0.7388
+      ],
+      "bevel": 0.008,
+      "strength": 0.35157370275066824,
+      "density": 650.0,
+      "anchored": false,
+      "fiber": "vertical",
+      "id": "door_00000005_0030",
+      "name": "Block_Damage_030"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        0.28,
+        -0.012,
+        1.9656
+      ],
+      "size": [
+        0.13,
+        0.12,
+        0.6556
+      ],
+      "bevel": 0.008,
+      "strength": 0.37600757605566176,
+      "density": 650.0,
+      "anchored": false,
+      "fiber": "vertical",
+      "id": "door_00000005_0031",
+      "name": "Block_Damage_031"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        0.42,
+        -0.012,
+        0.6344
+      ],
+      "size": [
+        0.13,
+        0.12,
+        0.6556
+      ],
+      "bevel": 0.008,
+      "strength": 0.3835378839213332,
+      "density": 650.0,
+      "anchored": false,
+      "fiber": "vertical",
+      "id": "door_00000005_0032",
+      "name": "Block_Damage_032"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        0.42,
+        -0.012,
+        1.3
+      ],
+      "size": [
+        0.13,
+        0.12,
+        0.7388
+      ],
+      "bevel": 0.008,
+      "strength": 0.4599614446170262,
+      "density": 650.0,
+      "anchored": false,
+      "fiber": "vertical",
+      "id": "door_00000005_0033",
+      "name": "Block_Damage_033"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        0.42,
+        -0.012,
+        1.9656
+      ],
+      "size": [
+        0.13,
+        0.12,
+        0.6556
+      ],
+      "bevel": 0.008,
+      "strength": 0.441887054195497,
+      "density": 650.0,
+      "anchored": false,
+      "fiber": "vertical",
+      "id": "door_00000005_0034",
+      "name": "Block_Damage_034"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        0.51,
+        -0.012,
+        0.6344
+      ],
+      "size": [
+        0.03,
+        0.12,
+        0.6556
+      ],
+      "bevel": 0.008,
+      "strength": 0.3691525054829646,
+      "density": 650.0,
+      "anchored": false,
+      "fiber": "vertical",
+      "id": "door_00000005_0035",
+      "name": "Block_Damage_035"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        0.51,
+        -0.012,
+        1.3
+      ],
+      "size": [
+        0.03,
+        0.12,
+        0.7388
+      ],
+      "bevel": 0.008,
+      "strength": 0.4456576389717445,
+      "density": 650.0,
+      "anchored": false,
+      "fiber": "vertical",
+      "id": "door_00000005_0036",
+      "name": "Block_Damage_036"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        0.51,
+        -0.012,
+        1.9656
+      ],
+      "size": [
+        0.03,
+        0.12,
+        0.6556
+      ],
+      "bevel": 0.008,
+      "strength": 0.3666520902078684,
+      "density": 650.0,
+      "anchored": false,
+      "fiber": "vertical",
+      "id": "door_00000005_0037",
+      "name": "Block_Damage_037"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        0.0,
+        -0.006,
+        0.5096
+      ],
+      "size": [
+        0.968,
+        0.08399999999999999,
+        0.06
+      ],
+      "bevel": 0.006,
+      "strength": 0.45,
+      "density": 700.0,
+      "anchored": false,
+      "fiber": "horizontal",
+      "id": "door_00000005_0038",
+      "name": "Block_Damage_038"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        0.0,
+        -0.006,
+        1.3
+      ],
+      "size": [
+        0.968,
+        0.08399999999999999,
+        0.06
+      ],
+      "bevel": 0.006,
+      "strength": 0.45,
+      "density": 700.0,
+      "anchored": false,
+      "fiber": "horizontal",
+      "id": "door_00000005_0039",
+      "name": "Block_Damage_039"
+    },
+    {
+      "role": "door",
+      "structural": false,
+      "material": "Timber",
+      "level": 3,
+      "center": [
+        0.0,
+        -0.006,
+        2.0904
+      ],
+      "size": [
+        0.968,
+        0.08399999999999999,
+        0.06
+      ],
+      "bevel": 0.006,
+      "strength": 0.45,
+      "density": 700.0,
+      "anchored": false,
+      "fiber": "horizontal",
+      "id": "door_00000005_0040",
+      "name": "Block_Damage_040"
     }
   ],
   "bonds": [
     {
       "a": "door_00000005_0000",
+      "b": "door_00000005_0001",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0552
+    },
+    {
+      "a": "door_00000005_0001",
       "b": "door_00000005_0002",
       "kind": "contact",
       "strength": 0.9,
-      "area": 0.04
+      "area": 0.02
     },
     {
-      "a": "door_00000005_0000",
-      "b": "door_00000005_0003",
-      "kind": "contact",
-      "strength": 0.9,
-      "area": 0.04
-    },
-    {
-      "a": "door_00000005_0000",
-      "b": "door_00000005_0004",
-      "kind": "hinge",
-      "strength": 0.3,
-      "area": 0.04
-    },
-    {
-      "a": "door_00000005_0000",
-      "b": "door_00000005_0005",
-      "kind": "hinge",
-      "strength": 0.3,
-      "area": 0.04
-    },
-    {
-      "a": "door_00000005_0000",
-      "b": "door_00000005_0006",
-      "kind": "hinge",
-      "strength": 0.3,
-      "area": 0.04
-    },
-    {
-      "a": "door_00000005_0000",
+      "a": "door_00000005_0001",
       "b": "door_00000005_0007",
-      "kind": "hinge",
-      "strength": 0.3,
-      "area": 0.04
-    },
-    {
-      "a": "door_00000005_0000",
-      "b": "door_00000005_0008",
-      "kind": "hinge",
-      "strength": 0.3,
-      "area": 0.04
-    },
-    {
-      "a": "door_00000005_0001",
-      "b": "door_00000005_0002",
       "kind": "contact",
       "strength": 0.9,
-      "area": 0.04
+      "area": 0.02
     },
     {
-      "a": "door_00000005_0001",
+      "a": "door_00000005_0002",
       "b": "door_00000005_0003",
       "kind": "contact",
       "strength": 0.9,
-      "area": 0.04
+      "area": 0.02
     },
     {
       "a": "door_00000005_0003",
-      "b": "door_00000005_0008",
-      "kind": "hinge",
-      "strength": 0.3,
-      "area": 0.04
+      "b": "door_00000005_0004",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.02
     },
     {
       "a": "door_00000005_0004",
       "b": "door_00000005_0005",
-      "kind": "hinge",
-      "strength": 0.3,
-      "area": 0.04
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.02
     },
     {
       "a": "door_00000005_0005",
       "b": "door_00000005_0006",
-      "kind": "hinge",
-      "strength": 0.3,
-      "area": 0.04
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.02
     },
     {
       "a": "door_00000005_0006",
-      "b": "door_00000005_0007",
-      "kind": "hinge",
-      "strength": 0.3,
-      "area": 0.04
+      "b": "door_00000005_0012",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.02
     },
     {
       "a": "door_00000005_0007",
       "b": "door_00000005_0008",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0007",
+      "b": "door_00000005_0035",
       "kind": "hinge",
-      "strength": 0.3,
-      "area": 0.04
+      "strength": 0.28,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0008",
+      "b": "door_00000005_0009",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0008",
+      "b": "door_00000005_0035",
+      "kind": "hinge",
+      "strength": 0.28,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0008",
+      "b": "door_00000005_0036",
+      "kind": "hinge",
+      "strength": 0.28,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0009",
+      "b": "door_00000005_0010",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0009",
+      "b": "door_00000005_0036",
+      "kind": "hinge",
+      "strength": 0.28,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0010",
+      "b": "door_00000005_0011",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0010",
+      "b": "door_00000005_0036",
+      "kind": "hinge",
+      "strength": 0.28,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0010",
+      "b": "door_00000005_0037",
+      "kind": "hinge",
+      "strength": 0.28,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0011",
+      "b": "door_00000005_0012",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0011",
+      "b": "door_00000005_0037",
+      "kind": "hinge",
+      "strength": 0.28,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0012",
+      "b": "door_00000005_0013",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0584
+    },
+    {
+      "a": "door_00000005_0014",
+      "b": "door_00000005_0015",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0014",
+      "b": "door_00000005_0017",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0014",
+      "b": "door_00000005_0018",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0014",
+      "b": "door_00000005_0038",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0015",
+      "b": "door_00000005_0016",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0015",
+      "b": "door_00000005_0017",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0015",
+      "b": "door_00000005_0018",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0015",
+      "b": "door_00000005_0019",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0015",
+      "b": "door_00000005_0039",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0016",
+      "b": "door_00000005_0018",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0016",
+      "b": "door_00000005_0019",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0016",
+      "b": "door_00000005_0040",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0017",
+      "b": "door_00000005_0018",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0017",
+      "b": "door_00000005_0020",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0017",
+      "b": "door_00000005_0021",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0017",
+      "b": "door_00000005_0038",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0018",
+      "b": "door_00000005_0019",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0018",
+      "b": "door_00000005_0020",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0018",
+      "b": "door_00000005_0021",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0018",
+      "b": "door_00000005_0022",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0018",
+      "b": "door_00000005_0039",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0019",
+      "b": "door_00000005_0021",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0019",
+      "b": "door_00000005_0022",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0019",
+      "b": "door_00000005_0040",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0020",
+      "b": "door_00000005_0021",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0020",
+      "b": "door_00000005_0023",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0020",
+      "b": "door_00000005_0024",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0020",
+      "b": "door_00000005_0038",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0021",
+      "b": "door_00000005_0022",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0021",
+      "b": "door_00000005_0023",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0021",
+      "b": "door_00000005_0024",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0021",
+      "b": "door_00000005_0025",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0021",
+      "b": "door_00000005_0039",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0022",
+      "b": "door_00000005_0024",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0022",
+      "b": "door_00000005_0025",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0022",
+      "b": "door_00000005_0040",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0023",
+      "b": "door_00000005_0024",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0023",
+      "b": "door_00000005_0026",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0023",
+      "b": "door_00000005_0027",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0023",
+      "b": "door_00000005_0038",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0024",
+      "b": "door_00000005_0025",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0024",
+      "b": "door_00000005_0026",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0024",
+      "b": "door_00000005_0027",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0024",
+      "b": "door_00000005_0028",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0024",
+      "b": "door_00000005_0039",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0025",
+      "b": "door_00000005_0027",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0025",
+      "b": "door_00000005_0028",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0025",
+      "b": "door_00000005_0040",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0026",
+      "b": "door_00000005_0027",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0026",
+      "b": "door_00000005_0029",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0026",
+      "b": "door_00000005_0030",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0026",
+      "b": "door_00000005_0038",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0027",
+      "b": "door_00000005_0028",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0027",
+      "b": "door_00000005_0029",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0027",
+      "b": "door_00000005_0030",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0027",
+      "b": "door_00000005_0031",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0027",
+      "b": "door_00000005_0039",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0028",
+      "b": "door_00000005_0030",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0028",
+      "b": "door_00000005_0031",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0028",
+      "b": "door_00000005_0040",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0029",
+      "b": "door_00000005_0030",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0029",
+      "b": "door_00000005_0032",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0029",
+      "b": "door_00000005_0033",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0029",
+      "b": "door_00000005_0038",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0030",
+      "b": "door_00000005_0031",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0030",
+      "b": "door_00000005_0032",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0030",
+      "b": "door_00000005_0033",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0030",
+      "b": "door_00000005_0034",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0030",
+      "b": "door_00000005_0039",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0031",
+      "b": "door_00000005_0033",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0031",
+      "b": "door_00000005_0034",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0031",
+      "b": "door_00000005_0040",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0032",
+      "b": "door_00000005_0033",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0032",
+      "b": "door_00000005_0035",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0032",
+      "b": "door_00000005_0036",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0032",
+      "b": "door_00000005_0038",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0033",
+      "b": "door_00000005_0034",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0033",
+      "b": "door_00000005_0035",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0033",
+      "b": "door_00000005_0036",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0033",
+      "b": "door_00000005_0037",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0033",
+      "b": "door_00000005_0039",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0034",
+      "b": "door_00000005_0036",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0034",
+      "b": "door_00000005_0037",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0034",
+      "b": "door_00000005_0040",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0035",
+      "b": "door_00000005_0036",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0035",
+      "b": "door_00000005_0038",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0036",
+      "b": "door_00000005_0037",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0036",
+      "b": "door_00000005_0039",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
+    },
+    {
+      "a": "door_00000005_0037",
+      "b": "door_00000005_0040",
+      "kind": "timber",
+      "strength": 0.55,
+      "area": 0.02
     }
   ],
   "anchors": [
     "door_00000005_0000",
+    "door_00000005_0001",
     "door_00000005_0002",
-    "door_00000005_0003"
+    "door_00000005_0007"
   ],
   "materials": [
     "Timber",
     "CitadelTrim",
+    "CitadelAshlar",
     "BrokenInterior"
   ]
 }
