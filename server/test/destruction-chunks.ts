@@ -18,6 +18,7 @@ import {
   softenBondDamageForElement,
   applySoftenBondCuts,
   softenAmountForElement,
+  softenBlastRadius,
   planMasonryCascadeSplash,
   MASONRY_CASCADE_SPLASH_MIN_CHUNKS,
 } from "../src/destructionChunks.js";
@@ -408,6 +409,11 @@ if (treePrepped.ids.length < treeRaw.ids.length) {
 
 // Successive softener accumulation (MaterialWeakenZone / chunkSoften parity).
 if (!isSoftenElement("wind")) fail("wind should soften");
+{
+  const r = softenBlastRadius(0.8);
+  if (Math.abs(r - 0.8 * 1.35) > 1e-6) fail(`softenBlastRadius(0.8) expected 1.08 got ${r}`);
+  if (softenBlastRadius(0.1) < 0.35 * 1.35 - 1e-6) fail("softenBlastRadius floors at 0.35");
+}
 const chaosAmt = softenAmountForElement("chaos");
 let stack = 1;
 stack = Math.max(0.08, stack * (1 - chaosAmt));

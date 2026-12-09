@@ -19,6 +19,7 @@ import {
   isSoftenElement,
   softenAmountForElement,
   applySoftenBondCuts,
+  softenBlastRadius,
   planMasonryCascadeSplash,
   MASONRY_CASCADE_SPLASH_MIN_CHUNKS,
 } from "./destructionChunks.js";
@@ -1141,7 +1142,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       map = new Map();
       this.chunkSoften.set(sd.id, map);
     }
-    const r2 = (Math.max(0.35, radius) * 1.35) ** 2;
+    const r2 = softenBlastRadius(radius) ** 2;
     for (const c of cells) {
       if (broken?.has(c.name)) continue;
       const d2 = (c.x - ox) ** 2 + (c.y - oy) ** 2 + (c.z - oz) ** 2;

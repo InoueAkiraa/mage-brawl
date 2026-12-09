@@ -170,6 +170,16 @@ public sealed class DestructionAcceptanceTests {
         Assert.That(a.intensity,Is.EqualTo(b.intensity));
         Assert.That(a.radius,Is.EqualTo(b.radius));
         Assert.That(a.impulse,Is.EqualTo(b.impulse));
+        // Server damageStructure: clamp(amount*0.035+0.35, 0.35, 1.8) — spell radius must not widen.
+        float expect=Mathf.Clamp(20f*.035f+.35f,.35f,1.8f);
+        Assert.That(a.radius,Is.EqualTo(expect).Within(1e-4f));
+        var wide=DestructionImpact.FromSpell(Vector3.one,Vector3.up,Vector3.zero,20f,6f,"water");
+        Assert.That(wide.radius,Is.EqualTo(expect).Within(1e-4f),"projectile radius must not inflate holes past server");
+    }
+
+    [Test] public void SoftenBlastRadiusMatchesServer(){
+        Assert.That(DestructionMagicExtensions.SoftenBlastRadius(0.8f),Is.EqualTo(0.8f*1.35f).Within(1e-5f));
+        Assert.That(DestructionMagicExtensions.SoftenBlastRadius(0.1f),Is.EqualTo(0.35f*1.35f).Within(1e-5f));
     }
 
     [Test] public void TestK_ClusterSplitKeepsDistinctComponents(){

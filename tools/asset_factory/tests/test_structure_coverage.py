@@ -39,8 +39,14 @@ class StructureCoverageTests(unittest.TestCase):
         self.assertGreater(by_id["traps"]["eligible"], 0)
         if "forest" in by_id:
             self.assertGreater(by_id["forest"]["skipped_fixed_or_excluded"], 0)
-        # Non-hero walls/ruins/parapets raise authored ashlar share.
-        self.assertGreaterEqual(report["summary"]["authored_ashlar_ratio"], 0.50)
+        # Dense ashlar = authored Damage* + PreferFactory Factory stems (honest split in fidelity).
+        fid = report["summary"]["fidelity"]
+        dense = (
+            fid.get("authored_damage_blocks", 0)
+            + fid.get("factory_prefer_runtime", 0)
+        ) / max(1, report["summary"]["eligible"])
+        self.assertGreaterEqual(dense, 0.50)
+        self.assertGreater(fid.get("factory_prefer_runtime", 0), 0)
 
     def test_write_out(self):
         with tempfile.TemporaryDirectory() as td:

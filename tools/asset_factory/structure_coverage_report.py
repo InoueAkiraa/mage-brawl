@@ -11,7 +11,8 @@ Policy mirror (StructureDestructionPolicy defaults):
 
 Fidelity classes (honest — headless ≠ PhysX):
 - authored_damage_blocks: ArenaFactory loads damage_* FBX with Damage*/Block_* ashlar.
-- factory_kit_layout_runtime: hero/mesh kept; KitLayouts supply Block_DamageLower_* (preferred).
+- factory_prefer_runtime: PreferFactory kinds bind Factory Buildings FBX first (full structural ashlar).
+- factory_kit_layout_runtime: hero/mesh kept; DamageKits/KitLayouts after PreferFactory miss.
 - factory_plan_runtime: Citadel/biome hero mesh kept; Resources plan supplies Block_Damage_###.
 - factory_prefab_available: factory Building FBX exists but not selected as art key.
 - runtime_mesh_chunker_fallback: grid proxy only (should be rare after kits/plans).
@@ -74,7 +75,44 @@ FACTORY_KIND_MAP = {
     "icepillar": ["pillar_11.fbx", "glass_03.fbx"],
     "tree": [],
     "bigtree": [],
+    "house": ["house_55.fbx"],
+    "bridge": ["bridge_21.fbx"],
+    "curtain": ["curtain_77.fbx"],
+    "gate": ["gate_33.fbx"],
 }
+
+# Mirrors RuntimeMeshChunker.PreferFactoryOverDamageKit / server PREFER_FACTORY_STEM.
+PREFER_FACTORY_STEM = {
+    "tower": "wizard_tower_99",
+    "house": "house_55",
+    "ruin": "ruins_88",
+    "curtain": "curtain_77",
+    "bridge": "bridge_21",
+    "column": "pillar_11",
+    "pillar": "pillar_11",
+    "basalt": "pillar_11",
+    "icepillar": "pillar_11",
+    "gate": "gate_33",
+    "stairs": "stairs_14",
+    "window": "window_08",
+    "door": "door_05",
+    "foundation": "foundation_02",
+}
+RESOURCES_FACTORY = ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/Factory"
+
+
+def prefer_factory_stem(kind: str) -> str | None:
+    k = (kind or "").strip().lower()
+    return PREFER_FACTORY_STEM.get(k)
+
+
+def has_prefer_factory_resources(kind: str) -> bool:
+    stem = prefer_factory_stem(kind)
+    if not stem:
+        return False
+    return (RESOURCES_FACTORY / f"{stem}.fbx").is_file() or (
+        RESOURCES_FACTORY / f"{stem}.hier.manifest.json"
+    ).is_file()
 
 
 def factory_assets_for(kind: str) -> list[str]:
@@ -174,6 +212,27 @@ def classify(kind: str, arena_id: str = "") -> dict:
     if kind in ("tree", "bigtree", "statue", "column", "basalt", "icepillar", "crystal", "tower"):
         plan_kind = kind
 
+    # PreferFactory binds Factory Buildings FBX first (even when a Citadel/biome hero mesh stays).
+    if has_prefer_factory_resources(kind):
+        stem = prefer_factory_stem(kind)
+        hero = uses_biome_or_citadel_hero(arena_id, kind)
+        return {
+            "fidelity": "factory_prefer_runtime",
+            "hole_quality": "true_ashlar_factory",
+            "art_key_hint": (
+                f"hero_mesh+Factory/{stem}" if hero else f"Factory/{stem}"
+            ),
+            "factory_prefabs_available": factory,
+            "runtime_plan": True,
+            "kit_layout": has_kit_layout(kind),
+            "damage_kit_fbx": has_damage_model(kind) or has_damage_model(plan_kind),
+            "prefer_factory": True,
+            "notes": (
+                "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind "
+                f"{stem} structural ashlar first (DamageKits only on miss)."
+            ),
+        }
+
     if uses_biome_or_citadel_hero(arena_id, kind) and has_kit_layout(kind):
         layout_key = kit_layout_key(kind)
         has_fbx = (
@@ -189,7 +248,7 @@ def classify(kind: str, arena_id: str = "") -> dict:
             "runtime_plan": True,
             "kit_layout": True,
             "damage_kit_fbx": has_fbx,
-            "notes": "Citadel/biome hero preserved; RuntimeMeshChunker prefers DamageKits FBX Block_* then KitLayouts.",
+            "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss → DamageKits → KitLayouts.",
         }
     if uses_biome_or_citadel_hero(arena_id, kind) and has_kit_layout("column") and kind in ("column", "basalt"):
         has_fbx = has_damage_model("column") or has_damage_model(kind)
@@ -242,7 +301,7 @@ def classify(kind: str, arena_id: str = "") -> dict:
             "runtime_plan": True,
             "kit_layout": True,
             "damage_kit_fbx": has_fbx,
-            "notes": "RuntimeMeshChunker prefers DamageKits FBX then KitLayouts into bounds.",
+            "notes": "RuntimeMeshChunker: DamageKits FBX then KitLayouts into bounds (non-PreferFactory).",
         }
     if has_runtime_plan(kind):
         return {
@@ -452,6 +511,7 @@ def scan_arena(path: Path) -> dict:
     skipped = []
     fidelity_counts = {
         "authored_damage_blocks": 0,
+        "factory_prefer_runtime": 0,
         "factory_kit_layout_runtime": 0,
         "factory_plan_runtime": 0,
         "factory_prefab_available": 0,
@@ -498,6 +558,7 @@ def build_report() -> dict:
     skipped = sum(a["skipped_fixed_or_excluded"] for a in arenas)
     fidelity = {
         "authored_damage_blocks": 0,
+        "factory_prefer_runtime": 0,
         "factory_kit_layout_runtime": 0,
         "factory_plan_runtime": 0,
         "factory_prefab_available": 0,
@@ -508,6 +569,7 @@ def build_report() -> dict:
             fidelity[k] = fidelity.get(k, 0) + v
     ashlarish = (
         fidelity["authored_damage_blocks"]
+        + fidelity.get("factory_prefer_runtime", 0)
         + fidelity.get("factory_kit_layout_runtime", 0)
         + fidelity["factory_plan_runtime"]
     )
@@ -544,7 +606,8 @@ def build_report() -> dict:
         },
         "fidelity_legend": {
             "authored_damage_blocks": "True localized ashlar holes via Damage*/Block_* FBX",
-            "factory_kit_layout_runtime": "DamageKits FBX Block_* (preferred) or KitLayouts JSON, stage names, scaled into bounds",
+            "factory_prefer_runtime": "PreferFactory Factory Buildings FBX first (full structural ashlar ids)",
+            "factory_kit_layout_runtime": "DamageKits FBX / KitLayouts after PreferFactory miss",
             "factory_plan_runtime": "Factory AABB plan scaled into bounds (Resources) — localized holes without ArtCatalog rebuild",
             "factory_prefab_available": "Factory asset ready; not yet used as art key (rare when kits exist)",
             "runtime_mesh_chunker_fallback": "Grid proxy cells (trees/statues)",
@@ -561,14 +624,20 @@ def build_report() -> dict:
             "true_ashlar_eligible_ratio": (true_ashlar / eligible) if eligible else 0.0,
             "true_ashlar_eligible_count": true_ashlar,
             "authored_ashlar_ratio": (fidelity["authored_damage_blocks"] / eligible) if eligible else 0.0,
+            "prefer_factory_ratio": (fidelity.get("factory_prefer_runtime", 0) / eligible) if eligible else 0.0,
+            "dense_ashlar_ratio": (
+                (fidelity["authored_damage_blocks"] + fidelity.get("factory_prefer_runtime", 0)) / eligible
+            )
+            if eligible
+            else 0.0,
             "localized_plan_or_ashlar_ratio": (ashlarish / eligible) if eligible else 0.0,
             "chunker_fallback_ratio": (fidelity["runtime_mesh_chunker_fallback"] / eligible) if eligible else 0.0,
             "factory_buildings_generated": len(factory_fbx),
             "factory_resources_synced": len(resources_synced),
             "factory_assets_listed_unused": listed_unused,
             "note_factory_prefab_available_zero": (
-                "With KitLayouts present, classifier prefers kit_layout over factory_prefab_available; "
-                "Citadel/biome heroes stay — factory FBX under factory_prefabs_available is unused as art key by design."
+                "PreferFactory kinds classify as factory_prefer_runtime when Resources/Factory stem exists; "
+                "other kits stay factory_kit_layout_runtime. Citadel/biome heroes keep art keys while ashlar binds Factory."
             ),
         },
         "arenas": arenas,

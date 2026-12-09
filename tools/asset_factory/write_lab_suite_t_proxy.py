@@ -66,30 +66,72 @@ def main() -> int:
             detail = json.dumps(data["results"][letter], sort_keys=True)[:120]
         lines.append(check_line(letter, ok, detail))
 
-    # D/E/F rigid collapse proxies (tower + bridge cantilever)
+    # D/E/F: prefer Blender Bullet evidence; rigid kinematic tip is fallback only.
+    bullet = {
+        "D": DOCS / "destruction_blender_phys_collapse_D.json",
+        "E": DOCS / "destruction_blender_phys_collapse_E.json",
+        "F": DOCS / "destruction_blender_phys_collapse_F.json",
+    }
     rigid_tower = DOCS / "destruction_rigid_collapse.json"
     rigid_bridge = DOCS / "destruction_rigid_collapse_bridge_f.json"
     tower = json.loads(rigid_tower.read_text()) if rigid_tower.is_file() else None
     bridge = json.loads(rigid_bridge.read_text()) if rigid_bridge.is_file() else None
-    for letter in ("D", "E"):
-        res = (tower or {}).get("results", {}).get(letter) if tower else None
-        ok = bool(res and res.get("ok"))
-        tip = None
-        if res:
-            clusters = res.get("clusters") or []
-            tip = clusters[0].get("tip_deg") if clusters else res.get("tip_deg")
-        lines.append(check_line(letter, ok, f"rigid tip_deg={tip}"))
-    f_res = None
-    if bridge:
-        f_res = (bridge.get("results") or {}).get("F") or bridge
-    elif tower:
-        f_res = (tower.get("results") or {}).get("F")
-    f_ok = bool(f_res and (f_res.get("ok") or f_res.get("mode") == "cantilever_tip"))
-    f_tip = None
-    if f_res:
-        clusters = f_res.get("clusters") or []
-        f_tip = clusters[0].get("tip_deg") if clusters else f_res.get("tip_deg")
-    lines.append(check_line("F", f_ok, f"bridge_rigid tip_deg={f_tip}"))
+
+    def load_bullet(letter: str) -> dict | None:
+        path = bullet[letter]
+        if not path.is_file() and letter == "D":
+            path = DOCS / "destruction_blender_phys_collapse_d.json"
+        if not path.is_file() and letter == "F":
+            path = DOCS / "destruction_blender_phys_collapse_bridge_f.json"
+        if not path.is_file() and letter == "E":
+            path = DOCS / "destruction_blender_phys_collapse.json"
+        if not path.is_file():
+            return None
+        try:
+            return json.loads(path.read_text())
+        except json.JSONDecodeError:
+            return None
+
+    for letter, min_fallen, min_drop, min_tip in (
+        ("D", 2, 0.3, 8.0),
+        ("E", 10, 0.5, 0.0),
+        ("F", 4, 0.5, 0.0),
+    ):
+        b = load_bullet(letter)
+        if b and b.get("ok"):
+            fallen = int(b.get("fallen") or 0)
+            drop = float(b.get("com_drop_m") or 0)
+            tip = float(b.get("tip_deg_approx") or 0)
+            ok = fallen >= min_fallen and drop >= min_drop and tip >= min_tip
+            lines.append(
+                check_line(
+                    letter,
+                    ok,
+                    f"blender_bullet fallen={fallen} com_drop_m={drop:.3f} tip_deg={tip:.2f}",
+                )
+            )
+            continue
+        # Fallback: rigid kinematic proxy (weaker evidence).
+        if letter in ("D", "E"):
+            res = (tower or {}).get("results", {}).get(letter) if tower else None
+            ok = bool(res and res.get("ok"))
+            tip = None
+            if res:
+                clusters = res.get("clusters") or []
+                tip = clusters[0].get("tip_deg") if clusters else res.get("tip_deg")
+            lines.append(check_line(letter, ok, f"rigid_fallback tip_deg={tip}"))
+        else:
+            f_res = None
+            if bridge:
+                f_res = (bridge.get("results") or {}).get("F") or bridge
+            elif tower:
+                f_res = (tower.get("results") or {}).get("F")
+            f_ok = bool(f_res and (f_res.get("ok") or f_res.get("mode") == "cantilever_tip"))
+            f_tip = None
+            if f_res:
+                clusters = f_res.get("clusters") or []
+                f_tip = clusters[0].get("tip_deg") if clusters else f_res.get("tip_deg")
+            lines.append(check_line("F", f_ok, f"bridge_rigid_fallback tip_deg={f_tip}"))
 
     # I/J/K/L/M — behavioral headless proxies (still not PhysX)
     kit_layouts = DOCS / "destruction_kit_layouts.json"

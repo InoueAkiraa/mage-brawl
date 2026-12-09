@@ -220,9 +220,8 @@ namespace BrawlArcano.Magic {
             bool localized=false;
             if(destructible){
                 Vector3 from=origin??(owner?owner.Center:hitPoint-blast);
-                // Prefer projectile radius; if zero (quake/nova), derive a local blast from aoe so holes match intensity.
-                float destroyRadius=s.spec.radius;
-                if(destroyRadius<.05f&&s.spec.aoe>.05f)destroyRadius=Mathf.Min(1.8f,s.spec.aoe*.28f);
+                // Same radius as server damageStructure: clamp(amount*0.035+0.35, 0.35, 1.8).
+                float destroyRadius=Mathf.Clamp(amount*.035f+.35f,.35f,1.8f);
                 localized=DestructionSpellRouter.Apply(destructible,new DestructionSpellRouter.Request{
                     hitPoint=hitPoint,
                     blast=blast,

@@ -781,6 +781,11 @@ export function softenAmountForElement(element: string | undefined | null): numb
   return 0;
 }
 
+/** Softener sphere radius — mirrors MaterialWeakenZone (max(0.35,r)*1.35). */
+export function softenBlastRadius(radius: number): number {
+  return Math.max(0.35, radius) * 1.35;
+}
+
 /** Bond damage fraction — mirrors MaterialWeakenZone bondMul × amount. */
 export function softenBondDamageForElement(element: string | undefined | null, amount: number): number {
   const e = (element || "").trim().toLowerCase();
@@ -827,7 +832,7 @@ export function applySoftenBondCuts(
   const cells = layoutChunksWithSize(sd);
   const adj = bondAdjacencyFor(sd, chunkBudgetFor(sd.kind), cells);
   if (!adj || adj.size === 0) return;
-  const r2 = (Math.max(0.35, radius) * 1.35) ** 2;
+  const r2 = softenBlastRadius(radius) ** 2;
   const inRadius = new Set<string>();
   for (const c of cells) {
     const d2 = (c.x - ox) ** 2 + (c.y - oy) ** 2 + (c.z - oz) ** 2;

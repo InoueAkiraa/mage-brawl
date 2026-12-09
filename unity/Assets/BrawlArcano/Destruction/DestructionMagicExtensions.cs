@@ -55,22 +55,23 @@ namespace BrawlArcano.Destruction {
 
         /// <summary>
         /// Fire softens flammable profiles (wood/ceramic) near the impact.
-        /// Stone/ice get a milder heat-shock so SpellCombat fire is not a pure no-op on masonry.
+        /// Amount matches server softenAmountForElement("fire") — no unilateral masonry discount.
         /// </summary>
-        public static void ApplyFireWeaken(this DestructibleBuilding building,Vector3 point,float radius,float weaken=.35f,float duration=8f){
+        public static void ApplyFireWeaken(this DestructibleBuilding building,Vector3 point,float radius,float weaken=.38f,float duration=8f){
             if(!building)return;
             var profile=building.MaterialProfile;
-            float amount=weaken;
             if(profile){
                 var id=(profile.id??"").Trim().ToLowerInvariant();
                 bool flammable=id=="wood"||id=="ceramic"||profile.fireMultiplier>=1.05f;
                 bool masonry=id=="stone"||id=="ice"||id=="basalt"||id.Length==0;
                 if(!flammable&&!masonry)return;
-                if(!flammable&&masonry)amount=weaken*.42f; // heat shock, not burn-through
             }
             var host=building.gameObject.GetComponent<MaterialWeakenZone>()??building.gameObject.AddComponent<MaterialWeakenZone>();
-            host.Configure(building,point,radius,amount,duration,"fire");
+            host.Configure(building,point,radius,weaken,duration,"fire");
         }
+
+        /// <summary>Softener sphere — mirrors server softenBlastRadius (max(0.35,r)*1.35).</summary>
+        public static float SoftenBlastRadius(float radius)=>Mathf.Max(.35f,radius)*1.35f;
 
         /// <summary>Water soaks porous materials (wood/ceramic/stone) — temporary bond softener.</summary>
         public static void ApplyWaterSoak(this DestructibleBuilding building,Vector3 point,float radius,float soften=.25f,float duration=7f){
@@ -141,11 +142,12 @@ namespace BrawlArcano.Destruction {
                 for(int i=0;i<nodes.Count;i++)softenScale[i]=1f;
             }
             // Water/thunder prioritize mortar; wind is a light scour after directional cut.
+            // Amounts ≡ server softenAmountForElement / softenBondDamageForElement (no extra thunder chip).
             float bondMul=element=="water"?0.62f:element=="thunder"?0.72f:element=="wind"?0.35f:0.42f;
             float bondDmg=Mathf.Clamp(extra*bondMul,.05f,.85f);
-            // Thunder keeps a slightly harsher chip; still multiplies residual (server-style).
-            float softenAmt=element=="thunder"?Mathf.Clamp(extra*1.15f,0f,.92f):Mathf.Clamp(extra,0f,.92f);
-            float r2=radius*radius;
+            float softenAmt=Mathf.Clamp(extra,0f,.92f);
+            float blastR=DestructionMagicExtensions.SoftenBlastRadius(radius);
+            float r2=blastR*blastR;
             for(int i=0;i<nodes.Count;i++){
                 if(!nodes[i].alive)continue;
                 if((nodes[i].center-point).sqrMagnitude>r2)continue;
@@ -160,12 +162,9 @@ namespace BrawlArcano.Destruction {
         }
 
         void Update(){
-            if(Time.time<until||building==null||building.Graph==null||original==null)return;
-            var nodes=building.Graph.Nodes;
-            for(int i=0;i<nodes.Count&&i<original.Length;i++){
-                nodes[i].strength=original[i];
-                if(softenScale!=null&&i<softenScale.Length)softenScale[i]=1f;
-            }
+            // Server chunkSoften never expires until the structure dies — keep residual strength,
+            // only drop the MonoBehaviour so later hits can re-Configure the same scales.
+            if(Time.time<until||building==null)return;
             Destroy(this);
         }
     }

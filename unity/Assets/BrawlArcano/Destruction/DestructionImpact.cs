@@ -18,11 +18,10 @@ namespace BrawlArcano.Destruction {
             var dir=point-fromOrigin;if(dir.sqrMagnitude<.0001f)dir=normal.sqrMagnitude>.0001f?-normal:Vector3.forward;
             dir.Normalize();
             float intensity=Mathf.Max(.15f,structureDamage);
-            // Match server predictBrokenChunks radius: clamp(amount*0.035+0.35, 0.35, 1.8).
-            // Spell radius can widen the hole for large projectiles/AoE, never shrink below server parity.
-            float fromDamage=Mathf.Clamp(intensity*.035f+.35f,.35f,1.8f);
-            float fromSpell=spellRadius>0f?Mathf.Max(.25f,spellRadius*.85f+.2f):0f;
-            float radius=Mathf.Max(fromDamage,fromSpell);
+            // Match server damageStructure radius exactly: clamp(amount*0.035+0.35, 0.35, 1.8).
+            // spellRadius kept for call-site compatibility; must not widen past authoritative online.
+            float radius=Mathf.Clamp(intensity*.035f+.35f,.35f,1.8f);
+            if(spellRadius<0f)radius=Mathf.Clamp(intensity*.035f+.35f,.35f,1.8f);
             return new DestructionImpact{
                 origin=fromOrigin,point=point,normal=normal.sqrMagnitude>.0001f?normal.normalized:-dir,direction=dir,
                 intensity=intensity,radius=radius,

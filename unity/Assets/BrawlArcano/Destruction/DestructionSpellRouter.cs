@@ -43,18 +43,19 @@ namespace BrawlArcano.Destruction {
         public static void ApplyElementPrep(DestructibleBuilding building,Vector3 hitPoint,float radius,string element){
             if(!building)return;
             element=(element??"").Trim().ToLowerInvariant();
-            float r=Mathf.Max(.2f,radius);
-            if(element=="ice")building.ApplyIceBrittle(hitPoint,Mathf.Max(.6f,r),.4f,5.5f);
-            if(element=="fire")building.ApplyFireWeaken(hitPoint,Mathf.Max(.7f,r),.38f,8f);
-            if(element=="water")building.ApplyWaterSoak(hitPoint,Mathf.Max(.7f,r),.28f,7f);
-            if(element=="thunder")building.ApplyThunderShock(hitPoint,Mathf.Max(.55f,r),.42f,3.5f);
+            // Floor 0.35 matches server softenBlastRadius input; do not inflate past authoritative r.
+            float r=Mathf.Max(.35f,radius);
+            if(element=="ice")building.ApplyIceBrittle(hitPoint,r,.4f,5.5f);
+            if(element=="fire")building.ApplyFireWeaken(hitPoint,r,.38f,8f);
+            if(element=="water")building.ApplyWaterSoak(hitPoint,r,.28f,7f);
+            if(element=="thunder")building.ApplyThunderShock(hitPoint,r,.42f,3.5f);
             if(element=="chaos"||element=="chaos_neutral")
-                building.ApplyChaosRattle(hitPoint,Mathf.Max(.65f,r),.48f,4f);
+                building.ApplyChaosRattle(hitPoint,r,.48f,4f);
             if(element=="wind"){
                 // Light residual after directional cut — windMultiplier otherwise only hits ApplyImpact fallback.
                 var host=building.gameObject.GetComponent<MaterialWeakenZone>()
                     ??building.gameObject.AddComponent<MaterialWeakenZone>();
-                host.Configure(building,hitPoint,Mathf.Max(.55f,r),.18f,3f,"wind");
+                host.Configure(building,hitPoint,r,.18f,3f,"wind");
             }
         }
 
