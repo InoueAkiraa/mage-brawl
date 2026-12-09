@@ -98,20 +98,20 @@ def kit_boulder(*, seed: int = 2) -> StagedMasonry:
 
     rng = random.Random(seed)
     staged = StagedMasonry()
-    height = 1.7
+    height = 1.85
     staged.block("RuinBase", (0, 0, 0.12), (1.7, 1.5, 0.24), "StoneDark", 0.06)
-    for wi in range(6):
-        ang = (wi + 0.5) * (2.0 * math.pi / 6) + rng.uniform(-0.05, 0.05)
+    for wi in range(8):
+        ang = (wi + 0.5) * (2.0 * math.pi / 8) + rng.uniform(-0.05, 0.05)
         r = 0.58 + rng.uniform(-0.05, 0.08)
         staged.block(
             "RuinBase",
             (r * math.cos(ang), r * math.sin(ang), 0.18),
-            (0.4, 0.36, 0.2),
+            (0.36, 0.32, 0.18),
             "StoneDark",
             0.05,
         )
-    layers = 5
-    facets = 5
+    layers = 7
+    facets = 7
     pitch = height / layers
     for i in range(layers):
         z = 0.3 + pitch * (i + 0.4)
@@ -119,19 +119,18 @@ def kit_boulder(*, seed: int = 2) -> StagedMasonry:
         if stage == "RuinBase":
             stage = "DamageLower"
         for fi in range(facets):
-            if i % 2 == 1 and fi % 2 == 1:
-                continue
             ang = (fi + 0.2 * (i % 2)) * (2.0 * math.pi / facets) + rng.uniform(-0.04, 0.04)
-            rad = 0.5 - i * 0.055 + rng.uniform(-0.03, 0.03)
+            rad = 0.52 - i * 0.045 + rng.uniform(-0.03, 0.03)
             staged.block(
                 stage,
                 (rad * 0.55 * math.cos(ang), rad * 0.55 * math.sin(ang), z),
-                (rad * 0.88, rad * 0.72, pitch - 0.04),
+                (rad * 0.82, rad * 0.68, pitch - 0.035),
                 rng.choice(["Sandstone", "StoneDark"]),
                 0.04,
             )
     staged.block("DamageTop", (0, 0, height + 0.02), (0.5, 0.44, 0.26), "StoneLight", 0.04)
     staged.block("DamageTop", (0.12, -0.08, height + 0.22), (0.32, 0.28, 0.2), "Sandstone", 0.035)
+    staged.block("DamageTop", (-0.1, 0.1, height + 0.18), (0.28, 0.24, 0.16), "Sandstone", 0.03)
     return staged
 
 
@@ -142,22 +141,33 @@ def kit_crystal(*, seed: int = 3) -> StagedMasonry:
     rng = random.Random(seed)
     staged = StagedMasonry()
     staged.block("RuinBase", (0, 0, 0.08), (0.95, 0.95, 0.12), "StoneDark", 0.02)
-    facets = 5
-    rings = 6
-    height = 2.15
+    for wi in range(4):
+        ang = wi * (math.pi * 0.5) + 0.2
+        staged.block(
+            "RuinBase",
+            (0.42 * math.cos(ang), 0.42 * math.sin(ang), 0.1),
+            (0.22, 0.22, 0.12),
+            "Crystal",
+            0.02,
+        )
+    facets = 6
+    rings = 8
+    height = 2.25
     pitch = height / rings
     for i in range(rings):
         z = 0.2 + pitch * (i + 0.45)
         stage = "DamageLower" if i == 0 else stage_for(z, height)
         if stage == "RuinBase":
             stage = "DamageLower"
-        s = 0.6 - i * 0.055
+        s = 0.62 - i * 0.048
         for fi in range(facets):
             ang = (fi + 0.5) * (2.0 * math.pi / facets) + rng.uniform(-0.04, 0.04)
             ox = s * 0.45 * math.cos(ang)
             oy = s * 0.45 * math.sin(ang)
-            staged.block(stage, (ox, oy, z), (s * 0.95, s * 0.7, pitch - 0.04), "Crystal", 0.02)
+            staged.block(stage, (ox, oy, z), (s * 0.88, s * 0.65, pitch - 0.035), "Crystal", 0.02)
     staged.block("DamageTop", (0, 0, height + 0.05), (0.28, 0.22, 0.22), "Crystal", 0.02)
+    staged.block("DamageTop", (0.08, 0.05, height + 0.22), (0.16, 0.14, 0.18), "Crystal", 0.015)
+    staged.block("DamageTop", (-0.06, -0.04, height + 0.2), (0.14, 0.12, 0.16), "Crystal", 0.015)
     return staged
 
 

@@ -65,6 +65,24 @@ class KitLayoutTests(unittest.TestCase):
             self.assertGreaterEqual(len(payload["chunks"]), 60, f"{kind} denser wedge ashlar")
             self.assertGreaterEqual(len([c for c in payload["chunks"] if c.get("anchored")]), 6)
 
+    def test_dense_biome_and_cover_kits(self):
+        mins = {
+            "boulder": 50,
+            "crystal": 45,
+            "sky_winch": 55,
+            "sanctuary_brazier": 45,
+        }
+        for kind, minimum in mins.items():
+            lay, seed, gen = build(kind)
+            payload = lay.payload(seed=seed, generator=gen)
+            self.assertGreaterEqual(
+                len(payload["chunks"]),
+                minimum,
+                f"{kind} expected denser ashlar (≥{minimum})",
+            )
+            self.assertTrue(payload["anchors"], f"{kind} needs anchors")
+            self.assertGreater(len(payload["bonds"]), len(payload["chunks"]))
+
     def test_export_writes_resources(self):
         report = export_all(["column", "wall"])
         self.assertTrue(report["ok"])

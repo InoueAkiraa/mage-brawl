@@ -260,21 +260,21 @@ def kit_boulder(*, seed: int = 2) -> KitLayout:
     """Stacked rubble facets — denser chip-outs for true localized crater holes."""
     rng = random.Random(seed)
     lay = KitLayout("boulder")
-    height = 1.7
+    height = 1.85
     lay.add("RuinBase", (0, 0, 0.12), (1.7, 1.5, 0.24), strength=1.55, anchored=True)
     # Ground ring of chips (anchored contact mass).
-    for wi in range(6):
-        ang = (wi + 0.5) * (2.0 * math.pi / 6) + rng.uniform(-0.05, 0.05)
+    for wi in range(8):
+        ang = (wi + 0.5) * (2.0 * math.pi / 8) + rng.uniform(-0.05, 0.05)
         r = 0.58 + rng.uniform(-0.05, 0.08)
         lay.add(
             "RuinBase",
             (r * math.cos(ang), r * math.sin(ang), 0.18),
-            (0.4, 0.36, 0.2),
+            (0.36, 0.32, 0.18),
             strength=1.4,
             anchored=True,
         )
-    layers = 5
-    facets = 5
+    layers = 7
+    facets = 7
     pitch = height / layers
     for i in range(layers):
         z = 0.3 + pitch * (i + 0.4)
@@ -282,19 +282,18 @@ def kit_boulder(*, seed: int = 2) -> KitLayout:
         if stage == "RuinBase":
             stage = "DamageLower"
         for fi in range(facets):
-            if i % 2 == 1 and fi % 2 == 1:
-                continue
             ang = (fi + 0.2 * (i % 2)) * (2.0 * math.pi / facets) + rng.uniform(-0.04, 0.04)
-            rad = 0.5 - i * 0.055 + rng.uniform(-0.03, 0.03)
+            rad = 0.52 - i * 0.045 + rng.uniform(-0.03, 0.03)
             lay.add(
                 stage,
                 (rad * 0.55 * math.cos(ang), rad * 0.55 * math.sin(ang), z),
-                (rad * 0.88, rad * 0.72, pitch - 0.04),
+                (rad * 0.82, rad * 0.68, pitch - 0.035),
                 strength=1.1 if i == 0 else (0.72 if stage == "DamageTop" else 0.92),
             )
     # Cap stones
     lay.add("DamageTop", (0, 0, height + 0.02), (0.5, 0.44, 0.26), strength=0.7)
     lay.add("DamageTop", (0.12, -0.08, height + 0.22), (0.32, 0.28, 0.2), strength=0.65)
+    lay.add("DamageTop", (-0.1, 0.1, height + 0.18), (0.28, 0.24, 0.16), strength=0.6)
     return lay
 
 
@@ -303,16 +302,26 @@ def kit_crystal(*, seed: int = 3) -> KitLayout:
     rng = random.Random(seed)
     lay = KitLayout("crystal")
     lay.add("RuinBase", (0, 0, 0.08), (0.95, 0.95, 0.12), strength=1.2, anchored=True)
-    facets = 5
-    rings = 6
-    height = 2.15
+    for wi in range(4):
+        ang = wi * (math.pi * 0.5) + 0.2
+        lay.add(
+            "RuinBase",
+            (0.42 * math.cos(ang), 0.42 * math.sin(ang), 0.1),
+            (0.22, 0.22, 0.12),
+            strength=1.15,
+            anchored=True,
+            material="Crystal",
+        )
+    facets = 6
+    rings = 8
+    height = 2.25
     pitch = height / rings
     for i in range(rings):
         z = 0.2 + pitch * (i + 0.45)
         stage = "DamageLower" if i == 0 else stage_for(z, height)
         if stage == "RuinBase":
             stage = "DamageLower"
-        s = 0.6 - i * 0.055
+        s = 0.62 - i * 0.048
         for fi in range(facets):
             ang = (fi + 0.5) * (2.0 * math.pi / facets) + rng.uniform(-0.04, 0.04)
             ox = s * 0.45 * math.cos(ang)
@@ -320,12 +329,126 @@ def kit_crystal(*, seed: int = 3) -> KitLayout:
             lay.add(
                 stage,
                 (ox, oy, z),
-                (s * 0.95, s * 0.7, pitch - 0.04),
+                (s * 0.88, s * 0.65, pitch - 0.035),
                 strength=0.78 if stage != "DamageTop" else 0.62,
                 material="Crystal",
             )
-    # Tip shard
+    # Tip shards
     lay.add("DamageTop", (0, 0, height + 0.05), (0.28, 0.22, 0.22), strength=0.55, material="Crystal")
+    lay.add("DamageTop", (0.08, 0.05, height + 0.22), (0.16, 0.14, 0.18), strength=0.48, material="Crystal")
+    lay.add("DamageTop", (-0.06, -0.04, height + 0.2), (0.14, 0.12, 0.16), strength=0.45, material="Crystal")
+    return lay
+
+
+def kit_sky_winch(*, seed: int = 821) -> KitLayout:
+    """Sky arena winch — pedestal + post wedges + boom + spool for localized hits."""
+    rng = random.Random(seed)
+    lay = KitLayout("sky_winch")
+    height = 2.6
+    material = "CitadelAshlar"
+    lay.add("RuinBase", (0, 0, 0.1), (1.35, 1.35, 0.18), strength=1.45, anchored=True, material=material)
+    for sx, sy in ((-1, -1), (-1, 1), (1, -1), (1, 1)):
+        lay.add(
+            "RuinBase",
+            (sx * 0.48, sy * 0.48, 0.1),
+            (0.28, 0.28, 0.16),
+            strength=1.4,
+            anchored=True,
+            material=material,
+        )
+    wedges, courses = 6, 8
+    radius = 0.42
+    pitch = (height - 0.35) / courses
+    for i in range(courses):
+        z = 0.28 + pitch * (i + 0.5)
+        stage = "DamageLower" if i < 2 else stage_for(z, height)
+        if stage == "RuinBase":
+            stage = "DamageLower"
+        r = radius * (1.1 if i == 0 else 1.0) * (1.0 + rng.uniform(-0.02, 0.02))
+        for wi in range(wedges):
+            ang = (wi + 0.5) * (2.0 * math.pi / wedges)
+            lay.add(
+                stage,
+                (r * 0.5 * math.cos(ang), r * 0.5 * math.sin(ang), z),
+                (r * 0.95, r * 0.75, pitch - 0.03),
+                strength=1.1 if i == 0 else 0.9,
+                material=material,
+            )
+    # Boom arm (segmented)
+    for i, x in enumerate((-0.15, 0.25, 0.65, 1.05)):
+        lay.add(
+            "DamageMiddle" if i < 2 else "DamageTop",
+            (x, 0.0, height - 0.15),
+            (0.38, 0.18, 0.16),
+            strength=0.85 if i < 2 else 0.7,
+            material=material,
+        )
+    # Spool rings at boom tip
+    for i, z in enumerate((height - 0.35, height - 0.15, height + 0.05)):
+        for wi in range(4):
+            ang = wi * (math.pi * 0.5) + 0.2
+            lay.add(
+                "DamageTop",
+                (1.15 + 0.18 * math.cos(ang), 0.18 * math.sin(ang), z),
+                (0.16, 0.14, 0.12),
+                strength=0.62,
+                material=material,
+            )
+    return lay
+
+
+def kit_sanctuary_brazier(*, seed: int = 831) -> KitLayout:
+    """Sanctuary brazier — pedestal ashlar + bowl rim + grate for material-contrast hits."""
+    rng = random.Random(seed)
+    lay = KitLayout("sanctuary_brazier")
+    material = "CitadelAshlar"
+    lay.add("RuinBase", (0, 0, 0.1), (1.15, 1.15, 0.18), strength=1.4, anchored=True, material=material)
+    for wi in range(6):
+        ang = (wi + 0.5) * (2.0 * math.pi / 6)
+        lay.add(
+            "RuinBase",
+            (0.48 * math.cos(ang), 0.48 * math.sin(ang), 0.12),
+            (0.26, 0.26, 0.14),
+            strength=1.35,
+            anchored=True,
+            material=material,
+        )
+    # Pedestal stem
+    for i in range(5):
+        z = 0.3 + i * 0.22
+        stage = "DamageLower" if i < 2 else "DamageMiddle"
+        r = 0.38 - i * 0.02
+        for wi in range(6):
+            ang = (wi + 0.5) * (2.0 * math.pi / 6) + rng.uniform(-0.02, 0.02)
+            lay.add(
+                stage,
+                (r * 0.45 * math.cos(ang), r * 0.45 * math.sin(ang), z),
+                (r * 0.9, r * 0.7, 0.18),
+                strength=1.05 if i == 0 else 0.92,
+                material=material,
+            )
+    # Bowl rim
+    bowl_z = 1.45
+    for wi in range(8):
+        ang = (wi + 0.5) * (2.0 * math.pi / 8)
+        lay.add(
+            "DamageTop",
+            (0.55 * math.cos(ang), 0.55 * math.sin(ang), bowl_z),
+            (0.22, 0.18, 0.14),
+            strength=0.7,
+            material=material,
+        )
+    # Inner grate / coals
+    for wi in range(6):
+        ang = wi * (2.0 * math.pi / 6) + 0.15
+        lay.add(
+            "DamageTop",
+            (0.22 * math.cos(ang), 0.22 * math.sin(ang), bowl_z - 0.08),
+            (0.16, 0.14, 0.1),
+            strength=0.55,
+            material="CitadelTrim",
+        )
+    lay.add("DamageTop", (0, 0, bowl_z + 0.12), (0.35, 0.35, 0.12), strength=0.5, material="CitadelTrim")
     return lay
 
 
@@ -812,9 +935,9 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
         lay.chunks = kept
         return lay, seed, "sanctuary_portal"
     if kind == "sky_winch":
-        return kit_column(kind, seed=821, height=2.4, radius=0.55, drums=7), 821, "sky_winch"
+        return kit_sky_winch(seed=821), 821, "sky_winch"
     if kind == "sanctuary_brazier":
-        return kit_column(kind, seed=831, height=1.8, radius=0.5, drums=6), 831, "brazier"
+        return kit_sanctuary_brazier(seed=831), 831, "brazier"
     if kind == "column":
         factory = (
             ROOT

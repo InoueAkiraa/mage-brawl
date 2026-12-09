@@ -153,25 +153,25 @@
     },
     {
       "kind": "sky_winch",
-      "chunks": 29,
-      "bonds": 142,
+      "chunks": 69,
+      "bonds": 458,
       "block_counts": {
-        "RuinBase": 1,
-        "DamageLower": 12,
-        "DamageMiddle": 8,
-        "DamageTop": 8
+        "RuinBase": 5,
+        "DamageLower": 18,
+        "DamageMiddle": 20,
+        "DamageTop": 26
       },
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/sky_winch.json"
     },
     {
       "kind": "sanctuary_brazier",
-      "chunks": 25,
-      "bonds": 124,
+      "chunks": 52,
+      "bonds": 296,
       "block_counts": {
-        "RuinBase": 1,
+        "RuinBase": 7,
         "DamageLower": 12,
-        "DamageMiddle": 8,
-        "DamageTop": 4
+        "DamageMiddle": 18,
+        "DamageTop": 15
       },
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/sanctuary_brazier.json"
     },
@@ -215,25 +215,25 @@
     },
     {
       "kind": "boulder",
-      "chunks": 30,
-      "bonds": 132,
+      "chunks": 61,
+      "bonds": 487,
       "block_counts": {
-        "RuinBase": 7,
-        "DamageLower": 5,
-        "DamageMiddle": 8,
-        "DamageTop": 10
+        "RuinBase": 9,
+        "DamageLower": 14,
+        "DamageMiddle": 14,
+        "DamageTop": 24
       },
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/boulder.json"
     },
     {
       "kind": "crystal",
-      "chunks": 32,
-      "bonds": 195,
+      "chunks": 56,
+      "bonds": 414,
       "block_counts": {
-        "RuinBase": 1,
-        "DamageLower": 10,
-        "DamageMiddle": 10,
-        "DamageTop": 11
+        "RuinBase": 5,
+        "DamageLower": 18,
+        "DamageMiddle": 18,
+        "DamageTop": 15
       },
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/crystal.json"
     },

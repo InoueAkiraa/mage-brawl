@@ -22,8 +22,8 @@
     },
     {
       "kind": "boulder",
-      "chunks": 30,
-      "bonds": 132
+      "chunks": 61,
+      "bonds": 487
     },
     {
       "kind": "column",
@@ -32,8 +32,8 @@
     },
     {
       "kind": "crystal",
-      "chunks": 32,
-      "bonds": 195
+      "chunks": 56,
+      "bonds": 414
     },
     {
       "kind": "glacier_buttress",
@@ -67,8 +67,8 @@
     },
     {
       "kind": "sanctuary_brazier",
-      "chunks": 25,
-      "bonds": 124
+      "chunks": 52,
+      "bonds": 296
     },
     {
       "kind": "sanctuary_portal",
@@ -82,8 +82,8 @@
     },
     {
       "kind": "sky_winch",
-      "chunks": 29,
-      "bonds": 142
+      "chunks": 69,
+      "bonds": 458
     },
     {
       "kind": "statue",
