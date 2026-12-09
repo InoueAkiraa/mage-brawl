@@ -1,6 +1,6 @@
 {
   "schema": "destruction.physx_readiness.v1",
-  "generated_at_utc": "2026-12-09T04:12:16.887578+00:00",
+  "generated_at_utc": "2026-12-09T04:16:35.174822+00:00",
   "headless_ready": true,
   "license_ok": false,
   "physx_artifacts_present": false,
@@ -21,10 +21,10 @@
     "unity_license": false
   },
   "blockers": [
-    "Unity Personal: UNITY_EMAIL+UNITY_PASSWORD \u2192 python3 tools/unity_pipeline/unity_personal_license.py activate (or UNITY_LICENSE / UnityEntitlementLicense.xml \u2014 .ulf is legacy)"
+    "Hub Personal already logged in (Microsoft Store ok): powershell -ExecutionPolicy Bypass -File tools/unity_pipeline/run_physx_gate_local.ps1 (UnityEntitlementLicense.xml \u2014 not .ulf). Optional cloud: UNITY_EMAIL+UNITY_PASSWORD activate."
   ],
   "next": [
-    "python3 tools/unity_pipeline/unity_personal_license.py status",
-    "python3 tools/unity_pipeline/destruction_physx_gate.py"
+    "On Windows with Hub Personal signed in: powershell -ExecutionPolicy Bypass -File tools/unity_pipeline/run_physx_gate_local.ps1",
+    "Entitlement path (Store Hub): %LOCALAPPDATA%\\Packages\\UnityTechnologies.UnityHub_*\\LocalCache\\Local\\Unity\\licenses\\UnityEntitlementLicense.xml"
   ]
 }

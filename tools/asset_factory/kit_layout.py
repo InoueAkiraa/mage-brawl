@@ -1168,6 +1168,7 @@ PREFER_FACTORY_KINDS = frozenset(
         "statue",
         "obelisk",
         "crystal",
+        "glass",  # parity with RuntimeMeshChunker / server PREFER_FACTORY_STEM → glass_03
         "astral_buttress",
         "glacier_buttress",
         "glacier_portal",

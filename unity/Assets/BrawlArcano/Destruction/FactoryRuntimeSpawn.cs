@@ -14,7 +14,11 @@ namespace BrawlArcano.Destruction {
             "door_05","window_08","stairs_14","foundation_02",
             "beam_17","roof_19","floor_27",
             // PreferFactory cover heroes (KitLayout→Factory stems) for Lab suite G / ashlar probes.
-            "tree_201","bigtree_202","statue_303","obelisk_404","crystal_301"
+            "tree_201","bigtree_202","statue_303","obelisk_404","crystal_301",
+            // Biome PreferFactory stems (portals/buttresses/props) for Lab ashlar probes.
+            "astral_buttress_501","glacier_buttress_502",
+            "glacier_portal_511","volcano_portal_512","sanctuary_portal_513",
+            "sky_winch_521","sanctuary_brazier_531"
         };
 
         public static GameObject TryLoadModel(string stem){
@@ -61,8 +65,9 @@ namespace BrawlArcano.Destruction {
             var s=stem.ToLowerInvariant();
             if(s.Contains("wood")||s.Contains("curtain")||s.Contains("beam")||s.Contains("tree"))return "wood";
             if(s.Contains("glass")||s.Contains("window")||s.Contains("crystal"))return "glass";
-            if(s.Contains("ice"))return "ice";
-            if(s.Contains("metal")||s.Contains("iron")||s.Contains("gate"))return "metal";
+            if(s.Contains("ice")||s.Contains("glacier"))return "ice";
+            if(s.Contains("metal")||s.Contains("iron")||s.Contains("gate")||s.Contains("winch"))return "metal";
+            if(s.Contains("volcano"))return "stone";
             if(s.Contains("roof")||s.Contains("floor"))return "wood";
             return "stone";
         }

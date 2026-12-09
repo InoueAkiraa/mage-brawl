@@ -14,7 +14,9 @@ public sealed class FactoryRuntimeSpawnTests {
         Assert.That(FactoryRuntimeSpawn.LabHeroes,Does.Contain("floor_27"));
         Assert.That(FactoryRuntimeSpawn.LabHeroes,Does.Contain("tree_201"));
         Assert.That(FactoryRuntimeSpawn.LabHeroes,Does.Contain("crystal_301"));
-        Assert.That(FactoryRuntimeSpawn.LabHeroes.Length,Is.GreaterThanOrEqualTo(20));
+        Assert.That(FactoryRuntimeSpawn.LabHeroes,Does.Contain("glacier_portal_511"));
+        Assert.That(FactoryRuntimeSpawn.LabHeroes,Does.Contain("sky_winch_521"));
+        Assert.That(FactoryRuntimeSpawn.LabHeroes.Length,Is.GreaterThanOrEqualTo(29));
     }
 
     [Test] public void DestructionJsonParsesFactoryNumberArrays(){

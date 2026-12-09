@@ -44,17 +44,44 @@ if (-not $Editor) {
 $env:UNITY_EDITOR = $Editor
 Write-Host "UNITY_EDITOR=$Editor"
 
-$storeLic = Get-ChildItem -Path "$env:LOCALAPPDATA\Packages" -Filter "UnityEntitlementLicense.xml" -Recurse -ErrorAction SilentlyContinue |
-  Where-Object { $_.FullName -match "UnityTechnologies\.UnityHub_" } |
+# Prefer the exact Store Hub entitlement path (UnityEntitlementLicense.xml — not .ulf).
+$storeLic = $null
+$storeExact = Get-ChildItem -Path "$env:LOCALAPPDATA\Packages" -Directory -Filter "UnityTechnologies.UnityHub_*" -ErrorAction SilentlyContinue |
+  ForEach-Object {
+    $p = Join-Path $_.FullName "LocalCache\Local\Unity\licenses\UnityEntitlementLicense.xml"
+    if (Test-Path $p) { Get-Item $p }
+  } |
   Select-Object -First 1
+if ($storeExact) {
+  $storeLic = $storeExact
+} else {
+  $storeLic = Get-ChildItem -Path "$env:LOCALAPPDATA\Packages" -Filter "UnityEntitlementLicense.xml" -Recurse -ErrorAction SilentlyContinue |
+    Where-Object { $_.FullName -match "UnityTechnologies\.UnityHub_" } |
+    Select-Object -First 1
+}
 if ($storeLic) {
   Write-Host "Store Hub entitlement: $($storeLic.FullName)"
+  if (-not $env:UNITY_LICENSE) {
+    $env:UNITY_LICENSE = $storeLic.FullName
+    Write-Host "UNITY_LICENSE=$($env:UNITY_LICENSE)"
+  }
 } else {
   $classic = Join-Path $env:LOCALAPPDATA "Unity\licenses\UnityEntitlementLicense.xml"
-  if (Test-Path $classic) { Write-Host "Classic Hub entitlement: $classic" }
+  if (Test-Path $classic) {
+    Write-Host "Classic Hub entitlement: $classic"
+    if (-not $env:UNITY_LICENSE) {
+      $env:UNITY_LICENSE = $classic
+      Write-Host "UNITY_LICENSE=$($env:UNITY_LICENSE)"
+    }
+  } else {
+    Write-Host "No UnityEntitlementLicense.xml found under Packages or Local\Unity\licenses — Hub must be signed in with Personal."
+  }
 }
 
 python tools/unity_pipeline/unity_personal_license.py status
+if ($LASTEXITCODE -ne 0) {
+  Write-Error "Unity Editor license not active. Open Hub (Microsoft Store ok), confirm Personal, then re-run. No .ulf required."
+}
 python tools/unity_pipeline/destruction_physx_gate.py
 if ($LASTEXITCODE -ne 0) {
   Write-Error "PhysX gate failed (exit $LASTEXITCODE). Fix tests/license then re-run."

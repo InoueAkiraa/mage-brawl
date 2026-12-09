@@ -88,6 +88,6 @@ Não versionar licenças/tokens (estão no `.gitignore`). Personal só se a cont
    - Só copiar o XML **sem** token de acesso costuma falhar headless — por isso email/senha é o caminho mais confiável nesta VM.
 4. Readiness (sem licença): `python3 tools/unity_pipeline/destruction_physx_readiness.py` → `docs/unity/destruction_physx_readiness.json` (`headless_ready`).
 5. Gate PhysX A–M: `python3 tools/unity_pipeline/destruction_physx_gate.py` → EditMode+PlayMode + `destruction_lab_suite_t.json` (`failed: 0`, **`physx: true`**, **`proxy: false`**) + metrics `destruction.test_m.physx.v1` em `docs/unity/destruction_test_m_physx_metrics.json` (summary em `destruction_test_m_physx.json`). O proxy headless (`write_lab_suite_t_proxy.py`) **não** satisfaz o gate.
-6. **No Windows com Hub já logado (Store ok):** `powershell -File tools/unity_pipeline/run_physx_gate_local.ps1` (ou `run_physx_gate_local.sh` no Linux) e faça commit dos artefatos gerados.
+6. **Caminho preferido no Windows com Hub já logado (Microsoft Store ok):** não precisa de `.ulf` nem de secrets na cloud — rode `powershell -ExecutionPolicy Bypass -File tools/unity_pipeline/run_physx_gate_local.ps1` (o script localiza `UnityEntitlementLicense.xml` em `%LOCALAPPDATA%\Packages\UnityTechnologies.UnityHub_*\...`) e faça commit dos artefatos gerados. No Linux: `run_physx_gate_local.sh`.
 
 Enterprise/Industry/serial legado: `alf` + https://license.unity3d.com/manual ainda vale (`python3 tools/unity_pipeline/unity_personal_license.py alf`).

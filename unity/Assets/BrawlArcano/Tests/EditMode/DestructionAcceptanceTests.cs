@@ -75,7 +75,8 @@ public sealed class DestructionAcceptanceTests {
         Assert.That(FactoryRuntimeSpawn.LabHeroes,Is.Not.Null.And.Length.GreaterThanOrEqualTo(10));
         var need=new[]{
             "wall_stone_42","pillar_11","wizard_tower_99","bridge_21","house_55","wall_wood_07","glass_03",
-            "tree_201","bigtree_202","statue_303","obelisk_404","crystal_301"
+            "tree_201","bigtree_202","statue_303","obelisk_404","crystal_301",
+            "astral_buttress_501","glacier_portal_511","sky_winch_521","sanctuary_brazier_531"
         };
         foreach(var stem in need)
             Assert.That(System.Array.Exists(FactoryRuntimeSpawn.LabHeroes,h=>h==stem),Is.True,stem);

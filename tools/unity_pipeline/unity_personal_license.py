@@ -67,6 +67,42 @@ DEFAULT_LICENSE_CANDIDATES = (
 )
 
 
+def windows_hub_entitlement_paths() -> list[Path]:
+    """Microsoft Store Hub + classic Windows Hub entitlement XML locations.
+
+    Modern Personal never creates C:\\ProgramData\\Unity\\Unity_lic.ulf — the live
+    file is UnityEntitlementLicense.xml (confirmed for Store Hub under Packages).
+    """
+    out: list[Path] = []
+    local = os.environ.get("LOCALAPPDATA", "").strip()
+    if not local:
+        # Fall back to the conventional Windows profile path when unset (Linux CI).
+        win_home = Path.home() / "AppData" / "Local"
+        if win_home.is_dir():
+            local = str(win_home)
+    if not local:
+        return out
+    local_p = Path(local)
+    classic = local_p / "Unity" / "licenses" / "UnityEntitlementLicense.xml"
+    out.append(classic)
+    packages = local_p / "Packages"
+    if packages.is_dir():
+        for hub in sorted(packages.glob("UnityTechnologies.UnityHub_*")):
+            candidate = (
+                hub
+                / "LocalCache"
+                / "Local"
+                / "Unity"
+                / "licenses"
+                / "UnityEntitlementLicense.xml"
+            )
+            out.append(candidate)
+            # Also accept any nested UnityEntitlementLicense.xml under that Hub package.
+            if hub.is_dir():
+                out.extend(sorted(hub.rglob("UnityEntitlementLicense.xml")))
+    return out
+
+
 def unity_editor() -> Path:
     env = os.environ.get("UNITY_EDITOR")
     if env:
@@ -188,6 +224,8 @@ def iter_license_candidates(explicit: Path | None = None) -> list[Path]:
     out: list[Path] = []
     if explicit is not None:
         out.append(explicit.expanduser())
+    # Windows Hub entitlement first when present (Store Hub path user-confirmed).
+    out.extend(windows_hub_entitlement_paths())
     out.extend(DEFAULT_LICENSE_CANDIDATES)
     if ARTIFACTS.is_dir():
         out.extend(sorted(ARTIFACTS.glob("*.ulf")))

@@ -100,17 +100,31 @@ def main() -> int:
     blockers = []
     if not license_ok:
         blockers.append(
-            "Unity Personal: UNITY_EMAIL+UNITY_PASSWORD → "
-            "python3 tools/unity_pipeline/unity_personal_license.py activate "
-            "(or UNITY_LICENSE / UnityEntitlementLicense.xml — .ulf is legacy)"
+            "Hub Personal already logged in (Microsoft Store ok): "
+            "powershell -ExecutionPolicy Bypass -File tools/unity_pipeline/run_physx_gate_local.ps1 "
+            "(UnityEntitlementLicense.xml — not .ulf). "
+            "Optional cloud: UNITY_EMAIL+UNITY_PASSWORD activate."
         )
     if license_ok and not physx_artifacts:
         blockers.append(
-            "Run: python3 tools/unity_pipeline/destruction_physx_gate.py"
+            "Run: python3 tools/unity_pipeline/destruction_physx_gate.py "
+            "(or run_physx_gate_local.ps1 on Windows Hub)"
         )
     for k, v in checks.items():
         if not v and k not in ("lab_suite_artifact", "metrics_artifact", "editmode_xml", "playmode_xml", "unity_license"):
             blockers.append(f"failed check: {k}")
+
+    next_steps = [
+        "powershell -ExecutionPolicy Bypass -File tools/unity_pipeline/run_physx_gate_local.ps1",
+        "commit docs/unity/destruction_lab_suite_t.json + destruction_test_m_physx*.json",
+    ]
+    if not license_ok:
+        next_steps = [
+            "On Windows with Hub Personal signed in: "
+            "powershell -ExecutionPolicy Bypass -File tools/unity_pipeline/run_physx_gate_local.ps1",
+            "Entitlement path (Store Hub): "
+            "%LOCALAPPDATA%\\Packages\\UnityTechnologies.UnityHub_*\\LocalCache\\Local\\Unity\\licenses\\UnityEntitlementLicense.xml",
+        ]
 
     report = {
         "schema": "destruction.physx_readiness.v1",
@@ -121,10 +135,7 @@ def main() -> int:
         "overall_ready": overall,
         "checks": checks,
         "blockers": blockers,
-        "next": [
-            "python3 tools/unity_pipeline/unity_personal_license.py status",
-            "python3 tools/unity_pipeline/destruction_physx_gate.py",
-        ],
+        "next": next_steps,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
