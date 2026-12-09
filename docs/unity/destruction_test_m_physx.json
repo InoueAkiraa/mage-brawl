@@ -1,10 +1,21 @@
 {
-  "schema": 1,
-  "method": "Unity Test Framework EditMode+PlayMode after Personal license",
+  "schema": 2,
+  "method": "Unity Test Framework EditMode+PlayMode + Lab suite T after Personal license",
   "license": "missing",
   "overall_ok": false,
   "blocker": "Unity Editor license entitlement unavailable",
   "personal_path": "Unity Hub → Personal → copy Unity_lic.ulf → install-lic",
   "install": "python3 tools/unity_pipeline/unity_personal_license.py install-lic --ulf /caminho/Unity_lic.ulf",
-  "note": "Unity 6 Personal is Hub-only; ALF→ULF is not for Personal"
+  "secret": "UNITY_LICENSE (full .ulf contents) via Cursor secure form / environment secrets",
+  "after_license": [
+    "python3 tools/unity_pipeline/unity_personal_license.py status",
+    "python3 tools/unity_pipeline/destruction_physx_gate.py"
+  ],
+  "artifacts": {
+    "lab_suite_t": "docs/unity/destruction_lab_suite_t.json",
+    "metrics": "docs/unity/destruction_test_m_physx.json",
+    "editmode": "art-review/unity-migration/editmode.xml",
+    "playmode": "art-review/unity-migration/playmode.xml"
+  },
+  "note": "Unity 6 Personal is Hub-only; ALF→ULF is not for Personal. Headless Bullet ≠ PhysX."
 }

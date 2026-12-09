@@ -312,8 +312,39 @@ public sealed class DestructionLabSmoke {
         Assert.That(json,Does.Contain("avgMs"));
         Assert.That(json,Does.Contain("activeRB"));
         Assert.That(m.LastReport,Is.Not.EqualTo("—"));
+        // Persist for destruction_physx_gate.py (schema destruction.test_m.physx.v1).
+        var path=System.IO.Path.GetFullPath(
+            System.IO.Path.Combine(Application.dataPath,"../../docs/unity/destruction_test_m_physx.json"));
+        m.WriteJson(path);
+        Assert.That(System.IO.File.Exists(path),Is.True);
+        Assert.That(System.IO.File.ReadAllText(path),Does.Contain("destruction.test_m.physx.v1"));
         Object.Destroy(wall);
         Object.Destroy(host);
+        yield return null;
+    }
+
+    [UnityTest] public IEnumerator TestNet_AuthoritativeBreaksDoNotOverCascadeUnderPhysX(){
+        // Server owns cascade; client must only detach listed chunks even with PhysX active.
+        var root=new GameObject("PillarNet");
+        var building=root.AddComponent<DestructibleBuilding>();
+        building.MaterialProfile=DestructibleMaterialCatalog.Get("stone");
+        var chunks=new Transform[6];
+        for(int i=0;i<6;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=i==0?"Block_RuinBase_001":$"Block_Damage_{i:000}";
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(0,i+.5f,0);
+            chunks[i]=g.transform;
+        }
+        building.BindChunks(chunks);
+        int before=building.AliveChunkCount;
+        var mid=chunks[2];
+        int n=building.ApplyAuthoritativeBreaks(new[]{mid.name},new[]{mid.position});
+        yield return new WaitForFixedUpdate();
+        yield return new WaitForFixedUpdate();
+        Assert.That(n,Is.GreaterThanOrEqualTo(1));
+        Assert.That(building.AliveChunkCount,Is.EqualTo(before-n),"PhysX must not invent extra local cascade on net path");
+        Object.Destroy(root);
         yield return null;
     }
 

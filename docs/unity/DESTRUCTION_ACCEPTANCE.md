@@ -71,12 +71,12 @@ Não versionar `.ulf`/tokens (estão no `.gitignore`). Personal só se a conta f
    - Linux: `~/.local/share/unity3d/Unity/Unity_lic.ulf`
    - macOS: `/Library/Application Support/Unity/Unity_lic.ulf`
    - Windows: `C:\ProgramData\Unity\Unity_lic.ulf`
-3. Instale na VM:
+3. Instale na VM (arquivo **ou** secret `UNITY_LICENSE` com o conteúdo do `.ulf` no formulário seguro / secrets do ambiente):
    ```sh
    python3 tools/unity_pipeline/unity_personal_license.py install-lic --ulf /caminho/Unity_lic.ulf
    # ou: export UNITY_LICENSE="$(cat Unity_lic.ulf)" && python3 tools/unity_pipeline/unity_personal_license.py install-lic
    python3 tools/unity_pipeline/unity_personal_license.py status   # LICENSE OK
    ```
-4. Gate PhysX A–M: `python3 tools/unity_pipeline/destruction_physx_gate.py` → `docs/unity/destruction_test_m_physx.json` (+ Lab tecla **T**).
+4. Gate PhysX A–M: `python3 tools/unity_pipeline/destruction_physx_gate.py` → exige EditMode+PlayMode + `destruction_lab_suite_t.json` + metrics `destruction.test_m.physx.v1` em `docs/unity/destruction_test_m_physx.json`.
 
 Enterprise/Industry/serial legado: `alf` + https://license.unity3d.com/manual ainda vale (`python3 tools/unity_pipeline/unity_personal_license.py alf`).

@@ -95,19 +95,30 @@ def main() -> None:
 
     if not try_install_from_env():
         blocked = {
-            "schema": 1,
-            "method": "Unity Test Framework EditMode+PlayMode after Personal license",
+            "schema": 2,
+            "method": "Unity Test Framework EditMode+PlayMode + Lab suite T after Personal license",
             "license": "missing",
             "overall_ok": False,
             "blocker": "Unity Editor license entitlement unavailable",
             "personal_path": "Unity Hub → Personal → copy Unity_lic.ulf → install-lic",
             "install": "python3 tools/unity_pipeline/unity_personal_license.py install-lic --ulf /caminho/Unity_lic.ulf",
-            "note": "Unity 6 Personal is Hub-only; ALF→ULF is not for Personal",
+            "secret": "UNITY_LICENSE (full .ulf contents) via Cursor secure form / environment secrets",
+            "after_license": [
+                "python3 tools/unity_pipeline/unity_personal_license.py status",
+                "python3 tools/unity_pipeline/destruction_physx_gate.py",
+            ],
+            "artifacts": {
+                "lab_suite_t": "docs/unity/destruction_lab_suite_t.json",
+                "metrics": "docs/unity/destruction_test_m_physx.json",
+                "editmode": "art-review/unity-migration/editmode.xml",
+                "playmode": "art-review/unity-migration/playmode.xml",
+            },
+            "note": "Unity 6 Personal is Hub-only; ALF→ULF is not for Personal. Headless Bullet ≠ PhysX.",
         }
         OUT.parent.mkdir(parents=True, exist_ok=True)
         OUT.write_text(json.dumps(blocked, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print("WROTE", OUT)
-        print("PHYSX_GATE BLOCKED: Unity Personal via Hub → Unity_lic.ulf → install-lic")
+        print("PHYSX_GATE BLOCKED: Unity Personal via Hub → Unity_lic.ulf → install-lic (or UNITY_LICENSE secret)")
         raise SystemExit(2)
 
     REVIEW.mkdir(parents=True, exist_ok=True)
@@ -132,11 +143,15 @@ def main() -> None:
     smoke = play.get("destruction_cases") or []
     smoke_failed = sum(1 for c in smoke if c.get("result") not in ("Passed", "Skipped", ""))
     suite_failed = int((suite or {}).get("failed") or 0)
+    metrics_ok = bool(metrics and "avgMs" in metrics and metrics.get("schema") == "destruction.test_m.physx.v1")
+    suite_ok = bool(suite and suite.get("schema") == "destruction.lab_suite_t.v1" and suite_failed == 0)
     overall = (
         edit.get("failed", 1) == 0
         and play.get("failed", 1) == 0
         and bool(play.get("present"))
-        and suite_failed == 0
+        and suite_ok
+        and metrics_ok
+        and smoke_failed == 0
     )
     report = {
         "schema": 2,
@@ -146,7 +161,9 @@ def main() -> None:
         "playmode": play,
         "destruction_lab_smoke": smoke,
         "lab_suite_t": suite,
-        "metrics": metrics if metrics and "avgMs" in metrics else None,
+        "metrics": metrics if metrics_ok else None,
+        "metrics_ok": metrics_ok,
+        "suite_ok": suite_ok,
         "overall_ok": overall,
         "smoke_failed": smoke_failed,
         "suite_failed": suite_failed,

@@ -15,6 +15,10 @@ public sealed class DestructionAcceptanceTests {
         return g;
     }
 
+    [Test] public void ContactPadMatchesServerChunkContactPad(){
+        Assert.That(DestructibleBuilding.ContactPad,Is.EqualTo(0.12f).Within(0.0001f));
+    }
+
     [Test] public void ApplyImpactHasNoArtificialMaxBreakCap(){
         // Former maxBreak≈3+energy*0.08 under-broke vs server; radius must be the only localizer.
         var root=new GameObject("wide_wall");

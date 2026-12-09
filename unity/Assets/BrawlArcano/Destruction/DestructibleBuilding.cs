@@ -334,7 +334,8 @@ namespace BrawlArcano.Destruction {
             return n;
         }
 
-        const float ContactPad=0.12f; // parity with server aabbTouch pad
+        /// <summary>Support-neighbor AABB pad — keep equal to server CHUNK_CONTACT_PAD (destructionChunks.ts).</summary>
+        public const float ContactPad=0.12f;
 
         void FillProximityBonds(Transform[] chunks,int n,bool onlyOrphans,float strengthScale=1f){
             if(chunks==null||graph==null||n<=0)return;
