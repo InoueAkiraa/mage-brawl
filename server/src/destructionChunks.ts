@@ -53,10 +53,20 @@ const DAMAGE_KIT_DIR = path.resolve(
   __dirname,
   "../../unity/Assets/BrawlArcano/Resources/Destruction/DamageKits",
 );
+const FACTORY_DIR = path.resolve(
+  __dirname,
+  "../../unity/Assets/BrawlArcano/Resources/Destruction/Factory",
+);
+
+/** Kinds where factory hero ashlar beats thin DamageKit drums (mirrors PreferFactoryOverDamageKit). */
+const PREFER_FACTORY_STEM: Record<string, string> = {
+  tower: "wizard_tower_99",
+};
 
 const planCache = new Map<string, RuntimePlan | null>();
 const kitCache = new Map<string, RuntimePlan | null>();
 const damageKitCache = new Map<string, RuntimePlan | null>();
+const factoryCache = new Map<string, RuntimePlan | null>();
 const layoutCache = new Map<string, SizedCell[]>();
 /** Bond adjacency for kit/damage-kit layouts (null → AABB cascade). */
 const bondAdjCache = new Map<string, Map<string, string[]> | null>();
@@ -102,6 +112,11 @@ export function planKeyFor(kind: string | undefined | null): string | null {
       return "arcade";
     case "astral_buttress":
     case "glacier_buttress":
+    case "glacier_portal":
+    case "volcano_portal":
+    case "sanctuary_portal":
+    case "sky_winch":
+    case "sanctuary_brazier":
       return k;
     case "pillar":
       return "column";
@@ -146,9 +161,32 @@ function loadDamageKit(kind: string): RuntimePlan | null {
   return loadJsonLayout(DAMAGE_KIT_DIR, `damage_${kind}`, damageKitCache);
 }
 
+function loadFactoryManifest(stem: string): RuntimePlan | null {
+  if (!stem) return null;
+  if (factoryCache.has(stem)) return factoryCache.get(stem) ?? null;
+  for (const name of [`${stem}.hier.manifest`, `${stem}.manifest`]) {
+    const file = path.join(FACTORY_DIR, `${name}.json`);
+    if (!fs.existsSync(file)) continue;
+    try {
+      const plan = JSON.parse(fs.readFileSync(file, "utf8")) as RuntimePlan;
+      factoryCache.set(stem, plan);
+      return plan;
+    } catch {
+      /* try next */
+    }
+  }
+  factoryCache.set(stem, null);
+  return null;
+}
+
 function sourcePlanFor(sd: StructureDef): RuntimePlan | null {
   const kind = (sd.kind || "").trim().toLowerCase();
   const key = planKeyFor(kind);
+  const factoryStem = PREFER_FACTORY_STEM[kind] || (key ? PREFER_FACTORY_STEM[key] : undefined);
+  if (factoryStem) {
+    const factory = loadFactoryManifest(factoryStem);
+    if (factory?.chunks && factory.chunks.length >= 4) return factory;
+  }
   return (
     (kind ? loadDamageKit(kind) : null) ||
     (key ? loadDamageKit(key) : null) ||
@@ -339,9 +377,24 @@ function layoutFromSource(
   return cells.length >= 4 ? cells : null;
 }
 
+function layoutFromFactory(sd: StructureDef, maxChunks: number): SizedCell[] | null {
+  const kind = (sd.kind || "").trim().toLowerCase();
+  const key = planKeyFor(kind);
+  const stem = PREFER_FACTORY_STEM[kind] || (key ? PREFER_FACTORY_STEM[key] : undefined);
+  if (!stem) return null;
+  const plan = loadFactoryManifest(stem);
+  if (!plan) return null;
+  return layoutFromSource(sd, plan, maxChunks, true);
+}
+
 function layoutFromDamageKit(sd: StructureDef, maxChunks: number): SizedCell[] | null {
   const kind = (sd.kind || "").trim().toLowerCase();
   const key = planKeyFor(kind);
+  // PreferFactory kinds skip thin DamageKits when factory ashlar is available.
+  if (PREFER_FACTORY_STEM[kind] || (key && PREFER_FACTORY_STEM[key])) {
+    const fromFactory = layoutFromFactory(sd, maxChunks);
+    if (fromFactory && fromFactory.length >= 4) return fromFactory;
+  }
   const kit = (kind ? loadDamageKit(kind) : null) || (key ? loadDamageKit(key) : null);
   if (!kit) return null;
   return layoutFromSource(sd, kit, maxChunks, true);
@@ -614,6 +667,23 @@ export function elementIntensityScale(kind: string | undefined | null, element: 
   return table[mat]?.[e] ?? 1;
 }
 
+/** Softener elements that leave residual strength scale for successive hits (client MaterialWeakenZone parity). */
+export function isSoftenElement(element: string | undefined | null): boolean {
+  const e = (element || "").trim().toLowerCase();
+  return e === "water" || e === "ice" || e === "fire" || e === "thunder" || e === "chaos" || e === "chaos_neutral" || e === "wind";
+}
+
+export function softenAmountForElement(element: string | undefined | null): number {
+  const e = (element || "").trim().toLowerCase();
+  if (e === "water") return 0.28;
+  if (e === "ice") return 0.4;
+  if (e === "fire") return 0.38;
+  if (e === "thunder") return 0.42;
+  if (e === "chaos" || e === "chaos_neutral") return 0.48;
+  if (e === "wind") return 0.18;
+  return 0;
+}
+
 export function predictBrokenChunks(
   sd: StructureDef,
   ox: number,
@@ -623,6 +693,8 @@ export function predictBrokenChunks(
   intensity: number,
   priorBroken: ReadonlySet<string> | null = null,
   element: string | null = null,
+  /** Residual strength scales from prior elemental softeners (name → 0..1 multiplier). */
+  strengthScale: ReadonlyMap<string, number> | null = null,
 ): BrokenChunkHit {
   const cells = layoutChunksWithSize(sd);
   const r = Math.max(0.25, radius);
@@ -637,7 +709,8 @@ export function predictBrokenChunks(
     const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
     if (dist > r) continue;
     const falloff = 1 - Math.min(1, dist / r);
-    const need = c.strength * 0.55;
+    const soft = strengthScale?.get(c.name) ?? 1;
+    const need = c.strength * Math.max(0.08, soft) * 0.55;
     if (scaled * falloff >= need * 0.35) {
       hits.push(c);
       hitNames.add(c.name);

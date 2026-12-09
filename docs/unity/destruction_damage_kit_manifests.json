@@ -41,6 +41,11 @@
       "bonds": 22
     },
     {
+      "kind": "glacier_portal",
+      "chunks": 148,
+      "bonds": 411
+    },
+    {
       "kind": "icepillar",
       "chunks": 8,
       "bonds": 7
@@ -61,9 +66,24 @@
       "bonds": 131
     },
     {
+      "kind": "sanctuary_brazier",
+      "chunks": 4,
+      "bonds": 3
+    },
+    {
+      "kind": "sanctuary_portal",
+      "chunks": 148,
+      "bonds": 411
+    },
+    {
       "kind": "shrine",
       "chunks": 34,
       "bonds": 82
+    },
+    {
+      "kind": "sky_winch",
+      "chunks": 5,
+      "bonds": 4
     },
     {
       "kind": "statue",
@@ -72,13 +92,18 @@
     },
     {
       "kind": "tower",
-      "chunks": 11,
-      "bonds": 10
+      "chunks": 64,
+      "bonds": 113
     },
     {
       "kind": "tree",
       "chunks": 9,
       "bonds": 8
+    },
+    {
+      "kind": "volcano_portal",
+      "chunks": 148,
+      "bonds": 411
     },
     {
       "kind": "wall",

@@ -46,35 +46,43 @@ namespace BrawlArcano.Destruction {
             if(IsIceKind(kind))mat=IceAshlarMaterial(mat);
 
             // Net-sync path: same envelope as server destructionChunks.destructibleEnvelope.
-            // DamageKits FBX → Factory Buildings FBX → KitLayouts → Plans → grid.
-            // brokenCenters still map when factory Block_* names diverge from server KitLayouts.
+            // PreferFactory kinds (tower) → Factory hero before thin DamageKit drums.
+            // Else DamageKits FBX → Factory → KitLayouts → Plans → grid.
             if(spec!=null){
                 var env=EnvelopeFromSpec(spec);
                 if(env.size.sqrMagnitude>.01f){
-                    int fromFbxEnv=TrySpawnFromDamageKit(visualRoot,kind,env,maxChunks);
-                    if(fromFbxEnv>=4){if(IsIceKind(kind))TintIceAshlar(visualRoot);return fromFbxEnv;}
-                    int fromFactoryEnv=TrySpawnFromFactoryBuilding(visualRoot,kind,env,maxChunks);
-                    if(fromFactoryEnv>=4){if(IsIceKind(kind))TintIceAshlar(visualRoot);return fromFactoryEnv;}
-                    int fromKitEnv=TrySpawnFromKitLayout(visualRoot,kind,env,mat,maxChunks);
-                    if(fromKitEnv>=4)return fromKitEnv;
-                    int fromPlanEnv=TrySpawnFromPlan(visualRoot,kind,env,mat,maxChunks);
-                    if(fromPlanEnv>=4)return fromPlanEnv;
-                    int synced=SpawnGrid(visualRoot,kind,env,mat,cell,maxChunks);
+                    int synced=TrySpawnAshlarPipeline(visualRoot,kind,env,mat,cell,maxChunks);
                     if(synced>=4)return synced;
                 }
             }
 
             Bounds layout=DestructibleVisualBounds(world,kind);
-            int fromFbx=TrySpawnFromDamageKit(visualRoot,kind,layout,maxChunks);
-            if(fromFbx>=4){if(IsIceKind(kind))TintIceAshlar(visualRoot);return fromFbx;}
-            int fromFactory=TrySpawnFromFactoryBuilding(visualRoot,kind,layout,maxChunks);
-            if(fromFactory>=4){if(IsIceKind(kind))TintIceAshlar(visualRoot);return fromFactory;}
-            int fromKit=TrySpawnFromKitLayout(visualRoot,kind,layout,mat,maxChunks);
-            if(fromKit>=4)return fromKit;
-            int fromPlan=TrySpawnFromPlan(visualRoot,kind,layout,mat,maxChunks);
-            if(fromPlan>=4)return fromPlan;
+            return TrySpawnAshlarPipeline(visualRoot,kind,layout,mat,cell,maxChunks);
+        }
 
-            return SpawnGrid(visualRoot,kind,layout,mat,cell,maxChunks);
+        /// <summary>tower uses wizard_tower_99 (~400 ashlar); damage_tower was an 11-drum pillar alias.</summary>
+        public static bool PreferFactoryOverDamageKit(string kind){
+            if(string.IsNullOrEmpty(kind))return false;
+            kind=kind.Trim().ToLowerInvariant();
+            return kind=="tower";
+        }
+
+        static int TrySpawnAshlarPipeline(Transform visualRoot,string kind,Bounds world,Material mat,float cell,int maxChunks){
+            if(PreferFactoryOverDamageKit(kind)){
+                int fromFactoryFirst=TrySpawnFromFactoryBuilding(visualRoot,kind,world,maxChunks);
+                if(fromFactoryFirst>=4){if(IsIceKind(kind))TintIceAshlar(visualRoot);return fromFactoryFirst;}
+            }
+            int fromFbx=TrySpawnFromDamageKit(visualRoot,kind,world,maxChunks);
+            if(fromFbx>=4){if(IsIceKind(kind))TintIceAshlar(visualRoot);return fromFbx;}
+            if(!PreferFactoryOverDamageKit(kind)){
+                int fromFactory=TrySpawnFromFactoryBuilding(visualRoot,kind,world,maxChunks);
+                if(fromFactory>=4){if(IsIceKind(kind))TintIceAshlar(visualRoot);return fromFactory;}
+            }
+            int fromKit=TrySpawnFromKitLayout(visualRoot,kind,world,mat,maxChunks);
+            if(fromKit>=4)return fromKit;
+            int fromPlan=TrySpawnFromPlan(visualRoot,kind,world,mat,maxChunks);
+            if(fromPlan>=4)return fromPlan;
+            return SpawnGrid(visualRoot,kind,world,mat,cell,maxChunks);
         }
 
         public static bool IsIceKind(string kind){
@@ -363,7 +371,9 @@ namespace BrawlArcano.Destruction {
                 "column" or "basalt" or "icepillar" or "wall" or "parapet" or "arcade"
                     or "footprint" or "house" or "ruin" or "shrine" or "reliquary" or "tower" or "boulder" or "crystal"
                     or "tree" or "bigtree" or "statue"
-                    or "astral_buttress" or "glacier_buttress"=>kind,
+                    or "astral_buttress" or "glacier_buttress"
+                    or "glacier_portal" or "volcano_portal" or "sanctuary_portal"
+                    or "sky_winch" or "sanctuary_brazier"=>kind,
                 // Citadel wings/gates: KitLayout bonds from wall/arcade; DamageKits keep dedicated FBX.
                 "wing_wall"=>"wall",
                 "observatory_gate"=>"arcade",

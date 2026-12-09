@@ -454,6 +454,24 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
         return kit_buttress(kind, seed=701, height=7.05, ice=False), 701, "flying_buttress"
     if kind == "glacier_buttress":
         return kit_buttress(kind, seed=702, height=6.4, ice=True), 702, "flying_buttress"
+    if kind in ("glacier_portal", "volcano_portal", "sanctuary_portal"):
+        # Thick gate shell with open mouth — localized hole through sanctuary facade.
+        seed = {"glacier_portal": 811, "volcano_portal": 812, "sanctuary_portal": 813}[kind]
+        ice = kind == "glacier_portal"
+        lay = kit_wall(kind, seed=seed, width=5.4, height=7.0, depth=1.7)
+        # Carve a doorway by dropping center cells in lower rows (keep lintel).
+        kept = []
+        for c in lay.chunks:
+            x, z = c["center"][0], c["center"][2]
+            if abs(x) < 1.05 and 0.35 < z < 3.6 and "RuinBase" not in c["name"]:
+                continue
+            kept.append(c)
+        lay.chunks = kept
+        return lay, seed, "sanctuary_portal"
+    if kind == "sky_winch":
+        return kit_column(kind, seed=821, height=2.0, radius=0.55, drums=4), 821, "sky_winch"
+    if kind == "sanctuary_brazier":
+        return kit_column(kind, seed=831, height=1.4, radius=0.48, drums=3), 831, "brazier"
     if kind == "column":
         return kit_column(kind, seed=11, height=4.0, radius=0.42, drums=8), 11, "pillar"
     if kind == "basalt":
@@ -475,6 +493,45 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
     if kind == "reliquary":
         return kit_wall(kind, seed=56, width=2.2, height=2.0, depth=1.8), 56, "house"
     if kind == "tower":
+        # Prefer wizard_tower factory ashlar when Resources Factory manifest exists (not 11 drums).
+        factory = (
+            ROOT
+            / "unity/Assets/BrawlArcano/Resources/Destruction/Factory/wizard_tower_99.hier.manifest.json"
+        )
+        if factory.is_file():
+            src = json.loads(factory.read_text(encoding="utf-8"))
+            lay = KitLayout(kind)
+            chunks = list(src.get("chunks") or [])
+
+            def _prio(name: str) -> int:
+                if "RuinBase" in name or "Foundation" in name:
+                    return 0
+                if "DamageLower" in name:
+                    return 1
+                if "DamageTop" in name:
+                    return 3
+                return 2
+
+            chunks.sort(key=lambda c: (_prio(c.get("name") or ""), c.get("name") or ""))
+            for c in chunks[:64]:
+                name = c.get("name") or c.get("id") or "Block_Damage_000"
+                # Re-emit under KitLayout naming contract when possible; else keep factory id.
+                lay.chunks.append(
+                    {
+                        "id": name,
+                        "name": name,
+                        "role": c.get("role") or "ashlar",
+                        "material": c.get("material") or "CitadelAshlar",
+                        "structural": c.get("structural", True),
+                        "anchored": bool(c.get("anchored")),
+                        "strength": float(c.get("strength") or 1.0),
+                        "center": list(c.get("center") or [0, 0, 0]),
+                        "size": list(c.get("size") or [0.4, 0.4, 0.4]),
+                    }
+                )
+                if c.get("anchored") or "RuinBase" in name:
+                    lay._counts["RuinBase"] = lay._counts.get("RuinBase", 0) + 1
+            return lay, 99, "wizard_tower_factory"
         return kit_column(kind, seed=99, height=5.5, radius=0.7, drums=10), 99, "pillar"
     if kind == "boulder":
         return kit_boulder(seed=2), 2, "foundation"
@@ -500,6 +557,11 @@ KINDS = (
     "house",
     "astral_buttress",
     "glacier_buttress",
+    "glacier_portal",
+    "volcano_portal",
+    "sanctuary_portal",
+    "sky_winch",
+    "sanctuary_brazier",
     "ruin",
     "shrine",
     "reliquary",
@@ -521,10 +583,12 @@ def export_all(kinds: list[str] | None = None) -> dict:
         path = OUT / f"{kind}.json"
         path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
         write_meta(path, META)
-        # Validate naming contract used by authored FBX kits.
+        # Validate naming contract used by authored FBX kits / factory uplift.
         for c in payload["chunks"]:
             assert c["name"].startswith("Block_"), c["name"]
-            assert any(c["name"].startswith(f"Block_{s}_") for s in STAGES), c["name"]
+            staged = any(c["name"].startswith(f"Block_{s}_") for s in STAGES)
+            factory = bool(__import__("re").match(r"Block_Damage_\d{3,}$", c["name"]))
+            assert staged or factory, c["name"]
         written.append(
             {
                 "kind": kind,

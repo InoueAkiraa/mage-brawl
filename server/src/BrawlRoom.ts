@@ -15,6 +15,9 @@ import {
   containsSolid,
   pushOutSolid,
   sweepStructureSolid,
+  layoutChunksWithSize,
+  isSoftenElement,
+  softenAmountForElement,
 } from "./destructionChunks.js";
 
 const TICK_MS = 1000 / 30;
@@ -98,6 +101,8 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
   private brokenAt = new Map<string, number>();
   /** Authoritative playable holes: structure id → broken Block_Damage_* names. */
   private brokenChunks = new Map<string, Set<string>>();
+  /** Residual strength scales from elemental softeners (structure id → chunk → 0..1). */
+  private chunkSoften = new Map<string, Map<string, number>>();
   private traps: TrapRun[] = [];
   /** Opaque late-join ferry: recent structure destruction impacts (no StructureState schema change). */
   private destructionEvents: Array<Record<string, unknown>> = [];
@@ -787,6 +792,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     for(const [wid,w] of this.state.walls)if(w.owner===id){
       this.state.walls.delete(wid);
       this.brokenChunks.delete(wid);
+      this.chunkSoften.delete(wid);
     }
     const wid=`w${this.nextId++}`;
     const w=new IceWall();w.owner=id;w.x=x;w.y=floor.y;w.z=z;w.ry=ry;w.w=spec.width;w.d=spec.depth;w.h=spec.height;w.hp=spec.hp;w.maxHp=spec.hp;w.ttl=spec.time;
@@ -817,8 +823,9 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     const spellId=spell?.id??kind;
     const element=spell?.element??(e??kind);
     const prior=this.brokenChunks.get(id)??null;
-    const hit=predictBrokenChunks(sd,hx,hy,hz,radius,intensity,prior,element);
+    const hit=predictBrokenChunks(sd,hx,hy,hz,radius,intensity,prior,element,this.chunkSoften.get(id)??null);
     this.rememberBrokenChunks(id,hit.ids);
+    this.applySoftenResidual(sd,hx,hy,hz,radius,element);
     // Include wall pose so clients that missed wall_placed can spawn at the real envelope (not blast ox).
     const pose={x:w.x,y:w.y,z:w.z,ry:w.ry,w:w.w,d:w.d,h:w.h,hp:w.hp};
     const destruction={
@@ -836,6 +843,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     if(w.hp<=0){
       this.state.walls.delete(id);
       this.brokenChunks.delete(id);
+      this.chunkSoften.delete(id);
       this.broadcast("wall_break",{id,...pose,...destruction});
       // Clients that already bound DestructibleBuilding on the temporary wall apply ashlar holes then despawn.
       this.broadcast("struct_break",{id,kind:e??kind,...pose,...destruction});
@@ -860,6 +868,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
         });
         this.state.walls.delete(id);
         this.brokenChunks.delete(id);
+        this.chunkSoften.delete(id);
       }
     }
   }
@@ -978,10 +987,11 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     // ids match plan/grid Block_Damage_###; centers let authored damage_* ashlar (Block_DamageLower_*) map by nearest point.
     // Pass element so fire-on-wood / thunder-on-glass match client ElementScale.
     const prior = this.brokenChunks.get(id) ?? null;
-    const hit = predictBrokenChunks(sd, ox, oy, oz, radius, intensity, prior, element);
+    const hit = predictBrokenChunks(sd, ox, oy, oz, radius, intensity, prior, element, this.chunkSoften.get(id) ?? null);
     const brokenChunkIds = hit.ids;
     const brokenCenters = hit.centers;
     this.rememberBrokenChunks(id, brokenChunkIds);
+    this.applySoftenResidual(sd, ox, oy, oz, radius, element);
     const destruction = {
       ox, oy, oz, dx, dz,
       intensity,
@@ -1010,6 +1020,38 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       this.brokenChunks.set(id, set);
     }
     for (const name of ids) set.add(name);
+    // Softener residual only applies to survivors.
+    const soft = this.chunkSoften.get(id);
+    if (soft) for (const name of ids) soft.delete(name);
+  }
+
+  /** Leave residual mortar weaken for the next hit (parity with client MaterialWeakenZone). */
+  private applySoftenResidual(
+    sd: StructureDef,
+    ox: number,
+    oy: number,
+    oz: number,
+    radius: number,
+    element: string | undefined | null,
+  ) {
+    if (!isSoftenElement(element)) return;
+    const amount = softenAmountForElement(element);
+    if (amount <= 0) return;
+    const cells = layoutChunksWithSize(sd);
+    const broken = this.brokenChunks.get(sd.id);
+    let map = this.chunkSoften.get(sd.id);
+    if (!map) {
+      map = new Map();
+      this.chunkSoften.set(sd.id, map);
+    }
+    const r2 = (Math.max(0.35, radius) * 1.35) ** 2;
+    for (const c of cells) {
+      if (broken?.has(c.name)) continue;
+      const d2 = (c.x - ox) ** 2 + (c.y - oy) ** 2 + (c.z - oz) ** 2;
+      if (d2 > r2) continue;
+      const prev = map.get(c.name) ?? 1;
+      map.set(c.name, Math.max(0.08, prev * (1 - amount)));
+    }
   }
 
   private brokenFor(sd: StructureDef): ReadonlySet<string> | null {
@@ -1082,6 +1124,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       st.hp = st.maxHp;
       this.brokenAt.delete(id);
       this.brokenChunks.delete(id);
+      this.chunkSoften.delete(id);
     });
   }
 

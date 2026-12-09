@@ -105,7 +105,15 @@ def kit_layout_key(kind: str) -> str:
         return "wall"
     if k == "observatory_gate":
         return "arcade"
-    if k in ("astral_buttress", "glacier_buttress"):
+    if k in (
+        "astral_buttress",
+        "glacier_buttress",
+        "glacier_portal",
+        "volcano_portal",
+        "sanctuary_portal",
+        "sky_winch",
+        "sanctuary_brazier",
+    ):
         return k
     if k == "pillar":
         return "column"
@@ -322,10 +330,120 @@ def expand_citadel_layout(arena_id: str, structures: list) -> list:
     return pieces
 
 
+def expand_biome_layout(arena_id: str, structures: list) -> list:
+    """Mirror BiomeLayout.Add — portals / sky_winch / braziers / glacier buttresses (Unity-only)."""
+    import math
+
+    pieces = list(structures)
+    if arena_id == "sky":
+        for i in range(4):
+            a = i * math.pi * 0.5
+            vx, vz = math.cos(a), math.sin(a)
+            tx, tz = -vz, vx
+            w = (vx * 26.6 + tx * 3.64, vz * 26.6 + tz * 3.64)
+            pieces.append(
+                {
+                    "id": f"sky_winch_{i}",
+                    "kind": "sky_winch",
+                    "shape": "cyl",
+                    "x": w[0],
+                    "z": w[1],
+                    "r": 0.82,
+                    "h": 1.95,
+                    "hp": 95,
+                    "ry": -a + math.pi * 0.5,
+                    "fixed": False,
+                }
+            )
+    elif arena_id == "glacier":
+        pieces.append(
+            {
+                "id": "glacier_sanctuary",
+                "kind": "glacier_portal",
+                "shape": "box",
+                "x": -7.1,
+                "z": 0,
+                "w": 5.3,
+                "d": 1.65,
+                "h": 7.25,
+                "ry": math.pi * 0.5,
+                "hp": 360,
+                "fixed": False,
+            }
+        )
+        for side, suffix in ((-1, "n"), (1, "s")):
+            pieces.append(
+                {
+                    "id": f"glacier_buttress_{suffix}",
+                    "kind": "glacier_buttress",
+                    "shape": "box",
+                    "x": -7.13,
+                    "z": side * 3.52,
+                    "w": 1.66,
+                    "d": 1.82,
+                    "h": 5.2,
+                    "ry": math.pi * 0.5,
+                    "hp": 165,
+                    "fixed": False,
+                }
+            )
+    elif arena_id == "volcano":
+        pieces.append(
+            {
+                "id": "volcano_sanctuary",
+                "kind": "volcano_portal",
+                "shape": "box",
+                "x": 0,
+                "z": -20.8,
+                "w": 9.9,
+                "d": 2.55,
+                "h": 12.3,
+                "ry": 0,
+                "hp": 360,
+                "fixed": False,
+            }
+        )
+    elif arena_id == "traps":
+        pieces.append(
+            {
+                "id": "traps_sanctuary",
+                "kind": "sanctuary_portal",
+                "shape": "box",
+                "x": 0,
+                "z": -25.2,
+                "w": 10.5,
+                "d": 2.35,
+                "h": 12.8,
+                "ry": 0,
+                "hp": 360,
+                "fixed": False,
+            }
+        )
+        for i in range(4):
+            x = -4.8 if i % 2 == 0 else 4.8
+            z = -10.8 if i < 2 else 10.8
+            pieces.append(
+                {
+                    "id": f"traps_brazier_{i}",
+                    "kind": "sanctuary_brazier",
+                    "shape": "cyl",
+                    "x": x,
+                    "z": z,
+                    "r": 0.72,
+                    "h": 1.38,
+                    "hp": 90,
+                    "fixed": False,
+                }
+            )
+    return pieces
+
+
 def scan_arena(path: Path) -> dict:
     data = json.loads(path.read_text())
     arena_id = data.get("id") or path.stem
-    structures = expand_citadel_layout(arena_id, data.get("structures") or [])
+    structures = expand_biome_layout(
+        arena_id, expand_citadel_layout(arena_id, data.get("structures") or [])
+    )
     eligible = []
     skipped = []
     fidelity_counts = {

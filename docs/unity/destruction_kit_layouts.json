@@ -122,6 +122,66 @@
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/glacier_buttress.json"
     },
     {
+      "kind": "glacier_portal",
+      "chunks": 148,
+      "bonds": 411,
+      "block_counts": {
+        "RuinBase": 20,
+        "DamageLower": 57,
+        "DamageMiddle": 57,
+        "DamageTop": 38
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/glacier_portal.json"
+    },
+    {
+      "kind": "volcano_portal",
+      "chunks": 148,
+      "bonds": 411,
+      "block_counts": {
+        "RuinBase": 20,
+        "DamageLower": 57,
+        "DamageMiddle": 57,
+        "DamageTop": 38
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/volcano_portal.json"
+    },
+    {
+      "kind": "sanctuary_portal",
+      "chunks": 148,
+      "bonds": 411,
+      "block_counts": {
+        "RuinBase": 20,
+        "DamageLower": 57,
+        "DamageMiddle": 57,
+        "DamageTop": 38
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/sanctuary_portal.json"
+    },
+    {
+      "kind": "sky_winch",
+      "chunks": 5,
+      "bonds": 4,
+      "block_counts": {
+        "RuinBase": 1,
+        "DamageLower": 2,
+        "DamageMiddle": 1,
+        "DamageTop": 1
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/sky_winch.json"
+    },
+    {
+      "kind": "sanctuary_brazier",
+      "chunks": 4,
+      "bonds": 3,
+      "block_counts": {
+        "RuinBase": 1,
+        "DamageLower": 1,
+        "DamageMiddle": 1,
+        "DamageTop": 1
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/sanctuary_brazier.json"
+    },
+    {
       "kind": "ruin",
       "chunks": 48,
       "bonds": 131,
@@ -159,13 +219,10 @@
     },
     {
       "kind": "tower",
-      "chunks": 11,
-      "bonds": 10,
+      "chunks": 64,
+      "bonds": 113,
       "block_counts": {
-        "RuinBase": 2,
-        "DamageLower": 3,
-        "DamageMiddle": 4,
-        "DamageTop": 2
+        "RuinBase": 12
       },
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/tower.json"
     },

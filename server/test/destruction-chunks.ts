@@ -8,6 +8,7 @@ import {
   sweepStructureSolid,
   planKeyFor,
   elementIntensityScale,
+  isSoftenElement,
 } from "../src/destructionChunks.js";
 import type { StructureDef } from "../src/data.js";
 import { sweepStructure } from "../src/structures.js";
@@ -45,11 +46,14 @@ if (planKeyFor("glass") !== "crystal") fail("planKeyFor glass→crystal");
 if (planKeyFor("house") !== "house") fail("planKeyFor house");
 if (planKeyFor("astral_buttress") !== "astral_buttress") fail("planKeyFor astral_buttress dedicated");
 if (planKeyFor("glacier_buttress") !== "glacier_buttress") fail("planKeyFor glacier_buttress dedicated");
+if (planKeyFor("glacier_portal") !== "glacier_portal") fail("planKeyFor glacier_portal");
+if (planKeyFor("sky_winch") !== "sky_winch") fail("planKeyFor sky_winch");
 if (planKeyFor("wing_wall") !== "wall") fail("planKeyFor wing_wall→wall");
 if (planKeyFor("observatory_gate") !== "arcade") fail("planKeyFor observatory_gate→arcade");
 if (elementIntensityScale("tree", "fire") < 1.4) fail("fire-on-wood should amplify");
 if (elementIntensityScale("crystal", "thunder") < 1.3) fail("thunder-on-crystal should amplify");
 if (elementIntensityScale("icewall", "ice") > 0.85) fail("ice-on-ice should resist");
+if (!isSoftenElement("water") || isSoftenElement("rock")) fail("soften element classification");
 
 const cells = layoutChunks(column);
 if (cells.length < 4) fail(`column layout too small: ${cells.length}`);
@@ -199,6 +203,28 @@ if (buttressCells.length < 12) fail(`astral_buttress dedicated layout too sparse
 if (!buttressCells.some((c) => c.name.includes("RuinBase"))) fail("buttress needs RuinBase anchors");
 const buttressHit = predictBrokenChunks(buttress, 0, 3.5, 0, 1.2, 80);
 if (buttressHit.ids.length < 1) fail("buttress impact should break ashlar");
+
+const tower: StructureDef = {
+  id: "s_tower_1",
+  kind: "tower",
+  shape: "cyl",
+  x: 0,
+  z: 0,
+  h: 8,
+  r: 1.2,
+  hp: 200,
+};
+const towerCells = layoutChunks(tower);
+if (towerCells.length < 20) fail(`tower factory uplift too sparse: ${towerCells.length}`);
+
+// Softener residual: weakened survivors break more easily on the next hit.
+const softScale = new Map<string, number>();
+for (const c of cells) softScale.set(c.name, 0.35);
+const unsoft = predictBrokenChunks(column, column.x, column.h * 0.5, column.z, 0.55, 8, null, "rock");
+const soft = predictBrokenChunks(column, column.x, column.h * 0.5, column.z, 0.55, 8, null, "rock", softScale);
+if (soft.ids.length < unsoft.ids.length) {
+  fail(`softened column should break ≥ raw (${soft.ids.length} < ${unsoft.ids.length})`);
+}
 
 console.log(
   `destruction-chunks ok columnCells=${cells.length} broken=${hit.length} treeTrunkH=${envTree.sizeY.toFixed(2)} treeBroken=${treeHit.length} wallHole=${holeIds.length} iceHole=${iceHit.ids.length} gateCells=${gateCells.length} gateBroken=${gateHit.ids.length} wingCells=${wingCells.length} sweepBefore=${beforeSweep?.toFixed?.(3)} contactPad=${CHUNK_CONTACT_PAD}`,

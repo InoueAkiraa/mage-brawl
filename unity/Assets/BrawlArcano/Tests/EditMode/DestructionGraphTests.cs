@@ -132,4 +132,18 @@ public sealed class DestructionGraphTests {
         Assert.That(RuntimeMeshChunker.DamageKitResourcePath("glacier_buttress"),
             Is.EqualTo("Destruction/DamageKits/damage_glacier_buttress"));
     }
+
+    [Test] public void TowerPrefersFactoryHeroOverThinDamageKit(){
+        Assert.That(RuntimeMeshChunker.PreferFactoryOverDamageKit("tower"),Is.True);
+        Assert.That(RuntimeMeshChunker.FactoryStemFor("tower"),Is.EqualTo("wizard_tower_99"));
+        Assert.That(RuntimeMeshChunker.PreferFactoryOverDamageKit("wall"),Is.False);
+    }
+
+    [Test] public void BiomePortalAndWinchPlanKeysAreDedicated(){
+        Assert.That(RuntimeMeshChunker.PlanKeyFor("glacier_portal"),Is.EqualTo("glacier_portal"));
+        Assert.That(RuntimeMeshChunker.PlanKeyFor("volcano_portal"),Is.EqualTo("volcano_portal"));
+        Assert.That(RuntimeMeshChunker.PlanKeyFor("sanctuary_portal"),Is.EqualTo("sanctuary_portal"));
+        Assert.That(RuntimeMeshChunker.PlanKeyFor("sky_winch"),Is.EqualTo("sky_winch"));
+        Assert.That(RuntimeMeshChunker.PlanKeyFor("sanctuary_brazier"),Is.EqualTo("sanctuary_brazier"));
+    }
 }
