@@ -96,6 +96,29 @@ public sealed class FactoryRuntimeSpawnTests {
         Object.DestroyImmediate(root);
     }
 
+    [Test] public void LoadFactoryStructuralNamesMatchesServerStructuralCounts(){
+        // PreferFactory adopt filter must match server layoutFromSource (structural===false only).
+        // roof_19 is the canary: 143 hier entries, 39 structural — must not adopt shells/infill.
+        void AssertStem(string stem,int expectedStructural){
+            var path=Path.GetFullPath(Path.Combine(
+                Application.dataPath,$"BrawlArcano/Resources/Destruction/Factory/{stem}.hier.manifest.json"));
+            Assert.That(File.Exists(path),Is.True,path);
+            Assert.That(DestructibleManifest.TryParse(File.ReadAllText(path),out var man),Is.True);
+            int structural=0,total=man.chunks.Count;
+            for(int i=0;i<man.chunks.Count;i++)if(man.chunks[i].structural)structural++;
+            Assert.That(structural,Is.EqualTo(expectedStructural),$"{stem} structural count");
+            var names=RuntimeMeshChunker.LoadFactoryStructuralNames(stem);
+            Assert.That(names,Is.Not.Null,$"{stem} structural name set");
+            Assert.That(names.Count,Is.EqualTo(expectedStructural),
+                $"{stem}: adopt set {names.Count} must equal server structural {expectedStructural} (hier total {total})");
+        }
+        AssertStem("roof_19",39);
+        AssertStem("wizard_tower_99",183);
+        AssertStem("house_55",144);
+        AssertStem("beam_17",30);
+        AssertStem("floor_27",81);
+    }
+
     [Test] public void DebrisImpactRelayResolvesStructureViewViaBootstrap(){
         var root=new GameObject("relay_target");
         var st=root.AddComponent<BrawlArcano.World.StructureView>();

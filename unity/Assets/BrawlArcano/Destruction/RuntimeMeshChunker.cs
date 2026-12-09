@@ -232,10 +232,12 @@ namespace BrawlArcano.Destruction {
                      ??Resources.Load<TextAsset>("Destruction/Factory/"+stem+".manifest");
             if(!man||string.IsNullOrEmpty(man.text))return null;
             if(!DestructibleManifest.TryParse(man.text,out var parsed)||parsed?.chunks==null)return null;
+            // Mirror server layoutFromSource / HierarchyManifestBinder: drop only structural===false.
+            // Structural shells (expanded/shell with structural true) stay in the predict set.
             var names=new System.Collections.Generic.HashSet<string>();
             for(int i=0;i<parsed.chunks.Count;i++){
                 var c=parsed.chunks[i];
-                if(c==null||c.structural==false||c.expanded||c.shell)continue;
+                if(c==null||c.structural==false)continue;
                 var n=(c.name??c.id??"").Trim();
                 if(!string.IsNullOrEmpty(n))names.Add(n);
             }
