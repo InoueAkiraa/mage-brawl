@@ -45,8 +45,8 @@ def kit_column(*, seed: int = 11, height: float = 4.0, radius: float = 0.42, dru
 
     rng = random.Random(seed)
     staged = StagedMasonry()
-    wedges = 4
-    courses = max(5, drums)
+    wedges = 6
+    courses = max(7, drums)
     pitch = height / courses
     staged.block("RuinBase", (0, 0, 0.12), (radius * 2.5, radius * 2.5, 0.22), "StoneDark", 0.05)
     for i in range(courses):
@@ -64,7 +64,7 @@ def kit_column(*, seed: int = 11, height: float = 4.0, radius: float = 0.42, dru
             ang = (wi + 0.5) * (2.0 * math.pi / wedges) + rng.uniform(-0.03, 0.03)
             ox = r * 0.52 * math.cos(ang)
             oy = r * 0.52 * math.sin(ang)
-            staged.block(stage, (ox, oy, z), (r * 1.05, r * 0.82, pitch - 0.03), mat, 0.04)
+            staged.block(stage, (ox, oy, z), (r * 0.95, r * 0.78, pitch - 0.03), mat, 0.04)
     return staged
 
 

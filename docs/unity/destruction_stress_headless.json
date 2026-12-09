@@ -1,8 +1,8 @@
 {
   "ok": true,
   "buildings": 17,
-  "plan_ms": 40.03,
-  "sim_ms": 35.09,
+  "plan_ms": 42.23,
+  "sim_ms": 34.45,
   "note": "Not PhysX \u2014 structural graph stress only. PlayMode DestructionMetrics required for FPS/CPU.",
   "results": [
     {
@@ -24,10 +24,10 @@
     {
       "type": "pillar",
       "seed": 11,
-      "chunks": 33,
-      "alive_before": 33,
-      "alive_after": 9,
-      "broken_direct": 16
+      "chunks": 71,
+      "alive_before": 71,
+      "alive_after": 23,
+      "broken_direct": 24
     },
     {
       "type": "wizard_tower",

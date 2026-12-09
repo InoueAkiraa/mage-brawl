@@ -184,8 +184,8 @@ def kit_column(kind: str, *, seed: int, height: float, radius: float, drums: int
     """Multi-wedge pillar ashlar — localized sector breaks instead of whole-drum vaporize."""
     rng = random.Random(seed)
     lay = KitLayout(kind)
-    wedges = 4
-    courses = max(5, drums)
+    wedges = 6
+    courses = max(7, drums)
     pitch = height / courses
     ice = "ice" in kind.lower() or "glacier" in kind.lower()
     material = "GlacierAshlar" if ice else "CitadelAshlar"
@@ -614,15 +614,16 @@ def kit_arcade(*, seed: int = 33) -> KitLayout:
     return lay
 
 
-def kit_footprint(*, seed: int = 404, floors: int = 4) -> KitLayout:
+def kit_footprint(*, seed: int = 404, floors: int = 7) -> KitLayout:
     """2×2 masonry footprint for asymmetric tip (PhysX Test D / Lab suite D fallback).
 
     Killing one RuinBase corner leaves an unsupported lever — tombamento, not sand-pile drop.
     Neighbor cells must AABB-touch (pad 0.12) so lateral/stack bonds form a coherent tip mass.
+    Keep exactly four RuinBase pads; densify with taller floor stack only.
     """
     rng = random.Random(seed)
     lay = KitLayout("footprint")
-    pitch = 0.95
+    pitch = 0.72
     # Centers ±0.48 with size 1.0 → lateral overlap; bases stay independently killable.
     offsets = (-0.48, 0.48)
     cell = 1.0
@@ -638,13 +639,16 @@ def kit_footprint(*, seed: int = 404, floors: int = 4) -> KitLayout:
     for floor in range(floors):
         z = pitch * (floor + 0.55)
         stage = stage_for(z, pitch * floors)
+        # Keep exactly four RuinBase pads — never promote floor cells to RuinBase.
+        if stage == "RuinBase":
+            stage = "DamageLower"
         strength = 1.1 if floor == 0 else (0.8 if stage == "DamageTop" else 1.0)
         for x in offsets:
             for y in offsets:
                 lay.add(
                     stage,
                     (x + rng.uniform(-0.015, 0.015), y + rng.uniform(-0.015, 0.015), z),
-                    (cell - 0.04, cell - 0.04, pitch - 0.06),
+                    (cell - 0.04, cell - 0.04, pitch - 0.05),
                     strength=strength,
                 )
     return lay
@@ -948,33 +952,33 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
             / "unity/Assets/BrawlArcano/Resources/Destruction/Factory/pillar_11.hier.manifest.json"
         )
         uplift = _layout_from_factory_manifest(
-            kind, factory, seed=11, generator="pillar_11_factory", max_chunks=48
+            kind, factory, seed=11, generator="pillar_11_factory", max_chunks=80
         )
         if uplift:
             return uplift
-        return kit_column(kind, seed=11, height=4.0, radius=0.42, drums=8), 11, "pillar"
+        return kit_column(kind, seed=11, height=4.0, radius=0.42, drums=10), 11, "pillar"
     if kind == "basalt":
         factory = (
             ROOT
             / "unity/Assets/BrawlArcano/Resources/Destruction/Factory/pillar_11.hier.manifest.json"
         )
         uplift = _layout_from_factory_manifest(
-            kind, factory, seed=12, generator="pillar_11_factory", max_chunks=48
+            kind, factory, seed=12, generator="pillar_11_factory", max_chunks=80
         )
         if uplift:
             return uplift
-        return kit_column(kind, seed=12, height=3.6, radius=0.48, drums=7), 12, "pillar"
+        return kit_column(kind, seed=12, height=3.6, radius=0.48, drums=10), 12, "pillar"
     if kind == "icepillar":
         factory = (
             ROOT
             / "unity/Assets/BrawlArcano/Resources/Destruction/Factory/pillar_11.hier.manifest.json"
         )
         uplift = _layout_from_factory_manifest(
-            kind, factory, seed=13, generator="pillar_11_factory", max_chunks=48
+            kind, factory, seed=13, generator="pillar_11_factory", max_chunks=80
         )
         if uplift:
             return uplift
-        return kit_column(kind, seed=13, height=3.4, radius=0.34, drums=7), 13, "pillar"
+        return kit_column(kind, seed=13, height=3.4, radius=0.34, drums=10), 13, "pillar"
     if kind == "wall":
         return kit_wall(kind, seed=42, width=4.0, height=2.8, depth=0.55), 42, "stone_wall"
     if kind == "parapet":
@@ -1032,7 +1036,7 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
             lay.add("DamageMiddle", (x, 0, 0.95), (0.62, 0.95, 0.26), strength=1.0)
         return lay, 21, "bridge"
     if kind == "footprint":
-        return kit_footprint(seed=404, floors=4), 404, "wizard_tower"
+        return kit_footprint(seed=404, floors=7), 404, "wizard_tower"
     if kind == "ruin":
         factory = (
             ROOT

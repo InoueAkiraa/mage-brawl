@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "art_pipeline"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from art_style.load_profile import load as load_profile
 
-GENERATOR_VERSION = 2
+GENERATOR_VERSION = 3
 SCHEMA = "destruction.manifest.v1"
 
 
@@ -18,8 +18,8 @@ def plan_pillar(
     seed: int = 11,
     height: float = 4.2,
     radius: float = 0.38,
-    drums: int = 8,
-    wedges: int = 4,
+    drums: int = 10,
+    wedges: int = 6,
     profile: dict | None = None,
 ) -> dict:
     """Wedge ashlar drums — Lab C/E can punch localized pier holes (not whole-drum vaporize)."""
@@ -30,7 +30,7 @@ def plan_pillar(
     chunks = []
     cid = 0
     pitch = height / drums
-    # Anchored plinth pad under wedge foundation course.
+    # Anchored plinth pad + corner feet for asymmetric tip (suite D).
     chunks.append(
         {
             "id": f"pillar_{seed:08x}_{cid:04d}",
@@ -48,6 +48,24 @@ def plan_pillar(
         }
     )
     cid += 1
+    for sx, sy in ((-1.0, -1.0), (-1.0, 1.0), (1.0, -1.0), (1.0, 1.0)):
+        chunks.append(
+            {
+                "id": f"pillar_{seed:08x}_{cid:04d}",
+                "name": f"Block_Damage_{cid:03d}",
+                "role": "foundation",
+                "structural": True,
+                "material": "CitadelRecess",
+                "level": 2,
+                "center": [round(sx * radius * 0.95, 4), round(sy * radius * 0.95, 4), 0.1],
+                "size": [round(radius * 0.7, 4), round(radius * 0.7, 4), 0.16],
+                "bevel": 0.03,
+                "strength": 1.4,
+                "density": 2200.0,
+                "anchored": True,
+            }
+        )
+        cid += 1
     for i in range(drums):
         z = pitch * (i + 0.5)
         r = radius * (1.0 + rng.uniform(-0.03, 0.03))
@@ -72,14 +90,38 @@ def plan_pillar(
                     "material": "CitadelAshlar" if (i + wi) % 2 == 0 else "CitadelRecess",
                     "level": 2,
                     "center": [round(ox, 4), round(oy, 4), round(z, 4)],
-                    "size": [round(r * 1.05, 4), round(r * 0.85, 4), round(pitch - 0.02, 4)],
-                    "bevel": 0.035,
+                    "size": [round(r * 0.95, 4), round(r * 0.78, 4), round(pitch - 0.02, 4)],
+                    "bevel": 0.03,
                     "strength": strength,
                     "density": 2200.0,
                     "anchored": anchored,
                 }
             )
             cid += 1
+    # Capital ring shards for successive hits.
+    for wi in range(wedges):
+        ang = (wi + 0.5) * (2.0 * math.pi / wedges)
+        chunks.append(
+            {
+                "id": f"pillar_{seed:08x}_{cid:04d}",
+                "name": f"Block_Damage_{cid:03d}",
+                "role": "capital",
+                "structural": True,
+                "material": "CitadelAshlar",
+                "level": 2,
+                "center": [
+                    round(radius * 0.85 * math.cos(ang), 4),
+                    round(radius * 0.85 * math.sin(ang), 4),
+                    round(height + 0.08, 4),
+                ],
+                "size": [round(radius * 0.55, 4), round(radius * 0.45, 4), 0.14],
+                "bevel": 0.025,
+                "strength": 0.75,
+                "density": 2100.0,
+                "anchored": False,
+            }
+        )
+        cid += 1
     bonds = []
     for i, a in enumerate(chunks):
         for j in range(i + 1, len(chunks)):

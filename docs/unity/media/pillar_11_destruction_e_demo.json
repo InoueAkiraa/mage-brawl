@@ -2,19 +2,25 @@
   "ok": true,
   "scenario": "E",
   "fbx": "unity/Assets/BrawlArcano/Art/Generated/Buildings/pillar_11.fbx",
-  "broken_chunks": 33,
-  "removed_meshes": 33,
-  "total_chunks": 33,
+  "broken_chunks": 71,
+  "removed_meshes": 71,
+  "total_chunks": 71,
   "before": "docs/unity/media/pillar_11_destruction_e_before.png",
   "after": "docs/unity/media/pillar_11_destruction_e_after.png",
   "meta": {
     "scenario": "E",
     "killed_anchors": [
+      "pillar_0000000b_0006",
+      "pillar_0000000b_0007",
+      "pillar_0000000b_0004",
+      "pillar_0000000b_0008",
+      "pillar_0000000b_0001",
+      "pillar_0000000b_0010",
+      "pillar_0000000b_0009",
       "pillar_0000000b_0002",
       "pillar_0000000b_0003",
-      "pillar_0000000b_0001",
       "pillar_0000000b_0000",
-      "pillar_0000000b_0004"
+      "pillar_0000000b_0005"
     ],
     "collapse": true
   },
