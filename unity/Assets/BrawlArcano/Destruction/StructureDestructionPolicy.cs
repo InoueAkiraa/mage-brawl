@@ -78,6 +78,11 @@ namespace BrawlArcano.Destruction {
                 case "sky_winch":
                 case "sanctuary_brazier":
                 case "boulder": return 96;
+                case "gate": return 96;
+                case "stairs": return 64;
+                case "window": return 64;
+                case "door": return 32;
+                case "foundation": return 160;
                 default: return 96;
             }
         }

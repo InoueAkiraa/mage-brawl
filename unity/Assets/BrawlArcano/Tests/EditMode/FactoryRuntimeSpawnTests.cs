@@ -78,11 +78,17 @@ public sealed class FactoryRuntimeSpawnTests {
         }
         Assert.That(structural,Is.EqualTo(183),"server layoutFromFactory keeps 183 structural");
         Assert.That(nonStructural,Is.GreaterThan(100),"hier lists L4 fragments to skip");
+        int structuralShells=0;
+        for(int i=0;i<man.chunks.Count;i++){
+            var c=man.chunks[i];
+            if(c.structural&&(c.shell||c.expanded))structuralShells++;
+        }
+        Assert.That(structuralShells,Is.GreaterThan(0),"tower hier keeps structural shells in predict set");
         var root=new GameObject("tower_struct_parity");
         var building=root.AddComponent<DestructibleBuilding>();
         Assert.That(HierarchyManifestBinder.TryBind(root,json,building,out _),Is.True);
         Assert.That(building.AliveChunkCount,Is.EqualTo(structural),
-            "client bind must match server structural count (no L4 fragment inflation)");
+            "client bind must match server structural count (incl. structural shells, no L4 inflation)");
         Object.DestroyImmediate(root);
     }
 

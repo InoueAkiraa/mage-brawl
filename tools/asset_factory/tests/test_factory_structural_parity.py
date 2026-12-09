@@ -18,6 +18,11 @@ CASES = (
     ("ruins_88", "ruin", 102),
     ("bridge_21", "bridge", 70),
     ("pillar_11", "column", 71),
+    ("gate_33", "gate", 74),
+    ("stairs_14", "stairs", 42),
+    ("window_08", "window", 46),
+    ("door_05", "door", 14),
+    ("foundation_02", "foundation", 128),
 )
 
 

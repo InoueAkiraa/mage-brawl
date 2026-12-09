@@ -250,6 +250,36 @@ if (chunkBudgetFor("tower") < 183) fail(`tower budget ${chunkBudgetFor("tower")}
 if (towerCells.length < 183) {
   fail(`tower must keep full structural ashlar (≥183), got ${towerCells.length} — 64-clip regression`);
 }
+
+// Factory-only stems must PreferFactory (not anonymous grid) so ids match client Factory FBX.
+for (const kind of ["gate", "stairs", "window", "door", "foundation"] as const) {
+  if (!preferFactoryKind(kind)) fail(`${kind} must be PreferFactory`);
+  const sd: StructureDef = {
+    id: `s_${kind}_pf`,
+    kind,
+    shape: "box",
+    x: 0,
+    z: 0,
+    h: kind === "foundation" ? 2.2 : 4,
+    w: 3.2,
+    d: 1.1,
+    hp: 120,
+  };
+  const cells = layoutChunks(sd);
+  const mins: Record<string, number> = {
+    gate: 74,
+    stairs: 42,
+    window: 46,
+    door: 14,
+    foundation: 128,
+  };
+  if (cells.length < mins[kind]) {
+    fail(`${kind} PreferFactory too sparse: ${cells.length} < ${mins[kind]} (grid regression?)`);
+  }
+  if (!cells.every((c) => c.name.startsWith("Block_"))) {
+    fail(`${kind} PreferFactory must keep Block_* factory names`);
+  }
+}
 // Mid-tower hit must not vaporize the whole dense set.
 {
   const mid = towerCells[Math.floor(towerCells.length * 0.45)];

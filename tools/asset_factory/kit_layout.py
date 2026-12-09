@@ -1093,7 +1093,21 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
 # Kinds that PreferFactoryOverDamageKit (KitLayouts document factory ashlar, not thin drums).
 # arcade stays off PreferFactory: arena art keys are damage_arcade (layout↔FBX parity).
 PREFER_FACTORY_KINDS = frozenset(
-    {"tower", "house", "ruin", "curtain", "bridge", "column", "basalt", "icepillar"}
+    {
+        "tower",
+        "house",
+        "ruin",
+        "curtain",
+        "bridge",
+        "column",
+        "basalt",
+        "icepillar",
+        "gate",
+        "stairs",
+        "window",
+        "door",
+        "foundation",
+    }
 )
 
 KINDS = (

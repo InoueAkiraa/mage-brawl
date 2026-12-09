@@ -45,6 +45,11 @@ public sealed class StructureDestructionPolicyTests {
         Assert.That(p.BudgetFor(wall),Is.EqualTo(80));
         Assert.That(StructureDestructionPolicy.BudgetForKind("curtain"),Is.EqualTo(180));
         Assert.That(StructureDestructionPolicy.BudgetForKind("ruin"),Is.EqualTo(120));
+        Assert.That(StructureDestructionPolicy.BudgetForKind("gate"),Is.EqualTo(96));
+        Assert.That(StructureDestructionPolicy.BudgetForKind("foundation"),Is.EqualTo(160));
+        Assert.That(StructureDestructionPolicy.BudgetForKind("door"),Is.EqualTo(32));
+        Assert.That(RuntimeMeshChunker.PreferFactoryOverDamageKit("gate"),Is.True);
+        Assert.That(RuntimeMeshChunker.PreferFactoryOverDamageKit("stairs"),Is.True);
         Object.DestroyImmediate(portal.gameObject);
         Object.DestroyImmediate(tower.gameObject);
         Object.DestroyImmediate(wall.gameObject);

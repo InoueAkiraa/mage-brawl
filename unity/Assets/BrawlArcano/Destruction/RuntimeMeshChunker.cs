@@ -70,7 +70,9 @@ namespace BrawlArcano.Destruction {
             kind=kind.Trim().ToLowerInvariant();
             return kind=="tower"||kind=="house"||kind=="ruin"
                 ||kind=="curtain"||kind=="bridge"
-                ||kind=="column"||kind=="pillar"||kind=="basalt"||kind=="icepillar";
+                ||kind=="column"||kind=="pillar"||kind=="basalt"||kind=="icepillar"
+                // Factory-only stems — avoid grid fallback while client binds Factory FBX.
+                ||kind=="gate"||kind=="stairs"||kind=="window"||kind=="door"||kind=="foundation";
         }
 
         static int TrySpawnAshlarPipeline(Transform visualRoot,string kind,Bounds world,Material mat,float cell,int maxChunks){

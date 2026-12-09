@@ -69,6 +69,13 @@ const PREFER_FACTORY_STEM: Record<string, string> = {
   pillar: "pillar_11",
   basalt: "pillar_11",
   icepillar: "pillar_11",
+  // No KitLayout / DamageKit for these — without PreferFactory the server fell through to
+  // layoutFromGrid while the client spawned Factory FBX (Block_* id mismatch).
+  gate: "gate_33",
+  stairs: "stairs_14",
+  window: "window_08",
+  door: "door_05",
+  foundation: "foundation_02",
 };
 
 /**
@@ -121,6 +128,16 @@ export function chunkBudgetFor(kind: string | undefined | null): number {
     case "sanctuary_brazier":
     case "boulder":
       return 96;
+    case "gate":
+      return 96; // gate_33 structural 74
+    case "stairs":
+      return 64; // stairs_14 structural 42
+    case "window":
+      return 64; // window_08 structural 46
+    case "door":
+      return 32; // door_05 structural 14
+    case "foundation":
+      return 160; // foundation_02 structural 128
     default:
       return 96;
   }
