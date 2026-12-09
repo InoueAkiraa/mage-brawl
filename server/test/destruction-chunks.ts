@@ -44,7 +44,8 @@ const tree: StructureDef = {
 };
 
 if (planKeyFor("column") !== "column") fail("planKeyFor column");
-if (planKeyFor("curtain") !== "wall") fail("planKeyFor curtain→wall");
+if (planKeyFor("curtain") !== "curtain") fail("planKeyFor curtain");
+if (planKeyFor("bridge") !== "bridge") fail("planKeyFor bridge");
 if (planKeyFor("glass") !== "crystal") fail("planKeyFor glass→crystal");
 if (planKeyFor("house") !== "house") fail("planKeyFor house");
 if (planKeyFor("astral_buttress") !== "astral_buttress") fail("planKeyFor astral_buttress dedicated");

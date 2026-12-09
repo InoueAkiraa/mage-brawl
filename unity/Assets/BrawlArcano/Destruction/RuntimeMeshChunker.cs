@@ -60,12 +60,13 @@ namespace BrawlArcano.Destruction {
             return TrySpawnAshlarPipeline(visualRoot,kind,layout,mat,cell,maxChunks);
         }
 
-        /// <summary>tower/house/ruin/curtain use dense factory ashlar; thin damage_* kits stay fallback only.
+        /// <summary>tower/house/ruin/curtain/bridge use dense factory ashlar; thin damage_* kits stay fallback only.
         /// Arcade stays off: authored damage_arcade art keys need FBX↔predict id parity.</summary>
         public static bool PreferFactoryOverDamageKit(string kind){
             if(string.IsNullOrEmpty(kind))return false;
             kind=kind.Trim().ToLowerInvariant();
-            return kind=="tower"||kind=="house"||kind=="ruin"||kind=="curtain";
+            return kind=="tower"||kind=="house"||kind=="ruin"
+                ||kind=="curtain"||kind=="bridge";
         }
 
         static int TrySpawnAshlarPipeline(Transform visualRoot,string kind,Bounds world,Material mat,float cell,int maxChunks){
@@ -368,9 +369,9 @@ namespace BrawlArcano.Destruction {
             return kind switch{
                 "stone"=>"wall",
                 "wood"=>"tree",
-                "curtain"=>"wall",
                 "column" or "basalt" or "icepillar" or "wall" or "parapet" or "arcade"
-                    or "footprint" or "house" or "ruin" or "shrine" or "reliquary" or "tower" or "boulder" or "crystal"
+                    or "curtain" or "bridge" or "footprint" or "house" or "ruin" or "shrine" or "reliquary"
+                    or "tower" or "boulder" or "crystal"
                     or "tree" or "bigtree" or "statue"
                     or "astral_buttress" or "glacier_buttress"
                     or "glacier_portal" or "volcano_portal" or "sanctuary_portal"

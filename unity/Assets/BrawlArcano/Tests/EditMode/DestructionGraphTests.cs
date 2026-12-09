@@ -138,6 +138,10 @@ public sealed class DestructionGraphTests {
         Assert.That(RuntimeMeshChunker.FactoryStemFor("tower"),Is.EqualTo("wizard_tower_99"));
         Assert.That(RuntimeMeshChunker.PreferFactoryOverDamageKit("curtain"),Is.True);
         Assert.That(RuntimeMeshChunker.FactoryStemFor("curtain"),Is.EqualTo("curtain_77"));
+        Assert.That(RuntimeMeshChunker.PreferFactoryOverDamageKit("bridge"),Is.True);
+        Assert.That(RuntimeMeshChunker.FactoryStemFor("bridge"),Is.EqualTo("bridge_21"));
+        Assert.That(RuntimeMeshChunker.PlanKeyFor("curtain"),Is.EqualTo("curtain"));
+        Assert.That(RuntimeMeshChunker.PlanKeyFor("bridge"),Is.EqualTo("bridge"));
         Assert.That(RuntimeMeshChunker.PreferFactoryOverDamageKit("arcade"),Is.False);
         Assert.That(RuntimeMeshChunker.PreferFactoryOverDamageKit("wall"),Is.False);
     }

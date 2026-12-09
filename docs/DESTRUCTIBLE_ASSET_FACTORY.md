@@ -59,7 +59,7 @@ blender --background --factory-startup --python tools/asset_factory/convert_exte
 - Editor: **Building Studio** (`Brawl Arcano/Destruction/Building Studio`) + menus `Generate/*` (17 tipos Lab), NL, Bake hierarchy, `DestructiblePrefabBuilder`, `DestructionLabBuilder`, **Sync → Resources** / **Export Arena/Biome Damage Kits** / **Run Coverage Report (headless)** / **Run Goal Audit**
 - Lab: `Brawl Arcano/Destruction/Create / Refresh Laboratory Scene` (Tree/Crystal/Statue para probes de magia)
 - Softener online: server aplica prep (força + corte de bonds) **antes** de `predictBrokenChunks` — parity com `ApplyElementPrep` → `ApplyImpact`
-- PreferFactory: `tower`/`house`/`ruin`/`curtain` usam ashlar Factory denso antes dos DamageKits finos (`arcade` fica off — art key `damage_arcade` exige paridade layout↔FBX)
+- PreferFactory: `tower`/`house`/`ruin`/`curtain`/`bridge` usam ashlar Factory denso antes dos DamageKits finos (`arcade` fica off — art key `damage_arcade` exige paridade layout↔FBX)
 - Arte: `ArtStyleProfile` em `tools/asset_factory/art_style/citadel_profile.json`
 - Arquitetura: `docs/unity/DESTRUCTION_ARCHITECTURE.md`
 - Aceitação (EditMode graph): `DestructionAcceptanceTests` (A/C/E/G/J/K + load/poses)
@@ -74,7 +74,7 @@ blender --background --factory-startup --python tools/asset_factory/convert_exte
 ## Integrar magia
 
 `SpellCombat` e o Lab passam por `DestructionSpellRouter`:
-- Softeners: ice / fire / water / thunder / **chaos** (`ApplyElementPrep`)
+- Softeners: ice / fire / water / thunder / chaos / **wind** (`ApplyElementPrep` + `applySoftenResidual` / bond cuts; wind residual leve pós-cut)
 - Wind cut (+ OpenFracture opcional) quando `element=wind` ou `spellId` contém blade/slash
 - Quake: `rock_quake`; telekinesis: `element=gravity` ou spellId com `tele`
 - Fallback: `DestructionImpact.FromSpell` → `ApplyImpact`

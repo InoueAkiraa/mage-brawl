@@ -81,6 +81,13 @@
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/curtain.json"
     },
     {
+      "kind": "bridge",
+      "chunks": 15,
+      "bonds": 16,
+      "block_counts": {},
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/bridge.json"
+    },
+    {
       "kind": "footprint",
       "chunks": 20,
       "bonds": 94,

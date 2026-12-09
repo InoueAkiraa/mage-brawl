@@ -42,10 +42,10 @@ With chunk gameplay collision, `StructureView.PresentStage` keeps Damage* bands 
 | 2 Localized destruction | Done (code+visual) | `ApplyImpact` (radius/intensity only — no artificial maxBreak) + sim A/B/C/E; Blender demos + Bullet stills; PlayMode PhysX pending. Arena 100% eligible. Net: authoritative ids+centers **without** local cascade; softener prep; icewall pose/TTL. **Headless ≠ PhysX.** |
 | 3 Structural graph | Done (code+visual) | Graph + clusters + tip torque; contact pad **0.12** = server `CHUNK_CONTACT_PAD`; Bullet D bonds+tip (`tip_deg`≥8) + E/F — PhysX PlayMode still required |
 | 4 Factory generators | Done | walls, pillar, tower, bridge, house, curtain, ruins, gate, stairs, door, window, foundation, glass |
-| 5 OpenFracture / advanced | Done (optional) | OpenFracture **6d0ddff** wind cut + neighbor release; telekinesis rip/fling; ice/fire/water/thunder/**chaos** soften; CoACD deferred |
+| 5 OpenFracture / advanced | Done (optional) | OpenFracture **6d0ddff** wind cut + neighbor release; telekinesis rip/fling; ice/fire/water/thunder/chaos/**wind** soften; CoACD deferred |
 | 6 Building Studio | Done | UI Toolkit + prefab/lab + NL + Sync Resources + Coverage/Audit menus |
 | 7 Perf / tests | Partial (PhysX) | Python A–M + Bullet D/E/F + demos A–H; EditMode; PlayMode `DestructionLabSmoke` A–M + `TestT` suite JSON; `destruction_physx_gate.py` v2 — **needs license** |
-| 8 Art refine | Done (headless) | Citadel wear; previews; NL; pooled FX; Resources DamageKits + Factory 17/17; KitLayouts; PreferFactory tower/house/ruin/curtain; dense arcade (69) + boulder wedges; **true ashlar 173/173** (coverage v6). PhysX visual polish still license-gated |
+| 8 Art refine | Done (headless) | Citadel wear; previews; NL; pooled FX; Resources DamageKits + Factory 17/17; KitLayouts; PreferFactory tower/house/ruin/curtain/bridge; dense arcade (69) + boulder wedges; **true ashlar 173/173** (coverage v6). PhysX visual polish still license-gated |
 
 **All constructions destructible:** `ArenaFactory.CreateStructure` + `StructureDestructibleBootstrap` bind every non-`fixed` StructureView (incl. temporary ice walls / `arena.Cover`). Authored `Block_*` or `RuntimeMeshChunker`. Envelope colliders + HP authority unchanged. Headless: `structure_coverage_report.py`. Skill: `.agents/skills/destructible-asset-factory/SKILL.md`.
 

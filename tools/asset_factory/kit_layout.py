@@ -769,6 +769,25 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
         if uplift:
             return uplift
         return kit_wall(kind, seed=77, width=5.5, height=3.2, depth=0.55), 77, "curtain_wall"
+    if kind == "bridge":
+        factory = (
+            ROOT
+            / "unity/Assets/BrawlArcano/Resources/Destruction/Factory/bridge_21.hier.manifest.json"
+        )
+        uplift = _layout_from_factory_manifest(
+            kind, factory, seed=21, generator="bridge_21_factory", max_chunks=48
+        )
+        if uplift:
+            return uplift
+        # Deck planks + two pier stubs (Lab F chain collapse fallback).
+        lay = KitLayout("bridge")
+        lay.add("RuinBase", (-2.2, 0, 0.12), (1.1, 1.0, 0.24), strength=1.5, anchored=True)
+        lay.add("RuinBase", (2.2, 0, 0.12), (1.1, 1.0, 0.24), strength=1.5, anchored=True)
+        for i in range(8):
+            x = -2.45 + i * 0.7
+            lay.add("DamageLower", (x, 0, 0.55), (0.65, 1.05, 0.28), strength=1.1)
+            lay.add("DamageMiddle", (x, 0, 0.95), (0.62, 0.95, 0.26), strength=1.0)
+        return lay, 21, "bridge"
     if kind == "footprint":
         return kit_footprint(seed=404, floors=4), 404, "wizard_tower"
     if kind == "ruin":
@@ -813,7 +832,7 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
 
 # Kinds that PreferFactoryOverDamageKit (KitLayouts document factory ashlar, not thin drums).
 # arcade stays off PreferFactory: arena art keys are damage_arcade (layout↔FBX parity).
-PREFER_FACTORY_KINDS = frozenset({"tower", "house", "ruin", "curtain"})
+PREFER_FACTORY_KINDS = frozenset({"tower", "house", "ruin", "curtain", "bridge"})
 
 KINDS = (
     "column",
@@ -823,6 +842,7 @@ KINDS = (
     "parapet",
     "arcade",
     "curtain",
+    "bridge",
     "footprint",
     "house",
     "astral_buttress",

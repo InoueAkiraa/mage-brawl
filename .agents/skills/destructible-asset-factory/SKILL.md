@@ -22,7 +22,7 @@ Pedidos de muro, torre, casa, ponte, ruína, portão, parede cortina, conversão
 4. Validar: `simulate_destruction.py`, `test_acceptance_am.py`, `stress_destruction.py`, `goal_audit_report.py`
 5. Cobertura de arenas (headless): `python3 tools/asset_factory/structure_coverage_report.py`
 6. Unity: Building Studio / menus `Generate/*` (17 stems Lab) / `DestructiblePrefabBuilder` / Lab; magias via `DestructionSpellRouter` → `DestructionImpact`
-   - Router: prep ice/fire/water/thunder/chaos; wind cut (+OpenFracture); quake `rock_quake`; tele gravity/`*tele*`; fallback FromSpell
+   - Router: prep ice/fire/water/thunder/chaos/**wind**; wind cut (+OpenFracture); quake `rock_quake`; tele gravity/`*tele*`; fallback FromSpell
    - Lab Shift+E cicla spellIds reais (`rock_quake`,`wind_gust`,`gravity_repulse`,…)
    - Sem ProjectBuilder: `sync_factory_buildings_to_resources.py` + `sync_damage_kits_to_resources.py` + `kit_layout.py`
    - Coverage: menu **Run Coverage Report (headless)** (= `structure_coverage_report.py`) ou **Generate Structure Coverage Report**
@@ -42,7 +42,7 @@ Pedidos de muro, torre, casa, ponte, ruína, portão, parede cortina, conversão
 - Colapso físico headless: `simulate_blender_phys_collapse.py` (Bullet, `--render-dir` → stills D/E/F) + proxy cinemático; **não** substitui PhysX PlayMode.
 - Muros de gelo temporários (`icewall`): ashlar tintada no cliente + `brokenChunks`/`struct_hit` (com pose) no servidor; TTL emite `wall_break`; sync não cria fantasmas ox-only.
 - PhysX PlayMode exige Unity Personal via **Hub** → copiar `Unity_lic.ulf` para a VM → `unity_personal_license.py install-lic` (ALF manual não cobre Personal no Unity 6; secret `UNITY_LICENSE`). Pré-check: `destruction_physx_readiness.py`. Gate: `destruction_physx_gate.py` → EditMode+PlayMode + Lab suite T (`failed:0`) + metrics `destruction_test_m_physx_metrics.json` + summary `destruction_test_m_physx.json`.
-- Runtime chunk order: PreferFactory (`tower`/`house`/`ruin`/`curtain`) → DamageKits FBX → Factory Buildings FBX → KitLayouts → Plans → grid (`RuntimeMeshChunker`). `arcade` fica off PreferFactory (damage_arcade autorado).
+- Runtime chunk order: PreferFactory (`tower`/`house`/`ruin`/`curtain`/`bridge`) → DamageKits FBX → Factory Buildings FBX → KitLayouts → Plans → grid (`RuntimeMeshChunker`). `arcade` fica off PreferFactory (damage_arcade autorado).
 - Softener online: server `applySoftenResidual` (força + corte de bonds) **antes** de `predictBrokenChunks` (parity `ApplyElementPrep` → `ApplyImpact`).
 - CoACD só se colliders de chunk forem insuficientes; OpenFracture atrás de `IFractureBackend` (corta o maior chunk legível na laje).
 

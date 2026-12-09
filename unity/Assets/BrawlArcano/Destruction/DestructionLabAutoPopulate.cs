@@ -155,7 +155,8 @@ namespace BrawlArcano.Destruction {
         }
 
         static void PlaceTower(string name,Vector3 pos,int floors){
-            // 2×2 footprint kit — Lab suite D asymmetric tip (not single-column tower drums).
+            // PreferFactory tower ashlar first; footprint kit for asymmetric tip when tower kit missing.
+            if(KitLayoutHarness.TrySpawn("tower",pos,out _,out _,name,"stone"))return;
             if(KitLayoutHarness.TrySpawn("footprint",pos,out _,out _,name,"stone"))return;
             var root=new GameObject(name);
             root.transform.position=pos;

@@ -24,6 +24,7 @@ PREFER_FACTORY_STEM: dict[str, str] = {
     "house": "house_55",
     "ruin": "ruins_88",
     "curtain": "curtain_77",
+    "bridge": "bridge_21",
 }
 
 
@@ -34,7 +35,6 @@ def plan_key_for(kind: str | None) -> str | None:
     mapping = {
         "stone": "wall",
         "wood": "tree",
-        "curtain": "wall",
         "glass": "crystal",
         "ice": "icepillar",
         "icewall": "icepillar",
@@ -51,6 +51,8 @@ def plan_key_for(kind: str | None) -> str | None:
         "wall",
         "parapet",
         "arcade",
+        "curtain",
+        "bridge",
         "footprint",
         "ruin",
         "shrine",

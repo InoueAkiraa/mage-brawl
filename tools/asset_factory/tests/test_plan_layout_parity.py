@@ -56,7 +56,8 @@ def max_delta(a: list[dict], b: list[dict]) -> float:
 
 
 def main() -> int:
-    assert plan_key_for("curtain") == "wall"
+    assert plan_key_for("curtain") == "curtain"
+    assert plan_key_for("bridge") == "bridge"
     assert plan_key_for("glass") == "crystal"
     server = server_layouts(CASES)
     for sd in CASES:

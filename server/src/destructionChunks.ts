@@ -64,6 +64,7 @@ const PREFER_FACTORY_STEM: Record<string, string> = {
   house: "house_55",
   ruin: "ruins_88",
   curtain: "curtain_77",
+  bridge: "bridge_21",
 };
 
 const planCache = new Map<string, RuntimePlan | null>();
@@ -95,6 +96,8 @@ export function planKeyFor(kind: string | undefined | null): string | null {
     case "wall":
     case "parapet":
     case "arcade":
+    case "curtain":
+    case "bridge":
     case "footprint":
     case "ruin":
     case "shrine":
@@ -102,12 +105,11 @@ export function planKeyFor(kind: string | undefined | null): string | null {
     case "tower":
     case "boulder":
     case "crystal":
-    case "curtain":
     case "house":
     case "tree":
     case "bigtree":
     case "statue":
-      return k === "curtain" ? "wall" : k;
+      return k;
     // Citadel Fit: wing/gate alias KitLayouts; buttresses have dedicated kits.
     case "wing_wall":
       return "wall";

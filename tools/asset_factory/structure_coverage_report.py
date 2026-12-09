@@ -101,8 +101,12 @@ def has_runtime_plan(kind: str) -> bool:
 def kit_layout_key(kind: str) -> str:
     """Mirror RuntimeMeshChunker.PlanKeyFor / server planKeyFor for KitLayouts."""
     k = (kind or "").strip().lower()
-    if k in ("curtain", "wing_wall", "stone"):
+    if k in ("wing_wall", "stone"):
         return "wall"
+    if k == "curtain":
+        return "curtain"
+    if k == "bridge":
+        return "bridge"
     if k == "observatory_gate":
         return "arcade"
     if k in (
