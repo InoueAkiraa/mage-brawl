@@ -24,6 +24,15 @@ namespace BrawlArcano.EditorTools {
         [MenuItem(Menu+"Generate Pillar (seed 11)")]
         public static void GeneratePillar()=>RunFactory("pillar",11,"Assets/BrawlArcano/Art/Generated/Buildings/pillar_11");
 
+        [MenuItem(Menu+"Generate Beam (seed 17)")]
+        public static void GenerateBeam()=>RunFactory("beam",17,"Assets/BrawlArcano/Art/Generated/Buildings/beam_17");
+
+        [MenuItem(Menu+"Generate Roof (seed 19)")]
+        public static void GenerateRoof()=>RunFactory("roof",19,"Assets/BrawlArcano/Art/Generated/Buildings/roof_19");
+
+        [MenuItem(Menu+"Generate Floor (seed 27)")]
+        public static void GenerateFloor()=>RunFactory("floor",27,"Assets/BrawlArcano/Art/Generated/Buildings/floor_27");
+
         [MenuItem(Menu+"Bind Selected To DestructibleBuilding")]
         public static void BindSelected(){
             foreach(var go in Selection.gameObjects){

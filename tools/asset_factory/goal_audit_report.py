@@ -49,6 +49,8 @@ def gather() -> dict:
         run(["python3", "tools/asset_factory/stress_destruction.py"]),
         run(["python3", "tools/asset_factory/structure_coverage_report.py"]),
         run(["python3", "tools/unity_pipeline/compile_references.py"]),
+        run(["npx", "--prefix", "server", "tsx", "server/test/destruction-chunks.ts"]),
+        run(["npx", "--prefix", "server", "tsx", "server/test/destruction-element.ts"]),
         run(["npx", "--prefix", "server", "tsx", "server/test/icewall-lifecycle.ts"]),
         run(
             [
