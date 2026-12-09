@@ -782,11 +782,13 @@ export function elementIntensityScale(kind: string | undefined | null, element: 
   if (!e) return 1;
   const mat = materialForKind(kind);
   const table: Record<string, Record<string, number>> = {
-    wood: { fire: 1.55, water: 1.15, ice: 1.0, wind: 1.05, thunder: 1.1, rock: 1.05, gravity: 1.1, chaos: 1.25 },
-    ice: { fire: 1.6, ice: 0.7, water: 0.95, wind: 1.0, thunder: 1.2, rock: 1.05, gravity: 1.1, chaos: 1.25 },
-    crystal: { fire: 1.05, ice: 1.1, water: 0.9, wind: 1.0, thunder: 1.45, rock: 1.15, gravity: 1.1, chaos: 1.3 },
-    stone: { fire: 1.0, ice: 1.05, water: 0.9, wind: 1.0, thunder: 1.15, rock: 1.05, gravity: 1.1, chaos: 1.25 },
+    wood: { fire: 1.55, water: 1.15, ice: 1.0, wind: 1.05, thunder: 1.1, rock: 1.05, gravity: 1.1, chaos: 1.25, light: 1.05 },
+    ice: { fire: 1.6, ice: 0.7, water: 0.95, wind: 1.0, thunder: 1.2, rock: 1.05, gravity: 1.1, chaos: 1.25, light: 1.05 },
+    crystal: { fire: 1.05, ice: 1.1, water: 0.9, wind: 1.0, thunder: 1.45, rock: 1.15, gravity: 1.1, chaos: 1.3, light: 1.15 },
+    stone: { fire: 1.0, ice: 1.05, water: 0.9, wind: 1.0, thunder: 1.15, rock: 1.05, gravity: 1.1, chaos: 1.25, light: 1.05 },
   };
+  // light_lance structure damage — same scale as rock pressure when table omits a mat key.
+  if (e === "light") return table[mat]?.light ?? table[mat]?.rock ?? 1;
   return table[mat]?.[e] ?? 1;
 }
 

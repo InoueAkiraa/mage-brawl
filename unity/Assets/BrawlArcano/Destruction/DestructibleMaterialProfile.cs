@@ -35,6 +35,8 @@ namespace BrawlArcano.Destruction {
                 case "rock": return rockMultiplier;
                 case "chaos": return chaosMultiplier;
                 case "chaos_neutral": return neutralMultiplier;
+                // light_lance has structure damage in data/spells.json — treat as focused rock pressure.
+                case "light": return rockMultiplier;
                 default: return 1f;
             }
         }

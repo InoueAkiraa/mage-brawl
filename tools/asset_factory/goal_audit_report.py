@@ -45,6 +45,7 @@ def gather() -> dict:
         run(["python3", "tools/asset_factory/tests/test_acceptance_am.py"]),
         run(["python3", "tools/asset_factory/tests/test_structure_fidelity.py"]),
         run(["python3", "tools/asset_factory/tests/test_structure_coverage.py"]),
+        run(["python3", "tools/asset_factory/tests/test_arena_bind_resources.py"]),
         run(["python3", "tools/asset_factory/tests/test_generators.py"]),
         run(["python3", "tools/asset_factory/tests/test_fracture.py"]),
         run(["python3", "tools/asset_factory/tests/test_factory_structural_parity.py"]),
