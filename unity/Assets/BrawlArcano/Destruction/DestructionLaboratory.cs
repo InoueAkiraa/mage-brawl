@@ -264,8 +264,9 @@ namespace BrawlArcano.Destruction {
             var brazier=FindBuilding("LabSanctuaryBrazier","sanctuary_brazier_531");
             if(wood&&glass){
                 int wb=wood.AliveChunkCount,gb=glass.AliveChunkCount;
+                // Match PlayMode TestG: fire×wood vs thunder×glass/crystal (fire×both lets wood win via 1.55×).
                 FireAt(CenterOf(wood),Vector3.back,null,22f,.6f,"fire");
-                FireAt(CenterOf(glass),Vector3.back,null,22f,.6f,"fire");
+                FireAt(CenterOf(glass),Vector3.back,null,22f,.6f,"thunder");
                 float wr=(wb-wood.AliveChunkCount)/(float)Mathf.Max(1,wb);
                 float gr=(gb-glass.AliveChunkCount)/(float)Mathf.Max(1,gb);
                 bool elementOk=gr>=wr*.9f;

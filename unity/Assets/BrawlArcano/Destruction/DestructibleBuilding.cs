@@ -794,7 +794,7 @@ namespace BrawlArcano.Destruction {
                 mass+=graph.Nodes[i].mass;
                 com+=centers[i]*graph.Nodes[i].mass;
             }
-            if(mass<.01f){Destroy(go);return;}
+            if(mass<.01f){DestroyPlayAware(go);return;}
             com/=mass;
             go.transform.position=com;
             rb.mass=mass;
@@ -808,7 +808,7 @@ namespace BrawlArcano.Destruction {
                 var t=chunkTransforms[i];
                 if(!t)continue;
                 // Keep as compound colliders
-                if(chunkBodies[i]){Destroy(chunkBodies[i]);chunkBodies[i]=null;}
+                if(chunkBodies[i]){DestroyPlayAware(chunkBodies[i]);chunkBodies[i]=null;}
                 t.SetParent(go.transform,true);
                 dynamic[i]=true;
             }
@@ -872,6 +872,12 @@ namespace BrawlArcano.Destruction {
                 old.isKinematic=true;
                 // Keep colliders so holes/debris still block projectiles at rest.
             }
+        }
+
+        static void DestroyPlayAware(Object obj){
+            if(!obj)return;
+            if(Application.isPlaying)Destroy(obj);
+            else DestroyImmediate(obj);
         }
 
         static Bounds BoundsOf(Transform t){
