@@ -86,4 +86,18 @@ python tools/unity_pipeline/destruction_physx_gate.py
 if ($LASTEXITCODE -ne 0) {
   Write-Error "PhysX gate failed (exit $LASTEXITCODE). Fix tests/license then re-run."
 }
-Write-Host "OK - commit docs/unity/destruction_lab_suite_t.json + destruction_test_m_physx*.json if green"
+Write-Host "OK - PhysX gate green. Commit these artifacts (proxy:false / physx:true required):"
+$artifacts = @(
+  "docs/unity/destruction_lab_suite_t.json",
+  "docs/unity/destruction_test_m_physx.json",
+  "docs/unity/destruction_test_m_physx_metrics.json",
+  "docs/unity/destruction_physx_readiness.json",
+  "docs/unity/destruction_goal_audit.json",
+  "docs/unity/destruction_goal_audit.md",
+  "art-review/unity-migration/editmode.xml",
+  "art-review/unity-migration/playmode.xml"
+)
+foreach ($a in $artifacts) {
+  if (Test-Path $a) { Write-Host "  present  $a" } else { Write-Host "  MISSING  $a" }
+}
+Write-Host "git add the present files above, commit, and push cursor/destructible-factory-d752"

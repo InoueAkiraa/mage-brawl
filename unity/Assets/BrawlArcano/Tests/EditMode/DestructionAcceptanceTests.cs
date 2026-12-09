@@ -1123,4 +1123,38 @@ public sealed class DestructionAcceptanceTests {
             "filled doorway must fail the same probe");
         Object.DestroyImmediate(root);
     }
+
+    [Test] public void TestLab_BuildMinimalHarnessKeepsGroundCollider(){
+        // PhysX suite D/E/F tip+debris need a floor; regress if BuildMinimalHarness strips LabGround collider again.
+        var stale=GameObject.Find("LabGround");
+        if(stale)Object.DestroyImmediate(stale);
+        DestructionLabAutoPopulate.BuildMinimalHarness();
+        var ground=GameObject.Find("LabGround");
+        Assert.That(ground,Is.Not.Null,"LabGround must exist after BuildMinimalHarness");
+        var col=ground.GetComponent<Collider>();
+        Assert.That(col,Is.Not.Null,"LabGround must keep MeshCollider for PhysX tip/debris");
+        Assert.That(col.enabled,Is.True);
+        // Idempotent rebuild must not strip the collider either.
+        DestructionLabAutoPopulate.BuildMinimalHarness();
+        ground=GameObject.Find("LabGround");
+        Assert.That(ground.GetComponent<Collider>(),Is.Not.Null);
+        // Tear down Lab* + factory hero stems left by harness (EditMode = DestroyImmediate).
+        foreach(var name in new[]{
+            "LabGround","LabCamera","LabLight","LabMetrics","LabLod","LabIceWall",
+            "LabWall","LabPillar","LabTower","LabTipTower","LabBridgeDeck","LabWallWood","LabGlass",
+            "LabHouse","LabGate","LabRuins","LabCurtain","LabDoor","LabWindow","LabStairs",
+            "LabFoundation","LabBeam","LabRoof","LabFloor","LabTree","LabBigTree","LabCrystal","LabStatue","LabObelisk",
+            "LabAstralButtress","LabGlacierButtress","LabGlacierPortal","LabVolcanoPortal",
+            "LabSanctuaryPortal","LabSkyWinch","LabSanctuaryBrazier"
+        }){
+            var go=GameObject.Find(name);
+            if(go)Object.DestroyImmediate(go);
+        }
+        foreach(var stem in FactoryRuntimeSpawn.LabHeroes){
+            var go=GameObject.Find(stem);
+            if(go)Object.DestroyImmediate(go);
+        }
+        foreach(var b in Object.FindObjectsByType<DestructibleBuilding>(FindObjectsInactive.Include,FindObjectsSortMode.None))
+            if(b)Object.DestroyImmediate(b.gameObject);
+    }
 }

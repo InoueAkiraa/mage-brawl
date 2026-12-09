@@ -21,4 +21,17 @@ export UNITY_EDITOR="$EDITOR"
 
 python3 tools/unity_pipeline/unity_personal_license.py status
 python3 tools/unity_pipeline/destruction_physx_gate.py
-echo "OK — commit docs/unity/destruction_lab_suite_t.json + destruction_test_m_physx*.json + art-review xml if present"
+echo "OK — PhysX gate green. Commit these artifacts (proxy:false / physx:true required):"
+for a in \
+  docs/unity/destruction_lab_suite_t.json \
+  docs/unity/destruction_test_m_physx.json \
+  docs/unity/destruction_test_m_physx_metrics.json \
+  docs/unity/destruction_physx_readiness.json \
+  docs/unity/destruction_goal_audit.json \
+  docs/unity/destruction_goal_audit.md \
+  art-review/unity-migration/editmode.xml \
+  art-review/unity-migration/playmode.xml
+do
+  if [[ -e "$a" ]]; then echo "  present  $a"; else echo "  MISSING  $a"; fi
+done
+echo "git add the present files above, commit, and push cursor/destructible-factory-d752"
