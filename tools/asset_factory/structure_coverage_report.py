@@ -491,8 +491,7 @@ def scan_arena(path: Path) -> dict:
 def build_report() -> dict:
     arenas = []
     for path in sorted(ARENAS.glob("*.json")):
-        if path.name == "traps.json":
-            continue
+        # Include traps (sanctuary biome props + authored walls) for full destructibility coverage.
         arenas.append(scan_arena(path))
     total = sum(a["total"] for a in arenas)
     eligible = sum(a["eligible"] for a in arenas)

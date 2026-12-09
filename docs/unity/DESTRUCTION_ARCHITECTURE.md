@@ -49,7 +49,7 @@ With chunk gameplay collision, `StructureView.PresentStage` keeps Damage* bands 
 
 **All constructions destructible:** `ArenaFactory.CreateStructure` + `StructureDestructibleBootstrap` bind every non-`fixed` StructureView (incl. temporary ice walls / `arena.Cover`). Authored `Block_*` or `RuntimeMeshChunker`. Envelope colliders + HP authority unchanged. Headless: `structure_coverage_report.py`. Skill: `.agents/skills/destructible-asset-factory/SKILL.md`.
 
-**Authored ashlar ratio:** Citadel/biome heroes stay as art keys (`factory_kit_layout_runtime` + DamageKits FBX). Ratio sobe só com cover **não-hero** (`wall`/`ruin`/`parapet`/`arcade`/…) em `data/arenas/*.json` — não trocando heroes.
+**Authored ashlar ratio:** Citadel/biome heroes stay as art keys (`factory_kit_layout_runtime` + DamageKits FBX). Ratio sobe só com cover **não-hero** (`wall`/`ruin`/`parapet`/`arcade`/…) em `data/arenas/*.json` — não trocando heroes. Forest perimeter `bigtree` stays `fixed` (arena fence). Coverage includes **traps** + biome sanctuary props; authored share targets ≥0.50 via added non-hero cover.
 
 See `docs/DESTRUCTIBLE_ASSET_FACTORY.md` and `docs/DESTRUCTION_DEPENDENCIES.md`.
 

@@ -1,13 +1,13 @@
 {
   "schema": "destruction.physx_readiness.v1",
-  "generated_at_utc": "2026-12-09T02:26:02.946835+00:00",
-  "headless_ready": true,
+  "generated_at_utc": "2026-12-09T02:29:23.623500+00:00",
+  "headless_ready": false,
   "license_ok": false,
   "physx_artifacts_present": false,
   "overall_ready": false,
   "checks": {
     "coverage_v6_true_ashlar": true,
-    "goal_audit_headless": true,
+    "goal_audit_headless": false,
     "bullet_d_tip": true,
     "reference_compile_script": true,
     "lab_scene": true,
@@ -21,7 +21,8 @@
     "unity_license": false
   },
   "blockers": [
-    "Unity Personal: Hub \u2192 Unity_lic.ulf \u2192 python3 tools/unity_pipeline/unity_personal_license.py install-lic (or secret UNITY_LICENSE)"
+    "Unity Personal: Hub \u2192 Unity_lic.ulf \u2192 python3 tools/unity_pipeline/unity_personal_license.py install-lic (or secret UNITY_LICENSE)",
+    "failed check: goal_audit_headless"
   ],
   "next": [
     "python3 tools/unity_pipeline/unity_personal_license.py status",

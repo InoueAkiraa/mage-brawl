@@ -1,8 +1,8 @@
 {
   "ok": true,
   "buildings": 17,
-  "plan_ms": 39.72,
-  "sim_ms": 34.47,
+  "plan_ms": 40.03,
+  "sim_ms": 35.09,
   "note": "Not PhysX \u2014 structural graph stress only. PlayMode DestructionMetrics required for FPS/CPU.",
   "results": [
     {

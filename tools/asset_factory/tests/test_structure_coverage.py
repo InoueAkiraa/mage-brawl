@@ -22,7 +22,7 @@ class StructureCoverageTests(unittest.TestCase):
     def test_report_covers_arenas(self):
         report = build_report()
         self.assertEqual(report["schema"], "destruction.structure_coverage.v6")
-        self.assertGreaterEqual(report["summary"]["arenas"], 5)
+        self.assertGreaterEqual(report["summary"]["arenas"], 6)  # includes traps
         self.assertGreater(report["summary"]["eligible"], 0)
         self.assertTrue(report["summary"]["all_eligible_expected_destructible"])
         # Authored Damage* + DamageKits FBX both count as true ashlar (v6).
@@ -34,9 +34,13 @@ class StructureCoverageTests(unittest.TestCase):
         # Forest border trees are fixed → skipped; island towers eligible
         by_id = {a["arena"]: a for a in report["arenas"]}
         self.assertIn("island", by_id)
+        self.assertIn("traps", by_id)
         self.assertGreater(by_id["island"]["eligible"], 0)
+        self.assertGreater(by_id["traps"]["eligible"], 0)
         if "forest" in by_id:
             self.assertGreater(by_id["forest"]["skipped_fixed_or_excluded"], 0)
+        # Non-hero walls/ruins/parapets raise authored ashlar share.
+        self.assertGreaterEqual(report["summary"]["authored_ashlar_ratio"], 0.50)
 
     def test_write_out(self):
         with tempfile.TemporaryDirectory() as td:

@@ -1,6 +1,6 @@
 # Destruction Goal Audit (Headless Evidence)
 
-- Generated at (UTC): `2026-12-09T02:26:02.951070+00:00`
+- Generated at (UTC): `2026-12-09T02:29:23.628258+00:00`
 - Overall headless OK: **True**
 
 ## Tests
@@ -103,13 +103,13 @@
 - FBX metas: **17/17** (`✅`)
 
 ## Fidelity (eligible arena structures)
-- `authored_damage_blocks`: **81**
-- `factory_kit_layout_runtime`: **92**
+- `authored_damage_blocks`: **111**
+- `factory_kit_layout_runtime`: **101**
 - `factory_plan_runtime`: **0**
 - `factory_prefab_available`: **0**
 - `runtime_mesh_chunker_fallback`: **0**
-- `true_ashlar_eligible_ratio`: **1.0** (173/173)
-- `authored_ashlar_ratio`: **0.4682080924855491**
+- `true_ashlar_eligible_ratio`: **1.0** (212/212)
+- `authored_ashlar_ratio`: **0.5235849056603774**
 
 ## PhysX status
 - Completed on this VM: **False**

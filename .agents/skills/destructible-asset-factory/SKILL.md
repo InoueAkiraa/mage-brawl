@@ -25,7 +25,7 @@ Pedidos de muro, torre, casa, ponte, ruína, portão, parede cortina, conversão
    - Router: prep ice/fire/water/thunder/chaos/**wind**; wind cut (+OpenFracture); quake `rock_quake`; tele gravity/`*tele*`; fallback FromSpell
    - Lab Shift+E cicla spellIds reais (`rock_quake`,`wind_gust`,`gravity_repulse`,…)
    - Sem ProjectBuilder: `sync_factory_buildings_to_resources.py` + `sync_damage_kits_to_resources.py` + `kit_layout.py`
-   - Coverage: menu **Run Coverage Report (headless)** (= `structure_coverage_report.py`) ou **Generate Structure Coverage Report**
+   - Coverage: menu **Run Coverage Report (headless)** (= `structure_coverage_report.py`) ou **Generate Structure Coverage Report** (inclui `traps` + biome props; forest perimeter `bigtree` fixo)
    - Pad parity: Unity `ContactPad` == server `CHUNK_CONTACT_PAD` **0.12** (`server/test/destruction-element.ts` + chunks)
 7. Online: `ColyseusSession.JoinAsync` → `OnlineDestructionBootstrap.NotifyJoined` (seed `state.walls`); late join `destruction_sync` aplica furos sem reviver walls mortas (ox-only); icewall: `wall_placed`/`struct_hit` (pose `x/w/h`) / TTL→`wall_break` — sem mudar schema `StructureState`
 8. Evidência visual headless A/C/D/E: `batch_destruction_demos.py`; colapso Bullet D/E/F: `simulate_blender_phys_collapse.py --render-dir docs/unity/media`
