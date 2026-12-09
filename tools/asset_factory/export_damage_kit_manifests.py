@@ -33,11 +33,13 @@ def guid_for(rel_posix: str) -> str:
 # Standard damage_* FBX that share KitLayout topology (PlanKeyFor stem).
 STANDARD_KITS = (
     "arcade",
+    "astral_buttress",
     "basalt",
     "bigtree",
     "boulder",
     "column",
     "crystal",
+    "glacier_buttress",
     "icepillar",
     "parapet",
     "reliquary",

@@ -95,13 +95,14 @@ export function planKeyFor(kind: string | undefined | null): string | null {
     case "bigtree":
     case "statue":
       return k === "curtain" ? "wall" : k;
-    // Citadel Fit kinds: DamageKits/damage_{kind}.json is preferred; KitLayouts alias below.
+    // Citadel Fit: wing/gate alias KitLayouts; buttresses have dedicated kits.
     case "wing_wall":
       return "wall";
     case "observatory_gate":
       return "arcade";
     case "astral_buttress":
     case "glacier_buttress":
+      return k;
     case "pillar":
       return "column";
     case "glass":

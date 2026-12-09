@@ -43,6 +43,8 @@ if (planKeyFor("column") !== "column") fail("planKeyFor column");
 if (planKeyFor("curtain") !== "wall") fail("planKeyFor curtain→wall");
 if (planKeyFor("glass") !== "crystal") fail("planKeyFor glass→crystal");
 if (planKeyFor("house") !== "house") fail("planKeyFor house");
+if (planKeyFor("astral_buttress") !== "astral_buttress") fail("planKeyFor astral_buttress dedicated");
+if (planKeyFor("glacier_buttress") !== "glacier_buttress") fail("planKeyFor glacier_buttress dedicated");
 if (planKeyFor("wing_wall") !== "wall") fail("planKeyFor wing_wall→wall");
 if (planKeyFor("observatory_gate") !== "arcade") fail("planKeyFor observatory_gate→arcade");
 if (elementIntensityScale("tree", "fire") < 1.4) fail("fire-on-wood should amplify");
@@ -180,6 +182,23 @@ const hot = predictBrokenChunks(woodTree, 0, 2.0, 0, 0.7, 12, null, "fire");
 if (hot.ids.length < weak.ids.length) {
   fail(`fire-on-wood should break ≥ rock-on-wood (${hot.ids.length} < ${weak.ids.length})`);
 }
+
+const buttress: StructureDef = {
+  id: "s_buttress_1",
+  kind: "astral_buttress",
+  shape: "box",
+  x: 0,
+  z: 0,
+  h: 7.05,
+  w: 2.62,
+  d: 2.04,
+  hp: 185,
+};
+const buttressCells = layoutChunks(buttress);
+if (buttressCells.length < 12) fail(`astral_buttress dedicated layout too sparse: ${buttressCells.length}`);
+if (!buttressCells.some((c) => c.name.includes("RuinBase"))) fail("buttress needs RuinBase anchors");
+const buttressHit = predictBrokenChunks(buttress, 0.8, 3.5, 0, 0.7, 60);
+if (buttressHit.ids.length < 1) fail("buttress impact should break ashlar");
 
 console.log(
   `destruction-chunks ok columnCells=${cells.length} broken=${hit.length} treeTrunkH=${envTree.sizeY.toFixed(2)} treeBroken=${treeHit.length} wallHole=${holeIds.length} iceHole=${iceHit.ids.length} gateCells=${gateCells.length} gateBroken=${gateHit.ids.length} wingCells=${wingCells.length} sweepBefore=${beforeSweep?.toFixed?.(3)} contactPad=${CHUNK_CONTACT_PAD}`,

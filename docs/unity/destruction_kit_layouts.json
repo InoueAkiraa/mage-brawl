@@ -98,6 +98,30 @@
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/house.json"
     },
     {
+      "kind": "astral_buttress",
+      "chunks": 22,
+      "bonds": 22,
+      "block_counts": {
+        "RuinBase": 4,
+        "DamageLower": 5,
+        "DamageMiddle": 8,
+        "DamageTop": 5
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/astral_buttress.json"
+    },
+    {
+      "kind": "glacier_buttress",
+      "chunks": 22,
+      "bonds": 22,
+      "block_counts": {
+        "RuinBase": 3,
+        "DamageLower": 5,
+        "DamageMiddle": 9,
+        "DamageTop": 5
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/glacier_buttress.json"
+    },
+    {
       "kind": "ruin",
       "chunks": 48,
       "bonds": 131,

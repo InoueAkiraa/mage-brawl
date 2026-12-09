@@ -155,6 +155,45 @@ def kit_arcade(*, seed: int = 33) -> StagedMasonry:
     return staged
 
 
+def kit_buttress(*, seed: int = 701, height: float = 7.05, ice: bool = False) -> StagedMasonry:
+    """Flying buttress: pier + diagonal flyer + outer stub (matches kit_layout.kit_buttress)."""
+    rng = random.Random(seed)
+    staged = StagedMasonry()
+    pier_mat = "Patina" if ice else "StoneDark"
+    ashlar = ["Patina", "StoneLight"] if ice else ["Sandstone", "StoneLight", "StoneDark"]
+    staged.block("RuinBase", (0, 0, 0.14), (1.45, 1.25, 0.28), pier_mat, 0.05)
+    staged.block("RuinBase", (2.05, 0, 0.12), (0.95, 0.95, 0.24), pier_mat, 0.05)
+    drums = 9
+    pitch = (height - 0.55) / drums
+    for i in range(drums):
+        z = 0.42 + pitch * (i + 0.5)
+        r = 0.58 - i * 0.018 + rng.uniform(-0.01, 0.01)
+        staged.block(
+            stage_for(z, height),
+            (rng.uniform(-0.02, 0.02), rng.uniform(-0.02, 0.02), z),
+            (r * 2, r * 2, pitch - 0.04),
+            rng.choice(ashlar),
+            0.04,
+        )
+    for j in range(6):
+        t = j / 5.0
+        x = 0.35 + t * 1.65
+        z = height * 0.48 + t * (height * 0.28)
+        stage = "DamageMiddle" if j < 4 else "DamageTop"
+        staged.block(stage, (x, rng.uniform(-0.02, 0.02), z), (0.52 - j * 0.02, 0.42, 0.34), rng.choice(ashlar), 0.035)
+    for i in range(4):
+        z = 0.45 + i * 0.42
+        staged.block(
+            stage_for(z, height * 0.55),
+            (2.05, 0, z),
+            (0.72 - i * 0.03, 0.72 - i * 0.03, 0.38),
+            rng.choice(ashlar),
+            0.035,
+        )
+    staged.block("DamageTop", (0, 0, height - 0.08), (0.95, 0.95, 0.28), "StoneLight" if not ice else "Patina", 0.04)
+    return staged
+
+
 KITS = {
     "column": lambda: kit_column(seed=11),
     "basalt": lambda: kit_column(seed=12, height=3.6, radius=0.48, drums=7),
@@ -171,6 +210,8 @@ KITS = {
     "tree": lambda: kit_tree(seed=201, height=4.5, radius=0.34, drums=8),
     "bigtree": lambda: kit_tree(seed=202, height=6.8, radius=0.55, drums=10),
     "statue": kit_statue,
+    "astral_buttress": lambda: kit_buttress(seed=701, height=7.05, ice=False),
+    "glacier_buttress": lambda: kit_buttress(seed=702, height=6.4, ice=True),
 }
 
 

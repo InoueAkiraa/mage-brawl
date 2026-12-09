@@ -112,9 +112,11 @@ namespace BrawlArcano.Destruction {
         public static string DamageKitResourcePath(string kind){
             if(string.IsNullOrEmpty(kind))return null;
             kind=kind.Trim().ToLowerInvariant();
-            // Citadel Fit uses dedicated FBX stems that must not collapse to PlanKey (wall/arcade).
+            // Dedicated FBX stems that must not collapse to PlanKey aliases (wall/arcade/column).
             if(kind=="wing_wall")return "Destruction/DamageKits/damage_wing_wall";
             if(kind=="observatory_gate")return "Destruction/DamageKits/damage_observatory_gate";
+            if(kind=="astral_buttress")return "Destruction/DamageKits/damage_astral_buttress";
+            if(kind=="glacier_buttress")return "Destruction/DamageKits/damage_glacier_buttress";
             var key=PlanKeyFor(kind);
             return key==null?null:"Destruction/DamageKits/damage_"+key;
         }
@@ -360,11 +362,12 @@ namespace BrawlArcano.Destruction {
                 "curtain"=>"wall",
                 "column" or "basalt" or "icepillar" or "wall" or "parapet" or "arcade"
                     or "footprint" or "house" or "ruin" or "shrine" or "reliquary" or "tower" or "boulder" or "crystal"
-                    or "tree" or "bigtree" or "statue"=>kind,
+                    or "tree" or "bigtree" or "statue"
+                    or "astral_buttress" or "glacier_buttress"=>kind,
                 // Citadel wings/gates: KitLayout bonds from wall/arcade; DamageKits keep dedicated FBX.
                 "wing_wall"=>"wall",
                 "observatory_gate"=>"arcade",
-                "astral_buttress" or "glacier_buttress" or "pillar"=>"column",
+                "pillar"=>"column",
                 "glass"=>"crystal",
                 "ice" or "icewall"=>"icepillar",
                 _=>null

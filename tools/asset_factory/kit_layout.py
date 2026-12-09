@@ -383,9 +383,77 @@ def kit_house(*, seed: int = 5) -> KitLayout:
     return lay
 
 
+def kit_buttress(kind: str, *, seed: int, height: float = 7.0, ice: bool = False) -> KitLayout:
+    """Flying buttress: pier + diagonal flyer + outer stub (not column drums)."""
+    rng = random.Random(seed)
+    lay = KitLayout(kind)
+    material = "GlacierAshlar" if ice else "CitadelAshlar"
+    # Inner pier plinth + outer stub anchors.
+    lay.add(
+        "RuinBase",
+        (0.0, 0.0, 0.14),
+        (1.45, 1.25, 0.28),
+        strength=1.5,
+        anchored=True,
+        material=material,
+    )
+    lay.add(
+        "RuinBase",
+        (2.05, 0.0, 0.12),
+        (0.95, 0.95, 0.24),
+        strength=1.42,
+        anchored=True,
+        material=material,
+    )
+    drums = 9
+    pitch = (height - 0.55) / drums
+    for i in range(drums):
+        z = 0.42 + pitch * (i + 0.5)
+        stage = stage_for(z, height)
+        r = 0.58 - i * 0.018 + rng.uniform(-0.01, 0.01)
+        strength = 1.25 if i == 0 else 0.85 if stage == "DamageTop" else 1.05
+        lay.add(
+            stage,
+            (rng.uniform(-0.02, 0.02), rng.uniform(-0.02, 0.02), z),
+            (r * 2, r * 2, pitch - 0.04),
+            strength=strength,
+            material=material,
+        )
+    # Diagonal flyer (pier mid → outer stub crown).
+    for j in range(6):
+        t = j / 5.0
+        x = 0.35 + t * 1.65
+        z = height * 0.48 + t * (height * 0.28)
+        stage = "DamageMiddle" if j < 4 else "DamageTop"
+        lay.add(
+            stage,
+            (x, rng.uniform(-0.02, 0.02), z),
+            (0.52 - j * 0.02, 0.42, 0.34),
+            strength=0.92 if stage == "DamageMiddle" else 0.78,
+            material=material,
+        )
+    # Outer stub courses.
+    for i in range(4):
+        z = 0.45 + i * 0.42
+        stage = stage_for(z, height * 0.55)
+        lay.add(
+            stage,
+            (2.05, 0.0, z),
+            (0.72 - i * 0.03, 0.72 - i * 0.03, 0.38),
+            strength=1.1 if i == 0 else 0.95,
+            material=material,
+        )
+    lay.add("DamageTop", (0.0, 0.0, height - 0.08), (0.95, 0.95, 0.28), strength=0.8, material=material)
+    return lay
+
+
 def build(kind: str) -> tuple[KitLayout, int, str]:
     if kind == "house":
         return kit_house(seed=5), 5, "medieval_house"
+    if kind == "astral_buttress":
+        return kit_buttress(kind, seed=701, height=7.05, ice=False), 701, "flying_buttress"
+    if kind == "glacier_buttress":
+        return kit_buttress(kind, seed=702, height=6.4, ice=True), 702, "flying_buttress"
     if kind == "column":
         return kit_column(kind, seed=11, height=4.0, radius=0.42, drums=8), 11, "pillar"
     if kind == "basalt":
@@ -430,6 +498,8 @@ KINDS = (
     "arcade",
     "footprint",
     "house",
+    "astral_buttress",
+    "glacier_buttress",
     "ruin",
     "shrine",
     "reliquary",

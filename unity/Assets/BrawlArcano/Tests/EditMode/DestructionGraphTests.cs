@@ -108,4 +108,28 @@ public sealed class DestructionGraphTests {
         g.ComputeSupport(supported);
         Assert.That(supported[2],Is.True);
     }
+
+    [Test] public void WaterSoftenerContractDamagesBondsAccumulatively(){
+        // MaterialWeakenZone.Configure calls Graph.DamageBond — mortar must weaken before nodes.
+        var g=new StructuralGraph();
+        g.AddNode("a",Vector3.zero,1f,1f,true,true);
+        g.AddNode("b",new Vector3(0,1,0),1f,1f,true,false);
+        g.AddBond("a","b",1f,.2f);
+        g.DamageBond(0,.35f);
+        g.DamageBond(0,.35f);
+        Assert.That(g.Bonds[0].damage,Is.GreaterThan(.6f));
+        var supported=new bool[2];
+        g.ComputeSupport(supported);
+        // Still intact until damage ≥ strength; verify accumulation path used by water softener.
+        Assert.That(g.Bonds[0].damage,Is.EqualTo(.7f).Within(.001f));
+    }
+
+    [Test] public void ButtressPlanKeysAreDedicatedNotColumnAlias(){
+        Assert.That(RuntimeMeshChunker.PlanKeyFor("astral_buttress"),Is.EqualTo("astral_buttress"));
+        Assert.That(RuntimeMeshChunker.PlanKeyFor("glacier_buttress"),Is.EqualTo("glacier_buttress"));
+        Assert.That(RuntimeMeshChunker.DamageKitResourcePath("astral_buttress"),
+            Is.EqualTo("Destruction/DamageKits/damage_astral_buttress"));
+        Assert.That(RuntimeMeshChunker.DamageKitResourcePath("glacier_buttress"),
+            Is.EqualTo("Destruction/DamageKits/damage_glacier_buttress"));
+    }
 }

@@ -6,6 +6,11 @@
       "bonds": 16
     },
     {
+      "kind": "astral_buttress",
+      "chunks": 22,
+      "bonds": 22
+    },
+    {
       "kind": "basalt",
       "chunks": 8,
       "bonds": 7
@@ -29,6 +34,11 @@
       "kind": "crystal",
       "chunks": 9,
       "bonds": 8
+    },
+    {
+      "kind": "glacier_buttress",
+      "chunks": 22,
+      "bonds": 22
     },
     {
       "kind": "icepillar",

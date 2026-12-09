@@ -87,7 +87,7 @@ def _damage_fbx(name: str) -> bool:
 
 
 def has_damage_model(kind: str) -> bool:
-    if kind in ("observatory_gate", "wing_wall"):
+    if kind in ("observatory_gate", "wing_wall", "astral_buttress", "glacier_buttress"):
         return _damage_fbx(f"damage_{kind}.fbx")
     if kind == "wall":
         return _damage_fbx("damage_wing_wall.fbx") or _damage_fbx("damage_wall.fbx")
@@ -105,7 +105,9 @@ def kit_layout_key(kind: str) -> str:
         return "wall"
     if k == "observatory_gate":
         return "arcade"
-    if k in ("astral_buttress", "glacier_buttress", "pillar"):
+    if k in ("astral_buttress", "glacier_buttress"):
+        return k
+    if k == "pillar":
         return "column"
     if k in ("glass",):
         return "crystal"
