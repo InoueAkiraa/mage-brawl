@@ -77,6 +77,7 @@ Não versionar `.ulf`/tokens (estão no `.gitignore`). Personal só se a conta f
    # ou: export UNITY_LICENSE="$(cat Unity_lic.ulf)" && python3 tools/unity_pipeline/unity_personal_license.py install-lic
    python3 tools/unity_pipeline/unity_personal_license.py status   # LICENSE OK
    ```
-4. Gate PhysX A–M: `python3 tools/unity_pipeline/destruction_physx_gate.py` → EditMode+PlayMode + `destruction_lab_suite_t.json` (`failed: 0`) + metrics `destruction.test_m.physx.v1` em `docs/unity/destruction_test_m_physx_metrics.json` (summary em `destruction_test_m_physx.json`).
+4. Readiness (sem licença): `python3 tools/unity_pipeline/destruction_physx_readiness.py` → `docs/unity/destruction_physx_readiness.json` (`headless_ready`).
+5. Gate PhysX A–M: `python3 tools/unity_pipeline/destruction_physx_gate.py` → EditMode+PlayMode + `destruction_lab_suite_t.json` (`failed: 0`) + metrics `destruction.test_m.physx.v1` em `docs/unity/destruction_test_m_physx_metrics.json` (summary em `destruction_test_m_physx.json`).
 
 Enterprise/Industry/serial legado: `alf` + https://license.unity3d.com/manual ainda vale (`python3 tools/unity_pipeline/unity_personal_license.py alf`).

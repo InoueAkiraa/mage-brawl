@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import subprocess
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -214,6 +215,19 @@ def gather() -> dict:
         ),
     }
 
+    readiness_script = ROOT / "tools/unity_pipeline/destruction_physx_readiness.py"
+    if readiness_script.is_file():
+        try:
+            subprocess.run(
+                [sys.executable, str(readiness_script)],
+                cwd=str(ROOT),
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+        except OSError:
+            pass
+
     physx_report = ROOT / "docs/unity/destruction_test_m_physx.json"
     physx_metrics = ROOT / "docs/unity/destruction_test_m_physx_metrics.json"
     physx_payload = {}
@@ -222,6 +236,13 @@ def gather() -> dict:
             physx_payload = json.loads(physx_report.read_text(encoding="utf-8"))
         except json.JSONDecodeError:
             physx_payload = {}
+    readiness_path = ROOT / "docs/unity/destruction_physx_readiness.json"
+    readiness_payload = {}
+    if readiness_path.is_file():
+        try:
+            readiness_payload = json.loads(readiness_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            readiness_payload = {}
     physx = {
         "playmode_required": True,
         "completed_on_this_vm": bool(physx_payload.get("overall_ok")),
@@ -229,6 +250,8 @@ def gather() -> dict:
         "metrics": str(physx_metrics.relative_to(ROOT)),
         "metrics_present": physx_metrics.is_file(),
         "lab_suite_t": "docs/unity/destruction_lab_suite_t.json",
+        "readiness": str(readiness_path.relative_to(ROOT)),
+        "headless_ready": bool(readiness_payload.get("headless_ready")),
         "license": physx_payload.get("license", "unknown"),
         "blocker": physx_payload.get("blocker")
         or "Unity Personal requires Hub-activated Unity_lic.ulf on this VM",

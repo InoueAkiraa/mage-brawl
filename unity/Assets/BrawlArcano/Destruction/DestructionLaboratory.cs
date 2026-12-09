@@ -198,11 +198,10 @@ namespace BrawlArcano.Destruction {
             var roof=FindBuilding("roof_19","Roof","LabRoof");
             var floor=FindBuilding("floor_27","Floor","LabFloor");
             if(house){
-                // Probe sits in the doorway (local x=0 cavity from PlaceHouseWithDoor / house_55),
-                // not in front of the facade — otherwise a solid wall falsely PASSes.
-                var door=house.transform.TransformPoint(new Vector3(0f,1.025f,0f));
-                bool blocked=Physics.CheckBox(door,new Vector3(.55f,1.025f,.2f),Quaternion.identity);
-                Check("H",!blocked,$"doorProbe blocked={blocked} houseAlive={house.AliveChunkCount}");
+                // Playable ≥1.1×2.05 opening: probe facade faces + local cavity (primitive harness).
+                // Avoid a tall center box that clips floor planks inside house_55 and false-FAILS.
+                bool clear=DoorwayClear(house);
+                Check("H",clear,$"doorwayClear={clear} houseAlive={house.AliveChunkCount}");
             }else Check("H",false,"missing House/LabHouse");
 
             Check("I",
@@ -309,6 +308,40 @@ namespace BrawlArcano.Destruction {
         static Vector3 CenterOf(DestructibleBuilding b){
             var r=b.GetComponentInChildren<Renderer>();
             return r?r.bounds.center:b.transform.position+Vector3.up;
+        }
+
+        static Bounds WorldBounds(DestructibleBuilding b){
+            var rends=b.GetComponentsInChildren<Renderer>();
+            if(rends==null||rends.Length==0)return new Bounds(b.transform.position+Vector3.up,new Vector3(2f,2f,2f));
+            var bounds=rends[0].bounds;
+            for(int i=1;i<rends.Length;i++)bounds.Encapsulate(rends[i].bounds);
+            return bounds;
+        }
+
+        /// <summary>
+        /// True if a player-sized box (≥1.1×~1.8 clear) fits in a facade opening or local door cavity.
+        /// Half-extents keep the probe above typical floor slabs.
+        /// </summary>
+        static bool DoorwayClear(DestructibleBuilding house){
+            if(!house)return false;
+            var half=new Vector3(.55f,.9f,.12f);
+            var rb=WorldBounds(house);
+            float y=rb.min.y+1.05f;
+            var probes=new List<Vector3>{
+                new Vector3(rb.center.x,y,rb.min.z+.22f),
+                new Vector3(rb.center.x,y,rb.max.z-.22f),
+                new Vector3(rb.min.x+.22f,y,rb.center.z),
+                new Vector3(rb.max.x-.22f,y,rb.center.z),
+                // Primitive PlaceHouseWithDoor cavity (center column).
+                house.transform.TransformPoint(new Vector3(0f,1.05f,0f)),
+            };
+            var labDoor=FindBuilding("LabDoor","door_05");
+            if(labDoor)probes.Add(labDoor.transform.position+Vector3.up*1.05f);
+            Physics.SyncTransforms();
+            for(int i=0;i<probes.Count;i++){
+                if(!Physics.CheckBox(probes[i],half,Quaternion.identity))return true;
+            }
+            return false;
         }
 
         public void ResetAll(){

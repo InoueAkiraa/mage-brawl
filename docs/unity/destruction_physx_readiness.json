@@ -1,0 +1,30 @@
+{
+  "schema": "destruction.physx_readiness.v1",
+  "generated_at_utc": "2026-12-09T00:32:07.391097+00:00",
+  "headless_ready": true,
+  "license_ok": false,
+  "physx_artifacts_present": false,
+  "overall_ready": false,
+  "checks": {
+    "coverage_v6_true_ashlar": true,
+    "goal_audit_headless": true,
+    "bullet_d_tip": true,
+    "reference_compile_script": true,
+    "lab_scene": true,
+    "lab_smoke_playmode": true,
+    "gate_script": true,
+    "metrics_path_const": true,
+    "lab_suite_artifact": false,
+    "metrics_artifact": false,
+    "editmode_xml": false,
+    "playmode_xml": false,
+    "unity_license": false
+  },
+  "blockers": [
+    "Unity Personal: Hub \u2192 Unity_lic.ulf \u2192 python3 tools/unity_pipeline/unity_personal_license.py install-lic (or secret UNITY_LICENSE)"
+  ],
+  "next": [
+    "python3 tools/unity_pipeline/unity_personal_license.py status",
+    "python3 tools/unity_pipeline/destruction_physx_gate.py"
+  ]
+}
