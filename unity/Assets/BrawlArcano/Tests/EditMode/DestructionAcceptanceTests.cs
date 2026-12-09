@@ -81,6 +81,15 @@ public sealed class DestructionAcceptanceTests {
             Assert.That(System.Array.Exists(FactoryRuntimeSpawn.LabHeroes,h=>h==stem),Is.True,stem);
     }
 
+    [Test] public void LabFindBuildingDoesNotConfuseTreeWithBigTree(){
+        Assert.That(DestructionLaboratory.IsAmbiguousLabStemHit("tree","bigtree_202"),Is.True);
+        Assert.That(DestructionLaboratory.IsAmbiguousLabStemHit("tree","LabBigTree"),Is.True);
+        Assert.That(DestructionLaboratory.IsAmbiguousLabStemHit("tree","tree_201"),Is.False);
+        Assert.That(DestructionLaboratory.IsAmbiguousLabStemHit("tree","LabTree"),Is.False);
+        Assert.That(DestructionLaboratory.IsAmbiguousLabStemHit("glass","crystal_301"),Is.True);
+        Assert.That(DestructionLaboratory.IsAmbiguousLabStemHit("glass","LabGlass"),Is.False);
+    }
+
     [Test] public void TestL_IntactAnchorsStayStableUnderLoad(){
         var root=new GameObject("pillar_L");
         var building=root.AddComponent<DestructibleBuilding>();

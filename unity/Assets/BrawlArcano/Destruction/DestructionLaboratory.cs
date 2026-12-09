@@ -247,13 +247,14 @@ namespace BrawlArcano.Destruction {
             }
             Check("F",fOk,fDetail);
 
-            var wood=FindBuilding("WallWood","Wood","wall_wood","LabWallWood","wall_wood_07");
-            var glass=FindBuilding("Glass","glass","LabGlass","glass_03");
-            var tree=FindBuilding("Tree","tree","LabTree","bigtree");
-            var bigtree=FindBuilding("BigTree","bigtree","LabBigTree","damage_bigtree");
-            var crystal=FindBuilding("Crystal","crystal","LabCrystal","glass_03");
-            var statue=FindBuilding("LabStatue","Statue","statue");
-            var obelisk=FindBuilding("Obelisk","obelisk","LabObelisk","damage_obelisk");
+            var wood=FindBuilding("LabWallWood","wall_wood_07","WallWood","wall_wood");
+            var glass=FindBuilding("LabGlass","glass_03","WallGlass","Glass");
+            // Exact Lab*/Factory stems first — substring "tree" must not steal LabBigTree / bigtree_202.
+            var tree=FindBuilding("LabTree","tree_201");
+            var bigtree=FindBuilding("LabBigTree","bigtree_202");
+            var crystal=FindBuilding("LabCrystal","crystal_301");
+            var statue=FindBuilding("LabStatue","statue_303");
+            var obelisk=FindBuilding("LabObelisk","obelisk_404");
             if(wood&&glass){
                 int wb=wood.AliveChunkCount,gb=glass.AliveChunkCount;
                 FireAt(CenterOf(wood),Vector3.back,null,22f,.6f,"fire");
@@ -394,14 +395,45 @@ namespace BrawlArcano.Destruction {
         }
 
         static DestructibleBuilding FindBuilding(params string[] names){
-            foreach(var b in FindObjectsByType<DestructibleBuilding>(FindObjectsSortMode.None)){
-                if(!b)continue;
-                foreach(var n in names){
-                    if(b.name.IndexOf(n,System.StringComparison.OrdinalIgnoreCase)>=0)return b;
-                    if((b.AssetId??"").IndexOf(n,System.StringComparison.OrdinalIgnoreCase)>=0)return b;
+            if(names==null||names.Length==0)return null;
+            var all=FindObjectsByType<DestructibleBuilding>(FindObjectsSortMode.None);
+            // Pass 1: exact GameObject name / AssetId (case-insensitive).
+            foreach(var n in names){
+                if(string.IsNullOrEmpty(n))continue;
+                foreach(var b in all){
+                    if(!b)continue;
+                    if(string.Equals(b.name,n,System.StringComparison.OrdinalIgnoreCase))return b;
+                    if(string.Equals(b.AssetId,n,System.StringComparison.OrdinalIgnoreCase))return b;
+                }
+            }
+            // Pass 2: substring — but reject when a longer PreferFactory stem would also match
+            // (e.g. needle "tree" must not claim "bigtree_202" / "LabBigTree").
+            foreach(var n in names){
+                if(string.IsNullOrEmpty(n)||n.Length<3)continue;
+                foreach(var b in all){
+                    if(!b)continue;
+                    var bn=b.name??"";
+                    var id=b.AssetId??"";
+                    bool nameHit=bn.IndexOf(n,System.StringComparison.OrdinalIgnoreCase)>=0;
+                    bool idHit=id.IndexOf(n,System.StringComparison.OrdinalIgnoreCase)>=0;
+                    if(!nameHit&&!idHit)continue;
+                    if(IsAmbiguousLabStemHit(n,bn)||IsAmbiguousLabStemHit(n,id))continue;
+                    return b;
                 }
             }
             return null;
+        }
+
+        /// <summary>True when needle is a proper substring of a longer factory/lab stem (tree⊂bigtree).</summary>
+        public static bool IsAmbiguousLabStemHit(string needle,string hay){
+            if(string.IsNullOrEmpty(needle)||string.IsNullOrEmpty(hay))return false;
+            if(string.Equals(hay,needle,System.StringComparison.OrdinalIgnoreCase))return false;
+            // Known PreferFactory collisions: tree vs bigtree.
+            if(needle.Equals("tree",System.StringComparison.OrdinalIgnoreCase)
+               && hay.IndexOf("bigtree",System.StringComparison.OrdinalIgnoreCase)>=0)return true;
+            if(needle.Equals("glass",System.StringComparison.OrdinalIgnoreCase)
+               && hay.IndexOf("crystal",System.StringComparison.OrdinalIgnoreCase)>=0)return true;
+            return false;
         }
 
         static Vector3 CenterOf(DestructibleBuilding b){
