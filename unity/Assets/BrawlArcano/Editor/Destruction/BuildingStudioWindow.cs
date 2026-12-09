@@ -83,6 +83,10 @@ namespace BrawlArcano.EditorTools {
                 DestructibleBuildingStudio.MenuGoalAudit();
                 log.text="Goal audit refreshed (docs/unity/destruction_goal_audit.*).";
             }){text="Goal audit",style={flexGrow=1}});
+            syncRow.Add(new Button(()=>{
+                DestructibleBuildingStudio.MenuHeadlessSuiteT();
+                log.text="Headless Suite T proxy refreshed (docs/unity/destruction_lab_suite_t.json, physx:false).";
+            }){text="Suite T proxy",style={flexGrow=1}});
             root.Add(syncRow);
 
             var debug=new EnumField("Debug overlay",debugMode);

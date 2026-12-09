@@ -91,43 +91,107 @@ def main() -> int:
         f_tip = clusters[0].get("tip_deg") if clusters else f_res.get("tip_deg")
     lines.append(check_line("F", f_ok, f"bridge_rigid tip_deg={f_tip}"))
 
-    # I/J/K/L/M headless proxies from existing docs / code contracts
-    lines.append(check_line("I", (DOCS / "destruction_kit_layouts.json").is_file(), "kit_layouts"))
-    lines.append(
-        check_line(
-            "J",
-            (ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/Factory/wall_stone_42.hier.manifest.json").is_file()
-            or (ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/Factory/wall_stone_42.manifest.json").is_file(),
-            "factory_manifest",
+    # I/J/K/L/M — behavioral headless proxies (still not PhysX)
+    kit_layouts = DOCS / "destruction_kit_layouts.json"
+    i_ok = False
+    i_detail = "kit_layouts_missing"
+    if kit_layouts.is_file():
+        try:
+            kl = json.loads(kit_layouts.read_text())
+            layouts = kl.get("layouts") or []
+            kinds = {row.get("kind") for row in layouts if isinstance(row, dict)}
+            need = {"wall", "column", "tower", "arcade", "tree"}
+            i_ok = need.issubset(kinds) and len(layouts) >= 20
+            i_detail = f"kinds={len(kinds)} layouts={len(layouts)}"
+        except json.JSONDecodeError:
+            i_detail = "kit_layouts_bad_json"
+    lines.append(check_line("I", i_ok, i_detail))
+
+    factory_dir = ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/Factory"
+    wall_man = factory_dir / "wall_stone_42.hier.manifest.json"
+    if not wall_man.is_file():
+        wall_man = factory_dir / "wall_stone_42.manifest.json"
+    j_ok = False
+    j_detail = "factory_manifest_missing"
+    if wall_man.is_file():
+        try:
+            man = json.loads(wall_man.read_text())
+            h = man.get("input_hash") or (man.get("params") or {}).get("input_hash")
+            fbx_n = len(list(factory_dir.glob("*.fbx")))
+            j_ok = bool(h) and fbx_n >= 17
+            j_detail = f"hash={h} factory_fbx={fbx_n}"
+        except json.JSONDecodeError:
+            j_detail = "factory_manifest_bad_json"
+    lines.append(check_line("J", j_ok, j_detail))
+
+    of_cs = ROOT / "unity/Assets/BrawlArcano/Destruction/OpenFractureBackend.cs"
+    cluster_cs = ROOT / "unity/Assets/BrawlArcano/Destruction/ClusterSecondaryFracture.cs"
+    building_cs = ROOT / "unity/Assets/BrawlArcano/Destruction/DestructibleBuilding.cs"
+    k_ok = of_cs.is_file() and cluster_cs.is_file()
+    k_detail = "openfracture_or_cluster_missing"
+    if k_ok:
+        btxt = building_cs.read_text(encoding="utf-8", errors="replace") if building_cs.is_file() else ""
+        # Acceptance K: secondary split must not invent mass (halves / proportional).
+        mass_ok = ("mass" in btxt.lower()) and (
+            "Halves" in btxt or "proportional" in btxt.lower() or "ClusterSecondaryFracture" in btxt
         )
-    )
-    lines.append(
-        check_line(
-            "K",
-            (ROOT / "unity/Assets/BrawlArcano/Destruction/OpenFractureBackend.cs").is_file(),
-            "openfracture_consume_source",
-        )
-    )
+        k_ok = mass_ok
+        k_detail = "openfracture+cluster_mass_split" if mass_ok else "mass_split_contract_missing"
+        frac_test = ROOT / "tools/asset_factory/tests/test_fracture.py"
+        if frac_test.is_file():
+            try:
+                # File is not a package (no __init__.py); run as script.
+                subprocess.check_call(
+                    [sys.executable, str(frac_test)],
+                    cwd=ROOT,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                )
+                k_detail += "+test_fracture"
+            except subprocess.CalledProcessError:
+                k_ok = False
+                k_detail = "test_fracture_failed"
+    lines.append(check_line("K", k_ok, k_detail))
+
     cov = DOCS / "destruction_structure_coverage.json"
     cov_ok = False
+    l_detail = "coverage_missing"
     if cov.is_file():
         c = json.loads(cov.read_text())
-        ratio = (c.get("summary") or {}).get("true_ashlar_eligible_ratio")
+        summary = c.get("summary") or {}
+        fid = summary.get("fidelity") or c.get("fidelity") or {}
+        ratio = summary.get("true_ashlar_eligible_ratio")
         if ratio is None:
-            # v6 nested
-            ratio = c.get("true_ashlar_eligible_ratio") or (c.get("totals") or {}).get("true_ashlar_eligible_ratio")
-        # fallback: no chunker fallback
-        fid = c.get("fidelity") or (c.get("summary") or {}).get("fidelity") or {}
-        cov_ok = (fid.get("runtime_mesh_chunker_fallback") or 0) == 0
-    lines.append(check_line("L", cov_ok, "coverage_no_chunker_fallback"))
-    lines.append(
-        check_line(
-            "M",
-            (DOCS / "destruction_test_m_plan_budget.json").is_file()
-            or (DOCS / "destruction_stress_headless.json").is_file(),
-            "headless_budget_or_stress",
-        )
-    )
+            ratio = c.get("true_ashlar_eligible_ratio")
+        fallback = fid.get("runtime_mesh_chunker_fallback") or 0
+        cov_ok = fallback == 0 and (ratio is None or float(ratio) >= 0.999)
+        l_detail = f"true_ashlar={ratio} chunker_fallback={fallback}"
+    lines.append(check_line("L", cov_ok, l_detail))
+
+    m_ok = False
+    m_detail = "budget_or_stress_missing"
+    budget = DOCS / "destruction_test_m_plan_budget.json"
+    stress = DOCS / "destruction_stress_headless.json"
+    if budget.is_file():
+        b = json.loads(budget.read_text())
+        avg = b.get("avg_plan_ms")
+        jobs = b.get("jobs") or 0
+        m_ok = bool(b.get("ok")) and jobs >= 10 and (avg is None or float(avg) < 250)
+        m_detail = f"budget avg_plan_ms={avg} jobs={jobs}"
+    if stress.is_file():
+        s = json.loads(stress.read_text())
+        buildings = s.get("buildings") or 0
+        stress_ok = bool(s.get("ok")) and buildings >= 10
+        if not m_ok:
+            m_ok = stress_ok
+            m_detail = f"stress buildings={buildings}"
+        elif stress_ok:
+            m_detail += f"; stress buildings={buildings}"
+    # Suite F authoritative splash present in server (net path).
+    splash_src = ROOT / "server/src/destructionChunks.ts"
+    if splash_src.is_file() and "planMasonryCascadeSplash" in splash_src.read_text(encoding="utf-8", errors="replace"):
+        m_detail += "; f_splash=ok"
+    lines.append(check_line("M", m_ok, m_detail))
 
     passed = sum(1 for ln in lines if ":PASS" in ln)
     failed = sum(1 for ln in lines if ":FAIL" in ln)

@@ -201,6 +201,13 @@ namespace BrawlArcano.EditorTools {
             UnityEngine.Debug.Log("[AssetFactory] goal audit refreshed.");
         }
 
+        [MenuItem(Menu+"Run Headless Suite T (proxy)")]
+        public static void MenuHeadlessSuiteT(){
+            // proxy:true — does not satisfy PhysX gate; refreshes docs/unity/destruction_lab_suite_t.json
+            RunPython(Path.Combine(RepoRoot,"tools","asset_factory","write_lab_suite_t_proxy.py"),"");
+            UnityEngine.Debug.Log("[AssetFactory] headless Suite T proxy refreshed (physx:false).");
+        }
+
         [MenuItem(Menu+"Sync Factory/DamageKits → Resources")]
         public static void MenuSyncResources(){
             SyncRuntimeResources();
