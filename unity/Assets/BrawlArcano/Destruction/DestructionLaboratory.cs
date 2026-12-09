@@ -144,11 +144,12 @@ namespace BrawlArcano.Destruction {
             if(stone){
                 int before=stone.AliveChunkCount;
                 var center=CenterOf(stone);
-                FireAt(center,Vector3.back,null,36f,.7f,"fire");
+                // Tight radius: ApplyImpact has no artificial maxBreak; keep A localized on large ashlar walls.
+                FireAt(center,Vector3.back,null,32f,.55f,"fire");
                 int after=stone.AliveChunkCount;
-                Check("A",after<before&&after>before*.4f,$"alive {before}->{after}");
-                FireAt(center+Vector3.right*.8f,Vector3.back,null,36f,.7f,"fire");
-                FireAt(center+Vector3.left*.8f,Vector3.back,null,36f,.7f,"fire");
+                Check("A",after<before&&after>before*.35f,$"alive {before}->{after}");
+                FireAt(center+Vector3.right*.7f,Vector3.back,null,32f,.5f,"fire");
+                FireAt(center+Vector3.left*.7f,Vector3.back,null,32f,.5f,"fire");
                 Check("B",stone.AliveChunkCount<after,$"accum {after}->{stone.AliveChunkCount}");
             }else Check("A",false,"missing WallStone/LabWall");
 

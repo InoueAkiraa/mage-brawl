@@ -366,7 +366,34 @@ public sealed class DestructionLabSmoke {
         string suiteJson=System.IO.File.ReadAllText(suitePath);
         Assert.That(suiteJson.Contains("destruction.lab_suite_t.v1"),Is.True);
         Assert.That(suiteJson.Contains("physx"),Is.True);
+        // Tear down harness + debris so later PlayMode cases stay isolated under PhysX.
+        CleanupLabHarness();
         Object.Destroy(labGo);
         yield return null;
+        yield return null;
+    }
+
+    static void CleanupLabHarness(){
+        foreach(var b in Object.FindObjectsByType<DestructibleBuilding>(FindObjectsInactive.Include,FindObjectsSortMode.None))
+            if(b)Object.Destroy(b.gameObject);
+        foreach(var rb in Object.FindObjectsByType<Rigidbody>(FindObjectsInactive.Include,FindObjectsSortMode.None)){
+            if(!rb||rb.isKinematic)continue;
+            // Debris clusters / split shards left by suite impacts.
+            if(rb.name.StartsWith("DebrisCluster_")||rb.name.StartsWith("Block_")||rb.name.StartsWith("Chunk_"))
+                Object.Destroy(rb.gameObject);
+        }
+        foreach(var name in new[]{
+            "LabGround","LabCamera","LabLight","LabMetrics","LabLod","LabIceWall",
+            "LabWall","LabPillar","LabTower","LabBridgeDeck","LabWallWood","LabGlass",
+            "LabHouse","LabGate","LabRuins","LabCurtain","LabDoor","LabWindow","LabStairs",
+            "LabFoundation","LabBeam","LabRoof","LabFloor"
+        }){
+            var go=GameObject.Find(name);
+            if(go)Object.Destroy(go);
+        }
+        foreach(var stem in FactoryRuntimeSpawn.LabHeroes){
+            var go=GameObject.Find(stem);
+            if(go)Object.Destroy(go);
+        }
     }
 }
