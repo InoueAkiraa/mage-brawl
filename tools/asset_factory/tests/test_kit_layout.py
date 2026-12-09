@@ -77,11 +77,21 @@ class KitLayoutTests(unittest.TestCase):
         layouts_path = ROOT / "docs/unity/destruction_kit_layouts.json"
         if not kits_path.is_file() or not layouts_path.is_file():
             self.skipTest("kit/fbx reports missing")
+        # PreferFactory kinds (tower) bind factory ashlar, not thin DamageKit drums.
+        from kit_layout import PREFER_FACTORY_KINDS  # type: ignore
+
         kits = {r["kind"]: r for r in json.loads(kits_path.read_text())}
         layouts = json.loads(layouts_path.read_text())["layouts"]
         for row in layouts:
             kind = row["kind"]
             if kind not in kits:
+                continue
+            if kind in PREFER_FACTORY_KINDS:
+                self.assertGreaterEqual(
+                    row["chunks"],
+                    20,
+                    f"{kind} PreferFactory layout must keep factory ashlar density",
+                )
                 continue
             self.assertEqual(
                 row["chunks"],

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Shared ashlar kit/plan→envelope layout (mirrors server destructionChunks).
 
-Prefers KitLayouts (Block_DamageLower_*) then Plans (Block_Damage_###).
+Order: PreferFactory stems → DamageKits → KitLayouts → Plans.
 Used by headless parity tests so centers/names match Unity RuntimeMeshChunker
 and server predictBrokenChunkIds.
 """
@@ -14,6 +14,14 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[2]
 PLAN_DIR = ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/Plans"
 KIT_DIR = ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts"
+DAMAGE_KIT_DIR = ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/DamageKits"
+FACTORY_DIR = ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/Factory"
+
+# Mirrors server PREFER_FACTORY_STEM / RuntimeMeshChunker.PreferFactoryOverDamageKit.
+PREFER_FACTORY_STEM: dict[str, str] = {
+    "tower": "wizard_tower_99",
+    "house": "house_55",
+}
 
 
 def plan_key_for(kind: str | None) -> str | None:
@@ -27,6 +35,9 @@ def plan_key_for(kind: str | None) -> str | None:
         "glass": "crystal",
         "ice": "icepillar",
         "icewall": "icepillar",
+        "pillar": "column",
+        "wing_wall": "wall",
+        "observatory_gate": "arcade",
     }
     if k in mapping:
         return mapping[k]
@@ -37,6 +48,7 @@ def plan_key_for(kind: str | None) -> str | None:
         "wall",
         "parapet",
         "arcade",
+        "footprint",
         "ruin",
         "shrine",
         "reliquary",
@@ -46,9 +58,29 @@ def plan_key_for(kind: str | None) -> str | None:
         "tree",
         "bigtree",
         "statue",
+        "house",
+        "astral_buttress",
+        "glacier_buttress",
+        "glacier_portal",
+        "volcano_portal",
+        "sanctuary_portal",
+        "sky_winch",
+        "sanctuary_brazier",
     }:
         return k
     return None
+
+
+def _adopt_priority(name: str) -> int:
+    if "RuinBase" in name or "Foundation" in name:
+        return 0
+    if "DamageLower" in name:
+        return 1
+    if "DamageMiddle" in name:
+        return 2
+    if "DamageTop" in name:
+        return 3
+    return 4
 
 
 def destructible_envelope(sd: dict[str, Any]) -> dict[str, float]:
@@ -115,8 +147,6 @@ def _layout_from_source(
 
     env = destructible_envelope(sd)
     locals_: list[tuple[str, float, float, float, float, float, float, float]] = []
-    min_x = min_y = min_z = float("inf")
-    max_x = max_y = max_z = float("-inf")
     for c in plan["chunks"]:
         if not c.get("center") or not c.get("size"):
             continue
@@ -129,15 +159,22 @@ def _layout_from_source(
         strength = float(c["strength"]) if isinstance(c.get("strength"), (int, float)) else 1.0
         raw = str(c.get("name") or c.get("id") or "").strip()
         locals_.append((raw, cx, cy, cz, sx, sy, sz, strength))
+    # Mirror server: adoptPriority then name, then truncate.
+    locals_.sort(key=lambda t: (_adopt_priority(t[0]), t[0]))
+    locals_ = locals_[:max_chunks]
+    if len(locals_) < 4:
+        return None
+
+    min_x = min_y = min_z = float("inf")
+    max_x = max_y = max_z = float("-inf")
+    for raw, cx, cy, cz, sx, sy, sz, strength in locals_:
         min_x = min(min_x, cx - sx * 0.5)
         max_x = max(max_x, cx + sx * 0.5)
         min_y = min(min_y, cy - sy * 0.5)
         max_y = max(max_y, cy + sy * 0.5)
         min_z = min(min_z, cz - sz * 0.5)
         max_z = max(max_z, cz + sz * 0.5)
-        if len(locals_) >= max_chunks:
-            break
-    if len(locals_) < 4 or min_x == float("inf"):
+    if min_x == float("inf"):
         return None
 
     plan_size_x = max(0.01, max_x - min_x)
@@ -148,7 +185,7 @@ def _layout_from_source(
     scale_z = env["sizeZ"] / plan_size_z
     mortar = 0.035
     cells: list[dict[str, Any]] = []
-    for i, (raw, lx, ly, lz, csx, csy, csz, strength) in enumerate(locals_[:max_chunks]):
+    for i, (raw, lx, ly, lz, csx, csy, csz, strength) in enumerate(locals_):
         fallback = f"Block_Damage_{i:03d}"
         name = raw if preserve_names and raw.startswith("Block_") else fallback
         cells.append(
@@ -166,6 +203,49 @@ def _layout_from_source(
     return cells if len(cells) >= 4 else None
 
 
+def load_damage_kit(kind: str) -> dict[str, Any] | None:
+    if not kind:
+        return None
+    return _load_json(DAMAGE_KIT_DIR / f"damage_{kind}.json")
+
+
+def load_factory_manifest(stem: str) -> dict[str, Any] | None:
+    if not stem:
+        return None
+    for name in (f"{stem}.hier.manifest.json", f"{stem}.manifest.json"):
+        plan = _load_json(FACTORY_DIR / name)
+        if plan and plan.get("chunks"):
+            return plan
+    return None
+
+
+def layout_from_factory(sd: dict[str, Any], max_chunks: int = 64) -> list[dict[str, Any]] | None:
+    kind = (sd.get("kind") or "").strip().lower()
+    key = plan_key_for(kind)
+    stem = PREFER_FACTORY_STEM.get(kind) or (PREFER_FACTORY_STEM.get(key) if key else None)
+    if not stem:
+        return None
+    plan = load_factory_manifest(stem)
+    if not plan:
+        return None
+    return _layout_from_source(sd, plan, max_chunks=max_chunks, preserve_names=True)
+
+
+def layout_from_damage_kit(sd: dict[str, Any], max_chunks: int = 64) -> list[dict[str, Any]] | None:
+    kind = (sd.get("kind") or "").strip().lower()
+    key = plan_key_for(kind)
+    if kind in PREFER_FACTORY_STEM or (key and key in PREFER_FACTORY_STEM):
+        from_factory = layout_from_factory(sd, max_chunks)
+        if from_factory and len(from_factory) >= 4:
+            return from_factory
+    kit = load_damage_kit(kind) if kind else None
+    if not kit and key:
+        kit = load_damage_kit(key)
+    if not kit:
+        return None
+    return _layout_from_source(sd, kit, max_chunks=max_chunks, preserve_names=True)
+
+
 def layout_from_kit(sd: dict[str, Any], max_chunks: int = 64) -> list[dict[str, Any]] | None:
     key = plan_key_for(sd.get("kind"))
     if not key:
@@ -177,7 +257,10 @@ def layout_from_kit(sd: dict[str, Any], max_chunks: int = 64) -> list[dict[str, 
 
 
 def layout_from_plan(sd: dict[str, Any], max_chunks: int = 64) -> list[dict[str, Any]] | None:
-    """Prefer kit layouts (stage Block_* names), else classic Plans."""
+    """Mirror server: PreferFactory → DamageKit → KitLayout → Plans."""
+    from_damage = layout_from_damage_kit(sd, max_chunks)
+    if from_damage and len(from_damage) >= 4:
+        return from_damage
     from_kit = layout_from_kit(sd, max_chunks)
     if from_kit and len(from_kit) >= 4:
         return from_kit

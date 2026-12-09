@@ -503,8 +503,80 @@ def kit_buttress(kind: str, *, seed: int, height: float = 7.0, ice: bool = False
     return lay
 
 
+def _layout_from_factory_manifest(
+    kind: str,
+    factory_path: Path,
+    *,
+    seed: int,
+    generator: str,
+    max_chunks: int = 64,
+) -> tuple[KitLayout, int, str] | None:
+    """Adopt factory ashlar into KitLayout with staged Block_* names (PreferFactory kinds)."""
+    if not factory_path.is_file():
+        return None
+    src = json.loads(factory_path.read_text(encoding="utf-8"))
+    chunks = [
+        c
+        for c in (src.get("chunks") or [])
+        if c.get("structural") is not False and c.get("center") and c.get("size")
+    ]
+
+    def _prio(name: str) -> int:
+        if "RuinBase" in name or "Foundation" in name:
+            return 0
+        if "DamageLower" in name:
+            return 1
+        if "DamageMiddle" in name:
+            return 2
+        if "DamageTop" in name:
+            return 3
+        return 4
+
+    chunks.sort(key=lambda c: (_prio(c.get("name") or ""), c.get("name") or ""))
+    chunks = chunks[:max_chunks]
+    if len(chunks) < 4:
+        return None
+    zs = [float(c["center"][2]) for c in chunks]
+    z0, z1 = min(zs), max(zs)
+    height = max(0.01, z1 - z0)
+    lay = KitLayout(kind)
+    stage_counts = {s: 0 for s in STAGES}
+    for c in chunks:
+        z = float(c["center"][2])
+        stage = stage_for(z - z0, height)
+        if c.get("anchored") and stage != "RuinBase":
+            stage = "RuinBase"
+        idx = stage_counts[stage]
+        stage_counts[stage] = idx + 1
+        name = f"Block_{stage}_{idx:03d}"
+        anchored = bool(c.get("anchored")) or stage == "RuinBase"
+        lay.chunks.append(
+            {
+                "id": name,
+                "name": name,
+                "role": c.get("role") or "ashlar",
+                "material": c.get("material") or "CitadelAshlar",
+                "structural": True,
+                "anchored": anchored,
+                "strength": float(c.get("strength") or 1.0),
+                "center": list(c.get("center") or [0, 0, 0]),
+                "size": list(c.get("size") or [0.4, 0.4, 0.4]),
+            }
+        )
+    return lay, seed, generator
+
+
 def build(kind: str) -> tuple[KitLayout, int, str]:
     if kind == "house":
+        factory = (
+            ROOT
+            / "unity/Assets/BrawlArcano/Resources/Destruction/Factory/house_55.hier.manifest.json"
+        )
+        uplift = _layout_from_factory_manifest(
+            kind, factory, seed=55, generator="house_55_factory"
+        )
+        if uplift:
+            return uplift
         return kit_house(seed=5), 5, "medieval_house"
     if kind == "astral_buttress":
         return kit_buttress(kind, seed=701, height=7.05, ice=False), 701, "flying_buttress"
@@ -554,40 +626,11 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
             ROOT
             / "unity/Assets/BrawlArcano/Resources/Destruction/Factory/wizard_tower_99.hier.manifest.json"
         )
-        if factory.is_file():
-            src = json.loads(factory.read_text(encoding="utf-8"))
-            lay = KitLayout(kind)
-            chunks = list(src.get("chunks") or [])
-
-            def _prio(name: str) -> int:
-                if "RuinBase" in name or "Foundation" in name:
-                    return 0
-                if "DamageLower" in name:
-                    return 1
-                if "DamageTop" in name:
-                    return 3
-                return 2
-
-            chunks.sort(key=lambda c: (_prio(c.get("name") or ""), c.get("name") or ""))
-            for c in chunks[:64]:
-                name = c.get("name") or c.get("id") or "Block_Damage_000"
-                # Re-emit under KitLayout naming contract when possible; else keep factory id.
-                lay.chunks.append(
-                    {
-                        "id": name,
-                        "name": name,
-                        "role": c.get("role") or "ashlar",
-                        "material": c.get("material") or "CitadelAshlar",
-                        "structural": c.get("structural", True),
-                        "anchored": bool(c.get("anchored")),
-                        "strength": float(c.get("strength") or 1.0),
-                        "center": list(c.get("center") or [0, 0, 0]),
-                        "size": list(c.get("size") or [0.4, 0.4, 0.4]),
-                    }
-                )
-                if c.get("anchored") or "RuinBase" in name:
-                    lay._counts["RuinBase"] = lay._counts.get("RuinBase", 0) + 1
-            return lay, 99, "wizard_tower_factory"
+        uplift = _layout_from_factory_manifest(
+            kind, factory, seed=99, generator="wizard_tower_factory"
+        )
+        if uplift:
+            return uplift
         return kit_column(kind, seed=99, height=5.5, radius=0.7, drums=10), 99, "pillar"
     if kind == "boulder":
         return kit_boulder(seed=2), 2, "foundation"
@@ -601,6 +644,9 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
         return kit_statue(seed=303), 303, "pillar"
     raise KeyError(kind)
 
+
+# Kinds that PreferFactoryOverDamageKit (KitLayouts document factory ashlar, not thin drums).
+PREFER_FACTORY_KINDS = frozenset({"tower", "house"})
 
 KINDS = (
     "column",

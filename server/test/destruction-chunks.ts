@@ -217,6 +217,23 @@ const tower: StructureDef = {
 const towerCells = layoutChunks(tower);
 if (towerCells.length < 20) fail(`tower factory uplift too sparse: ${towerCells.length}`);
 
+const house: StructureDef = {
+  id: "s_house_1",
+  kind: "house",
+  shape: "box",
+  x: 4,
+  z: -2,
+  h: 4.2,
+  w: 5.5,
+  d: 4.8,
+  hp: 160,
+};
+const houseCells = layoutChunks(house);
+if (houseCells.length < 20) fail(`house factory uplift too sparse: ${houseCells.length}`);
+if (!houseCells.some((c) => c.name.includes("RuinBase") || c.name.includes("Damage"))) {
+  fail("house factory ashlar needs Block_* names");
+}
+
 // Softener residual: weakened survivors break more easily on the next hit.
 const softScale = new Map<string, number>();
 for (const c of cells) softScale.set(c.name, 0.35);

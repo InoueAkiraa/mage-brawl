@@ -87,14 +87,9 @@
     },
     {
       "kind": "house",
-      "chunks": 19,
-      "bonds": 45,
-      "block_counts": {
-        "RuinBase": 1,
-        "DamageLower": 8,
-        "DamageMiddle": 4,
-        "DamageTop": 6
-      },
+      "chunks": 64,
+      "bonds": 113,
+      "block_counts": {},
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/house.json"
     },
     {
@@ -220,10 +215,8 @@
     {
       "kind": "tower",
       "chunks": 64,
-      "bonds": 113,
-      "block_counts": {
-        "RuinBase": 12
-      },
+      "bonds": 111,
+      "block_counts": {},
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/tower.json"
     },
     {

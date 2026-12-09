@@ -61,6 +61,7 @@ const FACTORY_DIR = path.resolve(
 /** Kinds where factory hero ashlar beats thin DamageKit drums (mirrors PreferFactoryOverDamageKit). */
 const PREFER_FACTORY_STEM: Record<string, string> = {
   tower: "wizard_tower_99",
+  house: "house_55",
 };
 
 const planCache = new Map<string, RuntimePlan | null>();

@@ -46,7 +46,7 @@ namespace BrawlArcano.Destruction {
             if(IsIceKind(kind))mat=IceAshlarMaterial(mat);
 
             // Net-sync path: same envelope as server destructionChunks.destructibleEnvelope.
-            // PreferFactory kinds (tower) → Factory hero before thin DamageKit drums.
+            // PreferFactory kinds (tower/house) → Factory hero before thin DamageKit drums.
             // Else DamageKits FBX → Factory → KitLayouts → Plans → grid.
             if(spec!=null){
                 var env=EnvelopeFromSpec(spec);
@@ -60,11 +60,11 @@ namespace BrawlArcano.Destruction {
             return TrySpawnAshlarPipeline(visualRoot,kind,layout,mat,cell,maxChunks);
         }
 
-        /// <summary>tower uses wizard_tower_99 (~400 ashlar); damage_tower was an 11-drum pillar alias.</summary>
+        /// <summary>tower/house use dense factory ashlar; thin damage_* kits stay fallback only.</summary>
         public static bool PreferFactoryOverDamageKit(string kind){
             if(string.IsNullOrEmpty(kind))return false;
             kind=kind.Trim().ToLowerInvariant();
-            return kind=="tower";
+            return kind=="tower"||kind=="house";
         }
 
         static int TrySpawnAshlarPipeline(Transform visualRoot,string kind,Bounds world,Material mat,float cell,int maxChunks){

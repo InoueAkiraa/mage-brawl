@@ -17,6 +17,7 @@ CASES = [
     {"id": "w1", "kind": "wall", "shape": "box", "x": 0, "z": 0, "h": 3, "w": 4, "d": 0.6, "hp": 100},
     {"id": "c1", "kind": "column", "shape": "cyl", "x": 2, "z": -1, "h": 4, "r": 0.4, "hp": 100},
     {"id": "t1", "kind": "tower", "shape": "box", "x": 5, "z": 3, "h": 6, "w": 2.2, "d": 2.2, "hp": 120},
+    {"id": "h1", "kind": "house", "shape": "box", "x": 4, "z": -2, "h": 4.2, "w": 5.5, "d": 4.8, "hp": 160},
 ]
 
 
