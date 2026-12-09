@@ -337,7 +337,7 @@ namespace BrawlArcano.Destruction {
                 "wood"=>"tree",
                 "curtain"=>"wall",
                 "column" or "basalt" or "icepillar" or "wall" or "parapet" or "arcade"
-                    or "ruin" or "shrine" or "reliquary" or "tower" or "boulder" or "crystal"
+                    or "footprint" or "ruin" or "shrine" or "reliquary" or "tower" or "boulder" or "crystal"
                     or "tree" or "bigtree" or "statue"=>kind,
                 "glass"=>"crystal",
                 "ice" or "icewall"=>"icepillar",

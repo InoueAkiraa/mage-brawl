@@ -109,6 +109,20 @@ public sealed class FactoryRuntimeSpawnTests {
         Object.DestroyImmediate(root);
     }
 
+    [Test] public void KitLayoutFootprintAsymmetricBaseLeavesUnsupportedMass(){
+        Assert.That(KitLayoutHarness.TrySpawn("footprint",Vector3.zero,out var building,out var root,"HarnessTip"),Is.True);
+        int before=building.AliveChunkCount;
+        Assert.That(before,Is.GreaterThanOrEqualTo(12));
+        // Kill one corner base — graph should still have alive upper mass (tip path), not full vaporize.
+        var impact=DestructionImpact.FromSpell(
+            root.transform.Find("Block_RuinBase_001").position,Vector3.up,
+            root.transform.Find("Block_RuinBase_001").position,90f,.55f,"rock");
+        Assert.That(building.ApplyImpact(impact),Is.True);
+        Assert.That(building.AliveChunkCount,Is.LessThan(before));
+        Assert.That(building.AliveChunkCount,Is.GreaterThan(before/4),"asymmetric hit must leave a tippable mass");
+        Object.DestroyImmediate(root);
+    }
+
     [Test] public void BootstrapBindsKitLayoutBondsWhenBlockNamesMatch(){
         var root=new GameObject("kit_column");
         var st=root.AddComponent<BrawlArcano.World.StructureView>();

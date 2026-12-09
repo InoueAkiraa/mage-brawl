@@ -147,7 +147,8 @@ namespace BrawlArcano.Destruction {
         }
 
         static void PlaceTower(string name,Vector3 pos,int floors){
-            if(KitLayoutHarness.TrySpawn("tower",pos,out _,out _,name,"stone"))return;
+            // 2×2 footprint kit — Lab suite D asymmetric tip (not single-column tower drums).
+            if(KitLayoutHarness.TrySpawn("footprint",pos,out _,out _,name,"stone"))return;
             var root=new GameObject(name);
             root.transform.position=pos;
             var building=root.AddComponent<DestructibleBuilding>();

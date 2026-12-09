@@ -50,9 +50,10 @@ public sealed class DestructionLabSmoke {
         return building;
     }
 
-    /// <summary>Tower ashlar (KitLayout) or 2×2 footprint fallback for asymmetric tipping (Test D).</summary>
+    /// <summary>2×2 ashlar footprint + bonds (KitLayout footprint) for asymmetric PhysX tip (Test D).</summary>
     static DestructibleBuilding TowerFootprint(out GameObject root,int floors=4){
-        if(KitLayoutHarness.TrySpawn("tower",Vector3.zero,out var kitBuilding,out root,"Tower","stone"))
+        // Must NOT use single-column "tower" kit — that collapses as a stack, not a tip/lever.
+        if(KitLayoutHarness.TrySpawn("footprint",Vector3.zero,out var kitBuilding,out root,"Tower","stone"))
             return kitBuilding;
         root=new GameObject("Tower");
         var building=root.AddComponent<DestructibleBuilding>();

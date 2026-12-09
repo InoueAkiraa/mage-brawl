@@ -318,6 +318,42 @@ def kit_arcade(*, seed: int = 33) -> KitLayout:
     return lay
 
 
+def kit_footprint(*, seed: int = 404, floors: int = 4) -> KitLayout:
+    """2×2 masonry footprint for asymmetric tip (PhysX Test D / Lab suite D fallback).
+
+    Killing one RuinBase corner leaves an unsupported lever — tombamento, not sand-pile drop.
+    Neighbor cells must AABB-touch (pad 0.12) so lateral/stack bonds form a coherent tip mass.
+    """
+    rng = random.Random(seed)
+    lay = KitLayout("footprint")
+    pitch = 0.95
+    # Centers ±0.48 with size 1.0 → lateral overlap; bases stay independently killable.
+    offsets = (-0.48, 0.48)
+    cell = 1.0
+    for x in offsets:
+        for y in offsets:
+            lay.add(
+                "RuinBase",
+                (x, y, 0.12),
+                (cell, cell, 0.22),
+                strength=1.45,
+                anchored=True,
+            )
+    for floor in range(floors):
+        z = pitch * (floor + 0.55)
+        stage = stage_for(z, pitch * floors)
+        strength = 1.1 if floor == 0 else (0.8 if stage == "DamageTop" else 1.0)
+        for x in offsets:
+            for y in offsets:
+                lay.add(
+                    stage,
+                    (x + rng.uniform(-0.015, 0.015), y + rng.uniform(-0.015, 0.015), z),
+                    (cell - 0.04, cell - 0.04, pitch - 0.06),
+                    strength=strength,
+                )
+    return lay
+
+
 def build(kind: str) -> tuple[KitLayout, int, str]:
     if kind == "column":
         return kit_column(kind, seed=11, height=4.0, radius=0.42, drums=8), 11, "pillar"
@@ -331,6 +367,8 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
         return kit_wall(kind, seed=77, width=3.5, height=1.6, depth=0.45), 77, "stone_wall"
     if kind == "arcade":
         return kit_arcade(seed=33), 33, "gate"
+    if kind == "footprint":
+        return kit_footprint(seed=404, floors=4), 404, "wizard_tower"
     if kind == "ruin":
         return kit_wall(kind, seed=88, width=5.0, height=2.2, depth=0.6), 88, "stone_wall"
     if kind == "shrine":
@@ -359,6 +397,7 @@ KINDS = (
     "wall",
     "parapet",
     "arcade",
+    "footprint",
     "ruin",
     "shrine",
     "reliquary",

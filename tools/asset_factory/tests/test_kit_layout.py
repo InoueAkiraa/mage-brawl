@@ -33,7 +33,7 @@ class KitLayoutTests(unittest.TestCase):
         self.assertGreaterEqual(len(lowers), 2)
 
     def test_payload_includes_contact_bonds(self):
-        for kind in ("column", "wall", "tree"):
+        for kind in ("column", "wall", "tree", "footprint"):
             lay, seed, gen = build(kind)
             payload = lay.payload(seed=seed, generator=gen)
             self.assertGreaterEqual(len(payload["bonds"]), len(payload["chunks"]) - 1, kind)
@@ -43,6 +43,18 @@ class KitLayoutTests(unittest.TestCase):
                 self.assertIn(b["b"], ids, kind)
                 self.assertGreater(b["strength"], 0.0, kind)
                 self.assertEqual(b["kind"], "contact")
+
+    def test_footprint_has_four_independent_bases(self):
+        lay, seed, gen = build("footprint")
+        payload = lay.payload(seed=seed, generator=gen)
+        bases = [c for c in payload["chunks"] if c["name"].startswith("Block_RuinBase_")]
+        self.assertEqual(len(bases), 4, "2×2 tip needs four RuinBase pads")
+        self.assertTrue(all(c.get("anchored") for c in bases))
+        # Removing one base must leave bonds that still connect remaining masonry (lever, not sand).
+        kill = bases[0]["id"]
+        remaining_bonds = [b for b in payload["bonds"] if kill not in (b["a"], b["b"])]
+        self.assertGreater(len(remaining_bonds), 0)
+        self.assertLess(len(remaining_bonds), len(payload["bonds"]))
 
     def test_tree_kits_use_wood_material(self):
         for kind in ("tree", "bigtree"):
