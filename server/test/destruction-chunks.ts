@@ -41,6 +41,8 @@ const tree: StructureDef = {
 if (planKeyFor("column") !== "column") fail("planKeyFor column");
 if (planKeyFor("curtain") !== "wall") fail("planKeyFor curtain→wall");
 if (planKeyFor("glass") !== "crystal") fail("planKeyFor glass→crystal");
+if (planKeyFor("wing_wall") !== "wall") fail("planKeyFor wing_wall→wall");
+if (planKeyFor("observatory_gate") !== "arcade") fail("planKeyFor observatory_gate→arcade");
 
 const cells = layoutChunks(column);
 if (cells.length < 4) fail(`column layout too small: ${cells.length}`);

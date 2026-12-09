@@ -98,8 +98,25 @@ def has_runtime_plan(kind: str) -> bool:
     return (RUNTIME_PLANS / f"{kind}.json").is_file()
 
 
+def kit_layout_key(kind: str) -> str:
+    """Mirror RuntimeMeshChunker.PlanKeyFor / server planKeyFor for KitLayouts."""
+    k = (kind or "").strip().lower()
+    if k in ("curtain", "wing_wall", "stone"):
+        return "wall"
+    if k == "observatory_gate":
+        return "arcade"
+    if k in ("astral_buttress", "glacier_buttress", "pillar"):
+        return "column"
+    if k in ("glass",):
+        return "crystal"
+    if k in ("ice", "icewall"):
+        return "icepillar"
+    return k
+
+
 def has_kit_layout(kind: str) -> bool:
-    return (KIT_LAYOUTS / f"{kind}.json").is_file()
+    key = kit_layout_key(kind)
+    return (KIT_LAYOUTS / f"{key}.json").is_file()
 
 
 def uses_biome_or_citadel_hero(arena_id: str, kind: str) -> bool:
@@ -143,8 +160,13 @@ def classify(kind: str, arena_id: str = "") -> dict:
     if kind in ("tree", "bigtree", "statue", "column", "basalt", "icepillar", "crystal", "tower"):
         plan_kind = kind
 
-    if uses_biome_or_citadel_hero(arena_id, kind) and has_kit_layout(plan_kind):
-        has_fbx = has_damage_model(plan_kind) or has_damage_model(kind)
+    if uses_biome_or_citadel_hero(arena_id, kind) and has_kit_layout(kind):
+        layout_key = kit_layout_key(kind)
+        has_fbx = (
+            has_damage_model(plan_kind)
+            or has_damage_model(kind)
+            or has_damage_model(layout_key)
+        )
         return {
             "fidelity": "factory_kit_layout_runtime",
             "hole_quality": "true_ashlar_scaled_kit_fbx" if has_fbx else "stage_named_ashlar_aabb",
@@ -250,10 +272,58 @@ def should_bind(st: dict, *, bind_trees=True, bind_crystals=True, exclude_kinds=
     return True
 
 
+def expand_citadel_layout(arena_id: str, structures: list) -> list:
+    """Mirror CitadelLayout.AddObservatoryWings — 12 rim covers + 4 buttresses (Unity-only)."""
+    import math
+
+    if arena_id != "island":
+        return list(structures)
+    pieces = list(structures)
+    for direction in range(4):
+        for wing in (-1, 0, 1):
+            a = direction * math.pi * 0.5 + wing * 0.255
+            r = 29.4
+            gate = wing == 0
+            pieces.append(
+                {
+                    "id": f"observatory_{direction}_{wing + 1}",
+                    "kind": "observatory_gate" if gate else "wing_wall",
+                    "shape": "box",
+                    "x": math.sin(a) * r,
+                    "z": math.cos(a) * r,
+                    "ry": a,
+                    "w": 6.6 if gate else 6.45,
+                    "d": 2.0 if gate else 1.45,
+                    "h": 5.5 if gate else 2.75,
+                    "hp": 220 if gate else 125,
+                    "fixed": False,
+                }
+            )
+    for direction in range(4):
+        a = direction * math.pi * 0.5
+        r = 4.29
+        pieces.append(
+            {
+                "id": f"citadel_buttress_{direction}",
+                "kind": "astral_buttress",
+                "shape": "box",
+                "x": math.sin(a) * r,
+                "z": math.cos(a) * r,
+                "ry": a,
+                "w": 2.62,
+                "d": 2.04,
+                "h": 7.05,
+                "hp": 185,
+                "fixed": False,
+            }
+        )
+    return pieces
+
+
 def scan_arena(path: Path) -> dict:
     data = json.loads(path.read_text())
     arena_id = data.get("id") or path.stem
-    structures = data.get("structures") or []
+    structures = expand_citadel_layout(arena_id, data.get("structures") or [])
     eligible = []
     skipped = []
     fidelity_counts = {

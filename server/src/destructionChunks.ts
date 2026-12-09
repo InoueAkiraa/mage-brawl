@@ -69,6 +69,7 @@ export function planKeyFor(kind: string | undefined | null): string | null {
     case "wall":
     case "parapet":
     case "arcade":
+    case "footprint":
     case "ruin":
     case "shrine":
     case "reliquary":
@@ -80,6 +81,15 @@ export function planKeyFor(kind: string | undefined | null): string | null {
     case "bigtree":
     case "statue":
       return k === "curtain" ? "wall" : k;
+    // Citadel Fit kinds → KitLayouts (dedicated DamageKits FBX stay client-side).
+    case "wing_wall":
+      return "wall";
+    case "observatory_gate":
+      return "arcade";
+    case "astral_buttress":
+    case "glacier_buttress":
+    case "pillar":
+      return "column";
     case "glass":
       return "crystal";
     case "ice":

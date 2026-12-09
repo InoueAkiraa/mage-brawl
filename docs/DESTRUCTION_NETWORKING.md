@@ -35,7 +35,7 @@ Matches `BrawlArcano.Destruction.DestructionNetEvent`:
 `BrawlRoom.damageStructure` enriches existing broadcasts:
 
 - `struct_hit` / `struct_break` include `ox,oy,oz,dx,dz,intensity,radius,impulse,element`
-- **`brokenChunkIds`**: deterministic `Block_*` list from `server/src/destructionChunks.ts` — same order as Unity runtime: **DamageKits FBX / KitLayouts → Plans → grid** (`layoutChunks`). Parity: `python3 tools/asset_factory/tests/test_plan_layout_parity.py` + `test_kit_layout.py`. Temporary `icewall` uses the same set (server `brokenFor` + `struct_hit`).
+- **`brokenChunkIds`**: deterministic `Block_*` list from `server/src/destructionChunks.ts` — **KitLayouts → Plans → grid** (`layoutChunks`). Server never loads DamageKits FBX (client-only ashlar); kinds like `wing_wall`/`observatory_gate` map via `planKeyFor` to `wall`/`arcade` KitLayouts so ids stay `Block_DamageLower_*`. Parity: `python3 tools/asset_factory/tests/test_plan_layout_parity.py` + `test_kit_layout.py`. Temporary `icewall` uses the same set (server `brokenFor` + `struct_hit`).
 - **`brokenCenters`**: world `{x,y,z}` parallel to `brokenChunkIds`. Authored `damage_*` kits use `Block_DamageLower_*` / `Block_RuinBase_*` names; clients `ApplyAuthoritativeBreaks` match ids **and** centers (no early-return on partial id match). Net path does **not** run local `ReleaseUnsupported` — server cascade owns support.
 
 Clients call `DestructionNetApplicator.TryApply`: `ApplyElementPrep` then authoritative breaks when the list is present; falls back to full `DestructionSpellRouter` / `ApplyImpact` if empty/mismatched. Payloads carry `element` + `spellId` + cascaded `brokenChunkIds`. `DestructionNetBridge` also handles `wall_placed` / `wall_break` for temporary ice cover.

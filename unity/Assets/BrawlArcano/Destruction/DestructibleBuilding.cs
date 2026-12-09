@@ -451,22 +451,29 @@ namespace BrawlArcano.Destruction {
                     if(vol>bestVol){bestVol=vol;best=i;}
                 }
                 if(best>=0){
-                    var mf=chunkTransforms[best].GetComponent<MeshFilter>();
-                    var cutPlane=new Plane(direction,origin);
-                    if(fracture.TrySlice(mf.sharedMesh,cutPlane,out var pos,out var neg)&&pos&&neg){
-                        SpawnSlicedHalf(chunkTransforms[best],pos,origin,direction,intensity);
-                        SpawnSlicedHalf(chunkTransforms[best],neg,origin,-direction,intensity);
+                    var sliceTf=chunkTransforms[best];
+                    var mf=sliceTf.GetComponent<MeshFilter>();
+                    // MeshSlicer works in mesh-local space — convert world cut to local.
+                    Vector3 localPoint=sliceTf.InverseTransformPoint(origin);
+                    Vector3 localNormal=sliceTf.InverseTransformDirection(direction);
+                    if(localNormal.sqrMagnitude<.0001f)localNormal=Vector3.forward;
+                    var localPlane=new Plane(localNormal.normalized,localPoint);
+                    if(fracture.TrySlice(mf.sharedMesh,localPlane,out var pos,out var neg)&&pos&&neg){
+                        SpawnSlicedHalf(sliceTf,pos,origin,direction,intensity);
+                        SpawnSlicedHalf(sliceTf,neg,origin,-direction,intensity);
                         var sliceImpact=new DestructionImpact{point=origin,normal=direction,direction=direction,intensity=intensity,radius=thickness,impulse=intensity*.2f,element=element};
                         brokenIds.Clear();
                         brokenIds.Add(graph.Nodes[best].id);
                         DetachChunk(best,sliceImpact);
-                        // Remaining cut-slab neighbors still detach as whole ashlar.
+                        var rest=new List<int>(toDetach.Count);
                         for(int t=0;t<toDetach.Count;t++){
                             int i=toDetach[t];
                             if(i==best||!alive[i])continue;
                             brokenIds.Add(graph.Nodes[i].id);
-                            DetachChunk(i,sliceImpact);
+                            rest.Add(i);
                         }
+                        // Bond-connected cut runs → SpawnCluster tip (not sand-pile soft-launches).
+                        ReleaseAuthoritativeIndices(rest,sliceImpact);
                         graph.ApplyApproximateLoad();RecomputeSupport();ReleaseUnsupported(sliceImpact);PublishNet(sliceImpact);
                         return true;
                     }
@@ -475,7 +482,8 @@ namespace BrawlArcano.Destruction {
             if(toDetach.Count==0)return false;
             var impact=new DestructionImpact{point=origin+direction*(length*.5f),normal=direction,direction=direction,intensity=intensity,radius=Mathf.Max(thickness,length*.15f),impulse=Mathf.Clamp(intensity*.25f,2f,16f),element=element};
             brokenIds.Clear();
-            for(int t=0;t<toDetach.Count;t++){brokenIds.Add(graph.Nodes[toDetach[t]].id);DetachChunk(toDetach[t],impact);}
+            for(int t=0;t<toDetach.Count;t++)brokenIds.Add(graph.Nodes[toDetach[t]].id);
+            ReleaseAuthoritativeIndices(toDetach,impact);
             graph.ApplyApproximateLoad();RecomputeSupport();ReleaseUnsupported(impact);PublishNet(impact);
             return true;
         }
@@ -550,10 +558,26 @@ namespace BrawlArcano.Destruction {
             away.Normalize();
             Vector3 impulse=away*impact.impulse+impact.direction*(impact.impulse*.35f)+Vector3.up*(impact.impulse*.25f);
             rb.AddForce(impulse,ForceMode.Impulse);
-            rb.AddTorque(Random.insideUnitSphere*impact.impulse*.4f,ForceMode.Impulse);
+            ApplyTipTorque(rb,centers[i],graph.Nodes[i].mass,impact);
             if(!t.GetComponent<DebrisImpactRelay>())t.gameObject.AddComponent<DebrisImpactRelay>();
             dynamic[i]=true;
             TrackBody(rb);
+        }
+
+        /// <summary>
+        /// Tombamento: torque from COM vs remaining support footprint (same lever as SpawnCluster).
+        /// Small residual random spin keeps shards from looking welded.
+        /// </summary>
+        void ApplyTipTorque(Rigidbody rb,Vector3 com,float mass,in DestructionImpact impact){
+            if(!rb)return;
+            Vector3 support=SupportFootprint();
+            Vector3 lever=com-support;lever.y=0f;
+            if(lever.sqrMagnitude>.0025f){
+                Vector3 axis=Vector3.Cross(Vector3.up,lever.normalized);
+                float tip=mass*lever.magnitude*Mathf.Clamp(impact.impulse*.15f,.8f,6f);
+                rb.AddTorque(axis*tip,ForceMode.Impulse);
+            }
+            rb.AddTorque(Random.insideUnitSphere*impact.impulse*.15f,ForceMode.Impulse);
         }
 
         void ApplyInteriorFractureTint(Transform t){
@@ -637,13 +661,7 @@ namespace BrawlArcano.Destruction {
             Vector3 push=(com-impact.point);if(push.sqrMagnitude<.0001f)push=impact.direction;
             push=push.normalized*impact.impulse*.4f+Vector3.up*.5f+Vector3.down*Mathf.Clamp(mass*.15f,1f,8f);
             rb.AddForce(push,ForceMode.Impulse);
-            Vector3 support=SupportFootprint();
-            Vector3 lever=com-support;lever.y=0f;
-            if(lever.sqrMagnitude>.0025f){
-                Vector3 axis=Vector3.Cross(Vector3.up,lever.normalized);
-                float tip=mass*lever.magnitude*Mathf.Clamp(impact.impulse*.15f,.8f,6f);
-                rb.AddTorque(axis*tip,ForceMode.Impulse);
-            }
+            ApplyTipTorque(rb,com,mass,impact);
             if(!go.GetComponent<DebrisImpactRelay>())go.AddComponent<DebrisImpactRelay>();
             if(indices.Count>=2&&!go.GetComponent<ClusterSecondaryFracture>())
                 go.AddComponent<ClusterSecondaryFracture>();

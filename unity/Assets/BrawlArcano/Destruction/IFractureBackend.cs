@@ -5,6 +5,7 @@ namespace BrawlArcano.Destruction {
     public interface IFractureBackend {
         bool CanFracture(Mesh mesh);
         /// <summary>Returns false when backend declines; caller keeps precomputed chunks.</summary>
+        /// <param name="plane">Cut plane in the mesh's local space (same as MeshFilter.sharedMesh).</param>
         bool TrySlice(Mesh mesh,Plane plane,out Mesh positive,out Mesh negative);
     }
 

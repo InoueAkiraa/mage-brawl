@@ -110,6 +110,11 @@ namespace BrawlArcano.Destruction {
 
         /// <summary>Resources path for authored damage_* ashlar FBX (null if kind unmapped).</summary>
         public static string DamageKitResourcePath(string kind){
+            if(string.IsNullOrEmpty(kind))return null;
+            kind=kind.Trim().ToLowerInvariant();
+            // Citadel Fit uses dedicated FBX stems that must not collapse to PlanKey (wall/arcade).
+            if(kind=="wing_wall")return "Destruction/DamageKits/damage_wing_wall";
+            if(kind=="observatory_gate")return "Destruction/DamageKits/damage_observatory_gate";
             var key=PlanKeyFor(kind);
             return key==null?null:"Destruction/DamageKits/damage_"+key;
         }
@@ -356,6 +361,10 @@ namespace BrawlArcano.Destruction {
                 "column" or "basalt" or "icepillar" or "wall" or "parapet" or "arcade"
                     or "footprint" or "ruin" or "shrine" or "reliquary" or "tower" or "boulder" or "crystal"
                     or "tree" or "bigtree" or "statue"=>kind,
+                // Citadel wings/gates: KitLayout bonds from wall/arcade; DamageKits keep dedicated FBX.
+                "wing_wall"=>"wall",
+                "observatory_gate"=>"arcade",
+                "astral_buttress" or "glacier_buttress" or "pillar"=>"column",
                 "glass"=>"crystal",
                 "ice" or "icewall"=>"icepillar",
                 _=>null

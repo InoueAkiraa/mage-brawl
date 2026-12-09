@@ -87,6 +87,11 @@ public sealed class FactoryRuntimeSpawnTests {
         Assert.That(RuntimeMeshChunker.DamageKitResourcePath("wall"),Is.EqualTo("Destruction/DamageKits/damage_wall"));
         Assert.That(RuntimeMeshChunker.DamageKitResourcePath("icewall"),Is.EqualTo("Destruction/DamageKits/damage_icepillar"));
         Assert.That(RuntimeMeshChunker.DamageKitResourcePath("glass"),Is.EqualTo("Destruction/DamageKits/damage_crystal"));
+        // Citadel Fit: dedicated FBX, KitLayout bonds via PlanKey wall/arcade.
+        Assert.That(RuntimeMeshChunker.DamageKitResourcePath("wing_wall"),Is.EqualTo("Destruction/DamageKits/damage_wing_wall"));
+        Assert.That(RuntimeMeshChunker.DamageKitResourcePath("observatory_gate"),Is.EqualTo("Destruction/DamageKits/damage_observatory_gate"));
+        Assert.That(RuntimeMeshChunker.PlanKeyFor("wing_wall"),Is.EqualTo("wall"));
+        Assert.That(RuntimeMeshChunker.PlanKeyFor("observatory_gate"),Is.EqualTo("arcade"));
         Assert.That(RuntimeMeshChunker.DamageKitResourcePath("nope"),Is.Null);
     }
 
