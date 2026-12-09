@@ -5,36 +5,21 @@
       "kind": "column",
       "chunks": 33,
       "bonds": 164,
-      "block_counts": {
-        "RuinBase": 1,
-        "DamageLower": 12,
-        "DamageMiddle": 12,
-        "DamageTop": 8
-      },
+      "block_counts": {},
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/column.json"
     },
     {
       "kind": "basalt",
-      "chunks": 29,
-      "bonds": 142,
-      "block_counts": {
-        "RuinBase": 1,
-        "DamageLower": 12,
-        "DamageMiddle": 8,
-        "DamageTop": 8
-      },
+      "chunks": 33,
+      "bonds": 164,
+      "block_counts": {},
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/basalt.json"
     },
     {
       "kind": "icepillar",
-      "chunks": 29,
-      "bonds": 142,
-      "block_counts": {
-        "RuinBase": 1,
-        "DamageLower": 12,
-        "DamageMiddle": 8,
-        "DamageTop": 8
-      },
+      "chunks": 33,
+      "bonds": 164,
+      "block_counts": {},
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/icepillar.json"
     },
     {
@@ -230,13 +215,13 @@
     },
     {
       "kind": "boulder",
-      "chunks": 23,
-      "bonds": 93,
+      "chunks": 30,
+      "bonds": 132,
       "block_counts": {
-        "RuinBase": 6,
-        "DamageLower": 4,
-        "DamageMiddle": 4,
-        "DamageTop": 9
+        "RuinBase": 7,
+        "DamageLower": 5,
+        "DamageMiddle": 8,
+        "DamageTop": 10
       },
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/boulder.json"
     },

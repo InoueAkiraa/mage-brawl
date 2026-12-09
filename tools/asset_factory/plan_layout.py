@@ -25,6 +25,10 @@ PREFER_FACTORY_STEM: dict[str, str] = {
     "ruin": "ruins_88",
     "curtain": "curtain_77",
     "bridge": "bridge_21",
+    "column": "pillar_11",
+    "pillar": "pillar_11",
+    "basalt": "pillar_11",
+    "icepillar": "pillar_11",
 }
 
 

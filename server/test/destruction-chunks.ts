@@ -77,11 +77,12 @@ if (!isSoftenElement("water") || isSoftenElement("rock")) fail("soften element c
 
 const cells = layoutChunks(column);
 if (cells.length < 4) fail(`column layout too small: ${cells.length}`);
-// KitLayouts prefer stage names (Block_RuinBase_*/Block_DamageLower_*); Plans use Block_Damage_###.
+// PreferFactory column → pillar_11 uses Block_Damage_###; KitLayouts use stage names.
 if (!cells[0].name.startsWith("Block_")) fail(`expected Block_* got ${cells[0].name}`);
 if (cells.length < 8) fail(`column kit/plan ashlar expected denser layout, got ${cells.length}`);
 const stageNamed = cells.some((c) => /Block_(RuinBase|DamageLower|DamageMiddle|DamageTop)_\d{3}/.test(c.name));
-if (!stageNamed) fail("column kit layout should preserve stage Block_* names");
+const factoryNamed = cells.some((c) => /Block_Damage_\d{3}/.test(c.name));
+if (!stageNamed && !factoryNamed) fail("column ashlar should use stage Block_* or factory Block_Damage_### names");
 
 const hit = predictBrokenChunkIds(column, column.x, column.h * 0.5, column.z, 0.9, 40);
 if (hit.length < 1) fail("column impact should break at least one chunk");

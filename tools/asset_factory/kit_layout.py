@@ -257,41 +257,44 @@ def kit_wall(kind: str, *, seed: int, width: float, height: float, depth: float)
 
 
 def kit_boulder(*, seed: int = 2) -> KitLayout:
-    """Stacked rubble facets — localized chip-outs instead of a handful of loose boxes."""
+    """Stacked rubble facets — denser chip-outs for true localized crater holes."""
     rng = random.Random(seed)
     lay = KitLayout("boulder")
-    height = 1.55
-    lay.add("RuinBase", (0, 0, 0.12), (1.65, 1.45, 0.24), strength=1.55, anchored=True)
+    height = 1.7
+    lay.add("RuinBase", (0, 0, 0.12), (1.7, 1.5, 0.24), strength=1.55, anchored=True)
     # Ground ring of chips (anchored contact mass).
-    for wi in range(5):
-        ang = (wi + 0.5) * (2.0 * math.pi / 5) + rng.uniform(-0.05, 0.05)
-        r = 0.55 + rng.uniform(-0.05, 0.08)
+    for wi in range(6):
+        ang = (wi + 0.5) * (2.0 * math.pi / 6) + rng.uniform(-0.05, 0.05)
+        r = 0.58 + rng.uniform(-0.05, 0.08)
         lay.add(
             "RuinBase",
             (r * math.cos(ang), r * math.sin(ang), 0.18),
-            (0.42, 0.38, 0.22),
+            (0.4, 0.36, 0.2),
             strength=1.4,
             anchored=True,
         )
-    layers = 4
-    facets = 4
+    layers = 5
+    facets = 5
     pitch = height / layers
     for i in range(layers):
-        z = 0.32 + pitch * (i + 0.4)
+        z = 0.3 + pitch * (i + 0.4)
         stage = "DamageLower" if i == 0 else stage_for(z, height)
         if stage == "RuinBase":
             stage = "DamageLower"
         for fi in range(facets):
-            ang = (fi + 0.25 * (i % 2)) * (2.0 * math.pi / facets) + rng.uniform(-0.04, 0.04)
-            rad = 0.48 - i * 0.06 + rng.uniform(-0.03, 0.03)
+            if i % 2 == 1 and fi % 2 == 1:
+                continue
+            ang = (fi + 0.2 * (i % 2)) * (2.0 * math.pi / facets) + rng.uniform(-0.04, 0.04)
+            rad = 0.5 - i * 0.055 + rng.uniform(-0.03, 0.03)
             lay.add(
                 stage,
                 (rad * 0.55 * math.cos(ang), rad * 0.55 * math.sin(ang), z),
-                (rad * 0.9, rad * 0.75, pitch - 0.05),
+                (rad * 0.88, rad * 0.72, pitch - 0.04),
                 strength=1.1 if i == 0 else (0.72 if stage == "DamageTop" else 0.92),
             )
-    # Cap stone
-    lay.add("DamageTop", (0, 0, height + 0.05), (0.55, 0.48, 0.28), strength=0.7)
+    # Cap stones
+    lay.add("DamageTop", (0, 0, height + 0.02), (0.5, 0.44, 0.26), strength=0.7)
+    lay.add("DamageTop", (0.12, -0.08, height + 0.22), (0.32, 0.28, 0.2), strength=0.65)
     return lay
 
 
@@ -788,10 +791,37 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
     if kind == "sanctuary_brazier":
         return kit_column(kind, seed=831, height=1.8, radius=0.5, drums=6), 831, "brazier"
     if kind == "column":
+        factory = (
+            ROOT
+            / "unity/Assets/BrawlArcano/Resources/Destruction/Factory/pillar_11.hier.manifest.json"
+        )
+        uplift = _layout_from_factory_manifest(
+            kind, factory, seed=11, generator="pillar_11_factory", max_chunks=48
+        )
+        if uplift:
+            return uplift
         return kit_column(kind, seed=11, height=4.0, radius=0.42, drums=8), 11, "pillar"
     if kind == "basalt":
+        factory = (
+            ROOT
+            / "unity/Assets/BrawlArcano/Resources/Destruction/Factory/pillar_11.hier.manifest.json"
+        )
+        uplift = _layout_from_factory_manifest(
+            kind, factory, seed=12, generator="pillar_11_factory", max_chunks=48
+        )
+        if uplift:
+            return uplift
         return kit_column(kind, seed=12, height=3.6, radius=0.48, drums=7), 12, "pillar"
     if kind == "icepillar":
+        factory = (
+            ROOT
+            / "unity/Assets/BrawlArcano/Resources/Destruction/Factory/pillar_11.hier.manifest.json"
+        )
+        uplift = _layout_from_factory_manifest(
+            kind, factory, seed=13, generator="pillar_11_factory", max_chunks=48
+        )
+        if uplift:
+            return uplift
         return kit_column(kind, seed=13, height=3.4, radius=0.34, drums=7), 13, "pillar"
     if kind == "wall":
         return kit_wall(kind, seed=42, width=4.0, height=2.8, depth=0.55), 42, "stone_wall"
@@ -893,7 +923,9 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
 
 # Kinds that PreferFactoryOverDamageKit (KitLayouts document factory ashlar, not thin drums).
 # arcade stays off PreferFactory: arena art keys are damage_arcade (layout↔FBX parity).
-PREFER_FACTORY_KINDS = frozenset({"tower", "house", "ruin", "curtain", "bridge"})
+PREFER_FACTORY_KINDS = frozenset(
+    {"tower", "house", "ruin", "curtain", "bridge", "column", "basalt", "icepillar"}
+)
 
 KINDS = (
     "column",
