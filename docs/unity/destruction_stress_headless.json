@@ -1,8 +1,8 @@
 {
   "ok": true,
   "buildings": 17,
-  "plan_ms": 35.31,
-  "sim_ms": 22.98,
+  "plan_ms": 36.32,
+  "sim_ms": 24.02,
   "note": "Not PhysX \u2014 structural graph stress only. PlayMode DestructionMetrics required for FPS/CPU.",
   "results": [
     {
@@ -24,10 +24,10 @@
     {
       "type": "pillar",
       "seed": 11,
-      "chunks": 7,
-      "alive_before": 7,
-      "alive_after": 2,
-      "broken_direct": 3
+      "chunks": 33,
+      "alive_before": 33,
+      "alive_after": 9,
+      "broken_direct": 16
     },
     {
       "type": "wizard_tower",
@@ -80,10 +80,10 @@
     {
       "type": "gate",
       "seed": 33,
-      "chunks": 28,
-      "alive_before": 28,
-      "alive_after": 25,
-      "broken_direct": 3
+      "chunks": 76,
+      "alive_before": 76,
+      "alive_after": 59,
+      "broken_direct": 5
     },
     {
       "type": "stairs",

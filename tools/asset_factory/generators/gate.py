@@ -9,11 +9,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "art_pipeline"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from art_style.load_profile import load as load_profile
 
-GENERATOR_VERSION = 1
+GENERATOR_VERSION = 2
 SCHEMA = "destruction.manifest.v1"
 
 
 def plan_gate(*, seed: int = 33, opening: float = 2.4, height: float = 3.6, thickness: float = 0.7, profile: dict | None = None) -> dict:
+    """Twin wedge piers + tiled lintel/arch — LabGate localized holes (opening stays clear)."""
+    import math
+
     profile = profile or load_profile()
     rng = random.Random(seed)
     chunks = []
@@ -27,48 +30,71 @@ def plan_gate(*, seed: int = 33, opening: float = 2.4, height: float = 3.6, thic
         chunks.append(kw)
         cid += 1
 
-    # Twin pillars (stacked drums)
+    # Twin pillars — wedge drums for true localized pier punch-outs.
+    drums = 8
+    wedges = 4
     for side in (-1, 1):
-        x = side * (opening * 0.5 + thickness * 0.55)
-        drums = 6
+        px = side * (opening * 0.5 + thickness * 0.55)
+        add(
+            role="foundation",
+            structural=True,
+            material="CitadelRecess",
+            level=2,
+            center=[round(px, 4), 0.0, 0.12],
+            size=[thickness * 1.15, thickness * 1.05, 0.22],
+            bevel=bevel,
+            strength=1.4,
+            density=2200.0,
+            anchored=True,
+        )
         for i in range(drums):
-            add(
-                role="foundation" if i == 0 else "pillar",
-                structural=True,
-                material="CitadelRecess" if i == 0 else "CitadelAshlar",
-                level=2,
-                center=[round(x, 4), 0.0, round(0.35 + i * (height / drums), 4)],
-                size=[thickness, thickness * 0.95, height / drums - 0.02],
-                bevel=bevel,
-                strength=1.35 if i == 0 else 1.15,
-                density=2200.0,
-                anchored=i == 0,
-            )
+            z = 0.35 + i * (height / drums)
+            r = thickness * 0.48 * (1.0 + rng.uniform(-0.02, 0.02))
+            for wi in range(wedges):
+                if wi % 2 == 1 and i % 2 == 1:
+                    continue
+                ang = (wi + 0.5) * (2.0 * math.pi / wedges) + rng.uniform(-0.02, 0.02)
+                ox = r * 0.4 * math.cos(ang)
+                oy = r * 0.4 * math.sin(ang)
+                add(
+                    role="foundation" if i == 0 else "pillar",
+                    structural=True,
+                    material="CitadelRecess" if i == 0 else "CitadelAshlar",
+                    level=2,
+                    center=[round(px + ox, 4), round(oy, 4), round(z, 4)],
+                    size=[r * 1.05, r * 0.9, height / drums - 0.03],
+                    bevel=bevel,
+                    strength=1.3 if i == 0 else 1.12,
+                    density=2200.0,
+                    anchored=i == 0,
+                )
 
-    # Lintel / beam_primary
-    add(
-        role="beam_primary",
-        structural=True,
-        material="Timber",
-        level=2,
-        center=[0.0, 0.0, height - 0.15],
-        size=[opening + thickness * 1.2, thickness * 0.7, 0.28],
-        bevel=0.02,
-        strength=1.05,
-        density=700.0,
-        anchored=False,
-    )
+    # Lintel tiles (beam_primary split for localized break)
+    for j in range(5):
+        x = -opening * 0.4 + j * (opening * 0.8 / 4)
+        add(
+            role="beam_primary",
+            structural=True,
+            material="Timber",
+            level=2,
+            center=[round(x, 4), 0.0, height - 0.15],
+            size=[opening * 0.2, thickness * 0.7, 0.26],
+            bevel=0.02,
+            strength=1.05,
+            density=700.0,
+            anchored=False,
+        )
 
     # Arch voussoirs above lintel
-    for i in range(5):
-        t = (i - 2) / 2.0
+    for i in range(7):
+        t = (i - 3) / 3.0
         add(
             role="ornament",
             structural=True,
             material="CitadelTrim",
             level=3,
-            center=[round(t * opening * 0.35, 4), 0.0, round(height + 0.25 - abs(t) * 0.15, 4)],
-            size=[0.45, thickness * 0.6, 0.35],
+            center=[round(t * opening * 0.38, 4), 0.0, round(height + 0.22 - abs(t) * 0.12, 4)],
+            size=[0.38, thickness * 0.55, 0.3],
             bevel=0.02,
             strength=0.8,
             density=2000.0,
@@ -92,14 +118,14 @@ def plan_gate(*, seed: int = 33, opening: float = 2.4, height: float = 3.6, thic
 
     # Side wall stubs connecting to muralha
     for side in (-1, 1):
-        for row in range(4):
+        for row in range(6):
             add(
                 role="structural_wall",
                 structural=True,
                 material="CitadelAshlar",
                 level=3,
-                center=[round(side * (opening * 0.5 + thickness * 1.4), 4), 0.0, round(0.4 + row * 0.55, 4)],
-                size=[0.85, thickness, 0.5],
+                center=[round(side * (opening * 0.5 + thickness * 1.4), 4), 0.0, round(0.35 + row * 0.42, 4)],
+                size=[0.8, thickness, 0.4],
                 bevel=bevel,
                 strength=1.0,
                 density=2200.0,

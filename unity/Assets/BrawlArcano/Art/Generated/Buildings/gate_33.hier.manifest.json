@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "schema": "destruction.manifest.v1",
-  "generator": "gate+hierarchy",
-  "generator_version": 1,
+  "generator": "gate",
+  "generator_version": 2,
   "params": {
     "type": "gate",
     "seed": 33,
@@ -21,105 +21,105 @@
       "center": [
         -1.585,
         0.0,
-        0.35
+        0.12
       ],
       "size": [
-        0.7,
-        0.6649999999999999,
-        0.58
+        0.8049999999999999,
+        0.735,
+        0.22
       ],
-      "bevel": 0.035,
-      "strength": 1.35,
+      "bevel": 0.042,
+      "strength": 1.4,
       "density": 2200.0,
       "anchored": true,
       "id": "gate_00000021_0000",
       "name": "Block_Damage_000"
     },
     {
-      "role": "pillar",
+      "role": "foundation",
       "structural": true,
-      "material": "CitadelAshlar",
+      "material": "CitadelRecess",
       "level": 2,
       "center": [
-        -1.585,
-        0.0,
-        0.95
+        -1.4902,
+        0.0958,
+        0.35
       ],
       "size": [
-        0.7,
-        0.6649999999999999,
-        0.58
+        0.3537924747073075,
+        0.3032506926062636,
+        0.42000000000000004
       ],
-      "bevel": 0.035,
-      "strength": 1.15,
+      "bevel": 0.042,
+      "strength": 1.3,
       "density": 2200.0,
-      "anchored": false,
+      "anchored": true,
       "id": "gate_00000021_0001",
       "name": "Block_Damage_001"
     },
     {
-      "role": "pillar",
+      "role": "foundation",
       "structural": true,
-      "material": "CitadelAshlar",
+      "material": "CitadelRecess",
       "level": 2,
       "center": [
-        -1.585,
-        0.0,
-        1.55
+        -1.6815,
+        0.0941,
+        0.35
       ],
       "size": [
-        0.7,
-        0.6649999999999999,
-        0.58
+        0.3537924747073075,
+        0.3032506926062636,
+        0.42000000000000004
       ],
-      "bevel": 0.035,
-      "strength": 1.15,
+      "bevel": 0.042,
+      "strength": 1.3,
       "density": 2200.0,
-      "anchored": false,
+      "anchored": true,
       "id": "gate_00000021_0002",
       "name": "Block_Damage_002"
     },
     {
-      "role": "pillar",
+      "role": "foundation",
       "structural": true,
-      "material": "CitadelAshlar",
+      "material": "CitadelRecess",
       "level": 2,
       "center": [
-        -1.585,
-        0.0,
-        2.15
+        -1.6811,
+        -0.0944,
+        0.35
       ],
       "size": [
-        0.7,
-        0.6649999999999999,
-        0.58
+        0.3537924747073075,
+        0.3032506926062636,
+        0.42000000000000004
       ],
-      "bevel": 0.035,
-      "strength": 1.15,
+      "bevel": 0.042,
+      "strength": 1.3,
       "density": 2200.0,
-      "anchored": false,
+      "anchored": true,
       "id": "gate_00000021_0003",
       "name": "Block_Damage_003"
     },
     {
-      "role": "pillar",
+      "role": "foundation",
       "structural": true,
-      "material": "CitadelAshlar",
+      "material": "CitadelRecess",
       "level": 2,
       "center": [
-        -1.585,
-        0.0,
-        2.75
+        -1.4891,
+        -0.0947,
+        0.35
       ],
       "size": [
-        0.7,
-        0.6649999999999999,
-        0.58
+        0.3537924747073075,
+        0.3032506926062636,
+        0.42000000000000004
       ],
-      "bevel": 0.035,
-      "strength": 1.15,
+      "bevel": 0.042,
+      "strength": 1.3,
       "density": 2200.0,
-      "anchored": false,
+      "anchored": true,
       "id": "gate_00000021_0004",
       "name": "Block_Damage_004"
     },
@@ -129,41 +129,41 @@
       "material": "CitadelAshlar",
       "level": 2,
       "center": [
-        -1.585,
-        0.0,
-        3.35
+        -1.4901,
+        0.0981,
+        0.8
       ],
       "size": [
-        0.7,
-        0.6649999999999999,
-        0.58
+        0.3583151242048525,
+        0.307127249318445,
+        0.42000000000000004
       ],
-      "bevel": 0.035,
-      "strength": 1.15,
+      "bevel": 0.042,
+      "strength": 1.12,
       "density": 2200.0,
       "anchored": false,
       "id": "gate_00000021_0005",
       "name": "Block_Damage_005"
     },
     {
-      "role": "foundation",
+      "role": "pillar",
       "structural": true,
-      "material": "CitadelRecess",
+      "material": "CitadelAshlar",
       "level": 2,
       "center": [
-        1.585,
-        0.0,
-        0.35
+        -1.6827,
+        -0.0953,
+        0.8
       ],
       "size": [
-        0.7,
-        0.6649999999999999,
-        0.58
+        0.3583151242048525,
+        0.307127249318445,
+        0.42000000000000004
       ],
-      "bevel": 0.035,
-      "strength": 1.35,
+      "bevel": 0.042,
+      "strength": 1.12,
       "density": 2200.0,
-      "anchored": true,
+      "anchored": false,
       "id": "gate_00000021_0006",
       "name": "Block_Damage_006"
     },
@@ -173,17 +173,17 @@
       "material": "CitadelAshlar",
       "level": 2,
       "center": [
-        1.585,
-        0.0,
-        0.95
+        -1.4898,
+        0.0961,
+        1.25
       ],
       "size": [
-        0.7,
-        0.6649999999999999,
-        0.58
+        0.35494117296843364,
+        0.3042352911158003,
+        0.42000000000000004
       ],
-      "bevel": 0.035,
-      "strength": 1.15,
+      "bevel": 0.042,
+      "strength": 1.12,
       "density": 2200.0,
       "anchored": false,
       "id": "gate_00000021_0007",
@@ -195,17 +195,17 @@
       "material": "CitadelAshlar",
       "level": 2,
       "center": [
-        1.585,
-        0.0,
-        1.55
+        -1.6806,
+        0.0956,
+        1.25
       ],
       "size": [
-        0.7,
-        0.6649999999999999,
-        0.58
+        0.35494117296843364,
+        0.3042352911158003,
+        0.42000000000000004
       ],
-      "bevel": 0.035,
-      "strength": 1.15,
+      "bevel": 0.042,
+      "strength": 1.12,
       "density": 2200.0,
       "anchored": false,
       "id": "gate_00000021_0008",
@@ -217,17 +217,17 @@
       "material": "CitadelAshlar",
       "level": 2,
       "center": [
-        1.585,
-        0.0,
-        2.15
+        -1.6788,
+        -0.0974,
+        1.25
       ],
       "size": [
-        0.7,
-        0.6649999999999999,
-        0.58
+        0.35494117296843364,
+        0.3042352911158003,
+        0.42000000000000004
       ],
-      "bevel": 0.035,
-      "strength": 1.15,
+      "bevel": 0.042,
+      "strength": 1.12,
       "density": 2200.0,
       "anchored": false,
       "id": "gate_00000021_0009",
@@ -239,17 +239,17 @@
       "material": "CitadelAshlar",
       "level": 2,
       "center": [
-        1.585,
-        0.0,
-        2.75
+        -1.4893,
+        -0.0955,
+        1.25
       ],
       "size": [
-        0.7,
-        0.6649999999999999,
-        0.58
+        0.35494117296843364,
+        0.3042352911158003,
+        0.42000000000000004
       ],
-      "bevel": 0.035,
-      "strength": 1.15,
+      "bevel": 0.042,
+      "strength": 1.12,
       "density": 2200.0,
       "anchored": false,
       "id": "gate_00000021_0010",
@@ -261,21 +261,901 @@
       "material": "CitadelAshlar",
       "level": 2,
       "center": [
-        1.585,
-        0.0,
-        3.35
+        -1.4919,
+        0.0965,
+        1.7
       ],
       "size": [
-        0.7,
-        0.6649999999999999,
-        0.58
+        0.3520274258168821,
+        0.30173779355732755,
+        0.42000000000000004
       ],
-      "bevel": 0.035,
-      "strength": 1.15,
+      "bevel": 0.042,
+      "strength": 1.12,
       "density": 2200.0,
       "anchored": false,
       "id": "gate_00000021_0011",
       "name": "Block_Damage_011"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        -1.6793,
+        -0.0953,
+        1.7
+      ],
+      "size": [
+        0.3520274258168821,
+        0.30173779355732755,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0012",
+      "name": "Block_Damage_012"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        -1.49,
+        0.0936,
+        2.15
+      ],
+      "size": [
+        0.3499958673704796,
+        0.2999964577461254,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0013",
+      "name": "Block_Damage_013"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        -1.6793,
+        0.0943,
+        2.15
+      ],
+      "size": [
+        0.3499958673704796,
+        0.2999964577461254,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0014",
+      "name": "Block_Damage_014"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        -1.681,
+        -0.0926,
+        2.15
+      ],
+      "size": [
+        0.3499958673704796,
+        0.2999964577461254,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0015",
+      "name": "Block_Damage_015"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        -1.4903,
+        -0.0939,
+        2.15
+      ],
+      "size": [
+        0.3499958673704796,
+        0.2999964577461254,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0016",
+      "name": "Block_Damage_016"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        -1.4888,
+        0.0956,
+        2.6
+      ],
+      "size": [
+        0.3561283802336827,
+        0.3052528973431566,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0017",
+      "name": "Block_Damage_017"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        -1.6796,
+        -0.0973,
+        2.6
+      ],
+      "size": [
+        0.3561283802336827,
+        0.3052528973431566,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0018",
+      "name": "Block_Damage_018"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        -1.4886,
+        0.0969,
+        3.05
+      ],
+      "size": [
+        0.35883971790644703,
+        0.3075769010626689,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0019",
+      "name": "Block_Damage_019"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        -1.6824,
+        0.096,
+        3.05
+      ],
+      "size": [
+        0.35883971790644703,
+        0.3075769010626689,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0020",
+      "name": "Block_Damage_020"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        -1.6831,
+        -0.0952,
+        3.05
+      ],
+      "size": [
+        0.35883971790644703,
+        0.3075769010626689,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0021",
+      "name": "Block_Damage_021"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        -1.4901,
+        -0.0984,
+        3.05
+      ],
+      "size": [
+        0.35883971790644703,
+        0.3075769010626689,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0022",
+      "name": "Block_Damage_022"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        -1.4873,
+        0.096,
+        3.5
+      ],
+      "size": [
+        0.35957407642113093,
+        0.30820635121811224,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0023",
+      "name": "Block_Damage_023"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        -1.683,
+        -0.0957,
+        3.5
+      ],
+      "size": [
+        0.35957407642113093,
+        0.30820635121811224,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0024",
+      "name": "Block_Damage_024"
+    },
+    {
+      "role": "foundation",
+      "structural": true,
+      "material": "CitadelRecess",
+      "level": 2,
+      "center": [
+        1.585,
+        0.0,
+        0.12
+      ],
+      "size": [
+        0.8049999999999999,
+        0.735,
+        0.22
+      ],
+      "bevel": 0.042,
+      "strength": 1.4,
+      "density": 2200.0,
+      "anchored": true,
+      "id": "gate_00000021_0025",
+      "name": "Block_Damage_025"
+    },
+    {
+      "role": "foundation",
+      "structural": true,
+      "material": "CitadelRecess",
+      "level": 2,
+      "center": [
+        1.6806,
+        0.0975,
+        0.35
+      ],
+      "size": [
+        0.3583976847486988,
+        0.3071980154988847,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.3,
+      "density": 2200.0,
+      "anchored": true,
+      "id": "gate_00000021_0026",
+      "name": "Block_Damage_026"
+    },
+    {
+      "role": "foundation",
+      "structural": true,
+      "material": "CitadelRecess",
+      "level": 2,
+      "center": [
+        1.4899,
+        0.098,
+        0.35
+      ],
+      "size": [
+        0.3583976847486988,
+        0.3071980154988847,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.3,
+      "density": 2200.0,
+      "anchored": true,
+      "id": "gate_00000021_0027",
+      "name": "Block_Damage_027"
+    },
+    {
+      "role": "foundation",
+      "structural": true,
+      "material": "CitadelRecess",
+      "level": 2,
+      "center": [
+        1.4878,
+        -0.0959,
+        0.35
+      ],
+      "size": [
+        0.3583976847486988,
+        0.3071980154988847,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.3,
+      "density": 2200.0,
+      "anchored": true,
+      "id": "gate_00000021_0028",
+      "name": "Block_Damage_028"
+    },
+    {
+      "role": "foundation",
+      "structural": true,
+      "material": "CitadelRecess",
+      "level": 2,
+      "center": [
+        1.6805,
+        -0.0975,
+        0.35
+      ],
+      "size": [
+        0.3583976847486988,
+        0.3071980154988847,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.3,
+      "density": 2200.0,
+      "anchored": true,
+      "id": "gate_00000021_0029",
+      "name": "Block_Damage_029"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        1.681,
+        0.0923,
+        0.8
+      ],
+      "size": [
+        0.34959242608241253,
+        0.29965065092778215,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0030",
+      "name": "Block_Damage_030"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        1.4909,
+        -0.0943,
+        0.8
+      ],
+      "size": [
+        0.34959242608241253,
+        0.29965065092778215,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0031",
+      "name": "Block_Damage_031"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        1.6797,
+        0.0939,
+        1.25
+      ],
+      "size": [
+        0.3500388827974262,
+        0.30003332811207956,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0032",
+      "name": "Block_Damage_032"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        1.4919,
+        0.0955,
+        1.25
+      ],
+      "size": [
+        0.3500388827974262,
+        0.30003332811207956,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0033",
+      "name": "Block_Damage_033"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        1.4892,
+        -0.0928,
+        1.25
+      ],
+      "size": [
+        0.3500388827974262,
+        0.30003332811207956,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0034",
+      "name": "Block_Damage_034"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        1.6775,
+        -0.096,
+        1.25
+      ],
+      "size": [
+        0.3500388827974262,
+        0.30003332811207956,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0035",
+      "name": "Block_Damage_035"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        1.6805,
+        0.0974,
+        1.7
+      ],
+      "size": [
+        0.35806032470314203,
+        0.3069088497455503,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0036",
+      "name": "Block_Damage_036"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        1.4888,
+        -0.0967,
+        1.7
+      ],
+      "size": [
+        0.35806032470314203,
+        0.3069088497455503,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0037",
+      "name": "Block_Damage_037"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        1.6799,
+        0.0923,
+        2.15
+      ],
+      "size": [
+        0.34749165664194237,
+        0.29784999140737917,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0038",
+      "name": "Block_Damage_038"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        1.4928,
+        0.095,
+        2.15
+      ],
+      "size": [
+        0.34749165664194237,
+        0.29784999140737917,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0039",
+      "name": "Block_Damage_039"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        1.4907,
+        -0.0929,
+        2.15
+      ],
+      "size": [
+        0.34749165664194237,
+        0.29784999140737917,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0040",
+      "name": "Block_Damage_040"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        1.6769,
+        -0.0952,
+        2.15
+      ],
+      "size": [
+        0.34749165664194237,
+        0.29784999140737917,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0041",
+      "name": "Block_Damage_041"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        1.6803,
+        0.0931,
+        2.6
+      ],
+      "size": [
+        0.34963050526298095,
+        0.29968329022541224,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0042",
+      "name": "Block_Damage_042"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        1.4897,
+        -0.093,
+        2.6
+      ],
+      "size": [
+        0.34963050526298095,
+        0.29968329022541224,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0043",
+      "name": "Block_Damage_043"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        1.6808,
+        0.0955,
+        3.05
+      ],
+      "size": [
+        0.3549694216798186,
+        0.3042595042969874,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0044",
+      "name": "Block_Damage_044"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        1.4895,
+        0.0957,
+        3.05
+      ],
+      "size": [
+        0.3549694216798186,
+        0.3042595042969874,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0045",
+      "name": "Block_Damage_045"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        1.4888,
+        -0.0951,
+        3.05
+      ],
+      "size": [
+        0.3549694216798186,
+        0.3042595042969874,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0046",
+      "name": "Block_Damage_046"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        1.6808,
+        -0.0955,
+        3.05
+      ],
+      "size": [
+        0.3549694216798186,
+        0.3042595042969874,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0047",
+      "name": "Block_Damage_047"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        1.6819,
+        0.0954,
+        3.5
+      ],
+      "size": [
+        0.35682419501034646,
+        0.3058493100088684,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0048",
+      "name": "Block_Damage_048"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        1.4872,
+        -0.0945,
+        3.5
+      ],
+      "size": [
+        0.35682419501034646,
+        0.3058493100088684,
+        0.42000000000000004
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0049",
+      "name": "Block_Damage_049"
+    },
+    {
+      "role": "beam_primary",
+      "structural": true,
+      "material": "Timber",
+      "level": 2,
+      "center": [
+        -0.96,
+        0.0,
+        3.45
+      ],
+      "size": [
+        0.48,
+        0.48999999999999994,
+        0.26
+      ],
+      "bevel": 0.02,
+      "strength": 1.05,
+      "density": 700.0,
+      "anchored": false,
+      "id": "gate_00000021_0050",
+      "name": "Block_Damage_050"
+    },
+    {
+      "role": "beam_primary",
+      "structural": true,
+      "material": "Timber",
+      "level": 2,
+      "center": [
+        -0.48,
+        0.0,
+        3.45
+      ],
+      "size": [
+        0.48,
+        0.48999999999999994,
+        0.26
+      ],
+      "bevel": 0.02,
+      "strength": 1.05,
+      "density": 700.0,
+      "anchored": false,
+      "id": "gate_00000021_0051",
+      "name": "Block_Damage_051"
     },
     {
       "role": "beam_primary",
@@ -288,16 +1168,60 @@
         3.45
       ],
       "size": [
-        3.2399999999999998,
+        0.48,
         0.48999999999999994,
-        0.28
+        0.26
       ],
       "bevel": 0.02,
       "strength": 1.05,
       "density": 700.0,
       "anchored": false,
-      "id": "gate_00000021_0012",
-      "name": "Block_Damage_012"
+      "id": "gate_00000021_0052",
+      "name": "Block_Damage_052"
+    },
+    {
+      "role": "beam_primary",
+      "structural": true,
+      "material": "Timber",
+      "level": 2,
+      "center": [
+        0.48,
+        0.0,
+        3.45
+      ],
+      "size": [
+        0.48,
+        0.48999999999999994,
+        0.26
+      ],
+      "bevel": 0.02,
+      "strength": 1.05,
+      "density": 700.0,
+      "anchored": false,
+      "id": "gate_00000021_0053",
+      "name": "Block_Damage_053"
+    },
+    {
+      "role": "beam_primary",
+      "structural": true,
+      "material": "Timber",
+      "level": 2,
+      "center": [
+        0.96,
+        0.0,
+        3.45
+      ],
+      "size": [
+        0.48,
+        0.48999999999999994,
+        0.26
+      ],
+      "bevel": 0.02,
+      "strength": 1.05,
+      "density": 700.0,
+      "anchored": false,
+      "id": "gate_00000021_0054",
+      "name": "Block_Damage_054"
     },
     {
       "role": "ornament",
@@ -305,21 +1229,21 @@
       "material": "CitadelTrim",
       "level": 3,
       "center": [
-        -0.84,
+        -0.912,
         0.0,
         3.7
       ],
       "size": [
-        0.45,
-        0.42,
-        0.35
+        0.38,
+        0.385,
+        0.3
       ],
       "bevel": 0.02,
       "strength": 0.8,
       "density": 2000.0,
       "anchored": false,
-      "id": "gate_00000021_0013",
-      "name": "Block_Damage_013"
+      "id": "gate_00000021_0055",
+      "name": "Block_Damage_055"
     },
     {
       "role": "ornament",
@@ -327,21 +1251,21 @@
       "material": "CitadelTrim",
       "level": 3,
       "center": [
-        -0.42,
+        -0.608,
         0.0,
-        3.775
+        3.74
       ],
       "size": [
-        0.45,
-        0.42,
-        0.35
+        0.38,
+        0.385,
+        0.3
       ],
       "bevel": 0.02,
       "strength": 0.8,
       "density": 2000.0,
       "anchored": false,
-      "id": "gate_00000021_0014",
-      "name": "Block_Damage_014"
+      "id": "gate_00000021_0056",
+      "name": "Block_Damage_056"
     },
     {
       "role": "ornament",
@@ -349,21 +1273,21 @@
       "material": "CitadelTrim",
       "level": 3,
       "center": [
+        -0.304,
         0.0,
-        0.0,
-        3.85
+        3.78
       ],
       "size": [
-        0.45,
-        0.42,
-        0.35
+        0.38,
+        0.385,
+        0.3
       ],
       "bevel": 0.02,
       "strength": 0.8,
       "density": 2000.0,
       "anchored": false,
-      "id": "gate_00000021_0015",
-      "name": "Block_Damage_015"
+      "id": "gate_00000021_0057",
+      "name": "Block_Damage_057"
     },
     {
       "role": "ornament",
@@ -371,21 +1295,21 @@
       "material": "CitadelTrim",
       "level": 3,
       "center": [
-        0.42,
         0.0,
-        3.775
+        0.0,
+        3.82
       ],
       "size": [
-        0.45,
-        0.42,
-        0.35
+        0.38,
+        0.385,
+        0.3
       ],
       "bevel": 0.02,
       "strength": 0.8,
       "density": 2000.0,
       "anchored": false,
-      "id": "gate_00000021_0016",
-      "name": "Block_Damage_016"
+      "id": "gate_00000021_0058",
+      "name": "Block_Damage_058"
     },
     {
       "role": "ornament",
@@ -393,21 +1317,65 @@
       "material": "CitadelTrim",
       "level": 3,
       "center": [
-        0.84,
+        0.304,
+        0.0,
+        3.78
+      ],
+      "size": [
+        0.38,
+        0.385,
+        0.3
+      ],
+      "bevel": 0.02,
+      "strength": 0.8,
+      "density": 2000.0,
+      "anchored": false,
+      "id": "gate_00000021_0059",
+      "name": "Block_Damage_059"
+    },
+    {
+      "role": "ornament",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 3,
+      "center": [
+        0.608,
+        0.0,
+        3.74
+      ],
+      "size": [
+        0.38,
+        0.385,
+        0.3
+      ],
+      "bevel": 0.02,
+      "strength": 0.8,
+      "density": 2000.0,
+      "anchored": false,
+      "id": "gate_00000021_0060",
+      "name": "Block_Damage_060"
+    },
+    {
+      "role": "ornament",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 3,
+      "center": [
+        0.912,
         0.0,
         3.7
       ],
       "size": [
-        0.45,
-        0.42,
-        0.35
+        0.38,
+        0.385,
+        0.3
       ],
       "bevel": 0.02,
       "strength": 0.8,
       "density": 2000.0,
       "anchored": false,
-      "id": "gate_00000021_0017",
-      "name": "Block_Damage_017"
+      "id": "gate_00000021_0061",
+      "name": "Block_Damage_061"
     },
     {
       "role": "door",
@@ -428,8 +1396,8 @@
       "strength": 0.45,
       "density": 650.0,
       "anchored": false,
-      "id": "gate_00000021_0018",
-      "name": "Block_Damage_018"
+      "id": "gate_00000021_0062",
+      "name": "Block_Damage_062"
     },
     {
       "role": "door",
@@ -450,8 +1418,8 @@
       "strength": 0.45,
       "density": 650.0,
       "anchored": false,
-      "id": "gate_00000021_0019",
-      "name": "Block_Damage_019"
+      "id": "gate_00000021_0063",
+      "name": "Block_Damage_063"
     },
     {
       "role": "structural_wall",
@@ -461,285 +1429,19 @@
       "center": [
         -2.18,
         0.0,
-        0.4
+        0.35
       ],
       "size": [
-        0.85,
+        0.8,
         0.7,
-        0.5
+        0.4
       ],
-      "bevel": 0.035,
+      "bevel": 0.042,
       "strength": 1.0,
       "density": 2200.0,
       "anchored": true,
-      "id": "gate_00000021_0020",
-      "name": "Block_Damage_020",
-      "expanded": true,
-      "shell": true
-    },
-    {
-      "id": "gate_00000021_0020_f000",
-      "name": "Block_Frag_gate_00000021_0020_000",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2928222199016199,
-        0.3545307739602062,
-        0.26153200468068744
-      ],
-      "center": [
-        -2.4886201038126146,
-        -0.14064194812992997,
-        0.27372660141296495
-      ],
-      "parent": "gate_00000021_0020"
-    },
-    {
-      "id": "gate_00000021_0020_f001",
-      "name": "Block_Frag_gate_00000021_0020_001",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.271932808136964,
-        0.3495312432671829,
-        0.23428555180245073
-      ],
-      "center": [
-        -2.479817976592904,
-        -0.1606954069703604,
-        0.5262734520971187
-      ],
-      "parent": "gate_00000021_0020"
-    },
-    {
-      "id": "gate_00000021_0020_f002",
-      "name": "Block_Frag_gate_00000021_0020_002",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2699764762889566,
-        0.34248165397252267,
-        0.24346862022421467
-      ],
-      "center": [
-        -2.458367041931658,
-        0.20493685227990632,
-        0.25064111560667596
-      ],
-      "parent": "gate_00000021_0020"
-    },
-    {
-      "id": "gate_00000021_0020_f003",
-      "name": "Block_Frag_gate_00000021_0020_003",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.27996983051737007,
-        0.3310264599691123,
-        0.22797352097643833
-      ],
-      "center": [
-        -2.4435668577810477,
-        0.19488462209830512,
-        0.49924099368619745
-      ],
-      "parent": "gate_00000021_0020"
-    },
-    {
-      "id": "gate_00000021_0020_f004",
-      "name": "Block_Frag_gate_00000021_0020_004",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2778140185844569,
-        0.3161296991370842,
-        0.2311623922139647
-      ],
-      "center": [
-        -2.149612262701711,
-        -0.14489656361030187,
-        0.27435706581679864
-      ],
-      "parent": "gate_00000021_0020"
-    },
-    {
-      "id": "gate_00000021_0020_f005",
-      "name": "Block_Frag_gate_00000021_0020_005",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2634442773119392,
-        0.35786392873814293,
-        0.22643661801755377
-      ],
-      "center": [
-        -2.157807778533701,
-        -0.16052803699151047,
-        0.5483701775476953
-      ],
-      "parent": "gate_00000021_0020"
-    },
-    {
-      "id": "gate_00000021_0020_f006",
-      "name": "Block_Frag_gate_00000021_0020_006",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.26262949024175275,
-        0.3525641635748614,
-        0.25990531705407904
-      ],
-      "center": [
-        -2.1567691833548506,
-        0.2039713652965527,
-        0.28804878027652364
-      ],
-      "parent": "gate_00000021_0020"
-    },
-    {
-      "id": "gate_00000021_0020_f007",
-      "name": "Block_Frag_gate_00000021_0020_007",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2605066054088134,
-        0.35216758214489274,
-        0.24785299096646402
-      ],
-      "center": [
-        -2.187438516999754,
-        0.14054124747412983,
-        0.50011711810774
-      ],
-      "parent": "gate_00000021_0020"
-    },
-    {
-      "id": "gate_00000021_0020_f008",
-      "name": "Block_Frag_gate_00000021_0020_008",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.265735140794854,
-        0.34505179521348966,
-        0.25484149004883616
-      ],
-      "center": [
-        -1.9014328983992281,
-        -0.16340361137148948,
-        0.27931029639514693
-      ],
-      "parent": "gate_00000021_0020"
-    },
-    {
-      "id": "gate_00000021_0020_f009",
-      "name": "Block_Frag_gate_00000021_0020_009",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.26265564107298406,
-        0.33413034735335956,
-        0.25754620659831584
-      ],
-      "center": [
-        -1.8923376210049352,
-        -0.2026994438367617,
-        0.536357900108972
-      ],
-      "parent": "gate_00000021_0020"
-    },
-    {
-      "id": "gate_00000021_0020_f010",
-      "name": "Block_Frag_gate_00000021_0020_010",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.26601662582034574,
-        0.32295676957047437,
-        0.2389121634352305
-      ],
-      "center": [
-        -1.9112920476490138,
-        0.20306757846233553,
-        0.2667657095935196
-      ],
-      "parent": "gate_00000021_0020"
-    },
-    {
-      "id": "gate_00000021_0020_f011",
-      "name": "Block_Frag_gate_00000021_0020_011",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2877385557655175,
-        0.35289991786635594,
-        0.2484342162363235
-      ],
-      "center": [
-        -1.8779670358118359,
-        0.16811435916966586,
-        0.5251855107495632
-      ],
-      "parent": "gate_00000021_0020"
+      "id": "gate_00000021_0064",
+      "name": "Block_Damage_064"
     },
     {
       "role": "structural_wall",
@@ -749,285 +1451,19 @@
       "center": [
         -2.18,
         0.0,
-        0.95
+        0.77
       ],
       "size": [
-        0.85,
+        0.8,
         0.7,
-        0.5
+        0.4
       ],
-      "bevel": 0.035,
+      "bevel": 0.042,
       "strength": 1.0,
       "density": 2200.0,
       "anchored": false,
-      "id": "gate_00000021_0021",
-      "name": "Block_Damage_021",
-      "expanded": true,
-      "shell": true
-    },
-    {
-      "id": "gate_00000021_0021_f000",
-      "name": "Block_Frag_gate_00000021_0021_000",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.29373470573640276,
-        0.3238325058847185,
-        0.24813850032946227
-      ],
-      "center": [
-        -2.454633368636903,
-        -0.18055565795940454,
-        0.8311003584440366
-      ],
-      "parent": "gate_00000021_0021"
-    },
-    {
-      "id": "gate_00000021_0021_f001",
-      "name": "Block_Frag_gate_00000021_0021_001",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.26202231497795575,
-        0.3531647925434787,
-        0.25017927177211097
-      ],
-      "center": [
-        -2.4695553069577496,
-        -0.19649062743949725,
-        1.085751931990081
-      ],
-      "parent": "gate_00000021_0021"
-    },
-    {
-      "id": "gate_00000021_0021_f002",
-      "name": "Block_Frag_gate_00000021_0021_002",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.285994822745947,
-        0.3508501152468034,
-        0.23552156491172968
-      ],
-      "center": [
-        -2.444858725845546,
-        0.19538308709858182,
-        0.8301176164709727
-      ],
-      "parent": "gate_00000021_0021"
-    },
-    {
-      "id": "gate_00000021_0021_f003",
-      "name": "Block_Frag_gate_00000021_0021_003",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2884208871664821,
-        0.327727802820927,
-        0.23283939889178956
-      ],
-      "center": [
-        -2.4580739514797973,
-        0.2079122585617585,
-        1.0704493883049129
-      ],
-      "parent": "gate_00000021_0021"
-    },
-    {
-      "id": "gate_00000021_0021_f004",
-      "name": "Block_Frag_gate_00000021_0021_004",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.28358763862615005,
-        0.3652286332051666,
-        0.2452240106350373
-      ],
-      "center": [
-        -2.1517187000848543,
-        -0.19155732431382622,
-        0.804719375125149
-      ],
-      "parent": "gate_00000021_0021"
-    },
-    {
-      "id": "gate_00000021_0021_f005",
-      "name": "Block_Frag_gate_00000021_0021_005",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2792230348634483,
-        0.3591879760434319,
-        0.2515112499361109
-      ],
-      "center": [
-        -2.190958551929955,
-        -0.2007179640308127,
-        1.0608202381307463
-      ],
-      "parent": "gate_00000021_0021"
-    },
-    {
-      "id": "gate_00000021_0021_f006",
-      "name": "Block_Frag_gate_00000021_0021_006",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.27393869080617117,
-        0.3385474576147251,
-        0.22621199457546223
-      ],
-      "center": [
-        -2.176760211591516,
-        0.18416641840217665,
-        0.806508871882278
-      ],
-      "parent": "gate_00000021_0021"
-    },
-    {
-      "id": "gate_00000021_0021_f007",
-      "name": "Block_Frag_gate_00000021_0021_007",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.25979443034106803,
-        0.3610736484949606,
-        0.25058052505695144
-      ],
-      "center": [
-        -2.1537666417967567,
-        0.21335025241479136,
-        1.0756996133746177
-      ],
-      "parent": "gate_00000021_0021"
-    },
-    {
-      "id": "gate_00000021_0021_f008",
-      "name": "Block_Frag_gate_00000021_0021_008",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.27874196617086605,
-        0.3337248620723074,
-        0.25362288817981365
-      ],
-      "center": [
-        -1.885104369732453,
-        -0.21164455526791015,
-        0.8233693680606933
-      ],
-      "parent": "gate_00000021_0021"
-    },
-    {
-      "id": "gate_00000021_0021_f009",
-      "name": "Block_Frag_gate_00000021_0021_009",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2670708170752397,
-        0.33972832094131916,
-        0.23297394415825934
-      ],
-      "center": [
-        -1.8760474150931392,
-        -0.18183008920089985,
-        1.074616611479244
-      ],
-      "parent": "gate_00000021_0021"
-    },
-    {
-      "id": "gate_00000021_0021_f010",
-      "name": "Block_Frag_gate_00000021_0021_010",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.27550888142904684,
-        0.32637846863537506,
-        0.25799185008553094
-      ],
-      "center": [
-        -1.9155544713870625,
-        0.19119918603558905,
-        0.8062423879690136
-      ],
-      "parent": "gate_00000021_0021"
-    },
-    {
-      "id": "gate_00000021_0021_f011",
-      "name": "Block_Frag_gate_00000021_0021_011",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.27532545694363947,
-        0.3475790897682008,
-        0.22706370890691405
-      ],
-      "center": [
-        -1.9001696572053746,
-        0.1981198323404081,
-        1.0503369040109056
-      ],
-      "parent": "gate_00000021_0021"
+      "id": "gate_00000021_0065",
+      "name": "Block_Damage_065"
     },
     {
       "role": "structural_wall",
@@ -1037,285 +1473,19 @@
       "center": [
         -2.18,
         0.0,
-        1.5
+        1.19
       ],
       "size": [
-        0.85,
+        0.8,
         0.7,
-        0.5
+        0.4
       ],
-      "bevel": 0.035,
+      "bevel": 0.042,
       "strength": 1.0,
       "density": 2200.0,
       "anchored": false,
-      "id": "gate_00000021_0022",
-      "name": "Block_Damage_022",
-      "expanded": true,
-      "shell": true
-    },
-    {
-      "id": "gate_00000021_0022_f000",
-      "name": "Block_Frag_gate_00000021_0022_000",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.281961275830152,
-        0.324624982975231,
-        0.24936459607813746
-      ],
-      "center": [
-        -2.4662832904261234,
-        -0.13703255566981726,
-        1.3503681012437772
-      ],
-      "parent": "gate_00000021_0022"
-    },
-    {
-      "id": "gate_00000021_0022_f001",
-      "name": "Block_Frag_gate_00000021_0022_001",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2963163816662691,
-        0.3503884884425942,
-        0.2448059671247634
-      ],
-      "center": [
-        -2.474360235292566,
-        -0.1815782764553988,
-        1.6082197989480485
-      ],
-      "parent": "gate_00000021_0022"
-    },
-    {
-      "id": "gate_00000021_0022_f002",
-      "name": "Block_Frag_gate_00000021_0022_002",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2941040118643159,
-        0.3487671268449656,
-        0.2480124167826895
-      ],
-      "center": [
-        -2.438276013411015,
-        0.17533629714846696,
-        1.3970977362957144
-      ],
-      "parent": "gate_00000021_0022"
-    },
-    {
-      "id": "gate_00000021_0022_f003",
-      "name": "Block_Frag_gate_00000021_0022_003",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2694100220129252,
-        0.32691624970715333,
-        0.2452018257409315
-      ],
-      "center": [
-        -2.4608136556723896,
-        0.17504958241929922,
-        1.6469813584161317
-      ],
-      "parent": "gate_00000021_0022"
-    },
-    {
-      "id": "gate_00000021_0022_f004",
-      "name": "Block_Frag_gate_00000021_0022_004",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2807420777168871,
-        0.3205380403512905,
-        0.24468197501778796
-      ],
-      "center": [
-        -2.154466691007039,
-        -0.1379967284375584,
-        1.3542265750659885
-      ],
-      "parent": "gate_00000021_0022"
-    },
-    {
-      "id": "gate_00000021_0022_f005",
-      "name": "Block_Frag_gate_00000021_0022_005",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.27395454110545236,
-        0.3153351290964047,
-        0.22941943427371447
-      ],
-      "center": [
-        -2.154691035548827,
-        -0.1906321512673272,
-        1.6442248636807129
-      ],
-      "parent": "gate_00000021_0022"
-    },
-    {
-      "id": "gate_00000021_0022_f006",
-      "name": "Block_Frag_gate_00000021_0022_006",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2881559919724683,
-        0.3409833575864632,
-        0.2600513568632539
-      ],
-      "center": [
-        -2.182345519992324,
-        0.19527983873976043,
-        1.3893979670333878
-      ],
-      "parent": "gate_00000021_0022"
-    },
-    {
-      "id": "gate_00000021_0022_f007",
-      "name": "Block_Frag_gate_00000021_0022_007",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.272352556537503,
-        0.3156604683687921,
-        0.23887210047234403
-      ],
-      "center": [
-        -2.1749342200353783,
-        0.18426811018689995,
-        1.6084794936047953
-      ],
-      "parent": "gate_00000021_0022"
-    },
-    {
-      "id": "gate_00000021_0022_f008",
-      "name": "Block_Frag_gate_00000021_0022_008",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.28148250940857755,
-        0.36584627717454477,
-        0.23058454835366182
-      ],
-      "center": [
-        -1.8925127554417798,
-        -0.1877378629206384,
-        1.3511867754714886
-      ],
-      "parent": "gate_00000021_0022"
-    },
-    {
-      "id": "gate_00000021_0022_f009",
-      "name": "Block_Frag_gate_00000021_0022_009",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2973124107085842,
-        0.3256758968417148,
-        0.2587264054830265
-      ],
-      "center": [
-        -1.8717706132537728,
-        -0.16406443100883716,
-        1.647494854916997
-      ],
-      "parent": "gate_00000021_0022"
-    },
-    {
-      "id": "gate_00000021_0022_f010",
-      "name": "Block_Frag_gate_00000021_0022_010",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2553424856243591,
-        0.35842691200626237,
-        0.2390827083443752
-      ],
-      "center": [
-        -1.9237934875911966,
-        0.15874126630306162,
-        1.3903078820184618
-      ],
-      "parent": "gate_00000021_0022"
-    },
-    {
-      "id": "gate_00000021_0022_f011",
-      "name": "Block_Frag_gate_00000021_0022_011",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2885100502460683,
-        0.36674177680877684,
-        0.24516634072197238
-      ],
-      "center": [
-        -1.897506553040804,
-        0.1450761095188781,
-        1.598947684995977
-      ],
-      "parent": "gate_00000021_0022"
+      "id": "gate_00000021_0066",
+      "name": "Block_Damage_066"
     },
     {
       "role": "structural_wall",
@@ -1325,285 +1495,63 @@
       "center": [
         -2.18,
         0.0,
-        2.05
+        1.61
       ],
       "size": [
-        0.85,
+        0.8,
         0.7,
-        0.5
+        0.4
       ],
-      "bevel": 0.035,
+      "bevel": 0.042,
       "strength": 1.0,
       "density": 2200.0,
       "anchored": false,
-      "id": "gate_00000021_0023",
-      "name": "Block_Damage_023",
-      "expanded": true,
-      "shell": true
+      "id": "gate_00000021_0067",
+      "name": "Block_Damage_067"
     },
     {
-      "id": "gate_00000021_0023_f000",
-      "name": "Block_Frag_gate_00000021_0023_000",
-      "role": "fragment",
+      "role": "structural_wall",
+      "structural": true,
       "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2795198664698821,
-        0.3542617092926782,
-        0.2324043942385382
-      ],
+      "level": 3,
       "center": [
-        -2.46089465921705,
-        -0.1994184509847959,
-        1.9162041891185666
+        -2.18,
+        0.0,
+        2.03
       ],
-      "parent": "gate_00000021_0023"
+      "size": [
+        0.8,
+        0.7,
+        0.4
+      ],
+      "bevel": 0.042,
+      "strength": 1.0,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0068",
+      "name": "Block_Damage_068"
     },
     {
-      "id": "gate_00000021_0023_f001",
-      "name": "Block_Frag_gate_00000021_0023_001",
-      "role": "fragment",
+      "role": "structural_wall",
+      "structural": true,
       "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2784480774296596,
-        0.3252321885083323,
-        0.24139520141509088
-      ],
+      "level": 3,
       "center": [
-        -2.4425029754714425,
-        -0.14888239496107739,
-        2.1680040612742104
+        -2.18,
+        0.0,
+        2.45
       ],
-      "parent": "gate_00000021_0023"
-    },
-    {
-      "id": "gate_00000021_0023_f002",
-      "name": "Block_Frag_gate_00000021_0023_002",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
       "size": [
-        0.26369639668892475,
-        0.3557405436269068,
-        0.25906208793063895
+        0.8,
+        0.7,
+        0.4
       ],
-      "center": [
-        -2.444386418280565,
-        0.20422673313407275,
-        1.9349446453505277
-      ],
-      "parent": "gate_00000021_0023"
-    },
-    {
-      "id": "gate_00000021_0023_f003",
-      "name": "Block_Frag_gate_00000021_0023_003",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
+      "bevel": 0.042,
+      "strength": 1.0,
       "density": 2200.0,
-      "size": [
-        0.262025620379287,
-        0.3427333582217536,
-        0.23236452924439055
-      ],
-      "center": [
-        -2.4361425496899747,
-        0.15437873074879985,
-        2.1812645394074157
-      ],
-      "parent": "gate_00000021_0023"
-    },
-    {
-      "id": "gate_00000021_0023_f004",
-      "name": "Block_Frag_gate_00000021_0023_004",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
       "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2868088589372968,
-        0.3390231073574547,
-        0.24869453290991667
-      ],
-      "center": [
-        -2.173019260799427,
-        -0.1387465702484509,
-        1.940997795254744
-      ],
-      "parent": "gate_00000021_0023"
-    },
-    {
-      "id": "gate_00000021_0023_f005",
-      "name": "Block_Frag_gate_00000021_0023_005",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.26381745066006623,
-        0.34210907314985267,
-        0.24989505426763006
-      ],
-      "center": [
-        -2.1528322175519645,
-        -0.14092938341142586,
-        2.193202588374081
-      ],
-      "parent": "gate_00000021_0023"
-    },
-    {
-      "id": "gate_00000021_0023_f006",
-      "name": "Block_Frag_gate_00000021_0023_006",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.26108296928343344,
-        0.33092798986070193,
-        0.2571817892570081
-      ],
-      "center": [
-        -2.1654464782440135,
-        0.16346537991690466,
-        1.928763526067485
-      ],
-      "parent": "gate_00000021_0023"
-    },
-    {
-      "id": "gate_00000021_0023_f007",
-      "name": "Block_Frag_gate_00000021_0023_007",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2627928507298891,
-        0.34663930205865373,
-        0.2493028606601868
-      ],
-      "center": [
-        -2.177064561795301,
-        0.16816663488360892,
-        2.1735484840216235
-      ],
-      "parent": "gate_00000021_0023"
-    },
-    {
-      "id": "gate_00000021_0023_f008",
-      "name": "Block_Frag_gate_00000021_0023_008",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2594834486743245,
-        0.33576733846613965,
-        0.26071382114162484
-      ],
-      "center": [
-        -1.886693184538606,
-        -0.1795407433615329,
-        1.9265555768066842
-      ],
-      "parent": "gate_00000021_0023"
-    },
-    {
-      "id": "gate_00000021_0023_f009",
-      "name": "Block_Frag_gate_00000021_0023_009",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.27829214827668325,
-        0.3240805748367263,
-        0.24254112317524154
-      ],
-      "center": [
-        -1.9166363536532534,
-        -0.19125573110189878,
-        2.147517225377736
-      ],
-      "parent": "gate_00000021_0023"
-    },
-    {
-      "id": "gate_00000021_0023_f010",
-      "name": "Block_Frag_gate_00000021_0023_010",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2682900563953514,
-        0.354938306109465,
-        0.25343381074267135
-      ],
-      "center": [
-        -1.905893609251637,
-        0.2020900297799021,
-        1.9521392536179996
-      ],
-      "parent": "gate_00000021_0023"
-    },
-    {
-      "id": "gate_00000021_0023_f011",
-      "name": "Block_Frag_gate_00000021_0023_011",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2861710497277567,
-        0.33819027232307175,
-        0.2398220751015717
-      ],
-      "center": [
-        -1.8837956253347032,
-        0.14203161533498712,
-        2.160055725557606
-      ],
-      "parent": "gate_00000021_0023"
+      "id": "gate_00000021_0069",
+      "name": "Block_Damage_069"
     },
     {
       "role": "structural_wall",
@@ -1613,285 +1561,19 @@
       "center": [
         2.18,
         0.0,
-        0.4
+        0.35
       ],
       "size": [
-        0.85,
+        0.8,
         0.7,
-        0.5
+        0.4
       ],
-      "bevel": 0.035,
+      "bevel": 0.042,
       "strength": 1.0,
       "density": 2200.0,
       "anchored": true,
-      "id": "gate_00000021_0024",
-      "name": "Block_Damage_024",
-      "expanded": true,
-      "shell": true
-    },
-    {
-      "id": "gate_00000021_0024_f000",
-      "name": "Block_Frag_gate_00000021_0024_000",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2645572096419625,
-        0.35142049919460316,
-        0.252913033990315
-      ],
-      "center": [
-        1.8878673706061766,
-        -0.20530956201180595,
-        0.2624175159111446
-      ],
-      "parent": "gate_00000021_0024"
-    },
-    {
-      "id": "gate_00000021_0024_f001",
-      "name": "Block_Frag_gate_00000021_0024_001",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2607148036116147,
-        0.35341524849710726,
-        0.2616249636262481
-      ],
-      "center": [
-        1.9231680925140744,
-        -0.16251760529436418,
-        0.5482298826626932
-      ],
-      "parent": "gate_00000021_0024"
-    },
-    {
-      "id": "gate_00000021_0024_f002",
-      "name": "Block_Frag_gate_00000021_0024_002",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.26618131638502296,
-        0.3290698108618284,
-        0.25916178207957996
-      ],
-      "center": [
-        1.8940754019509243,
-        0.1528269782785656,
-        0.28700728756037014
-      ],
-      "parent": "gate_00000021_0024"
-    },
-    {
-      "id": "gate_00000021_0024_f003",
-      "name": "Block_Frag_gate_00000021_0024_003",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2748418021448204,
-        0.33756763123425887,
-        0.26240220244172563
-      ],
-      "center": [
-        1.8949860552393698,
-        0.15077996545440506,
-        0.5042366292614038
-      ],
-      "parent": "gate_00000021_0024"
-    },
-    {
-      "id": "gate_00000021_0024_f004",
-      "name": "Block_Frag_gate_00000021_0024_004",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2722249269858625,
-        0.3522962852475503,
-        0.2433524927001462
-      ],
-      "center": [
-        2.1905901211609846,
-        -0.19471484142737816,
-        0.2637207858583883
-      ],
-      "parent": "gate_00000021_0024"
-    },
-    {
-      "id": "gate_00000021_0024_f005",
-      "name": "Block_Frag_gate_00000021_0024_005",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2558335292353195,
-        0.36034282297581915,
-        0.25649329233752705
-      ],
-      "center": [
-        2.1681204054071226,
-        -0.1730627346662461,
-        0.5413045510330763
-      ],
-      "parent": "gate_00000021_0024"
-    },
-    {
-      "id": "gate_00000021_0024_f006",
-      "name": "Block_Frag_gate_00000021_0024_006",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.29509865487246206,
-        0.3294421884721508,
-        0.2607004344784025
-      ],
-      "center": [
-        2.183004523466246,
-        0.17348832782909274,
-        0.2706852646274967
-      ],
-      "parent": "gate_00000021_0024"
-    },
-    {
-      "id": "gate_00000021_0024_f007",
-      "name": "Block_Frag_gate_00000021_0024_007",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.278398089752232,
-        0.36352628850390534,
-        0.23503069299175214
-      ],
-      "center": [
-        2.20295908838489,
-        0.18016741825310467,
-        0.5302746097104446
-      ],
-      "parent": "gate_00000021_0024"
-    },
-    {
-      "id": "gate_00000021_0024_f008",
-      "name": "Block_Frag_gate_00000021_0024_008",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2871989121313489,
-        0.36258479090275186,
-        0.2334454223622616
-      ],
-      "center": [
-        2.444316603910785,
-        -0.17978946185096462,
-        0.28415063730446005
-      ],
-      "parent": "gate_00000021_0024"
-    },
-    {
-      "id": "gate_00000021_0024_f009",
-      "name": "Block_Frag_gate_00000021_0024_009",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.285611365311174,
-        0.3267143188681821,
-        0.2477232968488799
-      ],
-      "center": [
-        2.467356398289554,
-        -0.16456169682771998,
-        0.5230331729423029
-      ],
-      "parent": "gate_00000021_0024"
-    },
-    {
-      "id": "gate_00000021_0024_f010",
-      "name": "Block_Frag_gate_00000021_0024_010",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2661033231919289,
-        0.36114729149811514,
-        0.22545817097353824
-      ],
-      "center": [
-        2.4823847792299047,
-        0.16839123993030483,
-        0.2786369653850068
-      ],
-      "parent": "gate_00000021_0024"
-    },
-    {
-      "id": "gate_00000021_0024_f011",
-      "name": "Block_Frag_gate_00000021_0024_011",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2684025168622565,
-        0.3510913509664133,
-        0.2526739173363138
-      ],
-      "center": [
-        2.433866113887685,
-        0.15938104327164296,
-        0.5194909270041408
-      ],
-      "parent": "gate_00000021_0024"
+      "id": "gate_00000021_0070",
+      "name": "Block_Damage_070"
     },
     {
       "role": "structural_wall",
@@ -1901,285 +1583,19 @@
       "center": [
         2.18,
         0.0,
-        0.95
+        0.77
       ],
       "size": [
-        0.85,
+        0.8,
         0.7,
-        0.5
+        0.4
       ],
-      "bevel": 0.035,
+      "bevel": 0.042,
       "strength": 1.0,
       "density": 2200.0,
       "anchored": false,
-      "id": "gate_00000021_0025",
-      "name": "Block_Damage_025",
-      "expanded": true,
-      "shell": true
-    },
-    {
-      "id": "gate_00000021_0025_f000",
-      "name": "Block_Frag_gate_00000021_0025_000",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.27978612260044605,
-        0.360431275375351,
-        0.24048441257016212
-      ],
-      "center": [
-        1.8672246073374354,
-        -0.19633269830719735,
-        0.8353964009887866
-      ],
-      "parent": "gate_00000021_0025"
-    },
-    {
-      "id": "gate_00000021_0025_f001",
-      "name": "Block_Frag_gate_00000021_0025_001",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2737180355348095,
-        0.3454779127055987,
-        0.24596931560070665
-      ],
-      "center": [
-        1.8714352674689834,
-        -0.186304058824054,
-        1.0870492669742124
-      ],
-      "parent": "gate_00000021_0025"
-    },
-    {
-      "id": "gate_00000021_0025_f002",
-      "name": "Block_Frag_gate_00000021_0025_002",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.26707917595173536,
-        0.33050728774981614,
-        0.23489449206171045
-      ],
-      "center": [
-        1.9267323318471896,
-        0.19856659795905582,
-        0.841766635379582
-      ],
-      "parent": "gate_00000021_0025"
-    },
-    {
-      "id": "gate_00000021_0025_f003",
-      "name": "Block_Frag_gate_00000021_0025_003",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2588435723008801,
-        0.337693080026151,
-        0.22683293412469127
-      ],
-      "center": [
-        1.9264286450017647,
-        0.2113717150696461,
-        1.081251574719049
-      ],
-      "parent": "gate_00000021_0025"
-    },
-    {
-      "id": "gate_00000021_0025_f004",
-      "name": "Block_Frag_gate_00000021_0025_004",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.27144875606954283,
-        0.3218499318044579,
-        0.254842854769317
-      ],
-      "center": [
-        2.2024093076989883,
-        -0.1632227170536223,
-        0.8234693047422499
-      ],
-      "parent": "gate_00000021_0025"
-    },
-    {
-      "id": "gate_00000021_0025_f005",
-      "name": "Block_Frag_gate_00000021_0025_005",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.274642171575666,
-        0.31511404799319803,
-        0.24060529740941786
-      ],
-      "center": [
-        2.1574718061208906,
-        -0.14157781636404582,
-        1.0628461327708798
-      ],
-      "parent": "gate_00000021_0025"
-    },
-    {
-      "id": "gate_00000021_0025_f006",
-      "name": "Block_Frag_gate_00000021_0025_006",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.27102232574184326,
-        0.3195168008345733,
-        0.24294368606121677
-      ],
-      "center": [
-        2.167009263545672,
-        0.19989865052402422,
-        0.832271482905523
-      ],
-      "parent": "gate_00000021_0025"
-    },
-    {
-      "id": "gate_00000021_0025_f007",
-      "name": "Block_Frag_gate_00000021_0025_007",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2636946562436057,
-        0.3344184395709374,
-        0.24010954373353316
-      ],
-      "center": [
-        2.158128509584798,
-        0.18424351875229375,
-        1.0932902224743946
-      ],
-      "parent": "gate_00000021_0025"
-    },
-    {
-      "id": "gate_00000021_0025_f008",
-      "name": "Block_Frag_gate_00000021_0025_008",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2912021529821921,
-        0.33801193751179565,
-        0.24279234247331238
-      ],
-      "center": [
-        2.4699513213429567,
-        -0.20503605900909636,
-        0.8179364487426314
-      ],
-      "parent": "gate_00000021_0025"
-    },
-    {
-      "id": "gate_00000021_0025_f009",
-      "name": "Block_Frag_gate_00000021_0025_009",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2603797927041868,
-        0.35577842597791404,
-        0.23911559892587933
-      ],
-      "center": [
-        2.441080486546061,
-        -0.14366344731602004,
-        1.0915301925552332
-      ],
-      "parent": "gate_00000021_0025"
-    },
-    {
-      "id": "gate_00000021_0025_f010",
-      "name": "Block_Frag_gate_00000021_0025_010",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2666194535397201,
-        0.3600421609703027,
-        0.2507769996755034
-      ],
-      "center": [
-        2.4524938676666244,
-        0.21191720795201058,
-        0.8315858467863849
-      ],
-      "parent": "gate_00000021_0025"
-    },
-    {
-      "id": "gate_00000021_0025_f011",
-      "name": "Block_Frag_gate_00000021_0025_011",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2965486863073159,
-        0.3501585865447933,
-        0.26209778402175715
-      ],
-      "center": [
-        2.46330694156628,
-        0.20458867541913361,
-        1.0551028164348528
-      ],
-      "parent": "gate_00000021_0025"
+      "id": "gate_00000021_0071",
+      "name": "Block_Damage_071"
     },
     {
       "role": "structural_wall",
@@ -2189,285 +1605,19 @@
       "center": [
         2.18,
         0.0,
-        1.5
+        1.19
       ],
       "size": [
-        0.85,
+        0.8,
         0.7,
-        0.5
+        0.4
       ],
-      "bevel": 0.035,
+      "bevel": 0.042,
       "strength": 1.0,
       "density": 2200.0,
       "anchored": false,
-      "id": "gate_00000021_0026",
-      "name": "Block_Damage_026",
-      "expanded": true,
-      "shell": true
-    },
-    {
-      "id": "gate_00000021_0026_f000",
-      "name": "Block_Frag_gate_00000021_0026_000",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.29454706868094405,
-        0.33518009173444047,
-        0.23003233059407635
-      ],
-      "center": [
-        1.9091915512937725,
-        -0.19393221835090801,
-        1.3720657569539383
-      ],
-      "parent": "gate_00000021_0026"
-    },
-    {
-      "id": "gate_00000021_0026_f001",
-      "name": "Block_Frag_gate_00000021_0026_001",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2753932599013089,
-        0.3290960502918133,
-        0.2536956766476796
-      ],
-      "center": [
-        1.8950026862482918,
-        -0.1453660726111167,
-        1.6185720091962617
-      ],
-      "parent": "gate_00000021_0026"
-    },
-    {
-      "id": "gate_00000021_0026_f002",
-      "name": "Block_Frag_gate_00000021_0026_002",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2686904170687592,
-        0.35308008845978833,
-        0.24908601612226688
-      ],
-      "center": [
-        1.9070928286865323,
-        0.15799207133041687,
-        1.4000298940458231
-      ],
-      "parent": "gate_00000021_0026"
-    },
-    {
-      "id": "gate_00000021_0026_f003",
-      "name": "Block_Frag_gate_00000021_0026_003",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2634071490719436,
-        0.35971080906565,
-        0.23051162848788642
-      ],
-      "center": [
-        1.898798227648122,
-        0.16427443024479418,
-        1.6402073199731597
-      ],
-      "parent": "gate_00000021_0026"
-    },
-    {
-      "id": "gate_00000021_0026_f004",
-      "name": "Block_Frag_gate_00000021_0026_004",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2583195411737567,
-        0.31535251105121204,
-        0.2600554440915346
-      ],
-      "center": [
-        2.201886420791203,
-        -0.14081973323496774,
-        1.3527998688187282
-      ],
-      "parent": "gate_00000021_0026"
-    },
-    {
-      "id": "gate_00000021_0026_f005",
-      "name": "Block_Frag_gate_00000021_0026_005",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2926544767949202,
-        0.33949527092432885,
-        0.25717460755000104
-      ],
-      "center": [
-        2.1692068040791015,
-        -0.17429843373609988,
-        1.638264658826613
-      ],
-      "parent": "gate_00000021_0026"
-    },
-    {
-      "id": "gate_00000021_0026_f006",
-      "name": "Block_Frag_gate_00000021_0026_006",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.26753475402700555,
-        0.3561611768781481,
-        0.2525940873016461
-      ],
-      "center": [
-        2.206459493449778,
-        0.2068334346778753,
-        1.3725419279936395
-      ],
-      "parent": "gate_00000021_0026"
-    },
-    {
-      "id": "gate_00000021_0026_f007",
-      "name": "Block_Frag_gate_00000021_0026_007",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.25512503605661996,
-        0.32967982761162656,
-        0.2483813674090242
-      ],
-      "center": [
-        2.1915279810410113,
-        0.1396465515488884,
-        1.6051597445438703
-      ],
-      "parent": "gate_00000021_0026"
-    },
-    {
-      "id": "gate_00000021_0026_f008",
-      "name": "Block_Frag_gate_00000021_0026_008",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2949385617977641,
-        0.35844460675483075,
-        0.2450465393268963
-      ],
-      "center": [
-        2.432537487890568,
-        -0.18274561636187284,
-        1.3781854927927029
-      ],
-      "parent": "gate_00000021_0026"
-    },
-    {
-      "id": "gate_00000021_0026_f009",
-      "name": "Block_Frag_gate_00000021_0026_009",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2695625207763906,
-        0.35391789967317894,
-        0.24101120841866364
-      ],
-      "center": [
-        2.466641862142579,
-        -0.14444889578374745,
-        1.646834556040252
-      ],
-      "parent": "gate_00000021_0026"
-    },
-    {
-      "id": "gate_00000021_0026_f010",
-      "name": "Block_Frag_gate_00000021_0026_010",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2588742558524232,
-        0.3229307247691356,
-        0.22849749434293717
-      ],
-      "center": [
-        2.4916541813266586,
-        0.20678626991739804,
-        1.3542352255254217
-      ],
-      "parent": "gate_00000021_0026"
-    },
-    {
-      "id": "gate_00000021_0026_f011",
-      "name": "Block_Frag_gate_00000021_0026_011",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2631382410164555,
-        0.35484039094573244,
-        0.22995240624892968
-      ],
-      "center": [
-        2.4425679675725185,
-        0.14551797618405107,
-        1.6110637415824776
-      ],
-      "parent": "gate_00000021_0026"
+      "id": "gate_00000021_0072",
+      "name": "Block_Damage_072"
     },
     {
       "role": "structural_wall",
@@ -2477,285 +1627,63 @@
       "center": [
         2.18,
         0.0,
-        2.05
+        1.61
       ],
       "size": [
-        0.85,
+        0.8,
         0.7,
-        0.5
+        0.4
       ],
-      "bevel": 0.035,
+      "bevel": 0.042,
       "strength": 1.0,
       "density": 2200.0,
       "anchored": false,
-      "id": "gate_00000021_0027",
-      "name": "Block_Damage_027",
-      "expanded": true,
-      "shell": true
+      "id": "gate_00000021_0073",
+      "name": "Block_Damage_073"
     },
     {
-      "id": "gate_00000021_0027_f000",
-      "name": "Block_Frag_gate_00000021_0027_000",
-      "role": "fragment",
+      "role": "structural_wall",
+      "structural": true,
       "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.28649943202386724,
-        0.3458304976490964,
-        0.23180725535212543
-      ],
+      "level": 3,
       "center": [
-        1.9072809565113715,
-        -0.20726033377290115,
-        1.9084560577006382
+        2.18,
+        0.0,
+        2.03
       ],
-      "parent": "gate_00000021_0027"
+      "size": [
+        0.8,
+        0.7,
+        0.4
+      ],
+      "bevel": 0.042,
+      "strength": 1.0,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "gate_00000021_0074",
+      "name": "Block_Damage_074"
     },
     {
-      "id": "gate_00000021_0027_f001",
-      "name": "Block_Frag_gate_00000021_0027_001",
-      "role": "fragment",
+      "role": "structural_wall",
+      "structural": true,
       "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2854609004703299,
-        0.3247784889560748,
-        0.24986623607117187
-      ],
+      "level": 3,
       "center": [
-        1.9231526505530512,
-        -0.19299696015474055,
-        2.15762557208001
+        2.18,
+        0.0,
+        2.45
       ],
-      "parent": "gate_00000021_0027"
-    },
-    {
-      "id": "gate_00000021_0027_f002",
-      "name": "Block_Frag_gate_00000021_0027_002",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
       "size": [
-        0.2674567445672133,
-        0.35184817901595505,
-        0.22961736395168614
+        0.8,
+        0.7,
+        0.4
       ],
-      "center": [
-        1.9239946007965816,
-        0.20749891741184073,
-        1.9216341081975332
-      ],
-      "parent": "gate_00000021_0027"
-    },
-    {
-      "id": "gate_00000021_0027_f003",
-      "name": "Block_Frag_gate_00000021_0027_003",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
+      "bevel": 0.042,
+      "strength": 1.0,
       "density": 2200.0,
-      "size": [
-        0.28189488787899114,
-        0.3644519070126649,
-        0.24865343908619408
-      ],
-      "center": [
-        1.8707508798580568,
-        0.13972428633636202,
-        2.1820710807745516
-      ],
-      "parent": "gate_00000021_0027"
-    },
-    {
-      "id": "gate_00000021_0027_f004",
-      "name": "Block_Frag_gate_00000021_0027_004",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
       "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2840350912371638,
-        0.36640730833425533,
-        0.24391359307161575
-      ],
-      "center": [
-        2.177463617428277,
-        -0.2090941719662401,
-        1.911203150682513
-      ],
-      "parent": "gate_00000021_0027"
-    },
-    {
-      "id": "gate_00000021_0027_f005",
-      "name": "Block_Frag_gate_00000021_0027_005",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.25579775594901066,
-        0.31565963516264156,
-        0.22813008346845293
-      ],
-      "center": [
-        2.204346828355758,
-        -0.19315601141538635,
-        2.168259422433365
-      ],
-      "parent": "gate_00000021_0027"
-    },
-    {
-      "id": "gate_00000021_0027_f006",
-      "name": "Block_Frag_gate_00000021_0027_006",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2884037673009679,
-        0.335638413922152,
-        0.260898016513201
-      ],
-      "center": [
-        2.1780152874695835,
-        0.1373910631302705,
-        1.941464247825303
-      ],
-      "parent": "gate_00000021_0027"
-    },
-    {
-      "id": "gate_00000021_0027_f007",
-      "name": "Block_Frag_gate_00000021_0027_007",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2564386755719811,
-        0.3230330282647049,
-        0.23339046123362253
-      ],
-      "center": [
-        2.2028884049191606,
-        0.1977177913359911,
-        2.1563303999644523
-      ],
-      "parent": "gate_00000021_0027"
-    },
-    {
-      "id": "gate_00000021_0027_f008",
-      "name": "Block_Frag_gate_00000021_0027_008",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2763359149299523,
-        0.34797581800159455,
-        0.2444291635372739
-      ],
-      "center": [
-        2.4339222685877657,
-        -0.1989816693140715,
-        1.9106550139910885
-      ],
-      "parent": "gate_00000021_0027"
-    },
-    {
-      "id": "gate_00000021_0027_f009",
-      "name": "Block_Frag_gate_00000021_0027_009",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.25670301708835913,
-        0.327552984010178,
-        0.2515138358024159
-      ],
-      "center": [
-        2.463974267989231,
-        -0.16081961735563183,
-        2.1980081181095947
-      ],
-      "parent": "gate_00000021_0027"
-    },
-    {
-      "id": "gate_00000021_0027_f010",
-      "name": "Block_Frag_gate_00000021_0027_010",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2582729231073884,
-        0.34619895973374704,
-        0.24577574707623723
-      ],
-      "center": [
-        2.462735080584859,
-        0.182633162267249,
-        1.9165666320907022
-      ],
-      "parent": "gate_00000021_0027"
-    },
-    {
-      "id": "gate_00000021_0027_f011",
-      "name": "Block_Frag_gate_00000021_0027_011",
-      "role": "fragment",
-      "material": "CitadelAshlar",
-      "structural": false,
-      "anchored": false,
-      "level": 4,
-      "strength": 0.55,
-      "density": 2200.0,
-      "size": [
-        0.2728833916151658,
-        0.3663922616024312,
-        0.2596081291539023
-      ],
-      "center": [
-        2.4896767983742576,
-        0.1483586024013383,
-        2.158199810132158
-      ],
-      "parent": "gate_00000021_0027"
+      "id": "gate_00000021_0075",
+      "name": "Block_Damage_075"
     }
   ],
   "bonds": [
@@ -2763,26 +1691,40 @@
       "a": "gate_00000021_0000",
       "b": "gate_00000021_0001",
       "kind": "contact",
-      "strength": 1.0925,
+      "strength": 1.235,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0000",
-      "b": "gate_00000021_0018",
+      "b": "gate_00000021_0002",
+      "kind": "contact",
+      "strength": 1.235,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0000",
+      "b": "gate_00000021_0003",
+      "kind": "contact",
+      "strength": 1.235,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0000",
+      "b": "gate_00000021_0004",
+      "kind": "contact",
+      "strength": 1.235,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0000",
+      "b": "gate_00000021_0062",
       "kind": "hinge",
       "strength": 0.35,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0000",
-      "b": "gate_00000021_0020",
-      "kind": "contact",
-      "strength": 0.95,
-      "area": 0.08
-    },
-    {
-      "a": "gate_00000021_0000",
-      "b": "gate_00000021_0021",
+      "b": "gate_00000021_0064",
       "kind": "contact",
       "strength": 0.95,
       "area": 0.08
@@ -2791,68 +1733,75 @@
       "a": "gate_00000021_0001",
       "b": "gate_00000021_0002",
       "kind": "contact",
-      "strength": 1.0925,
+      "strength": 1.235,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0001",
-      "b": "gate_00000021_0018",
-      "kind": "hinge",
-      "strength": 0.35,
-      "area": 0.08
-    },
-    {
-      "a": "gate_00000021_0001",
-      "b": "gate_00000021_0020",
+      "b": "gate_00000021_0003",
       "kind": "contact",
-      "strength": 0.95,
+      "strength": 1.235,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0001",
-      "b": "gate_00000021_0021",
+      "b": "gate_00000021_0004",
       "kind": "contact",
-      "strength": 0.95,
+      "strength": 1.235,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0001",
-      "b": "gate_00000021_0022",
+      "b": "gate_00000021_0005",
       "kind": "contact",
-      "strength": 0.95,
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0001",
+      "b": "gate_00000021_0006",
+      "kind": "contact",
+      "strength": 1.064,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0002",
       "b": "gate_00000021_0003",
       "kind": "contact",
-      "strength": 1.0925,
+      "strength": 1.235,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0002",
-      "b": "gate_00000021_0018",
-      "kind": "hinge",
-      "strength": 0.35,
+      "b": "gate_00000021_0004",
+      "kind": "contact",
+      "strength": 1.235,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0002",
-      "b": "gate_00000021_0021",
+      "b": "gate_00000021_0005",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0002",
+      "b": "gate_00000021_0006",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0002",
+      "b": "gate_00000021_0064",
       "kind": "contact",
       "strength": 0.95,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0002",
-      "b": "gate_00000021_0022",
-      "kind": "contact",
-      "strength": 0.95,
-      "area": 0.08
-    },
-    {
-      "a": "gate_00000021_0002",
-      "b": "gate_00000021_0023",
+      "b": "gate_00000021_0065",
       "kind": "contact",
       "strength": 0.95,
       "area": 0.08
@@ -2861,19 +1810,33 @@
       "a": "gate_00000021_0003",
       "b": "gate_00000021_0004",
       "kind": "contact",
-      "strength": 1.0925,
+      "strength": 1.235,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0003",
-      "b": "gate_00000021_0018",
-      "kind": "hinge",
-      "strength": 0.35,
+      "b": "gate_00000021_0005",
+      "kind": "contact",
+      "strength": 1.064,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0003",
-      "b": "gate_00000021_0023",
+      "b": "gate_00000021_0006",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0003",
+      "b": "gate_00000021_0064",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0003",
+      "b": "gate_00000021_0065",
       "kind": "contact",
       "strength": 0.95,
       "area": 0.08
@@ -2882,47 +1845,96 @@
       "a": "gate_00000021_0004",
       "b": "gate_00000021_0005",
       "kind": "contact",
-      "strength": 1.0925,
+      "strength": 1.064,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0004",
-      "b": "gate_00000021_0018",
-      "kind": "hinge",
-      "strength": 0.35,
+      "b": "gate_00000021_0006",
+      "kind": "contact",
+      "strength": 1.064,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0005",
-      "b": "gate_00000021_0012",
+      "b": "gate_00000021_0006",
       "kind": "contact",
-      "strength": 0.9975,
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0005",
+      "b": "gate_00000021_0007",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0005",
+      "b": "gate_00000021_0008",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0005",
+      "b": "gate_00000021_0009",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0005",
+      "b": "gate_00000021_0010",
+      "kind": "contact",
+      "strength": 1.064,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0006",
       "b": "gate_00000021_0007",
       "kind": "contact",
-      "strength": 1.0925,
+      "strength": 1.064,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0006",
-      "b": "gate_00000021_0019",
-      "kind": "hinge",
-      "strength": 0.35,
+      "b": "gate_00000021_0008",
+      "kind": "contact",
+      "strength": 1.064,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0006",
-      "b": "gate_00000021_0024",
+      "b": "gate_00000021_0009",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0006",
+      "b": "gate_00000021_0010",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0006",
+      "b": "gate_00000021_0064",
       "kind": "contact",
       "strength": 0.95,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0006",
-      "b": "gate_00000021_0025",
+      "b": "gate_00000021_0065",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0006",
+      "b": "gate_00000021_0066",
       "kind": "contact",
       "strength": 0.95,
       "area": 0.08
@@ -2931,68 +1943,82 @@
       "a": "gate_00000021_0007",
       "b": "gate_00000021_0008",
       "kind": "contact",
-      "strength": 1.0925,
+      "strength": 1.064,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0007",
-      "b": "gate_00000021_0019",
-      "kind": "hinge",
-      "strength": 0.35,
-      "area": 0.08
-    },
-    {
-      "a": "gate_00000021_0007",
-      "b": "gate_00000021_0024",
+      "b": "gate_00000021_0009",
       "kind": "contact",
-      "strength": 0.95,
+      "strength": 1.064,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0007",
-      "b": "gate_00000021_0025",
+      "b": "gate_00000021_0010",
       "kind": "contact",
-      "strength": 0.95,
+      "strength": 1.064,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0007",
-      "b": "gate_00000021_0026",
+      "b": "gate_00000021_0011",
       "kind": "contact",
-      "strength": 0.95,
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0007",
+      "b": "gate_00000021_0012",
+      "kind": "contact",
+      "strength": 1.064,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0008",
       "b": "gate_00000021_0009",
       "kind": "contact",
-      "strength": 1.0925,
+      "strength": 1.064,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0008",
-      "b": "gate_00000021_0019",
-      "kind": "hinge",
-      "strength": 0.35,
+      "b": "gate_00000021_0010",
+      "kind": "contact",
+      "strength": 1.064,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0008",
-      "b": "gate_00000021_0025",
+      "b": "gate_00000021_0011",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0008",
+      "b": "gate_00000021_0012",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0008",
+      "b": "gate_00000021_0065",
       "kind": "contact",
       "strength": 0.95,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0008",
-      "b": "gate_00000021_0026",
+      "b": "gate_00000021_0066",
       "kind": "contact",
       "strength": 0.95,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0008",
-      "b": "gate_00000021_0027",
+      "b": "gate_00000021_0067",
       "kind": "contact",
       "strength": 0.95,
       "area": 0.08
@@ -3001,19 +2027,40 @@
       "a": "gate_00000021_0009",
       "b": "gate_00000021_0010",
       "kind": "contact",
-      "strength": 1.0925,
+      "strength": 1.064,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0009",
-      "b": "gate_00000021_0019",
-      "kind": "hinge",
-      "strength": 0.35,
+      "b": "gate_00000021_0011",
+      "kind": "contact",
+      "strength": 1.064,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0009",
-      "b": "gate_00000021_0027",
+      "b": "gate_00000021_0012",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0009",
+      "b": "gate_00000021_0065",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0009",
+      "b": "gate_00000021_0066",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0009",
+      "b": "gate_00000021_0067",
       "kind": "contact",
       "strength": 0.95,
       "area": 0.08
@@ -3022,117 +2069,432 @@
       "a": "gate_00000021_0010",
       "b": "gate_00000021_0011",
       "kind": "contact",
-      "strength": 1.0925,
+      "strength": 1.064,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0010",
-      "b": "gate_00000021_0019",
-      "kind": "hinge",
-      "strength": 0.35,
+      "b": "gate_00000021_0012",
+      "kind": "contact",
+      "strength": 1.064,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0011",
       "b": "gate_00000021_0012",
       "kind": "contact",
-      "strength": 0.9975,
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0011",
+      "b": "gate_00000021_0013",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0011",
+      "b": "gate_00000021_0014",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0011",
+      "b": "gate_00000021_0015",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0011",
+      "b": "gate_00000021_0016",
+      "kind": "contact",
+      "strength": 1.064,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0012",
       "b": "gate_00000021_0013",
       "kind": "contact",
-      "strength": 0.76,
+      "strength": 1.064,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0012",
       "b": "gate_00000021_0014",
       "kind": "contact",
-      "strength": 0.76,
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0012",
+      "b": "gate_00000021_0015",
+      "kind": "contact",
+      "strength": 1.064,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0012",
       "b": "gate_00000021_0016",
       "kind": "contact",
-      "strength": 0.76,
+      "strength": 1.064,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0012",
-      "b": "gate_00000021_0017",
+      "b": "gate_00000021_0067",
       "kind": "contact",
-      "strength": 0.76,
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0012",
+      "b": "gate_00000021_0068",
+      "kind": "contact",
+      "strength": 0.95,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0013",
       "b": "gate_00000021_0014",
       "kind": "contact",
-      "strength": 0.76,
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0013",
+      "b": "gate_00000021_0015",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0013",
+      "b": "gate_00000021_0016",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0013",
+      "b": "gate_00000021_0017",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0013",
+      "b": "gate_00000021_0018",
+      "kind": "contact",
+      "strength": 1.064,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0014",
       "b": "gate_00000021_0015",
       "kind": "contact",
-      "strength": 0.76,
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0014",
+      "b": "gate_00000021_0016",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0014",
+      "b": "gate_00000021_0017",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0014",
+      "b": "gate_00000021_0018",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0014",
+      "b": "gate_00000021_0068",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0014",
+      "b": "gate_00000021_0069",
+      "kind": "contact",
+      "strength": 0.95,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0015",
       "b": "gate_00000021_0016",
       "kind": "contact",
-      "strength": 0.76,
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0015",
+      "b": "gate_00000021_0017",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0015",
+      "b": "gate_00000021_0018",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0015",
+      "b": "gate_00000021_0068",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0015",
+      "b": "gate_00000021_0069",
+      "kind": "contact",
+      "strength": 0.95,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0016",
       "b": "gate_00000021_0017",
       "kind": "contact",
-      "strength": 0.76,
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0016",
+      "b": "gate_00000021_0018",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0017",
+      "b": "gate_00000021_0018",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0017",
+      "b": "gate_00000021_0019",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0017",
+      "b": "gate_00000021_0020",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0017",
+      "b": "gate_00000021_0021",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0017",
+      "b": "gate_00000021_0022",
+      "kind": "contact",
+      "strength": 1.064,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0018",
       "b": "gate_00000021_0019",
-      "kind": "hinge",
-      "strength": 0.35,
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0018",
+      "b": "gate_00000021_0020",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0018",
+      "b": "gate_00000021_0021",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0018",
+      "b": "gate_00000021_0022",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0018",
+      "b": "gate_00000021_0069",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0019",
+      "b": "gate_00000021_0020",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0019",
+      "b": "gate_00000021_0021",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0019",
+      "b": "gate_00000021_0022",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0019",
+      "b": "gate_00000021_0023",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0019",
+      "b": "gate_00000021_0024",
+      "kind": "contact",
+      "strength": 1.064,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0020",
       "b": "gate_00000021_0021",
       "kind": "contact",
-      "strength": 0.95,
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0020",
+      "b": "gate_00000021_0022",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0020",
+      "b": "gate_00000021_0023",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0020",
+      "b": "gate_00000021_0024",
+      "kind": "contact",
+      "strength": 1.064,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0021",
       "b": "gate_00000021_0022",
       "kind": "contact",
-      "strength": 0.95,
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0021",
+      "b": "gate_00000021_0023",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0021",
+      "b": "gate_00000021_0024",
+      "kind": "contact",
+      "strength": 1.064,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0022",
       "b": "gate_00000021_0023",
       "kind": "contact",
-      "strength": 0.95,
+      "strength": 1.064,
       "area": 0.08
     },
     {
-      "a": "gate_00000021_0024",
-      "b": "gate_00000021_0025",
+      "a": "gate_00000021_0022",
+      "b": "gate_00000021_0024",
       "kind": "contact",
-      "strength": 0.95,
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0023",
+      "b": "gate_00000021_0024",
+      "kind": "contact",
+      "strength": 1.064,
       "area": 0.08
     },
     {
       "a": "gate_00000021_0025",
       "b": "gate_00000021_0026",
+      "kind": "contact",
+      "strength": 1.235,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0025",
+      "b": "gate_00000021_0027",
+      "kind": "contact",
+      "strength": 1.235,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0025",
+      "b": "gate_00000021_0028",
+      "kind": "contact",
+      "strength": 1.235,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0025",
+      "b": "gate_00000021_0029",
+      "kind": "contact",
+      "strength": 1.235,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0025",
+      "b": "gate_00000021_0063",
+      "kind": "hinge",
+      "strength": 0.35,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0025",
+      "b": "gate_00000021_0070",
       "kind": "contact",
       "strength": 0.95,
       "area": 0.08
@@ -3141,687 +2503,975 @@
       "a": "gate_00000021_0026",
       "b": "gate_00000021_0027",
       "kind": "contact",
+      "strength": 1.235,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0026",
+      "b": "gate_00000021_0028",
+      "kind": "contact",
+      "strength": 1.235,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0026",
+      "b": "gate_00000021_0029",
+      "kind": "contact",
+      "strength": 1.235,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0026",
+      "b": "gate_00000021_0030",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0026",
+      "b": "gate_00000021_0031",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0026",
+      "b": "gate_00000021_0070",
+      "kind": "contact",
       "strength": 0.95,
       "area": 0.08
     },
     {
-      "a": "gate_00000021_0020",
-      "b": "gate_00000021_0020_f000",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0020",
-      "b": "gate_00000021_0020_f001",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0020",
-      "b": "gate_00000021_0020_f002",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0020",
-      "b": "gate_00000021_0020_f003",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0020",
-      "b": "gate_00000021_0020_f004",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0020",
-      "b": "gate_00000021_0020_f005",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0020",
-      "b": "gate_00000021_0020_f006",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0020",
-      "b": "gate_00000021_0020_f007",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0020",
-      "b": "gate_00000021_0020_f008",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0020",
-      "b": "gate_00000021_0020_f009",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0020",
-      "b": "gate_00000021_0020_f010",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0020",
-      "b": "gate_00000021_0020_f011",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0021",
-      "b": "gate_00000021_0021_f000",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0021",
-      "b": "gate_00000021_0021_f001",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0021",
-      "b": "gate_00000021_0021_f002",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0021",
-      "b": "gate_00000021_0021_f003",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0021",
-      "b": "gate_00000021_0021_f004",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0021",
-      "b": "gate_00000021_0021_f005",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0021",
-      "b": "gate_00000021_0021_f006",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0021",
-      "b": "gate_00000021_0021_f007",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0021",
-      "b": "gate_00000021_0021_f008",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0021",
-      "b": "gate_00000021_0021_f009",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0021",
-      "b": "gate_00000021_0021_f010",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0021",
-      "b": "gate_00000021_0021_f011",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0022",
-      "b": "gate_00000021_0022_f000",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0022",
-      "b": "gate_00000021_0022_f001",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0022",
-      "b": "gate_00000021_0022_f002",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0022",
-      "b": "gate_00000021_0022_f003",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0022",
-      "b": "gate_00000021_0022_f004",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0022",
-      "b": "gate_00000021_0022_f005",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0022",
-      "b": "gate_00000021_0022_f006",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0022",
-      "b": "gate_00000021_0022_f007",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0022",
-      "b": "gate_00000021_0022_f008",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0022",
-      "b": "gate_00000021_0022_f009",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0022",
-      "b": "gate_00000021_0022_f010",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0022",
-      "b": "gate_00000021_0022_f011",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0023",
-      "b": "gate_00000021_0023_f000",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0023",
-      "b": "gate_00000021_0023_f001",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0023",
-      "b": "gate_00000021_0023_f002",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0023",
-      "b": "gate_00000021_0023_f003",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0023",
-      "b": "gate_00000021_0023_f004",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0023",
-      "b": "gate_00000021_0023_f005",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0023",
-      "b": "gate_00000021_0023_f006",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0023",
-      "b": "gate_00000021_0023_f007",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0023",
-      "b": "gate_00000021_0023_f008",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0023",
-      "b": "gate_00000021_0023_f009",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0023",
-      "b": "gate_00000021_0023_f010",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0023",
-      "b": "gate_00000021_0023_f011",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0024",
-      "b": "gate_00000021_0024_f000",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0024",
-      "b": "gate_00000021_0024_f001",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0024",
-      "b": "gate_00000021_0024_f002",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0024",
-      "b": "gate_00000021_0024_f003",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0024",
-      "b": "gate_00000021_0024_f004",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0024",
-      "b": "gate_00000021_0024_f005",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0024",
-      "b": "gate_00000021_0024_f006",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0024",
-      "b": "gate_00000021_0024_f007",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0024",
-      "b": "gate_00000021_0024_f008",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0024",
-      "b": "gate_00000021_0024_f009",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0024",
-      "b": "gate_00000021_0024_f010",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0024",
-      "b": "gate_00000021_0024_f011",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0025",
-      "b": "gate_00000021_0025_f000",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0025",
-      "b": "gate_00000021_0025_f001",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0025",
-      "b": "gate_00000021_0025_f002",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0025",
-      "b": "gate_00000021_0025_f003",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0025",
-      "b": "gate_00000021_0025_f004",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0025",
-      "b": "gate_00000021_0025_f005",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0025",
-      "b": "gate_00000021_0025_f006",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0025",
-      "b": "gate_00000021_0025_f007",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0025",
-      "b": "gate_00000021_0025_f008",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0025",
-      "b": "gate_00000021_0025_f009",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0025",
-      "b": "gate_00000021_0025_f010",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0025",
-      "b": "gate_00000021_0025_f011",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
       "a": "gate_00000021_0026",
-      "b": "gate_00000021_0026_f000",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0026",
-      "b": "gate_00000021_0026_f001",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0026",
-      "b": "gate_00000021_0026_f002",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0026",
-      "b": "gate_00000021_0026_f003",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0026",
-      "b": "gate_00000021_0026_f004",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0026",
-      "b": "gate_00000021_0026_f005",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0026",
-      "b": "gate_00000021_0026_f006",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0026",
-      "b": "gate_00000021_0026_f007",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0026",
-      "b": "gate_00000021_0026_f008",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0026",
-      "b": "gate_00000021_0026_f009",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0026",
-      "b": "gate_00000021_0026_f010",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
-    },
-    {
-      "a": "gate_00000021_0026",
-      "b": "gate_00000021_0026_f011",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
+      "b": "gate_00000021_0071",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
     },
     {
       "a": "gate_00000021_0027",
-      "b": "gate_00000021_0027_f000",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
+      "b": "gate_00000021_0028",
+      "kind": "contact",
+      "strength": 1.235,
+      "area": 0.08
     },
     {
       "a": "gate_00000021_0027",
-      "b": "gate_00000021_0027_f001",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
+      "b": "gate_00000021_0029",
+      "kind": "contact",
+      "strength": 1.235,
+      "area": 0.08
     },
     {
       "a": "gate_00000021_0027",
-      "b": "gate_00000021_0027_f002",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
+      "b": "gate_00000021_0030",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
     },
     {
       "a": "gate_00000021_0027",
-      "b": "gate_00000021_0027_f003",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
+      "b": "gate_00000021_0031",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
     },
     {
-      "a": "gate_00000021_0027",
-      "b": "gate_00000021_0027_f004",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
+      "a": "gate_00000021_0028",
+      "b": "gate_00000021_0029",
+      "kind": "contact",
+      "strength": 1.235,
+      "area": 0.08
     },
     {
-      "a": "gate_00000021_0027",
-      "b": "gate_00000021_0027_f005",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
+      "a": "gate_00000021_0028",
+      "b": "gate_00000021_0030",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
     },
     {
-      "a": "gate_00000021_0027",
-      "b": "gate_00000021_0027_f006",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
+      "a": "gate_00000021_0028",
+      "b": "gate_00000021_0031",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
     },
     {
-      "a": "gate_00000021_0027",
-      "b": "gate_00000021_0027_f007",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
+      "a": "gate_00000021_0029",
+      "b": "gate_00000021_0030",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
     },
     {
-      "a": "gate_00000021_0027",
-      "b": "gate_00000021_0027_f008",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
+      "a": "gate_00000021_0029",
+      "b": "gate_00000021_0031",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
     },
     {
-      "a": "gate_00000021_0027",
-      "b": "gate_00000021_0027_f009",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
+      "a": "gate_00000021_0029",
+      "b": "gate_00000021_0070",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
     },
     {
-      "a": "gate_00000021_0027",
-      "b": "gate_00000021_0027_f010",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
+      "a": "gate_00000021_0029",
+      "b": "gate_00000021_0071",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
     },
     {
-      "a": "gate_00000021_0027",
-      "b": "gate_00000021_0027_f011",
-      "kind": "hierarchy",
-      "strength": 0.55,
-      "area": 0.05
+      "a": "gate_00000021_0030",
+      "b": "gate_00000021_0031",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0030",
+      "b": "gate_00000021_0032",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0030",
+      "b": "gate_00000021_0033",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0030",
+      "b": "gate_00000021_0034",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0030",
+      "b": "gate_00000021_0035",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0030",
+      "b": "gate_00000021_0070",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0030",
+      "b": "gate_00000021_0071",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0030",
+      "b": "gate_00000021_0072",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0031",
+      "b": "gate_00000021_0032",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0031",
+      "b": "gate_00000021_0033",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0031",
+      "b": "gate_00000021_0034",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0031",
+      "b": "gate_00000021_0035",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0032",
+      "b": "gate_00000021_0033",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0032",
+      "b": "gate_00000021_0034",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0032",
+      "b": "gate_00000021_0035",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0032",
+      "b": "gate_00000021_0036",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0032",
+      "b": "gate_00000021_0037",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0032",
+      "b": "gate_00000021_0071",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0032",
+      "b": "gate_00000021_0072",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0032",
+      "b": "gate_00000021_0073",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0033",
+      "b": "gate_00000021_0034",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0033",
+      "b": "gate_00000021_0035",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0033",
+      "b": "gate_00000021_0036",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0033",
+      "b": "gate_00000021_0037",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0034",
+      "b": "gate_00000021_0035",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0034",
+      "b": "gate_00000021_0036",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0034",
+      "b": "gate_00000021_0037",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0035",
+      "b": "gate_00000021_0036",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0035",
+      "b": "gate_00000021_0037",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0035",
+      "b": "gate_00000021_0071",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0035",
+      "b": "gate_00000021_0072",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0035",
+      "b": "gate_00000021_0073",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0036",
+      "b": "gate_00000021_0037",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0036",
+      "b": "gate_00000021_0038",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0036",
+      "b": "gate_00000021_0039",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0036",
+      "b": "gate_00000021_0040",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0036",
+      "b": "gate_00000021_0041",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0036",
+      "b": "gate_00000021_0073",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0036",
+      "b": "gate_00000021_0074",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0037",
+      "b": "gate_00000021_0038",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0037",
+      "b": "gate_00000021_0039",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0037",
+      "b": "gate_00000021_0040",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0037",
+      "b": "gate_00000021_0041",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0038",
+      "b": "gate_00000021_0039",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0038",
+      "b": "gate_00000021_0040",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0038",
+      "b": "gate_00000021_0041",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0038",
+      "b": "gate_00000021_0042",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0038",
+      "b": "gate_00000021_0043",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0038",
+      "b": "gate_00000021_0074",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0038",
+      "b": "gate_00000021_0075",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0039",
+      "b": "gate_00000021_0040",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0039",
+      "b": "gate_00000021_0041",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0039",
+      "b": "gate_00000021_0042",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0039",
+      "b": "gate_00000021_0043",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0040",
+      "b": "gate_00000021_0041",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0040",
+      "b": "gate_00000021_0042",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0040",
+      "b": "gate_00000021_0043",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0041",
+      "b": "gate_00000021_0042",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0041",
+      "b": "gate_00000021_0043",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0041",
+      "b": "gate_00000021_0074",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0041",
+      "b": "gate_00000021_0075",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0042",
+      "b": "gate_00000021_0043",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0042",
+      "b": "gate_00000021_0044",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0042",
+      "b": "gate_00000021_0045",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0042",
+      "b": "gate_00000021_0046",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0042",
+      "b": "gate_00000021_0047",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0042",
+      "b": "gate_00000021_0075",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0043",
+      "b": "gate_00000021_0044",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0043",
+      "b": "gate_00000021_0045",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0043",
+      "b": "gate_00000021_0046",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0043",
+      "b": "gate_00000021_0047",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0044",
+      "b": "gate_00000021_0045",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0044",
+      "b": "gate_00000021_0046",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0044",
+      "b": "gate_00000021_0047",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0044",
+      "b": "gate_00000021_0048",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0044",
+      "b": "gate_00000021_0049",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0045",
+      "b": "gate_00000021_0046",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0045",
+      "b": "gate_00000021_0047",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0045",
+      "b": "gate_00000021_0048",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0045",
+      "b": "gate_00000021_0049",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0046",
+      "b": "gate_00000021_0047",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0046",
+      "b": "gate_00000021_0048",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0046",
+      "b": "gate_00000021_0049",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0047",
+      "b": "gate_00000021_0048",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0047",
+      "b": "gate_00000021_0049",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0048",
+      "b": "gate_00000021_0049",
+      "kind": "contact",
+      "strength": 1.064,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0050",
+      "b": "gate_00000021_0051",
+      "kind": "contact",
+      "strength": 0.9975,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0050",
+      "b": "gate_00000021_0055",
+      "kind": "contact",
+      "strength": 0.76,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0050",
+      "b": "gate_00000021_0056",
+      "kind": "contact",
+      "strength": 0.76,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0051",
+      "b": "gate_00000021_0052",
+      "kind": "contact",
+      "strength": 0.9975,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0051",
+      "b": "gate_00000021_0055",
+      "kind": "contact",
+      "strength": 0.76,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0051",
+      "b": "gate_00000021_0056",
+      "kind": "contact",
+      "strength": 0.76,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0051",
+      "b": "gate_00000021_0057",
+      "kind": "contact",
+      "strength": 0.76,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0052",
+      "b": "gate_00000021_0053",
+      "kind": "contact",
+      "strength": 0.9975,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0052",
+      "b": "gate_00000021_0057",
+      "kind": "contact",
+      "strength": 0.76,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0052",
+      "b": "gate_00000021_0059",
+      "kind": "contact",
+      "strength": 0.76,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0053",
+      "b": "gate_00000021_0054",
+      "kind": "contact",
+      "strength": 0.9975,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0053",
+      "b": "gate_00000021_0059",
+      "kind": "contact",
+      "strength": 0.76,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0053",
+      "b": "gate_00000021_0060",
+      "kind": "contact",
+      "strength": 0.76,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0053",
+      "b": "gate_00000021_0061",
+      "kind": "contact",
+      "strength": 0.76,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0054",
+      "b": "gate_00000021_0060",
+      "kind": "contact",
+      "strength": 0.76,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0054",
+      "b": "gate_00000021_0061",
+      "kind": "contact",
+      "strength": 0.76,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0055",
+      "b": "gate_00000021_0056",
+      "kind": "contact",
+      "strength": 0.76,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0056",
+      "b": "gate_00000021_0057",
+      "kind": "contact",
+      "strength": 0.76,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0057",
+      "b": "gate_00000021_0058",
+      "kind": "contact",
+      "strength": 0.76,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0058",
+      "b": "gate_00000021_0059",
+      "kind": "contact",
+      "strength": 0.76,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0059",
+      "b": "gate_00000021_0060",
+      "kind": "contact",
+      "strength": 0.76,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0060",
+      "b": "gate_00000021_0061",
+      "kind": "contact",
+      "strength": 0.76,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0062",
+      "b": "gate_00000021_0063",
+      "kind": "hinge",
+      "strength": 0.35,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0064",
+      "b": "gate_00000021_0065",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0065",
+      "b": "gate_00000021_0066",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0066",
+      "b": "gate_00000021_0067",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0067",
+      "b": "gate_00000021_0068",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0068",
+      "b": "gate_00000021_0069",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0070",
+      "b": "gate_00000021_0071",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0071",
+      "b": "gate_00000021_0072",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0072",
+      "b": "gate_00000021_0073",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0073",
+      "b": "gate_00000021_0074",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
+    },
+    {
+      "a": "gate_00000021_0074",
+      "b": "gate_00000021_0075",
+      "kind": "contact",
+      "strength": 0.95,
+      "area": 0.08
     }
   ],
   "anchors": [
     "gate_00000021_0000",
-    "gate_00000021_0006",
-    "gate_00000021_0020",
-    "gate_00000021_0024"
+    "gate_00000021_0001",
+    "gate_00000021_0002",
+    "gate_00000021_0003",
+    "gate_00000021_0004",
+    "gate_00000021_0025",
+    "gate_00000021_0026",
+    "gate_00000021_0027",
+    "gate_00000021_0028",
+    "gate_00000021_0029",
+    "gate_00000021_0064",
+    "gate_00000021_0070"
   ],
   "materials": [
     "CitadelAshlar",
@@ -3829,23 +3479,5 @@
     "CitadelTrim",
     "Timber",
     "BrokenInterior"
-  ],
-  "hierarchy_bake": {
-    "schema": "destruction.hierarchy.v1",
-    "expanded_parents": [
-      "gate_00000021_0020",
-      "gate_00000021_0021",
-      "gate_00000021_0022",
-      "gate_00000021_0023",
-      "gate_00000021_0024",
-      "gate_00000021_0025",
-      "gate_00000021_0026",
-      "gate_00000021_0027"
-    ],
-    "roles": [
-      "infill_wall",
-      "structural_wall"
-    ],
-    "seed": 0
-  }
+  ]
 }

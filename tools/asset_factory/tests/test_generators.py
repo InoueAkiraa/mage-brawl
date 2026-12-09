@@ -30,8 +30,9 @@ def test_wood_and_pillar():
     p = plan_pillar(seed=11)
     assert w["generator"] == "wood_wall"
     assert p["generator"] == "pillar"
-    assert len(p["chunks"]) == 7
-    assert len(p["bonds"]) == 6
+    assert len(p["chunks"]) >= 28  # wedge ashlar drums (v2)
+    assert len(p["bonds"]) >= len(p["chunks"]) - 1
+    assert any(c.get("anchored") for c in p["chunks"])
 
 
 def test_wizard_tower_interior():
