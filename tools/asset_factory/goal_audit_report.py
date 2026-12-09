@@ -78,6 +78,8 @@ def gather() -> dict:
         run(["python3", "tools/asset_factory/tests/test_blender_phys_collapse.py"]),
         run(["python3", "tools/asset_factory/nl_demo_acceptance.py"]),
         run(["python3", "tools/asset_factory/benchmark_generation.py"]),
+        # PlayMode A–M + T surface present (does not run PhysX; licensed Editor still required).
+        run(["python3", "tools/unity_pipeline/check_physx_playmode_coverage.py"]),
         # Headless Suite T proxy (proxy:true) — not PhysX; keeps A–M evidence current without license.
         run(["python3", "tools/asset_factory/write_lab_suite_t_proxy.py"]),
         run(["python3", "tools/unity_pipeline/destruction_headless_gate.py"]),

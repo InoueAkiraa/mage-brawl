@@ -5,7 +5,9 @@ Before changing destructible buildings, ashlar kits, Lab suite A–M, or structu
 - `.agents/skills/destructible-asset-factory/SKILL.md`
 - `docs/DESTRUCTIBLE_ASSET_FACTORY.md`
 - `docs/unity/DESTRUCTION_ACCEPTANCE.md`
-- Headless gates: `python3 tools/asset_factory/goal_audit_report.py` and `python3 tools/unity_pipeline/destruction_physx_gate.py` (PhysX needs `UNITY_EMAIL`+`UNITY_PASSWORD` activate, or `UNITY_LICENSE` entitlement XML; `.ulf` is legacy).
+- Headless gates: `python3 tools/asset_factory/goal_audit_report.py` (incl. PlayMode A–M surface check) and `python3 tools/unity_pipeline/destruction_physx_gate.py`.
+- PhysX: Hub Personal entitlement XML (MS Store Hub under `UnityHub_*\...\licenses\`; `.ulf` legacy). Prefer local `run_physx_gate_local.ps1` when Hub is already logged in; cloud activate via `UNITY_EMAIL`+`UNITY_PASSWORD`.
+- Factory Resources PreferFactory stems: **29** (`factory_kit_layout_runtime` **0**; authored ashlar ≥0.50).
 
 ## Baseline, tooling and capability
 Blender 4.3.2 Python API/background mode, Python 3.12, Pillow, Git LFS, Node 24, existing Unity CLI and the installed free .NET 10 SDK are real. The cloud has 5 CPU cores, 17 GiB RAM, 32 GiB filesystem, no GPU or VRAM, no active display initially, unrestricted outbound access. Unity 6.3 LTS 6000.3.30f1 is pinned from the official [release API](https://services.api.unity.com/unity/editor/release/v1/releases?limit=1&version=6000.3.30f1), revision 2fdaaa454674. Unity 6.3 is supported until Dec 2027 ([support](https://unity.com/releases/unity-6/support)); URP 17.3 is the matching core version. No paid services or credentials committed. A Unity Personal license is available only to eligible users/entities; verify the current [eligibility and terms](https://unity.com/products/unity-personal) and activate through Unity Hub. Do not copy a license or assume commercial eligibility. This machine is Debian 13, while Unity's officially supported Linux hosts are the versions in its system requirements; compatibility must be verified. No GPU results extrapolated from CPU.

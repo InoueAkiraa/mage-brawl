@@ -1,6 +1,6 @@
 # Destruction Goal Audit (Headless Evidence)
 
-- Generated at (UTC): `2026-12-09T04:07:53.672884+00:00`
+- Generated at (UTC): `2026-12-09T04:10:16.365311+00:00`
 - Overall headless OK: **True**
 
 ## Tests
@@ -29,6 +29,7 @@
 - `✅` `python3 tools/asset_factory/tests/test_blender_phys_collapse.py` (exit=0)
 - `✅` `python3 tools/asset_factory/nl_demo_acceptance.py` (exit=0)
 - `✅` `python3 tools/asset_factory/benchmark_generation.py` (exit=0)
+- `✅` `python3 tools/unity_pipeline/check_physx_playmode_coverage.py` (exit=0)
 - `✅` `python3 tools/asset_factory/write_lab_suite_t_proxy.py` (exit=0)
 - `✅` `python3 tools/unity_pipeline/destruction_headless_gate.py` (exit=0)
 - `✅` `python3 tools/unity_pipeline/tests/test_physx_gate_suite.py` (exit=0)
