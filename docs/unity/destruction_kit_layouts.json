@@ -51,13 +51,13 @@
     },
     {
       "kind": "parapet",
-      "chunks": 27,
-      "bonds": 64,
+      "chunks": 43,
+      "bonds": 117,
       "block_counts": {
-        "RuinBase": 1,
-        "DamageLower": 13,
-        "DamageMiddle": 6,
-        "DamageTop": 7
+        "RuinBase": 9,
+        "DamageLower": 9,
+        "DamageMiddle": 17,
+        "DamageTop": 8
       },
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/parapet.json"
     },
@@ -82,8 +82,8 @@
     },
     {
       "kind": "bridge",
-      "chunks": 15,
-      "bonds": 16,
+      "chunks": 48,
+      "bonds": 220,
       "block_counts": {},
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/bridge.json"
     },
@@ -242,13 +242,13 @@
     },
     {
       "kind": "crystal",
-      "chunks": 22,
-      "bonds": 102,
+      "chunks": 32,
+      "bonds": 195,
       "block_counts": {
         "RuinBase": 1,
-        "DamageLower": 8,
-        "DamageMiddle": 4,
-        "DamageTop": 9
+        "DamageLower": 10,
+        "DamageMiddle": 10,
+        "DamageTop": 11
       },
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/crystal.json"
     },

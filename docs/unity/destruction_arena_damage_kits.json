@@ -119,14 +119,14 @@
       "DamageMiddle",
       "DamageTop"
     ],
-    "blocks": 27,
+    "blocks": 43,
     "block_counts": {
-      "RuinBase": 1,
-      "DamageLower": 13,
-      "DamageMiddle": 6,
-      "DamageTop": 7
+      "RuinBase": 9,
+      "DamageLower": 9,
+      "DamageMiddle": 17,
+      "DamageTop": 8
     },
-    "triangles": 1620,
+    "triangles": 2580,
     "degenerate_triangles": 0,
     "uv": true,
     "normals_finite": true,
@@ -315,14 +315,14 @@
       "DamageMiddle",
       "DamageTop"
     ],
-    "blocks": 22,
+    "blocks": 32,
     "block_counts": {
       "RuinBase": 1,
-      "DamageLower": 8,
-      "DamageMiddle": 4,
-      "DamageTop": 9
+      "DamageLower": 10,
+      "DamageMiddle": 10,
+      "DamageTop": 11
     },
-    "triangles": 1320,
+    "triangles": 1920,
     "degenerate_triangles": 0,
     "uv": true,
     "normals_finite": true,

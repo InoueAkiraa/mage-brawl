@@ -300,16 +300,16 @@ def kit_crystal(*, seed: int = 3) -> KitLayout:
     rng = random.Random(seed)
     lay = KitLayout("crystal")
     lay.add("RuinBase", (0, 0, 0.08), (0.95, 0.95, 0.12), strength=1.2, anchored=True)
-    facets = 4
-    rings = 5
-    height = 2.05
+    facets = 5
+    rings = 6
+    height = 2.15
     pitch = height / rings
     for i in range(rings):
-        z = 0.22 + pitch * (i + 0.45)
+        z = 0.2 + pitch * (i + 0.45)
         stage = "DamageLower" if i == 0 else stage_for(z, height)
         if stage == "RuinBase":
             stage = "DamageLower"
-        s = 0.58 - i * 0.06
+        s = 0.6 - i * 0.055
         for fi in range(facets):
             ang = (fi + 0.5) * (2.0 * math.pi / facets) + rng.uniform(-0.04, 0.04)
             ox = s * 0.45 * math.cos(ang)
@@ -796,7 +796,26 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
     if kind == "wall":
         return kit_wall(kind, seed=42, width=4.0, height=2.8, depth=0.55), 42, "stone_wall"
     if kind == "parapet":
-        return kit_wall(kind, seed=77, width=3.5, height=1.6, depth=0.45), 77, "stone_wall"
+        # Denser courses than generic wall pitch for authored damage_parapet holes.
+        rng = random.Random(77)
+        lay = KitLayout("parapet")
+        width, height, depth = 3.5, 1.6, 0.45
+        lay.add("RuinBase", (0, 0, 0.08), (width + 0.2, depth + 0.22, 0.16), strength=1.4, anchored=True)
+        rows, cols = 5, 8
+        pitch = height / rows
+        for i in range(rows):
+            z = pitch * (i + 0.5)
+            stage = stage_for(z, height)
+            count = cols + (1 if i % 2 else 0)
+            for j in range(count):
+                x = -width / 2 + width * (j + 0.5) / count
+                lay.add(
+                    stage,
+                    (x, rng.uniform(-0.01, 0.01), z),
+                    (width / count - 0.03, depth, pitch - 0.025),
+                    strength=1.1 if stage != "DamageTop" else 0.8,
+                )
+        return lay, 77, "stone_wall"
     if kind == "arcade":
         # Authored damage_arcade art keys need layout↔FBX id parity (do NOT PreferFactory).
         return kit_arcade(seed=33), 33, "gate"

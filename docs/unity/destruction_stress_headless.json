@@ -1,8 +1,8 @@
 {
   "ok": true,
   "buildings": 17,
-  "plan_ms": 33.88,
-  "sim_ms": 19.72,
+  "plan_ms": 35.31,
+  "sim_ms": 22.98,
   "note": "Not PhysX \u2014 structural graph stress only. PlayMode DestructionMetrics required for FPS/CPU.",
   "results": [
     {
@@ -40,10 +40,10 @@
     {
       "type": "bridge",
       "seed": 21,
-      "chunks": 37,
-      "alive_before": 37,
-      "alive_after": 35,
-      "broken_direct": 2
+      "chunks": 97,
+      "alive_before": 97,
+      "alive_after": 93,
+      "broken_direct": 4
     },
     {
       "type": "glass_panel",

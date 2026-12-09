@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "schema": "destruction.manifest.v1",
-  "generator": "bridge+hierarchy",
-  "generator_version": 1,
+  "generator": "bridge",
+  "generator_version": 2,
   "params": {
     "type": "bridge",
     "seed": 21,
@@ -19,63 +19,63 @@
       "material": "CitadelRecess",
       "level": 2,
       "center": [
-        -2.8,
-        0.0,
-        0.45
+        -2.6624,
+        0.1339,
+        0.28
       ],
       "size": [
-        1.1,
-        1.0587500000000003,
-        0.9
+        0.504,
+        0.432,
+        0.42
       ],
       "bevel": 0.042,
-      "strength": 1.4,
+      "strength": 1.45,
       "density": 2200.0,
       "anchored": true,
       "id": "bridge_00000015_0000",
       "name": "Block_Damage_000"
     },
     {
-      "role": "pillar",
+      "role": "foundation",
       "structural": true,
-      "material": "CitadelAshlar",
+      "material": "CitadelRecess",
       "level": 2,
       "center": [
-        -2.8,
-        0.0,
-        1.2
+        -2.9368,
+        0.1347,
+        0.28
       ],
       "size": [
-        1.1,
-        1.0587500000000003,
-        0.7
+        0.504,
+        0.432,
+        0.42
       ],
       "bevel": 0.042,
-      "strength": 1.2,
+      "strength": 1.45,
       "density": 2200.0,
-      "anchored": false,
+      "anchored": true,
       "id": "bridge_00000015_0001",
       "name": "Block_Damage_001"
     },
     {
-      "role": "pillar",
+      "role": "foundation",
       "structural": true,
-      "material": "CitadelAshlar",
+      "material": "CitadelRecess",
       "level": 2,
       "center": [
-        -2.8,
-        0.0,
-        1.75
+        -2.935,
+        -0.1365,
+        0.28
       ],
       "size": [
-        1.1,
-        1.0587500000000003,
-        0.5
+        0.504,
+        0.432,
+        0.42
       ],
       "bevel": 0.042,
-      "strength": 1.1,
+      "strength": 1.45,
       "density": 2200.0,
-      "anchored": false,
+      "anchored": true,
       "id": "bridge_00000015_0002",
       "name": "Block_Damage_002"
     },
@@ -85,153 +85,813 @@
       "material": "CitadelRecess",
       "level": 2,
       "center": [
-        2.8,
-        0.0,
-        0.45
+        -2.6643,
+        -0.1359,
+        0.28
       ],
       "size": [
-        1.1,
-        1.0587500000000003,
-        0.9
+        0.504,
+        0.432,
+        0.42
       ],
       "bevel": 0.042,
-      "strength": 1.4,
+      "strength": 1.45,
       "density": 2200.0,
       "anchored": true,
       "id": "bridge_00000015_0003",
       "name": "Block_Damage_003"
     },
     {
-      "role": "pillar",
+      "role": "foundation",
       "structural": true,
-      "material": "CitadelAshlar",
+      "material": "CitadelRecess",
       "level": 2,
       "center": [
-        2.8,
-        0.0,
-        1.2
+        -2.6684,
+        0.1286,
+        0.72
       ],
       "size": [
-        1.1,
-        1.0587500000000003,
-        0.7
+        0.483,
+        0.414,
+        0.4
       ],
       "bevel": 0.042,
-      "strength": 1.2,
+      "strength": 1.32,
       "density": 2200.0,
-      "anchored": false,
+      "anchored": true,
       "id": "bridge_00000015_0004",
       "name": "Block_Damage_004"
     },
     {
+      "role": "foundation",
+      "structural": true,
+      "material": "CitadelRecess",
+      "level": 2,
+      "center": [
+        -2.9316,
+        0.1286,
+        0.72
+      ],
+      "size": [
+        0.483,
+        0.414,
+        0.4
+      ],
+      "bevel": 0.042,
+      "strength": 1.32,
+      "density": 2200.0,
+      "anchored": true,
+      "id": "bridge_00000015_0005",
+      "name": "Block_Damage_005"
+    },
+    {
+      "role": "foundation",
+      "structural": true,
+      "material": "CitadelRecess",
+      "level": 2,
+      "center": [
+        -2.9285,
+        -0.1317,
+        0.72
+      ],
+      "size": [
+        0.483,
+        0.414,
+        0.4
+      ],
+      "bevel": 0.042,
+      "strength": 1.32,
+      "density": 2200.0,
+      "anchored": true,
+      "id": "bridge_00000015_0006",
+      "name": "Block_Damage_006"
+    },
+    {
+      "role": "foundation",
+      "structural": true,
+      "material": "CitadelRecess",
+      "level": 2,
+      "center": [
+        -2.6698,
+        -0.13,
+        0.72
+      ],
+      "size": [
+        0.483,
+        0.414,
+        0.4
+      ],
+      "bevel": 0.042,
+      "strength": 1.32,
+      "density": 2200.0,
+      "anchored": true,
+      "id": "bridge_00000015_0007",
+      "name": "Block_Damage_007"
+    },
+    {
       "role": "pillar",
       "structural": true,
       "material": "CitadelAshlar",
       "level": 2,
       "center": [
-        2.8,
-        0.0,
-        1.75
+        -2.6756,
+        0.1245,
+        1.15
       ],
       "size": [
-        1.1,
-        1.0587500000000003,
-        0.5
+        0.462,
+        0.396,
+        0.38
       ],
       "bevel": 0.042,
-      "strength": 1.1,
+      "strength": 1.22,
       "density": 2200.0,
-      "anchored": false,
-      "id": "bridge_00000015_0005",
-      "name": "Block_Damage_005"
-    },
-    {
-      "role": "floor",
-      "structural": true,
-      "material": "CitadelTrim",
-      "level": 2,
-      "center": [
-        -3.525,
-        0.0,
-        1.96
-      ],
-      "size": [
-        0.93,
-        1.925,
-        0.22
-      ],
-      "bevel": 0.02,
-      "strength": 1.0,
-      "density": 2000.0,
-      "anchored": false,
-      "id": "bridge_00000015_0006",
-      "name": "Block_Damage_006"
-    },
-    {
-      "role": "floor",
-      "structural": true,
-      "material": "CitadelTrim",
-      "level": 2,
-      "center": [
-        -2.575,
-        0.0,
-        1.96
-      ],
-      "size": [
-        0.93,
-        1.925,
-        0.22
-      ],
-      "bevel": 0.02,
-      "strength": 1.0,
-      "density": 2000.0,
-      "anchored": false,
-      "id": "bridge_00000015_0007",
-      "name": "Block_Damage_007"
-    },
-    {
-      "role": "floor",
-      "structural": true,
-      "material": "CitadelTrim",
-      "level": 2,
-      "center": [
-        -1.625,
-        0.0,
-        1.96
-      ],
-      "size": [
-        0.93,
-        1.925,
-        0.22
-      ],
-      "bevel": 0.02,
-      "strength": 1.0,
-      "density": 2000.0,
       "anchored": false,
       "id": "bridge_00000015_0008",
       "name": "Block_Damage_008"
     },
     {
-      "role": "floor",
+      "role": "pillar",
       "structural": true,
-      "material": "CitadelTrim",
+      "material": "CitadelAshlar",
       "level": 2,
       "center": [
-        -0.675,
-        0.0,
-        1.96
+        -2.9231,
+        0.1258,
+        1.15
       ],
       "size": [
-        0.93,
-        1.925,
-        0.22
+        0.462,
+        0.396,
+        0.38
       ],
-      "bevel": 0.02,
-      "strength": 1.0,
-      "density": 2000.0,
+      "bevel": 0.042,
+      "strength": 1.22,
+      "density": 2200.0,
       "anchored": false,
       "id": "bridge_00000015_0009",
       "name": "Block_Damage_009"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        -2.9269,
+        -0.122,
+        1.15
+      ],
+      "size": [
+        0.462,
+        0.396,
+        0.38
+      ],
+      "bevel": 0.042,
+      "strength": 1.22,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "bridge_00000015_0010",
+      "name": "Block_Damage_010"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        -2.6762,
+        -0.1251,
+        1.15
+      ],
+      "size": [
+        0.462,
+        0.396,
+        0.38
+      ],
+      "bevel": 0.042,
+      "strength": 1.22,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "bridge_00000015_0011",
+      "name": "Block_Damage_011"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        -2.6816,
+        0.1192,
+        1.52
+      ],
+      "size": [
+        0.441,
+        0.378,
+        0.34
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "bridge_00000015_0012",
+      "name": "Block_Damage_012"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        -2.9167,
+        0.1208,
+        1.52
+      ],
+      "size": [
+        0.441,
+        0.378,
+        0.34
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "bridge_00000015_0013",
+      "name": "Block_Damage_013"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        -2.9174,
+        -0.1202,
+        1.52
+      ],
+      "size": [
+        0.441,
+        0.378,
+        0.34
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "bridge_00000015_0014",
+      "name": "Block_Damage_014"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        -2.6825,
+        -0.1201,
+        1.52
+      ],
+      "size": [
+        0.441,
+        0.378,
+        0.34
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "bridge_00000015_0015",
+      "name": "Block_Damage_015"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        -2.6857,
+        0.1119,
+        1.82
+      ],
+      "size": [
+        0.42,
+        0.36,
+        0.28
+      ],
+      "bevel": 0.042,
+      "strength": 1.05,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "bridge_00000015_0016",
+      "name": "Block_Damage_016"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        -2.911,
+        0.1152,
+        1.82
+      ],
+      "size": [
+        0.42,
+        0.36,
+        0.28
+      ],
+      "bevel": 0.042,
+      "strength": 1.05,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "bridge_00000015_0017",
+      "name": "Block_Damage_017"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        -2.9109,
+        -0.1154,
+        1.82
+      ],
+      "size": [
+        0.42,
+        0.36,
+        0.28
+      ],
+      "bevel": 0.042,
+      "strength": 1.05,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "bridge_00000015_0018",
+      "name": "Block_Damage_018"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        -2.6858,
+        -0.1121,
+        1.82
+      ],
+      "size": [
+        0.42,
+        0.36,
+        0.28
+      ],
+      "bevel": 0.042,
+      "strength": 1.05,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "bridge_00000015_0019",
+      "name": "Block_Damage_019"
+    },
+    {
+      "role": "foundation",
+      "structural": true,
+      "material": "CitadelRecess",
+      "level": 2,
+      "center": [
+        2.9337,
+        0.1378,
+        0.28
+      ],
+      "size": [
+        0.504,
+        0.432,
+        0.42
+      ],
+      "bevel": 0.042,
+      "strength": 1.45,
+      "density": 2200.0,
+      "anchored": true,
+      "id": "bridge_00000015_0020",
+      "name": "Block_Damage_020"
+    },
+    {
+      "role": "foundation",
+      "structural": true,
+      "material": "CitadelRecess",
+      "level": 2,
+      "center": [
+        2.6636,
+        0.1351,
+        0.28
+      ],
+      "size": [
+        0.504,
+        0.432,
+        0.42
+      ],
+      "bevel": 0.042,
+      "strength": 1.45,
+      "density": 2200.0,
+      "anchored": true,
+      "id": "bridge_00000015_0021",
+      "name": "Block_Damage_021"
+    },
+    {
+      "role": "foundation",
+      "structural": true,
+      "material": "CitadelRecess",
+      "level": 2,
+      "center": [
+        2.6617,
+        -0.1332,
+        0.28
+      ],
+      "size": [
+        0.504,
+        0.432,
+        0.42
+      ],
+      "bevel": 0.042,
+      "strength": 1.45,
+      "density": 2200.0,
+      "anchored": true,
+      "id": "bridge_00000015_0022",
+      "name": "Block_Damage_022"
+    },
+    {
+      "role": "foundation",
+      "structural": true,
+      "material": "CitadelRecess",
+      "level": 2,
+      "center": [
+        2.9348,
+        -0.1367,
+        0.28
+      ],
+      "size": [
+        0.504,
+        0.432,
+        0.42
+      ],
+      "bevel": 0.042,
+      "strength": 1.45,
+      "density": 2200.0,
+      "anchored": true,
+      "id": "bridge_00000015_0023",
+      "name": "Block_Damage_023"
+    },
+    {
+      "role": "foundation",
+      "structural": true,
+      "material": "CitadelRecess",
+      "level": 2,
+      "center": [
+        2.9301,
+        0.1301,
+        0.72
+      ],
+      "size": [
+        0.483,
+        0.414,
+        0.4
+      ],
+      "bevel": 0.042,
+      "strength": 1.32,
+      "density": 2200.0,
+      "anchored": true,
+      "id": "bridge_00000015_0024",
+      "name": "Block_Damage_024"
+    },
+    {
+      "role": "foundation",
+      "structural": true,
+      "material": "CitadelRecess",
+      "level": 2,
+      "center": [
+        2.6719,
+        0.1321,
+        0.72
+      ],
+      "size": [
+        0.483,
+        0.414,
+        0.4
+      ],
+      "bevel": 0.042,
+      "strength": 1.32,
+      "density": 2200.0,
+      "anchored": true,
+      "id": "bridge_00000015_0025",
+      "name": "Block_Damage_025"
+    },
+    {
+      "role": "foundation",
+      "structural": true,
+      "material": "CitadelRecess",
+      "level": 2,
+      "center": [
+        2.6723,
+        -0.1324,
+        0.72
+      ],
+      "size": [
+        0.483,
+        0.414,
+        0.4
+      ],
+      "bevel": 0.042,
+      "strength": 1.32,
+      "density": 2200.0,
+      "anchored": true,
+      "id": "bridge_00000015_0026",
+      "name": "Block_Damage_026"
+    },
+    {
+      "role": "foundation",
+      "structural": true,
+      "material": "CitadelRecess",
+      "level": 2,
+      "center": [
+        2.9294,
+        -0.1308,
+        0.72
+      ],
+      "size": [
+        0.483,
+        0.414,
+        0.4
+      ],
+      "bevel": 0.042,
+      "strength": 1.32,
+      "density": 2200.0,
+      "anchored": true,
+      "id": "bridge_00000015_0027",
+      "name": "Block_Damage_027"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        2.9262,
+        0.1227,
+        1.15
+      ],
+      "size": [
+        0.462,
+        0.396,
+        0.38
+      ],
+      "bevel": 0.042,
+      "strength": 1.22,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "bridge_00000015_0028",
+      "name": "Block_Damage_028"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        2.674,
+        0.1229,
+        1.15
+      ],
+      "size": [
+        0.462,
+        0.396,
+        0.38
+      ],
+      "bevel": 0.042,
+      "strength": 1.22,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "bridge_00000015_0029",
+      "name": "Block_Damage_029"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        2.6737,
+        -0.1226,
+        1.15
+      ],
+      "size": [
+        0.462,
+        0.396,
+        0.38
+      ],
+      "bevel": 0.042,
+      "strength": 1.22,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "bridge_00000015_0030",
+      "name": "Block_Damage_030"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        2.9266,
+        -0.1223,
+        1.15
+      ],
+      "size": [
+        0.462,
+        0.396,
+        0.38
+      ],
+      "bevel": 0.042,
+      "strength": 1.22,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "bridge_00000015_0031",
+      "name": "Block_Damage_031"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        2.919,
+        0.1186,
+        1.52
+      ],
+      "size": [
+        0.441,
+        0.378,
+        0.34
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "bridge_00000015_0032",
+      "name": "Block_Damage_032"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        2.681,
+        0.1185,
+        1.52
+      ],
+      "size": [
+        0.441,
+        0.378,
+        0.34
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "bridge_00000015_0033",
+      "name": "Block_Damage_033"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        2.6805,
+        -0.118,
+        1.52
+      ],
+      "size": [
+        0.441,
+        0.378,
+        0.34
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "bridge_00000015_0034",
+      "name": "Block_Damage_034"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        2.9187,
+        -0.1189,
+        1.52
+      ],
+      "size": [
+        0.441,
+        0.378,
+        0.34
+      ],
+      "bevel": 0.042,
+      "strength": 1.12,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "bridge_00000015_0035",
+      "name": "Block_Damage_035"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        2.9145,
+        0.1117,
+        1.82
+      ],
+      "size": [
+        0.42,
+        0.36,
+        0.28
+      ],
+      "bevel": 0.042,
+      "strength": 1.05,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "bridge_00000015_0036",
+      "name": "Block_Damage_036"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        2.689,
+        0.1152,
+        1.82
+      ],
+      "size": [
+        0.42,
+        0.36,
+        0.28
+      ],
+      "bevel": 0.042,
+      "strength": 1.05,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "bridge_00000015_0037",
+      "name": "Block_Damage_037"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        2.6885,
+        -0.1148,
+        1.82
+      ],
+      "size": [
+        0.42,
+        0.36,
+        0.28
+      ],
+      "bevel": 0.042,
+      "strength": 1.05,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "bridge_00000015_0038",
+      "name": "Block_Damage_038"
+    },
+    {
+      "role": "pillar",
+      "structural": true,
+      "material": "CitadelAshlar",
+      "level": 2,
+      "center": [
+        2.9119,
+        -0.1143,
+        1.82
+      ],
+      "size": [
+        0.42,
+        0.36,
+        0.28
+      ],
+      "bevel": 0.042,
+      "strength": 1.05,
+      "density": 2200.0,
+      "anchored": false,
+      "id": "bridge_00000015_0039",
+      "name": "Block_Damage_039"
     },
     {
       "role": "floor",
@@ -239,21 +899,395 @@
       "material": "CitadelTrim",
       "level": 2,
       "center": [
-        0.275,
-        0.0,
+        -3.725,
+        -0.4235,
         1.96
       ],
       "size": [
-        0.93,
-        1.925,
-        0.22
+        0.52,
+        0.924,
+        0.2
       ],
       "bevel": 0.02,
       "strength": 1.0,
       "density": 2000.0,
       "anchored": false,
-      "id": "bridge_00000015_0010",
-      "name": "Block_Damage_010"
+      "id": "bridge_00000015_0040",
+      "name": "Block_Damage_040"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        -3.725,
+        0.4235,
+        1.96
+      ],
+      "size": [
+        0.52,
+        0.924,
+        0.2
+      ],
+      "bevel": 0.02,
+      "strength": 1.0,
+      "density": 2000.0,
+      "anchored": false,
+      "id": "bridge_00000015_0041",
+      "name": "Block_Damage_041"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        -3.175,
+        -0.4235,
+        1.96
+      ],
+      "size": [
+        0.52,
+        0.924,
+        0.2
+      ],
+      "bevel": 0.02,
+      "strength": 1.0,
+      "density": 2000.0,
+      "anchored": false,
+      "id": "bridge_00000015_0042",
+      "name": "Block_Damage_042"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        -3.175,
+        0.4235,
+        1.96
+      ],
+      "size": [
+        0.52,
+        0.924,
+        0.2
+      ],
+      "bevel": 0.02,
+      "strength": 1.0,
+      "density": 2000.0,
+      "anchored": false,
+      "id": "bridge_00000015_0043",
+      "name": "Block_Damage_043"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        -2.625,
+        -0.4235,
+        1.96
+      ],
+      "size": [
+        0.52,
+        0.924,
+        0.2
+      ],
+      "bevel": 0.02,
+      "strength": 1.0,
+      "density": 2000.0,
+      "anchored": false,
+      "id": "bridge_00000015_0044",
+      "name": "Block_Damage_044"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        -2.625,
+        0.4235,
+        1.96
+      ],
+      "size": [
+        0.52,
+        0.924,
+        0.2
+      ],
+      "bevel": 0.02,
+      "strength": 1.0,
+      "density": 2000.0,
+      "anchored": false,
+      "id": "bridge_00000015_0045",
+      "name": "Block_Damage_045"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        -2.075,
+        -0.4235,
+        1.96
+      ],
+      "size": [
+        0.52,
+        0.924,
+        0.2
+      ],
+      "bevel": 0.02,
+      "strength": 1.0,
+      "density": 2000.0,
+      "anchored": false,
+      "id": "bridge_00000015_0046",
+      "name": "Block_Damage_046"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        -2.075,
+        0.4235,
+        1.96
+      ],
+      "size": [
+        0.52,
+        0.924,
+        0.2
+      ],
+      "bevel": 0.02,
+      "strength": 1.0,
+      "density": 2000.0,
+      "anchored": false,
+      "id": "bridge_00000015_0047",
+      "name": "Block_Damage_047"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        -1.525,
+        -0.4235,
+        1.96
+      ],
+      "size": [
+        0.52,
+        0.924,
+        0.2
+      ],
+      "bevel": 0.02,
+      "strength": 1.0,
+      "density": 2000.0,
+      "anchored": false,
+      "id": "bridge_00000015_0048",
+      "name": "Block_Damage_048"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        -1.525,
+        0.4235,
+        1.96
+      ],
+      "size": [
+        0.52,
+        0.924,
+        0.2
+      ],
+      "bevel": 0.02,
+      "strength": 1.0,
+      "density": 2000.0,
+      "anchored": false,
+      "id": "bridge_00000015_0049",
+      "name": "Block_Damage_049"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        -0.975,
+        -0.4235,
+        1.96
+      ],
+      "size": [
+        0.52,
+        0.924,
+        0.2
+      ],
+      "bevel": 0.02,
+      "strength": 1.0,
+      "density": 2000.0,
+      "anchored": false,
+      "id": "bridge_00000015_0050",
+      "name": "Block_Damage_050"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        -0.975,
+        0.4235,
+        1.96
+      ],
+      "size": [
+        0.52,
+        0.924,
+        0.2
+      ],
+      "bevel": 0.02,
+      "strength": 1.0,
+      "density": 2000.0,
+      "anchored": false,
+      "id": "bridge_00000015_0051",
+      "name": "Block_Damage_051"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        -0.425,
+        -0.4235,
+        1.96
+      ],
+      "size": [
+        0.52,
+        0.924,
+        0.2
+      ],
+      "bevel": 0.02,
+      "strength": 1.0,
+      "density": 2000.0,
+      "anchored": false,
+      "id": "bridge_00000015_0052",
+      "name": "Block_Damage_052"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        -0.425,
+        0.4235,
+        1.96
+      ],
+      "size": [
+        0.52,
+        0.924,
+        0.2
+      ],
+      "bevel": 0.02,
+      "strength": 1.0,
+      "density": 2000.0,
+      "anchored": false,
+      "id": "bridge_00000015_0053",
+      "name": "Block_Damage_053"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        0.125,
+        -0.4235,
+        1.96
+      ],
+      "size": [
+        0.52,
+        0.924,
+        0.2
+      ],
+      "bevel": 0.02,
+      "strength": 1.0,
+      "density": 2000.0,
+      "anchored": false,
+      "id": "bridge_00000015_0054",
+      "name": "Block_Damage_054"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        0.125,
+        0.4235,
+        1.96
+      ],
+      "size": [
+        0.52,
+        0.924,
+        0.2
+      ],
+      "bevel": 0.02,
+      "strength": 1.0,
+      "density": 2000.0,
+      "anchored": false,
+      "id": "bridge_00000015_0055",
+      "name": "Block_Damage_055"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        0.675,
+        -0.4235,
+        1.96
+      ],
+      "size": [
+        0.52,
+        0.924,
+        0.2
+      ],
+      "bevel": 0.02,
+      "strength": 1.0,
+      "density": 2000.0,
+      "anchored": false,
+      "id": "bridge_00000015_0056",
+      "name": "Block_Damage_056"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        0.675,
+        0.4235,
+        1.96
+      ],
+      "size": [
+        0.52,
+        0.924,
+        0.2
+      ],
+      "bevel": 0.02,
+      "strength": 1.0,
+      "density": 2000.0,
+      "anchored": false,
+      "id": "bridge_00000015_0057",
+      "name": "Block_Damage_057"
     },
     {
       "role": "floor",
@@ -262,20 +1296,20 @@
       "level": 2,
       "center": [
         1.225,
-        0.0,
+        -0.4235,
         1.96
       ],
       "size": [
-        0.93,
-        1.925,
-        0.22
+        0.52,
+        0.924,
+        0.2
       ],
       "bevel": 0.02,
       "strength": 1.0,
       "density": 2000.0,
       "anchored": false,
-      "id": "bridge_00000015_0011",
-      "name": "Block_Damage_011"
+      "id": "bridge_00000015_0058",
+      "name": "Block_Damage_058"
     },
     {
       "role": "floor",
@@ -283,21 +1317,21 @@
       "material": "CitadelTrim",
       "level": 2,
       "center": [
-        2.175,
-        0.0,
+        1.225,
+        0.4235,
         1.96
       ],
       "size": [
-        0.93,
-        1.925,
-        0.22
+        0.52,
+        0.924,
+        0.2
       ],
       "bevel": 0.02,
       "strength": 1.0,
       "density": 2000.0,
       "anchored": false,
-      "id": "bridge_00000015_0012",
-      "name": "Block_Damage_012"
+      "id": "bridge_00000015_0059",
+      "name": "Block_Damage_059"
     },
     {
       "role": "floor",
@@ -305,21 +1339,21 @@
       "material": "CitadelTrim",
       "level": 2,
       "center": [
-        3.125,
-        0.0,
+        1.775,
+        -0.4235,
         1.96
       ],
       "size": [
-        0.93,
-        1.925,
-        0.22
+        0.52,
+        0.924,
+        0.2
       ],
       "bevel": 0.02,
       "strength": 1.0,
       "density": 2000.0,
       "anchored": false,
-      "id": "bridge_00000015_0013",
-      "name": "Block_Damage_013"
+      "id": "bridge_00000015_0060",
+      "name": "Block_Damage_060"
     },
     {
       "role": "floor",
@@ -327,21 +1361,197 @@
       "material": "CitadelTrim",
       "level": 2,
       "center": [
-        3.8,
-        0.0,
+        1.775,
+        0.4235,
         1.96
       ],
       "size": [
-        0.38,
-        1.925,
-        0.22
+        0.52,
+        0.924,
+        0.2
       ],
       "bevel": 0.02,
       "strength": 1.0,
       "density": 2000.0,
       "anchored": false,
-      "id": "bridge_00000015_0014",
-      "name": "Block_Damage_014"
+      "id": "bridge_00000015_0061",
+      "name": "Block_Damage_061"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        2.325,
+        -0.4235,
+        1.96
+      ],
+      "size": [
+        0.52,
+        0.924,
+        0.2
+      ],
+      "bevel": 0.02,
+      "strength": 1.0,
+      "density": 2000.0,
+      "anchored": false,
+      "id": "bridge_00000015_0062",
+      "name": "Block_Damage_062"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        2.325,
+        0.4235,
+        1.96
+      ],
+      "size": [
+        0.52,
+        0.924,
+        0.2
+      ],
+      "bevel": 0.02,
+      "strength": 1.0,
+      "density": 2000.0,
+      "anchored": false,
+      "id": "bridge_00000015_0063",
+      "name": "Block_Damage_063"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        2.875,
+        -0.4235,
+        1.96
+      ],
+      "size": [
+        0.52,
+        0.924,
+        0.2
+      ],
+      "bevel": 0.02,
+      "strength": 1.0,
+      "density": 2000.0,
+      "anchored": false,
+      "id": "bridge_00000015_0064",
+      "name": "Block_Damage_064"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        2.875,
+        0.4235,
+        1.96
+      ],
+      "size": [
+        0.52,
+        0.924,
+        0.2
+      ],
+      "bevel": 0.02,
+      "strength": 1.0,
+      "density": 2000.0,
+      "anchored": false,
+      "id": "bridge_00000015_0065",
+      "name": "Block_Damage_065"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        3.425,
+        -0.4235,
+        1.96
+      ],
+      "size": [
+        0.52,
+        0.924,
+        0.2
+      ],
+      "bevel": 0.02,
+      "strength": 1.0,
+      "density": 2000.0,
+      "anchored": false,
+      "id": "bridge_00000015_0066",
+      "name": "Block_Damage_066"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        3.425,
+        0.4235,
+        1.96
+      ],
+      "size": [
+        0.52,
+        0.924,
+        0.2
+      ],
+      "bevel": 0.02,
+      "strength": 1.0,
+      "density": 2000.0,
+      "anchored": false,
+      "id": "bridge_00000015_0067",
+      "name": "Block_Damage_067"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        3.85,
+        -0.4235,
+        1.96
+      ],
+      "size": [
+        0.27,
+        0.924,
+        0.2
+      ],
+      "bevel": 0.02,
+      "strength": 1.0,
+      "density": 2000.0,
+      "anchored": false,
+      "id": "bridge_00000015_0068",
+      "name": "Block_Damage_068"
+    },
+    {
+      "role": "floor",
+      "structural": true,
+      "material": "CitadelTrim",
+      "level": 2,
+      "center": [
+        3.85,
+        0.4235,
+        1.96
+      ],
+      "size": [
+        0.27,
+        0.924,
+        0.2
+      ],
+      "bevel": 0.02,
+      "strength": 1.0,
+      "density": 2000.0,
+      "anchored": false,
+      "id": "bridge_00000015_0069",
+      "name": "Block_Damage_069"
     },
     {
       "role": "ornament",
@@ -349,12 +1559,12 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        -3.2668,
+        -3.3138,
         -0.8825,
         2.31
       ],
       "size": [
-        0.6665,
+        0.5724,
         0.14,
         0.55
       ],
@@ -362,8 +1572,8 @@
       "strength": 0.45,
       "density": 1800.0,
       "anchored": false,
-      "id": "bridge_00000015_0015",
-      "name": "Block_Damage_015"
+      "id": "bridge_00000015_0070",
+      "name": "Block_Damage_070"
     },
     {
       "role": "ornament",
@@ -371,12 +1581,12 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        -2.574,
+        -2.7642,
         -0.8825,
         2.31
       ],
       "size": [
-        0.719,
+        0.5267,
         0.14,
         0.55
       ],
@@ -384,8 +1594,8 @@
       "strength": 0.45,
       "density": 1800.0,
       "anchored": false,
-      "id": "bridge_00000015_0016",
-      "name": "Block_Damage_016"
+      "id": "bridge_00000015_0071",
+      "name": "Block_Damage_071"
     },
     {
       "role": "ornament",
@@ -393,12 +1603,12 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        -1.8578,
+        -2.2071,
         -0.8825,
         2.31
       ],
       "size": [
-        0.7135,
+        0.5875,
         0.14,
         0.55
       ],
@@ -406,8 +1616,8 @@
       "strength": 0.45,
       "density": 1800.0,
       "anchored": false,
-      "id": "bridge_00000015_0017",
-      "name": "Block_Damage_017"
+      "id": "bridge_00000015_0072",
+      "name": "Block_Damage_072"
     },
     {
       "role": "ornament",
@@ -415,12 +1625,12 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        -1.1521,
+        -1.6226,
         -0.8825,
         2.31
       ],
       "size": [
-        0.6979,
+        0.5815,
         0.14,
         0.55
       ],
@@ -428,8 +1638,8 @@
       "strength": 0.45,
       "density": 1800.0,
       "anchored": false,
-      "id": "bridge_00000015_0018",
-      "name": "Block_Damage_018"
+      "id": "bridge_00000015_0073",
+      "name": "Block_Damage_073"
     },
     {
       "role": "ornament",
@@ -437,12 +1647,12 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        -0.4673,
+        -1.0467,
         -0.8825,
         2.31
       ],
       "size": [
-        0.6716,
+        0.5704,
         0.14,
         0.55
       ],
@@ -450,8 +1660,8 @@
       "strength": 0.45,
       "density": 1800.0,
       "anchored": false,
-      "id": "bridge_00000015_0019",
-      "name": "Block_Damage_019"
+      "id": "bridge_00000015_0074",
+      "name": "Block_Damage_074"
     },
     {
       "role": "ornament",
@@ -459,12 +1669,12 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        0.2331,
+        -0.476,
         -0.8825,
         2.31
       ],
       "size": [
-        0.7293,
+        0.571,
         0.14,
         0.55
       ],
@@ -472,8 +1682,8 @@
       "strength": 0.45,
       "density": 1800.0,
       "anchored": false,
-      "id": "bridge_00000015_0020",
-      "name": "Block_Damage_020"
+      "id": "bridge_00000015_0075",
+      "name": "Block_Damage_075"
     },
     {
       "role": "ornament",
@@ -481,12 +1691,12 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        0.9631,
+        0.0878,
         -0.8825,
         2.31
       ],
       "size": [
-        0.7308,
+        0.5565,
         0.14,
         0.55
       ],
@@ -494,8 +1704,8 @@
       "strength": 0.45,
       "density": 1800.0,
       "anchored": false,
-      "id": "bridge_00000015_0021",
-      "name": "Block_Damage_021"
+      "id": "bridge_00000015_0076",
+      "name": "Block_Damage_076"
     },
     {
       "role": "ornament",
@@ -503,12 +1713,12 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        1.6792,
+        0.6502,
         -0.8825,
         2.31
       ],
       "size": [
-        0.7012,
+        0.5684,
         0.14,
         0.55
       ],
@@ -516,8 +1726,8 @@
       "strength": 0.45,
       "density": 1800.0,
       "anchored": false,
-      "id": "bridge_00000015_0022",
-      "name": "Block_Damage_022"
+      "id": "bridge_00000015_0077",
+      "name": "Block_Damage_077"
     },
     {
       "role": "ornament",
@@ -525,12 +1735,12 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        2.38,
+        1.1943,
         -0.8825,
         2.31
       ],
       "size": [
-        0.7005,
+        0.5198,
         0.14,
         0.55
       ],
@@ -538,8 +1748,8 @@
       "strength": 0.45,
       "density": 1800.0,
       "anchored": false,
-      "id": "bridge_00000015_0023",
-      "name": "Block_Damage_023"
+      "id": "bridge_00000015_0078",
+      "name": "Block_Damage_078"
     },
     {
       "role": "ornament",
@@ -547,12 +1757,12 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        3.0671,
+        1.7282,
         -0.8825,
         2.31
       ],
       "size": [
-        0.6736,
+        0.5481,
         0.14,
         0.55
       ],
@@ -560,8 +1770,8 @@
       "strength": 0.45,
       "density": 1800.0,
       "anchored": false,
-      "id": "bridge_00000015_0024",
-      "name": "Block_Damage_024"
+      "id": "bridge_00000015_0079",
+      "name": "Block_Damage_079"
     },
     {
       "role": "ornament",
@@ -569,12 +1779,12 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        3.7291,
+        2.2904,
         -0.8825,
         2.31
       ],
       "size": [
-        0.6503,
+        0.5762,
         0.14,
         0.55
       ],
@@ -582,8 +1792,8 @@
       "strength": 0.45,
       "density": 1800.0,
       "anchored": false,
-      "id": "bridge_00000015_0025",
-      "name": "Block_Damage_025"
+      "id": "bridge_00000015_0080",
+      "name": "Block_Damage_080"
     },
     {
       "role": "ornament",
@@ -591,12 +1801,12 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        -3.2564,
-        0.8825,
+        2.8415,
+        -0.8825,
         2.31
       ],
       "size": [
-        0.6871,
+        0.5261,
         0.14,
         0.55
       ],
@@ -604,8 +1814,8 @@
       "strength": 0.45,
       "density": 1800.0,
       "anchored": false,
-      "id": "bridge_00000015_0026",
-      "name": "Block_Damage_026"
+      "id": "bridge_00000015_0081",
+      "name": "Block_Damage_081"
     },
     {
       "role": "ornament",
@@ -613,12 +1823,12 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        -2.5586,
-        0.8825,
+        3.3965,
+        -0.8825,
         2.31
       ],
       "size": [
-        0.7085,
+        0.5839,
         0.14,
         0.55
       ],
@@ -626,8 +1836,8 @@
       "strength": 0.45,
       "density": 1800.0,
       "anchored": false,
-      "id": "bridge_00000015_0027",
-      "name": "Block_Damage_027"
+      "id": "bridge_00000015_0082",
+      "name": "Block_Damage_082"
     },
     {
       "role": "ornament",
@@ -635,12 +1845,12 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        -1.8759,
+        -3.3095,
         0.8825,
         2.31
       ],
       "size": [
-        0.6569,
+        0.581,
         0.14,
         0.55
       ],
@@ -648,8 +1858,8 @@
       "strength": 0.45,
       "density": 1800.0,
       "anchored": false,
-      "id": "bridge_00000015_0028",
-      "name": "Block_Damage_028"
+      "id": "bridge_00000015_0083",
+      "name": "Block_Damage_083"
     },
     {
       "role": "ornament",
@@ -657,12 +1867,12 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        -1.1827,
+        -2.7476,
         0.8825,
         2.31
       ],
       "size": [
-        0.7294,
+        0.5428,
         0.14,
         0.55
       ],
@@ -670,8 +1880,8 @@
       "strength": 0.45,
       "density": 1800.0,
       "anchored": false,
-      "id": "bridge_00000015_0029",
-      "name": "Block_Damage_029"
+      "id": "bridge_00000015_0084",
+      "name": "Block_Damage_084"
     },
     {
       "role": "ornament",
@@ -679,12 +1889,12 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        -0.4814,
+        -2.2066,
         0.8825,
         2.31
       ],
       "size": [
-        0.6732,
+        0.5392,
         0.14,
         0.55
       ],
@@ -692,8 +1902,8 @@
       "strength": 0.45,
       "density": 1800.0,
       "anchored": false,
-      "id": "bridge_00000015_0030",
-      "name": "Block_Damage_030"
+      "id": "bridge_00000015_0085",
+      "name": "Block_Damage_085"
     },
     {
       "role": "ornament",
@@ -701,12 +1911,12 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        0.1918,
+        -1.664,
         0.8825,
         2.31
       ],
       "size": [
-        0.6733,
+        0.5461,
         0.14,
         0.55
       ],
@@ -714,8 +1924,8 @@
       "strength": 0.45,
       "density": 1800.0,
       "anchored": false,
-      "id": "bridge_00000015_0031",
-      "name": "Block_Damage_031"
+      "id": "bridge_00000015_0086",
+      "name": "Block_Damage_086"
     },
     {
       "role": "ornament",
@@ -723,12 +1933,12 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        0.8556,
+        -1.1205,
         0.8825,
         2.31
       ],
       "size": [
-        0.6542,
+        0.5409,
         0.14,
         0.55
       ],
@@ -736,8 +1946,8 @@
       "strength": 0.45,
       "density": 1800.0,
       "anchored": false,
-      "id": "bridge_00000015_0032",
-      "name": "Block_Damage_032"
+      "id": "bridge_00000015_0087",
+      "name": "Block_Damage_087"
     },
     {
       "role": "ornament",
@@ -745,12 +1955,12 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        1.5575,
+        -0.5552,
         0.8825,
         2.31
       ],
       "size": [
-        0.7498,
+        0.5896,
         0.14,
         0.55
       ],
@@ -758,8 +1968,8 @@
       "strength": 0.45,
       "density": 1800.0,
       "anchored": false,
-      "id": "bridge_00000015_0033",
-      "name": "Block_Damage_033"
+      "id": "bridge_00000015_0088",
+      "name": "Block_Damage_088"
     },
     {
       "role": "ornament",
@@ -767,12 +1977,12 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        2.2944,
+        0.01,
         0.8825,
         2.31
       ],
       "size": [
-        0.7239,
+        0.5409,
         0.14,
         0.55
       ],
@@ -780,8 +1990,8 @@
       "strength": 0.45,
       "density": 1800.0,
       "anchored": false,
-      "id": "bridge_00000015_0034",
-      "name": "Block_Damage_034"
+      "id": "bridge_00000015_0089",
+      "name": "Block_Damage_089"
     },
     {
       "role": "ornament",
@@ -789,12 +1999,12 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        3.025,
+        0.5365,
         0.8825,
         2.31
       ],
       "size": [
-        0.7375,
+        0.5121,
         0.14,
         0.55
       ],
@@ -802,8 +2012,8 @@
       "strength": 0.45,
       "density": 1800.0,
       "anchored": false,
-      "id": "bridge_00000015_0035",
-      "name": "Block_Damage_035"
+      "id": "bridge_00000015_0090",
+      "name": "Block_Damage_090"
     },
     {
       "role": "ornament",
@@ -811,12 +2021,12 @@
       "material": "CitadelAshlar",
       "level": 3,
       "center": [
-        3.7496,
+        1.0514,
         0.8825,
         2.31
       ],
       "size": [
-        0.7116,
+        0.5175,
         0.14,
         0.55
       ],
@@ -824,8 +2034,118 @@
       "strength": 0.45,
       "density": 1800.0,
       "anchored": false,
-      "id": "bridge_00000015_0036",
-      "name": "Block_Damage_036"
+      "id": "bridge_00000015_0091",
+      "name": "Block_Damage_091"
+    },
+    {
+      "role": "ornament",
+      "structural": false,
+      "material": "CitadelAshlar",
+      "level": 3,
+      "center": [
+        1.5938,
+        0.8825,
+        2.31
+      ],
+      "size": [
+        0.5674,
+        0.14,
+        0.55
+      ],
+      "bevel": 0.015,
+      "strength": 0.45,
+      "density": 1800.0,
+      "anchored": false,
+      "id": "bridge_00000015_0092",
+      "name": "Block_Damage_092"
+    },
+    {
+      "role": "ornament",
+      "structural": false,
+      "material": "CitadelAshlar",
+      "level": 3,
+      "center": [
+        2.1722,
+        0.8825,
+        2.31
+      ],
+      "size": [
+        0.5894,
+        0.14,
+        0.55
+      ],
+      "bevel": 0.015,
+      "strength": 0.45,
+      "density": 1800.0,
+      "anchored": false,
+      "id": "bridge_00000015_0093",
+      "name": "Block_Damage_093"
+    },
+    {
+      "role": "ornament",
+      "structural": false,
+      "material": "CitadelAshlar",
+      "level": 3,
+      "center": [
+        2.7418,
+        0.8825,
+        2.31
+      ],
+      "size": [
+        0.5497,
+        0.14,
+        0.55
+      ],
+      "bevel": 0.015,
+      "strength": 0.45,
+      "density": 1800.0,
+      "anchored": false,
+      "id": "bridge_00000015_0094",
+      "name": "Block_Damage_094"
+    },
+    {
+      "role": "ornament",
+      "structural": false,
+      "material": "CitadelAshlar",
+      "level": 3,
+      "center": [
+        3.2913,
+        0.8825,
+        2.31
+      ],
+      "size": [
+        0.5493,
+        0.14,
+        0.55
+      ],
+      "bevel": 0.015,
+      "strength": 0.45,
+      "density": 1800.0,
+      "anchored": false,
+      "id": "bridge_00000015_0095",
+      "name": "Block_Damage_095"
+    },
+    {
+      "role": "ornament",
+      "structural": false,
+      "material": "CitadelAshlar",
+      "level": 3,
+      "center": [
+        3.843,
+        0.8825,
+        2.31
+      ],
+      "size": [
+        0.554,
+        0.14,
+        0.55
+      ],
+      "bevel": 0.015,
+      "strength": 0.45,
+      "density": 1800.0,
+      "anchored": false,
+      "id": "bridge_00000015_0096",
+      "name": "Block_Damage_096"
     }
   ],
   "bonds": [
@@ -833,559 +2153,2678 @@
       "a": "bridge_00000015_0000",
       "b": "bridge_00000015_0001",
       "kind": "contact",
-      "strength": 1.08,
-      "area": 0.4659
+      "strength": 1.305,
+      "area": 0.0871
+    },
+    {
+      "a": "bridge_00000015_0000",
+      "b": "bridge_00000015_0002",
+      "kind": "contact",
+      "strength": 1.305,
+      "area": 0.0871
+    },
+    {
+      "a": "bridge_00000015_0000",
+      "b": "bridge_00000015_0003",
+      "kind": "contact",
+      "strength": 1.305,
+      "area": 0.0871
+    },
+    {
+      "a": "bridge_00000015_0000",
+      "b": "bridge_00000015_0004",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0000",
+      "b": "bridge_00000015_0005",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0000",
+      "b": "bridge_00000015_0006",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0000",
+      "b": "bridge_00000015_0007",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
     },
     {
       "a": "bridge_00000015_0001",
       "b": "bridge_00000015_0002",
       "kind": "contact",
-      "strength": 0.9900000000000001,
-      "area": 0.4659
+      "strength": 1.305,
+      "area": 0.0871
+    },
+    {
+      "a": "bridge_00000015_0001",
+      "b": "bridge_00000015_0003",
+      "kind": "contact",
+      "strength": 1.305,
+      "area": 0.0871
+    },
+    {
+      "a": "bridge_00000015_0001",
+      "b": "bridge_00000015_0004",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0001",
+      "b": "bridge_00000015_0005",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0001",
+      "b": "bridge_00000015_0006",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0001",
+      "b": "bridge_00000015_0007",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0002",
+      "b": "bridge_00000015_0003",
+      "kind": "contact",
+      "strength": 1.305,
+      "area": 0.0871
+    },
+    {
+      "a": "bridge_00000015_0002",
+      "b": "bridge_00000015_0004",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0002",
+      "b": "bridge_00000015_0005",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
     },
     {
       "a": "bridge_00000015_0002",
       "b": "bridge_00000015_0006",
       "kind": "contact",
-      "strength": 0.9,
-      "area": 0.3939
+      "strength": 1.1880000000000002,
+      "area": 0.08
     },
     {
       "a": "bridge_00000015_0002",
       "b": "bridge_00000015_0007",
       "kind": "contact",
-      "strength": 0.9,
-      "area": 0.3939
+      "strength": 1.1880000000000002,
+      "area": 0.08
     },
     {
       "a": "bridge_00000015_0003",
       "b": "bridge_00000015_0004",
       "kind": "contact",
-      "strength": 1.08,
-      "area": 0.4659
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0003",
+      "b": "bridge_00000015_0005",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0003",
+      "b": "bridge_00000015_0006",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0003",
+      "b": "bridge_00000015_0007",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
     },
     {
       "a": "bridge_00000015_0004",
       "b": "bridge_00000015_0005",
       "kind": "contact",
-      "strength": 0.9900000000000001,
-      "area": 0.4659
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0004",
+      "b": "bridge_00000015_0006",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0004",
+      "b": "bridge_00000015_0007",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0004",
+      "b": "bridge_00000015_0008",
+      "kind": "contact",
+      "strength": 1.098,
+      "area": 0.0732
+    },
+    {
+      "a": "bridge_00000015_0004",
+      "b": "bridge_00000015_0009",
+      "kind": "contact",
+      "strength": 1.098,
+      "area": 0.0732
+    },
+    {
+      "a": "bridge_00000015_0004",
+      "b": "bridge_00000015_0010",
+      "kind": "contact",
+      "strength": 1.098,
+      "area": 0.0732
+    },
+    {
+      "a": "bridge_00000015_0004",
+      "b": "bridge_00000015_0011",
+      "kind": "contact",
+      "strength": 1.098,
+      "area": 0.0732
     },
     {
       "a": "bridge_00000015_0005",
-      "b": "bridge_00000015_0012",
+      "b": "bridge_00000015_0006",
       "kind": "contact",
-      "strength": 0.9,
-      "area": 0.3939
+      "strength": 1.1880000000000002,
+      "area": 0.08
     },
     {
       "a": "bridge_00000015_0005",
-      "b": "bridge_00000015_0013",
+      "b": "bridge_00000015_0007",
       "kind": "contact",
-      "strength": 0.9,
-      "area": 0.3939
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0005",
+      "b": "bridge_00000015_0008",
+      "kind": "contact",
+      "strength": 1.098,
+      "area": 0.0732
+    },
+    {
+      "a": "bridge_00000015_0005",
+      "b": "bridge_00000015_0009",
+      "kind": "contact",
+      "strength": 1.098,
+      "area": 0.0732
+    },
+    {
+      "a": "bridge_00000015_0005",
+      "b": "bridge_00000015_0010",
+      "kind": "contact",
+      "strength": 1.098,
+      "area": 0.0732
+    },
+    {
+      "a": "bridge_00000015_0005",
+      "b": "bridge_00000015_0011",
+      "kind": "contact",
+      "strength": 1.098,
+      "area": 0.0732
     },
     {
       "a": "bridge_00000015_0006",
       "b": "bridge_00000015_0007",
       "kind": "contact",
-      "strength": 0.9,
-      "area": 0.7161
+      "strength": 1.1880000000000002,
+      "area": 0.08
     },
     {
       "a": "bridge_00000015_0006",
-      "b": "bridge_00000015_0015",
+      "b": "bridge_00000015_0008",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0373
+      "strength": 1.098,
+      "area": 0.0732
     },
     {
       "a": "bridge_00000015_0006",
-      "b": "bridge_00000015_0026",
+      "b": "bridge_00000015_0009",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0385
+      "strength": 1.098,
+      "area": 0.0732
+    },
+    {
+      "a": "bridge_00000015_0006",
+      "b": "bridge_00000015_0010",
+      "kind": "contact",
+      "strength": 1.098,
+      "area": 0.0732
+    },
+    {
+      "a": "bridge_00000015_0006",
+      "b": "bridge_00000015_0011",
+      "kind": "contact",
+      "strength": 1.098,
+      "area": 0.0732
     },
     {
       "a": "bridge_00000015_0007",
       "b": "bridge_00000015_0008",
       "kind": "contact",
-      "strength": 0.9,
-      "area": 0.7161
+      "strength": 1.098,
+      "area": 0.0732
     },
     {
       "a": "bridge_00000015_0007",
-      "b": "bridge_00000015_0015",
+      "b": "bridge_00000015_0009",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0373
+      "strength": 1.098,
+      "area": 0.0732
     },
     {
       "a": "bridge_00000015_0007",
-      "b": "bridge_00000015_0016",
+      "b": "bridge_00000015_0010",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0403
+      "strength": 1.098,
+      "area": 0.0732
     },
     {
       "a": "bridge_00000015_0007",
-      "b": "bridge_00000015_0017",
+      "b": "bridge_00000015_0011",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.04
-    },
-    {
-      "a": "bridge_00000015_0007",
-      "b": "bridge_00000015_0026",
-      "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0385
-    },
-    {
-      "a": "bridge_00000015_0007",
-      "b": "bridge_00000015_0027",
-      "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0397
-    },
-    {
-      "a": "bridge_00000015_0007",
-      "b": "bridge_00000015_0028",
-      "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0368
+      "strength": 1.098,
+      "area": 0.0732
     },
     {
       "a": "bridge_00000015_0008",
       "b": "bridge_00000015_0009",
       "kind": "contact",
-      "strength": 0.9,
-      "area": 0.7161
+      "strength": 1.098,
+      "area": 0.0732
     },
     {
       "a": "bridge_00000015_0008",
-      "b": "bridge_00000015_0017",
+      "b": "bridge_00000015_0010",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.04
+      "strength": 1.098,
+      "area": 0.0732
     },
     {
       "a": "bridge_00000015_0008",
-      "b": "bridge_00000015_0018",
+      "b": "bridge_00000015_0011",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0391
+      "strength": 1.098,
+      "area": 0.0732
     },
     {
       "a": "bridge_00000015_0008",
-      "b": "bridge_00000015_0028",
+      "b": "bridge_00000015_0012",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0368
+      "strength": 1.0080000000000002,
+      "area": 0.0667
     },
     {
       "a": "bridge_00000015_0008",
-      "b": "bridge_00000015_0029",
+      "b": "bridge_00000015_0013",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0408
+      "strength": 1.0080000000000002,
+      "area": 0.0667
+    },
+    {
+      "a": "bridge_00000015_0008",
+      "b": "bridge_00000015_0014",
+      "kind": "contact",
+      "strength": 1.0080000000000002,
+      "area": 0.0667
+    },
+    {
+      "a": "bridge_00000015_0008",
+      "b": "bridge_00000015_0015",
+      "kind": "contact",
+      "strength": 1.0080000000000002,
+      "area": 0.0667
     },
     {
       "a": "bridge_00000015_0009",
       "b": "bridge_00000015_0010",
       "kind": "contact",
-      "strength": 0.9,
-      "area": 0.7161
+      "strength": 1.098,
+      "area": 0.0732
     },
     {
       "a": "bridge_00000015_0009",
-      "b": "bridge_00000015_0018",
+      "b": "bridge_00000015_0011",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0391
+      "strength": 1.098,
+      "area": 0.0732
     },
     {
       "a": "bridge_00000015_0009",
-      "b": "bridge_00000015_0019",
+      "b": "bridge_00000015_0012",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0376
+      "strength": 1.0080000000000002,
+      "area": 0.0667
     },
     {
       "a": "bridge_00000015_0009",
-      "b": "bridge_00000015_0020",
+      "b": "bridge_00000015_0013",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0408
+      "strength": 1.0080000000000002,
+      "area": 0.0667
     },
     {
       "a": "bridge_00000015_0009",
-      "b": "bridge_00000015_0029",
+      "b": "bridge_00000015_0014",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0408
+      "strength": 1.0080000000000002,
+      "area": 0.0667
     },
     {
       "a": "bridge_00000015_0009",
-      "b": "bridge_00000015_0030",
+      "b": "bridge_00000015_0015",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0377
-    },
-    {
-      "a": "bridge_00000015_0009",
-      "b": "bridge_00000015_0031",
-      "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0377
+      "strength": 1.0080000000000002,
+      "area": 0.0667
     },
     {
       "a": "bridge_00000015_0010",
       "b": "bridge_00000015_0011",
       "kind": "contact",
-      "strength": 0.9,
-      "area": 0.7161
+      "strength": 1.098,
+      "area": 0.0732
     },
     {
       "a": "bridge_00000015_0010",
-      "b": "bridge_00000015_0019",
+      "b": "bridge_00000015_0012",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0376
+      "strength": 1.0080000000000002,
+      "area": 0.0667
     },
     {
       "a": "bridge_00000015_0010",
-      "b": "bridge_00000015_0020",
+      "b": "bridge_00000015_0013",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0408
+      "strength": 1.0080000000000002,
+      "area": 0.0667
     },
     {
       "a": "bridge_00000015_0010",
-      "b": "bridge_00000015_0021",
+      "b": "bridge_00000015_0014",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0409
+      "strength": 1.0080000000000002,
+      "area": 0.0667
     },
     {
       "a": "bridge_00000015_0010",
-      "b": "bridge_00000015_0030",
+      "b": "bridge_00000015_0015",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0377
-    },
-    {
-      "a": "bridge_00000015_0010",
-      "b": "bridge_00000015_0031",
-      "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0377
-    },
-    {
-      "a": "bridge_00000015_0010",
-      "b": "bridge_00000015_0032",
-      "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0366
+      "strength": 1.0080000000000002,
+      "area": 0.0667
     },
     {
       "a": "bridge_00000015_0011",
       "b": "bridge_00000015_0012",
       "kind": "contact",
-      "strength": 0.9,
-      "area": 0.7161
+      "strength": 1.0080000000000002,
+      "area": 0.0667
     },
     {
       "a": "bridge_00000015_0011",
-      "b": "bridge_00000015_0021",
+      "b": "bridge_00000015_0013",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0409
+      "strength": 1.0080000000000002,
+      "area": 0.0667
     },
     {
       "a": "bridge_00000015_0011",
-      "b": "bridge_00000015_0022",
+      "b": "bridge_00000015_0014",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0393
+      "strength": 1.0080000000000002,
+      "area": 0.0667
     },
     {
       "a": "bridge_00000015_0011",
-      "b": "bridge_00000015_0032",
+      "b": "bridge_00000015_0015",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0366
-    },
-    {
-      "a": "bridge_00000015_0011",
-      "b": "bridge_00000015_0033",
-      "kind": "contact",
-      "strength": 0.405,
-      "area": 0.042
+      "strength": 1.0080000000000002,
+      "area": 0.0667
     },
     {
       "a": "bridge_00000015_0012",
       "b": "bridge_00000015_0013",
       "kind": "contact",
-      "strength": 0.9,
-      "area": 0.7161
+      "strength": 1.0080000000000002,
+      "area": 0.0667
     },
     {
       "a": "bridge_00000015_0012",
-      "b": "bridge_00000015_0022",
+      "b": "bridge_00000015_0014",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0393
+      "strength": 1.0080000000000002,
+      "area": 0.0667
     },
     {
       "a": "bridge_00000015_0012",
-      "b": "bridge_00000015_0023",
+      "b": "bridge_00000015_0015",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0392
+      "strength": 1.0080000000000002,
+      "area": 0.0667
     },
     {
       "a": "bridge_00000015_0012",
-      "b": "bridge_00000015_0033",
+      "b": "bridge_00000015_0016",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.042
+      "strength": 0.9450000000000001,
+      "area": 0.0605
     },
     {
       "a": "bridge_00000015_0012",
-      "b": "bridge_00000015_0034",
+      "b": "bridge_00000015_0017",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0405
+      "strength": 0.9450000000000001,
+      "area": 0.0605
     },
     {
       "a": "bridge_00000015_0012",
-      "b": "bridge_00000015_0035",
+      "b": "bridge_00000015_0018",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0413
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0012",
+      "b": "bridge_00000015_0019",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
     },
     {
       "a": "bridge_00000015_0013",
       "b": "bridge_00000015_0014",
       "kind": "contact",
-      "strength": 0.9,
-      "area": 0.2926
+      "strength": 1.0080000000000002,
+      "area": 0.0667
     },
     {
       "a": "bridge_00000015_0013",
-      "b": "bridge_00000015_0023",
+      "b": "bridge_00000015_0015",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0392
+      "strength": 1.0080000000000002,
+      "area": 0.0667
     },
     {
       "a": "bridge_00000015_0013",
-      "b": "bridge_00000015_0024",
+      "b": "bridge_00000015_0016",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0377
+      "strength": 0.9450000000000001,
+      "area": 0.0605
     },
     {
       "a": "bridge_00000015_0013",
-      "b": "bridge_00000015_0025",
+      "b": "bridge_00000015_0017",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0364
+      "strength": 0.9450000000000001,
+      "area": 0.0605
     },
     {
       "a": "bridge_00000015_0013",
-      "b": "bridge_00000015_0034",
+      "b": "bridge_00000015_0018",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0405
+      "strength": 0.9450000000000001,
+      "area": 0.0605
     },
     {
       "a": "bridge_00000015_0013",
-      "b": "bridge_00000015_0035",
+      "b": "bridge_00000015_0019",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0413
-    },
-    {
-      "a": "bridge_00000015_0013",
-      "b": "bridge_00000015_0036",
-      "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0398
+      "strength": 0.9450000000000001,
+      "area": 0.0605
     },
     {
       "a": "bridge_00000015_0014",
-      "b": "bridge_00000015_0025",
+      "b": "bridge_00000015_0015",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0213
+      "strength": 1.0080000000000002,
+      "area": 0.0667
     },
     {
       "a": "bridge_00000015_0014",
-      "b": "bridge_00000015_0036",
+      "b": "bridge_00000015_0016",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0213
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0014",
+      "b": "bridge_00000015_0017",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0014",
+      "b": "bridge_00000015_0018",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0014",
+      "b": "bridge_00000015_0019",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
     },
     {
       "a": "bridge_00000015_0015",
       "b": "bridge_00000015_0016",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0373
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0015",
+      "b": "bridge_00000015_0017",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0015",
+      "b": "bridge_00000015_0018",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0015",
+      "b": "bridge_00000015_0019",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
     },
     {
       "a": "bridge_00000015_0016",
       "b": "bridge_00000015_0017",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.04
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0016",
+      "b": "bridge_00000015_0018",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0016",
+      "b": "bridge_00000015_0019",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0016",
+      "b": "bridge_00000015_0042",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0016",
+      "b": "bridge_00000015_0043",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0016",
+      "b": "bridge_00000015_0044",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0016",
+      "b": "bridge_00000015_0045",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
     },
     {
       "a": "bridge_00000015_0017",
       "b": "bridge_00000015_0018",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0391
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0017",
+      "b": "bridge_00000015_0019",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0017",
+      "b": "bridge_00000015_0042",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0017",
+      "b": "bridge_00000015_0043",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0017",
+      "b": "bridge_00000015_0044",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0017",
+      "b": "bridge_00000015_0045",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
     },
     {
       "a": "bridge_00000015_0018",
       "b": "bridge_00000015_0019",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0376
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0018",
+      "b": "bridge_00000015_0042",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0018",
+      "b": "bridge_00000015_0043",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0018",
+      "b": "bridge_00000015_0044",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0018",
+      "b": "bridge_00000015_0045",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
     },
     {
       "a": "bridge_00000015_0019",
-      "b": "bridge_00000015_0020",
+      "b": "bridge_00000015_0042",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0376
+      "strength": 0.9,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0019",
+      "b": "bridge_00000015_0043",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0019",
+      "b": "bridge_00000015_0044",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0019",
+      "b": "bridge_00000015_0045",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
     },
     {
       "a": "bridge_00000015_0020",
       "b": "bridge_00000015_0021",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0408
+      "strength": 1.305,
+      "area": 0.0871
+    },
+    {
+      "a": "bridge_00000015_0020",
+      "b": "bridge_00000015_0022",
+      "kind": "contact",
+      "strength": 1.305,
+      "area": 0.0871
+    },
+    {
+      "a": "bridge_00000015_0020",
+      "b": "bridge_00000015_0023",
+      "kind": "contact",
+      "strength": 1.305,
+      "area": 0.0871
+    },
+    {
+      "a": "bridge_00000015_0020",
+      "b": "bridge_00000015_0024",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0020",
+      "b": "bridge_00000015_0025",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0020",
+      "b": "bridge_00000015_0026",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0020",
+      "b": "bridge_00000015_0027",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
     },
     {
       "a": "bridge_00000015_0021",
       "b": "bridge_00000015_0022",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0393
+      "strength": 1.305,
+      "area": 0.0871
+    },
+    {
+      "a": "bridge_00000015_0021",
+      "b": "bridge_00000015_0023",
+      "kind": "contact",
+      "strength": 1.305,
+      "area": 0.0871
+    },
+    {
+      "a": "bridge_00000015_0021",
+      "b": "bridge_00000015_0024",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0021",
+      "b": "bridge_00000015_0025",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0021",
+      "b": "bridge_00000015_0026",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0021",
+      "b": "bridge_00000015_0027",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
     },
     {
       "a": "bridge_00000015_0022",
       "b": "bridge_00000015_0023",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0392
+      "strength": 1.305,
+      "area": 0.0871
+    },
+    {
+      "a": "bridge_00000015_0022",
+      "b": "bridge_00000015_0024",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0022",
+      "b": "bridge_00000015_0025",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0022",
+      "b": "bridge_00000015_0026",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0022",
+      "b": "bridge_00000015_0027",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
     },
     {
       "a": "bridge_00000015_0023",
       "b": "bridge_00000015_0024",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0377
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0023",
+      "b": "bridge_00000015_0025",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0023",
+      "b": "bridge_00000015_0026",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0023",
+      "b": "bridge_00000015_0027",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
     },
     {
       "a": "bridge_00000015_0024",
       "b": "bridge_00000015_0025",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0364
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0024",
+      "b": "bridge_00000015_0026",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0024",
+      "b": "bridge_00000015_0027",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0024",
+      "b": "bridge_00000015_0028",
+      "kind": "contact",
+      "strength": 1.098,
+      "area": 0.0732
+    },
+    {
+      "a": "bridge_00000015_0024",
+      "b": "bridge_00000015_0029",
+      "kind": "contact",
+      "strength": 1.098,
+      "area": 0.0732
+    },
+    {
+      "a": "bridge_00000015_0024",
+      "b": "bridge_00000015_0030",
+      "kind": "contact",
+      "strength": 1.098,
+      "area": 0.0732
+    },
+    {
+      "a": "bridge_00000015_0024",
+      "b": "bridge_00000015_0031",
+      "kind": "contact",
+      "strength": 1.098,
+      "area": 0.0732
+    },
+    {
+      "a": "bridge_00000015_0025",
+      "b": "bridge_00000015_0026",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0025",
+      "b": "bridge_00000015_0027",
+      "kind": "contact",
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0025",
+      "b": "bridge_00000015_0028",
+      "kind": "contact",
+      "strength": 1.098,
+      "area": 0.0732
+    },
+    {
+      "a": "bridge_00000015_0025",
+      "b": "bridge_00000015_0029",
+      "kind": "contact",
+      "strength": 1.098,
+      "area": 0.0732
+    },
+    {
+      "a": "bridge_00000015_0025",
+      "b": "bridge_00000015_0030",
+      "kind": "contact",
+      "strength": 1.098,
+      "area": 0.0732
+    },
+    {
+      "a": "bridge_00000015_0025",
+      "b": "bridge_00000015_0031",
+      "kind": "contact",
+      "strength": 1.098,
+      "area": 0.0732
     },
     {
       "a": "bridge_00000015_0026",
       "b": "bridge_00000015_0027",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0385
+      "strength": 1.1880000000000002,
+      "area": 0.08
+    },
+    {
+      "a": "bridge_00000015_0026",
+      "b": "bridge_00000015_0028",
+      "kind": "contact",
+      "strength": 1.098,
+      "area": 0.0732
+    },
+    {
+      "a": "bridge_00000015_0026",
+      "b": "bridge_00000015_0029",
+      "kind": "contact",
+      "strength": 1.098,
+      "area": 0.0732
+    },
+    {
+      "a": "bridge_00000015_0026",
+      "b": "bridge_00000015_0030",
+      "kind": "contact",
+      "strength": 1.098,
+      "area": 0.0732
+    },
+    {
+      "a": "bridge_00000015_0026",
+      "b": "bridge_00000015_0031",
+      "kind": "contact",
+      "strength": 1.098,
+      "area": 0.0732
     },
     {
       "a": "bridge_00000015_0027",
       "b": "bridge_00000015_0028",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0368
+      "strength": 1.098,
+      "area": 0.0732
+    },
+    {
+      "a": "bridge_00000015_0027",
+      "b": "bridge_00000015_0029",
+      "kind": "contact",
+      "strength": 1.098,
+      "area": 0.0732
+    },
+    {
+      "a": "bridge_00000015_0027",
+      "b": "bridge_00000015_0030",
+      "kind": "contact",
+      "strength": 1.098,
+      "area": 0.0732
+    },
+    {
+      "a": "bridge_00000015_0027",
+      "b": "bridge_00000015_0031",
+      "kind": "contact",
+      "strength": 1.098,
+      "area": 0.0732
     },
     {
       "a": "bridge_00000015_0028",
       "b": "bridge_00000015_0029",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0368
+      "strength": 1.098,
+      "area": 0.0732
+    },
+    {
+      "a": "bridge_00000015_0028",
+      "b": "bridge_00000015_0030",
+      "kind": "contact",
+      "strength": 1.098,
+      "area": 0.0732
+    },
+    {
+      "a": "bridge_00000015_0028",
+      "b": "bridge_00000015_0031",
+      "kind": "contact",
+      "strength": 1.098,
+      "area": 0.0732
+    },
+    {
+      "a": "bridge_00000015_0028",
+      "b": "bridge_00000015_0032",
+      "kind": "contact",
+      "strength": 1.0080000000000002,
+      "area": 0.0667
+    },
+    {
+      "a": "bridge_00000015_0028",
+      "b": "bridge_00000015_0033",
+      "kind": "contact",
+      "strength": 1.0080000000000002,
+      "area": 0.0667
+    },
+    {
+      "a": "bridge_00000015_0028",
+      "b": "bridge_00000015_0034",
+      "kind": "contact",
+      "strength": 1.0080000000000002,
+      "area": 0.0667
+    },
+    {
+      "a": "bridge_00000015_0028",
+      "b": "bridge_00000015_0035",
+      "kind": "contact",
+      "strength": 1.0080000000000002,
+      "area": 0.0667
     },
     {
       "a": "bridge_00000015_0029",
       "b": "bridge_00000015_0030",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0377
+      "strength": 1.098,
+      "area": 0.0732
+    },
+    {
+      "a": "bridge_00000015_0029",
+      "b": "bridge_00000015_0031",
+      "kind": "contact",
+      "strength": 1.098,
+      "area": 0.0732
+    },
+    {
+      "a": "bridge_00000015_0029",
+      "b": "bridge_00000015_0032",
+      "kind": "contact",
+      "strength": 1.0080000000000002,
+      "area": 0.0667
+    },
+    {
+      "a": "bridge_00000015_0029",
+      "b": "bridge_00000015_0033",
+      "kind": "contact",
+      "strength": 1.0080000000000002,
+      "area": 0.0667
+    },
+    {
+      "a": "bridge_00000015_0029",
+      "b": "bridge_00000015_0034",
+      "kind": "contact",
+      "strength": 1.0080000000000002,
+      "area": 0.0667
+    },
+    {
+      "a": "bridge_00000015_0029",
+      "b": "bridge_00000015_0035",
+      "kind": "contact",
+      "strength": 1.0080000000000002,
+      "area": 0.0667
     },
     {
       "a": "bridge_00000015_0030",
       "b": "bridge_00000015_0031",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0377
+      "strength": 1.098,
+      "area": 0.0732
+    },
+    {
+      "a": "bridge_00000015_0030",
+      "b": "bridge_00000015_0032",
+      "kind": "contact",
+      "strength": 1.0080000000000002,
+      "area": 0.0667
+    },
+    {
+      "a": "bridge_00000015_0030",
+      "b": "bridge_00000015_0033",
+      "kind": "contact",
+      "strength": 1.0080000000000002,
+      "area": 0.0667
+    },
+    {
+      "a": "bridge_00000015_0030",
+      "b": "bridge_00000015_0034",
+      "kind": "contact",
+      "strength": 1.0080000000000002,
+      "area": 0.0667
+    },
+    {
+      "a": "bridge_00000015_0030",
+      "b": "bridge_00000015_0035",
+      "kind": "contact",
+      "strength": 1.0080000000000002,
+      "area": 0.0667
     },
     {
       "a": "bridge_00000015_0031",
       "b": "bridge_00000015_0032",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0366
+      "strength": 1.0080000000000002,
+      "area": 0.0667
+    },
+    {
+      "a": "bridge_00000015_0031",
+      "b": "bridge_00000015_0033",
+      "kind": "contact",
+      "strength": 1.0080000000000002,
+      "area": 0.0667
+    },
+    {
+      "a": "bridge_00000015_0031",
+      "b": "bridge_00000015_0034",
+      "kind": "contact",
+      "strength": 1.0080000000000002,
+      "area": 0.0667
+    },
+    {
+      "a": "bridge_00000015_0031",
+      "b": "bridge_00000015_0035",
+      "kind": "contact",
+      "strength": 1.0080000000000002,
+      "area": 0.0667
     },
     {
       "a": "bridge_00000015_0032",
       "b": "bridge_00000015_0033",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0366
+      "strength": 1.0080000000000002,
+      "area": 0.0667
+    },
+    {
+      "a": "bridge_00000015_0032",
+      "b": "bridge_00000015_0034",
+      "kind": "contact",
+      "strength": 1.0080000000000002,
+      "area": 0.0667
+    },
+    {
+      "a": "bridge_00000015_0032",
+      "b": "bridge_00000015_0035",
+      "kind": "contact",
+      "strength": 1.0080000000000002,
+      "area": 0.0667
+    },
+    {
+      "a": "bridge_00000015_0032",
+      "b": "bridge_00000015_0036",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0032",
+      "b": "bridge_00000015_0037",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0032",
+      "b": "bridge_00000015_0038",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0032",
+      "b": "bridge_00000015_0039",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
     },
     {
       "a": "bridge_00000015_0033",
       "b": "bridge_00000015_0034",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0405
+      "strength": 1.0080000000000002,
+      "area": 0.0667
+    },
+    {
+      "a": "bridge_00000015_0033",
+      "b": "bridge_00000015_0035",
+      "kind": "contact",
+      "strength": 1.0080000000000002,
+      "area": 0.0667
+    },
+    {
+      "a": "bridge_00000015_0033",
+      "b": "bridge_00000015_0036",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0033",
+      "b": "bridge_00000015_0037",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0033",
+      "b": "bridge_00000015_0038",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0033",
+      "b": "bridge_00000015_0039",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
     },
     {
       "a": "bridge_00000015_0034",
       "b": "bridge_00000015_0035",
       "kind": "contact",
-      "strength": 0.405,
-      "area": 0.0405
+      "strength": 1.0080000000000002,
+      "area": 0.0667
+    },
+    {
+      "a": "bridge_00000015_0034",
+      "b": "bridge_00000015_0036",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0034",
+      "b": "bridge_00000015_0037",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0034",
+      "b": "bridge_00000015_0038",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0034",
+      "b": "bridge_00000015_0039",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
     },
     {
       "a": "bridge_00000015_0035",
       "b": "bridge_00000015_0036",
       "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0035",
+      "b": "bridge_00000015_0037",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0035",
+      "b": "bridge_00000015_0038",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0035",
+      "b": "bridge_00000015_0039",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0036",
+      "b": "bridge_00000015_0037",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0036",
+      "b": "bridge_00000015_0038",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0036",
+      "b": "bridge_00000015_0039",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0036",
+      "b": "bridge_00000015_0064",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0036",
+      "b": "bridge_00000015_0065",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0036",
+      "b": "bridge_00000015_0066",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0036",
+      "b": "bridge_00000015_0067",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0037",
+      "b": "bridge_00000015_0038",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0037",
+      "b": "bridge_00000015_0039",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0037",
+      "b": "bridge_00000015_0062",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0037",
+      "b": "bridge_00000015_0063",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0037",
+      "b": "bridge_00000015_0064",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0037",
+      "b": "bridge_00000015_0065",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0038",
+      "b": "bridge_00000015_0039",
+      "kind": "contact",
+      "strength": 0.9450000000000001,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0038",
+      "b": "bridge_00000015_0062",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0038",
+      "b": "bridge_00000015_0063",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0038",
+      "b": "bridge_00000015_0064",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0038",
+      "b": "bridge_00000015_0065",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0039",
+      "b": "bridge_00000015_0064",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0039",
+      "b": "bridge_00000015_0065",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0039",
+      "b": "bridge_00000015_0066",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0039",
+      "b": "bridge_00000015_0067",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0605
+    },
+    {
+      "a": "bridge_00000015_0040",
+      "b": "bridge_00000015_0041",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0040",
+      "b": "bridge_00000015_0042",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0040",
+      "b": "bridge_00000015_0043",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0040",
+      "b": "bridge_00000015_0070",
+      "kind": "contact",
       "strength": 0.405,
-      "area": 0.0398
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0041",
+      "b": "bridge_00000015_0042",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0041",
+      "b": "bridge_00000015_0043",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0041",
+      "b": "bridge_00000015_0083",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0042",
+      "b": "bridge_00000015_0043",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0042",
+      "b": "bridge_00000015_0044",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0042",
+      "b": "bridge_00000015_0045",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0042",
+      "b": "bridge_00000015_0070",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0042",
+      "b": "bridge_00000015_0071",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0043",
+      "b": "bridge_00000015_0044",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0043",
+      "b": "bridge_00000015_0045",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0043",
+      "b": "bridge_00000015_0083",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0043",
+      "b": "bridge_00000015_0084",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0044",
+      "b": "bridge_00000015_0045",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0044",
+      "b": "bridge_00000015_0046",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0044",
+      "b": "bridge_00000015_0047",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0044",
+      "b": "bridge_00000015_0071",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0044",
+      "b": "bridge_00000015_0072",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0045",
+      "b": "bridge_00000015_0046",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0045",
+      "b": "bridge_00000015_0047",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0045",
+      "b": "bridge_00000015_0084",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0045",
+      "b": "bridge_00000015_0085",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0046",
+      "b": "bridge_00000015_0047",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0046",
+      "b": "bridge_00000015_0048",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0046",
+      "b": "bridge_00000015_0049",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0046",
+      "b": "bridge_00000015_0072",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0046",
+      "b": "bridge_00000015_0073",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0047",
+      "b": "bridge_00000015_0048",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0047",
+      "b": "bridge_00000015_0049",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0047",
+      "b": "bridge_00000015_0085",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0047",
+      "b": "bridge_00000015_0086",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0048",
+      "b": "bridge_00000015_0049",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0048",
+      "b": "bridge_00000015_0050",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0048",
+      "b": "bridge_00000015_0051",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0048",
+      "b": "bridge_00000015_0073",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0048",
+      "b": "bridge_00000015_0074",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0049",
+      "b": "bridge_00000015_0050",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0049",
+      "b": "bridge_00000015_0051",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0049",
+      "b": "bridge_00000015_0086",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0049",
+      "b": "bridge_00000015_0087",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0050",
+      "b": "bridge_00000015_0051",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0050",
+      "b": "bridge_00000015_0052",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0050",
+      "b": "bridge_00000015_0053",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0050",
+      "b": "bridge_00000015_0074",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0050",
+      "b": "bridge_00000015_0075",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0051",
+      "b": "bridge_00000015_0052",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0051",
+      "b": "bridge_00000015_0053",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0051",
+      "b": "bridge_00000015_0087",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0051",
+      "b": "bridge_00000015_0088",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0052",
+      "b": "bridge_00000015_0053",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0052",
+      "b": "bridge_00000015_0054",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0052",
+      "b": "bridge_00000015_0055",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0052",
+      "b": "bridge_00000015_0074",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0052",
+      "b": "bridge_00000015_0075",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0052",
+      "b": "bridge_00000015_0076",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0053",
+      "b": "bridge_00000015_0054",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0053",
+      "b": "bridge_00000015_0055",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0053",
+      "b": "bridge_00000015_0088",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0053",
+      "b": "bridge_00000015_0089",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0054",
+      "b": "bridge_00000015_0055",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0054",
+      "b": "bridge_00000015_0056",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0054",
+      "b": "bridge_00000015_0057",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0054",
+      "b": "bridge_00000015_0075",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0054",
+      "b": "bridge_00000015_0076",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0054",
+      "b": "bridge_00000015_0077",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0055",
+      "b": "bridge_00000015_0056",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0055",
+      "b": "bridge_00000015_0057",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0055",
+      "b": "bridge_00000015_0089",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0055",
+      "b": "bridge_00000015_0090",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0287
+    },
+    {
+      "a": "bridge_00000015_0056",
+      "b": "bridge_00000015_0057",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0056",
+      "b": "bridge_00000015_0058",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0056",
+      "b": "bridge_00000015_0059",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0056",
+      "b": "bridge_00000015_0076",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0056",
+      "b": "bridge_00000015_0077",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0056",
+      "b": "bridge_00000015_0078",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0057",
+      "b": "bridge_00000015_0058",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0057",
+      "b": "bridge_00000015_0059",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0057",
+      "b": "bridge_00000015_0090",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0287
+    },
+    {
+      "a": "bridge_00000015_0057",
+      "b": "bridge_00000015_0091",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.029
+    },
+    {
+      "a": "bridge_00000015_0058",
+      "b": "bridge_00000015_0059",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0058",
+      "b": "bridge_00000015_0060",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0058",
+      "b": "bridge_00000015_0061",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0058",
+      "b": "bridge_00000015_0077",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0058",
+      "b": "bridge_00000015_0078",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0058",
+      "b": "bridge_00000015_0079",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0059",
+      "b": "bridge_00000015_0060",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0059",
+      "b": "bridge_00000015_0061",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0059",
+      "b": "bridge_00000015_0091",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.029
+    },
+    {
+      "a": "bridge_00000015_0059",
+      "b": "bridge_00000015_0092",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0060",
+      "b": "bridge_00000015_0061",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0060",
+      "b": "bridge_00000015_0062",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0060",
+      "b": "bridge_00000015_0063",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0060",
+      "b": "bridge_00000015_0078",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0060",
+      "b": "bridge_00000015_0079",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0060",
+      "b": "bridge_00000015_0080",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0061",
+      "b": "bridge_00000015_0062",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0061",
+      "b": "bridge_00000015_0063",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0061",
+      "b": "bridge_00000015_0092",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0061",
+      "b": "bridge_00000015_0093",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0062",
+      "b": "bridge_00000015_0063",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0062",
+      "b": "bridge_00000015_0064",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0062",
+      "b": "bridge_00000015_0065",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0062",
+      "b": "bridge_00000015_0079",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0062",
+      "b": "bridge_00000015_0080",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0062",
+      "b": "bridge_00000015_0081",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0063",
+      "b": "bridge_00000015_0064",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0063",
+      "b": "bridge_00000015_0065",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0063",
+      "b": "bridge_00000015_0093",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0063",
+      "b": "bridge_00000015_0094",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0064",
+      "b": "bridge_00000015_0065",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0064",
+      "b": "bridge_00000015_0066",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0064",
+      "b": "bridge_00000015_0067",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0064",
+      "b": "bridge_00000015_0080",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0064",
+      "b": "bridge_00000015_0081",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0064",
+      "b": "bridge_00000015_0082",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0065",
+      "b": "bridge_00000015_0066",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0065",
+      "b": "bridge_00000015_0067",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0065",
+      "b": "bridge_00000015_0094",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0065",
+      "b": "bridge_00000015_0095",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0066",
+      "b": "bridge_00000015_0067",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.1922
+    },
+    {
+      "a": "bridge_00000015_0066",
+      "b": "bridge_00000015_0068",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0998
+    },
+    {
+      "a": "bridge_00000015_0066",
+      "b": "bridge_00000015_0069",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0998
+    },
+    {
+      "a": "bridge_00000015_0066",
+      "b": "bridge_00000015_0081",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0066",
+      "b": "bridge_00000015_0082",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0067",
+      "b": "bridge_00000015_0068",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0998
+    },
+    {
+      "a": "bridge_00000015_0067",
+      "b": "bridge_00000015_0069",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0998
+    },
+    {
+      "a": "bridge_00000015_0067",
+      "b": "bridge_00000015_0095",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0067",
+      "b": "bridge_00000015_0096",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0068",
+      "b": "bridge_00000015_0069",
+      "kind": "contact",
+      "strength": 0.9,
+      "area": 0.0998
+    },
+    {
+      "a": "bridge_00000015_0068",
+      "b": "bridge_00000015_0082",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0151
+    },
+    {
+      "a": "bridge_00000015_0069",
+      "b": "bridge_00000015_0096",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0151
+    },
+    {
+      "a": "bridge_00000015_0070",
+      "b": "bridge_00000015_0071",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0295
+    },
+    {
+      "a": "bridge_00000015_0071",
+      "b": "bridge_00000015_0072",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0295
+    },
+    {
+      "a": "bridge_00000015_0072",
+      "b": "bridge_00000015_0073",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0326
+    },
+    {
+      "a": "bridge_00000015_0073",
+      "b": "bridge_00000015_0074",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0319
+    },
+    {
+      "a": "bridge_00000015_0074",
+      "b": "bridge_00000015_0075",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0319
+    },
+    {
+      "a": "bridge_00000015_0075",
+      "b": "bridge_00000015_0076",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0312
+    },
+    {
+      "a": "bridge_00000015_0076",
+      "b": "bridge_00000015_0077",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0312
+    },
+    {
+      "a": "bridge_00000015_0077",
+      "b": "bridge_00000015_0078",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0078",
+      "b": "bridge_00000015_0079",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0291
+    },
+    {
+      "a": "bridge_00000015_0079",
+      "b": "bridge_00000015_0080",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0307
+    },
+    {
+      "a": "bridge_00000015_0080",
+      "b": "bridge_00000015_0081",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0295
+    },
+    {
+      "a": "bridge_00000015_0081",
+      "b": "bridge_00000015_0082",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0295
+    },
+    {
+      "a": "bridge_00000015_0083",
+      "b": "bridge_00000015_0084",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0304
+    },
+    {
+      "a": "bridge_00000015_0084",
+      "b": "bridge_00000015_0085",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0302
+    },
+    {
+      "a": "bridge_00000015_0085",
+      "b": "bridge_00000015_0086",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0302
+    },
+    {
+      "a": "bridge_00000015_0086",
+      "b": "bridge_00000015_0087",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0303
+    },
+    {
+      "a": "bridge_00000015_0087",
+      "b": "bridge_00000015_0088",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0303
+    },
+    {
+      "a": "bridge_00000015_0088",
+      "b": "bridge_00000015_0089",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0303
+    },
+    {
+      "a": "bridge_00000015_0089",
+      "b": "bridge_00000015_0090",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0287
+    },
+    {
+      "a": "bridge_00000015_0090",
+      "b": "bridge_00000015_0091",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0287
+    },
+    {
+      "a": "bridge_00000015_0091",
+      "b": "bridge_00000015_0092",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.029
+    },
+    {
+      "a": "bridge_00000015_0092",
+      "b": "bridge_00000015_0093",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0318
+    },
+    {
+      "a": "bridge_00000015_0093",
+      "b": "bridge_00000015_0094",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0308
+    },
+    {
+      "a": "bridge_00000015_0094",
+      "b": "bridge_00000015_0095",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0308
+    },
+    {
+      "a": "bridge_00000015_0095",
+      "b": "bridge_00000015_0096",
+      "kind": "contact",
+      "strength": 0.405,
+      "area": 0.0308
     }
   ],
   "anchors": [
     "bridge_00000015_0000",
-    "bridge_00000015_0003"
+    "bridge_00000015_0001",
+    "bridge_00000015_0002",
+    "bridge_00000015_0003",
+    "bridge_00000015_0004",
+    "bridge_00000015_0005",
+    "bridge_00000015_0006",
+    "bridge_00000015_0007",
+    "bridge_00000015_0020",
+    "bridge_00000015_0021",
+    "bridge_00000015_0022",
+    "bridge_00000015_0023",
+    "bridge_00000015_0024",
+    "bridge_00000015_0025",
+    "bridge_00000015_0026",
+    "bridge_00000015_0027"
   ],
   "materials": [
     "CitadelAshlar",
     "CitadelRecess",
     "CitadelTrim",
     "BrokenInterior"
-  ],
-  "hierarchy_bake": {
-    "schema": "destruction.hierarchy.v1",
-    "expanded_parents": [],
-    "roles": [
-      "infill_wall",
-      "structural_wall"
-    ],
-    "seed": 0
-  }
+  ]
 }

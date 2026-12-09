@@ -10,15 +10,15 @@
       "unsupported_clusters": 1,
       "clusters": [
         {
-          "chunks": 12,
-          "mass": 7.483,
-          "lever_m": 0.99,
+          "chunks": 50,
+          "mass": 5.311,
+          "lever_m": 0.257,
           "com_drop_m": 0.97,
           "tip_deg": 80.0,
           "final_com": [
-            1.58,
+            1.389,
             -0.97,
-            1.31
+            1.016
           ]
         }
       ],
