@@ -74,15 +74,19 @@
         "ok": true,
         "scenario": "C",
         "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/pillar_11.fbx",
-        "broken_chunks": 7,
-        "removed_meshes": 7,
-        "total_chunks": 7,
+        "broken_chunks": 5,
+        "removed_meshes": 5,
+        "total_chunks": 71,
         "before": "/agent/repos/mage-brawl/docs/unity/media/pillar_11_destruction_c_before.png",
         "after": "/agent/repos/mage-brawl/docs/unity/media/pillar_11_destruction_c_after.png",
         "meta": {
           "scenario": "C",
           "killed_foundations": [
-            "pillar_0000000b_0000"
+            "pillar_0000000b_0000",
+            "pillar_0000000b_0001",
+            "pillar_0000000b_0002",
+            "pillar_0000000b_0003",
+            "pillar_0000000b_0004"
           ],
           "collapse": true
         },
@@ -101,15 +105,25 @@
         "ok": true,
         "scenario": "E",
         "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/pillar_11.fbx",
-        "broken_chunks": 7,
-        "removed_meshes": 7,
-        "total_chunks": 7,
+        "broken_chunks": 71,
+        "removed_meshes": 71,
+        "total_chunks": 71,
         "before": "/agent/repos/mage-brawl/docs/unity/media/pillar_11_destruction_e_before.png",
         "after": "/agent/repos/mage-brawl/docs/unity/media/pillar_11_destruction_e_after.png",
         "meta": {
           "scenario": "E",
           "killed_anchors": [
-            "pillar_0000000b_0000"
+            "pillar_0000000b_0004",
+            "pillar_0000000b_0010",
+            "pillar_0000000b_0006",
+            "pillar_0000000b_0002",
+            "pillar_0000000b_0001",
+            "pillar_0000000b_0009",
+            "pillar_0000000b_0007",
+            "pillar_0000000b_0000",
+            "pillar_0000000b_0008",
+            "pillar_0000000b_0005",
+            "pillar_0000000b_0003"
           ],
           "collapse": true
         },
@@ -169,19 +183,19 @@
         "meta": {
           "scenario": "E",
           "killed_anchors": [
-            "tower_00000063_0008",
-            "tower_00000063_0000",
-            "tower_00000063_0088",
-            "tower_00000063_0004",
-            "tower_00000063_0001",
-            "tower_00000063_0002",
-            "tower_00000063_0005",
-            "tower_00000063_0011",
-            "tower_00000063_0003",
-            "tower_00000063_0007",
-            "tower_00000063_0010",
             "tower_00000063_0006",
-            "tower_00000063_0009"
+            "tower_00000063_0010",
+            "tower_00000063_0003",
+            "tower_00000063_0002",
+            "tower_00000063_0001",
+            "tower_00000063_0005",
+            "tower_00000063_0007",
+            "tower_00000063_0009",
+            "tower_00000063_0008",
+            "tower_00000063_0011",
+            "tower_00000063_0000",
+            "tower_00000063_0004",
+            "tower_00000063_0088"
           ],
           "collapse": true
         },
@@ -200,15 +214,22 @@
         "ok": true,
         "scenario": "C",
         "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/bridge_21.fbx",
-        "broken_chunks": 1,
-        "removed_meshes": 1,
-        "total_chunks": 37,
+        "broken_chunks": 8,
+        "removed_meshes": 8,
+        "total_chunks": 97,
         "before": "/agent/repos/mage-brawl/docs/unity/media/bridge_21_destruction_c_before.png",
         "after": "/agent/repos/mage-brawl/docs/unity/media/bridge_21_destruction_c_after.png",
         "meta": {
           "scenario": "C",
           "killed_foundations": [
-            "bridge_00000015_0000"
+            "bridge_00000015_0000",
+            "bridge_00000015_0001",
+            "bridge_00000015_0002",
+            "bridge_00000015_0003",
+            "bridge_00000015_0004",
+            "bridge_00000015_0005",
+            "bridge_00000015_0006",
+            "bridge_00000015_0007"
           ],
           "collapse": true
         },
@@ -227,9 +248,9 @@
         "ok": true,
         "scenario": "F",
         "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/bridge_21.fbx",
-        "broken_chunks": 3,
-        "removed_meshes": 3,
-        "total_chunks": 37,
+        "broken_chunks": 20,
+        "removed_meshes": 20,
+        "total_chunks": 97,
         "before": "/agent/repos/mage-brawl/docs/unity/media/bridge_21_destruction_f_before.png",
         "after": "/agent/repos/mage-brawl/docs/unity/media/bridge_21_destruction_f_after.png",
         "meta": {
@@ -237,7 +258,24 @@
           "killed_piers": [
             "bridge_00000015_0000",
             "bridge_00000015_0001",
-            "bridge_00000015_0002"
+            "bridge_00000015_0002",
+            "bridge_00000015_0003",
+            "bridge_00000015_0004",
+            "bridge_00000015_0005",
+            "bridge_00000015_0006",
+            "bridge_00000015_0007",
+            "bridge_00000015_0008",
+            "bridge_00000015_0009",
+            "bridge_00000015_0010",
+            "bridge_00000015_0011",
+            "bridge_00000015_0012",
+            "bridge_00000015_0013",
+            "bridge_00000015_0014",
+            "bridge_00000015_0015",
+            "bridge_00000015_0016",
+            "bridge_00000015_0017",
+            "bridge_00000015_0018",
+            "bridge_00000015_0019"
           ],
           "collapse": true
         },
@@ -256,15 +294,15 @@
         "ok": true,
         "scenario": "G",
         "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/wall_wood_07.fbx",
-        "broken_chunks": 5,
-        "removed_meshes": 5,
-        "total_chunks": 17,
+        "broken_chunks": 9,
+        "removed_meshes": 9,
+        "total_chunks": 77,
         "before": "/agent/repos/mage-brawl/docs/unity/media/wall_wood_07_destruction_g_before.png",
         "after": "/agent/repos/mage-brawl/docs/unity/media/wall_wood_07_destruction_g_after.png",
         "meta": {
           "scenario": "G",
           "point": [
-            0.02180000000000004,
+            0.01969999999999994,
             0.0,
             1.39
           ],
@@ -287,9 +325,9 @@
         "ok": true,
         "scenario": "G",
         "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/glass_03.fbx",
-        "broken_chunks": 11,
-        "removed_meshes": 11,
-        "total_chunks": 24,
+        "broken_chunks": 23,
+        "removed_meshes": 23,
+        "total_chunks": 46,
         "before": "/agent/repos/mage-brawl/docs/unity/media/glass_03_destruction_g_before.png",
         "after": "/agent/repos/mage-brawl/docs/unity/media/glass_03_destruction_g_after.png",
         "meta": {
@@ -303,7 +341,7 @@
           "intensity": 22,
           "material_contrast": true
         },
-        "localized": true,
+        "localized": false,
         "collapse": false,
         "proxy": true,
         "note": "Headless Blender mesh-removal demo \u2014 not PhysX PlayMode proof"
@@ -404,7 +442,7 @@
         "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/gate_33.fbx",
         "broken_chunks": 1,
         "removed_meshes": 1,
-        "total_chunks": 28,
+        "total_chunks": 76,
         "before": "/agent/repos/mage-brawl/docs/unity/media/gate_33_destruction_before.png",
         "after": "/agent/repos/mage-brawl/docs/unity/media/gate_33_destruction_after.png",
         "meta": {
@@ -433,16 +471,16 @@
         "ok": true,
         "scenario": "H",
         "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/gate_33.fbx",
-        "broken_chunks": 2,
-        "removed_meshes": 2,
-        "total_chunks": 28,
+        "broken_chunks": 14,
+        "removed_meshes": 14,
+        "total_chunks": 76,
         "before": "/agent/repos/mage-brawl/docs/unity/media/gate_33_destruction_h_before.png",
         "after": "/agent/repos/mage-brawl/docs/unity/media/gate_33_destruction_h_after.png",
         "meta": {
           "scenario": "H",
           "door_ids": [
-            "gate_00000021_0018",
-            "gate_00000021_0019"
+            "gate_00000021_0062",
+            "gate_00000021_0063"
           ],
           "doorway": true
         },

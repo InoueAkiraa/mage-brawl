@@ -1,12 +1,12 @@
 {
   "ok": true,
   "scenario": "C",
-  "fbx": "unity/Assets/BrawlArcano/Art/Generated/Buildings/pillar_11.fbx",
+  "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/pillar_11.fbx",
   "broken_chunks": 5,
   "removed_meshes": 5,
   "total_chunks": 71,
-  "before": "docs/unity/media/pillar_11_destruction_c_before.png",
-  "after": "docs/unity/media/pillar_11_destruction_c_after.png",
+  "before": "/agent/repos/mage-brawl/docs/unity/media/pillar_11_destruction_c_before.png",
+  "after": "/agent/repos/mage-brawl/docs/unity/media/pillar_11_destruction_c_after.png",
   "meta": {
     "scenario": "C",
     "killed_foundations": [

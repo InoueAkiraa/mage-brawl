@@ -230,9 +230,10 @@ def kit_column(kind: str, *, seed: int, height: float, radius: float, drums: int
 def kit_wall(kind: str, *, seed: int, width: float, height: float, depth: float) -> KitLayout:
     rng = random.Random(seed)
     lay = KitLayout(kind)
-    rows = max(3, int(height / 0.38))
+    # Finer ashlar courses for true localized holes (not whole-course vaporize).
+    rows = max(4, int(height / 0.32))
     pitch = height / rows
-    cols = max(4, int(width / 0.55))
+    cols = max(5, int(width / 0.45))
     lay.add("RuinBase", (0, 0, 0.1), (width + 0.2, depth + 0.25, 0.18), strength=1.4, anchored=True)
     stage_strength = {
         "RuinBase": 1.35,
@@ -718,10 +719,12 @@ def kit_reliquary(*, seed: int = 56) -> KitLayout:
     # Extra plinth corners (anchored) so base holes stay localized.
     for x, y in ((-0.85, -0.65), (0.85, -0.65), (-0.85, 0.65), (0.85, 0.65)):
         lay.add("RuinBase", (x, y, 0.12), (0.35, 0.32, 0.18), strength=1.45, anchored=True)
-    for i in range(5):
-        z = 0.32 + i * 0.32
+    courses = 7
+    pitch = (h - 0.35) / courses
+    for i in range(courses):
+        z = 0.32 + pitch * (i + 0.4)
         stage = stage_for(z, h)
-        # Hollow octagon-ish ring — skip center for cavity.
+        # Hollow octagon ring — full adjacency for localized cavity punches.
         for x, y in (
             (-0.75, 0),
             (0.75, 0),
@@ -732,17 +735,15 @@ def kit_reliquary(*, seed: int = 56) -> KitLayout:
             (-0.55, 0.45),
             (0.55, 0.45),
         ):
-            if i % 2 == 1 and abs(x) > 0.5 and abs(y) > 0.3:
-                continue  # alternate density while keeping adjacency
             lay.add(
                 stage,
                 (x + rng.uniform(-0.01, 0.01), y + rng.uniform(-0.01, 0.01), z),
-                (0.36, 0.32, 0.3),
+                (0.34, 0.30, pitch - 0.04),
                 strength=1.12 if i == 0 else 0.95,
             )
-    for j in range(4):
-        x = -w * 0.35 + j * (w * 0.7 / 3)
-        lay.add("DamageTop", (x, 0, h - 0.14), (w * 0.22, d * 0.7, 0.24), strength=0.8)
+    for j in range(6):
+        x = -w * 0.38 + j * (w * 0.76 / 5)
+        lay.add("DamageTop", (x, 0, h - 0.14), (w * 0.16, d * 0.7, 0.22), strength=0.8)
     lay.add("DamageTop", (0, 0, h + 0.1), (w * 0.55, d * 0.55, 0.18), strength=0.72)
     return lay
 
@@ -798,13 +799,13 @@ def kit_buttress(kind: str, *, seed: int, height: float = 7.0, ice: bool = False
         anchored=True,
         material=material,
     )
-    drums = 9
+    drums = 11
     pitch = (height - 0.55) / drums
-    wedges = 4
+    wedges = 6
     for i in range(drums):
         z = 0.42 + pitch * (i + 0.5)
         stage = stage_for(z, height)
-        r = 0.58 - i * 0.018 + rng.uniform(-0.01, 0.01)
+        r = 0.58 - i * 0.015 + rng.uniform(-0.01, 0.01)
         strength = 1.25 if i == 0 else 0.85 if stage == "DamageTop" else 1.05
         for wi in range(wedges):
             ang = (wi + 0.5) * (2.0 * math.pi / wedges) + rng.uniform(-0.03, 0.03)
@@ -818,26 +819,26 @@ def kit_buttress(kind: str, *, seed: int, height: float = 7.0, ice: bool = False
                 material=material,
             )
     # Diagonal flyer (pier mid → outer stub crown).
-    for j in range(6):
-        t = j / 5.0
+    for j in range(8):
+        t = j / 7.0
         x = 0.35 + t * 1.65
         z = height * 0.48 + t * (height * 0.28)
-        stage = "DamageMiddle" if j < 4 else "DamageTop"
+        stage = "DamageMiddle" if j < 5 else "DamageTop"
         lay.add(
             stage,
             (x, rng.uniform(-0.02, 0.02), z),
-            (0.52 - j * 0.02, 0.42, 0.34),
+            (0.50 - j * 0.015, 0.40, 0.32),
             strength=0.92 if stage == "DamageMiddle" else 0.78,
             material=material,
         )
     # Outer stub courses.
-    for i in range(4):
-        z = 0.45 + i * 0.42
+    for i in range(5):
+        z = 0.45 + i * 0.38
         stage = stage_for(z, height * 0.55)
         lay.add(
             stage,
             (2.05, 0.0, z),
-            (0.72 - i * 0.03, 0.72 - i * 0.03, 0.38),
+            (0.72 - i * 0.025, 0.72 - i * 0.025, 0.34),
             strength=1.1 if i == 0 else 0.95,
             material=material,
         )
@@ -982,12 +983,20 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
     if kind == "wall":
         return kit_wall(kind, seed=42, width=4.0, height=2.8, depth=0.55), 42, "stone_wall"
     if kind == "parapet":
-        # Denser courses than generic wall pitch for authored damage_parapet holes.
+        # Dense merlon ashlar for authored damage_parapet localized chip-outs.
         rng = random.Random(77)
         lay = KitLayout("parapet")
         width, height, depth = 3.5, 1.6, 0.45
         lay.add("RuinBase", (0, 0, 0.08), (width + 0.2, depth + 0.22, 0.16), strength=1.4, anchored=True)
-        rows, cols = 5, 8
+        for sx in (-1.0, 1.0):
+            lay.add(
+                "RuinBase",
+                (sx * width * 0.42, 0, 0.1),
+                (0.28, depth + 0.08, 0.18),
+                strength=1.35,
+                anchored=True,
+            )
+        rows, cols = 7, 10
         pitch = height / rows
         for i in range(rows):
             z = pitch * (i + 0.5)
@@ -1001,6 +1010,10 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
                     (width / count - 0.03, depth, pitch - 0.025),
                     strength=1.1 if stage != "DamageTop" else 0.8,
                 )
+        # Merlon caps along the top course.
+        for j in range(0, cols, 2):
+            x = -width / 2 + width * (j + 0.5) / cols
+            lay.add("DamageTop", (x, 0, height + 0.08), (width / cols * 0.7, depth * 0.85, 0.16), strength=0.75)
         return lay, 77, "stone_wall"
     if kind == "arcade":
         # Authored damage_arcade art keys need layout↔FBX id parity (do NOT PreferFactory).

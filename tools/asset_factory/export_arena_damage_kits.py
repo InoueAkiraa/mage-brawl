@@ -79,9 +79,9 @@ def kit_column(*, seed: int = 11, height: float = 4.0, radius: float = 0.42, dru
 def kit_wall(*, seed: int = 42, width: float = 4.0, height: float = 2.8, depth: float = 0.55) -> StagedMasonry:
     rng = random.Random(seed)
     staged = StagedMasonry()
-    rows = max(3, int(height / 0.38))
+    rows = max(4, int(height / 0.32))
     pitch = height / rows
-    cols = max(4, int(width / 0.55))
+    cols = max(5, int(width / 0.45))
     staged.block("RuinBase", (0, 0, 0.1), (width + 0.2, depth + 0.25, 0.18), "StoneDark", 0.04)
     for i in range(rows):
         z = pitch * (i + 0.5)
@@ -185,7 +185,9 @@ def kit_parapet(*, seed: int = 77) -> StagedMasonry:
     staged = StagedMasonry()
     width, height, depth = 3.5, 1.6, 0.45
     staged.block("RuinBase", (0, 0, 0.08), (width + 0.2, depth + 0.22, 0.16), "StoneDark", 0.05)
-    rows, cols = 5, 8
+    for sx in (-1.0, 1.0):
+        staged.block("RuinBase", (sx * width * 0.42, 0, 0.1), (0.28, depth + 0.08, 0.18), "StoneDark", 0.04)
+    rows, cols = 7, 10
     pitch = height / rows
     for i in range(rows):
         z = pitch * (i + 0.5)
@@ -200,6 +202,9 @@ def kit_parapet(*, seed: int = 77) -> StagedMasonry:
                 rng.choice(["Sandstone", "StoneLight"]),
                 0.03,
             )
+    for j in range(0, cols, 2):
+        x = -width / 2 + width * (j + 0.5) / cols
+        staged.block("DamageTop", (x, 0, height + 0.08), (width / cols * 0.7, depth * 0.85, 0.16), "StoneLight", 0.03)
     return staged
 
 
@@ -407,8 +412,10 @@ def kit_reliquary(*, seed: int = 56) -> StagedMasonry:
     staged.block("RuinBase", (0, 0, 0.1), (w + 0.25, d + 0.25, 0.22), "StoneDark", 0.05)
     for x, y in ((-0.85, -0.65), (0.85, -0.65), (-0.85, 0.65), (0.85, 0.65)):
         staged.block("RuinBase", (x, y, 0.12), (0.35, 0.32, 0.18), "StoneDark", 0.04)
-    for i in range(5):
-        z = 0.32 + i * 0.32
+    courses = 7
+    pitch = (h - 0.35) / courses
+    for i in range(courses):
+        z = 0.32 + pitch * (i + 0.4)
         stage = stage_for(z, h)
         for x, y in (
             (-0.75, 0),
@@ -420,18 +427,16 @@ def kit_reliquary(*, seed: int = 56) -> StagedMasonry:
             (-0.55, 0.45),
             (0.55, 0.45),
         ):
-            if i % 2 == 1 and abs(x) > 0.5 and abs(y) > 0.3:
-                continue
             staged.block(
                 stage,
                 (x + rng.uniform(-0.01, 0.01), y + rng.uniform(-0.01, 0.01), z),
-                (0.36, 0.32, 0.3),
+                (0.34, 0.30, pitch - 0.04),
                 rng.choice(ashlar),
                 0.03,
             )
-    for j in range(4):
-        x = -w * 0.35 + j * (w * 0.7 / 3)
-        staged.block("DamageTop", (x, 0, h - 0.14), (w * 0.22, d * 0.7, 0.24), "StoneLight", 0.035)
+    for j in range(6):
+        x = -w * 0.38 + j * (w * 0.76 / 5)
+        staged.block("DamageTop", (x, 0, h - 0.14), (w * 0.16, d * 0.7, 0.22), "StoneLight", 0.035)
     staged.block("DamageTop", (0, 0, h + 0.1), (w * 0.55, d * 0.55, 0.18), "Sandstone", 0.03)
     return staged
 
@@ -444,12 +449,12 @@ def kit_buttress(*, seed: int = 701, height: float = 7.05, ice: bool = False) ->
     ashlar = ["Patina", "StoneLight"] if ice else ["Sandstone", "StoneLight", "StoneDark"]
     staged.block("RuinBase", (0, 0, 0.14), (1.45, 1.25, 0.28), pier_mat, 0.05)
     staged.block("RuinBase", (2.05, 0, 0.12), (0.95, 0.95, 0.24), pier_mat, 0.05)
-    drums = 9
+    drums = 11
     pitch = (height - 0.55) / drums
-    wedges = 4
+    wedges = 6
     for i in range(drums):
         z = 0.42 + pitch * (i + 0.5)
-        r = 0.58 - i * 0.018 + rng.uniform(-0.01, 0.01)
+        r = 0.58 - i * 0.015 + rng.uniform(-0.01, 0.01)
         for wi in range(wedges):
             ang = (wi + 0.5) * (2.0 * math.pi / wedges) + rng.uniform(-0.03, 0.03)
             ox = r * 0.45 * math.cos(ang)
@@ -461,18 +466,18 @@ def kit_buttress(*, seed: int = 701, height: float = 7.05, ice: bool = False) ->
                 rng.choice(ashlar),
                 0.035,
             )
-    for j in range(6):
-        t = j / 5.0
+    for j in range(8):
+        t = j / 7.0
         x = 0.35 + t * 1.65
         z = height * 0.48 + t * (height * 0.28)
-        stage = "DamageMiddle" if j < 4 else "DamageTop"
-        staged.block(stage, (x, rng.uniform(-0.02, 0.02), z), (0.52 - j * 0.02, 0.42, 0.34), rng.choice(ashlar), 0.035)
-    for i in range(4):
-        z = 0.45 + i * 0.42
+        stage = "DamageMiddle" if j < 5 else "DamageTop"
+        staged.block(stage, (x, rng.uniform(-0.02, 0.02), z), (0.50 - j * 0.015, 0.40, 0.32), rng.choice(ashlar), 0.035)
+    for i in range(5):
+        z = 0.45 + i * 0.38
         staged.block(
             stage_for(z, height * 0.55),
             (2.05, 0, z),
-            (0.72 - i * 0.03, 0.72 - i * 0.03, 0.38),
+            (0.72 - i * 0.025, 0.72 - i * 0.025, 0.34),
             rng.choice(ashlar),
             0.035,
         )
@@ -503,6 +508,12 @@ KITS = {
 
 
 def main() -> None:
+    """Export procedural DamageKits.
+
+    PreferFactory kinds (column/tower/…) are overwritten here by thin drum
+    fallbacks — always re-run `export_damage_kits_from_layouts.py` afterward
+    so Art/Resources FBX keep Factory ashlar Block_* parity.
+    """
     OUT.mkdir(parents=True, exist_ok=True)
     rows = []
     for kind, factory in KITS.items():
@@ -515,6 +526,10 @@ def main() -> None:
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text(json.dumps(rows, indent=2) + "\n")
     print("WROTE", REPORT, len(rows), flush=True)
+    print(
+        "NOTE: re-run tools/asset_factory/export_damage_kits_from_layouts.py for PreferFactory FBX",
+        flush=True,
+    )
 
 
 if __name__ == "__main__":

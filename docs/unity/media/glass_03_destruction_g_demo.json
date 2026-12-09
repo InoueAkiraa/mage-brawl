@@ -1,12 +1,12 @@
 {
   "ok": true,
   "scenario": "G",
-  "fbx": "unity/Assets/BrawlArcano/Art/Generated/Buildings/glass_03.fbx",
+  "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/glass_03.fbx",
   "broken_chunks": 23,
   "removed_meshes": 23,
   "total_chunks": 46,
-  "before": "docs/unity/media/glass_03_destruction_g_before.png",
-  "after": "docs/unity/media/glass_03_destruction_g_after.png",
+  "before": "/agent/repos/mage-brawl/docs/unity/media/glass_03_destruction_g_before.png",
+  "after": "/agent/repos/mage-brawl/docs/unity/media/glass_03_destruction_g_after.png",
   "meta": {
     "scenario": "G",
     "point": [

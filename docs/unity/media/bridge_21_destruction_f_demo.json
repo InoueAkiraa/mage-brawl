@@ -2,9 +2,9 @@
   "ok": true,
   "scenario": "F",
   "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/bridge_21.fbx",
-  "broken_chunks": 3,
-  "removed_meshes": 3,
-  "total_chunks": 37,
+  "broken_chunks": 20,
+  "removed_meshes": 20,
+  "total_chunks": 97,
   "before": "/agent/repos/mage-brawl/docs/unity/media/bridge_21_destruction_f_before.png",
   "after": "/agent/repos/mage-brawl/docs/unity/media/bridge_21_destruction_f_after.png",
   "meta": {
@@ -12,7 +12,24 @@
     "killed_piers": [
       "bridge_00000015_0000",
       "bridge_00000015_0001",
-      "bridge_00000015_0002"
+      "bridge_00000015_0002",
+      "bridge_00000015_0003",
+      "bridge_00000015_0004",
+      "bridge_00000015_0005",
+      "bridge_00000015_0006",
+      "bridge_00000015_0007",
+      "bridge_00000015_0008",
+      "bridge_00000015_0009",
+      "bridge_00000015_0010",
+      "bridge_00000015_0011",
+      "bridge_00000015_0012",
+      "bridge_00000015_0013",
+      "bridge_00000015_0014",
+      "bridge_00000015_0015",
+      "bridge_00000015_0016",
+      "bridge_00000015_0017",
+      "bridge_00000015_0018",
+      "bridge_00000015_0019"
     ],
     "collapse": true
   },

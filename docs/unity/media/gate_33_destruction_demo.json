@@ -4,7 +4,7 @@
   "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/gate_33.fbx",
   "broken_chunks": 1,
   "removed_meshes": 1,
-  "total_chunks": 28,
+  "total_chunks": 76,
   "before": "/agent/repos/mage-brawl/docs/unity/media/gate_33_destruction_before.png",
   "after": "/agent/repos/mage-brawl/docs/unity/media/gate_33_destruction_after.png",
   "meta": {

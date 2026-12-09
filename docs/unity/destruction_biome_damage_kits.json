@@ -175,14 +175,14 @@
       "DamageMiddle",
       "DamageTop"
     ],
-    "blocks": 42,
+    "blocks": 68,
     "block_counts": {
       "RuinBase": 5,
-      "DamageLower": 12,
-      "DamageMiddle": 12,
-      "DamageTop": 13
+      "DamageLower": 16,
+      "DamageMiddle": 24,
+      "DamageTop": 23
     },
-    "triangles": 2520,
+    "triangles": 4080,
     "degenerate_triangles": 0,
     "uv": true,
     "normals_finite": true,

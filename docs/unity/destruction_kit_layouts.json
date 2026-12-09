@@ -9,16 +9,269 @@
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/column.json"
     },
     {
+      "kind": "basalt",
+      "chunks": 71,
+      "bonds": 528,
+      "block_counts": {},
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/basalt.json"
+    },
+    {
+      "kind": "icepillar",
+      "chunks": 71,
+      "bonds": 528,
+      "block_counts": {},
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/icepillar.json"
+    },
+    {
       "kind": "wall",
-      "chunks": 53,
-      "bonds": 148,
+      "chunks": 69,
+      "bonds": 194,
       "block_counts": {
-        "RuinBase": 8,
-        "DamageLower": 15,
-        "DamageMiddle": 15,
-        "DamageTop": 15
+        "RuinBase": 9,
+        "DamageLower": 17,
+        "DamageMiddle": 26,
+        "DamageTop": 17
       },
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/wall.json"
+    },
+    {
+      "kind": "parapet",
+      "chunks": 81,
+      "bonds": 255,
+      "block_counts": {
+        "RuinBase": 13,
+        "DamageLower": 21,
+        "DamageMiddle": 21,
+        "DamageTop": 26
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/parapet.json"
+    },
+    {
+      "kind": "arcade",
+      "chunks": 69,
+      "bonds": 237,
+      "block_counts": {
+        "RuinBase": 11,
+        "DamageLower": 14,
+        "DamageMiddle": 26,
+        "DamageTop": 18
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/arcade.json"
+    },
+    {
+      "kind": "curtain",
+      "chunks": 163,
+      "bonds": 552,
+      "block_counts": {},
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/curtain.json"
+    },
+    {
+      "kind": "bridge",
+      "chunks": 70,
+      "bonds": 295,
+      "block_counts": {},
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/bridge.json"
+    },
+    {
+      "kind": "footprint",
+      "chunks": 32,
+      "bonds": 160,
+      "block_counts": {
+        "RuinBase": 4,
+        "DamageLower": 12,
+        "DamageMiddle": 8,
+        "DamageTop": 8
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/footprint.json"
+    },
+    {
+      "kind": "house",
+      "chunks": 144,
+      "bonds": 313,
+      "block_counts": {},
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/house.json"
+    },
+    {
+      "kind": "astral_buttress",
+      "chunks": 82,
+      "bonds": 559,
+      "block_counts": {
+        "RuinBase": 9,
+        "DamageLower": 21,
+        "DamageMiddle": 36,
+        "DamageTop": 16
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/astral_buttress.json"
+    },
+    {
+      "kind": "glacier_buttress",
+      "chunks": 82,
+      "bonds": 563,
+      "block_counts": {
+        "RuinBase": 8,
+        "DamageLower": 21,
+        "DamageMiddle": 37,
+        "DamageTop": 16
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/glacier_buttress.json"
+    },
+    {
+      "kind": "glacier_portal",
+      "chunks": 227,
+      "bonds": 681,
+      "block_counts": {
+        "RuinBase": 38,
+        "DamageLower": 75,
+        "DamageMiddle": 88,
+        "DamageTop": 62
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/glacier_portal.json"
+    },
+    {
+      "kind": "volcano_portal",
+      "chunks": 227,
+      "bonds": 681,
+      "block_counts": {
+        "RuinBase": 38,
+        "DamageLower": 75,
+        "DamageMiddle": 88,
+        "DamageTop": 62
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/volcano_portal.json"
+    },
+    {
+      "kind": "sanctuary_portal",
+      "chunks": 227,
+      "bonds": 681,
+      "block_counts": {
+        "RuinBase": 38,
+        "DamageLower": 75,
+        "DamageMiddle": 88,
+        "DamageTop": 62
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/sanctuary_portal.json"
+    },
+    {
+      "kind": "sky_winch",
+      "chunks": 69,
+      "bonds": 458,
+      "block_counts": {
+        "RuinBase": 5,
+        "DamageLower": 18,
+        "DamageMiddle": 20,
+        "DamageTop": 26
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/sky_winch.json"
+    },
+    {
+      "kind": "sanctuary_brazier",
+      "chunks": 52,
+      "bonds": 296,
+      "block_counts": {
+        "RuinBase": 7,
+        "DamageLower": 12,
+        "DamageMiddle": 18,
+        "DamageTop": 15
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/sanctuary_brazier.json"
+    },
+    {
+      "kind": "ruin",
+      "chunks": 102,
+      "bonds": 261,
+      "block_counts": {},
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/ruin.json"
+    },
+    {
+      "kind": "shrine",
+      "chunks": 75,
+      "bonds": 297,
+      "block_counts": {
+        "RuinBase": 1,
+        "DamageLower": 30,
+        "DamageMiddle": 32,
+        "DamageTop": 12
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/shrine.json"
+    },
+    {
+      "kind": "reliquary",
+      "chunks": 68,
+      "bonds": 123,
+      "block_counts": {
+        "RuinBase": 5,
+        "DamageLower": 16,
+        "DamageMiddle": 24,
+        "DamageTop": 23
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/reliquary.json"
+    },
+    {
+      "kind": "tower",
+      "chunks": 183,
+      "bonds": 312,
+      "block_counts": {},
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/tower.json"
+    },
+    {
+      "kind": "boulder",
+      "chunks": 61,
+      "bonds": 487,
+      "block_counts": {
+        "RuinBase": 9,
+        "DamageLower": 14,
+        "DamageMiddle": 14,
+        "DamageTop": 24
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/boulder.json"
+    },
+    {
+      "kind": "crystal",
+      "chunks": 56,
+      "bonds": 414,
+      "block_counts": {
+        "RuinBase": 5,
+        "DamageLower": 18,
+        "DamageMiddle": 18,
+        "DamageTop": 15
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/crystal.json"
+    },
+    {
+      "kind": "tree",
+      "chunks": 72,
+      "bonds": 525,
+      "block_counts": {
+        "RuinBase": 6,
+        "DamageLower": 24,
+        "DamageMiddle": 24,
+        "DamageTop": 18
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/tree.json"
+    },
+    {
+      "kind": "bigtree",
+      "chunks": 92,
+      "bonds": 639,
+      "block_counts": {
+        "RuinBase": 6,
+        "DamageLower": 30,
+        "DamageMiddle": 30,
+        "DamageTop": 26
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/bigtree.json"
+    },
+    {
+      "kind": "statue",
+      "chunks": 63,
+      "bonds": 409,
+      "block_counts": {
+        "RuinBase": 5,
+        "DamageLower": 12,
+        "DamageMiddle": 40,
+        "DamageTop": 6
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/statue.json"
     }
   ],
   "naming": "Block_{RuinBase|DamageLower|DamageMiddle|DamageTop}_###",
