@@ -107,7 +107,8 @@ def gather() -> dict:
     cov_path = ROOT / "docs/unity/destruction_structure_coverage.json"
     if cov_path.is_file():
         try:
-            coverage = json.loads(cov_path.read_text()).get("summary", {}).get("fidelity", {})
+            # Full summary (v6 includes true_ashlar_*); fidelity counts nested under "fidelity".
+            coverage = json.loads(cov_path.read_text()).get("summary", {}) or {}
         except json.JSONDecodeError:
             coverage = {}
 
@@ -288,6 +289,8 @@ def to_markdown(report: dict) -> str:
     lines.append("")
     lines.append("## Fidelity (eligible arena structures)")
     fid = report.get("fidelity_summary") or {}
+    # coverage summary may nest fidelity counts under "fidelity"
+    counts = fid.get("fidelity") if isinstance(fid.get("fidelity"), dict) else fid
     for k in (
         "authored_damage_blocks",
         "factory_kit_layout_runtime",
@@ -295,8 +298,15 @@ def to_markdown(report: dict) -> str:
         "factory_prefab_available",
         "runtime_mesh_chunker_fallback",
     ):
-        if k in fid:
-            lines.append(f"- `{k}`: **{fid[k]}**")
+        if isinstance(counts, dict) and k in counts:
+            lines.append(f"- `{k}`: **{counts[k]}**")
+    if "true_ashlar_eligible_ratio" in fid:
+        lines.append(
+            f"- `true_ashlar_eligible_ratio`: **{fid['true_ashlar_eligible_ratio']}** "
+            f"({fid.get('true_ashlar_eligible_count', '?')}/{fid.get('eligible', '?')})"
+        )
+    if "authored_ashlar_ratio" in fid:
+        lines.append(f"- `authored_ashlar_ratio`: **{fid['authored_ashlar_ratio']}**")
     lines.append("")
     lines.append("## PhysX status")
     px = report["physx_status"]

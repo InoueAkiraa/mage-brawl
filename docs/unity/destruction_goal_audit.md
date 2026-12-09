@@ -1,6 +1,6 @@
 # Destruction Goal Audit (Headless Evidence)
 
-- Generated at (UTC): `2026-12-09T00:02:48.796214+00:00`
+- Generated at (UTC): `2026-12-09T00:03:14.645215+00:00`
 - Overall headless OK: **True**
 
 ## Tests
@@ -106,6 +106,8 @@
 - `factory_plan_runtime`: **0**
 - `factory_prefab_available`: **0**
 - `runtime_mesh_chunker_fallback`: **0**
+- `true_ashlar_eligible_ratio`: **1.0** (131/131)
+- `authored_ashlar_ratio`: **0.3893129770992366**
 
 ## PhysX status
 - Completed on this VM: **False**
