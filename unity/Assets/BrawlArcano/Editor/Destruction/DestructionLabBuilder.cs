@@ -41,11 +41,13 @@ namespace BrawlArcano.EditorTools {
             Place("Floor",$"{Gen}/floor_27.fbx",new Vector3(0,0,-10));
             Place("Roof",$"{Gen}/roof_19.fbx",new Vector3(6,2.5f,-8));
             Place("Stairs",$"{Gen}/stairs_14.fbx",new Vector3(-12,0,-6));
-            // DamageKit ashlar props for Lab suite G magic probes (tree fire / crystal thunder).
+            // DamageKit ashlar props for Lab suite G magic probes + all-construction cover.
             const string Kits="Assets/BrawlArcano/Art/Generated/DamageKits";
             Place("Tree",$"{Kits}/damage_tree.fbx",new Vector3(-14,0,6));
+            Place("BigTree",$"{Kits}/damage_bigtree.fbx",new Vector3(-16,0,10));
             Place("Crystal",$"{Kits}/damage_crystal.fbx",new Vector3(12,0,6));
             Place("Statue",$"{Kits}/damage_statue.fbx",new Vector3(2,0,12));
+            Place("Obelisk",$"{Kits}/damage_obelisk.fbx",new Vector3(14,0,10));
 
             var cam=Camera.main;
             if(cam){cam.transform.position=new Vector3(0,8,-14);cam.transform.rotation=Quaternion.Euler(25,0,0);}

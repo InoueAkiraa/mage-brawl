@@ -480,7 +480,7 @@ public sealed class DestructionLabSmoke {
             "LabGround","LabCamera","LabLight","LabMetrics","LabLod","LabIceWall",
             "LabWall","LabPillar","LabTower","LabTipTower","LabBridgeDeck","LabWallWood","LabGlass",
             "LabHouse","LabGate","LabRuins","LabCurtain","LabDoor","LabWindow","LabStairs",
-            "LabFoundation","LabBeam","LabRoof","LabFloor","LabTree","LabCrystal","LabStatue"
+            "LabFoundation","LabBeam","LabRoof","LabFloor","LabTree","LabBigTree","LabCrystal","LabStatue","LabObelisk"
         }){
             var go=GameObject.Find(name);
             if(go)Object.Destroy(go);

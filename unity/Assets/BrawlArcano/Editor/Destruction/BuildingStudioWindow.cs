@@ -98,6 +98,14 @@ namespace BrawlArcano.EditorTools {
                 DestructibleBuildingStudio.MenuAcceptanceAM();
                 log.text="Headless acceptance A–M finished (see Console).";
             }){text="Accept A–M",style={flexGrow=1}});
+            validateRow.Add(new Button(()=>{
+                DestructibleBuildingStudio.MenuExportPreferFactoryDamageKits();
+                log.text="PreferFactory KitLayouts → DamageKits FBX (gate/obelisk/bigtree/…) + Resources sync.";
+            }){text="Export PF kits",style={flexGrow=1}});
+            validateRow.Add(new Button(()=>{
+                DestructibleBuildingStudio.MenuPhysxGate();
+                log.text="PhysX gate (needs licensed Hub Personal on this machine).";
+            }){text="PhysX gate",style={flexGrow=1}});
             root.Add(validateRow);
 
             var debug=new EnumField("Debug overlay",debugMode);

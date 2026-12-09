@@ -73,13 +73,17 @@ namespace BrawlArcano.Destruction {
                 KitLayoutHarness.TrySpawn("footprint",tipPos,out _,out _,"LabTipTower","stone");
             }
 
-            // Magic×material probes for Lab suite G (fire-on-wood tree, thunder-on-crystal) + statue ashlar.
+            // Magic×material probes for Lab suite G + full-cover ashlar (tree/bigtree/obelisk/statue).
             if(!GameObject.Find("LabTree")&&!GameObject.Find("Tree"))
                 KitLayoutHarness.TrySpawn("tree",new Vector3(-14f,0,6f),out _,out _,"LabTree","wood");
+            if(!GameObject.Find("LabBigTree")&&!GameObject.Find("BigTree"))
+                KitLayoutHarness.TrySpawn("bigtree",new Vector3(-16f,0,10f),out _,out _,"LabBigTree","wood");
             if(!GameObject.Find("LabCrystal")&&!GameObject.Find("Crystal"))
                 KitLayoutHarness.TrySpawn("crystal",new Vector3(12f,0,6f),out _,out _,"LabCrystal","crystal");
             if(!GameObject.Find("LabStatue")&&!GameObject.Find("Statue"))
                 KitLayoutHarness.TrySpawn("statue",new Vector3(2f,0,12f),out _,out _,"LabStatue","stone");
+            if(!GameObject.Find("LabObelisk")&&!GameObject.Find("Obelisk"))
+                KitLayoutHarness.TrySpawn("obelisk",new Vector3(14f,0,10f),out _,out _,"LabObelisk","stone");
 
             if(!Camera.main){
                 var camGo=new GameObject("LabCamera");

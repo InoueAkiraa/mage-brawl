@@ -250,8 +250,10 @@ namespace BrawlArcano.Destruction {
             var wood=FindBuilding("WallWood","Wood","wall_wood","LabWallWood","wall_wood_07");
             var glass=FindBuilding("Glass","glass","LabGlass","glass_03");
             var tree=FindBuilding("Tree","tree","LabTree","bigtree");
+            var bigtree=FindBuilding("BigTree","bigtree","LabBigTree","damage_bigtree");
             var crystal=FindBuilding("Crystal","crystal","LabCrystal","glass_03");
             var statue=FindBuilding("LabStatue","Statue","statue");
+            var obelisk=FindBuilding("Obelisk","obelisk","LabObelisk","damage_obelisk");
             if(wood&&glass){
                 int wb=wood.AliveChunkCount,gb=glass.AliveChunkCount;
                 FireAt(CenterOf(wood),Vector3.back,null,22f,.6f,"fire");
@@ -275,7 +277,17 @@ namespace BrawlArcano.Destruction {
                     FireAt(CenterOf(statue)+Vector3.up*.4f,Vector3.back,null,36f,.55f,"rock");
                     elementOk=elementOk&&statue.AliveChunkCount<sb;
                 }
-                Check("G",elementOk,$"woodLoss={wr:0.00} glassLoss={gr:0.00} tree={(tree?tree.AliveChunkCount:-1)} crystal={(crystal&&crystal!=glass?crystal.AliveChunkCount:-1)} statue={(statue?statue.AliveChunkCount:-1)}");
+                if(bigtree&&bigtree!=tree){
+                    int bb=bigtree.AliveChunkCount;
+                    FireAt(CenterOf(bigtree),Vector3.back,null,28f,.7f,"fire");
+                    elementOk=elementOk&&bigtree.AliveChunkCount<bb;
+                }
+                if(obelisk){
+                    int ob=obelisk.AliveChunkCount;
+                    FireAt(CenterOf(obelisk)+Vector3.up*.3f,Vector3.back,null,32f,.5f,"rock");
+                    elementOk=elementOk&&obelisk.AliveChunkCount<ob;
+                }
+                Check("G",elementOk,$"woodLoss={wr:0.00} glassLoss={gr:0.00} tree={(tree?tree.AliveChunkCount:-1)} bigtree={(bigtree&&bigtree!=tree?bigtree.AliveChunkCount:-1)} crystal={(crystal&&crystal!=glass?crystal.AliveChunkCount:-1)} statue={(statue?statue.AliveChunkCount:-1)} obelisk={(obelisk?obelisk.AliveChunkCount:-1)}");
             }else Check("G",false,"need WallWood+Glass");
 
             var house=FindBuilding("House","house","medieval","LabHouse","house_55");

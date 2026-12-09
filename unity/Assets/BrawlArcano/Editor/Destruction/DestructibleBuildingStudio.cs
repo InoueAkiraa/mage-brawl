@@ -220,6 +220,40 @@ namespace BrawlArcano.EditorTools {
             UnityEngine.Debug.Log("[AssetFactory] headless acceptance A–M finished.");
         }
 
+        [MenuItem(Menu+"Export PreferFactory DamageKits From Layouts (Blender)")]
+        public static void MenuExportPreferFactoryDamageKits(){
+            var blender=FindBlender();
+            if(string.IsNullOrEmpty(blender)){
+                UnityEngine.Debug.LogError("[AssetFactory] Blender not found (set BRAWL_BLENDER).");
+                return;
+            }
+            // Refresh KitLayouts first (incl. obelisk/bigtree/gate/…) then rebuild FBX Block_* parity.
+            RunPython(Path.Combine(RepoRoot,"tools","asset_factory","kit_layout.py"),"");
+            var script=Path.Combine(RepoRoot,"tools","asset_factory","export_damage_kits_from_layouts.py");
+            var outDir=Path.Combine(RepoRoot,"unity","Assets","BrawlArcano","Art","Generated","DamageKits");
+            var report=Path.Combine(RepoRoot,"docs","unity","destruction_prefer_factory_damage_kits.json");
+            var psi=new ProcessStartInfo(blender,
+                $"--background --factory-startup --python \"{script}\" -- \"{outDir}\" \"{report}\""){
+                WorkingDirectory=RepoRoot,RedirectStandardOutput=true,RedirectStandardError=true,UseShellExecute=false
+            };
+            using var p=Process.Start(psi);
+            p.WaitForExit(600000);
+            SyncRuntimeResources();
+            AssetDatabase.Refresh();
+            UnityEngine.Debug.Log($"[AssetFactory] PreferFactory DamageKits from layouts exit={p.ExitCode}");
+        }
+
+        [MenuItem(Menu+"Run PhysX Gate (licensed Editor)")]
+        public static void MenuPhysxGate(){
+            // Requires Personal Hub entitlement on this machine (UNITY_EMAIL/PASSWORD or local Hub login).
+            int code=RunPython(Path.Combine(RepoRoot,"tools","unity_pipeline","destruction_physx_gate.py"),"");
+            EditorUtility.DisplayDialog("PhysX gate",
+                code==0
+                    ?"OK — suite T physx:true + metrics written under docs/unity/."
+                    :"Falhou / bloqueado. Ative Personal no Hub ou defina UNITY_EMAIL+UNITY_PASSWORD; ver Console.",
+                "OK");
+        }
+
         [MenuItem(Menu+"Sync Factory/DamageKits → Resources")]
         public static void MenuSyncResources(){
             SyncRuntimeResources();
