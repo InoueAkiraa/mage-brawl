@@ -532,6 +532,26 @@ public sealed class DestructionAcceptanceTests {
         Object.DestroyImmediate(root);
     }
 
+    [Test] public void ChaosElementPrepAppliesRattleSoftener(){
+        var root=new GameObject("chaos_soft");
+        var building=root.AddComponent<DestructibleBuilding>();
+        building.MaterialProfile=DestructibleMaterialCatalog.Get("stone");
+        var chunks=new Transform[3];
+        for(int i=0;i<3;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_Damage_{i:000}";
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(0,i+.5f,0);
+            chunks[i]=g.transform;
+        }
+        building.BindChunks(chunks);
+        float before=building.Graph.Nodes[1].strength;
+        DestructionSpellRouter.ApplyElementPrep(building,chunks[1].position,.8f,"chaos");
+        Assert.That(root.GetComponent<MaterialWeakenZone>(),Is.Not.Null);
+        Assert.That(building.Graph.Nodes[1].strength,Is.LessThan(before));
+        Object.DestroyImmediate(root);
+    }
+
     [Test] public void NetApplicatorAuthoritativeStillAppliesFireSoftener(){
         var root=new GameObject("s_auth_fire");
         var st=root.AddComponent<BrawlArcano.World.StructureView>();

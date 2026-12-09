@@ -87,6 +87,13 @@ namespace BrawlArcano.Destruction {
             var host=building.gameObject.GetComponent<MaterialWeakenZone>()??building.gameObject.AddComponent<MaterialWeakenZone>();
             host.Configure(building,point,radius,brittle,duration,"thunder");
         }
+
+        /// <summary>Chaos rattle: strong short softener on any profile (parity with chaosMultiplier).</summary>
+        public static void ApplyChaosRattle(this DestructibleBuilding building,Vector3 point,float radius,float amount=.48f,float duration=4f){
+            if(!building)return;
+            var host=building.gameObject.GetComponent<MaterialWeakenZone>()??building.gameObject.AddComponent<MaterialWeakenZone>();
+            host.Configure(building,point,radius,amount,duration,"chaos");
+        }
     }
 
     [DisallowMultipleComponent]

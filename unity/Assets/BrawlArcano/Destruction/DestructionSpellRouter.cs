@@ -48,6 +48,8 @@ namespace BrawlArcano.Destruction {
             if(element=="fire")building.ApplyFireWeaken(hitPoint,Mathf.Max(.7f,r),.38f,8f);
             if(element=="water")building.ApplyWaterSoak(hitPoint,Mathf.Max(.7f,r),.28f,7f);
             if(element=="thunder")building.ApplyThunderShock(hitPoint,Mathf.Max(.55f,r),.42f,3.5f);
+            if(element=="chaos"||element=="chaos_neutral")
+                building.ApplyChaosRattle(hitPoint,Mathf.Max(.65f,r),.48f,4f);
         }
 
         public static bool Apply(DestructibleBuilding building,in Request req){
