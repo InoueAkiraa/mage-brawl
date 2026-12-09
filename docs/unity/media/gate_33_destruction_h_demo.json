@@ -1,12 +1,12 @@
 {
   "ok": true,
   "scenario": "H",
-  "fbx": "unity/Assets/BrawlArcano/Art/Generated/Buildings/gate_33.fbx",
+  "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/gate_33.fbx",
   "broken_chunks": 2,
   "removed_meshes": 2,
   "total_chunks": 28,
-  "before": "docs/unity/media/gate_33_destruction_h_before.png",
-  "after": "docs/unity/media/gate_33_destruction_h_after.png",
+  "before": "/agent/repos/mage-brawl/docs/unity/media/gate_33_destruction_h_before.png",
+  "after": "/agent/repos/mage-brawl/docs/unity/media/gate_33_destruction_h_after.png",
   "meta": {
     "scenario": "H",
     "door_ids": [

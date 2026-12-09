@@ -1,12 +1,12 @@
 {
   "ok": true,
   "scenario": "H",
-  "fbx": "unity/Assets/BrawlArcano/Art/Generated/Buildings/house_55.fbx",
+  "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/house_55.fbx",
   "broken_chunks": 27,
   "removed_meshes": 27,
   "total_chunks": 218,
-  "before": "docs/unity/media/house_55_destruction_h_before.png",
-  "after": "docs/unity/media/house_55_destruction_h_after.png",
+  "before": "/agent/repos/mage-brawl/docs/unity/media/house_55_destruction_h_before.png",
+  "after": "/agent/repos/mage-brawl/docs/unity/media/house_55_destruction_h_after.png",
   "meta": {
     "scenario": "H",
     "door_ids": [

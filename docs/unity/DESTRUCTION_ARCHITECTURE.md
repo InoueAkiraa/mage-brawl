@@ -7,7 +7,7 @@
 | Unity | **6000.3.30f1** |
 | Pipeline | **URP** (`BrawlArcano.Runtime` → Universal RP) |
 | Code | `unity/Assets/BrawlArcano/{World,Magic,VFX,Gameplay,Art,Networking}` + `server/` Colyseus |
-| Magia | `SpellCombat` → `DestructionSpellRouter` → `DestructibleBuilding` / terrain; elementos em `data/spells.json`; `ElementScale` ≡ `elementIntensityScale`; softener residual + mortar cuts (`MaterialWeakenZone` ≡ `applySoftenBondCuts`) |
+| Magia | `SpellCombat` → `DestructionSpellRouter` → `DestructibleBuilding` / terrain; elementos em `data/spells.json`; `ElementScale` ≡ `elementIntensityScale`; softener **prep→impact** + mortar cuts (`MaterialWeakenZone` ≡ `applySoftenResidual`/`applySoftenBondCuts`) |
 | Dano estrutura | HP em `StructureView` + chunks `Block_*` no Destruction Engine |
 | Destruição atual | Buracos jogáveis via chunks/colliders; `MasonryBreakaway` só cosmético quando não há engine bound |
 | Arte | `docs/ART_BIBLE.md` — cantaria `#918479`, bronze, cristal; Blender Z-up |

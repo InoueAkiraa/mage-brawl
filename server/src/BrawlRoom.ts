@@ -828,9 +828,10 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     const spellId=spell?.id??kind;
     const element=spell?.element??(e??kind);
     const prior=this.brokenChunks.get(id)??null;
+    // Prep softener before predict — mirrors client ApplyElementPrep → ApplyImpact.
+    this.applySoftenResidual(sd,hx,hy,hz,radius,element);
     const hit=predictBrokenChunks(sd,hx,hy,hz,radius,intensity,prior,element,this.chunkSoften.get(id)??null,this.chunkSoftenSevered.get(id)??null);
     this.rememberBrokenChunks(id,hit.ids);
-    this.applySoftenResidual(sd,hx,hy,hz,radius,element);
     // Include wall pose so clients that missed wall_placed can spawn at the real envelope (not blast ox).
     const pose={x:w.x,y:w.y,z:w.z,ry:w.ry,w:w.w,d:w.d,h:w.h,hp:w.hp};
     const destruction={
@@ -992,11 +993,12 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     // ids match plan/grid Block_Damage_###; centers let authored damage_* ashlar (Block_DamageLower_*) map by nearest point.
     // Pass element so fire-on-wood / thunder-on-glass match client ElementScale.
     const prior = this.brokenChunks.get(id) ?? null;
+    // Prep softener before predict — mirrors client ApplyElementPrep → ApplyImpact.
+    this.applySoftenResidual(sd, ox, oy, oz, radius, element);
     const hit = predictBrokenChunks(sd, ox, oy, oz, radius, intensity, prior, element, this.chunkSoften.get(id) ?? null, this.chunkSoftenSevered.get(id) ?? null);
     const brokenChunkIds = hit.ids;
     const brokenCenters = hit.centers;
     this.rememberBrokenChunks(id, brokenChunkIds);
-    this.applySoftenResidual(sd, ox, oy, oz, radius, element);
     const destruction = {
       ox, oy, oz, dx, dz,
       intensity,

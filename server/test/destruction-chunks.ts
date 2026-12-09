@@ -11,6 +11,7 @@ import {
   isSoftenElement,
   softenBondDamageForElement,
   applySoftenBondCuts,
+  softenAmountForElement,
 } from "../src/destructionChunks.js";
 import type { StructureDef } from "../src/data.js";
 import { sweepStructure } from "../src/structures.js";
@@ -323,6 +324,26 @@ const rawHit = predictBrokenChunks(wallSoft, 0, 1.5, 0, 0.7, 18, null, "rock");
 const cutHit = predictBrokenChunks(wallSoft, 0, 1.5, 0, 0.7, 18, null, "rock", null, severed);
 if (cutHit.ids.length < rawHit.ids.length) {
   fail(`severed bonds should cascade ≥ raw (${cutHit.ids.length} < ${rawHit.ids.length})`);
+}
+
+// Prep-before-impact (ApplyElementPrep → ApplyImpact): fire soften on tree then hit.
+const treePrep: StructureDef = {
+  id: "s_tree_prep",
+  kind: "tree",
+  shape: "cyl",
+  x: 0,
+  z: 0,
+  h: 5,
+  r: 0.4,
+  hp: 80,
+};
+const prepScale = new Map<string, number>();
+const prepAmt = softenAmountForElement("fire");
+for (const c of layoutChunks(treePrep)) prepScale.set(c.name, Math.max(0.08, 1 - prepAmt));
+const treeRaw = predictBrokenChunks(treePrep, 0, 1.2, 0, 0.65, 12, null, "fire");
+const treePrepped = predictBrokenChunks(treePrep, 0, 1.2, 0, 0.65, 12, null, "fire", prepScale);
+if (treePrepped.ids.length < treeRaw.ids.length) {
+  fail(`fire prep-before-hit should break ≥ raw (${treePrepped.ids.length} < ${treeRaw.ids.length})`);
 }
 
 console.log(

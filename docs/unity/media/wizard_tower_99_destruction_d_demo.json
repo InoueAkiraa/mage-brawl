@@ -21,5 +21,7 @@
     "collapse": true
   },
   "localized": false,
-  "collapse": true
+  "collapse": true,
+  "proxy": true,
+  "note": "Headless Blender mesh-removal demo \u2014 not PhysX PlayMode proof"
 }
