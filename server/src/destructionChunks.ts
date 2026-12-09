@@ -111,6 +111,8 @@ export function chunkBudgetFor(kind: string | undefined | null): number {
       return 100; // bigtree 92 / tree 72
     case "statue":
       return 80; // 63
+    case "obelisk":
+      return 80; // sanctuary trap shaft
     case "crystal":
       return 64; // 56
     case "footprint":
@@ -193,6 +195,7 @@ export function planKeyFor(kind: string | undefined | null): string | null {
     case "tree":
     case "bigtree":
     case "statue":
+    case "obelisk":
       return k;
     // Citadel Fit: wing/gate alias KitLayouts; buttresses have dedicated kits.
     case "wing_wall":
@@ -316,10 +319,10 @@ export function destructibleEnvelope(sd: StructureDef): {
   let d = Math.max(0.4, sd.d ?? 1);
   let h = Math.max(0.5, sd.h);
   let cy = y0 + h * 0.5;
-  if (kind === "statue") {
-    h = Math.max(0.8, sd.h * 0.75);
-    w *= 0.7;
-    d *= 0.7;
+  if (kind === "statue" || kind === "obelisk") {
+    h = Math.max(0.8, sd.h * (kind === "obelisk" ? 0.95 : 0.75));
+    w *= kind === "obelisk" ? 0.85 : 0.7;
+    d *= kind === "obelisk" ? 0.85 : 0.7;
     cy = y0 + h * 0.5;
   }
   return {

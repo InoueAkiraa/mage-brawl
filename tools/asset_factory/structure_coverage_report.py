@@ -56,6 +56,7 @@ AUTHORED_DAMAGE_KINDS = {
     "tree",
     "bigtree",
     "statue",
+    "obelisk",
 }
 
 # Factory generators that map to arena-ish cover kinds (available assets, not yet wired).

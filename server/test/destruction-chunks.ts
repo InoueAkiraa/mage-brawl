@@ -255,7 +255,9 @@ if (towerCells.length < 183) {
 // Hero kits (non-PreferFactory) must stay dense ashlar — not anonymous grid.
 for (const [kind, minChunks] of [
   ["tree", 20],
+  ["bigtree", 40],
   ["statue", 40],
+  ["obelisk", 30],
   ["glacier_portal", 40],
 ] as const) {
   const sd: StructureDef = {

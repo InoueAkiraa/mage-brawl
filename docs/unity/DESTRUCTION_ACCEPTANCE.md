@@ -38,7 +38,7 @@ Editor bind audit (sem PlayMode): `Brawl Arcano/Destruction/Generate Structure B
 → `docs/unity/destruction_structure_bind_audit.json` (`total/eligible/bound/failed` por prefab).  
 Fidelidade headless (schema v6): `Run Coverage Report (headless)` / `structure_coverage_report.py` → `docs/unity/destruction_structure_coverage.json` (não sobrescrever com o audit Editor).
 
-**Escopo “todas as construções”:** toda estrutura **elegível** (não-`fixed`) tem ashlar localizado. Exceções intencionais de gameplay: `bigtree` perimetral na Floresta e `obelisk` em Traps (`fixed: true`, HP 9999) — não bindam ashlar.
+**Escopo “todas as construções”:** toda estrutura de cover nas arenas (incl. `bigtree` perimetral e `obelisk` de traps) tem ashlar localizado e HP finito — nenhuma fica `fixed`/indestrutível por padrão.
 
 Auditoria consolidada (headless):
 ```bash

@@ -38,7 +38,9 @@ class StructureCoverageTests(unittest.TestCase):
         self.assertGreater(by_id["island"]["eligible"], 0)
         self.assertGreater(by_id["traps"]["eligible"], 0)
         if "forest" in by_id:
-            self.assertGreater(by_id["forest"]["skipped_fixed_or_excluded"], 0)
+            # Perimeter bigtrees are destructible ashlar (no fixed skips required).
+            self.assertGreater(by_id["forest"]["eligible"], 0)
+            self.assertEqual(by_id["forest"]["skipped_fixed_or_excluded"], 0)
         # Dense ashlar = authored Damage* + PreferFactory Factory stems (honest split in fidelity).
         fid = report["summary"]["fidelity"]
         dense = (

@@ -524,6 +524,42 @@ def kit_tree(kind: str, *, seed: int, height: float, radius: float, drums: int) 
     return lay
 
 
+def kit_obelisk(*, seed: int = 404, height: float = 2.8) -> KitLayout:
+    """Sanctuary trap obelisk — pedestal + tapered ashlar shaft with localized course breaks."""
+    rng = random.Random(seed)
+    lay = KitLayout("obelisk")
+    lay.add("RuinBase", (0, 0, 0.1), (1.05, 1.05, 0.2), strength=1.5, anchored=True)
+    for sx, sy in ((-1, -1), (-1, 1), (1, -1), (1, 1)):
+        lay.add(
+            "RuinBase",
+            (sx * 0.38, sy * 0.38, 0.08),
+            (0.28, 0.28, 0.14),
+            strength=1.4,
+            anchored=True,
+        )
+    drums = 10
+    for i in range(drums):
+        t = (i + 0.5) / drums
+        z = 0.28 + t * (height - 0.4)
+        stage = stage_for(z, height)
+        if stage == "RuinBase":
+            stage = "DamageLower"
+        r = 0.42 * (1.0 - 0.45 * t)
+        wedges = 6 if i % 2 == 0 else 5
+        for wi in range(wedges):
+            ang = (wi + 0.5) * (2.0 * math.pi / wedges) + rng.uniform(-0.02, 0.02)
+            lay.add(
+                stage,
+                (r * 0.55 * math.cos(ang), r * 0.55 * math.sin(ang), z),
+                (r * 0.95, r * 0.85, max(0.16, (height - 0.4) / drums - 0.02)),
+                strength=1.2 if i < 2 else (0.95 if stage != "DamageTop" else 0.7),
+            )
+    # Cap / orb seat
+    lay.add("DamageTop", (0, 0, height - 0.12), (0.28, 0.28, 0.2), strength=0.65)
+    lay.add("DamageTop", (0, 0, height + 0.02), (0.18, 0.18, 0.14), strength=0.55)
+    return lay
+
+
 def kit_statue(*, seed: int = 303) -> KitLayout:
     """Pedestal + torso wedges + head — localized limb/torso breaks, not a single stack of boxes."""
     rng = random.Random(seed)
@@ -1087,6 +1123,8 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
         return kit_tree(kind, seed=202, height=6.8, radius=0.55, drums=14), 202, "pillar"
     if kind == "statue":
         return kit_statue(seed=303), 303, "pillar"
+    if kind == "obelisk":
+        return kit_obelisk(seed=404, height=2.8), 404, "obelisk"
     # PreferFactory-only stems: keep KitLayouts aligned with Factory hier.manifest
     # so DamageKit fallback ids match layoutFromFactory / client Factory FBX.
     prefer_factory_stems = {
@@ -1155,6 +1193,7 @@ KINDS = (
     "tree",
     "bigtree",
     "statue",
+    "obelisk",
     # PreferFactory stems (Factory hier → KitLayout for DamageKit fallback parity)
     "gate",
     "stairs",

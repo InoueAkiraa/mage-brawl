@@ -66,6 +66,7 @@ namespace BrawlArcano.Destruction {
                 case "tree":
                 case "bigtree": return 100;
                 case "statue": return 80;
+                case "obelisk": return 80;
                 case "crystal": return 64;
                 case "footprint": return 48;
                 case "astral_buttress":

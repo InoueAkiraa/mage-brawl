@@ -41,7 +41,7 @@ namespace BrawlArcano.Destruction {
             if(world.size.sqrMagnitude<.01f)return 0;
 
             // Trees/statues used to keep the hero monolith (holes invisible). Hide once ashlar Block_* exist.
-            bool heroKind=kind=="tree"||kind=="bigtree"||kind=="statue";
+            bool heroKind=kind=="tree"||kind=="bigtree"||kind=="statue"||kind=="obelisk";
             if(!heroKind)HideMonolith(renderers);
             Material mat=PickMaterial(renderers,kind);
             if(IsIceKind(kind))mat=IceAshlarMaterial(mat);
@@ -378,7 +378,7 @@ namespace BrawlArcano.Destruction {
                 "column" or "basalt" or "icepillar" or "wall" or "parapet" or "arcade"
                     or "curtain" or "bridge" or "footprint" or "house" or "ruin" or "shrine" or "reliquary"
                     or "tower" or "boulder" or "crystal"
-                    or "tree" or "bigtree" or "statue"
+                    or "tree" or "bigtree" or "statue" or "obelisk"
                     or "astral_buttress" or "glacier_buttress"
                     or "glacier_portal" or "volcano_portal" or "sanctuary_portal"
                     or "sky_winch" or "sanctuary_brazier"=>kind,

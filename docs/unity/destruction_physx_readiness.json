@@ -1,6 +1,6 @@
 {
   "schema": "destruction.physx_readiness.v1",
-  "generated_at_utc": "2026-12-09T03:42:20.272433+00:00",
+  "generated_at_utc": "2026-12-09T03:55:28.293437+00:00",
   "headless_ready": true,
   "license_ok": false,
   "physx_artifacts_present": false,
@@ -21,7 +21,7 @@
     "unity_license": false
   },
   "blockers": [
-    "Unity Personal: Hub \u2192 Unity_lic.ulf \u2192 python3 tools/unity_pipeline/unity_personal_license.py install-lic (or secret UNITY_LICENSE)"
+    "Unity Personal: UNITY_EMAIL+UNITY_PASSWORD \u2192 python3 tools/unity_pipeline/unity_personal_license.py activate (or UNITY_LICENSE / UnityEntitlementLicense.xml \u2014 .ulf is legacy)"
   ],
   "next": [
     "python3 tools/unity_pipeline/unity_personal_license.py status",

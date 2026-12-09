@@ -36,6 +36,8 @@ KINDS = (
     "window",
     "door",
     "foundation",
+    "obelisk",
+    "bigtree",
 )
 
 MAT_ALIAS = {
