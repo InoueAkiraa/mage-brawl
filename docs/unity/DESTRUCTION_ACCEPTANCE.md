@@ -5,17 +5,17 @@ Evidence sources: headless Python (`simulate_destruction`, factory tests), EditM
 | ID | Requirement | Headless evidence | Unity evidence |
 |---|---|---|---|
 | **A** | Localized hole at impact | `simulate_destruction … --scenario A` → `localized`+`hole_probe`; EditMode no artificial maxBreak | PlayMode `TestA_*`; Lab fire at WallStone |
-| **B** | Successive hits accumulate | `test_b_successive_hits` + sim `--scenario B` | Lab suite B / PlayMode `TestB_*` |
+| **B** | Successive hits accumulate | `test_b_successive_hits` + sim `--scenario B`; EditMode `TestB_*` | Lab suite B / PlayMode `TestB_*` (PhysX) |
 | **C** | Support removal drops upper | sim C (wall/pillar/tower/bridge/house); server `predictBrokenChunks` cascade | PlayMode `TestC_*` |
-| **D** | Asymmetric base → tombamento | sim D + rigid proxy + `simulate_blender_phys_collapse.py --scenario D` (Bullet) | PlayMode `TestD_*` (PhysX tip motion) |
+| **D** | Asymmetric base → tombamento | sim D + rigid + Bullet D bonds/tip; EditMode `TestD_*` graph | PlayMode `TestD_*` (PhysX tip motion) |
 | **E** | Full foundation loss → collapse | sim E + Blender Bullet `simulate_blender_phys_collapse.py --scenario E` | Lab |
 | **F** | Chain / secondary | sim F + rigid/Bullet bridge F + `bridge_21` demo F still; `DebrisImpactRelay` | Lab tower→house (PhysX) |
 | **G** | Materials differ | factory acceptance + wood/glass G stills (`wall_wood_07`/`glass_03`) | Lab WallWood vs Glass (PhysX) |
-| **H** | Playable opening | house door clear ≥1.1×2.05; house/gate H doorway stills | Manual lab walkthrough (PhysX) |
-| **I** | Seeds / visual identity | generators + citadel_profile + previews | Studio batch |
+| **H** | Playable opening | house door clear ≥1.1×2.05; EditMode `HouseDoorCavity*`; H stills | Lab walkthrough / PlayMode `TestH_*` (PhysX) |
+| **I** | Seeds / visual identity | generators + citadel_profile + previews; EditMode `TestI_*` | Studio batch (PhysX import) |
 | **J** | Repro same seed | `input_hash` stable; acceptance J | — |
 | **K** | Secondary split no mass dupe | EditMode `TestK_*`; `ClusterSecondaryFracture` proportional mass | PlayMode cluster hit |
-| **L** | Intact stable | PlayMode `TestL_*`; sim no spontaneous | Lab idle |
+| **L** | Intact stable | EditMode `TestL_*` + sim no spontaneous | PlayMode `TestL_*` / Lab idle (PhysX) |
 | **M** | Performance | `benchmark_generation.py` + `stress_destruction.py` → JSON | `DestructionMetrics` → `destruction_test_m_physx_metrics.json`; gate summary → `destruction_test_m_physx.json` |
 
 ## Commands

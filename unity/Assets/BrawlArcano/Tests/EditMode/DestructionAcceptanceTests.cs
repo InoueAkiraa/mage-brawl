@@ -41,6 +41,65 @@ public sealed class DestructionAcceptanceTests {
         Object.DestroyImmediate(root);
     }
 
+    [Test] public void TestB_SuccessiveHitsAccumulateBreaks(){
+        var root=new GameObject("wall_B");
+        var building=root.AddComponent<DestructibleBuilding>();
+        var chunks=new Transform[10];
+        for(int i=0;i<10;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_Damage_{i:000}";
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3((i%5)-2f,(i/5)*.9f,0);
+            chunks[i]=g.transform;
+        }
+        building.BindChunks(chunks);
+        int before=building.AliveChunkCount;
+        var a=chunks[2].position;
+        var b=chunks[3].position;
+        building.ApplyImpact(DestructionImpact.FromSpell(a,Vector3.back,a+Vector3.back,28f,.45f,"fire"));
+        int mid=building.AliveChunkCount;
+        Assert.That(mid,Is.LessThan(before));
+        building.ApplyImpact(DestructionImpact.FromSpell(b,Vector3.back,b+Vector3.back,28f,.45f,"fire"));
+        Assert.That(building.AliveChunkCount,Is.LessThan(mid),"second hit must accumulate");
+        Assert.That(building.AliveChunkCount,Is.GreaterThan(0),"must not vaporize entire wall");
+        Object.DestroyImmediate(root);
+    }
+
+    [Test] public void TestD_AsymmetricBaseMarksUnsupportedSide(){
+        // Graph-level tip path (PhysX tip motion still PlayMode).
+        AsymmetricFoundationLossMarksUpperUnsupported();
+    }
+
+    [Test] public void TestI_LabHeroStemsCoverVisualIdentity(){
+        // Suite I: named factory/lab heroes exist as stems (identity without licensed import).
+        Assert.That(FactoryRuntimeSpawn.LabHeroes,Is.Not.Null.And.Length.GreaterThanOrEqualTo(10));
+        var need=new[]{"wall_stone_42","pillar_11","wizard_tower_99","bridge_21","house_55","wall_wood_07","glass_03"};
+        foreach(var stem in need)
+            Assert.That(System.Array.Exists(FactoryRuntimeSpawn.LabHeroes,h=>h==stem),Is.True,stem);
+    }
+
+    [Test] public void TestL_IntactAnchorsStayStableUnderLoad(){
+        var root=new GameObject("pillar_L");
+        var building=root.AddComponent<DestructibleBuilding>();
+        var chunks=new Transform[5];
+        for(int i=0;i<5;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=i==0?"Block_RuinBase_001":$"Block_Damage_{i:000}";
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(0,i+.5f,0);
+            chunks[i]=g.transform;
+        }
+        building.BindChunks(chunks);
+        int before=building.AliveChunkCount;
+        int broken=building.Graph.ApplyApproximateLoad();
+        Assert.That(broken,Is.EqualTo(0),"intact centered pillar must not spontaneously overload");
+        Assert.That(building.AliveChunkCount,Is.EqualTo(before));
+        var supported=new bool[building.Graph.Nodes.Count];
+        building.Graph.ComputeSupport(supported);
+        Assert.That(supported[supported.Length-1],Is.True);
+        Object.DestroyImmediate(root);
+    }
+
     [Test] public void TestA_LocalizedImpactOnlyNearbyChunks(){
         var hash=new ChunkSpatialHash(.4f);
         var centers=new Vector3[20];
@@ -635,7 +694,7 @@ public sealed class DestructionAcceptanceTests {
         Object.DestroyImmediate(root);
     }
 
-    [Test] public void HouseDoorCavityClearsPlayableProbe(){
+    [Test] public void TestH_HouseDoorCavityClearsPlayableProbe(){
         // Suite H geometry: 5×4 shell, center column open (x==2,y<3) → ≥1.1×2.05 clear.
         var root=new GameObject("LabHouseDoorEdit");
         root.transform.position=new Vector3(0,0,-8f);
