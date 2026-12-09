@@ -1,0 +1,218 @@
+[
+  {
+    "output": "damage_column.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 71,
+    "block_counts": {
+      "RuinBase": 17,
+      "DamageLower": 18,
+      "DamageMiddle": 18,
+      "DamageTop": 18
+    },
+    "triangles": 4260,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "column"
+  },
+  {
+    "output": "damage_basalt.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 71,
+    "block_counts": {
+      "RuinBase": 17,
+      "DamageLower": 18,
+      "DamageMiddle": 18,
+      "DamageTop": 18
+    },
+    "triangles": 4260,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "basalt"
+  },
+  {
+    "output": "damage_icepillar.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 71,
+    "block_counts": {
+      "RuinBase": 17,
+      "DamageLower": 18,
+      "DamageMiddle": 18,
+      "DamageTop": 18
+    },
+    "triangles": 4260,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "icepillar"
+  },
+  {
+    "output": "damage_tower.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 183,
+    "block_counts": {
+      "RuinBase": 36,
+      "DamageLower": 48,
+      "DamageMiddle": 59,
+      "DamageTop": 40
+    },
+    "triangles": 10980,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "tower"
+  },
+  {
+    "output": "damage_ruin.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 102,
+    "block_counts": {
+      "RuinBase": 30,
+      "DamageLower": 30,
+      "DamageMiddle": 30,
+      "DamageTop": 12
+    },
+    "triangles": 6120,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "ruin"
+  },
+  {
+    "output": "damage_bridge.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 70,
+    "block_counts": {
+      "RuinBase": 16,
+      "DamageLower": 0,
+      "DamageMiddle": 16,
+      "DamageTop": 38
+    },
+    "triangles": 4200,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "bridge"
+  },
+  {
+    "output": "damage_curtain.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 163,
+    "block_counts": {
+      "RuinBase": 28,
+      "DamageLower": 44,
+      "DamageMiddle": 42,
+      "DamageTop": 49
+    },
+    "triangles": 9780,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "curtain"
+  },
+  {
+    "output": "damage_house.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 144,
+    "block_counts": {
+      "RuinBase": 45,
+      "DamageLower": 46,
+      "DamageMiddle": 52,
+      "DamageTop": 1
+    },
+    "triangles": 8640,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "house"
+  }
+]

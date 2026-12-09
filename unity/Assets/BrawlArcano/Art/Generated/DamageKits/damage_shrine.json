@@ -1,7 +1,8 @@
 {
-  "schema": "destruction.damage_kit.v1",
+  "schema": "destruction.manifest.v1",
   "kind": "shrine",
-  "source": "shrine",
+  "generator": "shrine",
+  "seed": 55,
   "chunks": [
     {
       "id": "Block_RuinBase_001",
@@ -3510,11 +3511,15 @@
       "area": 0.1107
     }
   ],
+  "anchors": [
+    "Block_RuinBase_001"
+  ],
   "block_counts": {
     "RuinBase": 1,
     "DamageLower": 30,
     "DamageMiddle": 32,
     "DamageTop": 12
   },
-  "contact_pad": 0.12
+  "schema_version": 1,
+  "source_kit_layout": "shrine"
 }

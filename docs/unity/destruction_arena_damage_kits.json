@@ -7,14 +7,14 @@
       "DamageMiddle",
       "DamageTop"
     ],
-    "blocks": 33,
+    "blocks": 71,
     "block_counts": {
-      "RuinBase": 1,
-      "DamageLower": 12,
-      "DamageMiddle": 12,
-      "DamageTop": 8
+      "RuinBase": 5,
+      "DamageLower": 24,
+      "DamageMiddle": 24,
+      "DamageTop": 12
     },
-    "triangles": 1980,
+    "triangles": 4260,
     "degenerate_triangles": 0,
     "uv": true,
     "normals_finite": true,
@@ -35,14 +35,14 @@
       "DamageMiddle",
       "DamageTop"
     ],
-    "blocks": 29,
+    "blocks": 71,
     "block_counts": {
-      "RuinBase": 1,
-      "DamageLower": 12,
-      "DamageMiddle": 8,
-      "DamageTop": 8
+      "RuinBase": 5,
+      "DamageLower": 24,
+      "DamageMiddle": 24,
+      "DamageTop": 12
     },
-    "triangles": 1740,
+    "triangles": 4260,
     "degenerate_triangles": 0,
     "uv": true,
     "normals_finite": true,
@@ -63,14 +63,14 @@
       "DamageMiddle",
       "DamageTop"
     ],
-    "blocks": 29,
+    "blocks": 71,
     "block_counts": {
-      "RuinBase": 1,
-      "DamageLower": 12,
-      "DamageMiddle": 8,
-      "DamageTop": 8
+      "RuinBase": 5,
+      "DamageLower": 24,
+      "DamageMiddle": 24,
+      "DamageTop": 12
     },
-    "triangles": 1740,
+    "triangles": 4260,
     "degenerate_triangles": 0,
     "uv": true,
     "normals_finite": true,
@@ -175,14 +175,14 @@
       "DamageMiddle",
       "DamageTop"
     ],
-    "blocks": 48,
+    "blocks": 102,
     "block_counts": {
       "RuinBase": 10,
       "DamageLower": 10,
       "DamageMiddle": 19,
       "DamageTop": 9
     },
-    "triangles": 2880,
+    "triangles": 6120,
     "degenerate_triangles": 0,
     "uv": true,
     "normals_finite": true,
@@ -259,14 +259,14 @@
       "DamageMiddle",
       "DamageTop"
     ],
-    "blocks": 41,
+    "blocks": 183,
     "block_counts": {
-      "RuinBase": 1,
-      "DamageLower": 16,
-      "DamageMiddle": 16,
-      "DamageTop": 8
+      "RuinBase": 5,
+      "DamageLower": 24,
+      "DamageMiddle": 24,
+      "DamageTop": 12
     },
-    "triangles": 2460,
+    "triangles": 10980,
     "degenerate_triangles": 0,
     "uv": true,
     "normals_finite": true,
@@ -289,12 +289,12 @@
     ],
     "blocks": 61,
     "block_counts": {
-      "RuinBase": 7,
-      "DamageLower": 5,
-      "DamageMiddle": 8,
-      "DamageTop": 10
+      "RuinBase": 9,
+      "DamageLower": 14,
+      "DamageMiddle": 14,
+      "DamageTop": 24
     },
-    "triangles": 1800,
+    "triangles": 3660,
     "degenerate_triangles": 0,
     "uv": true,
     "normals_finite": true,
@@ -317,12 +317,12 @@
     ],
     "blocks": 56,
     "block_counts": {
-      "RuinBase": 1,
-      "DamageLower": 10,
-      "DamageMiddle": 10,
-      "DamageTop": 11
+      "RuinBase": 5,
+      "DamageLower": 18,
+      "DamageMiddle": 18,
+      "DamageTop": 15
     },
-    "triangles": 1920,
+    "triangles": 3360,
     "degenerate_triangles": 0,
     "uv": true,
     "normals_finite": true,
@@ -344,12 +344,12 @@
     ],
     "blocks": 72,
     "block_counts": {
-      "RuinBase": 4,
-      "DamageLower": 12,
-      "DamageMiddle": 8,
-      "DamageTop": 10
+      "RuinBase": 6,
+      "DamageLower": 24,
+      "DamageMiddle": 24,
+      "DamageTop": 18
     },
-    "triangles": 2040,
+    "triangles": 4320,
     "degenerate_triangles": 0,
     "uv": true,
     "normals_finite": true,
@@ -371,12 +371,12 @@
     ],
     "blocks": 92,
     "block_counts": {
-      "RuinBase": 4,
-      "DamageLower": 16,
-      "DamageMiddle": 12,
-      "DamageTop": 11
+      "RuinBase": 6,
+      "DamageLower": 30,
+      "DamageMiddle": 30,
+      "DamageTop": 26
     },
-    "triangles": 2580,
+    "triangles": 5520,
     "degenerate_triangles": 0,
     "uv": true,
     "normals_finite": true,
@@ -398,12 +398,12 @@
     ],
     "blocks": 63,
     "block_counts": {
-      "RuinBase": 1,
-      "DamageLower": 8,
-      "DamageMiddle": 18,
-      "DamageTop": 3
+      "RuinBase": 5,
+      "DamageLower": 12,
+      "DamageMiddle": 40,
+      "DamageTop": 6
     },
-    "triangles": 1800,
+    "triangles": 3780,
     "degenerate_triangles": 0,
     "uv": true,
     "normals_finite": true,
@@ -470,5 +470,86 @@
     "roundtrip": "pass",
     "authored_blocks": true,
     "kind": "glacier_buttress"
+  },
+  {
+    "output": "damage_bridge.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 70,
+    "block_counts": {
+      "RuinBase": 16,
+      "DamageLower": 0,
+      "DamageMiddle": 16,
+      "DamageTop": 38
+    },
+    "triangles": 4200,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "bridge"
+  },
+  {
+    "output": "damage_curtain.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 163,
+    "block_counts": {
+      "RuinBase": 28,
+      "DamageLower": 44,
+      "DamageMiddle": 42,
+      "DamageTop": 49
+    },
+    "triangles": 9780,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "curtain"
+  },
+  {
+    "output": "damage_house.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 144,
+    "block_counts": {
+      "RuinBase": 45,
+      "DamageLower": 46,
+      "DamageMiddle": 52,
+      "DamageTop": 1
+    },
+    "triangles": 8640,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "house"
   }
 ]

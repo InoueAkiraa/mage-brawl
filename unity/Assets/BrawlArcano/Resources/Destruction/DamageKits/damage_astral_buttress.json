@@ -1,7 +1,8 @@
 {
-  "schema": "destruction.damage_kit.v1",
+  "schema": "destruction.manifest.v1",
   "kind": "astral_buttress",
-  "source": "flying_buttress",
+  "generator": "flying_buttress",
+  "seed": 701,
   "chunks": [
     {
       "id": "Block_RuinBase_001",
@@ -2386,11 +2387,21 @@
       "area": 0.5852
     }
   ],
+  "anchors": [
+    "Block_RuinBase_001",
+    "Block_RuinBase_002",
+    "Block_RuinBase_003",
+    "Block_RuinBase_004",
+    "Block_RuinBase_005",
+    "Block_RuinBase_006",
+    "Block_RuinBase_007"
+  ],
   "block_counts": {
     "RuinBase": 7,
     "DamageLower": 14,
     "DamageMiddle": 17,
     "DamageTop": 11
   },
-  "contact_pad": 0.12
+  "schema_version": 1,
+  "source_kit_layout": "astral_buttress"
 }

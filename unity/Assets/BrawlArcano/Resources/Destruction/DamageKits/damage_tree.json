@@ -1,7 +1,8 @@
 {
   "schema": "destruction.manifest.v1",
   "kind": "tree",
-  "source": "pillar",
+  "generator": "pillar",
+  "seed": 201,
   "chunks": [
     {
       "id": "Block_RuinBase_001",
@@ -5049,11 +5050,20 @@
       "area": 0.0715
     }
   ],
+  "anchors": [
+    "Block_RuinBase_001",
+    "Block_RuinBase_002",
+    "Block_RuinBase_003",
+    "Block_RuinBase_004",
+    "Block_RuinBase_005",
+    "Block_RuinBase_006"
+  ],
   "block_counts": {
     "RuinBase": 6,
     "DamageLower": 24,
     "DamageMiddle": 24,
     "DamageTop": 18
   },
-  "contact_pad": 0.12
+  "schema_version": 1,
+  "source_kit_layout": "tree"
 }

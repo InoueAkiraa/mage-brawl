@@ -1,7 +1,8 @@
 {
-  "schema": "destruction.damage_kit.v1",
+  "schema": "destruction.manifest.v1",
   "kind": "sky_winch",
-  "source": "sky_winch",
+  "generator": "sky_winch",
+  "seed": 821,
   "chunks": [
     {
       "id": "Block_RuinBase_001",
@@ -4523,11 +4524,19 @@
       "area": 0.0286
     }
   ],
+  "anchors": [
+    "Block_RuinBase_001",
+    "Block_RuinBase_002",
+    "Block_RuinBase_003",
+    "Block_RuinBase_004",
+    "Block_RuinBase_005"
+  ],
   "block_counts": {
     "RuinBase": 5,
     "DamageLower": 18,
     "DamageMiddle": 20,
     "DamageTop": 26
   },
-  "contact_pad": 0.12
+  "schema_version": 1,
+  "source_kit_layout": "sky_winch"
 }

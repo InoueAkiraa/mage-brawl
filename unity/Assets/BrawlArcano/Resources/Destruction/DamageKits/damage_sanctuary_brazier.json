@@ -1,7 +1,8 @@
 {
-  "schema": "destruction.damage_kit.v1",
+  "schema": "destruction.manifest.v1",
   "kind": "sanctuary_brazier",
-  "source": "brazier",
+  "generator": "brazier",
+  "seed": 831,
   "chunks": [
     {
       "id": "Block_RuinBase_001",
@@ -3066,11 +3067,21 @@
       "area": 0.0459
     }
   ],
+  "anchors": [
+    "Block_RuinBase_001",
+    "Block_RuinBase_002",
+    "Block_RuinBase_003",
+    "Block_RuinBase_004",
+    "Block_RuinBase_005",
+    "Block_RuinBase_006",
+    "Block_RuinBase_007"
+  ],
   "block_counts": {
     "RuinBase": 7,
     "DamageLower": 12,
     "DamageMiddle": 18,
     "DamageTop": 15
   },
-  "contact_pad": 0.12
+  "schema_version": 1,
+  "source_kit_layout": "sanctuary_brazier"
 }

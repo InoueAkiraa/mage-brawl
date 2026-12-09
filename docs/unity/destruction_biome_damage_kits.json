@@ -92,12 +92,12 @@
     ],
     "blocks": 69,
     "block_counts": {
-      "RuinBase": 1,
-      "DamageLower": 12,
-      "DamageMiddle": 8,
-      "DamageTop": 8
+      "RuinBase": 5,
+      "DamageLower": 18,
+      "DamageMiddle": 20,
+      "DamageTop": 26
     },
-    "triangles": 1740,
+    "triangles": 4140,
     "degenerate_triangles": 0,
     "uv": true,
     "normals_finite": true,
@@ -120,16 +120,17 @@
     ],
     "blocks": 52,
     "block_counts": {
-      "RuinBase": 1,
+      "RuinBase": 7,
       "DamageLower": 12,
-      "DamageMiddle": 8,
-      "DamageTop": 4
+      "DamageMiddle": 18,
+      "DamageTop": 15
     },
-    "triangles": 1500,
+    "triangles": 3120,
     "degenerate_triangles": 0,
     "uv": true,
     "normals_finite": true,
     "materials": [
+      "Patina",
       "Sandstone",
       "StoneDark",
       "StoneLight"

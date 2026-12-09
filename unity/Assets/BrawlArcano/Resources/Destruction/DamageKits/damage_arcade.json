@@ -1,7 +1,8 @@
 {
-  "schema": "destruction.damage_kit.v1",
+  "schema": "destruction.manifest.v1",
   "kind": "arcade",
-  "source": "gate",
+  "generator": "gate",
+  "seed": 33,
   "chunks": [
     {
       "id": "Block_RuinBase_001",
@@ -2976,11 +2977,25 @@
       "area": 0.4344
     }
   ],
+  "anchors": [
+    "Block_RuinBase_001",
+    "Block_RuinBase_002",
+    "Block_RuinBase_003",
+    "Block_RuinBase_004",
+    "Block_RuinBase_005",
+    "Block_RuinBase_006",
+    "Block_RuinBase_007",
+    "Block_RuinBase_008",
+    "Block_RuinBase_009",
+    "Block_RuinBase_010",
+    "Block_RuinBase_011"
+  ],
   "block_counts": {
     "RuinBase": 11,
     "DamageLower": 14,
     "DamageMiddle": 26,
     "DamageTop": 18
   },
-  "contact_pad": 0.12
+  "schema_version": 1,
+  "source_kit_layout": "arcade"
 }

@@ -39,8 +39,8 @@ def stage_for(z: float, height: float) -> str:
     return "DamageTop"
 
 
-def kit_column(*, seed: int = 11, height: float = 4.0, radius: float = 0.42, drums: int = 8) -> StagedMasonry:
-    """Multi-wedge pillar — matches kit_layout.kit_column."""
+def kit_column(*, seed: int = 11, height: float = 4.0, radius: float = 0.42, drums: int = 10) -> StagedMasonry:
+    """Multi-wedge pillar — matches kit_layout.kit_column + pillar_11 plinth feet."""
     import math
 
     rng = random.Random(seed)
@@ -49,6 +49,14 @@ def kit_column(*, seed: int = 11, height: float = 4.0, radius: float = 0.42, dru
     courses = max(7, drums)
     pitch = height / courses
     staged.block("RuinBase", (0, 0, 0.12), (radius * 2.5, radius * 2.5, 0.22), "StoneDark", 0.05)
+    for sx, sy in ((-1.0, -1.0), (-1.0, 1.0), (1.0, -1.0), (1.0, 1.0)):
+        staged.block(
+            "RuinBase",
+            (sx * radius * 0.95, sy * radius * 0.95, 0.1),
+            (radius * 0.7, radius * 0.7, 0.16),
+            "StoneDark",
+            0.04,
+        )
     for i in range(courses):
         z = pitch * (i + 0.5)
         stage = "DamageLower" if i == 0 else stage_for(z, height)
@@ -473,9 +481,10 @@ def kit_buttress(*, seed: int = 701, height: float = 7.05, ice: bool = False) ->
 
 
 KITS = {
-    "column": lambda: kit_column(seed=11),
-    "basalt": lambda: kit_column(seed=12, height=3.6, radius=0.48, drums=7),
-    "icepillar": lambda: kit_column(seed=13, height=3.4, radius=0.34, drums=7),
+    # drums=10 + plinth feet ≈ pillar_11 density for DamageKit fallback / ArtCatalog.
+    "column": lambda: kit_column(seed=11, drums=10),
+    "basalt": lambda: kit_column(seed=12, height=3.6, radius=0.48, drums=10),
+    "icepillar": lambda: kit_column(seed=13, height=3.4, radius=0.34, drums=10),
     "wall": lambda: kit_wall(seed=42),
     "parapet": kit_parapet,
     "arcade": kit_arcade,

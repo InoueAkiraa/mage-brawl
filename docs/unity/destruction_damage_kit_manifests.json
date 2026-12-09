@@ -12,8 +12,8 @@
     },
     {
       "kind": "basalt",
-      "chunks": 33,
-      "bonds": 164
+      "chunks": 71,
+      "bonds": 528
     },
     {
       "kind": "bigtree",
@@ -26,14 +26,24 @@
       "bonds": 487
     },
     {
+      "kind": "bridge",
+      "chunks": 70,
+      "bonds": 295
+    },
+    {
       "kind": "column",
-      "chunks": 33,
-      "bonds": 164
+      "chunks": 71,
+      "bonds": 528
     },
     {
       "kind": "crystal",
       "chunks": 56,
       "bonds": 414
+    },
+    {
+      "kind": "curtain",
+      "chunks": 163,
+      "bonds": 552
     },
     {
       "kind": "glacier_buttress",
@@ -46,9 +56,14 @@
       "bonds": 411
     },
     {
+      "kind": "house",
+      "chunks": 144,
+      "bonds": 313
+    },
+    {
       "kind": "icepillar",
-      "chunks": 33,
-      "bonds": 164
+      "chunks": 71,
+      "bonds": 528
     },
     {
       "kind": "parapet",
@@ -62,8 +77,8 @@
     },
     {
       "kind": "ruin",
-      "chunks": 64,
-      "bonds": 150
+      "chunks": 102,
+      "bonds": 261
     },
     {
       "kind": "sanctuary_brazier",
@@ -92,8 +107,8 @@
     },
     {
       "kind": "tower",
-      "chunks": 64,
-      "bonds": 111
+      "chunks": 183,
+      "bonds": 312
     },
     {
       "kind": "tree",
