@@ -99,6 +99,10 @@ namespace BrawlArcano.EditorTools {
                 log.text="Headless acceptance A–M finished (see Console).";
             }){text="Accept A–M",style={flexGrow=1}});
             validateRow.Add(new Button(()=>{
+                DestructibleBuildingStudio.MenuExportPreferFactoryFactoryStems();
+                log.text="PreferFactory KitLayouts → Factory stems (tree/crystal/portals/…) + Resources sync.";
+            }){text="Export PF Factory",style={flexGrow=1}});
+            validateRow.Add(new Button(()=>{
                 DestructibleBuildingStudio.MenuExportPreferFactoryDamageKits();
                 log.text="PreferFactory KitLayouts → DamageKits FBX (gate/obelisk/bigtree/…) + Resources sync.";
             }){text="Export PF kits",style={flexGrow=1}});

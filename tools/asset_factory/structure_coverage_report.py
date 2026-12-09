@@ -102,6 +102,15 @@ PREFER_FACTORY_STEM = {
     "bigtree": "bigtree_202",
     "statue": "statue_303",
     "obelisk": "obelisk_404",
+    "crystal": "crystal_301",
+    "glass": "glass_03",
+    "astral_buttress": "astral_buttress_501",
+    "glacier_buttress": "glacier_buttress_502",
+    "glacier_portal": "glacier_portal_511",
+    "volcano_portal": "volcano_portal_512",
+    "sanctuary_portal": "sanctuary_portal_513",
+    "sky_winch": "sky_winch_521",
+    "sanctuary_brazier": "sanctuary_brazier_531",
 }
 RESOURCES_FACTORY = ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/Factory"
 

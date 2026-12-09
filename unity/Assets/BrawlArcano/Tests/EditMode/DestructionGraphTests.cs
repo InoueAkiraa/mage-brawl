@@ -156,6 +156,12 @@ public sealed class DestructionGraphTests {
         Assert.That(RuntimeMeshChunker.FactoryStemFor("statue"),Is.EqualTo("statue_303"));
         Assert.That(RuntimeMeshChunker.PreferFactoryOverDamageKit("obelisk"),Is.True);
         Assert.That(RuntimeMeshChunker.FactoryStemFor("obelisk"),Is.EqualTo("obelisk_404"));
+        Assert.That(RuntimeMeshChunker.PreferFactoryOverDamageKit("crystal"),Is.True);
+        Assert.That(RuntimeMeshChunker.FactoryStemFor("crystal"),Is.EqualTo("crystal_301"));
+        Assert.That(RuntimeMeshChunker.PreferFactoryOverDamageKit("glacier_portal"),Is.True);
+        Assert.That(RuntimeMeshChunker.FactoryStemFor("glacier_portal"),Is.EqualTo("glacier_portal_511"));
+        Assert.That(RuntimeMeshChunker.PreferFactoryOverDamageKit("sky_winch"),Is.True);
+        Assert.That(RuntimeMeshChunker.FactoryStemFor("astral_buttress"),Is.EqualTo("astral_buttress_501"));
     }
 
     [Test] public void BiomePortalAndWinchPlanKeysAreDedicated(){

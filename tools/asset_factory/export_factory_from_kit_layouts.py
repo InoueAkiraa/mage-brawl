@@ -23,6 +23,15 @@ STEMS = {
     "bigtree": ("bigtree_202", 202),
     "statue": ("statue_303", 303),
     "obelisk": ("obelisk_404", 404),
+    # Remaining kit_layout-only arena props → structural Factory ashlar.
+    "crystal": ("crystal_301", 301),
+    "astral_buttress": ("astral_buttress_501", 501),
+    "glacier_buttress": ("glacier_buttress_502", 502),
+    "glacier_portal": ("glacier_portal_511", 511),
+    "volcano_portal": ("volcano_portal_512", 512),
+    "sanctuary_portal": ("sanctuary_portal_513", 513),
+    "sky_winch": ("sky_winch_521", 521),
+    "sanctuary_brazier": ("sanctuary_brazier_531", 531),
 }
 
 sys.path.insert(0, str(ROOT / "tools/unity_pipeline"))

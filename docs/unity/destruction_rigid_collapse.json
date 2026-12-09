@@ -10,6 +10,18 @@
       "unsupported_clusters": 4,
       "clusters": [
         {
+          "chunks": 67,
+          "mass": 18.735,
+          "lever_m": 3.143,
+          "com_drop_m": 1.963,
+          "tip_deg": 80.0,
+          "final_com": [
+            -0.221,
+            -2.011,
+            5.301
+          ]
+        },
+        {
           "chunks": 70,
           "mass": 19.687,
           "lever_m": 6.179,
@@ -34,18 +46,6 @@
           ]
         },
         {
-          "chunks": 67,
-          "mass": 18.735,
-          "lever_m": 3.143,
-          "com_drop_m": 1.963,
-          "tip_deg": 80.0,
-          "final_com": [
-            -0.221,
-            -2.011,
-            5.301
-          ]
-        },
-        {
           "chunks": 2,
           "mass": 0.581,
           "lever_m": 0.593,
@@ -65,6 +65,18 @@
       "unsupported_clusters": 5,
       "clusters": [
         {
+          "chunks": 64,
+          "mass": 17.855,
+          "lever_m": 0.0,
+          "com_drop_m": 1.977,
+          "tip_deg": 0.0,
+          "final_com": [
+            0.01,
+            -2.011,
+            1.854
+          ]
+        },
+        {
           "chunks": 67,
           "mass": 18.735,
           "lever_m": 0.0,
@@ -74,18 +86,6 @@
             -0.176,
             -2.012,
             4.771
-          ]
-        },
-        {
-          "chunks": 3,
-          "mass": 0.977,
-          "lever_m": 0.0,
-          "com_drop_m": 0.0,
-          "tip_deg": 0.0,
-          "final_com": [
-            2.055,
-            0.598,
-            5.624
           ]
         },
         {
@@ -101,15 +101,15 @@
           ]
         },
         {
-          "chunks": 64,
-          "mass": 17.855,
+          "chunks": 3,
+          "mass": 0.977,
           "lever_m": 0.0,
-          "com_drop_m": 1.977,
+          "com_drop_m": 0.0,
           "tip_deg": 0.0,
           "final_com": [
-            0.01,
-            -2.011,
-            1.854
+            2.055,
+            0.598,
+            5.624
           ]
         },
         {

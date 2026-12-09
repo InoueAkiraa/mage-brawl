@@ -1167,6 +1167,14 @@ PREFER_FACTORY_KINDS = frozenset(
         "bigtree",
         "statue",
         "obelisk",
+        "crystal",
+        "astral_buttress",
+        "glacier_buttress",
+        "glacier_portal",
+        "volcano_portal",
+        "sanctuary_portal",
+        "sky_winch",
+        "sanctuary_brazier",
     }
 )
 

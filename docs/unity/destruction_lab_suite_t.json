@@ -15,11 +15,11 @@
     "E:PASS blender_bullet fallen=88 com_drop_m=3.855 tip_deg=1.69",
     "F:PASS blender_bullet fallen=7 com_drop_m=1.058 tip_deg=1.68",
     "I:PASS kinds=32 layouts=32",
-    "J:PASS hash=7918f83f27c90269 factory_fbx=21",
+    "J:PASS hash=7918f83f27c90269 factory_fbx=29",
     "K:PASS openfracture+cluster_mass_split+test_fracture",
     "L:PASS true_ashlar=1.0 chunker_fallback=0",
     "M:PASS budget avg_plan_ms=1.87 jobs=17; stress buildings=17; f_splash=ok"
   ],
-  "report": "A:PASS {\"alive_after\": 19, \"alive_before\": 43, \"broken\": 7, \"hole_probe\": true, \"localized\": true, \"ok\": true} | B:PASS {\"alive_after\": 21, \"alive_before\": 43, \"alive_mid\": 24, \"hit1\": 5, \"hit2\": 3, \"ok\": true} | C:PASS {\"alive_after\": 66, \"alive_before\": 71, \"dropped\": 5, \"ok\": true} | G:PASS {\"glass_broken\": 23, \"ok\": true, \"wood_broken\": 17} | H:PASS {\"gate\": {\"alive\": 62, \"ok\": true, \"probe\": [0.0, 0.9, 1.512]}, \"house\": {\"alive\": 212, \"ok\": true, \"probe\": [0.0, 0.9,  | D:PASS blender_bullet fallen=3 com_drop_m=0.608 tip_deg=15.98 | E:PASS blender_bullet fallen=88 com_drop_m=3.855 tip_deg=1.69 | F:PASS blender_bullet fallen=7 com_drop_m=1.058 tip_deg=1.68 | I:PASS kinds=32 layouts=32 | J:PASS hash=7918f83f27c90269 factory_fbx=21 | K:PASS openfracture+cluster_mass_split+test_fracture | L:PASS true_ashlar=1.0 chunker_fallback=0 | M:PASS budget avg_plan_ms=1.87 jobs=17; stress buildings=17; f_splash=ok",
+  "report": "A:PASS {\"alive_after\": 19, \"alive_before\": 43, \"broken\": 7, \"hole_probe\": true, \"localized\": true, \"ok\": true} | B:PASS {\"alive_after\": 21, \"alive_before\": 43, \"alive_mid\": 24, \"hit1\": 5, \"hit2\": 3, \"ok\": true} | C:PASS {\"alive_after\": 66, \"alive_before\": 71, \"dropped\": 5, \"ok\": true} | G:PASS {\"glass_broken\": 23, \"ok\": true, \"wood_broken\": 17} | H:PASS {\"gate\": {\"alive\": 62, \"ok\": true, \"probe\": [0.0, 0.9, 1.512]}, \"house\": {\"alive\": 212, \"ok\": true, \"probe\": [0.0, 0.9,  | D:PASS blender_bullet fallen=3 com_drop_m=0.608 tip_deg=15.98 | E:PASS blender_bullet fallen=88 com_drop_m=3.855 tip_deg=1.69 | F:PASS blender_bullet fallen=7 com_drop_m=1.058 tip_deg=1.68 | I:PASS kinds=32 layouts=32 | J:PASS hash=7918f83f27c90269 factory_fbx=29 | K:PASS openfracture+cluster_mass_split+test_fracture | L:PASS true_ashlar=1.0 chunker_fallback=0 | M:PASS budget avg_plan_ms=1.87 jobs=17; stress buildings=17; f_splash=ok",
   "note": "Headless proxy only. PhysX gate still requires DestructionLaboratory PlayMode suite (proxy:false, physx:true) after UNITY_LICENSE."
 }

@@ -38,6 +38,14 @@ HEROES = (
     "bigtree_202",
     "statue_303",
     "obelisk_404",
+    "crystal_301",
+    "astral_buttress_501",
+    "glacier_buttress_502",
+    "glacier_portal_511",
+    "volcano_portal_512",
+    "sanctuary_portal_513",
+    "sky_winch_521",
+    "sanctuary_brazier_531",
 )
 
 SUFFIXES = (

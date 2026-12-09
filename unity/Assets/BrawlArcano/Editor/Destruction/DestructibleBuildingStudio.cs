@@ -220,6 +220,26 @@ namespace BrawlArcano.EditorTools {
             UnityEngine.Debug.Log("[AssetFactory] headless acceptance A–M finished.");
         }
 
+        [MenuItem(Menu+"Export PreferFactory Factory Stems From KitLayouts (Blender)")]
+        public static void MenuExportPreferFactoryFactoryStems(){
+            var blender=FindBlender();
+            if(string.IsNullOrEmpty(blender)){
+                UnityEngine.Debug.LogError("[AssetFactory] Blender not found (set BRAWL_BLENDER).");
+                return;
+            }
+            RunPython(Path.Combine(RepoRoot,"tools","asset_factory","kit_layout.py"),"");
+            var script=Path.Combine(RepoRoot,"tools","asset_factory","export_factory_from_kit_layouts.py");
+            var psi=new ProcessStartInfo(blender,
+                $"--background --factory-startup --python \"{script}\""){
+                WorkingDirectory=RepoRoot,RedirectStandardOutput=true,RedirectStandardError=true,UseShellExecute=false
+            };
+            using var p=Process.Start(psi);
+            p.WaitForExit(600000);
+            SyncRuntimeResources();
+            AssetDatabase.Refresh();
+            UnityEngine.Debug.Log($"[AssetFactory] PreferFactory Factory stems from KitLayouts exit={p.ExitCode}");
+        }
+
         [MenuItem(Menu+"Export PreferFactory DamageKits From Layouts (Blender)")]
         public static void MenuExportPreferFactoryDamageKits(){
             var blender=FindBlender();

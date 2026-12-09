@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Run Destruction PhysX gate on a machine with Unity Personal already active
-# (Hub logged in — Windows Store Hub / classic / Linux). Writes A–M artifacts
+# (Hub logged in — Windows Store Hub / classic / Linux; entitlement XML not .ulf).
+# Writes A–M artifacts
 # into docs/unity/ for the cloud agent / PR to pick up.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"

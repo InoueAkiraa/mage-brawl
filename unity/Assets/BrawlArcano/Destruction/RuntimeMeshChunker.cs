@@ -74,7 +74,11 @@ namespace BrawlArcano.Destruction {
                 // Factory-only stems — avoid grid fallback while client binds Factory FBX.
                 ||kind=="gate"||kind=="stairs"||kind=="window"||kind=="door"||kind=="foundation"
                 // Hero ashlar Factory stems (from KitLayout export).
-                ||kind=="tree"||kind=="bigtree"||kind=="statue"||kind=="obelisk";
+                ||kind=="tree"||kind=="bigtree"||kind=="statue"||kind=="obelisk"
+                ||kind=="crystal"||kind=="glass"
+                ||kind=="astral_buttress"||kind=="glacier_buttress"
+                ||kind=="glacier_portal"||kind=="volcano_portal"||kind=="sanctuary_portal"
+                ||kind=="sky_winch"||kind=="sanctuary_brazier";
         }
 
         static int TrySpawnAshlarPipeline(Transform visualRoot,string kind,Bounds world,Material mat,float cell,int maxChunks){
@@ -151,7 +155,8 @@ namespace BrawlArcano.Destruction {
                 "column" or "pillar" or "basalt" or "icepillar"=>"pillar_11",
                 "bridge"=>"bridge_21",
                 "house"=>"house_55",
-                "glass" or "crystal"=>"glass_03",
+                "glass"=>"glass_03",
+                "crystal"=>"crystal_301",
                 "ruin" or "ruins"=>"ruins_88",
                 "gate" or "arcade"=>"gate_33",
                 "door"=>"door_05",
@@ -164,6 +169,13 @@ namespace BrawlArcano.Destruction {
                 "bigtree"=>"bigtree_202",
                 "statue"=>"statue_303",
                 "obelisk"=>"obelisk_404",
+                "astral_buttress"=>"astral_buttress_501",
+                "glacier_buttress"=>"glacier_buttress_502",
+                "glacier_portal"=>"glacier_portal_511",
+                "volcano_portal"=>"volcano_portal_512",
+                "sanctuary_portal"=>"sanctuary_portal_513",
+                "sky_winch"=>"sky_winch_521",
+                "sanctuary_brazier"=>"sanctuary_brazier_531",
                 _=>null
             };
         }

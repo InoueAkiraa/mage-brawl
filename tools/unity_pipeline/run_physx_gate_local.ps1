@@ -1,5 +1,8 @@
 # Run Destruction PhysX gate on Windows with Unity Personal already active in Hub
-# (Microsoft Store Hub is fine — no .ulf required). From repo root:
+# (Microsoft Store Hub is fine — license is UnityEntitlementLicense.xml, not .ulf).
+# Store Hub path:
+#   %LOCALAPPDATA%\Packages\UnityTechnologies.UnityHub_*\LocalCache\Local\Unity\licenses\UnityEntitlementLicense.xml
+# From repo root:
 #   powershell -ExecutionPolicy Bypass -File tools/unity_pipeline/run_physx_gate_local.ps1
 $ErrorActionPreference = "Stop"
 $Root = Resolve-Path (Join-Path $PSScriptRoot "../..")
