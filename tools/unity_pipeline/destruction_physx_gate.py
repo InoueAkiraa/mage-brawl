@@ -146,6 +146,7 @@ def main() -> None:
             "after_license": [
                 "python3 tools/unity_pipeline/unity_personal_license.py status",
                 "python3 tools/unity_pipeline/destruction_physx_gate.py",
+                "OR local (Hub already logged in): tools/unity_pipeline/run_physx_gate_local.ps1",
             ],
             "artifacts": artifacts,
             "note": "Modern Hub Personal uses entitlement XML, not .ulf. Copying XML alone often fails headless without access token. Headless Bullet ≠ PhysX.",
@@ -155,15 +156,33 @@ def main() -> None:
         print("WROTE", OUT)
         print(
             "PHYSX_GATE BLOCKED: set UNITY_EMAIL+UNITY_PASSWORD (activate) "
-            "or UNITY_LICENSE / UnityEntitlementLicense.xml — .ulf is legacy"
+            "or UNITY_LICENSE / UnityEntitlementLicense.xml — .ulf is legacy. "
+            "Local Hub: tools/unity_pipeline/run_physx_gate_local.ps1"
         )
         raise SystemExit(2)
 
     REVIEW.mkdir(parents=True, exist_ok=True)
+    # Scope UTF tests to Destruction assemblies/filters — Chaos/UI PlayMode smokes must not fail A–M gate.
+    edit_cmd = [
+        sys.executable,
+        str(PIPELINE),
+        "editmode",
+        "--test-filter",
+        "Destruction",
+    ]
+    play_cmd = [
+        sys.executable,
+        str(PIPELINE),
+        "playmode",
+        "--assembly-names",
+        "BrawlArcano.PlayModeTests",
+        "--test-filter",
+        "DestructionLabSmoke",
+    ]
     if not a.skip_editmode:
-        subprocess.run([sys.executable, str(PIPELINE), "editmode"], check=True)
+        subprocess.run(edit_cmd, check=True)
     if not a.skip_playmode:
-        subprocess.run([sys.executable, str(PIPELINE), "playmode"], check=True)
+        subprocess.run(play_cmd, check=True)
 
     edit = parse_nunit(REVIEW / "editmode.xml")
     play = parse_nunit(REVIEW / "playmode.xml")

@@ -12,7 +12,9 @@ public sealed class FactoryRuntimeSpawnTests {
         Assert.That(FactoryRuntimeSpawn.LabHeroes,Does.Contain("beam_17"));
         Assert.That(FactoryRuntimeSpawn.LabHeroes,Does.Contain("roof_19"));
         Assert.That(FactoryRuntimeSpawn.LabHeroes,Does.Contain("floor_27"));
-        Assert.That(FactoryRuntimeSpawn.LabHeroes.Length,Is.GreaterThanOrEqualTo(8));
+        Assert.That(FactoryRuntimeSpawn.LabHeroes,Does.Contain("tree_201"));
+        Assert.That(FactoryRuntimeSpawn.LabHeroes,Does.Contain("crystal_301"));
+        Assert.That(FactoryRuntimeSpawn.LabHeroes.Length,Is.GreaterThanOrEqualTo(20));
     }
 
     [Test] public void DestructionJsonParsesFactoryNumberArrays(){

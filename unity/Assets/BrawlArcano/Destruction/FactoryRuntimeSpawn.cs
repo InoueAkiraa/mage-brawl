@@ -12,7 +12,9 @@ namespace BrawlArcano.Destruction {
             "wall_stone_42","wall_wood_07","pillar_11","wizard_tower_99",
             "bridge_21","house_55","glass_03","curtain_77","ruins_88","gate_33",
             "door_05","window_08","stairs_14","foundation_02",
-            "beam_17","roof_19","floor_27"
+            "beam_17","roof_19","floor_27",
+            // PreferFactory cover heroes (KitLayout→Factory stems) for Lab suite G / ashlar probes.
+            "tree_201","bigtree_202","statue_303","obelisk_404","crystal_301"
         };
 
         public static GameObject TryLoadModel(string stem){
@@ -58,7 +60,7 @@ namespace BrawlArcano.Destruction {
             if(string.IsNullOrEmpty(stem))return "stone";
             var s=stem.ToLowerInvariant();
             if(s.Contains("wood")||s.Contains("curtain")||s.Contains("beam")||s.Contains("tree"))return "wood";
-            if(s.Contains("glass")||s.Contains("window"))return "glass";
+            if(s.Contains("glass")||s.Contains("window")||s.Contains("crystal"))return "glass";
             if(s.Contains("ice"))return "ice";
             if(s.Contains("metal")||s.Contains("iron")||s.Contains("gate"))return "metal";
             if(s.Contains("roof")||s.Contains("floor"))return "wood";

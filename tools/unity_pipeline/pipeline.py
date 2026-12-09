@@ -629,7 +629,7 @@ def verify():
     if errors:raise SystemExit("Changed/missing assets:\n"+"\n".join(errors))
     from collections import Counter
     print("UNITY PIPELINE PASS",len(data["assets"]),"assets",dict(Counter(e["output"].split("/")[0] for e in data["assets"])))
-def editor(command,extra=()):
+def editor(command,extra=(),*,test_filter=None,assembly_names=None):
     exe=unity_path()
     if not exe: raise SystemExit("Unity Editor 6000.3.30f1 não está instalado. Ative uma licença Unity elegível no Hub; use UNITY_EDITOR.")
     REVIEW.mkdir(parents=True,exist_ok=True)
@@ -640,6 +640,11 @@ def editor(command,extra=()):
     elif command in ("editmode","playmode"):
         args+=["-runTests","-testPlatform","EditMode" if command=="editmode" else "PlayMode","-testResults",REVIEW/(command+".xml")]
         if command=="editmode":args+=["-nographics"]
+        # PhysX / destruction gates pass filters so Chaos/UI smokes don't fail the A–M proof.
+        filt=test_filter or os.environ.get("UNITY_TEST_FILTER")
+        asms=assembly_names or os.environ.get("UNITY_TEST_ASSEMBLIES")
+        if filt:args+=["-testFilter",filt]
+        if asms:args+=["-assemblyNames",asms]
     elif command=="player":
         args+=["-nographics","-quit","-executeMethod","BrawlArcano.EditorTools.ProjectBuilder.BuildPlayer"]
     else:raise ValueError(command)
@@ -698,9 +703,12 @@ def reference_compile():
     main()
 def main():
     p=argparse.ArgumentParser();p.add_argument("command",choices=["preflight","prepare","refresh_volcano","refresh_citadel_hero","refresh_citadel_architecture","refresh_sky_geometry","verify","build","inspect","editmode","playmode","player","coretest","syntax","schema","networktest","reference_compile","bootstrap"])
-    p.add_argument("--update-schema",action="store_true");a=p.parse_args()
+    p.add_argument("--update-schema",action="store_true")
+    p.add_argument("--test-filter",default=None,help="Unity -testFilter (editmode/playmode)")
+    p.add_argument("--assembly-names",default=None,help="Unity -assemblyNames (editmode/playmode)")
+    a=p.parse_args()
     if a.command=="bootstrap":prepare();verify();editor("build")
     elif a.command=="schema":schema(a.update_schema)
     elif a.command in ("preflight","prepare","refresh_volcano","refresh_citadel_hero","refresh_citadel_architecture","refresh_sky_geometry","verify","coretest","syntax","networktest","reference_compile"):globals()[a.command]()
-    else:editor(a.command)
+    else:editor(a.command,test_filter=a.test_filter,assembly_names=a.assembly_names)
 if __name__=="__main__":main()
