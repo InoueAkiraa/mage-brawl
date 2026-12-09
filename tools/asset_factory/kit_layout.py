@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import random
 from pathlib import Path
 
@@ -260,28 +261,58 @@ def kit_crystal(*, seed: int = 3) -> KitLayout:
 
 
 def kit_tree(kind: str, *, seed: int, height: float, radius: float, drums: int) -> KitLayout:
+    """Multi-wedge trunk ashlar — a localized hit removes a sector, not the whole drum."""
     rng = random.Random(seed)
     lay = KitLayout(kind)
     wood = "Wood"
-    pitch = height / drums
-    lay.add(
-        "RuinBase",
-        (0, 0, 0.1),
-        (radius * 2.8, radius * 2.8, 0.2),
-        strength=1.3,
-        anchored=True,
-        material=wood,
-    )
-    for i in range(drums):
-        z = pitch * (i + 0.5)
-        r = radius * (1.0 + rng.uniform(-0.04, 0.04)) * (1.05 if i == 0 else 1.0)
-        stage = stage_for(z, height)
-        strength = 1.05 if i == 0 else (0.72 if stage == "DamageTop" else 0.92)
+    wedges = 4
+    courses = max(5, drums - 1)
+    pitch = height / courses
+    # Root flare pads (anchored) so support removal tips the trunk.
+    for wi in range(wedges):
+        ang = (wi + 0.5) * (2.0 * math.pi / wedges) + rng.uniform(-0.05, 0.05)
+        rx = radius * 1.55 * (1.0 if wi % 2 == 0 else 0.92)
         lay.add(
-            stage,
-            (0, 0, z),
-            (r * 2, r * 2, pitch - 0.025),
-            strength=strength,
+            "RuinBase",
+            (rx * math.cos(ang), rx * math.sin(ang), 0.09),
+            (radius * 1.35, radius * 1.35, 0.18),
+            strength=1.35,
+            anchored=True,
+            material=wood,
+        )
+    for i in range(courses):
+        z = pitch * (i + 0.5)
+        # Keep trunk courses non-anchored (only root pads are RuinBase).
+        stage = "DamageLower" if i == 0 else stage_for(z, height)
+        if stage == "RuinBase":
+            stage = "DamageLower"
+        r = radius * (1.08 if i == 0 else 1.0) * (1.0 + rng.uniform(-0.03, 0.03))
+        strength = 1.08 if i == 0 else (0.7 if stage == "DamageTop" else 0.94)
+        # Sector wedges around the trunk (true localized hole).
+        for wi in range(wedges):
+            ang = (wi + 0.5) * (2.0 * math.pi / wedges) + rng.uniform(-0.04, 0.04)
+            ox = r * 0.55 * math.cos(ang)
+            oy = r * 0.55 * math.sin(ang)
+            lay.add(
+                stage,
+                (ox, oy, z),
+                (r * 1.05, r * 0.85, pitch - 0.03),
+                strength=strength,
+                material=wood,
+            )
+    # Crown fork stubs (secondary fracture targets).
+    crown_z = height - pitch * 0.35
+    for wi in range(2 if kind == "tree" else 3):
+        ang = wi * 2.1 + 0.3
+        lay.add(
+            "DamageTop",
+            (
+                radius * 0.9 * math.cos(ang),
+                radius * 0.9 * math.sin(ang),
+                crown_z,
+            ),
+            (radius * 1.1, radius * 0.7, pitch * 0.55),
+            strength=0.62,
             material=wood,
         )
     return lay
@@ -615,6 +646,15 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
     if kind == "footprint":
         return kit_footprint(seed=404, floors=4), 404, "wizard_tower"
     if kind == "ruin":
+        factory = (
+            ROOT
+            / "unity/Assets/BrawlArcano/Resources/Destruction/Factory/ruins_88.hier.manifest.json"
+        )
+        uplift = _layout_from_factory_manifest(
+            kind, factory, seed=88, generator="ruins_88_factory"
+        )
+        if uplift:
+            return uplift
         return kit_wall(kind, seed=88, width=5.0, height=2.2, depth=0.6), 88, "stone_wall"
     if kind == "shrine":
         return kit_shrine(seed=55), 55, "shrine"
@@ -646,7 +686,7 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
 
 
 # Kinds that PreferFactoryOverDamageKit (KitLayouts document factory ashlar, not thin drums).
-PREFER_FACTORY_KINDS = frozenset({"tower", "house"})
+PREFER_FACTORY_KINDS = frozenset({"tower", "house", "ruin"})
 
 KINDS = (
     "column",

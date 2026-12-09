@@ -234,6 +234,24 @@ if (!houseCells.some((c) => c.name.includes("RuinBase") || c.name.includes("Dama
   fail("house factory ashlar needs Block_* names");
 }
 
+const ruin: StructureDef = {
+  id: "s_ruin_1",
+  kind: "ruin",
+  shape: "box",
+  x: -3,
+  z: 5,
+  h: 2.4,
+  w: 5.0,
+  d: 0.8,
+  hp: 110,
+};
+const ruinCells = layoutChunks(ruin);
+if (ruinCells.length < 20) fail(`ruin factory uplift too sparse: ${ruinCells.length}`);
+
+// Tree multi-wedge ashlar: impact should leave intact wedges (localized sector, not whole trunk).
+if (treeHit.length >= layoutChunks(tree).length) fail("tree hit must not erase every trunk wedge");
+if (layoutChunks(tree).length < 20) fail(`tree wedge ashlar too sparse: ${layoutChunks(tree).length}`);
+
 // Softener residual: weakened survivors break more easily on the next hit.
 const softScale = new Map<string, number>();
 for (const c of cells) softScale.set(c.name, 0.35);

@@ -109,15 +109,53 @@ def kit_crystal(*, seed: int = 3) -> StagedMasonry:
 
 
 def kit_tree(*, seed: int = 201, height: float = 4.5, radius: float = 0.34, drums: int = 8) -> StagedMasonry:
-    """Segmented trunk — canopy stays a separate hero mesh when used as overlay; kit alone = columnar wood."""
+    """Multi-wedge trunk ashlar — matches kit_layout.kit_tree (localized sector holes)."""
+    import math
+
     rng = random.Random(seed)
     staged = StagedMasonry()
-    pitch = height / drums
-    staged.block("RuinBase", (0, 0, 0.1), (radius * 2.8, radius * 2.8, 0.2), "StoneDark", 0.04)
-    for i in range(drums):
+    wedges = 4
+    courses = max(5, drums - 1)
+    pitch = height / courses
+    wood_mat = "Sandstone"  # staged palette; runtime tints Wood via kit_layout material
+    for wi in range(wedges):
+        ang = (wi + 0.5) * (2.0 * math.pi / wedges) + rng.uniform(-0.05, 0.05)
+        rx = radius * 1.55 * (1.0 if wi % 2 == 0 else 0.92)
+        staged.block(
+            "RuinBase",
+            (rx * math.cos(ang), rx * math.sin(ang), 0.09),
+            (radius * 1.35, radius * 1.35, 0.18),
+            "StoneDark",
+            0.04,
+        )
+    for i in range(courses):
         z = pitch * (i + 0.5)
-        r = radius * (1.0 + rng.uniform(-0.04, 0.04)) * (1.05 if i == 0 else 1.0)
-        staged.block(stage_for(z, height), (0, 0, z), (r * 2, r * 2, pitch - 0.025), "Sandstone", 0.035)
+        stage = "DamageLower" if i == 0 else stage_for(z, height)
+        if stage == "RuinBase":
+            stage = "DamageLower"
+        r = radius * (1.08 if i == 0 else 1.0) * (1.0 + rng.uniform(-0.03, 0.03))
+        for wi in range(wedges):
+            ang = (wi + 0.5) * (2.0 * math.pi / wedges) + rng.uniform(-0.04, 0.04)
+            ox = r * 0.55 * math.cos(ang)
+            oy = r * 0.55 * math.sin(ang)
+            staged.block(
+                stage,
+                (ox, oy, z),
+                (r * 1.05, r * 0.85, pitch - 0.03),
+                wood_mat,
+                0.035,
+            )
+    crown_z = height - pitch * 0.35
+    forks = 2 if drums <= 8 else 3
+    for wi in range(forks):
+        ang = wi * 2.1 + 0.3
+        staged.block(
+            "DamageTop",
+            (radius * 0.9 * math.cos(ang), radius * 0.9 * math.sin(ang), crown_z),
+            (radius * 1.1, radius * 0.7, pitch * 0.55),
+            wood_mat,
+            0.03,
+        )
     return staged
 
 
@@ -152,6 +190,56 @@ def kit_arcade(*, seed: int = 33) -> StagedMasonry:
     for j in range(5):
         x = -opening * 0.4 + j * (opening * 0.8 / 4)
         staged.block("DamageTop", (x, 0, height - 0.2), (opening * 0.22, depth + 0.1, 0.35), "StoneLight", 0.035)
+    return staged
+
+
+def kit_shrine(*, seed: int = 55) -> StagedMasonry:
+    """Plinth + niche walls + roof — matches kit_layout.kit_shrine."""
+    rng = random.Random(seed)
+    staged = StagedMasonry()
+    w, d, h = 2.8, 2.2, 2.4
+    staged.block("RuinBase", (0, 0, 0.12), (w + 0.35, d + 0.35, 0.24), "StoneDark", 0.05)
+    for side in (-1, 1):
+        x = side * (w * 0.42)
+        for i in range(4):
+            z = 0.4 + i * 0.45
+            deep = d * (0.55 if i in (1, 2) else 0.85)
+            staged.block(
+                stage_for(z, h),
+                (x + rng.uniform(-0.01, 0.01), rng.uniform(-0.02, 0.02), z),
+                (0.38, deep, 0.4),
+                rng.choice(["Sandstone", "StoneLight"]),
+                0.04,
+            )
+    for i in range(4):
+        z = 0.4 + i * 0.45
+        staged.block(stage_for(z, h), (0, d * 0.38, z), (w * 0.85, 0.35, 0.4), "Sandstone", 0.04)
+    for side in (-1, 1):
+        staged.block("DamageLower", (side * w * 0.4, -d * 0.35, 0.7), (0.32, 0.32, 1.1), "StoneLight", 0.04)
+        staged.block("DamageMiddle", (side * w * 0.4, -d * 0.35, 1.55), (0.28, 0.28, 0.7), "StoneLight", 0.035)
+    staged.block("DamageTop", (0, 0, h - 0.15), (w + 0.2, d + 0.15, 0.32), "StoneLight", 0.04)
+    staged.block("DamageTop", (0, -0.1, h + 0.15), (w * 0.55, d * 0.4, 0.28), "Sandstone", 0.035)
+    return staged
+
+
+def kit_reliquary(*, seed: int = 56) -> StagedMasonry:
+    """Chest vault cavity — matches kit_layout.kit_reliquary."""
+    rng = random.Random(seed)
+    staged = StagedMasonry()
+    w, d, h = 2.2, 1.8, 2.0
+    staged.block("RuinBase", (0, 0, 0.1), (w + 0.25, d + 0.25, 0.22), "StoneDark", 0.05)
+    for i in range(3):
+        z = 0.35 + i * 0.42
+        for x, y in ((-0.7, 0), (0.7, 0), (0, -0.55), (0, 0.55)):
+            staged.block(
+                stage_for(z, h),
+                (x + rng.uniform(-0.01, 0.01), y + rng.uniform(-0.01, 0.01), z),
+                (0.45, 0.4, 0.38),
+                rng.choice(["Sandstone", "StoneLight"]),
+                0.035,
+            )
+    staged.block("DamageTop", (0, 0, h - 0.12), (w * 0.95, d * 0.95, 0.28), "StoneLight", 0.04)
+    staged.block("DamageTop", (0, 0, h + 0.12), (w * 0.55, d * 0.55, 0.2), "Sandstone", 0.03)
     return staged
 
 
@@ -201,10 +289,10 @@ KITS = {
     "wall": lambda: kit_wall(seed=42),
     "parapet": lambda: kit_wall(seed=77, width=3.5, height=1.6, depth=0.45),
     "arcade": kit_arcade,
-    "ruin": lambda: kit_wall(seed=88, width=5.0, height=2.2, depth=0.6),
-    "shrine": lambda: kit_wall(seed=55, width=2.8, height=2.4, depth=2.2),
-    "reliquary": lambda: kit_wall(seed=56, width=2.2, height=2.0, depth=1.8),
-    "tower": lambda: kit_column(seed=99, height=5.5, radius=0.7, drums=10),
+    "ruin": lambda: kit_wall(seed=88, width=5.0, height=2.2, depth=0.6),  # PreferFactory → ruins_88
+    "shrine": lambda: kit_shrine(seed=55),
+    "reliquary": lambda: kit_reliquary(seed=56),
+    "tower": lambda: kit_column(seed=99, height=5.5, radius=0.7, drums=10),  # PreferFactory → wizard_tower_99
     "boulder": kit_boulder,
     "crystal": kit_crystal,
     "tree": lambda: kit_tree(seed=201, height=4.5, radius=0.34, drums=8),

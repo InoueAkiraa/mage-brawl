@@ -178,14 +178,9 @@
     },
     {
       "kind": "ruin",
-      "chunks": 48,
-      "bonds": 131,
-      "block_counts": {
-        "RuinBase": 10,
-        "DamageLower": 10,
-        "DamageMiddle": 19,
-        "DamageTop": 9
-      },
+      "chunks": 64,
+      "bonds": 150,
+      "block_counts": {},
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/ruin.json"
     },
     {
@@ -244,25 +239,25 @@
     },
     {
       "kind": "tree",
-      "chunks": 9,
-      "bonds": 8,
+      "chunks": 34,
+      "bonds": 162,
       "block_counts": {
-        "RuinBase": 2,
-        "DamageLower": 2,
-        "DamageMiddle": 3,
-        "DamageTop": 2
+        "RuinBase": 4,
+        "DamageLower": 12,
+        "DamageMiddle": 8,
+        "DamageTop": 10
       },
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/tree.json"
     },
     {
       "kind": "bigtree",
-      "chunks": 11,
-      "bonds": 10,
+      "chunks": 43,
+      "bonds": 197,
       "block_counts": {
-        "RuinBase": 2,
-        "DamageLower": 3,
-        "DamageMiddle": 4,
-        "DamageTop": 2
+        "RuinBase": 4,
+        "DamageLower": 16,
+        "DamageMiddle": 12,
+        "DamageTop": 11
       },
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/bigtree.json"
     },

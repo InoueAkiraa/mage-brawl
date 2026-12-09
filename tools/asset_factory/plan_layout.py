@@ -21,6 +21,7 @@ FACTORY_DIR = ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/Factory"
 PREFER_FACTORY_STEM: dict[str, str] = {
     "tower": "wizard_tower_99",
     "house": "house_55",
+    "ruin": "ruins_88",
 }
 
 
