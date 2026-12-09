@@ -19,11 +19,14 @@ namespace BrawlArcano.Destruction {
         }
 
         public static void BuildMinimalHarness(){
-            var ground=GameObject.CreatePrimitive(PrimitiveType.Plane);
-            ground.name="LabGround";
-            ground.transform.position=Vector3.zero;
-            ground.transform.localScale=new Vector3(4,1,4);
-            Object.Destroy(ground.GetComponent<Collider>());
+            // Keep MeshCollider — PhysX tip/debris (suite D/E/F) need a floor; probes sit above y≈1.
+            if(!GameObject.Find("LabGround")){
+                var ground=GameObject.CreatePrimitive(PrimitiveType.Plane);
+                ground.name="LabGround";
+                ground.transform.position=Vector3.zero;
+                ground.transform.localScale=new Vector3(8,1,8);
+                ground.isStatic=true;
+            }
 
             // Prefer factory Resources heroes (true ashlar/FBX) when synced; else primitive grid.
             int factory=FactoryRuntimeSpawn.SpawnLabHeroes(new Vector3(-12f,0,-4f),7f);

@@ -493,7 +493,10 @@ public sealed class DestructionLabSmoke {
             "LabGround","LabCamera","LabLight","LabMetrics","LabLod","LabIceWall",
             "LabWall","LabPillar","LabTower","LabTipTower","LabBridgeDeck","LabWallWood","LabGlass",
             "LabHouse","LabGate","LabRuins","LabCurtain","LabDoor","LabWindow","LabStairs",
-            "LabFoundation","LabBeam","LabRoof","LabFloor","LabTree","LabBigTree","LabCrystal","LabStatue","LabObelisk"
+            "LabFoundation","LabBeam","LabRoof","LabFloor","LabTree","LabBigTree","LabCrystal","LabStatue","LabObelisk",
+            // PreferFactory biome aliases from DestructionLabAutoPopulate — leftover RBs pollute later letters.
+            "LabAstralButtress","LabGlacierButtress","LabGlacierPortal","LabVolcanoPortal",
+            "LabSanctuaryPortal","LabSkyWinch","LabSanctuaryBrazier"
         }){
             var go=GameObject.Find(name);
             if(go)Object.Destroy(go);
