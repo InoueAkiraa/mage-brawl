@@ -9,7 +9,7 @@ Evidence sources: headless Python (`simulate_destruction`, factory tests), EditM
 | **C** | Support removal drops upper | sim C (wall/pillar/tower/bridge/house); server `predictBrokenChunks` cascade | PlayMode `TestC_*` |
 | **D** | Asymmetric base → tombamento | sim D + rigid + Bullet D bonds/tip; EditMode `TestD_*` graph | PlayMode `TestD_*` (PhysX tip motion) |
 | **E** | Full foundation loss → collapse | sim E + Blender Bullet `simulate_blender_phys_collapse.py --scenario E` | Lab |
-| **F** | Chain / secondary | sim F + rigid/Bullet bridge F + `bridge_21` demo F still; `DebrisImpactRelay` | Lab tower→house (PhysX) |
+| **F** | Chain / secondary | sim F + rigid/Bullet bridge F + `bridge_21` demo F still; server `planMasonryCascadeSplash` (≥8 chunks → neighbor `debris_cascade`); `DebrisImpactRelay` local | Lab tower→house (PhysX visual) |
 | **G** | Materials differ | factory acceptance + wood/glass G stills (`wall_wood_07`/`glass_03`) | Lab WallWood vs Glass (PhysX) |
 | **H** | Playable opening | house door clear ≥1.1×2.05; EditMode `HouseDoorCavity*`; H stills | Lab walkthrough / PlayMode `TestH_*` (PhysX) |
 | **I** | Seeds / visual identity | generators + citadel_profile + previews; EditMode `TestI_*` | Studio batch (PhysX import) |

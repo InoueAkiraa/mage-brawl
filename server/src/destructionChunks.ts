@@ -832,3 +832,61 @@ export function predictBrokenChunkIds(
 ): string[] {
   return predictBrokenChunks(sd, ox, oy, oz, radius, intensity).ids;
 }
+
+/** Minimum ashlar ids in one hit before suite-F masonry splash can fire. */
+export const MASONRY_CASCADE_SPLASH_MIN_CHUNKS = 8;
+
+export type MasonryCascadeSplashHit = {
+  id: string;
+  damage: number;
+  ox: number;
+  oy: number;
+  oz: number;
+  dx: number;
+  dz: number;
+};
+
+/**
+ * Authoritative DebrisImpactRelay analogue: a large localized cascade sprays
+ * reduced rock damage onto nearby cover (structures + icewalls). Pure plan —
+ * BrawlRoom applies via damageStructure/damageWall with splashDepth guard.
+ */
+export function planMasonryCascadeSplash(
+  source: StructureDef,
+  neighbors: ReadonlyArray<StructureDef>,
+  opts: {
+    chunkCount: number;
+    ox: number;
+    oy: number;
+    oz: number;
+    parentAmount: number;
+    /** surfaceDistance from structures.ts — injected to avoid cycles. */
+    surfaceDistance: (s: StructureDef, x: number, z: number) => number;
+  },
+): MasonryCascadeSplashHit[] {
+  const { chunkCount, ox, oy, oz, parentAmount, surfaceDistance } = opts;
+  if (chunkCount < MASONRY_CASCADE_SPLASH_MIN_CHUNKS) return [];
+  const radius = Math.min(4.5, 2.2 + chunkCount * 0.045);
+  const energy = Math.min(48, 12 + chunkCount * 1.05 + Math.max(0, parentAmount) * 0.12);
+  const hits: MasonryCascadeSplashHit[] = [];
+  for (const other of neighbors) {
+    if (!other?.id || other.id === source.id) continue;
+    if (other.fixed) continue;
+    const d = surfaceDistance(other, source.x, source.z);
+    if (d > radius) continue;
+    const dx = other.x - ox;
+    const dz = other.z - oz;
+    const h = Math.hypot(dx, dz) || 1;
+    const falloff = Math.max(0.2, 1 - (d / Math.max(0.01, radius)) * 0.55);
+    hits.push({
+      id: other.id,
+      damage: energy * falloff,
+      ox,
+      oy,
+      oz,
+      dx: dx / h,
+      dz: dz / h,
+    });
+  }
+  return hits;
+}

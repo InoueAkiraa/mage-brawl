@@ -12,9 +12,11 @@ import {
   softenBondDamageForElement,
   applySoftenBondCuts,
   softenAmountForElement,
+  planMasonryCascadeSplash,
+  MASONRY_CASCADE_SPLASH_MIN_CHUNKS,
 } from "../src/destructionChunks.js";
 import type { StructureDef } from "../src/data.js";
-import { sweepStructure } from "../src/structures.js";
+import { sweepStructure, surfaceDistance } from "../src/structures.js";
 
 function fail(msg: string): never {
   console.error("FAIL", msg);
@@ -388,6 +390,74 @@ if (topish.length < 1) {
   fail("kit wall cascade should include middle/top courses (unsupported after lower breaks)");
 }
 
+// Suite F plan: large cascade sprays a nearby neighbor; thin hits and fixed cover stay quiet.
+const splashSrc: StructureDef = {
+  id: "s_splash_src",
+  kind: "tower",
+  shape: "cyl",
+  x: 0,
+  z: 0,
+  h: 6,
+  r: 1.2,
+  hp: 200,
+};
+const splashNear: StructureDef = {
+  id: "s_splash_near",
+  kind: "house",
+  shape: "box",
+  x: 3.2,
+  z: 0,
+  h: 4,
+  w: 4,
+  d: 4,
+  hp: 150,
+};
+const splashFar: StructureDef = {
+  id: "s_splash_far",
+  kind: "ruin",
+  shape: "box",
+  x: 20,
+  z: 0,
+  h: 3,
+  w: 3,
+  d: 3,
+  hp: 100,
+};
+const splashFixed: StructureDef = {
+  id: "s_splash_fixed",
+  kind: "wall",
+  shape: "box",
+  x: 2.5,
+  z: 0,
+  h: 3,
+  w: 2,
+  d: 0.6,
+  hp: 80,
+  fixed: true,
+};
+const thinSplash = planMasonryCascadeSplash(splashSrc, [splashNear], {
+  chunkCount: MASONRY_CASCADE_SPLASH_MIN_CHUNKS - 1,
+  ox: 0,
+  oy: 2,
+  oz: 0,
+  parentAmount: 40,
+  surfaceDistance,
+});
+if (thinSplash.length !== 0) fail("cascade splash must require ≥ min chunk count");
+const fatSplash = planMasonryCascadeSplash(splashSrc, [splashNear, splashFar, splashFixed], {
+  chunkCount: MASONRY_CASCADE_SPLASH_MIN_CHUNKS + 4,
+  ox: 0,
+  oy: 2,
+  oz: 0,
+  parentAmount: 55,
+  surfaceDistance,
+});
+if (!fatSplash.some((h) => h.id === "s_splash_near" && h.damage > 0)) {
+  fail("cascade splash must hit nearby cover");
+}
+if (fatSplash.some((h) => h.id === "s_splash_far")) fail("cascade splash must not reach far cover");
+if (fatSplash.some((h) => h.id === "s_splash_fixed")) fail("cascade splash must skip fixed cover");
+
 console.log(
-  `destruction-chunks ok columnCells=${cells.length} broken=${hit.length} treeTrunkH=${envTree.sizeY.toFixed(2)} treeBroken=${treeHit.length} wallHole=${holeIds.length} iceHole=${iceHit.ids.length} gateCells=${gateCells.length} gateBroken=${gateHit.ids.length} wingCells=${wingCells.length} sweepBefore=${beforeSweep?.toFixed?.(3)} contactPad=${CHUNK_CONTACT_PAD} kitCascade=${cascade.ids.length} windSevered=${windSevered.size}`,
+  `destruction-chunks ok columnCells=${cells.length} broken=${hit.length} treeTrunkH=${envTree.sizeY.toFixed(2)} treeBroken=${treeHit.length} wallHole=${holeIds.length} iceHole=${iceHit.ids.length} gateCells=${gateCells.length} gateBroken=${gateHit.ids.length} wingCells=${wingCells.length} sweepBefore=${beforeSweep?.toFixed?.(3)} contactPad=${CHUNK_CONTACT_PAD} kitCascade=${cascade.ids.length} windSevered=${windSevered.size} fSplash=${fatSplash.length}`,
 );

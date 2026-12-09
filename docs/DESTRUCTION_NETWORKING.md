@@ -10,6 +10,7 @@ PhysX is **not** deterministic across machines. Do not sync every debris Rigidbo
 | Which chunks broke (gameplay holes) | Server tracks `brokenChunks` + emits `brokenChunkIds`; `sweep`/`pushOut`/`contains` ignore broken cells; clients `ApplyBrokenChunkIds` + envelope adopted off |
 | Cosmetic dust / tiny shards | Local only |
 | Large dynamic clusters pose | Local PhysX after authoritative hole set; optional pose correction later |
+| Chain / secondary (suite F) | Server `planMasonryCascadeSplash` when ≥8 ashlar ids break in one hit → reduced `debris_cascade` rock damage on nearby cover (depth 1). `DebrisImpactRelay` remains local VFX/PhysX only |
 
 ## Event payload
 

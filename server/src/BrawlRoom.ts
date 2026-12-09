@@ -19,6 +19,8 @@ import {
   isSoftenElement,
   softenAmountForElement,
   applySoftenBondCuts,
+  planMasonryCascadeSplash,
+  MASONRY_CASCADE_SPLASH_MIN_CHUNKS,
 } from "./destructionChunks.js";
 
 const TICK_MS = 1000 / 30;
@@ -977,6 +979,8 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
   private damageStructure(
     id: string, amount: number, cause: string, by: string,
     ox: number, oy: number, oz: number, dx: number, dz: number,
+    /** 0 = primary hit; ≥1 skips masonry cascade splash (no chain recursion). */
+    splashDepth = 0,
   ) {
     const st = this.state.structures.get(id);
     const sd = this.structDefs.get(id);
@@ -989,7 +993,8 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     // `cause` is usually the spell id; clients need real element for softener/router paths.
     const spell = SPELLS.get(cause);
     const spellId = spell?.id ?? cause;
-    const element = spell?.element ?? cause;
+    // debris_cascade is rock energy from falling ashlar (suite F); not a soften element.
+    const element = spell?.element ?? (cause === "debris_cascade" ? "rock" : cause);
     // ids match plan/grid Block_Damage_###; centers let authored damage_* ashlar (Block_DamageLower_*) map by nearest point.
     // Pass element so fire-on-wood / thunder-on-glass match client ElementScale.
     const prior = this.brokenChunks.get(id) ?? null;
@@ -1010,6 +1015,10 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       brokenCenters,
     };
     this.recordDestructionEvent({ id, kind: cause, ...destruction });
+    // Suite F (authoritative): large ashlar cascade sprays neighbors — DebrisImpactRelay is PhysX-local only.
+    if (splashDepth < 1 && brokenChunkIds.length >= MASONRY_CASCADE_SPLASH_MIN_CHUNKS) {
+      this.applyMasonryCascadeSplash(sd, by, ox, oy, oz, brokenChunkIds.length, amount);
+    }
     if (st.hp > 0) {
       this.broadcast("struct_hit", { id, amount: Math.round(amount), kind: cause, ...destruction });
       return;
@@ -1017,6 +1026,41 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     this.brokenAt.set(id, this.time);
     this.broadcast("struct_break", { id, kind: cause, x: ox, y: oy, z: oz, dx, dz, ...destruction });
     if (sd.kind === "crystal") this.crystalBurst(sd, by);
+  }
+
+  /**
+   * Deterministic secondary destruction from a large chunk cascade (acceptance F).
+   * splashDepth=1 on targets prevents recursive tower→house→tower storms.
+   */
+  private applyMasonryCascadeSplash(
+    sd: StructureDef,
+    by: string,
+    ox: number,
+    oy: number,
+    oz: number,
+    chunkCount: number,
+    parentAmount: number,
+  ) {
+    const neighbors: StructureDef[] = [];
+    for (const other of this.liveCover()) {
+      if (other.id === sd.id) continue;
+      if (other.kind === "icewall" || this.structureAlive(other.id)) neighbors.push(other);
+    }
+    const plan = planMasonryCascadeSplash(sd, neighbors, {
+      chunkCount,
+      ox,
+      oy,
+      oz,
+      parentAmount,
+      surfaceDistance,
+    });
+    for (const hit of plan) {
+      if (this.state.walls.has(hit.id)) {
+        this.damageWall(hit.id, hit.damage, "debris_cascade", hit.ox, hit.oy, hit.oz, hit.dx, hit.dz);
+      } else {
+        this.damageStructure(hit.id, hit.damage, "debris_cascade", by, hit.ox, hit.oy, hit.oz, hit.dx, hit.dz, 1);
+      }
+    }
   }
 
   private rememberBrokenChunks(id: string, ids: string[]) {
