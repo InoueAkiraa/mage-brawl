@@ -83,6 +83,21 @@ public sealed class DestructionAcceptanceTests {
             Assert.That(System.Array.Exists(FactoryRuntimeSpawn.LabHeroes,h=>h==stem),Is.True,stem);
     }
 
+    [Test] public void TestI_PreferFactoryBiomeAshlarDensity(){
+        // Suite I identity: biome PreferFactory stems spawn dense ashlar (not thin drums).
+        Assert.That(KitLayoutHarness.TrySpawn("glacier_portal",Vector3.zero,out var portal,out var pr,"LabGlacierPortalI","ice"),Is.True);
+        Assert.That(portal.AliveChunkCount,Is.GreaterThanOrEqualTo(200),"glacier_portal PreferFactory ≥227 structural");
+        Assert.That(FactoryRuntimeSpawn.MaterialForStem("glacier_portal_511"),Is.EqualTo("ice"));
+        Object.DestroyImmediate(pr);
+        Assert.That(KitLayoutHarness.TrySpawn("astral_buttress",new Vector3(8f,0,0),out var wing,out var wr,"LabAstralButtressI","stone"),Is.True);
+        Assert.That(wing.AliveChunkCount,Is.GreaterThanOrEqualTo(60),"astral_buttress PreferFactory ≥82");
+        Object.DestroyImmediate(wr);
+        Assert.That(KitLayoutHarness.TrySpawn("sky_winch",new Vector3(16f,0,0),out var winch,out var ww,"LabSkyWinchI","metal"),Is.True);
+        Assert.That(winch.AliveChunkCount,Is.GreaterThanOrEqualTo(40),"sky_winch PreferFactory ≥69");
+        Assert.That(FactoryRuntimeSpawn.MaterialForStem("sky_winch_521"),Is.EqualTo("metal"));
+        Object.DestroyImmediate(ww);
+    }
+
     [Test] public void LabFindBuildingDoesNotConfuseTreeWithBigTree(){
         Assert.That(DestructionLaboratory.IsAmbiguousLabStemHit("tree","bigtree_202"),Is.True);
         Assert.That(DestructionLaboratory.IsAmbiguousLabStemHit("tree","LabBigTree"),Is.True);
@@ -189,6 +204,12 @@ public sealed class DestructionAcceptanceTests {
         Assert.That(a.radius,Is.EqualTo(expect).Within(1e-4f));
         var wide=DestructionImpact.FromSpell(Vector3.one,Vector3.up,Vector3.zero,20f,6f,"water");
         Assert.That(wide.radius,Is.EqualTo(expect).Within(1e-4f),"projectile radius must not inflate holes past server");
+        // Server impulse: max(1.5, min(14, amount*0.22)).
+        Assert.That(a.impulse,Is.EqualTo(Mathf.Clamp(20f*.22f,1.5f,14f)).Within(1e-4f));
+        var soft=DestructionImpact.FromSpell(Vector3.one,Vector3.up,Vector3.zero,4f,.4f,"rock");
+        Assert.That(soft.impulse,Is.EqualTo(1.5f).Within(1e-4f),"floor matches server 1.5");
+        var hard=DestructionImpact.FromSpell(Vector3.one,Vector3.up,Vector3.zero,200f,1f,"rock");
+        Assert.That(hard.impulse,Is.EqualTo(14f).Within(1e-4f),"cap matches server 14");
     }
 
     [Test] public void SoftenBlastRadiusMatchesServer(){

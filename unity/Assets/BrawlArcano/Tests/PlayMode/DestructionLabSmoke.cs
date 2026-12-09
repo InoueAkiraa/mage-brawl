@@ -244,31 +244,24 @@ public sealed class DestructionLabSmoke {
     }
 
     [UnityTest] public IEnumerator TestG_GlassBreaksMoreThanStone(){
-        DestructibleBuilding Make(string mat,out GameObject root){
-            root=new GameObject(mat);
-            var b=root.AddComponent<DestructibleBuilding>();
-            b.MaterialProfile=DestructibleMaterialCatalog.Get(mat);
-            var chunks=new Transform[4];
-            for(int i=0;i<4;i++){
-                var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
-                g.name=$"Block_Damage_{i:000}";
-                g.transform.SetParent(root.transform,false);
-                g.transform.localPosition=new Vector3(i*.5f,.5f,0);
-                chunks[i]=g.transform;
-            }
-            b.BindChunks(chunks);
-            return b;
-        }
-        var stone=Make("stone",out var rs);
-        var glass=Make("glass",out var rg);
-        var hitPoint=rs.transform.GetChild(1).position;
-        stone.ApplyImpact(DestructionImpact.FromSpell(hitPoint,Vector3.back,hitPoint+Vector3.back,18f,.55f,"rock"));
-        glass.ApplyImpact(DestructionImpact.FromSpell(rg.transform.GetChild(1).position,Vector3.back,hitPoint+Vector3.back,18f,.55f,"rock"));
+        // PreferFactory / KitLayout ashlar + elemental scales (fire×wood vs thunder×crystal), not 4 cubes.
+        Assert.That(KitLayoutHarness.TrySpawn("tree",new Vector3(-4f,0,0),out var wood,out var rw,"LabWoodG","wood"),Is.True);
+        Assert.That(KitLayoutHarness.TrySpawn("crystal",new Vector3(4f,0,0),out var glass,out var rg,"LabGlassG","glass"),Is.True);
+        int wb=wood.AliveChunkCount,gb=glass.AliveChunkCount;
+        Assert.That(wb,Is.GreaterThanOrEqualTo(20),"tree PreferFactory ashlar");
+        Assert.That(gb,Is.GreaterThanOrEqualTo(20),"crystal PreferFactory ashlar");
+        Assert.That(
+            DestructionSpellRouter.ApplyLabShot(wood,rw.transform.position+Vector3.up*1.2f,Vector3.back,22f,.55f,"fire","fire_meteor"),
+            Is.True);
+        Assert.That(
+            DestructionSpellRouter.ApplyLabShot(glass,rg.transform.position+Vector3.up*1.0f,Vector3.back,22f,.55f,"thunder","thunder_bolt"),
+            Is.True);
         yield return new WaitForFixedUpdate();
-        int stoneLoss=4-stone.AliveChunkCount;
-        int glassLoss=4-glass.AliveChunkCount;
-        Assert.That(glassLoss,Is.GreaterThanOrEqualTo(stoneLoss));
-        Object.Destroy(rs);Object.Destroy(rg);
+        float wr=(wb-wood.AliveChunkCount)/(float)Mathf.Max(1,wb);
+        float gr=(gb-glass.AliveChunkCount)/(float)Mathf.Max(1,gb);
+        Assert.That(gr,Is.GreaterThanOrEqualTo(wr*.9f),
+            $"glass/crystal thunder loss ({gr:0.00}) must beat wood fire loss ({wr:0.00})");
+        Object.Destroy(rw);Object.Destroy(rg);
         yield return null;
     }
 

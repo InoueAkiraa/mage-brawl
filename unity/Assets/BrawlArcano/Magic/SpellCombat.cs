@@ -210,11 +210,16 @@ namespace BrawlArcano.Magic {
             }
             if(st.temporary)amount*=s.spec.element=="fire"?1.8f:s.spec.element=="rock"?1.35f:s.spec.element=="ice"?.35f:1;
             int stage=st.DamageStage;
-            // Blast direction = spell travel (away from caster), falling back to surface normal.
-            Vector3 blast=origin.HasValue?(st.transform.position-origin.Value):(normal??Vector3.forward);
-            if(blast.sqrMagnitude<.01f)blast=normal??Vector3.forward;
             Vector3 hitPoint=origin??(st.transform.position+Vector3.up*st.spec.h*.45f);
             if(normal.HasValue&&origin.HasValue)hitPoint=origin.Value;
+            // Prefer surface normal (same as projectile hit.normal / net struct_hit) so FromSpell
+            // impact.normal opens holes along the face — not toward the structure AABB center.
+            Vector3 blast;
+            if(normal.HasValue&&normal.Value.sqrMagnitude>.0001f)blast=normal.Value;
+            else{
+                blast=origin.HasValue?(hitPoint-origin.Value):Vector3.forward;
+                if(blast.sqrMagnitude<.01f)blast=Vector3.forward;
+            }
             // Destruction Engine path: localized chunk holes when a DestructibleBuilding is bound.
             var destructible=st.GetComponent<DestructibleBuilding>()??st.GetComponentInChildren<DestructibleBuilding>(true);
             bool localized=false;

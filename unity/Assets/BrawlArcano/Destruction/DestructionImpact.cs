@@ -25,7 +25,8 @@ namespace BrawlArcano.Destruction {
             return new DestructionImpact{
                 origin=fromOrigin,point=point,normal=normal.sqrMagnitude>.0001f?normal.normalized:-dir,direction=dir,
                 intensity=intensity,radius=radius,
-                impulse=Mathf.Clamp(intensity*.35f,1.5f,18f),element=element??"",damageKind="spell",source=source
+                // Match server BrawlRoom damageStructure: max(1.5, min(14, amount*0.22)).
+                impulse=Mathf.Clamp(intensity*.22f,1.5f,14f),element=element??"",damageKind="spell",source=source
             };
         }
     }

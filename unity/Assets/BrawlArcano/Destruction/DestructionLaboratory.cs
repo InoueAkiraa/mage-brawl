@@ -256,8 +256,12 @@ namespace BrawlArcano.Destruction {
             var statue=FindBuilding("LabStatue","statue_303");
             var obelisk=FindBuilding("LabObelisk","obelisk_404");
             var glacierButtress=FindBuilding("LabGlacierButtress","glacier_buttress_502");
+            var astralButtress=FindBuilding("LabAstralButtress","astral_buttress_501");
             var glacierPortal=FindBuilding("LabGlacierPortal","glacier_portal_511");
+            var volcanoPortal=FindBuilding("LabVolcanoPortal","volcano_portal_512");
             var sanctuaryPortal=FindBuilding("LabSanctuaryPortal","sanctuary_portal_513");
+            var skyWinch=FindBuilding("LabSkyWinch","sky_winch_521");
+            var brazier=FindBuilding("LabSanctuaryBrazier","sanctuary_brazier_531");
             if(wood&&glass){
                 int wb=wood.AliveChunkCount,gb=glass.AliveChunkCount;
                 FireAt(CenterOf(wood),Vector3.back,null,22f,.6f,"fire");
@@ -291,19 +295,34 @@ namespace BrawlArcano.Destruction {
                     FireAt(CenterOf(obelisk)+Vector3.up*.3f,Vector3.back,null,32f,.5f,"rock");
                     elementOk=elementOk&&obelisk.AliveChunkCount<ob;
                 }
-                // PreferFactory biome probes (ice buttress / dense portal ashlar).
+                // PreferFactory biome probes (ice buttress / dense portal ashlar / props).
                 if(glacierButtress){
                     int ib=glacierButtress.AliveChunkCount;
                     FireAt(CenterOf(glacierButtress),Vector3.back,null,30f,.55f,"fire");
                     elementOk=elementOk&&glacierButtress.AliveChunkCount<ib;
                 }
-                var portal=glacierPortal??sanctuaryPortal;
+                if(astralButtress){
+                    int ab=astralButtress.AliveChunkCount;
+                    FireAt(CenterOf(astralButtress),Vector3.back,null,32f,.55f,"rock");
+                    elementOk=elementOk&&astralButtress.AliveChunkCount<ab;
+                }
+                var portal=glacierPortal??volcanoPortal??sanctuaryPortal;
                 if(portal){
                     int pb=portal.AliveChunkCount;
                     FireAt(CenterOf(portal)+Vector3.up*.5f,Vector3.back,null,40f,.7f,"thunder");
                     elementOk=elementOk&&portal.AliveChunkCount<pb;
                 }
-                Check("G",elementOk,$"woodLoss={wr:0.00} glassLoss={gr:0.00} tree={(tree?tree.AliveChunkCount:-1)} bigtree={(bigtree&&bigtree!=tree?bigtree.AliveChunkCount:-1)} crystal={(crystal&&crystal!=glass?crystal.AliveChunkCount:-1)} statue={(statue?statue.AliveChunkCount:-1)} obelisk={(obelisk?obelisk.AliveChunkCount:-1)} glacierButtress={(glacierButtress?glacierButtress.AliveChunkCount:-1)} portal={(portal?portal.AliveChunkCount:-1)}");
+                if(skyWinch){
+                    int wb2=skyWinch.AliveChunkCount;
+                    FireAt(CenterOf(skyWinch),Vector3.back,null,28f,.5f,"rock");
+                    elementOk=elementOk&&skyWinch.AliveChunkCount<wb2;
+                }
+                if(brazier){
+                    int br=brazier.AliveChunkCount;
+                    FireAt(CenterOf(brazier),Vector3.back,null,26f,.45f,"fire");
+                    elementOk=elementOk&&brazier.AliveChunkCount<br;
+                }
+                Check("G",elementOk,$"woodLoss={wr:0.00} glassLoss={gr:0.00} tree={(tree?tree.AliveChunkCount:-1)} bigtree={(bigtree&&bigtree!=tree?bigtree.AliveChunkCount:-1)} crystal={(crystal&&crystal!=glass?crystal.AliveChunkCount:-1)} statue={(statue?statue.AliveChunkCount:-1)} obelisk={(obelisk?obelisk.AliveChunkCount:-1)} glacierButtress={(glacierButtress?glacierButtress.AliveChunkCount:-1)} astral={(astralButtress?astralButtress.AliveChunkCount:-1)} portal={(portal?portal.AliveChunkCount:-1)} winch={(skyWinch?skyWinch.AliveChunkCount:-1)} brazier={(brazier?brazier.AliveChunkCount:-1)}");
             }else Check("G",false,"need WallWood+Glass");
 
             var house=FindBuilding("House","house","medieval","LabHouse","house_55");
@@ -319,13 +338,19 @@ namespace BrawlArcano.Destruction {
 
             var curtain=FindBuilding("LabCurtain","curtain","curtain_77");
             var gate=FindBuilding("LabGate","gate","gate_33","Arcade");
+            bool biomePresent=FindBuilding("LabGlacierPortal","glacier_portal_511")!=null
+                ||FindBuilding("LabVolcanoPortal","volcano_portal_512")!=null
+                ||FindBuilding("LabSanctuaryPortal","sanctuary_portal_513")!=null
+                ||FindBuilding("LabSkyWinch","sky_winch_521")!=null
+                ||FindBuilding("LabAstralButtress","astral_buttress_501")!=null;
             Check("I",
                 FindBuilding("WallStone","wall_stone","LabWall","wall_stone_42")!=null
                 &&(FindBuilding("Ruins","ruins","ruins_88")!=null||house!=null)
                 &&(FindBuilding("LabDoor","door_05")!=null||FindBuilding("LabStairs","stairs_14")!=null
                    ||FindBuilding("LabWindow","window_08")!=null||FindBuilding("LabFoundation","foundation_02")!=null
-                   ||beam!=null||roof!=null||floor!=null||curtain!=null||gate!=null),
-                "lab stems present (+curtain/gate/door/window/stairs/foundation/beam/roof/floor when synced)");
+                   ||beam!=null||roof!=null||floor!=null||curtain!=null||gate!=null)
+                &&biomePresent,
+                "lab stems present (+curtain/gate/door/window/stairs/foundation/beam/roof/floor + PreferFactory biome)");
             // Prefer live hier.manifest input_hash when a factory hero TextAsset is loaded.
             bool hashOk=true;
             var man=Resources.Load<TextAsset>("Destruction/Factory/wall_stone_42.hier.manifest")
