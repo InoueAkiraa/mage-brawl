@@ -72,6 +72,16 @@ public sealed class DestructionGraphTests {
         Assert.That(i.element,Is.EqualTo("fire"));
     }
 
+    [Test] public void ImpactRadiusMatchesServerStructureFormula(){
+        // Server: clamp(amount*0.035+0.35, 0.35, 1.8) — client must not under-blast high structure hits.
+        var rock=DestructionImpact.FromSpell(Vector3.zero,Vector3.back,Vector3.forward,58f,.7f,"rock");
+        Assert.That(rock.radius,Is.EqualTo(1.8f).Within(.001f));
+        var tiny=DestructionImpact.FromSpell(Vector3.zero,Vector3.back,Vector3.forward,5f,0f,"ice");
+        Assert.That(tiny.radius,Is.EqualTo(.35f+5f*.035f).Within(.001f));
+        var wide=DestructionImpact.FromSpell(Vector3.zero,Vector3.back,Vector3.forward,10f,2.5f,"water");
+        Assert.That(wide.radius,Is.GreaterThanOrEqualTo(2.5f*.85f+.2f-.001f));
+    }
+
     [Test] public void ApproximateLoadBreaksTinyResidualUnderHeavyOverhang(){
         var g=new StructuralGraph();
         // Single thin residual support under a heavy laterally offset mass (tombamento / Test D-ish).
