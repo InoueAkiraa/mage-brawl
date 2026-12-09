@@ -89,6 +89,50 @@ def _center_mass(objs) -> list[float] | None:
     return [acc[0] / total, acc[1] / total, acc[2] / total]
 
 
+def _add_contact_bonds(
+    body_by_id: dict[str, object],
+    centers: dict[str, tuple[float, float, float]],
+    half: dict[str, tuple[float, float, float]],
+    pad: float = 0.12,
+) -> int:
+    """Join AABB-touching ACTIVE chunks with FIXED bonds (coherent tip, not welded to passive bases)."""
+    import bpy
+
+    ids = [
+        i
+        for i, ob in body_by_id.items()
+        if getattr(ob, "rigid_body", None) and ob.rigid_body.type == "ACTIVE"
+    ]
+    n = 0
+    for i in range(len(ids)):
+        a = ids[i]
+        ca, ha = centers[a], half[a]
+        for j in range(i + 1, len(ids)):
+            b = ids[j]
+            cb, hb = centers[b], half[b]
+            if abs(ca[0] - cb[0]) > ha[0] + hb[0] + pad:
+                continue
+            if abs(ca[1] - cb[1]) > ha[1] + hb[1] + pad:
+                continue
+            if abs(ca[2] - cb[2]) > ha[2] + hb[2] + pad:
+                continue
+            empty = bpy.data.objects.new(f"bond_{a}_{b}", None)
+            bpy.context.collection.objects.link(empty)
+            empty.location = (
+                (ca[0] + cb[0]) * 0.5,
+                (ca[1] + cb[1]) * 0.5,
+                (ca[2] + cb[2]) * 0.5,
+            )
+            bpy.context.view_layer.objects.active = empty
+            bpy.ops.rigidbody.constraint_add(type="FIXED")
+            con = empty.rigid_body_constraint
+            con.object1 = body_by_id[a]
+            con.object2 = body_by_id[b]
+            con.disable_collisions = True
+            n += 1
+    return n
+
+
 def _build_scene(plan: dict, scenario: str) -> dict:
     import bpy
     from mathutils import Vector
@@ -126,6 +170,9 @@ def _build_scene(plan: dict, scenario: str) -> dict:
             kill_ids = {piers[0]["id"]}
 
     bodies = []
+    body_by_id: dict[str, object] = {}
+    centers_xy: dict[str, tuple[float, float, float]] = {}
+    half_ext: dict[str, tuple[float, float, float]] = {}
     for c in chunks:
         if c.get("structural") is False:
             continue
@@ -154,6 +201,12 @@ def _build_scene(plan: dict, scenario: str) -> dict:
             ob.rigid_body.linear_damping = 0.04
             ob.rigid_body.angular_damping = 0.08
         bodies.append(ob)
+        body_by_id[c["id"]] = ob
+        centers_xy[c["id"]] = (float(cx), float(cy), float(cz))
+        half_ext[c["id"]] = (max(0.05, float(sx) * 0.5), max(0.05, float(sy) * 0.5), max(0.05, float(sz) * 0.5))
+
+    # Contact bonds (FIXED constraints) so D tips as masonry instead of sand-pile tip≈0.
+    bond_count = _add_contact_bonds(body_by_id, centers_xy, half_ext, pad=0.12)
 
     # World settings
     scene = bpy.context.scene
@@ -164,6 +217,7 @@ def _build_scene(plan: dict, scenario: str) -> dict:
         "bodies": bodies,
         "kill_ids": sorted(kill_ids),
         "ground": ground,
+        "bonds": bond_count,
     }
 
 
@@ -286,8 +340,8 @@ def run_in_blender(args: argparse.Namespace) -> dict:
         ok = drop >= 0.45 or (active > 0 and fallen / active >= 0.45) or tip >= 20
     elif args.scenario == "F":
         ok = drop >= 0.2 or tip >= 8 or lever >= 0.25
-    else:  # D
-        ok = drop >= 0.25 or tip >= 10 or lever >= 0.2
+    else:  # D — tip/lever from bonded masonry, or strong COM drop
+        ok = tip >= 8 or lever >= 0.35 or drop >= 0.8
 
     report = {
         "ok": bool(ok),
@@ -300,6 +354,7 @@ def run_in_blender(args: argparse.Namespace) -> dict:
         "bodies": len(bodies),
         "active": active,
         "fallen": fallen,
+        "bonds": int(built.get("bonds") or 0),
         "com_before": [round(v, 4) for v in com0] if com0 else None,
         "com_after": [round(v, 4) for v in com1] if com1 else None,
         "com_drop_m": round(drop, 4),

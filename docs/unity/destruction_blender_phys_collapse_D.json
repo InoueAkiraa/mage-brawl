@@ -4,7 +4,7 @@
   "type": "wizard_tower",
   "seed": 99,
   "scenario": "D",
-  "frames": 48,
+  "frames": 72,
   "killed_supports": [
     "tower_00000063_0003",
     "tower_00000063_0004",
@@ -16,20 +16,21 @@
   ],
   "bodies": 212,
   "active": 206,
-  "fallen": 65,
+  "fallen": 3,
+  "bonds": 376,
   "com_before": [
     0.1168,
     -0.0359,
     4.4621
   ],
   "com_after": [
-    0.1034,
-    -0.052,
-    1.3519
+    -1.1601,
+    -0.0765,
+    3.8546
   ],
-  "com_drop_m": 3.1102,
-  "tip_deg_approx": 0.27,
-  "lever_m": 0.021,
+  "com_drop_m": 0.6075,
+  "tip_deg_approx": 15.98,
+  "lever_m": 1.2776,
   "note": "Blender Bullet evidence \u2014 Unity PhysX PlayMode still required for destruction_physx_gate.py",
   "blender": "4.3.2",
   "renders": {

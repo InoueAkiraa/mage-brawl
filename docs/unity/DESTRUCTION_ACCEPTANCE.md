@@ -16,7 +16,7 @@ Evidence sources: headless Python (`simulate_destruction`, factory tests), EditM
 | **J** | Repro same seed | `input_hash` stable; acceptance J | — |
 | **K** | Secondary split no mass dupe | EditMode `TestK_*`; `ClusterSecondaryFracture` proportional mass | PlayMode cluster hit |
 | **L** | Intact stable | PlayMode `TestL_*`; sim no spontaneous | Lab idle |
-| **M** | Performance | `benchmark_generation.py` + `stress_destruction.py` → JSON | `DestructionMetrics.ExportJson` → `destruction_test_m_physx.json` (licensed Editor) |
+| **M** | Performance | `benchmark_generation.py` + `stress_destruction.py` → JSON | `DestructionMetrics` → `destruction_test_m_physx_metrics.json`; gate summary → `destruction_test_m_physx.json` |
 
 ## Commands
 
@@ -77,6 +77,6 @@ Não versionar `.ulf`/tokens (estão no `.gitignore`). Personal só se a conta f
    # ou: export UNITY_LICENSE="$(cat Unity_lic.ulf)" && python3 tools/unity_pipeline/unity_personal_license.py install-lic
    python3 tools/unity_pipeline/unity_personal_license.py status   # LICENSE OK
    ```
-4. Gate PhysX A–M: `python3 tools/unity_pipeline/destruction_physx_gate.py` → exige EditMode+PlayMode + `destruction_lab_suite_t.json` + metrics `destruction.test_m.physx.v1` em `docs/unity/destruction_test_m_physx.json`.
+4. Gate PhysX A–M: `python3 tools/unity_pipeline/destruction_physx_gate.py` → EditMode+PlayMode + `destruction_lab_suite_t.json` (`failed: 0`) + metrics `destruction.test_m.physx.v1` em `docs/unity/destruction_test_m_physx_metrics.json` (summary em `destruction_test_m_physx.json`).
 
 Enterprise/Industry/serial legado: `alf` + https://license.unity3d.com/manual ainda vale (`python3 tools/unity_pipeline/unity_personal_license.py alf`).

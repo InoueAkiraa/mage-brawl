@@ -46,7 +46,9 @@ namespace BrawlArcano.Destruction {
 
         public void NoteImpact()=>impacts++;
 
-        /// <summary>JSON sample for docs/unity/destruction_test_m_physx.json after licensed PlayMode.</summary>
+        /// <summary>JSON sample for docs/unity/destruction_test_m_physx_metrics.json after licensed PlayMode.</summary>
+        public const string MetricsArtifactRelative="docs/unity/destruction_test_m_physx_metrics.json";
+
         public string ExportJson(){
             if(frames>0||lastAvg<=0f)SampleNow();
             return "{\n"+

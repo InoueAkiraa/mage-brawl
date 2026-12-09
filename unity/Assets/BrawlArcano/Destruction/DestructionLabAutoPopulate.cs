@@ -33,6 +33,13 @@ namespace BrawlArcano.Destruction {
                 PlaceTower("LabTower",new Vector3(6,0,3),4);
                 PlaceWall("LabBridgeDeck",new Vector3(-2,0,6),6,2);
                 PlaceWall("LabIceWall",new Vector3(10,0,0),5,3,"ice");
+                // Suite G/H/I props when Factory FBX import is unavailable (first licensed Library boot).
+                PlaceWall("LabWallWood",new Vector3(-8,0,2),4,3,"wood");
+                PlaceWall("LabGlass",new Vector3(8,0,2),4,2,"glass");
+                PlaceHouseWithDoor("LabHouse",new Vector3(0,0,-8));
+                PlaceWall("LabBeam",new Vector3(-10,1.2f,0),3,1,"wood");
+                PlaceWall("LabRoof",new Vector3(6,2f,-6),4,1,"wood");
+                PlaceWall("LabFloor",new Vector3(0,0,-10),4,1,"wood");
             }else{
                 // Stable named aliases for Laboratory acceptance suite T key.
                 AliasIfPresent("wall_stone_42","LabWall");
@@ -149,6 +156,29 @@ namespace BrawlArcano.Destruction {
                 g.transform.SetParent(root.transform,false);
                 g.transform.localPosition=new Vector3(x-.5f,y+.5f,z-.5f);
                 g.transform.localScale=new Vector3(.9f,.9f,.9f);
+                list.Add(g.transform);
+                id++;
+            }
+            building.BindChunks(list.ToArray());
+            root.AddComponent<DestructionDebugDraw>();
+        }
+
+        /// <summary>5×4 shell with center column door cavity (≥1.1×2.05 clear) for suite H.</summary>
+        static void PlaceHouseWithDoor(string name,Vector3 pos){
+            var root=new GameObject(name);
+            root.transform.position=pos;
+            var building=root.AddComponent<DestructibleBuilding>();
+            building.MaterialProfile=DestructibleMaterialCatalog.Get("stone");
+            var list=new System.Collections.Generic.List<Transform>();
+            int id=0;
+            for(int y=0;y<4;y++)
+            for(int x=0;x<5;x++){
+                if(x==2&&y<3)continue; // door column
+                var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+                g.name=$"Block_Damage_{id:000}";
+                g.transform.SetParent(root.transform,false);
+                g.transform.localPosition=new Vector3(x-2f,y+.5f,0);
+                g.transform.localScale=new Vector3(.95f,.95f,.4f);
                 list.Add(g.transform);
                 id++;
             }

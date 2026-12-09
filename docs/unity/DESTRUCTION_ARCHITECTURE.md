@@ -40,7 +40,7 @@ With chunk gameplay collision, `StructureView.PresentStage` keeps Damage* bands 
 |---|---|---|
 | 1 Foundation | Done | `tools/asset_factory/*`, `citadel_profile.json`, Generated Buildings FBX+manifest |
 | 2 Localized destruction | Done (code+visual) | `ApplyImpact` (radius/intensity only — no artificial maxBreak) + sim A/B/C/E; Blender demos + Bullet stills; PlayMode PhysX pending. Arena 100% eligible. Net: authoritative ids+centers **without** local cascade; softener prep; icewall pose/TTL. **Headless ≠ PhysX.** |
-| 3 Structural graph | Done (code+visual) | Graph + clusters + tip torque; contact pad **0.12** = server `CHUNK_CONTACT_PAD`; Bullet collapse D/E/F — PhysX PlayMode still required |
+| 3 Structural graph | Done (code+visual) | Graph + clusters + tip torque; contact pad **0.12** = server `CHUNK_CONTACT_PAD`; Bullet D bonds+tip (`tip_deg`≥8) + E/F — PhysX PlayMode still required |
 | 4 Factory generators | Done | walls, pillar, tower, bridge, house, curtain, ruins, gate, stairs, door, window, foundation, glass |
 | 5 OpenFracture / advanced | Done (optional) | OpenFracture **6d0ddff** wind cut + neighbor release; telekinesis rip/fling; ice/fire/water/thunder soften; CoACD deferred |
 | 6 Building Studio | Done | UI Toolkit + prefab/lab + NL + Sync Resources + Coverage/Audit menus |

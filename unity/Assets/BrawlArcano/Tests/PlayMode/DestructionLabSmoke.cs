@@ -93,68 +93,79 @@ public sealed class DestructionLabSmoke {
     }
 
     [UnityTest] public IEnumerator TestC_KillFoundationDropsStack(){
+        CleanupLabHarness();
         var building=Pillar(out var root);
         var basePos=root.transform.GetChild(0).position;
         building.ApplyImpact(DestructionImpact.FromSpell(basePos,Vector3.up,basePos,80f,.4f,"rock"));
         yield return new WaitForFixedUpdate();
         yield return new WaitForFixedUpdate();
         Assert.That(building.AliveChunkCount,Is.LessThan(5));
-        // Upper chunks should be dynamic (unsupported) after base kill.
-        int dynamic=0;
-        foreach(var rb in root.GetComponentsInChildren<Rigidbody>())
-            if(rb&&!rb.isKinematic)dynamic++;
-        // Detached chunks parented to world — also search scene
-        foreach(var rb in Object.FindObjectsByType<Rigidbody>(FindObjectsSortMode.None))
-            if(rb&&!rb.isKinematic&&rb.name.StartsWith("Block_"))dynamic++;
-        Assert.That(dynamic,Is.GreaterThan(0),"PhysX bodies expected after support loss");
+        Assert.That(CountDynamicDebris(),Is.GreaterThan(0),"PhysX bodies expected after support loss");
+        CleanupLabHarness();
         Object.Destroy(root);
         yield return null;
     }
 
     [UnityTest] public IEnumerator TestD_AsymmetricBaseTipCreatesUnsupportedSide(){
+        CleanupLabHarness();
         var building=TowerFootprint(out var root,4);
         int before=building.AliveChunkCount;
-        // Blast only the -x base column (x=0 cells at y=0)
         var leftBase=root.transform.Find("Block_Damage_000");
         Assert.That(leftBase,Is.Not.Null);
         building.ApplyImpact(DestructionImpact.FromSpell(leftBase.position,Vector3.up,leftBase.position,90f,.55f,"rock"));
         yield return new WaitForFixedUpdate();
-        yield return new WaitForFixedUpdate();
+        Physics.Simulate(1f/50f);
+        Physics.Simulate(1f/50f);
+        Physics.Simulate(1f/50f);
         yield return new WaitForFixedUpdate();
         Assert.That(building.AliveChunkCount,Is.LessThan(before));
-        // Not a total vaporize — some footprint remains or debris exists
-        Assert.That(building.AliveChunkCount+Object.FindObjectsByType<Rigidbody>(FindObjectsSortMode.None).Length,Is.GreaterThan(2));
-        // PhysX tombamento: at least one dynamic body should carry angular or linear motion.
-        bool moving=false;
-        foreach(var rb in Object.FindObjectsByType<Rigidbody>(FindObjectsSortMode.None)){
-            if(!rb||rb.isKinematic)continue;
-            if(rb.angularVelocity.sqrMagnitude>.01f||rb.linearVelocity.sqrMagnitude>.01f){moving=true;break;}
-        }
-        Assert.That(moving,Is.True,"asymmetric base loss should tip/fall under PhysX");
+        Assert.That(building.AliveChunkCount+CountDynamicDebris(),Is.GreaterThan(2));
+        Assert.That(AnyMovingDebris(),Is.True,"asymmetric base loss should tip/fall under PhysX");
+        CleanupLabHarness();
         Object.Destroy(root);
         yield return null;
     }
 
     [UnityTest] public IEnumerator TestE_FullFoundationLossCollapses(){
+        CleanupLabHarness();
         var building=Pillar(out var root,6);
         var foundation=root.transform.GetChild(0).position;
         building.ApplyImpact(DestructionImpact.FromSpell(foundation,Vector3.up,foundation,120f,.6f,"rock"));
         yield return new WaitForFixedUpdate();
-        yield return new WaitForFixedUpdate();
+        Physics.Simulate(1f/50f);
+        Physics.Simulate(1f/50f);
+        Physics.Simulate(1f/50f);
         yield return new WaitForFixedUpdate();
         Assert.That(building.AliveChunkCount,Is.LessThan(3),"foundation loss should collapse most of the stack");
+        Assert.That(CountDynamicDebris(),Is.GreaterThan(0),"collapse must spawn dynamic bodies");
+        bool falling=false;
+        foreach(var rb in Object.FindObjectsByType<Rigidbody>(FindObjectsSortMode.None)){
+            if(!IsDebrisBody(rb))continue;
+            if(rb.linearVelocity.y<-.05f||rb.linearVelocity.sqrMagnitude>.01f){falling=true;break;}
+        }
+        Assert.That(falling,Is.True,"foundation loss should produce downward/moving debris");
+        CleanupLabHarness();
         Object.Destroy(root);
         yield return null;
     }
 
     [UnityTest] public IEnumerator TestF_SecondaryImpactRelayPresentOnDebris(){
+        CleanupLabHarness();
         var building=GridWall(out var root,4,3);
+        var victim=GridWall(out var victimRoot,3,2);
+        victimRoot.transform.position=new Vector3(6f,0,0);
         var center=root.transform.GetChild(5).position;
         building.ApplyImpact(DestructionImpact.FromSpell(center,Vector3.back,center+Vector3.back,50f,.7f,"rock"));
         yield return new WaitForFixedUpdate();
         var relays=Object.FindObjectsByType<DebrisImpactRelay>(FindObjectsSortMode.None);
         Assert.That(relays.Length,Is.GreaterThan(0),"detached debris should carry DebrisImpactRelay for secondary hits");
+        int before=victim.AliveChunkCount;
+        bool hit=relays[0].TryApplyTo(victim,victimRoot.transform.position+Vector3.up,Vector3.left,8f,6f);
+        Assert.That(hit,Is.True);
+        Assert.That(victim.AliveChunkCount,Is.LessThan(before),"secondary relay must damage another building");
+        CleanupLabHarness();
         Object.Destroy(root);
+        Object.Destroy(victimRoot);
         yield return null;
     }
 
@@ -312,9 +323,8 @@ public sealed class DestructionLabSmoke {
         Assert.That(json,Does.Contain("avgMs"));
         Assert.That(json,Does.Contain("activeRB"));
         Assert.That(m.LastReport,Is.Not.EqualTo("—"));
-        // Persist for destruction_physx_gate.py (schema destruction.test_m.physx.v1).
         var path=System.IO.Path.GetFullPath(
-            System.IO.Path.Combine(Application.dataPath,"../../docs/unity/destruction_test_m_physx.json"));
+            System.IO.Path.Combine(Application.dataPath,"../../"+DestructionMetrics.MetricsArtifactRelative));
         m.WriteJson(path);
         Assert.That(System.IO.File.Exists(path),Is.True);
         Assert.That(System.IO.File.ReadAllText(path),Does.Contain("destruction.test_m.physx.v1"));
@@ -366,11 +376,37 @@ public sealed class DestructionLabSmoke {
         string suiteJson=System.IO.File.ReadAllText(suitePath);
         Assert.That(suiteJson.Contains("destruction.lab_suite_t.v1"),Is.True);
         Assert.That(suiteJson.Contains("physx"),Is.True);
-        // Tear down harness + debris so later PlayMode cases stay isolated under PhysX.
+        Assert.That(suiteJson,Does.Contain("\"failed\": 0"));
+        Assert.That(report,Does.Not.Contain(":FAIL"));
+        var metricsPath=System.IO.Path.GetFullPath(
+            System.IO.Path.Combine(Application.dataPath,"../../"+DestructionMetrics.MetricsArtifactRelative));
+        Assert.That(System.IO.File.Exists(metricsPath),Is.True,"suite T should write metrics artifact");
+        Assert.That(System.IO.File.ReadAllText(metricsPath),Does.Contain("destruction.test_m.physx.v1"));
         CleanupLabHarness();
         Object.Destroy(labGo);
         yield return null;
         yield return null;
+    }
+
+    static bool IsDebrisBody(Rigidbody rb){
+        if(!rb||rb.isKinematic)return false;
+        var n=rb.name??"";
+        return n.StartsWith("Block_")||n.StartsWith("Chunk_")||n.StartsWith("DebrisCluster_");
+    }
+
+    static int CountDynamicDebris(){
+        int n=0;
+        foreach(var rb in Object.FindObjectsByType<Rigidbody>(FindObjectsSortMode.None))
+            if(IsDebrisBody(rb))n++;
+        return n;
+    }
+
+    static bool AnyMovingDebris(){
+        foreach(var rb in Object.FindObjectsByType<Rigidbody>(FindObjectsSortMode.None)){
+            if(!IsDebrisBody(rb))continue;
+            if(rb.angularVelocity.sqrMagnitude>.01f||rb.linearVelocity.sqrMagnitude>.01f)return true;
+        }
+        return false;
     }
 
     static void CleanupLabHarness(){

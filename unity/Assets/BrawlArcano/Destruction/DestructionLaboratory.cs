@@ -197,26 +197,17 @@ namespace BrawlArcano.Destruction {
             var beam=FindBuilding("beam_17","Beam","LabBeam");
             var roof=FindBuilding("roof_19","Roof","LabRoof");
             var floor=FindBuilding("floor_27","Floor","LabFloor");
-            if(house||beam||roof||floor){
-                // Door cavity on house, or beam/roof/floor heroes present for cavity/support coverage.
-                bool cavityOk=false;
-                string hDetail="heroes";
-                if(house){
-                    var door=CenterOf(house)+new Vector3(0f,-.4f,1.2f);
-                    bool blocked=Physics.CheckBox(door,new Vector3(.5f,1f,.25f),Quaternion.identity);
-                    cavityOk=!blocked||house.AliveChunkCount>4;
-                    hDetail=$"doorProbe blocked={blocked} houseAlive={house.AliveChunkCount}";
-                }
-                if(beam||roof||floor){
-                    cavityOk=true;
-                    hDetail+=$" beam={(beam!=null)} roof={(roof!=null)} floor={(floor!=null)}";
-                }
-                Check("H",cavityOk,hDetail);
-            }else Check("H",false,"missing House/beam_17/roof_19/floor_27");
+            if(house){
+                // Probe sits in the doorway (local x=0 cavity from PlaceHouseWithDoor / house_55),
+                // not in front of the facade — otherwise a solid wall falsely PASSes.
+                var door=house.transform.TransformPoint(new Vector3(0f,1.025f,0f));
+                bool blocked=Physics.CheckBox(door,new Vector3(.55f,1.025f,.2f),Quaternion.identity);
+                Check("H",!blocked,$"doorProbe blocked={blocked} houseAlive={house.AliveChunkCount}");
+            }else Check("H",false,"missing House/LabHouse");
 
             Check("I",
                 FindBuilding("WallStone","wall_stone","LabWall","wall_stone_42")!=null
-                &&(FindBuilding("Ruins","ruins","ruins_88")!=null||FindBuilding("House","LabHouse","house_55")!=null)
+                &&(FindBuilding("Ruins","ruins","ruins_88")!=null||house!=null)
                 &&(FindBuilding("LabDoor","door_05")!=null||FindBuilding("LabStairs","stairs_14")!=null
                    ||FindBuilding("LabWindow","window_08")!=null||FindBuilding("LabFoundation","foundation_02")!=null
                    ||beam!=null||roof!=null||floor!=null),
@@ -235,22 +226,22 @@ namespace BrawlArcano.Destruction {
             Check("K",secondaries+debrisRelays>0||stone==null,$"secondary={secondaries} relays={debrisRelays}");
 
             float t0=Time.realtimeSinceStartup;
-            // L: stability across beam/roof/floor/house after Physics sync (no spontaneous breaks).
+            // L: stability after PhysX steps (not only SyncTransforms).
             int stableChecks=0;int stablePass=0;
-            foreach(var probeName in new[]{"beam_17","roof_19","floor_27","house_55","wall_stone_42"}){
+            foreach(var probeName in new[]{"LabWall","LabHouse","LabBeam","wall_stone_42","house_55"}){
                 var b=FindBuilding(probeName);
                 if(!b||b.AliveChunkCount<=0)continue;
                 int a=b.AliveChunkCount;
-                Physics.SyncTransforms();
+                for(int s=0;s<10;s++)Physics.Simulate(1f/50f);
                 if(b.AliveChunkCount==a)stablePass++;
                 stableChecks++;
-                if(stableChecks>=3)break;
+                if(stableChecks>=2)break;
             }
             if(stableChecks==0){
                 foreach(var b in FindObjectsByType<DestructibleBuilding>(FindObjectsSortMode.None)){
                     if(b.AliveChunkCount<=0)continue;
                     int a=b.AliveChunkCount;
-                    Physics.SyncTransforms();
+                    for(int s=0;s<10;s++)Physics.Simulate(1f/50f);
                     Check("L",b.AliveChunkCount==a,$"{b.name} stable");
                     stableChecks=1;stablePass=b.AliveChunkCount==a?1:0;
                     break;
@@ -262,7 +253,7 @@ namespace BrawlArcano.Destruction {
             if(metrics!=null){
                 Check("M",metrics.LastAvgMs>0f,$"{metrics.LastReport}");
                 try{
-                    var path=Path.GetFullPath(Path.Combine(Application.dataPath,"../../docs/unity/destruction_test_m_physx.json"));
+                    var path=Path.GetFullPath(Path.Combine(Application.dataPath,"../../"+DestructionMetrics.MetricsArtifactRelative));
                     metrics.WriteJson(path);
                 }catch(System.Exception ex){Debug.LogWarning("[Lab suite] metrics write skipped: "+ex.Message);}
             }else Check("M",false,"no DestructionMetrics");

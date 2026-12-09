@@ -13,7 +13,8 @@
   ],
   "artifacts": {
     "lab_suite_t": "docs/unity/destruction_lab_suite_t.json",
-    "metrics": "docs/unity/destruction_test_m_physx.json",
+    "metrics": "docs/unity/destruction_test_m_physx_metrics.json",
+    "summary": "docs/unity/destruction_test_m_physx.json",
     "editmode": "art-review/unity-migration/editmode.xml",
     "playmode": "art-review/unity-migration/playmode.xml"
   },

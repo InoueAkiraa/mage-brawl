@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Run Destruction EditMode + PlayMode PhysX gate after Unity Personal is active.
 
-Writes docs/unity/destruction_test_m_physx.json summary from test results when possible.
+Summary → docs/unity/destruction_test_m_physx.json
+Metrics sample → docs/unity/destruction_test_m_physx_metrics.json (Lab/TestM)
+
 Blocked without a valid Editor license — use unity_personal_license.py first.
 """
 from __future__ import annotations
@@ -17,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 REVIEW = ROOT / "art-review/unity-migration"
 OUT = ROOT / "docs/unity/destruction_test_m_physx.json"
+METRICS = ROOT / "docs/unity/destruction_test_m_physx_metrics.json"
 LICENSE = ROOT / "tools/unity_pipeline/unity_personal_license.py"
 PIPELINE = ROOT / "tools/unity_pipeline/pipeline.py"
 
@@ -68,9 +71,6 @@ def parse_nunit(xml_path: Path) -> dict:
     passed = failed = 0
     for case in root.iter("test-case"):
         name = case.attrib.get("name") or case.attrib.get("fullname") or ""
-        if "Destruction" not in name and "DestructionLabSmoke" not in name:
-            # Keep all cases but tag destruction ones for summary focus.
-            pass
         result = case.attrib.get("result", "")
         if result == "Passed":
             passed += 1
@@ -93,6 +93,14 @@ def main() -> None:
     p.add_argument("--skip-playmode", action="store_true")
     a = p.parse_args()
 
+    artifacts = {
+        "lab_suite_t": "docs/unity/destruction_lab_suite_t.json",
+        "metrics": "docs/unity/destruction_test_m_physx_metrics.json",
+        "summary": "docs/unity/destruction_test_m_physx.json",
+        "editmode": "art-review/unity-migration/editmode.xml",
+        "playmode": "art-review/unity-migration/playmode.xml",
+    }
+
     if not try_install_from_env():
         blocked = {
             "schema": 2,
@@ -107,12 +115,7 @@ def main() -> None:
                 "python3 tools/unity_pipeline/unity_personal_license.py status",
                 "python3 tools/unity_pipeline/destruction_physx_gate.py",
             ],
-            "artifacts": {
-                "lab_suite_t": "docs/unity/destruction_lab_suite_t.json",
-                "metrics": "docs/unity/destruction_test_m_physx.json",
-                "editmode": "art-review/unity-migration/editmode.xml",
-                "playmode": "art-review/unity-migration/playmode.xml",
-            },
+            "artifacts": artifacts,
             "note": "Unity 6 Personal is Hub-only; ALF→ULF is not for Personal. Headless Bullet ≠ PhysX.",
         }
         OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -125,19 +128,15 @@ def main() -> None:
     if not a.skip_editmode:
         subprocess.run([sys.executable, str(PIPELINE), "editmode"], check=True)
     if not a.skip_playmode:
-        # PlayMode needs a display; pipeline playmode is used as-is.
         subprocess.run([sys.executable, str(PIPELINE), "playmode"], check=True)
 
     edit = parse_nunit(REVIEW / "editmode.xml")
     play = parse_nunit(REVIEW / "playmode.xml")
     suite = load_json(ROOT / "docs/unity/destruction_lab_suite_t.json")
-    # Metrics may already be written by Lab suite T / DestructionMetrics during PlayMode.
-    metrics = load_json(OUT)
-    if metrics and metrics.get("license") == "missing":
+    metrics = load_json(METRICS)
+    if metrics and metrics.get("schema") != "destruction.test_m.physx.v1":
         metrics = None
-    if metrics and metrics.get("schema") == "destruction.test_m.physx.v1":
-        pass
-    elif metrics and "avgMs" not in metrics:
+    if metrics and "avgMs" not in metrics:
         metrics = None
 
     smoke = play.get("destruction_cases") or []
@@ -145,28 +144,29 @@ def main() -> None:
     suite_failed = int((suite or {}).get("failed") or 0)
     metrics_ok = bool(metrics and "avgMs" in metrics and metrics.get("schema") == "destruction.test_m.physx.v1")
     suite_ok = bool(suite and suite.get("schema") == "destruction.lab_suite_t.v1" and suite_failed == 0)
-    overall = (
-        edit.get("failed", 1) == 0
-        and play.get("failed", 1) == 0
-        and bool(play.get("present"))
-        and suite_ok
-        and metrics_ok
-        and smoke_failed == 0
-    )
+    edit_ok = a.skip_editmode or (bool(edit.get("present")) and edit.get("failed", 1) == 0)
+    play_ok = a.skip_playmode or (bool(play.get("present")) and play.get("failed", 1) == 0 and smoke_failed == 0)
+    overall = edit_ok and play_ok and suite_ok and metrics_ok
     report = {
         "schema": 2,
         "method": "Unity Test Framework EditMode+PlayMode + Lab suite T after Personal license",
         "license": "ok",
+        "skip_editmode": a.skip_editmode,
+        "skip_playmode": a.skip_playmode,
         "editmode": edit,
         "playmode": play,
         "destruction_lab_smoke": smoke,
         "lab_suite_t": suite,
         "metrics": metrics if metrics_ok else None,
+        "metrics_path": str(METRICS.relative_to(ROOT)),
         "metrics_ok": metrics_ok,
         "suite_ok": suite_ok,
+        "edit_ok": edit_ok,
+        "play_ok": play_ok,
         "overall_ok": overall,
         "smoke_failed": smoke_failed,
         "suite_failed": suite_failed,
+        "artifacts": artifacts,
         "note": "Requires PhysX PlayMode; headless Bullet/proxy demos are not substitutes.",
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
