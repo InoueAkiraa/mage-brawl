@@ -550,6 +550,34 @@ public sealed class DestructionAcceptanceTests {
         Object.DestroyImmediate(root);
     }
 
+    [Test] public void SuccessiveSoftenerAccumulatesLikeServer(){
+        // Server: scale = max(0.08, prev * (1 - amount)). Client MaterialWeakenZone must match.
+        // Use chaos (no masonry amount cut) so the residual math is unambiguous.
+        var root=new GameObject("soften_stack");
+        var building=root.AddComponent<DestructibleBuilding>();
+        var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+        g.name="Block_Damage_000";
+        g.transform.SetParent(root.transform,false);
+        g.transform.localPosition=new Vector3(0,0.5f,0);
+        building.BindChunks(new[]{g.transform});
+        float baseStr=building.Graph.Nodes[0].strength;
+        const float amt=.35f;
+        building.ApplyChaosRattle(g.transform.position,1.5f,amt,8f);
+        var zone=root.GetComponent<MaterialWeakenZone>();
+        Assert.That(zone,Is.Not.Null);
+        float after1=building.Graph.Nodes[0].strength;
+        float scale1=zone.SoftenScaleAt(0);
+        Assert.That(scale1,Is.EqualTo(Mathf.Max(.08f,1f*(1f-amt))).Within(1e-4f));
+        Assert.That(after1,Is.EqualTo(baseStr*scale1).Within(1e-3f));
+        building.ApplyChaosRattle(g.transform.position,1.5f,amt,8f);
+        float scale2=zone.SoftenScaleAt(0);
+        float expect=Mathf.Max(.08f,scale1*(1f-amt));
+        Assert.That(scale2,Is.EqualTo(expect).Within(1e-4f),"second softener must multiply residual, not reset from original");
+        Assert.That(building.Graph.Nodes[0].strength,Is.LessThan(after1));
+        Assert.That(building.Graph.Nodes[0].strength,Is.EqualTo(baseStr*scale2).Within(1e-3f));
+        Object.DestroyImmediate(root);
+    }
+
     [Test] public void MetricsExportJsonSchema(){
         var host=new GameObject("metrics");
         var m=host.AddComponent<DestructionMetrics>();

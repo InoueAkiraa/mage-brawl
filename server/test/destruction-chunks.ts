@@ -348,6 +348,46 @@ if (treePrepped.ids.length < treeRaw.ids.length) {
   fail(`fire prep-before-hit should break ≥ raw (${treePrepped.ids.length} < ${treeRaw.ids.length})`);
 }
 
+// Successive softener accumulation (MaterialWeakenZone / chunkSoften parity).
+if (!isSoftenElement("wind")) fail("wind should soften");
+const chaosAmt = softenAmountForElement("chaos");
+let stack = 1;
+stack = Math.max(0.08, stack * (1 - chaosAmt));
+stack = Math.max(0.08, stack * (1 - chaosAmt));
+if (!(stack < 1 - chaosAmt - 1e-6)) fail("chaos softener must accumulate across hits");
+const windHealth = new Map<string, number>();
+const windSevered = new Set<string>();
+for (let i = 0; i < 20; i++) {
+  applySoftenBondCuts(wallSoft, 0, 1.2, 0, 2.5, "wind", windHealth, windSevered);
+}
+const windMin = Math.min(...[...windHealth.values()], 1);
+if (windMin >= 0.99) fail("repeated wind softener should reduce mortar bond health");
+if (windSevered.size < 1) fail("repeated wind softener should eventually sever mortar bonds");
+
+// KitLayout cascade: blast removes a lower course → unsupported upper ashlar (suite C online path).
+const kitWall: StructureDef = {
+  id: "s_kit_cascade",
+  kind: "wall",
+  shape: "box",
+  x: 0,
+  z: 0,
+  h: 2.8,
+  w: 4,
+  d: 0.55,
+  hp: 120,
+};
+const kitCells = layoutChunks(kitWall);
+if (kitCells.length < 8) fail("wall KitLayout too thin for cascade check");
+const kitMidY = kitCells.reduce((s, c) => s + c.y, 0) / kitCells.length;
+const cascade = predictBrokenChunks(kitWall, 0, kitMidY * 0.45, 0, 1.35, 90, null, "rock");
+const topish = cascade.ids.filter((id) => id.includes("DamageTop") || id.includes("DamageMiddle"));
+if (cascade.ids.length < 3) {
+  fail(`kit wall mid blast should break multiple ashlar ids (got ${cascade.ids.length})`);
+}
+if (topish.length < 1) {
+  fail("kit wall cascade should include middle/top courses (unsupported after lower breaks)");
+}
+
 console.log(
-  `destruction-chunks ok columnCells=${cells.length} broken=${hit.length} treeTrunkH=${envTree.sizeY.toFixed(2)} treeBroken=${treeHit.length} wallHole=${holeIds.length} iceHole=${iceHit.ids.length} gateCells=${gateCells.length} gateBroken=${gateHit.ids.length} wingCells=${wingCells.length} sweepBefore=${beforeSweep?.toFixed?.(3)} contactPad=${CHUNK_CONTACT_PAD}`,
+  `destruction-chunks ok columnCells=${cells.length} broken=${hit.length} treeTrunkH=${envTree.sizeY.toFixed(2)} treeBroken=${treeHit.length} wallHole=${holeIds.length} iceHole=${iceHit.ids.length} gateCells=${gateCells.length} gateBroken=${gateHit.ids.length} wingCells=${wingCells.length} sweepBefore=${beforeSweep?.toFixed?.(3)} contactPad=${CHUNK_CONTACT_PAD} kitCascade=${cascade.ids.length} windSevered=${windSevered.size}`,
 );

@@ -130,6 +130,29 @@ class KitLayoutTests(unittest.TestCase):
                 f"{kind} layout chunks must match FBX block count for id parity",
             )
 
+    def test_arcade_damage_kit_name_parity(self):
+        """arcade stays off PreferFactory — Block_* names must match DamageKit JSON."""
+        layout = ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/arcade.json"
+        dmg = ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/DamageKits/damage_arcade.json"
+        if not layout.is_file() or not dmg.is_file():
+            self.skipTest("arcade kit/layout missing")
+        lay_names = [c["name"] for c in json.loads(layout.read_text())["chunks"]]
+        dmg_names = [c["name"] for c in json.loads(dmg.read_text())["chunks"]]
+        self.assertEqual(
+            lay_names,
+            dmg_names,
+            "arcade KitLayout ↔ damage_arcade.json Block_* id parity required",
+        )
+        report = ROOT / "docs/unity/destruction_arena_damage_kits.json"
+        if report.is_file():
+            kits = {r["kind"]: r for r in json.loads(report.read_text())}
+            if "arcade" in kits:
+                self.assertEqual(
+                    kits["arcade"]["blocks"],
+                    len(lay_names),
+                    "arcade FBX block count must match layout",
+                )
+
 
 if __name__ == "__main__":
     unittest.main()

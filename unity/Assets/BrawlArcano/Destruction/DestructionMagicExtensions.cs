@@ -105,14 +105,25 @@ namespace BrawlArcano.Destruction {
         }
     }
 
-    /// <summary>Temporary local strength reduction used by ice/fire/water/thunder modifiers.</summary>
+    /// <summary>
+    /// Temporary local strength reduction used by ice/fire/water/thunder/wind/chaos modifiers.
+    /// Successive hits accumulate like server <c>chunkSoften</c>: scale = max(0.08, prev*(1-amount)).
+    /// </summary>
     [DisallowMultipleComponent]
     public sealed class MaterialWeakenZone : MonoBehaviour {
         DestructibleBuilding building;
         Vector3 point;
         float radius,extra,until;
         float[] original;
+        /// <summary>Per-node residual strength multipliers (1 = untouched). Mirrors server chunkSoften.</summary>
+        float[] softenScale;
         string element;
+
+        /// <summary>Read-only residual scale for EditMode parity checks (1 when unset).</summary>
+        public float SoftenScaleAt(int index){
+            if(softenScale==null||index<0||index>=softenScale.Length)return 1f;
+            return softenScale[index];
+        }
 
         public void Configure(DestructibleBuilding b,Vector3 p,float r,float amount,float duration,string elem){
             building=b;point=p;radius=r;extra=amount;until=Time.time+duration;element=elem??"ice";
@@ -120,17 +131,28 @@ namespace BrawlArcano.Destruction {
             var nodes=building.Graph.Nodes;
             if(original==null||original.Length!=nodes.Count){
                 original=new float[nodes.Count];
-                for(int i=0;i<nodes.Count;i++)original[i]=nodes[i].strength;
+                softenScale=new float[nodes.Count];
+                for(int i=0;i<nodes.Count;i++){
+                    original[i]=nodes[i].strength;
+                    softenScale[i]=1f;
+                }
+            }else if(softenScale==null||softenScale.Length!=nodes.Count){
+                softenScale=new float[nodes.Count];
+                for(int i=0;i<nodes.Count;i++)softenScale[i]=1f;
             }
             // Water/thunder prioritize mortar; wind is a light scour after directional cut.
             float bondMul=element=="water"?0.62f:element=="thunder"?0.72f:element=="wind"?0.35f:0.42f;
             float bondDmg=Mathf.Clamp(extra*bondMul,.05f,.85f);
+            // Thunder keeps a slightly harsher chip; still multiplies residual (server-style).
+            float softenAmt=element=="thunder"?Mathf.Clamp(extra*1.15f,0f,.92f):Mathf.Clamp(extra,0f,.92f);
+            float r2=radius*radius;
             for(int i=0;i<nodes.Count;i++){
                 if(!nodes[i].alive)continue;
-                if((nodes[i].center-point).sqrMagnitude>radius*radius)continue;
-                float scale=1f-extra;
-                if(element=="thunder")scale=1f-extra*1.15f;
-                nodes[i].strength=Mathf.Max(.08f,original[i]*scale);
+                if((nodes[i].center-point).sqrMagnitude>r2)continue;
+                float prev=softenScale[i];
+                float next=Mathf.Max(.08f,prev*(1f-softenAmt));
+                softenScale[i]=next;
+                nodes[i].strength=Mathf.Max(.08f,original[i]*next);
                 var bonds=nodes[i].bonds;
                 for(int bIdx=0;bIdx<bonds.Count;bIdx++)
                     building.Graph.DamageBond(bonds[bIdx],bondDmg);
@@ -140,7 +162,10 @@ namespace BrawlArcano.Destruction {
         void Update(){
             if(Time.time<until||building==null||building.Graph==null||original==null)return;
             var nodes=building.Graph.Nodes;
-            for(int i=0;i<nodes.Count&&i<original.Length;i++)nodes[i].strength=original[i];
+            for(int i=0;i<nodes.Count&&i<original.Length;i++){
+                nodes[i].strength=original[i];
+                if(softenScale!=null&&i<softenScale.Length)softenScale[i]=1f;
+            }
             Destroy(this);
         }
     }

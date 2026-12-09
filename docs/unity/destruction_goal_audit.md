@@ -1,6 +1,6 @@
 # Destruction Goal Audit (Headless Evidence)
 
-- Generated at (UTC): `2026-12-09T02:42:40.512920+00:00`
+- Generated at (UTC): `2026-12-09T02:54:25.186699+00:00`
 - Overall headless OK: **True**
 
 ## Tests
@@ -28,6 +28,7 @@
 - `✅` `python3 tools/asset_factory/tests/test_blender_phys_collapse.py` (exit=0)
 - `✅` `python3 tools/asset_factory/nl_demo_acceptance.py` (exit=0)
 - `✅` `python3 tools/asset_factory/benchmark_generation.py` (exit=0)
+- `✅` `python3 tools/asset_factory/write_lab_suite_t_proxy.py` (exit=0)
 
 ## Generated assets
 - `✅` `wall_stone_42.fbx`

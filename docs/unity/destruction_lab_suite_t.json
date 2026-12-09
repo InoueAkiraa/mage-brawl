@@ -8,9 +8,9 @@
   "lines": [
     "A:PASS {\"alive_after\": 19, \"alive_before\": 43, \"broken\": 7, \"hole_probe\": true, \"localized\": true, \"ok\": true}",
     "B:PASS {\"alive_after\": 21, \"alive_before\": 43, \"alive_mid\": 24, \"hit1\": 5, \"hit2\": 3, \"ok\": true}",
-    "C:PASS {\"alive_after\": 0, \"alive_before\": 7, \"dropped\": 7, \"ok\": true}",
-    "G:PASS {\"glass_broken\": 13, \"ok\": true, \"wood_broken\": 7}",
-    "H:PASS {\"gate\": {\"alive\": 26, \"ok\": true, \"probe\": [0.0, 0.9, 1.512]}, \"house\": {\"alive\": 212, \"ok\": true, \"probe\": [0.0, 0.9, ",
+    "C:PASS {\"alive_after\": 66, \"alive_before\": 71, \"dropped\": 5, \"ok\": true}",
+    "G:PASS {\"glass_broken\": 23, \"ok\": true, \"wood_broken\": 17}",
+    "H:PASS {\"gate\": {\"alive\": 62, \"ok\": true, \"probe\": [0.0, 0.9, 1.512]}, \"house\": {\"alive\": 212, \"ok\": true, \"probe\": [0.0, 0.9, ",
     "D:PASS rigid tip_deg=80.0",
     "E:PASS rigid tip_deg=0.0",
     "F:PASS bridge_rigid tip_deg=80.0",
@@ -20,6 +20,6 @@
     "L:PASS coverage_no_chunker_fallback",
     "M:PASS headless_budget_or_stress"
   ],
-  "report": "A:PASS {\"alive_after\": 19, \"alive_before\": 43, \"broken\": 7, \"hole_probe\": true, \"localized\": true, \"ok\": true} | B:PASS {\"alive_after\": 21, \"alive_before\": 43, \"alive_mid\": 24, \"hit1\": 5, \"hit2\": 3, \"ok\": true} | C:PASS {\"alive_after\": 0, \"alive_before\": 7, \"dropped\": 7, \"ok\": true} | G:PASS {\"glass_broken\": 13, \"ok\": true, \"wood_broken\": 7} | H:PASS {\"gate\": {\"alive\": 26, \"ok\": true, \"probe\": [0.0, 0.9, 1.512]}, \"house\": {\"alive\": 212, \"ok\": true, \"probe\": [0.0, 0.9,  | D:PASS rigid tip_deg=80.0 | E:PASS rigid tip_deg=0.0 | F:PASS bridge_rigid tip_deg=80.0 | I:PASS kit_layouts | J:PASS factory_manifest | K:PASS openfracture_consume_source | L:PASS coverage_no_chunker_fallback | M:PASS headless_budget_or_stress",
+  "report": "A:PASS {\"alive_after\": 19, \"alive_before\": 43, \"broken\": 7, \"hole_probe\": true, \"localized\": true, \"ok\": true} | B:PASS {\"alive_after\": 21, \"alive_before\": 43, \"alive_mid\": 24, \"hit1\": 5, \"hit2\": 3, \"ok\": true} | C:PASS {\"alive_after\": 66, \"alive_before\": 71, \"dropped\": 5, \"ok\": true} | G:PASS {\"glass_broken\": 23, \"ok\": true, \"wood_broken\": 17} | H:PASS {\"gate\": {\"alive\": 62, \"ok\": true, \"probe\": [0.0, 0.9, 1.512]}, \"house\": {\"alive\": 212, \"ok\": true, \"probe\": [0.0, 0.9,  | D:PASS rigid tip_deg=80.0 | E:PASS rigid tip_deg=0.0 | F:PASS bridge_rigid tip_deg=80.0 | I:PASS kit_layouts | J:PASS factory_manifest | K:PASS openfracture_consume_source | L:PASS coverage_no_chunker_fallback | M:PASS headless_budget_or_stress",
   "note": "Headless proxy only. PhysX gate still requires DestructionLaboratory PlayMode suite (proxy:false, physx:true) after UNITY_LICENSE."
 }
