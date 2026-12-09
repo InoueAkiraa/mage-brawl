@@ -522,6 +522,26 @@ public sealed class DestructionAcceptanceTests {
         Object.DestroyImmediate(root);
     }
 
+    [Test] public void DirectionalCutHitsIntegerSpacedAshlarAlongRay(){
+        // 1m grid ashlar: old Plane.GetDistance≡|along| + half+0.25 missed every center.
+        // Ray-radial + AABB extent must detach a strip (server predictDirectionalCut parity).
+        var root=new GameObject("wall_grid");
+        var building=root.AddComponent<DestructibleBuilding>();
+        var chunks=new Transform[5];
+        for(int i=0;i<5;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_Damage_{i:000}";
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(i-2f,1f,0);
+            chunks[i]=g.transform;
+        }
+        building.BindChunks(chunks);
+        int before=building.AliveChunkCount;
+        Assert.That(building.ApplyDirectionalCut(new Vector3(-.5f,1f,0),Vector3.right,2.2f,.35f,36f,"wind"),Is.True);
+        Assert.That(building.AliveChunkCount,Is.LessThan(before-1),"strip must cut more than the nearest fallback alone");
+        Object.DestroyImmediate(root);
+    }
+
     [Test] public void DirectionalCutWithOpenFractureBackendStillDetaches(){
         var root=new GameObject("wall_of");
         var building=root.AddComponent<DestructibleBuilding>();

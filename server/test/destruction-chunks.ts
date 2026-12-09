@@ -583,6 +583,8 @@ if (isWindCutSpell("fire", "fire_meteor")) fail("fire_meteor must not be wind cu
   // Wind slab should not be identical to a pure rock sphere for the same point (directional bias).
   const cut = predictDirectionalCut(wall, mid.x, mid.y, mid.z, 0, 0, 1, 2.2, 0.35, 36, null, "wind");
   if (cut.ids.length < 1) fail("predictDirectionalCut empty");
+  // AABB radial slop must keep a multi-chunk strip on ~1m ashlar (not only nearest fallback).
+  if (cut.ids.length < 2) fail(`predictDirectionalCut strip too thin: ${cut.ids.length}`);
   // Quake prefers foundations: more RuinBase / low foot hits than a high sphere with same intensity.
   const highSphere = predictBrokenChunks(wall, mid.x, mid.y + 1.2, mid.z, 0.7, 50, null, "rock");
   const quake = predictBrokenChunks(wall, mid.x, mid.y + 1.2, mid.z, 0.7, 50, null, "rock", null, null, {

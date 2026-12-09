@@ -968,7 +968,6 @@ export function predictDirectionalCut(
   const originY = oy - dir.y * 0.2;
   const originZ = oz - dir.z * 0.2;
   const half = Math.max(0.08, thickness * 0.5);
-  const planeSlop = half + 0.25;
   const len = Math.max(0.5, length);
   const scaled = intensity * elementIntensityScale(sd.kind, element);
   const hits: SizedCell[] = [];
@@ -980,9 +979,14 @@ export function predictDirectionalCut(
     const vz = c.z - originZ;
     const along = vx * dir.x + vy * dir.y + vz * dir.z;
     if (along < -0.1 || along > len) continue;
-    // Distance to plane through origin with normal=dir.
-    const dist = Math.abs(along === 0 ? Math.hypot(vx, vy, vz) : Math.hypot(vx - dir.x * along, vy - dir.y * along, vz - dir.z * along));
-    if (dist > planeSlop) continue;
+    // Radial distance to the cut ray (not plane-distance≡|along| — that collapsed long slabs).
+    const dist = Math.hypot(vx - dir.x * along, vy - dir.y * along, vz - dir.z * along);
+    const alongExtent = Math.abs(dir.x) * c.hx + Math.abs(dir.y) * c.hy + Math.abs(dir.z) * c.hz;
+    const extentPerp = Math.sqrt(
+      Math.max(0, c.hx * c.hx + c.hy * c.hy + c.hz * c.hz - alongExtent * alongExtent),
+    );
+    // AABB radial extent + mortar pad (CHUNK_CONTACT_PAD) — parity with ApplyDirectionalCut.
+    if (dist > half + extentPerp + CHUNK_CONTACT_PAD) continue;
     const soft = strengthScale?.get(c.name) ?? 1;
     const need = c.strength * Math.max(0.08, soft) * 0.55;
     // Along-slab falloff: stronger near the entry face.

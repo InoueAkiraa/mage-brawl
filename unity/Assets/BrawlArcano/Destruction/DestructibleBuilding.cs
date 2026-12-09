@@ -474,21 +474,44 @@ namespace BrawlArcano.Destruction {
         }
 
         /// <summary>
-        /// Wind-blade / directional cut: detach chunks along a plane slab; optionally slice one mesh via IFractureBackend.
+        /// Wind-blade / directional cut: detach chunks along a ray slab (server predictDirectionalCut parity);
+        /// optionally slice one mesh via IFractureBackend.
         /// </summary>
         public bool ApplyDirectionalCut(Vector3 origin,Vector3 direction,float length,float thickness,float intensity,string element="wind"){
             if(graph==null||chunkTransforms==null)return false;
             direction=direction.sqrMagnitude>.0001f?direction.normalized:Vector3.forward;
-            var plane=new Plane(direction,origin);
             float half=Mathf.Max(.08f,thickness*.5f);
+            float len=Mathf.Max(.5f,length);
             var toDetach=new List<int>(16);
             for(int i=0;i<centers.Length;i++){
                 if(!alive[i])continue;
-                float along=Vector3.Dot(centers[i]-origin,direction);
-                if(along<-.1f||along>length)continue;
-                float dist=Mathf.Abs(plane.GetDistanceToPoint(centers[i]));
-                if(dist>half+.25f)continue;
+                // Ray-slab (parity with server predictDirectionalCut): along cut axis + radial distance.
+                // Plane.GetDistanceToPoint(normal=dir) equals |along| and wrongly collapsed long cuts.
+                Vector3 v=centers[i]-origin;
+                float along=Vector3.Dot(v,direction);
+                if(along<-.1f||along>len)continue;
+                float dist=(v-direction*along).magnitude;
+                var ext=BoundsOf(chunkTransforms[i]).extents;
+                float alongExtent=Mathf.Abs(direction.x)*ext.x+Mathf.Abs(direction.y)*ext.y+Mathf.Abs(direction.z)*ext.z;
+                float extentPerp=Mathf.Sqrt(Mathf.Max(0f,ext.sqrMagnitude-alongExtent*alongExtent));
+                if(dist>half+extentPerp+ContactPad)continue;
+                float need=graph.Nodes[i].strength*.55f;
+                float falloff=1f-Mathf.Clamp01(Mathf.Max(0f,along)/Mathf.Max(.01f,len))*.35f;
+                if(intensity*falloff<need*.28f)continue;
                 toDetach.Add(i);
+            }
+            // Server nearest-cell fallback when the slab is empty but the blade still grazes cover.
+            if(toDetach.Count==0&&intensity>.5f){
+                int best=-1;float bestD=float.PositiveInfinity;
+                for(int i=0;i<centers.Length;i++){
+                    if(!alive[i])continue;
+                    Vector3 v=centers[i]-origin;
+                    float along=Vector3.Dot(v,direction);
+                    if(along<-.1f||along>len)continue;
+                    float d=v.sqrMagnitude;
+                    if(d<bestD){bestD=d;best=i;}
+                }
+                if(best>=0)toDetach.Add(best);
             }
             // Optional runtime slice on the largest readable chunk in the cut slab (OpenFracture).
             if(toDetach.Count>=1&&fracture!=null&&fracture!=NullFractureBackend.Instance){
