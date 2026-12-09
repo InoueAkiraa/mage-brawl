@@ -847,9 +847,12 @@ def _layout_from_factory_manifest(
     *,
     seed: int,
     generator: str,
-    max_chunks: int = 64,
+    max_chunks: int = 280,
 ) -> tuple[KitLayout, int, str] | None:
-    """Adopt factory ashlar into KitLayout with staged Block_* names (PreferFactory kinds)."""
+    """Adopt factory ashlar into KitLayout with staged Block_* names (PreferFactory kinds).
+
+    PreferFactory exists to keep denser Factory ashlar — do not clip to thin drum budgets.
+    """
     if not factory_path.is_file():
         return None
     src = json.loads(factory_path.read_text(encoding="utf-8"))
@@ -871,7 +874,8 @@ def _layout_from_factory_manifest(
         return 4
 
     chunks.sort(key=lambda c: (_prio(c.get("name") or ""), c.get("name") or ""))
-    chunks = chunks[:max_chunks]
+    if max_chunks > 0:
+        chunks = chunks[:max_chunks]
     if len(chunks) < 4:
         return None
     zs = [float(c["center"][2]) for c in chunks]
@@ -911,7 +915,7 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
             / "unity/Assets/BrawlArcano/Resources/Destruction/Factory/house_55.hier.manifest.json"
         )
         uplift = _layout_from_factory_manifest(
-            kind, factory, seed=55, generator="house_55_factory"
+            kind, factory, seed=55, generator="house_55_factory", max_chunks=160
         )
         if uplift:
             return uplift
@@ -1003,7 +1007,7 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
             / "unity/Assets/BrawlArcano/Resources/Destruction/Factory/curtain_77.hier.manifest.json"
         )
         uplift = _layout_from_factory_manifest(
-            kind, factory, seed=77, generator="curtain_77_factory", max_chunks=64
+            kind, factory, seed=77, generator="curtain_77_factory", max_chunks=180
         )
         if uplift:
             return uplift
@@ -1014,7 +1018,7 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
             / "unity/Assets/BrawlArcano/Resources/Destruction/Factory/bridge_21.hier.manifest.json"
         )
         uplift = _layout_from_factory_manifest(
-            kind, factory, seed=21, generator="bridge_21_factory", max_chunks=48
+            kind, factory, seed=21, generator="bridge_21_factory", max_chunks=96
         )
         if uplift:
             return uplift
@@ -1035,7 +1039,7 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
             / "unity/Assets/BrawlArcano/Resources/Destruction/Factory/ruins_88.hier.manifest.json"
         )
         uplift = _layout_from_factory_manifest(
-            kind, factory, seed=88, generator="ruins_88_factory"
+            kind, factory, seed=88, generator="ruins_88_factory", max_chunks=120
         )
         if uplift:
             return uplift
@@ -1051,7 +1055,7 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
             / "unity/Assets/BrawlArcano/Resources/Destruction/Factory/wizard_tower_99.hier.manifest.json"
         )
         uplift = _layout_from_factory_manifest(
-            kind, factory, seed=99, generator="wizard_tower_factory"
+            kind, factory, seed=99, generator="wizard_tower_factory", max_chunks=200
         )
         if uplift:
             return uplift

@@ -107,9 +107,20 @@ class KitLayoutTests(unittest.TestCase):
             if kind not in kits:
                 continue
             if kind in PREFER_FACTORY_KINDS:
+                # PreferFactory must retain dense Factory ashlar (not thin DamageKit drums).
+                mins = {
+                    "bridge": 60,
+                    "curtain": 120,
+                    "house": 100,
+                    "tower": 150,
+                    "ruin": 90,
+                    "column": 28,
+                    "basalt": 28,
+                    "icepillar": 28,
+                }
                 self.assertGreaterEqual(
                     row["chunks"],
-                    20,
+                    mins.get(kind, 20),
                     f"{kind} PreferFactory layout must keep factory ashlar density",
                 )
                 continue

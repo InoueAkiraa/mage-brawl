@@ -60,15 +60,15 @@
     },
     {
       "kind": "curtain",
-      "chunks": 64,
-      "bonds": 164,
+      "chunks": 163,
+      "bonds": 552,
       "block_counts": {},
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/curtain.json"
     },
     {
       "kind": "bridge",
-      "chunks": 48,
-      "bonds": 220,
+      "chunks": 70,
+      "bonds": 295,
       "block_counts": {},
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/bridge.json"
     },
@@ -86,8 +86,8 @@
     },
     {
       "kind": "house",
-      "chunks": 64,
-      "bonds": 113,
+      "chunks": 144,
+      "bonds": 313,
       "block_counts": {},
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/house.json"
     },
@@ -177,8 +177,8 @@
     },
     {
       "kind": "ruin",
-      "chunks": 64,
-      "bonds": 150,
+      "chunks": 102,
+      "bonds": 261,
       "block_counts": {},
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/ruin.json"
     },
@@ -208,8 +208,8 @@
     },
     {
       "kind": "tower",
-      "chunks": 64,
-      "bonds": 111,
+      "chunks": 183,
+      "bonds": 312,
       "block_counts": {},
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/tower.json"
     },
