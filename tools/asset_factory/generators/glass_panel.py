@@ -10,44 +10,46 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "art_pipeline"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from art_style.load_profile import load as load_profile
 
-GENERATOR_VERSION = 1
+GENERATOR_VERSION = 2
 SCHEMA = "destruction.manifest.v1"
 
 
 def plan_panel(*, seed: int = 3, width: float = 1.4, height: float = 1.8, thickness: float = 0.06, profile: dict | None = None) -> dict:
+    """Dense pane grid + frame — Lab G thunder/fire can shear localized glass facets."""
     profile = profile or load_profile()
     rng = random.Random(seed)
     chunks = []
-    cols, rows = 4, 5
+    cols, rows = 6, 7
     cw, ch = width / cols, height / rows
     cid = 0
     for row in range(rows):
         for col in range(cols):
             # Slight radial bias from center for glass-like break pattern
-            cx = -width * 0.5 + (col + 0.5) * cw + rng.uniform(-0.01, 0.01)
+            cx = -width * 0.5 + (col + 0.5) * cw + rng.uniform(-0.008, 0.008)
             cz = (row + 0.5) * ch
             dist = math.hypot(cx, cz - height * 0.5)
+            # Panes are structural-but-fragile so graphs/cascade see them (Lab G).
             chunks.append(
                 {
                     "id": f"glass_{seed:08x}_{cid:04d}",
                     "name": f"Block_Damage_{cid:03d}",
                     "role": "window",
-                    "structural": False,
+                    "structural": True,
                     "material": "Crystal",
                     "level": 3,
                     "center": [round(cx, 4), 0.0, round(cz, 4)],
-                    "size": [round(cw * 0.96, 4), thickness, round(ch * 0.96, 4)],
+                    "size": [round(cw * 0.94, 4), thickness, round(ch * 0.94, 4)],
                     "bevel": 0.004,
-                    "strength": 0.22 + dist * 0.05,
+                    "strength": 0.18 + dist * 0.04,
                     "density": 2500.0,
-                    "anchored": row == 0 or col in (0, cols - 1),
+                    "anchored": row == 0 and col in (0, cols - 1),
                 }
             )
             cid += 1
-    # Frame
+    # Frame (stronger than panes)
     for role, center, size in (
-        ("beam_primary", [0, 0, height + 0.04], [width + 0.1, 0.1, 0.08]),
-        ("foundation", [0, 0, -0.04], [width + 0.1, 0.1, 0.08]),
+        ("beam_primary", [0, 0, height + 0.04], [width + 0.12, 0.1, 0.08]),
+        ("foundation", [0, 0, -0.04], [width + 0.12, 0.1, 0.08]),
         ("pillar", [-width * 0.5 - 0.04, 0, height * 0.5], [0.08, 0.1, height]),
         ("pillar", [width * 0.5 + 0.04, 0, height * 0.5], [0.08, 0.1, height]),
     ):
@@ -62,7 +64,7 @@ def plan_panel(*, seed: int = 3, width: float = 1.4, height: float = 1.8, thickn
                 "center": [round(center[0], 4), round(center[1], 4), round(center[2], 4)],
                 "size": size,
                 "bevel": 0.01,
-                "strength": 0.9,
+                "strength": 0.95,
                 "density": 1800.0,
                 "anchored": role == "foundation",
             }
@@ -78,12 +80,13 @@ def plan_panel(*, seed: int = 3, width: float = 1.4, height: float = 1.8, thickn
             sy = (a["size"][1] + b["size"][1]) * 0.5 + 0.03
             sz = (a["size"][2] + b["size"][2]) * 0.5 + 0.03
             if abs(ax - bx) <= sx and abs(ay - by) <= sy and abs(az - bz) <= sz:
+                glassish = a["role"] == "window" or b["role"] == "window"
                 bonds.append(
                     {
                         "a": a["id"],
                         "b": b["id"],
-                        "kind": "glass" if a["role"] == "window" else "frame",
-                        "strength": 0.25 if a["role"] == "window" else 0.8,
+                        "kind": "glass" if glassish else "frame",
+                        "strength": 0.22 if glassish else 0.85,
                         "area": 0.02,
                     }
                 )

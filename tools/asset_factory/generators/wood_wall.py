@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "art_pipeline"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from art_style.load_profile import load as load_profile
 
-GENERATOR_VERSION = 1
+GENERATOR_VERSION = 2
 SCHEMA = "destruction.manifest.v1"
 
 
@@ -21,60 +21,84 @@ def plan_wall(
     thickness: float = 0.28,
     profile: dict | None = None,
 ) -> dict:
+    """Stacked timber courses — Lab G fire can burn a localized board hole (not whole studs)."""
     profile = profile or load_profile()
     rng = random.Random(seed)
     gap = 0.012
-    # Vertical boards + horizontal rails
     chunks = []
     cid = 0
-    board_w = 0.28
-    x = -width * 0.5
-    while x < width * 0.5 - 0.05:
-        remaining = width * 0.5 - x
-        w = min(remaining, board_w + rng.uniform(-0.04, 0.06))
-        if remaining - w < 0.16:
-            w = remaining
-        cx = x + w * 0.5
-        # Full-height board (fiber vertical)
-        chunks.append(
-            {
-                "id": f"wood_{seed:08x}_{cid:04d}",
-                "name": f"Block_Damage_{cid:03d}",
-                "role": "structural_wall" if cid % 4 != 2 else "infill_wall",
-                "structural": cid % 4 != 2,
-                "material": "Timber",
-                "level": 3,
-                "center": [round(cx, 4), 0.0, round(height * 0.5, 4)],
-                "size": [round(w - gap, 4), round(thickness, 4), round(height - 0.08, 4)],
-                "bevel": 0.02,
-                "strength": 0.78 if cid % 4 != 2 else 0.55,
-                "density": 650.0,
-                "anchored": True,
-                "fiber": "vertical",
-            }
-        )
-        cid += 1
-        x += w
-    # Bottom sill + top plate
-    for role, z, strength in (("foundation", 0.06, 1.1), ("beam_primary", height - 0.08, 0.95)):
-        chunks.append(
-            {
-                "id": f"wood_{seed:08x}_{cid:04d}",
-                "name": f"Block_Damage_{cid:03d}",
-                "role": role,
-                "structural": True,
-                "material": "Bark",
-                "level": 2,
-                "center": [0.0, 0.0, z],
-                "size": [round(width - 0.04, 4), round(thickness + 0.04, 4), 0.12],
-                "bevel": 0.015,
-                "strength": strength,
-                "density": 700.0,
-                "anchored": role == "foundation",
-                "fiber": "horizontal",
-            }
-        )
-        cid += 1
+    board_w = 0.26
+    courses = 5
+    pitch = (height - 0.2) / courses
+    # Bottom sill
+    chunks.append(
+        {
+            "id": f"wood_{seed:08x}_{cid:04d}",
+            "name": f"Block_Damage_{cid:03d}",
+            "role": "foundation",
+            "structural": True,
+            "material": "Bark",
+            "level": 2,
+            "center": [0.0, 0.0, 0.06],
+            "size": [round(width - 0.04, 4), round(thickness + 0.04, 4), 0.12],
+            "bevel": 0.015,
+            "strength": 1.1,
+            "density": 700.0,
+            "anchored": True,
+            "fiber": "horizontal",
+        }
+    )
+    cid += 1
+    for course in range(courses):
+        z = 0.18 + pitch * (course + 0.5)
+        x = -width * 0.5
+        col = 0
+        while x < width * 0.5 - 0.05:
+            remaining = width * 0.5 - x
+            w = min(remaining, board_w + rng.uniform(-0.03, 0.05))
+            if remaining - w < 0.14:
+                w = remaining
+            cx = x + w * 0.5
+            structural = col % 4 != 2
+            chunks.append(
+                {
+                    "id": f"wood_{seed:08x}_{cid:04d}",
+                    "name": f"Block_Damage_{cid:03d}",
+                    "role": "structural_wall" if structural else "infill_wall",
+                    "structural": structural,
+                    "material": "Timber",
+                    "level": 3,
+                    "center": [round(cx, 4), 0.0, round(z, 4)],
+                    "size": [round(w - gap, 4), round(thickness, 4), round(pitch - 0.03, 4)],
+                    "bevel": 0.018,
+                    "strength": 0.82 if structural else 0.55,
+                    "density": 650.0,
+                    "anchored": False,
+                    "fiber": "vertical",
+                }
+            )
+            cid += 1
+            col += 1
+            x += w
+    # Top plate
+    chunks.append(
+        {
+            "id": f"wood_{seed:08x}_{cid:04d}",
+            "name": f"Block_Damage_{cid:03d}",
+            "role": "beam_primary",
+            "structural": True,
+            "material": "Bark",
+            "level": 2,
+            "center": [0.0, 0.0, height - 0.08],
+            "size": [round(width - 0.04, 4), round(thickness + 0.04, 4), 0.12],
+            "bevel": 0.015,
+            "strength": 0.95,
+            "density": 700.0,
+            "anchored": False,
+            "fiber": "horizontal",
+        }
+    )
+    cid += 1
 
     bonds = []
     for i, a in enumerate(chunks):

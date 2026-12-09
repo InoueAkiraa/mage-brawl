@@ -1,8 +1,8 @@
 {
   "ok": true,
   "buildings": 17,
-  "plan_ms": 36.61,
-  "sim_ms": 23.93,
+  "plan_ms": 38.26,
+  "sim_ms": 24.36,
   "note": "Not PhysX \u2014 structural graph stress only. PlayMode DestructionMetrics required for FPS/CPU.",
   "results": [
     {
@@ -16,10 +16,10 @@
     {
       "type": "wood_wall",
       "seed": 7,
-      "chunks": 15,
-      "alive_before": 15,
-      "alive_after": 6,
-      "broken_direct": 9
+      "chunks": 70,
+      "alive_before": 70,
+      "alive_after": 8,
+      "broken_direct": 24
     },
     {
       "type": "pillar",
@@ -48,10 +48,10 @@
     {
       "type": "glass_panel",
       "seed": 3,
-      "chunks": 24,
-      "alive_before": 24,
-      "alive_after": 1,
-      "broken_direct": 22
+      "chunks": 46,
+      "alive_before": 46,
+      "alive_after": 2,
+      "broken_direct": 41
     },
     {
       "type": "medieval_house",
@@ -104,10 +104,10 @@
     {
       "type": "window",
       "seed": 8,
-      "chunks": 24,
-      "alive_before": 24,
+      "chunks": 46,
+      "alive_before": 46,
       "alive_after": 0,
-      "broken_direct": 24
+      "broken_direct": 46
     },
     {
       "type": "foundation",
