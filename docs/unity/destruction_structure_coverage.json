@@ -1,6 +1,6 @@
 {
   "schema": "destruction.structure_coverage.v6",
-  "generated_at_utc": "2026-12-09T01:30:36.693520+00:00",
+  "generated_at_utc": "2026-12-09T01:33:07.135536+00:00",
   "source": "data/arenas/*.json + ArenaFactory + KitLayouts/Plans + Resources/Factory",
   "policy": {
     "bind_temporary": true,

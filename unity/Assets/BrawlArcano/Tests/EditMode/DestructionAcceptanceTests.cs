@@ -153,6 +153,15 @@ public sealed class DestructionAcceptanceTests {
         var catalogStone=DestructibleMaterialCatalog.Get("stone");
         Assert.That(catalogWood.fireMultiplier,Is.GreaterThan(catalogStone.fireMultiplier));
         Assert.That(DestructibleMaterialCatalog.Get("glass").fragility,Is.GreaterThan(.7f));
+        // Exact parity with server destructionChunks.elementIntensityScale tables.
+        Assert.That(catalogWood.ElementScale("fire"),Is.EqualTo(1.55f).Within(0.001f));
+        Assert.That(catalogWood.ElementScale("water"),Is.EqualTo(1.15f).Within(0.001f));
+        Assert.That(DestructibleMaterialCatalog.Get("crystal").ElementScale("thunder"),Is.EqualTo(1.45f).Within(0.001f));
+        Assert.That(DestructibleMaterialCatalog.Get("glass").ElementScale("thunder"),Is.EqualTo(1.45f).Within(0.001f));
+        Assert.That(DestructibleMaterialCatalog.Get("ice").ElementScale("fire"),Is.EqualTo(1.6f).Within(0.001f));
+        Assert.That(DestructibleMaterialCatalog.Get("ice").ElementScale("ice"),Is.EqualTo(0.7f).Within(0.001f));
+        Assert.That(catalogStone.ElementScale("thunder"),Is.EqualTo(1.15f).Within(0.001f));
+        Assert.That(catalogStone.ElementScale("chaos"),Is.EqualTo(1.25f).Within(0.001f));
     }
 
     [Test] public void TestJ_ImpactContractStable(){

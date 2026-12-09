@@ -53,6 +53,22 @@ if (planKeyFor("observatory_gate") !== "arcade") fail("planKeyFor observatory_ga
 if (elementIntensityScale("tree", "fire") < 1.4) fail("fire-on-wood should amplify");
 if (elementIntensityScale("crystal", "thunder") < 1.3) fail("thunder-on-crystal should amplify");
 if (elementIntensityScale("icewall", "ice") > 0.85) fail("ice-on-ice should resist");
+// Exact parity with DestructibleMaterialCatalog defaults (client ElementScale).
+const exact: Array<[string, string, number]> = [
+  ["tree", "fire", 1.55],
+  ["tree", "water", 1.15],
+  ["crystal", "thunder", 1.45],
+  ["glass", "thunder", 1.45],
+  ["icewall", "fire", 1.6],
+  ["icewall", "ice", 0.7],
+  ["wall", "thunder", 1.15],
+  ["wall", "chaos", 1.25],
+  ["basalt", "rock", 1.05],
+];
+for (const [kind, el, want] of exact) {
+  const got = elementIntensityScale(kind, el);
+  if (Math.abs(got - want) > 1e-6) fail(`elementIntensityScale(${kind},${el})=${got} want ${want}`);
+}
 if (!isSoftenElement("water") || isSoftenElement("rock")) fail("soften element classification");
 
 const cells = layoutChunks(column);

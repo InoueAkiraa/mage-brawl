@@ -263,13 +263,13 @@
     },
     {
       "kind": "statue",
-      "chunks": 8,
-      "bonds": 7,
+      "chunks": 30,
+      "bonds": 134,
       "block_counts": {
         "RuinBase": 1,
-        "DamageLower": 3,
-        "DamageMiddle": 3,
-        "DamageTop": 1
+        "DamageLower": 8,
+        "DamageMiddle": 18,
+        "DamageTop": 3
       },
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/statue.json"
     }

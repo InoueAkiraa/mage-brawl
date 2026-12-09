@@ -187,19 +187,45 @@ def kit_tree(*, seed: int = 201, height: float = 4.5, radius: float = 0.34, drum
 
 
 def kit_statue(*, seed: int = 303) -> StagedMasonry:
+    """Pedestal + torso wedges + head — matches kit_layout.kit_statue."""
+    import math
+
     rng = random.Random(seed)
     staged = StagedMasonry()
-    staged.block("RuinBase", (0, 0, 0.12), (1.2, 1.0, 0.22), "StoneDark", 0.05)
-    for i in range(7):
-        z = 0.4 + i * 0.38
-        w = 0.7 - i * 0.04
-        staged.block(
-            stage_for(z, 3.0),
-            (rng.uniform(-0.04, 0.04), 0, z),
-            (w, w * 0.75, 0.34),
-            rng.choice(["Sandstone", "StoneLight"]),
-            0.04,
-        )
+    height = 3.1
+    staged.block("RuinBase", (0, 0, 0.12), (1.25, 1.05, 0.22), "StoneDark", 0.05)
+    for i in range(3):
+        z = 0.35 + i * 0.32
+        stage = "DamageLower" if i < 2 else "DamageMiddle"
+        r = 0.55 - i * 0.04
+        for wi in range(4):
+            ang = (wi + 0.5) * (2.0 * math.pi / 4) + rng.uniform(-0.03, 0.03)
+            staged.block(
+                stage,
+                (r * 0.5 * math.cos(ang), r * 0.5 * math.sin(ang), z),
+                (r * 0.95, r * 0.75, 0.28),
+                rng.choice(["Sandstone", "StoneLight"]),
+                0.04,
+            )
+    for i in range(3):
+        z = 1.35 + i * 0.38
+        stage = stage_for(z, height)
+        if stage == "RuinBase":
+            stage = "DamageMiddle"
+        w = 0.62 - i * 0.05
+        for wi in range(4):
+            ang = (wi + 0.25) * (2.0 * math.pi / 4)
+            staged.block(
+                stage,
+                (w * 0.4 * math.cos(ang), w * 0.35 * math.sin(ang), z),
+                (w * 0.85, w * 0.65, 0.34),
+                rng.choice(["Sandstone", "StoneLight"]),
+                0.035,
+            )
+    for side in (-1, 1):
+        staged.block("DamageMiddle", (side * 0.55, 0.05, 1.85), (0.28, 0.22, 0.55), "StoneLight", 0.035)
+        staged.block("DamageTop", (side * 0.72, 0.0, 2.25), (0.22, 0.18, 0.4), "Sandstone", 0.03)
+    staged.block("DamageTop", (0, 0, 2.85), (0.38, 0.34, 0.36), "StoneLight", 0.03)
     return staged
 
 

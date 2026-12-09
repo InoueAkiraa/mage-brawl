@@ -362,17 +362,45 @@ def kit_tree(kind: str, *, seed: int, height: float, radius: float, drums: int) 
 
 
 def kit_statue(*, seed: int = 303) -> KitLayout:
+    """Pedestal + torso wedges + head — localized limb/torso breaks, not a single stack of boxes."""
     rng = random.Random(seed)
     lay = KitLayout("statue")
-    lay.add("RuinBase", (0, 0, 0.12), (1.2, 1.0, 0.22), strength=1.4, anchored=True)
-    for i in range(7):
-        z = 0.4 + i * 0.38
-        w = 0.7 - i * 0.04
-        lay.add(
-            stage_for(z, 3.0),
-            (rng.uniform(-0.04, 0.04), 0, z),
-            (w, w * 0.75, 0.34),
-        )
+    height = 3.1
+    lay.add("RuinBase", (0, 0, 0.12), (1.25, 1.05, 0.22), strength=1.45, anchored=True)
+    # Pedestal courses (3 rings × 4 wedges).
+    for i in range(3):
+        z = 0.35 + i * 0.32
+        stage = "DamageLower" if i < 2 else "DamageMiddle"
+        r = 0.55 - i * 0.04
+        for wi in range(4):
+            ang = (wi + 0.5) * (2.0 * math.pi / 4) + rng.uniform(-0.03, 0.03)
+            lay.add(
+                stage,
+                (r * 0.5 * math.cos(ang), r * 0.5 * math.sin(ang), z),
+                (r * 0.95, r * 0.75, 0.28),
+                strength=1.15 if i == 0 else 1.0,
+            )
+    # Torso plates
+    for i in range(3):
+        z = 1.35 + i * 0.38
+        stage = stage_for(z, height)
+        if stage == "RuinBase":
+            stage = "DamageMiddle"
+        w = 0.62 - i * 0.05
+        for wi in range(4):
+            ang = (wi + 0.25) * (2.0 * math.pi / 4)
+            lay.add(
+                stage,
+                (w * 0.4 * math.cos(ang), w * 0.35 * math.sin(ang), z),
+                (w * 0.85, w * 0.65, 0.34),
+                strength=0.95 if stage != "DamageTop" else 0.75,
+            )
+    # Arms (secondary fracture targets)
+    for side in (-1, 1):
+        lay.add("DamageMiddle", (side * 0.55, 0.05, 1.85), (0.28, 0.22, 0.55), strength=0.82)
+        lay.add("DamageTop", (side * 0.72, 0.0, 2.25), (0.22, 0.18, 0.4), strength=0.7)
+    # Head
+    lay.add("DamageTop", (0, 0, 2.85), (0.38, 0.34, 0.36), strength=0.68)
     return lay
 
 
