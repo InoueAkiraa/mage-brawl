@@ -90,14 +90,14 @@
       "DamageMiddle",
       "DamageTop"
     ],
-    "blocks": 21,
+    "blocks": 29,
     "block_counts": {
       "RuinBase": 1,
-      "DamageLower": 2,
-      "DamageMiddle": 1,
-      "DamageTop": 1
+      "DamageLower": 12,
+      "DamageMiddle": 8,
+      "DamageTop": 8
     },
-    "triangles": 300,
+    "triangles": 1740,
     "degenerate_triangles": 0,
     "uv": true,
     "normals_finite": true,
@@ -118,14 +118,14 @@
       "DamageMiddle",
       "DamageTop"
     ],
-    "blocks": 21,
+    "blocks": 25,
     "block_counts": {
       "RuinBase": 1,
-      "DamageLower": 1,
-      "DamageMiddle": 1,
-      "DamageTop": 1
+      "DamageLower": 12,
+      "DamageMiddle": 8,
+      "DamageTop": 4
     },
-    "triangles": 240,
+    "triangles": 1500,
     "degenerate_triangles": 0,
     "uv": true,
     "normals_finite": true,
@@ -146,19 +146,18 @@
       "DamageMiddle",
       "DamageTop"
     ],
-    "blocks": 19,
+    "blocks": 75,
     "block_counts": {
       "RuinBase": 1,
-      "DamageLower": 8,
-      "DamageMiddle": 8,
-      "DamageTop": 2
+      "DamageLower": 30,
+      "DamageMiddle": 32,
+      "DamageTop": 12
     },
-    "triangles": 1140,
+    "triangles": 4500,
     "degenerate_triangles": 0,
     "uv": true,
     "normals_finite": true,
     "materials": [
-      "Bronze",
       "Sandstone",
       "StoneDark",
       "StoneLight"
@@ -175,19 +174,18 @@
       "DamageMiddle",
       "DamageTop"
     ],
-    "blocks": 15,
+    "blocks": 42,
     "block_counts": {
-      "RuinBase": 1,
-      "DamageLower": 8,
-      "DamageMiddle": 4,
-      "DamageTop": 2
+      "RuinBase": 5,
+      "DamageLower": 12,
+      "DamageMiddle": 12,
+      "DamageTop": 13
     },
-    "triangles": 900,
+    "triangles": 2520,
     "degenerate_triangles": 0,
     "uv": true,
     "normals_finite": true,
     "materials": [
-      "Bronze",
       "Sandstone",
       "StoneDark",
       "StoneLight"

@@ -10,6 +10,18 @@
       "unsupported_clusters": 4,
       "clusters": [
         {
+          "chunks": 70,
+          "mass": 19.687,
+          "lever_m": 6.179,
+          "com_drop_m": 0.0,
+          "tip_deg": 67.32,
+          "final_com": [
+            0.02,
+            0.443,
+            7.629
+          ]
+        },
+        {
           "chunks": 67,
           "mass": 18.735,
           "lever_m": 3.143,
@@ -34,18 +46,6 @@
           ]
         },
         {
-          "chunks": 70,
-          "mass": 19.687,
-          "lever_m": 6.179,
-          "com_drop_m": 0.0,
-          "tip_deg": 67.32,
-          "final_com": [
-            0.02,
-            0.443,
-            7.629
-          ]
-        },
-        {
           "chunks": 2,
           "mass": 0.581,
           "lever_m": 0.593,
@@ -64,30 +64,6 @@
       "scenario": "E",
       "unsupported_clusters": 5,
       "clusters": [
-        {
-          "chunks": 67,
-          "mass": 18.735,
-          "lever_m": 0.0,
-          "com_drop_m": 1.964,
-          "tip_deg": 0.0,
-          "final_com": [
-            -0.176,
-            -2.012,
-            4.771
-          ]
-        },
-        {
-          "chunks": 3,
-          "mass": 0.977,
-          "lever_m": 0.0,
-          "com_drop_m": 0.0,
-          "tip_deg": 0.0,
-          "final_com": [
-            2.055,
-            0.598,
-            5.624
-          ]
-        },
         {
           "chunks": 70,
           "mass": 19.687,
@@ -110,6 +86,30 @@
             0.01,
             -2.011,
             1.854
+          ]
+        },
+        {
+          "chunks": 67,
+          "mass": 18.735,
+          "lever_m": 0.0,
+          "com_drop_m": 1.964,
+          "tip_deg": 0.0,
+          "final_com": [
+            -0.176,
+            -2.012,
+            4.771
+          ]
+        },
+        {
+          "chunks": 3,
+          "mass": 0.977,
+          "lever_m": 0.0,
+          "com_drop_m": 0.0,
+          "tip_deg": 0.0,
+          "final_com": [
+            2.055,
+            0.598,
+            5.624
           ]
         },
         {
