@@ -543,9 +543,10 @@ public sealed class DestructionAcceptanceTests {
     }
 
     [Test] public void DirectionalCutAppliesElementIntensityScale(){
-        // Server scales wind cut by elementIntensityScale; ice resists ice, wood amplifies fire.
-        Transform[] BuildRow(GameObject root,DestructibleBuilding building,string matId){
-            building.MaterialProfile=DestructibleMaterialCatalog.Get(matId);
+        // Same ice profile; only elementIntensityScale differs (ice 0.7 vs fire 1.6).
+        // Intensity 0.09: ice×ice scaled 0.063 misses slab+fallback; ice×fire 0.144 cuts.
+        void BuildRow(GameObject root,DestructibleBuilding building){
+            building.MaterialProfile=DestructibleMaterialCatalog.Get("ice");
             var chunks=new Transform[5];
             for(int i=0;i<5;i++){
                 var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -555,26 +556,20 @@ public sealed class DestructionAcceptanceTests {
                 chunks[i]=g.transform;
             }
             building.BindChunks(chunks);
-            return chunks;
         }
-        var iceRoot=new GameObject("cut_ice");
-        var iceB=iceRoot.AddComponent<DestructibleBuilding>();
-        BuildRow(iceRoot,iceB,"ice");
-        int iceBefore=iceB.AliveChunkCount;
-        // Borderline intensity: ice×ice scale 0.7 should keep more alive than wood×fire 1.55.
-        iceB.ApplyDirectionalCut(new Vector3(-.5f,1f,0),Vector3.right,2.2f,.35f,2.2f,"ice");
-        int iceAlive=iceB.AliveChunkCount;
-        Object.DestroyImmediate(iceRoot);
+        var resistRoot=new GameObject("cut_ice_resist");
+        var resist=resistRoot.AddComponent<DestructibleBuilding>();
+        BuildRow(resistRoot,resist);
+        Assert.That(resist.ApplyDirectionalCut(new Vector3(-.5f,1f,0),Vector3.right,2.2f,.35f,.09f,"ice"),Is.False,
+            "ice×ice scale 0.7 must fail borderline cut");
+        Object.DestroyImmediate(resistRoot);
 
-        var woodRoot=new GameObject("cut_wood");
-        var woodB=woodRoot.AddComponent<DestructibleBuilding>();
-        BuildRow(woodRoot,woodB,"wood");
-        woodB.ApplyDirectionalCut(new Vector3(-.5f,1f,0),Vector3.right,2.2f,.35f,2.2f,"fire");
-        int woodAlive=woodB.AliveChunkCount;
-        Object.DestroyImmediate(woodRoot);
-
-        Assert.That(iceAlive,Is.GreaterThan(woodAlive),
-            $"element scale must change cut yield (iceAlive={iceAlive} woodAlive={woodAlive} before={iceBefore})");
+        var weakRoot=new GameObject("cut_ice_fire");
+        var weak=weakRoot.AddComponent<DestructibleBuilding>();
+        BuildRow(weakRoot,weak);
+        Assert.That(weak.ApplyDirectionalCut(new Vector3(-.5f,1f,0),Vector3.right,2.2f,.35f,.09f,"fire"),Is.True,
+            "ice×fire scale 1.6 must clear the same borderline cut");
+        Object.DestroyImmediate(weakRoot);
     }
 
     [Test] public void DirectionalCutWithOpenFractureBackendStillDetaches(){
