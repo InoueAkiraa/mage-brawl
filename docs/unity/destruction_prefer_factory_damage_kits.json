@@ -214,5 +214,137 @@
     "roundtrip": "pass",
     "authored_blocks": true,
     "kind": "house"
+  },
+  {
+    "output": "damage_gate.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 74,
+    "block_counts": {
+      "RuinBase": 12,
+      "DamageLower": 18,
+      "DamageMiddle": 20,
+      "DamageTop": 24
+    },
+    "triangles": 4440,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "gate"
+  },
+  {
+    "output": "damage_stairs.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 42,
+    "block_counts": {
+      "RuinBase": 8,
+      "DamageLower": 9,
+      "DamageMiddle": 16,
+      "DamageTop": 9
+    },
+    "triangles": 2520,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "stairs"
+  },
+  {
+    "output": "damage_window.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 46,
+    "block_counts": {
+      "RuinBase": 7,
+      "DamageLower": 12,
+      "DamageMiddle": 20,
+      "DamageTop": 7
+    },
+    "triangles": 2760,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "window"
+  },
+  {
+    "output": "damage_door.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 14,
+    "block_counts": {
+      "RuinBase": 4,
+      "DamageLower": 2,
+      "DamageMiddle": 4,
+      "DamageTop": 4
+    },
+    "triangles": 840,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "door"
+  },
+  {
+    "output": "damage_foundation.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 128,
+    "block_counts": {
+      "RuinBase": 128,
+      "DamageLower": 0,
+      "DamageMiddle": 0,
+      "DamageTop": 0
+    },
+    "triangles": 7680,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "foundation"
   }
 ]

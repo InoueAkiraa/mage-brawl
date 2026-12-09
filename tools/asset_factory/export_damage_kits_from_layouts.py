@@ -22,7 +22,21 @@ sys.path.insert(0, str(ROOT / "tools/art_pipeline"))
 from staged_blocks import StagedMasonry, export_staged  # noqa: E402
 
 # PreferFactoryOverDamageKit kinds that share Factory uplift KitLayouts.
-KINDS = ("column", "basalt", "icepillar", "tower", "ruin", "bridge", "curtain", "house")
+KINDS = (
+    "column",
+    "basalt",
+    "icepillar",
+    "tower",
+    "ruin",
+    "bridge",
+    "curtain",
+    "house",
+    "gate",
+    "stairs",
+    "window",
+    "door",
+    "foundation",
+)
 
 MAT_ALIAS = {
     "CitadelAshlar": "Sandstone",

@@ -1,0 +1,8901 @@
+{
+  "schema": "destruction.kit_layout.v1",
+  "kind": "foundation",
+  "generator": "foundation_02_factory",
+  "seed": 2,
+  "chunks": [
+    {
+      "id": "Block_RuinBase_000",
+      "name": "Block_RuinBase_000",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.7454396572811075,
+        -1.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_001",
+      "name": "Block_RuinBase_001",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.7455217251294064,
+        -1.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_002",
+      "name": "Block_RuinBase_002",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.754434486322732,
+        -1.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_003",
+      "name": "Block_RuinBase_003",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.7541512800484107,
+        -1.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_004",
+      "name": "Block_RuinBase_004",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.7466450112187055,
+        -0.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_005",
+      "name": "Block_RuinBase_005",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.7476403001093148,
+        -0.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_006",
+      "name": "Block_RuinBase_006",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.7483026959855978,
+        -0.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_007",
+      "name": "Block_RuinBase_007",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.7519186354241085,
+        -0.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_008",
+      "name": "Block_RuinBase_008",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.7489405583432154,
+        0.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_009",
+      "name": "Block_RuinBase_009",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.7489319826635916,
+        0.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_010",
+      "name": "Block_RuinBase_010",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.74918795982888,
+        0.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_011",
+      "name": "Block_RuinBase_011",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.7534161712974519,
+        0.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_012",
+      "name": "Block_RuinBase_012",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.7506933035970873,
+        1.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_013",
+      "name": "Block_RuinBase_013",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.7510646817979463,
+        1.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_014",
+      "name": "Block_RuinBase_014",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.7477698791876253,
+        1.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_015",
+      "name": "Block_RuinBase_015",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.7450518043705026,
+        1.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_016",
+      "name": "Block_RuinBase_016",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.2455060452690676,
+        -1.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_017",
+      "name": "Block_RuinBase_017",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.2495582295257068,
+        -1.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_018",
+      "name": "Block_RuinBase_018",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.2505514581127415,
+        -1.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_019",
+      "name": "Block_RuinBase_019",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.2523175925835066,
+        -1.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_020",
+      "name": "Block_RuinBase_020",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.2546407567060713,
+        -0.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_021",
+      "name": "Block_RuinBase_021",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.2547255514290918,
+        -0.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_022",
+      "name": "Block_RuinBase_022",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.250351061379027,
+        -0.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_023",
+      "name": "Block_RuinBase_023",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.2518153487214632,
+        -0.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_024",
+      "name": "Block_RuinBase_024",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.251199850780993,
+        0.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_025",
+      "name": "Block_RuinBase_025",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.246082105421717,
+        0.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_026",
+      "name": "Block_RuinBase_026",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.2497424723085397,
+        0.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_027",
+      "name": "Block_RuinBase_027",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.249394896389735,
+        0.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_028",
+      "name": "Block_RuinBase_028",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.2526387659288494,
+        1.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_029",
+      "name": "Block_RuinBase_029",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.254761419208592,
+        1.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_030",
+      "name": "Block_RuinBase_030",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.2517485707123883,
+        1.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_031",
+      "name": "Block_RuinBase_031",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -1.2536330260701354,
+        1.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_032",
+      "name": "Block_RuinBase_032",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.749897761541628,
+        -1.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_033",
+      "name": "Block_RuinBase_033",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.7450131643180745,
+        -1.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_034",
+      "name": "Block_RuinBase_034",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.7482552030265412,
+        -1.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_035",
+      "name": "Block_RuinBase_035",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.7531815650317686,
+        -1.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_036",
+      "name": "Block_RuinBase_036",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.7460642846341701,
+        -0.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_037",
+      "name": "Block_RuinBase_037",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.7470324007857836,
+        -0.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_038",
+      "name": "Block_RuinBase_038",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.7476559830810602,
+        -0.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_039",
+      "name": "Block_RuinBase_039",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.7459340635010244,
+        -0.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_040",
+      "name": "Block_RuinBase_040",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.7473711451616692,
+        0.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_041",
+      "name": "Block_RuinBase_041",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.7471025236253823,
+        0.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_042",
+      "name": "Block_RuinBase_042",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.7514621302215839,
+        0.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_043",
+      "name": "Block_RuinBase_043",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.7451902342692788,
+        0.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_044",
+      "name": "Block_RuinBase_044",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.7453809906210177,
+        1.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_045",
+      "name": "Block_RuinBase_045",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.7533881534669599,
+        1.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_046",
+      "name": "Block_RuinBase_046",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.7474599592834813,
+        1.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_047",
+      "name": "Block_RuinBase_047",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.7478484910176255,
+        1.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_048",
+      "name": "Block_RuinBase_048",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.2503859330225802,
+        -1.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_049",
+      "name": "Block_RuinBase_049",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.24969644283876555,
+        -1.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_050",
+      "name": "Block_RuinBase_050",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.2500998607814981,
+        -1.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_051",
+      "name": "Block_RuinBase_051",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.2457516792790543,
+        -1.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_052",
+      "name": "Block_RuinBase_052",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.24999158937369345,
+        -0.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_053",
+      "name": "Block_RuinBase_053",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.24668475510208188,
+        -0.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_054",
+      "name": "Block_RuinBase_054",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.25146075795131284,
+        -0.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_055",
+      "name": "Block_RuinBase_055",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.24617149081418746,
+        -0.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_056",
+      "name": "Block_RuinBase_056",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.24600299411243373,
+        0.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_057",
+      "name": "Block_RuinBase_057",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.25038987835118365,
+        0.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_058",
+      "name": "Block_RuinBase_058",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.24932294929579757,
+        0.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_059",
+      "name": "Block_RuinBase_059",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.2457966956080807,
+        0.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_060",
+      "name": "Block_RuinBase_060",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.24776227046127983,
+        1.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_061",
+      "name": "Block_RuinBase_061",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.25013391445138417,
+        1.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_062",
+      "name": "Block_RuinBase_062",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.2527818898900899,
+        1.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_063",
+      "name": "Block_RuinBase_063",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        -0.251753327562311,
+        1.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_064",
+      "name": "Block_RuinBase_064",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.25199571638070245,
+        -1.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_065",
+      "name": "Block_RuinBase_065",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.24666069685494127,
+        -1.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_066",
+      "name": "Block_RuinBase_066",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.25407940496626097,
+        -1.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_067",
+      "name": "Block_RuinBase_067",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.24768137512899815,
+        -1.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_068",
+      "name": "Block_RuinBase_068",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.2541137783586805,
+        -0.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_069",
+      "name": "Block_RuinBase_069",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.2480956312494946,
+        -0.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_070",
+      "name": "Block_RuinBase_070",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.2545736171155616,
+        -0.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_071",
+      "name": "Block_RuinBase_071",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.25206205806367604,
+        -0.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_072",
+      "name": "Block_RuinBase_072",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.25004248816983315,
+        0.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_073",
+      "name": "Block_RuinBase_073",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.2501774775614855,
+        0.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_074",
+      "name": "Block_RuinBase_074",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.2515141439896679,
+        0.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_075",
+      "name": "Block_RuinBase_075",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.25087944711794485,
+        0.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_076",
+      "name": "Block_RuinBase_076",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.24811844324551,
+        1.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_077",
+      "name": "Block_RuinBase_077",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.24707818474537926,
+        1.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_078",
+      "name": "Block_RuinBase_078",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.25011891658355284,
+        1.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_079",
+      "name": "Block_RuinBase_079",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.25434154359133776,
+        1.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_080",
+      "name": "Block_RuinBase_080",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.7512326508672588,
+        -1.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_081",
+      "name": "Block_RuinBase_081",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.7457537536907405,
+        -1.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_082",
+      "name": "Block_RuinBase_082",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.7532039999471202,
+        -1.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_083",
+      "name": "Block_RuinBase_083",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.752259492874773,
+        -1.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_084",
+      "name": "Block_RuinBase_084",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.7540765362095132,
+        -0.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_085",
+      "name": "Block_RuinBase_085",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.7469140273330411,
+        -0.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_086",
+      "name": "Block_RuinBase_086",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.7524478272427736,
+        -0.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_087",
+      "name": "Block_RuinBase_087",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.7455875889639866,
+        -0.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_088",
+      "name": "Block_RuinBase_088",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.7515290992743455,
+        0.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_089",
+      "name": "Block_RuinBase_089",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.7477309973233714,
+        0.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_090",
+      "name": "Block_RuinBase_090",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.7472661652924476,
+        0.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_091",
+      "name": "Block_RuinBase_091",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.7537549117144824,
+        0.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_092",
+      "name": "Block_RuinBase_092",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.7460626598264553,
+        1.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_093",
+      "name": "Block_RuinBase_093",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.7502236266535893,
+        1.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_094",
+      "name": "Block_RuinBase_094",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.7535394300718488,
+        1.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_095",
+      "name": "Block_RuinBase_095",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.7474483197796902,
+        1.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_096",
+      "name": "Block_RuinBase_096",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.2471047893869565,
+        -1.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_097",
+      "name": "Block_RuinBase_097",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.2538058175936628,
+        -1.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_098",
+      "name": "Block_RuinBase_098",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.249229176483897,
+        -1.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_099",
+      "name": "Block_RuinBase_099",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.2521696109890497,
+        -1.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_100",
+      "name": "Block_RuinBase_100",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.2453187307012674,
+        -0.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_101",
+      "name": "Block_RuinBase_101",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.2486235691130325,
+        -0.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_102",
+      "name": "Block_RuinBase_102",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.2467188099212574,
+        -0.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_103",
+      "name": "Block_RuinBase_103",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.2517276544141354,
+        -0.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_104",
+      "name": "Block_RuinBase_104",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.2458290317740457,
+        0.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_105",
+      "name": "Block_RuinBase_105",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.2545456216534574,
+        0.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_106",
+      "name": "Block_RuinBase_106",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.245253447148269,
+        0.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_107",
+      "name": "Block_RuinBase_107",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.252294235074418,
+        0.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_108",
+      "name": "Block_RuinBase_108",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.2452114486972314,
+        1.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_109",
+      "name": "Block_RuinBase_109",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.2475569005405744,
+        1.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_110",
+      "name": "Block_RuinBase_110",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.2531335438740228,
+        1.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_111",
+      "name": "Block_RuinBase_111",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.2465711828868677,
+        1.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_112",
+      "name": "Block_RuinBase_112",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.7468373880925097,
+        -1.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_113",
+      "name": "Block_RuinBase_113",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.751914954260136,
+        -1.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_114",
+      "name": "Block_RuinBase_114",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.7488556588135256,
+        -1.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_115",
+      "name": "Block_RuinBase_115",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.745431609957975,
+        -1.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_116",
+      "name": "Block_RuinBase_116",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.754900015462028,
+        -0.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_117",
+      "name": "Block_RuinBase_117",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.7465142010875656,
+        -0.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_118",
+      "name": "Block_RuinBase_118",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.7453626899424342,
+        -0.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_119",
+      "name": "Block_RuinBase_119",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.748442010055368,
+        -0.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_120",
+      "name": "Block_RuinBase_120",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.7511523948332486,
+        0.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_121",
+      "name": "Block_RuinBase_121",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.752424596231258,
+        0.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_122",
+      "name": "Block_RuinBase_122",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.7461311490301807,
+        0.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_123",
+      "name": "Block_RuinBase_123",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.7483721377319665,
+        0.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_124",
+      "name": "Block_RuinBase_124",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.745308108576267,
+        1.25,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_125",
+      "name": "Block_RuinBase_125",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.749486532624923,
+        1.25,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_126",
+      "name": "Block_RuinBase_126",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.7526596993658807,
+        1.75,
+        0.1375
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    },
+    {
+      "id": "Block_RuinBase_127",
+      "name": "Block_RuinBase_127",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        1.752399466637207,
+        1.75,
+        0.41250000000000003
+      ],
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ]
+    }
+  ],
+  "bonds": [
+    {
+      "a": "Block_RuinBase_000",
+      "b": "Block_RuinBase_001",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.354
+    },
+    {
+      "a": "Block_RuinBase_000",
+      "b": "Block_RuinBase_002",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2218
+    },
+    {
+      "a": "Block_RuinBase_000",
+      "b": "Block_RuinBase_003",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0607
+    },
+    {
+      "a": "Block_RuinBase_000",
+      "b": "Block_RuinBase_016",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_000",
+      "b": "Block_RuinBase_017",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_000",
+      "b": "Block_RuinBase_018",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0379
+    },
+    {
+      "a": "Block_RuinBase_000",
+      "b": "Block_RuinBase_019",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0105
+    },
+    {
+      "a": "Block_RuinBase_001",
+      "b": "Block_RuinBase_002",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0607
+    },
+    {
+      "a": "Block_RuinBase_001",
+      "b": "Block_RuinBase_003",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2219
+    },
+    {
+      "a": "Block_RuinBase_001",
+      "b": "Block_RuinBase_016",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_001",
+      "b": "Block_RuinBase_017",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_001",
+      "b": "Block_RuinBase_018",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0104
+    },
+    {
+      "a": "Block_RuinBase_001",
+      "b": "Block_RuinBase_019",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0385
+    },
+    {
+      "a": "Block_RuinBase_002",
+      "b": "Block_RuinBase_003",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3539
+    },
+    {
+      "a": "Block_RuinBase_002",
+      "b": "Block_RuinBase_004",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2223
+    },
+    {
+      "a": "Block_RuinBase_002",
+      "b": "Block_RuinBase_005",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0609
+    },
+    {
+      "a": "Block_RuinBase_002",
+      "b": "Block_RuinBase_016",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_002",
+      "b": "Block_RuinBase_017",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_002",
+      "b": "Block_RuinBase_018",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_002",
+      "b": "Block_RuinBase_019",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_002",
+      "b": "Block_RuinBase_020",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_002",
+      "b": "Block_RuinBase_021",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0099
+    },
+    {
+      "a": "Block_RuinBase_003",
+      "b": "Block_RuinBase_004",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0608
+    },
+    {
+      "a": "Block_RuinBase_003",
+      "b": "Block_RuinBase_005",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2227
+    },
+    {
+      "a": "Block_RuinBase_003",
+      "b": "Block_RuinBase_016",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_003",
+      "b": "Block_RuinBase_017",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_003",
+      "b": "Block_RuinBase_018",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_003",
+      "b": "Block_RuinBase_019",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_003",
+      "b": "Block_RuinBase_020",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0099
+    },
+    {
+      "a": "Block_RuinBase_003",
+      "b": "Block_RuinBase_021",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0362
+    },
+    {
+      "a": "Block_RuinBase_004",
+      "b": "Block_RuinBase_005",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3534
+    },
+    {
+      "a": "Block_RuinBase_004",
+      "b": "Block_RuinBase_006",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2246
+    },
+    {
+      "a": "Block_RuinBase_004",
+      "b": "Block_RuinBase_007",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.061
+    },
+    {
+      "a": "Block_RuinBase_004",
+      "b": "Block_RuinBase_018",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0374
+    },
+    {
+      "a": "Block_RuinBase_004",
+      "b": "Block_RuinBase_019",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0104
+    },
+    {
+      "a": "Block_RuinBase_004",
+      "b": "Block_RuinBase_020",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_004",
+      "b": "Block_RuinBase_021",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_004",
+      "b": "Block_RuinBase_022",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0374
+    },
+    {
+      "a": "Block_RuinBase_004",
+      "b": "Block_RuinBase_023",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0104
+    },
+    {
+      "a": "Block_RuinBase_005",
+      "b": "Block_RuinBase_006",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0615
+    },
+    {
+      "a": "Block_RuinBase_005",
+      "b": "Block_RuinBase_007",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2236
+    },
+    {
+      "a": "Block_RuinBase_005",
+      "b": "Block_RuinBase_018",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0101
+    },
+    {
+      "a": "Block_RuinBase_005",
+      "b": "Block_RuinBase_019",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0377
+    },
+    {
+      "a": "Block_RuinBase_005",
+      "b": "Block_RuinBase_020",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_005",
+      "b": "Block_RuinBase_021",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_005",
+      "b": "Block_RuinBase_022",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0101
+    },
+    {
+      "a": "Block_RuinBase_005",
+      "b": "Block_RuinBase_023",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0375
+    },
+    {
+      "a": "Block_RuinBase_006",
+      "b": "Block_RuinBase_007",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3519
+    },
+    {
+      "a": "Block_RuinBase_006",
+      "b": "Block_RuinBase_008",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.225
+    },
+    {
+      "a": "Block_RuinBase_006",
+      "b": "Block_RuinBase_009",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0615
+    },
+    {
+      "a": "Block_RuinBase_006",
+      "b": "Block_RuinBase_020",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0384
+    },
+    {
+      "a": "Block_RuinBase_006",
+      "b": "Block_RuinBase_021",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0105
+    },
+    {
+      "a": "Block_RuinBase_006",
+      "b": "Block_RuinBase_022",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_006",
+      "b": "Block_RuinBase_023",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_006",
+      "b": "Block_RuinBase_024",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0371
+    },
+    {
+      "a": "Block_RuinBase_006",
+      "b": "Block_RuinBase_025",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_007",
+      "b": "Block_RuinBase_008",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0613
+    },
+    {
+      "a": "Block_RuinBase_007",
+      "b": "Block_RuinBase_009",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2241
+    },
+    {
+      "a": "Block_RuinBase_007",
+      "b": "Block_RuinBase_020",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0101
+    },
+    {
+      "a": "Block_RuinBase_007",
+      "b": "Block_RuinBase_021",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.037
+    },
+    {
+      "a": "Block_RuinBase_007",
+      "b": "Block_RuinBase_022",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_007",
+      "b": "Block_RuinBase_023",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_007",
+      "b": "Block_RuinBase_024",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_007",
+      "b": "Block_RuinBase_025",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_008",
+      "b": "Block_RuinBase_009",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.354
+    },
+    {
+      "a": "Block_RuinBase_008",
+      "b": "Block_RuinBase_010",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2251
+    },
+    {
+      "a": "Block_RuinBase_008",
+      "b": "Block_RuinBase_011",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0611
+    },
+    {
+      "a": "Block_RuinBase_008",
+      "b": "Block_RuinBase_022",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0365
+    },
+    {
+      "a": "Block_RuinBase_008",
+      "b": "Block_RuinBase_023",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0101
+    },
+    {
+      "a": "Block_RuinBase_008",
+      "b": "Block_RuinBase_024",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_008",
+      "b": "Block_RuinBase_025",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_008",
+      "b": "Block_RuinBase_026",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0363
+    },
+    {
+      "a": "Block_RuinBase_008",
+      "b": "Block_RuinBase_027",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0099
+    },
+    {
+      "a": "Block_RuinBase_009",
+      "b": "Block_RuinBase_010",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_009",
+      "b": "Block_RuinBase_011",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2235
+    },
+    {
+      "a": "Block_RuinBase_009",
+      "b": "Block_RuinBase_022",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.01
+    },
+    {
+      "a": "Block_RuinBase_009",
+      "b": "Block_RuinBase_023",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.037
+    },
+    {
+      "a": "Block_RuinBase_009",
+      "b": "Block_RuinBase_024",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_009",
+      "b": "Block_RuinBase_025",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_009",
+      "b": "Block_RuinBase_026",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0099
+    },
+    {
+      "a": "Block_RuinBase_009",
+      "b": "Block_RuinBase_027",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0361
+    },
+    {
+      "a": "Block_RuinBase_010",
+      "b": "Block_RuinBase_011",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3515
+    },
+    {
+      "a": "Block_RuinBase_010",
+      "b": "Block_RuinBase_012",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2246
+    },
+    {
+      "a": "Block_RuinBase_010",
+      "b": "Block_RuinBase_013",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0614
+    },
+    {
+      "a": "Block_RuinBase_010",
+      "b": "Block_RuinBase_024",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0367
+    },
+    {
+      "a": "Block_RuinBase_010",
+      "b": "Block_RuinBase_025",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_010",
+      "b": "Block_RuinBase_026",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_010",
+      "b": "Block_RuinBase_027",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_010",
+      "b": "Block_RuinBase_028",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0373
+    },
+    {
+      "a": "Block_RuinBase_010",
+      "b": "Block_RuinBase_029",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0104
+    },
+    {
+      "a": "Block_RuinBase_011",
+      "b": "Block_RuinBase_012",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0613
+    },
+    {
+      "a": "Block_RuinBase_011",
+      "b": "Block_RuinBase_013",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2243
+    },
+    {
+      "a": "Block_RuinBase_011",
+      "b": "Block_RuinBase_024",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_011",
+      "b": "Block_RuinBase_025",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_011",
+      "b": "Block_RuinBase_026",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_011",
+      "b": "Block_RuinBase_027",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_011",
+      "b": "Block_RuinBase_028",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_011",
+      "b": "Block_RuinBase_029",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0365
+    },
+    {
+      "a": "Block_RuinBase_012",
+      "b": "Block_RuinBase_013",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3538
+    },
+    {
+      "a": "Block_RuinBase_012",
+      "b": "Block_RuinBase_014",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2241
+    },
+    {
+      "a": "Block_RuinBase_012",
+      "b": "Block_RuinBase_015",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.061
+    },
+    {
+      "a": "Block_RuinBase_012",
+      "b": "Block_RuinBase_026",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_012",
+      "b": "Block_RuinBase_027",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_012",
+      "b": "Block_RuinBase_028",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_012",
+      "b": "Block_RuinBase_029",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_012",
+      "b": "Block_RuinBase_030",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0364
+    },
+    {
+      "a": "Block_RuinBase_012",
+      "b": "Block_RuinBase_031",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0101
+    },
+    {
+      "a": "Block_RuinBase_013",
+      "b": "Block_RuinBase_014",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0612
+    },
+    {
+      "a": "Block_RuinBase_013",
+      "b": "Block_RuinBase_015",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2229
+    },
+    {
+      "a": "Block_RuinBase_013",
+      "b": "Block_RuinBase_026",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_013",
+      "b": "Block_RuinBase_027",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_013",
+      "b": "Block_RuinBase_028",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_013",
+      "b": "Block_RuinBase_029",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_013",
+      "b": "Block_RuinBase_030",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0099
+    },
+    {
+      "a": "Block_RuinBase_013",
+      "b": "Block_RuinBase_031",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0369
+    },
+    {
+      "a": "Block_RuinBase_014",
+      "b": "Block_RuinBase_015",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3524
+    },
+    {
+      "a": "Block_RuinBase_014",
+      "b": "Block_RuinBase_028",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0378
+    },
+    {
+      "a": "Block_RuinBase_014",
+      "b": "Block_RuinBase_029",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0106
+    },
+    {
+      "a": "Block_RuinBase_014",
+      "b": "Block_RuinBase_030",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_014",
+      "b": "Block_RuinBase_031",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_015",
+      "b": "Block_RuinBase_028",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0106
+    },
+    {
+      "a": "Block_RuinBase_015",
+      "b": "Block_RuinBase_029",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0396
+    },
+    {
+      "a": "Block_RuinBase_015",
+      "b": "Block_RuinBase_030",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_015",
+      "b": "Block_RuinBase_031",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_016",
+      "b": "Block_RuinBase_017",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3516
+    },
+    {
+      "a": "Block_RuinBase_016",
+      "b": "Block_RuinBase_018",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2233
+    },
+    {
+      "a": "Block_RuinBase_016",
+      "b": "Block_RuinBase_019",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0609
+    },
+    {
+      "a": "Block_RuinBase_016",
+      "b": "Block_RuinBase_032",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_016",
+      "b": "Block_RuinBase_033",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_016",
+      "b": "Block_RuinBase_034",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.037
+    },
+    {
+      "a": "Block_RuinBase_016",
+      "b": "Block_RuinBase_035",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0106
+    },
+    {
+      "a": "Block_RuinBase_017",
+      "b": "Block_RuinBase_018",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0615
+    },
+    {
+      "a": "Block_RuinBase_017",
+      "b": "Block_RuinBase_019",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2242
+    },
+    {
+      "a": "Block_RuinBase_017",
+      "b": "Block_RuinBase_032",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_017",
+      "b": "Block_RuinBase_033",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_017",
+      "b": "Block_RuinBase_034",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_017",
+      "b": "Block_RuinBase_035",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0373
+    },
+    {
+      "a": "Block_RuinBase_018",
+      "b": "Block_RuinBase_019",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.353
+    },
+    {
+      "a": "Block_RuinBase_018",
+      "b": "Block_RuinBase_020",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2237
+    },
+    {
+      "a": "Block_RuinBase_018",
+      "b": "Block_RuinBase_021",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0612
+    },
+    {
+      "a": "Block_RuinBase_018",
+      "b": "Block_RuinBase_032",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_018",
+      "b": "Block_RuinBase_033",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_018",
+      "b": "Block_RuinBase_034",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_018",
+      "b": "Block_RuinBase_035",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_018",
+      "b": "Block_RuinBase_036",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_018",
+      "b": "Block_RuinBase_037",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_019",
+      "b": "Block_RuinBase_020",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0613
+    },
+    {
+      "a": "Block_RuinBase_019",
+      "b": "Block_RuinBase_021",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2243
+    },
+    {
+      "a": "Block_RuinBase_019",
+      "b": "Block_RuinBase_032",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_019",
+      "b": "Block_RuinBase_033",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_019",
+      "b": "Block_RuinBase_034",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_019",
+      "b": "Block_RuinBase_035",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_019",
+      "b": "Block_RuinBase_036",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_019",
+      "b": "Block_RuinBase_037",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_020",
+      "b": "Block_RuinBase_021",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.354
+    },
+    {
+      "a": "Block_RuinBase_020",
+      "b": "Block_RuinBase_022",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2236
+    },
+    {
+      "a": "Block_RuinBase_020",
+      "b": "Block_RuinBase_023",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0613
+    },
+    {
+      "a": "Block_RuinBase_020",
+      "b": "Block_RuinBase_034",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_020",
+      "b": "Block_RuinBase_035",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_020",
+      "b": "Block_RuinBase_036",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_020",
+      "b": "Block_RuinBase_037",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_020",
+      "b": "Block_RuinBase_038",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_020",
+      "b": "Block_RuinBase_039",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_021",
+      "b": "Block_RuinBase_022",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0611
+    },
+    {
+      "a": "Block_RuinBase_021",
+      "b": "Block_RuinBase_023",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2241
+    },
+    {
+      "a": "Block_RuinBase_021",
+      "b": "Block_RuinBase_034",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_021",
+      "b": "Block_RuinBase_035",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_021",
+      "b": "Block_RuinBase_036",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_021",
+      "b": "Block_RuinBase_037",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_021",
+      "b": "Block_RuinBase_038",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_021",
+      "b": "Block_RuinBase_039",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_022",
+      "b": "Block_RuinBase_023",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3532
+    },
+    {
+      "a": "Block_RuinBase_022",
+      "b": "Block_RuinBase_024",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2249
+    },
+    {
+      "a": "Block_RuinBase_022",
+      "b": "Block_RuinBase_025",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0611
+    },
+    {
+      "a": "Block_RuinBase_022",
+      "b": "Block_RuinBase_036",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_022",
+      "b": "Block_RuinBase_037",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_022",
+      "b": "Block_RuinBase_038",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_022",
+      "b": "Block_RuinBase_039",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_022",
+      "b": "Block_RuinBase_040",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_022",
+      "b": "Block_RuinBase_041",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_023",
+      "b": "Block_RuinBase_024",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0615
+    },
+    {
+      "a": "Block_RuinBase_023",
+      "b": "Block_RuinBase_025",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.223
+    },
+    {
+      "a": "Block_RuinBase_023",
+      "b": "Block_RuinBase_036",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_023",
+      "b": "Block_RuinBase_037",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_023",
+      "b": "Block_RuinBase_038",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_023",
+      "b": "Block_RuinBase_039",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_023",
+      "b": "Block_RuinBase_040",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_023",
+      "b": "Block_RuinBase_041",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_024",
+      "b": "Block_RuinBase_025",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.351
+    },
+    {
+      "a": "Block_RuinBase_024",
+      "b": "Block_RuinBase_026",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2247
+    },
+    {
+      "a": "Block_RuinBase_024",
+      "b": "Block_RuinBase_027",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0614
+    },
+    {
+      "a": "Block_RuinBase_024",
+      "b": "Block_RuinBase_038",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_024",
+      "b": "Block_RuinBase_039",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_024",
+      "b": "Block_RuinBase_040",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_024",
+      "b": "Block_RuinBase_041",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_024",
+      "b": "Block_RuinBase_042",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0361
+    },
+    {
+      "a": "Block_RuinBase_024",
+      "b": "Block_RuinBase_043",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_025",
+      "b": "Block_RuinBase_026",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0612
+    },
+    {
+      "a": "Block_RuinBase_025",
+      "b": "Block_RuinBase_027",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.224
+    },
+    {
+      "a": "Block_RuinBase_025",
+      "b": "Block_RuinBase_038",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.01
+    },
+    {
+      "a": "Block_RuinBase_025",
+      "b": "Block_RuinBase_039",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_025",
+      "b": "Block_RuinBase_040",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_025",
+      "b": "Block_RuinBase_041",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_025",
+      "b": "Block_RuinBase_042",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0104
+    },
+    {
+      "a": "Block_RuinBase_025",
+      "b": "Block_RuinBase_043",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_026",
+      "b": "Block_RuinBase_027",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3538
+    },
+    {
+      "a": "Block_RuinBase_026",
+      "b": "Block_RuinBase_028",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2241
+    },
+    {
+      "a": "Block_RuinBase_026",
+      "b": "Block_RuinBase_029",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0611
+    },
+    {
+      "a": "Block_RuinBase_026",
+      "b": "Block_RuinBase_040",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_026",
+      "b": "Block_RuinBase_041",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_026",
+      "b": "Block_RuinBase_042",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_026",
+      "b": "Block_RuinBase_043",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_026",
+      "b": "Block_RuinBase_044",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_026",
+      "b": "Block_RuinBase_045",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0102
+    },
+    {
+      "a": "Block_RuinBase_027",
+      "b": "Block_RuinBase_028",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0612
+    },
+    {
+      "a": "Block_RuinBase_027",
+      "b": "Block_RuinBase_029",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2232
+    },
+    {
+      "a": "Block_RuinBase_027",
+      "b": "Block_RuinBase_040",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_027",
+      "b": "Block_RuinBase_041",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_027",
+      "b": "Block_RuinBase_042",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_027",
+      "b": "Block_RuinBase_043",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_027",
+      "b": "Block_RuinBase_044",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_027",
+      "b": "Block_RuinBase_045",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0375
+    },
+    {
+      "a": "Block_RuinBase_028",
+      "b": "Block_RuinBase_029",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3528
+    },
+    {
+      "a": "Block_RuinBase_028",
+      "b": "Block_RuinBase_030",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2249
+    },
+    {
+      "a": "Block_RuinBase_028",
+      "b": "Block_RuinBase_031",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0615
+    },
+    {
+      "a": "Block_RuinBase_028",
+      "b": "Block_RuinBase_042",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_028",
+      "b": "Block_RuinBase_043",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_028",
+      "b": "Block_RuinBase_044",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_028",
+      "b": "Block_RuinBase_045",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_028",
+      "b": "Block_RuinBase_046",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_028",
+      "b": "Block_RuinBase_047",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_029",
+      "b": "Block_RuinBase_030",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0613
+    },
+    {
+      "a": "Block_RuinBase_029",
+      "b": "Block_RuinBase_031",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2248
+    },
+    {
+      "a": "Block_RuinBase_029",
+      "b": "Block_RuinBase_042",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_029",
+      "b": "Block_RuinBase_043",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_029",
+      "b": "Block_RuinBase_044",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_029",
+      "b": "Block_RuinBase_045",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_029",
+      "b": "Block_RuinBase_046",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_029",
+      "b": "Block_RuinBase_047",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_030",
+      "b": "Block_RuinBase_031",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3529
+    },
+    {
+      "a": "Block_RuinBase_030",
+      "b": "Block_RuinBase_044",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_030",
+      "b": "Block_RuinBase_045",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.01
+    },
+    {
+      "a": "Block_RuinBase_030",
+      "b": "Block_RuinBase_046",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_030",
+      "b": "Block_RuinBase_047",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_031",
+      "b": "Block_RuinBase_044",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_031",
+      "b": "Block_RuinBase_045",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_031",
+      "b": "Block_RuinBase_046",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_031",
+      "b": "Block_RuinBase_047",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_032",
+      "b": "Block_RuinBase_033",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3511
+    },
+    {
+      "a": "Block_RuinBase_032",
+      "b": "Block_RuinBase_034",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2246
+    },
+    {
+      "a": "Block_RuinBase_032",
+      "b": "Block_RuinBase_035",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0612
+    },
+    {
+      "a": "Block_RuinBase_032",
+      "b": "Block_RuinBase_048",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_032",
+      "b": "Block_RuinBase_049",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_032",
+      "b": "Block_RuinBase_050",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_032",
+      "b": "Block_RuinBase_051",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_033",
+      "b": "Block_RuinBase_034",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0612
+    },
+    {
+      "a": "Block_RuinBase_033",
+      "b": "Block_RuinBase_035",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2221
+    },
+    {
+      "a": "Block_RuinBase_033",
+      "b": "Block_RuinBase_048",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_033",
+      "b": "Block_RuinBase_049",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_033",
+      "b": "Block_RuinBase_050",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0104
+    },
+    {
+      "a": "Block_RuinBase_033",
+      "b": "Block_RuinBase_051",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0362
+    },
+    {
+      "a": "Block_RuinBase_034",
+      "b": "Block_RuinBase_035",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3511
+    },
+    {
+      "a": "Block_RuinBase_034",
+      "b": "Block_RuinBase_036",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2244
+    },
+    {
+      "a": "Block_RuinBase_034",
+      "b": "Block_RuinBase_037",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0615
+    },
+    {
+      "a": "Block_RuinBase_034",
+      "b": "Block_RuinBase_048",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0368
+    },
+    {
+      "a": "Block_RuinBase_034",
+      "b": "Block_RuinBase_049",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.01
+    },
+    {
+      "a": "Block_RuinBase_034",
+      "b": "Block_RuinBase_050",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_034",
+      "b": "Block_RuinBase_051",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_034",
+      "b": "Block_RuinBase_052",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0366
+    },
+    {
+      "a": "Block_RuinBase_034",
+      "b": "Block_RuinBase_053",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_035",
+      "b": "Block_RuinBase_036",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0608
+    },
+    {
+      "a": "Block_RuinBase_035",
+      "b": "Block_RuinBase_037",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2229
+    },
+    {
+      "a": "Block_RuinBase_035",
+      "b": "Block_RuinBase_048",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_035",
+      "b": "Block_RuinBase_049",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_035",
+      "b": "Block_RuinBase_050",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_035",
+      "b": "Block_RuinBase_051",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_035",
+      "b": "Block_RuinBase_052",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_035",
+      "b": "Block_RuinBase_053",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_036",
+      "b": "Block_RuinBase_037",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3534
+    },
+    {
+      "a": "Block_RuinBase_036",
+      "b": "Block_RuinBase_038",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2246
+    },
+    {
+      "a": "Block_RuinBase_036",
+      "b": "Block_RuinBase_039",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_036",
+      "b": "Block_RuinBase_050",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0375
+    },
+    {
+      "a": "Block_RuinBase_036",
+      "b": "Block_RuinBase_051",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_036",
+      "b": "Block_RuinBase_052",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_036",
+      "b": "Block_RuinBase_053",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_036",
+      "b": "Block_RuinBase_054",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.038
+    },
+    {
+      "a": "Block_RuinBase_036",
+      "b": "Block_RuinBase_055",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_037",
+      "b": "Block_RuinBase_038",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0615
+    },
+    {
+      "a": "Block_RuinBase_037",
+      "b": "Block_RuinBase_039",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2248
+    },
+    {
+      "a": "Block_RuinBase_037",
+      "b": "Block_RuinBase_050",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0101
+    },
+    {
+      "a": "Block_RuinBase_037",
+      "b": "Block_RuinBase_051",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_037",
+      "b": "Block_RuinBase_052",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_037",
+      "b": "Block_RuinBase_053",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_037",
+      "b": "Block_RuinBase_054",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0103
+    },
+    {
+      "a": "Block_RuinBase_037",
+      "b": "Block_RuinBase_055",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_038",
+      "b": "Block_RuinBase_039",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.353
+    },
+    {
+      "a": "Block_RuinBase_038",
+      "b": "Block_RuinBase_040",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2251
+    },
+    {
+      "a": "Block_RuinBase_038",
+      "b": "Block_RuinBase_041",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0615
+    },
+    {
+      "a": "Block_RuinBase_038",
+      "b": "Block_RuinBase_052",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0368
+    },
+    {
+      "a": "Block_RuinBase_038",
+      "b": "Block_RuinBase_053",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_038",
+      "b": "Block_RuinBase_054",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_038",
+      "b": "Block_RuinBase_055",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_038",
+      "b": "Block_RuinBase_056",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_038",
+      "b": "Block_RuinBase_057",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0101
+    },
+    {
+      "a": "Block_RuinBase_039",
+      "b": "Block_RuinBase_040",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0614
+    },
+    {
+      "a": "Block_RuinBase_039",
+      "b": "Block_RuinBase_041",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2248
+    },
+    {
+      "a": "Block_RuinBase_039",
+      "b": "Block_RuinBase_052",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0103
+    },
+    {
+      "a": "Block_RuinBase_039",
+      "b": "Block_RuinBase_053",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0362
+    },
+    {
+      "a": "Block_RuinBase_039",
+      "b": "Block_RuinBase_054",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_039",
+      "b": "Block_RuinBase_055",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_039",
+      "b": "Block_RuinBase_056",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_039",
+      "b": "Block_RuinBase_057",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0376
+    },
+    {
+      "a": "Block_RuinBase_040",
+      "b": "Block_RuinBase_041",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3539
+    },
+    {
+      "a": "Block_RuinBase_040",
+      "b": "Block_RuinBase_042",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2237
+    },
+    {
+      "a": "Block_RuinBase_040",
+      "b": "Block_RuinBase_043",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0614
+    },
+    {
+      "a": "Block_RuinBase_040",
+      "b": "Block_RuinBase_054",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0375
+    },
+    {
+      "a": "Block_RuinBase_040",
+      "b": "Block_RuinBase_055",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_040",
+      "b": "Block_RuinBase_056",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_040",
+      "b": "Block_RuinBase_057",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_040",
+      "b": "Block_RuinBase_058",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0367
+    },
+    {
+      "a": "Block_RuinBase_040",
+      "b": "Block_RuinBase_059",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_041",
+      "b": "Block_RuinBase_042",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0611
+    },
+    {
+      "a": "Block_RuinBase_041",
+      "b": "Block_RuinBase_043",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2245
+    },
+    {
+      "a": "Block_RuinBase_041",
+      "b": "Block_RuinBase_054",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0103
+    },
+    {
+      "a": "Block_RuinBase_041",
+      "b": "Block_RuinBase_055",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_041",
+      "b": "Block_RuinBase_056",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_041",
+      "b": "Block_RuinBase_057",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_041",
+      "b": "Block_RuinBase_058",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0101
+    },
+    {
+      "a": "Block_RuinBase_041",
+      "b": "Block_RuinBase_059",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_042",
+      "b": "Block_RuinBase_043",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3503
+    },
+    {
+      "a": "Block_RuinBase_042",
+      "b": "Block_RuinBase_044",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2229
+    },
+    {
+      "a": "Block_RuinBase_042",
+      "b": "Block_RuinBase_045",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0614
+    },
+    {
+      "a": "Block_RuinBase_042",
+      "b": "Block_RuinBase_056",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_042",
+      "b": "Block_RuinBase_057",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_042",
+      "b": "Block_RuinBase_058",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_042",
+      "b": "Block_RuinBase_059",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_042",
+      "b": "Block_RuinBase_060",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_042",
+      "b": "Block_RuinBase_061",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_043",
+      "b": "Block_RuinBase_044",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_043",
+      "b": "Block_RuinBase_045",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2221
+    },
+    {
+      "a": "Block_RuinBase_043",
+      "b": "Block_RuinBase_056",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0099
+    },
+    {
+      "a": "Block_RuinBase_043",
+      "b": "Block_RuinBase_057",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0379
+    },
+    {
+      "a": "Block_RuinBase_043",
+      "b": "Block_RuinBase_058",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_043",
+      "b": "Block_RuinBase_059",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_043",
+      "b": "Block_RuinBase_060",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0101
+    },
+    {
+      "a": "Block_RuinBase_043",
+      "b": "Block_RuinBase_061",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0378
+    },
+    {
+      "a": "Block_RuinBase_044",
+      "b": "Block_RuinBase_045",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3493
+    },
+    {
+      "a": "Block_RuinBase_044",
+      "b": "Block_RuinBase_046",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2244
+    },
+    {
+      "a": "Block_RuinBase_044",
+      "b": "Block_RuinBase_047",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0613
+    },
+    {
+      "a": "Block_RuinBase_044",
+      "b": "Block_RuinBase_058",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0374
+    },
+    {
+      "a": "Block_RuinBase_044",
+      "b": "Block_RuinBase_059",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0099
+    },
+    {
+      "a": "Block_RuinBase_044",
+      "b": "Block_RuinBase_060",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_044",
+      "b": "Block_RuinBase_061",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_044",
+      "b": "Block_RuinBase_062",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0388
+    },
+    {
+      "a": "Block_RuinBase_044",
+      "b": "Block_RuinBase_063",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0105
+    },
+    {
+      "a": "Block_RuinBase_045",
+      "b": "Block_RuinBase_046",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.061
+    },
+    {
+      "a": "Block_RuinBase_045",
+      "b": "Block_RuinBase_047",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2231
+    },
+    {
+      "a": "Block_RuinBase_045",
+      "b": "Block_RuinBase_058",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_045",
+      "b": "Block_RuinBase_059",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_045",
+      "b": "Block_RuinBase_060",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_045",
+      "b": "Block_RuinBase_061",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_045",
+      "b": "Block_RuinBase_062",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_045",
+      "b": "Block_RuinBase_063",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_046",
+      "b": "Block_RuinBase_047",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3538
+    },
+    {
+      "a": "Block_RuinBase_046",
+      "b": "Block_RuinBase_060",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0361
+    },
+    {
+      "a": "Block_RuinBase_046",
+      "b": "Block_RuinBase_061",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0101
+    },
+    {
+      "a": "Block_RuinBase_046",
+      "b": "Block_RuinBase_062",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_046",
+      "b": "Block_RuinBase_063",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_047",
+      "b": "Block_RuinBase_060",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_047",
+      "b": "Block_RuinBase_061",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0368
+    },
+    {
+      "a": "Block_RuinBase_047",
+      "b": "Block_RuinBase_062",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_047",
+      "b": "Block_RuinBase_063",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_048",
+      "b": "Block_RuinBase_049",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3536
+    },
+    {
+      "a": "Block_RuinBase_048",
+      "b": "Block_RuinBase_050",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2251
+    },
+    {
+      "a": "Block_RuinBase_048",
+      "b": "Block_RuinBase_051",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0611
+    },
+    {
+      "a": "Block_RuinBase_048",
+      "b": "Block_RuinBase_064",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_048",
+      "b": "Block_RuinBase_065",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_048",
+      "b": "Block_RuinBase_066",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_048",
+      "b": "Block_RuinBase_067",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.01
+    },
+    {
+      "a": "Block_RuinBase_049",
+      "b": "Block_RuinBase_050",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0615
+    },
+    {
+      "a": "Block_RuinBase_049",
+      "b": "Block_RuinBase_051",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2237
+    },
+    {
+      "a": "Block_RuinBase_049",
+      "b": "Block_RuinBase_064",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_049",
+      "b": "Block_RuinBase_065",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_049",
+      "b": "Block_RuinBase_066",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_049",
+      "b": "Block_RuinBase_067",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0369
+    },
+    {
+      "a": "Block_RuinBase_050",
+      "b": "Block_RuinBase_051",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3514
+    },
+    {
+      "a": "Block_RuinBase_050",
+      "b": "Block_RuinBase_052",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_050",
+      "b": "Block_RuinBase_053",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0612
+    },
+    {
+      "a": "Block_RuinBase_050",
+      "b": "Block_RuinBase_064",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_050",
+      "b": "Block_RuinBase_065",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0102
+    },
+    {
+      "a": "Block_RuinBase_050",
+      "b": "Block_RuinBase_066",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_050",
+      "b": "Block_RuinBase_067",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_050",
+      "b": "Block_RuinBase_068",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_050",
+      "b": "Block_RuinBase_069",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.01
+    },
+    {
+      "a": "Block_RuinBase_051",
+      "b": "Block_RuinBase_052",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0611
+    },
+    {
+      "a": "Block_RuinBase_051",
+      "b": "Block_RuinBase_053",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2249
+    },
+    {
+      "a": "Block_RuinBase_051",
+      "b": "Block_RuinBase_064",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0101
+    },
+    {
+      "a": "Block_RuinBase_051",
+      "b": "Block_RuinBase_065",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0388
+    },
+    {
+      "a": "Block_RuinBase_051",
+      "b": "Block_RuinBase_066",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_051",
+      "b": "Block_RuinBase_067",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_051",
+      "b": "Block_RuinBase_068",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_051",
+      "b": "Block_RuinBase_069",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0383
+    },
+    {
+      "a": "Block_RuinBase_052",
+      "b": "Block_RuinBase_053",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3521
+    },
+    {
+      "a": "Block_RuinBase_052",
+      "b": "Block_RuinBase_054",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2247
+    },
+    {
+      "a": "Block_RuinBase_052",
+      "b": "Block_RuinBase_055",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0612
+    },
+    {
+      "a": "Block_RuinBase_052",
+      "b": "Block_RuinBase_066",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_052",
+      "b": "Block_RuinBase_067",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0101
+    },
+    {
+      "a": "Block_RuinBase_052",
+      "b": "Block_RuinBase_068",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_052",
+      "b": "Block_RuinBase_069",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_052",
+      "b": "Block_RuinBase_070",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_052",
+      "b": "Block_RuinBase_071",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_053",
+      "b": "Block_RuinBase_054",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0611
+    },
+    {
+      "a": "Block_RuinBase_053",
+      "b": "Block_RuinBase_055",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.225
+    },
+    {
+      "a": "Block_RuinBase_053",
+      "b": "Block_RuinBase_066",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_053",
+      "b": "Block_RuinBase_067",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0381
+    },
+    {
+      "a": "Block_RuinBase_053",
+      "b": "Block_RuinBase_068",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_053",
+      "b": "Block_RuinBase_069",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_053",
+      "b": "Block_RuinBase_070",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_053",
+      "b": "Block_RuinBase_071",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0364
+    },
+    {
+      "a": "Block_RuinBase_054",
+      "b": "Block_RuinBase_055",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3509
+    },
+    {
+      "a": "Block_RuinBase_054",
+      "b": "Block_RuinBase_056",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2231
+    },
+    {
+      "a": "Block_RuinBase_054",
+      "b": "Block_RuinBase_057",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0615
+    },
+    {
+      "a": "Block_RuinBase_054",
+      "b": "Block_RuinBase_068",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_054",
+      "b": "Block_RuinBase_069",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0099
+    },
+    {
+      "a": "Block_RuinBase_054",
+      "b": "Block_RuinBase_070",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_054",
+      "b": "Block_RuinBase_071",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_054",
+      "b": "Block_RuinBase_072",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_054",
+      "b": "Block_RuinBase_073",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_055",
+      "b": "Block_RuinBase_056",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_055",
+      "b": "Block_RuinBase_057",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2236
+    },
+    {
+      "a": "Block_RuinBase_055",
+      "b": "Block_RuinBase_068",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_055",
+      "b": "Block_RuinBase_069",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0381
+    },
+    {
+      "a": "Block_RuinBase_055",
+      "b": "Block_RuinBase_070",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_055",
+      "b": "Block_RuinBase_071",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_055",
+      "b": "Block_RuinBase_072",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0102
+    },
+    {
+      "a": "Block_RuinBase_055",
+      "b": "Block_RuinBase_073",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0373
+    },
+    {
+      "a": "Block_RuinBase_056",
+      "b": "Block_RuinBase_057",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3514
+    },
+    {
+      "a": "Block_RuinBase_056",
+      "b": "Block_RuinBase_058",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.224
+    },
+    {
+      "a": "Block_RuinBase_056",
+      "b": "Block_RuinBase_059",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_056",
+      "b": "Block_RuinBase_070",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_056",
+      "b": "Block_RuinBase_071",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.01
+    },
+    {
+      "a": "Block_RuinBase_056",
+      "b": "Block_RuinBase_072",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_056",
+      "b": "Block_RuinBase_073",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_056",
+      "b": "Block_RuinBase_074",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0369
+    },
+    {
+      "a": "Block_RuinBase_056",
+      "b": "Block_RuinBase_075",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0102
+    },
+    {
+      "a": "Block_RuinBase_057",
+      "b": "Block_RuinBase_058",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0615
+    },
+    {
+      "a": "Block_RuinBase_057",
+      "b": "Block_RuinBase_059",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2235
+    },
+    {
+      "a": "Block_RuinBase_057",
+      "b": "Block_RuinBase_070",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_057",
+      "b": "Block_RuinBase_071",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_057",
+      "b": "Block_RuinBase_072",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_057",
+      "b": "Block_RuinBase_073",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_057",
+      "b": "Block_RuinBase_074",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_057",
+      "b": "Block_RuinBase_075",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_058",
+      "b": "Block_RuinBase_059",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3519
+    },
+    {
+      "a": "Block_RuinBase_058",
+      "b": "Block_RuinBase_060",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2246
+    },
+    {
+      "a": "Block_RuinBase_058",
+      "b": "Block_RuinBase_061",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0615
+    },
+    {
+      "a": "Block_RuinBase_058",
+      "b": "Block_RuinBase_072",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0362
+    },
+    {
+      "a": "Block_RuinBase_058",
+      "b": "Block_RuinBase_073",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0099
+    },
+    {
+      "a": "Block_RuinBase_058",
+      "b": "Block_RuinBase_074",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_058",
+      "b": "Block_RuinBase_075",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_058",
+      "b": "Block_RuinBase_076",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0369
+    },
+    {
+      "a": "Block_RuinBase_058",
+      "b": "Block_RuinBase_077",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0102
+    },
+    {
+      "a": "Block_RuinBase_059",
+      "b": "Block_RuinBase_060",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0614
+    },
+    {
+      "a": "Block_RuinBase_059",
+      "b": "Block_RuinBase_061",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2236
+    },
+    {
+      "a": "Block_RuinBase_059",
+      "b": "Block_RuinBase_072",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0103
+    },
+    {
+      "a": "Block_RuinBase_059",
+      "b": "Block_RuinBase_073",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0375
+    },
+    {
+      "a": "Block_RuinBase_059",
+      "b": "Block_RuinBase_074",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_059",
+      "b": "Block_RuinBase_075",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_059",
+      "b": "Block_RuinBase_076",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0105
+    },
+    {
+      "a": "Block_RuinBase_059",
+      "b": "Block_RuinBase_077",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0387
+    },
+    {
+      "a": "Block_RuinBase_060",
+      "b": "Block_RuinBase_061",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3526
+    },
+    {
+      "a": "Block_RuinBase_060",
+      "b": "Block_RuinBase_062",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2233
+    },
+    {
+      "a": "Block_RuinBase_060",
+      "b": "Block_RuinBase_063",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0612
+    },
+    {
+      "a": "Block_RuinBase_060",
+      "b": "Block_RuinBase_074",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0362
+    },
+    {
+      "a": "Block_RuinBase_060",
+      "b": "Block_RuinBase_075",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.01
+    },
+    {
+      "a": "Block_RuinBase_060",
+      "b": "Block_RuinBase_076",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_060",
+      "b": "Block_RuinBase_077",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_060",
+      "b": "Block_RuinBase_078",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0368
+    },
+    {
+      "a": "Block_RuinBase_060",
+      "b": "Block_RuinBase_079",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_061",
+      "b": "Block_RuinBase_062",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0613
+    },
+    {
+      "a": "Block_RuinBase_061",
+      "b": "Block_RuinBase_063",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2246
+    },
+    {
+      "a": "Block_RuinBase_061",
+      "b": "Block_RuinBase_074",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_061",
+      "b": "Block_RuinBase_075",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_061",
+      "b": "Block_RuinBase_076",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_061",
+      "b": "Block_RuinBase_077",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_061",
+      "b": "Block_RuinBase_078",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_061",
+      "b": "Block_RuinBase_079",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_062",
+      "b": "Block_RuinBase_063",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3534
+    },
+    {
+      "a": "Block_RuinBase_062",
+      "b": "Block_RuinBase_076",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_062",
+      "b": "Block_RuinBase_077",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_062",
+      "b": "Block_RuinBase_078",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_062",
+      "b": "Block_RuinBase_079",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_063",
+      "b": "Block_RuinBase_076",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_063",
+      "b": "Block_RuinBase_077",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0364
+    },
+    {
+      "a": "Block_RuinBase_063",
+      "b": "Block_RuinBase_078",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_063",
+      "b": "Block_RuinBase_079",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_064",
+      "b": "Block_RuinBase_065",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3509
+    },
+    {
+      "a": "Block_RuinBase_064",
+      "b": "Block_RuinBase_066",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2244
+    },
+    {
+      "a": "Block_RuinBase_064",
+      "b": "Block_RuinBase_067",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0611
+    },
+    {
+      "a": "Block_RuinBase_064",
+      "b": "Block_RuinBase_080",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_064",
+      "b": "Block_RuinBase_081",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_064",
+      "b": "Block_RuinBase_082",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_064",
+      "b": "Block_RuinBase_083",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_065",
+      "b": "Block_RuinBase_066",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0608
+    },
+    {
+      "a": "Block_RuinBase_065",
+      "b": "Block_RuinBase_067",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2248
+    },
+    {
+      "a": "Block_RuinBase_065",
+      "b": "Block_RuinBase_080",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_065",
+      "b": "Block_RuinBase_081",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_065",
+      "b": "Block_RuinBase_082",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_065",
+      "b": "Block_RuinBase_083",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_066",
+      "b": "Block_RuinBase_067",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3502
+    },
+    {
+      "a": "Block_RuinBase_066",
+      "b": "Block_RuinBase_068",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_066",
+      "b": "Block_RuinBase_069",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.061
+    },
+    {
+      "a": "Block_RuinBase_066",
+      "b": "Block_RuinBase_080",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.037
+    },
+    {
+      "a": "Block_RuinBase_066",
+      "b": "Block_RuinBase_081",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0107
+    },
+    {
+      "a": "Block_RuinBase_066",
+      "b": "Block_RuinBase_082",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_066",
+      "b": "Block_RuinBase_083",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_066",
+      "b": "Block_RuinBase_084",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_066",
+      "b": "Block_RuinBase_085",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0106
+    },
+    {
+      "a": "Block_RuinBase_067",
+      "b": "Block_RuinBase_068",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0609
+    },
+    {
+      "a": "Block_RuinBase_067",
+      "b": "Block_RuinBase_069",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2251
+    },
+    {
+      "a": "Block_RuinBase_067",
+      "b": "Block_RuinBase_080",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_067",
+      "b": "Block_RuinBase_081",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0367
+    },
+    {
+      "a": "Block_RuinBase_067",
+      "b": "Block_RuinBase_082",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_067",
+      "b": "Block_RuinBase_083",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_067",
+      "b": "Block_RuinBase_084",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_067",
+      "b": "Block_RuinBase_085",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0362
+    },
+    {
+      "a": "Block_RuinBase_068",
+      "b": "Block_RuinBase_069",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3504
+    },
+    {
+      "a": "Block_RuinBase_068",
+      "b": "Block_RuinBase_070",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.225
+    },
+    {
+      "a": "Block_RuinBase_068",
+      "b": "Block_RuinBase_071",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0614
+    },
+    {
+      "a": "Block_RuinBase_068",
+      "b": "Block_RuinBase_082",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0363
+    },
+    {
+      "a": "Block_RuinBase_068",
+      "b": "Block_RuinBase_083",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.01
+    },
+    {
+      "a": "Block_RuinBase_068",
+      "b": "Block_RuinBase_084",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_068",
+      "b": "Block_RuinBase_085",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_068",
+      "b": "Block_RuinBase_086",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0366
+    },
+    {
+      "a": "Block_RuinBase_068",
+      "b": "Block_RuinBase_087",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0107
+    },
+    {
+      "a": "Block_RuinBase_069",
+      "b": "Block_RuinBase_070",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0609
+    },
+    {
+      "a": "Block_RuinBase_069",
+      "b": "Block_RuinBase_071",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2237
+    },
+    {
+      "a": "Block_RuinBase_069",
+      "b": "Block_RuinBase_082",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_069",
+      "b": "Block_RuinBase_083",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_069",
+      "b": "Block_RuinBase_084",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_069",
+      "b": "Block_RuinBase_085",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_069",
+      "b": "Block_RuinBase_086",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_069",
+      "b": "Block_RuinBase_087",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0369
+    },
+    {
+      "a": "Block_RuinBase_070",
+      "b": "Block_RuinBase_071",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3525
+    },
+    {
+      "a": "Block_RuinBase_070",
+      "b": "Block_RuinBase_072",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2235
+    },
+    {
+      "a": "Block_RuinBase_070",
+      "b": "Block_RuinBase_073",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0611
+    },
+    {
+      "a": "Block_RuinBase_070",
+      "b": "Block_RuinBase_084",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0361
+    },
+    {
+      "a": "Block_RuinBase_070",
+      "b": "Block_RuinBase_085",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0106
+    },
+    {
+      "a": "Block_RuinBase_070",
+      "b": "Block_RuinBase_086",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_070",
+      "b": "Block_RuinBase_087",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0619
+    },
+    {
+      "a": "Block_RuinBase_070",
+      "b": "Block_RuinBase_088",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0371
+    },
+    {
+      "a": "Block_RuinBase_070",
+      "b": "Block_RuinBase_089",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0105
+    },
+    {
+      "a": "Block_RuinBase_071",
+      "b": "Block_RuinBase_072",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0614
+    },
+    {
+      "a": "Block_RuinBase_071",
+      "b": "Block_RuinBase_073",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2245
+    },
+    {
+      "a": "Block_RuinBase_071",
+      "b": "Block_RuinBase_084",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_071",
+      "b": "Block_RuinBase_085",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0379
+    },
+    {
+      "a": "Block_RuinBase_071",
+      "b": "Block_RuinBase_086",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_071",
+      "b": "Block_RuinBase_087",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_071",
+      "b": "Block_RuinBase_088",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0099
+    },
+    {
+      "a": "Block_RuinBase_071",
+      "b": "Block_RuinBase_089",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0376
+    },
+    {
+      "a": "Block_RuinBase_072",
+      "b": "Block_RuinBase_073",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3539
+    },
+    {
+      "a": "Block_RuinBase_072",
+      "b": "Block_RuinBase_074",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2247
+    },
+    {
+      "a": "Block_RuinBase_072",
+      "b": "Block_RuinBase_075",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0615
+    },
+    {
+      "a": "Block_RuinBase_072",
+      "b": "Block_RuinBase_086",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_072",
+      "b": "Block_RuinBase_087",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0103
+    },
+    {
+      "a": "Block_RuinBase_072",
+      "b": "Block_RuinBase_088",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_072",
+      "b": "Block_RuinBase_089",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_072",
+      "b": "Block_RuinBase_090",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.037
+    },
+    {
+      "a": "Block_RuinBase_072",
+      "b": "Block_RuinBase_091",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_073",
+      "b": "Block_RuinBase_074",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0614
+    },
+    {
+      "a": "Block_RuinBase_073",
+      "b": "Block_RuinBase_075",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2249
+    },
+    {
+      "a": "Block_RuinBase_073",
+      "b": "Block_RuinBase_086",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_073",
+      "b": "Block_RuinBase_087",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0377
+    },
+    {
+      "a": "Block_RuinBase_073",
+      "b": "Block_RuinBase_088",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_073",
+      "b": "Block_RuinBase_089",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_073",
+      "b": "Block_RuinBase_090",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0101
+    },
+    {
+      "a": "Block_RuinBase_073",
+      "b": "Block_RuinBase_091",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_074",
+      "b": "Block_RuinBase_075",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3536
+    },
+    {
+      "a": "Block_RuinBase_074",
+      "b": "Block_RuinBase_076",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2239
+    },
+    {
+      "a": "Block_RuinBase_074",
+      "b": "Block_RuinBase_077",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0611
+    },
+    {
+      "a": "Block_RuinBase_074",
+      "b": "Block_RuinBase_088",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_074",
+      "b": "Block_RuinBase_089",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0102
+    },
+    {
+      "a": "Block_RuinBase_074",
+      "b": "Block_RuinBase_090",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_074",
+      "b": "Block_RuinBase_091",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_074",
+      "b": "Block_RuinBase_092",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.038
+    },
+    {
+      "a": "Block_RuinBase_074",
+      "b": "Block_RuinBase_093",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.01
+    },
+    {
+      "a": "Block_RuinBase_075",
+      "b": "Block_RuinBase_076",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0613
+    },
+    {
+      "a": "Block_RuinBase_075",
+      "b": "Block_RuinBase_077",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2238
+    },
+    {
+      "a": "Block_RuinBase_075",
+      "b": "Block_RuinBase_088",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_075",
+      "b": "Block_RuinBase_089",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0371
+    },
+    {
+      "a": "Block_RuinBase_075",
+      "b": "Block_RuinBase_090",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_075",
+      "b": "Block_RuinBase_091",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_075",
+      "b": "Block_RuinBase_092",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0103
+    },
+    {
+      "a": "Block_RuinBase_075",
+      "b": "Block_RuinBase_093",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0362
+    },
+    {
+      "a": "Block_RuinBase_076",
+      "b": "Block_RuinBase_077",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3534
+    },
+    {
+      "a": "Block_RuinBase_076",
+      "b": "Block_RuinBase_078",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2245
+    },
+    {
+      "a": "Block_RuinBase_076",
+      "b": "Block_RuinBase_079",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0609
+    },
+    {
+      "a": "Block_RuinBase_076",
+      "b": "Block_RuinBase_090",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0363
+    },
+    {
+      "a": "Block_RuinBase_076",
+      "b": "Block_RuinBase_091",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_076",
+      "b": "Block_RuinBase_092",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_076",
+      "b": "Block_RuinBase_093",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_076",
+      "b": "Block_RuinBase_094",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_076",
+      "b": "Block_RuinBase_095",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0099
+    },
+    {
+      "a": "Block_RuinBase_077",
+      "b": "Block_RuinBase_078",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0613
+    },
+    {
+      "a": "Block_RuinBase_077",
+      "b": "Block_RuinBase_079",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2225
+    },
+    {
+      "a": "Block_RuinBase_077",
+      "b": "Block_RuinBase_090",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_077",
+      "b": "Block_RuinBase_091",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_077",
+      "b": "Block_RuinBase_092",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_077",
+      "b": "Block_RuinBase_093",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_077",
+      "b": "Block_RuinBase_094",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_077",
+      "b": "Block_RuinBase_095",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_078",
+      "b": "Block_RuinBase_079",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3515
+    },
+    {
+      "a": "Block_RuinBase_078",
+      "b": "Block_RuinBase_092",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0375
+    },
+    {
+      "a": "Block_RuinBase_078",
+      "b": "Block_RuinBase_093",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_078",
+      "b": "Block_RuinBase_094",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_078",
+      "b": "Block_RuinBase_095",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_079",
+      "b": "Block_RuinBase_092",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0107
+    },
+    {
+      "a": "Block_RuinBase_079",
+      "b": "Block_RuinBase_093",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0375
+    },
+    {
+      "a": "Block_RuinBase_079",
+      "b": "Block_RuinBase_094",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_079",
+      "b": "Block_RuinBase_095",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_080",
+      "b": "Block_RuinBase_081",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3508
+    },
+    {
+      "a": "Block_RuinBase_080",
+      "b": "Block_RuinBase_082",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2245
+    },
+    {
+      "a": "Block_RuinBase_080",
+      "b": "Block_RuinBase_083",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0615
+    },
+    {
+      "a": "Block_RuinBase_080",
+      "b": "Block_RuinBase_096",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_080",
+      "b": "Block_RuinBase_097",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_080",
+      "b": "Block_RuinBase_098",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0367
+    },
+    {
+      "a": "Block_RuinBase_080",
+      "b": "Block_RuinBase_099",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_081",
+      "b": "Block_RuinBase_082",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0608
+    },
+    {
+      "a": "Block_RuinBase_081",
+      "b": "Block_RuinBase_083",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2227
+    },
+    {
+      "a": "Block_RuinBase_081",
+      "b": "Block_RuinBase_096",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_081",
+      "b": "Block_RuinBase_097",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_081",
+      "b": "Block_RuinBase_098",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_081",
+      "b": "Block_RuinBase_099",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_082",
+      "b": "Block_RuinBase_083",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3535
+    },
+    {
+      "a": "Block_RuinBase_082",
+      "b": "Block_RuinBase_084",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2249
+    },
+    {
+      "a": "Block_RuinBase_082",
+      "b": "Block_RuinBase_085",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0609
+    },
+    {
+      "a": "Block_RuinBase_082",
+      "b": "Block_RuinBase_096",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0383
+    },
+    {
+      "a": "Block_RuinBase_082",
+      "b": "Block_RuinBase_097",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_082",
+      "b": "Block_RuinBase_098",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_082",
+      "b": "Block_RuinBase_099",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_082",
+      "b": "Block_RuinBase_100",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0389
+    },
+    {
+      "a": "Block_RuinBase_082",
+      "b": "Block_RuinBase_101",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0103
+    },
+    {
+      "a": "Block_RuinBase_083",
+      "b": "Block_RuinBase_084",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0614
+    },
+    {
+      "a": "Block_RuinBase_083",
+      "b": "Block_RuinBase_085",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2232
+    },
+    {
+      "a": "Block_RuinBase_083",
+      "b": "Block_RuinBase_096",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0104
+    },
+    {
+      "a": "Block_RuinBase_083",
+      "b": "Block_RuinBase_097",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_083",
+      "b": "Block_RuinBase_098",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_083",
+      "b": "Block_RuinBase_099",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_083",
+      "b": "Block_RuinBase_100",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0106
+    },
+    {
+      "a": "Block_RuinBase_083",
+      "b": "Block_RuinBase_101",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0373
+    },
+    {
+      "a": "Block_RuinBase_084",
+      "b": "Block_RuinBase_085",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3498
+    },
+    {
+      "a": "Block_RuinBase_084",
+      "b": "Block_RuinBase_086",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2246
+    },
+    {
+      "a": "Block_RuinBase_084",
+      "b": "Block_RuinBase_087",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0607
+    },
+    {
+      "a": "Block_RuinBase_084",
+      "b": "Block_RuinBase_098",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0378
+    },
+    {
+      "a": "Block_RuinBase_084",
+      "b": "Block_RuinBase_099",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.01
+    },
+    {
+      "a": "Block_RuinBase_084",
+      "b": "Block_RuinBase_100",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_084",
+      "b": "Block_RuinBase_101",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_084",
+      "b": "Block_RuinBase_102",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0387
+    },
+    {
+      "a": "Block_RuinBase_084",
+      "b": "Block_RuinBase_103",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0101
+    },
+    {
+      "a": "Block_RuinBase_085",
+      "b": "Block_RuinBase_086",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.061
+    },
+    {
+      "a": "Block_RuinBase_085",
+      "b": "Block_RuinBase_087",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2247
+    },
+    {
+      "a": "Block_RuinBase_085",
+      "b": "Block_RuinBase_098",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_085",
+      "b": "Block_RuinBase_099",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_085",
+      "b": "Block_RuinBase_100",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_085",
+      "b": "Block_RuinBase_101",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_085",
+      "b": "Block_RuinBase_102",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0099
+    },
+    {
+      "a": "Block_RuinBase_085",
+      "b": "Block_RuinBase_103",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_086",
+      "b": "Block_RuinBase_087",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3499
+    },
+    {
+      "a": "Block_RuinBase_086",
+      "b": "Block_RuinBase_088",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2249
+    },
+    {
+      "a": "Block_RuinBase_086",
+      "b": "Block_RuinBase_089",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0611
+    },
+    {
+      "a": "Block_RuinBase_086",
+      "b": "Block_RuinBase_100",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0387
+    },
+    {
+      "a": "Block_RuinBase_086",
+      "b": "Block_RuinBase_101",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0102
+    },
+    {
+      "a": "Block_RuinBase_086",
+      "b": "Block_RuinBase_102",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_086",
+      "b": "Block_RuinBase_103",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_086",
+      "b": "Block_RuinBase_104",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0385
+    },
+    {
+      "a": "Block_RuinBase_086",
+      "b": "Block_RuinBase_105",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_087",
+      "b": "Block_RuinBase_088",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.061
+    },
+    {
+      "a": "Block_RuinBase_087",
+      "b": "Block_RuinBase_089",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2244
+    },
+    {
+      "a": "Block_RuinBase_087",
+      "b": "Block_RuinBase_100",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0099
+    },
+    {
+      "a": "Block_RuinBase_087",
+      "b": "Block_RuinBase_101",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_087",
+      "b": "Block_RuinBase_102",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_087",
+      "b": "Block_RuinBase_103",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_087",
+      "b": "Block_RuinBase_104",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_087",
+      "b": "Block_RuinBase_105",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_088",
+      "b": "Block_RuinBase_089",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3518
+    },
+    {
+      "a": "Block_RuinBase_088",
+      "b": "Block_RuinBase_090",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2236
+    },
+    {
+      "a": "Block_RuinBase_088",
+      "b": "Block_RuinBase_091",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0614
+    },
+    {
+      "a": "Block_RuinBase_088",
+      "b": "Block_RuinBase_102",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0378
+    },
+    {
+      "a": "Block_RuinBase_088",
+      "b": "Block_RuinBase_103",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_088",
+      "b": "Block_RuinBase_104",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_088",
+      "b": "Block_RuinBase_105",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_088",
+      "b": "Block_RuinBase_106",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0383
+    },
+    {
+      "a": "Block_RuinBase_088",
+      "b": "Block_RuinBase_107",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_089",
+      "b": "Block_RuinBase_090",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0615
+    },
+    {
+      "a": "Block_RuinBase_089",
+      "b": "Block_RuinBase_091",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2229
+    },
+    {
+      "a": "Block_RuinBase_089",
+      "b": "Block_RuinBase_102",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0099
+    },
+    {
+      "a": "Block_RuinBase_089",
+      "b": "Block_RuinBase_103",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_089",
+      "b": "Block_RuinBase_104",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_089",
+      "b": "Block_RuinBase_105",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_089",
+      "b": "Block_RuinBase_106",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0101
+    },
+    {
+      "a": "Block_RuinBase_089",
+      "b": "Block_RuinBase_107",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_090",
+      "b": "Block_RuinBase_091",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3502
+    },
+    {
+      "a": "Block_RuinBase_090",
+      "b": "Block_RuinBase_092",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2248
+    },
+    {
+      "a": "Block_RuinBase_090",
+      "b": "Block_RuinBase_093",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0613
+    },
+    {
+      "a": "Block_RuinBase_090",
+      "b": "Block_RuinBase_104",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0365
+    },
+    {
+      "a": "Block_RuinBase_090",
+      "b": "Block_RuinBase_105",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_090",
+      "b": "Block_RuinBase_106",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_090",
+      "b": "Block_RuinBase_107",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_090",
+      "b": "Block_RuinBase_108",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0367
+    },
+    {
+      "a": "Block_RuinBase_090",
+      "b": "Block_RuinBase_109",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_091",
+      "b": "Block_RuinBase_092",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0608
+    },
+    {
+      "a": "Block_RuinBase_091",
+      "b": "Block_RuinBase_093",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2239
+    },
+    {
+      "a": "Block_RuinBase_091",
+      "b": "Block_RuinBase_104",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0107
+    },
+    {
+      "a": "Block_RuinBase_091",
+      "b": "Block_RuinBase_105",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_091",
+      "b": "Block_RuinBase_106",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_091",
+      "b": "Block_RuinBase_107",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_091",
+      "b": "Block_RuinBase_108",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0107
+    },
+    {
+      "a": "Block_RuinBase_091",
+      "b": "Block_RuinBase_109",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0383
+    },
+    {
+      "a": "Block_RuinBase_092",
+      "b": "Block_RuinBase_093",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3515
+    },
+    {
+      "a": "Block_RuinBase_092",
+      "b": "Block_RuinBase_094",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2224
+    },
+    {
+      "a": "Block_RuinBase_092",
+      "b": "Block_RuinBase_095",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0614
+    },
+    {
+      "a": "Block_RuinBase_092",
+      "b": "Block_RuinBase_106",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0363
+    },
+    {
+      "a": "Block_RuinBase_092",
+      "b": "Block_RuinBase_107",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_092",
+      "b": "Block_RuinBase_108",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_092",
+      "b": "Block_RuinBase_109",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_092",
+      "b": "Block_RuinBase_110",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_092",
+      "b": "Block_RuinBase_111",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_093",
+      "b": "Block_RuinBase_094",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0612
+    },
+    {
+      "a": "Block_RuinBase_093",
+      "b": "Block_RuinBase_095",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2242
+    },
+    {
+      "a": "Block_RuinBase_093",
+      "b": "Block_RuinBase_106",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0103
+    },
+    {
+      "a": "Block_RuinBase_093",
+      "b": "Block_RuinBase_107",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_093",
+      "b": "Block_RuinBase_108",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_093",
+      "b": "Block_RuinBase_109",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_093",
+      "b": "Block_RuinBase_110",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_093",
+      "b": "Block_RuinBase_111",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0373
+    },
+    {
+      "a": "Block_RuinBase_094",
+      "b": "Block_RuinBase_095",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3504
+    },
+    {
+      "a": "Block_RuinBase_094",
+      "b": "Block_RuinBase_108",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0391
+    },
+    {
+      "a": "Block_RuinBase_094",
+      "b": "Block_RuinBase_109",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0105
+    },
+    {
+      "a": "Block_RuinBase_094",
+      "b": "Block_RuinBase_110",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_094",
+      "b": "Block_RuinBase_111",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_095",
+      "b": "Block_RuinBase_108",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0101
+    },
+    {
+      "a": "Block_RuinBase_095",
+      "b": "Block_RuinBase_109",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_095",
+      "b": "Block_RuinBase_110",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_095",
+      "b": "Block_RuinBase_111",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_096",
+      "b": "Block_RuinBase_097",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.35
+    },
+    {
+      "a": "Block_RuinBase_096",
+      "b": "Block_RuinBase_098",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2244
+    },
+    {
+      "a": "Block_RuinBase_096",
+      "b": "Block_RuinBase_099",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0611
+    },
+    {
+      "a": "Block_RuinBase_096",
+      "b": "Block_RuinBase_112",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_096",
+      "b": "Block_RuinBase_113",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_096",
+      "b": "Block_RuinBase_114",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_096",
+      "b": "Block_RuinBase_115",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.01
+    },
+    {
+      "a": "Block_RuinBase_097",
+      "b": "Block_RuinBase_098",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0611
+    },
+    {
+      "a": "Block_RuinBase_097",
+      "b": "Block_RuinBase_099",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2246
+    },
+    {
+      "a": "Block_RuinBase_097",
+      "b": "Block_RuinBase_112",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_097",
+      "b": "Block_RuinBase_113",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_097",
+      "b": "Block_RuinBase_114",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0103
+    },
+    {
+      "a": "Block_RuinBase_097",
+      "b": "Block_RuinBase_115",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0391
+    },
+    {
+      "a": "Block_RuinBase_098",
+      "b": "Block_RuinBase_099",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3523
+    },
+    {
+      "a": "Block_RuinBase_098",
+      "b": "Block_RuinBase_100",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2237
+    },
+    {
+      "a": "Block_RuinBase_098",
+      "b": "Block_RuinBase_101",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0615
+    },
+    {
+      "a": "Block_RuinBase_098",
+      "b": "Block_RuinBase_112",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0369
+    },
+    {
+      "a": "Block_RuinBase_098",
+      "b": "Block_RuinBase_113",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_098",
+      "b": "Block_RuinBase_114",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_098",
+      "b": "Block_RuinBase_115",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_098",
+      "b": "Block_RuinBase_116",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_098",
+      "b": "Block_RuinBase_117",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0101
+    },
+    {
+      "a": "Block_RuinBase_099",
+      "b": "Block_RuinBase_100",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0609
+    },
+    {
+      "a": "Block_RuinBase_099",
+      "b": "Block_RuinBase_101",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2239
+    },
+    {
+      "a": "Block_RuinBase_099",
+      "b": "Block_RuinBase_112",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0104
+    },
+    {
+      "a": "Block_RuinBase_099",
+      "b": "Block_RuinBase_113",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0361
+    },
+    {
+      "a": "Block_RuinBase_099",
+      "b": "Block_RuinBase_114",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_099",
+      "b": "Block_RuinBase_115",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_099",
+      "b": "Block_RuinBase_116",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_099",
+      "b": "Block_RuinBase_117",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0381
+    },
+    {
+      "a": "Block_RuinBase_100",
+      "b": "Block_RuinBase_101",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3521
+    },
+    {
+      "a": "Block_RuinBase_100",
+      "b": "Block_RuinBase_102",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2247
+    },
+    {
+      "a": "Block_RuinBase_100",
+      "b": "Block_RuinBase_103",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0609
+    },
+    {
+      "a": "Block_RuinBase_100",
+      "b": "Block_RuinBase_114",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_100",
+      "b": "Block_RuinBase_115",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_100",
+      "b": "Block_RuinBase_116",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_100",
+      "b": "Block_RuinBase_117",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_100",
+      "b": "Block_RuinBase_118",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_100",
+      "b": "Block_RuinBase_119",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_101",
+      "b": "Block_RuinBase_102",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0614
+    },
+    {
+      "a": "Block_RuinBase_101",
+      "b": "Block_RuinBase_103",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.224
+    },
+    {
+      "a": "Block_RuinBase_101",
+      "b": "Block_RuinBase_114",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_101",
+      "b": "Block_RuinBase_115",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0372
+    },
+    {
+      "a": "Block_RuinBase_101",
+      "b": "Block_RuinBase_116",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_101",
+      "b": "Block_RuinBase_117",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_101",
+      "b": "Block_RuinBase_118",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0102
+    },
+    {
+      "a": "Block_RuinBase_101",
+      "b": "Block_RuinBase_119",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_102",
+      "b": "Block_RuinBase_103",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.351
+    },
+    {
+      "a": "Block_RuinBase_102",
+      "b": "Block_RuinBase_104",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2249
+    },
+    {
+      "a": "Block_RuinBase_102",
+      "b": "Block_RuinBase_105",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0608
+    },
+    {
+      "a": "Block_RuinBase_102",
+      "b": "Block_RuinBase_116",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_102",
+      "b": "Block_RuinBase_117",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0099
+    },
+    {
+      "a": "Block_RuinBase_102",
+      "b": "Block_RuinBase_118",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_102",
+      "b": "Block_RuinBase_119",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_102",
+      "b": "Block_RuinBase_120",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_102",
+      "b": "Block_RuinBase_121",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_103",
+      "b": "Block_RuinBase_104",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.061
+    },
+    {
+      "a": "Block_RuinBase_103",
+      "b": "Block_RuinBase_105",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2241
+    },
+    {
+      "a": "Block_RuinBase_103",
+      "b": "Block_RuinBase_116",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_103",
+      "b": "Block_RuinBase_117",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0379
+    },
+    {
+      "a": "Block_RuinBase_103",
+      "b": "Block_RuinBase_118",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_103",
+      "b": "Block_RuinBase_119",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_103",
+      "b": "Block_RuinBase_120",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0099
+    },
+    {
+      "a": "Block_RuinBase_103",
+      "b": "Block_RuinBase_121",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_104",
+      "b": "Block_RuinBase_105",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3488
+    },
+    {
+      "a": "Block_RuinBase_104",
+      "b": "Block_RuinBase_106",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.225
+    },
+    {
+      "a": "Block_RuinBase_104",
+      "b": "Block_RuinBase_107",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0609
+    },
+    {
+      "a": "Block_RuinBase_104",
+      "b": "Block_RuinBase_118",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0361
+    },
+    {
+      "a": "Block_RuinBase_104",
+      "b": "Block_RuinBase_119",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_104",
+      "b": "Block_RuinBase_120",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_104",
+      "b": "Block_RuinBase_121",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_104",
+      "b": "Block_RuinBase_122",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_104",
+      "b": "Block_RuinBase_123",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_105",
+      "b": "Block_RuinBase_106",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0606
+    },
+    {
+      "a": "Block_RuinBase_105",
+      "b": "Block_RuinBase_107",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2244
+    },
+    {
+      "a": "Block_RuinBase_105",
+      "b": "Block_RuinBase_118",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0108
+    },
+    {
+      "a": "Block_RuinBase_105",
+      "b": "Block_RuinBase_119",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0383
+    },
+    {
+      "a": "Block_RuinBase_105",
+      "b": "Block_RuinBase_120",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_105",
+      "b": "Block_RuinBase_121",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_105",
+      "b": "Block_RuinBase_122",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0107
+    },
+    {
+      "a": "Block_RuinBase_105",
+      "b": "Block_RuinBase_123",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0383
+    },
+    {
+      "a": "Block_RuinBase_106",
+      "b": "Block_RuinBase_107",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3498
+    },
+    {
+      "a": "Block_RuinBase_106",
+      "b": "Block_RuinBase_108",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_106",
+      "b": "Block_RuinBase_109",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0613
+    },
+    {
+      "a": "Block_RuinBase_106",
+      "b": "Block_RuinBase_120",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_106",
+      "b": "Block_RuinBase_121",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_106",
+      "b": "Block_RuinBase_122",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_106",
+      "b": "Block_RuinBase_123",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_106",
+      "b": "Block_RuinBase_124",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_106",
+      "b": "Block_RuinBase_125",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_107",
+      "b": "Block_RuinBase_108",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0608
+    },
+    {
+      "a": "Block_RuinBase_107",
+      "b": "Block_RuinBase_109",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2234
+    },
+    {
+      "a": "Block_RuinBase_107",
+      "b": "Block_RuinBase_120",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.01
+    },
+    {
+      "a": "Block_RuinBase_107",
+      "b": "Block_RuinBase_121",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_107",
+      "b": "Block_RuinBase_122",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_107",
+      "b": "Block_RuinBase_123",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_107",
+      "b": "Block_RuinBase_124",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0106
+    },
+    {
+      "a": "Block_RuinBase_107",
+      "b": "Block_RuinBase_125",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.037
+    },
+    {
+      "a": "Block_RuinBase_108",
+      "b": "Block_RuinBase_109",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3526
+    },
+    {
+      "a": "Block_RuinBase_108",
+      "b": "Block_RuinBase_110",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2222
+    },
+    {
+      "a": "Block_RuinBase_108",
+      "b": "Block_RuinBase_111",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0614
+    },
+    {
+      "a": "Block_RuinBase_108",
+      "b": "Block_RuinBase_122",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_108",
+      "b": "Block_RuinBase_123",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_108",
+      "b": "Block_RuinBase_124",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_108",
+      "b": "Block_RuinBase_125",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_108",
+      "b": "Block_RuinBase_126",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_108",
+      "b": "Block_RuinBase_127",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_109",
+      "b": "Block_RuinBase_110",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.061
+    },
+    {
+      "a": "Block_RuinBase_109",
+      "b": "Block_RuinBase_111",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2248
+    },
+    {
+      "a": "Block_RuinBase_109",
+      "b": "Block_RuinBase_122",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.01
+    },
+    {
+      "a": "Block_RuinBase_109",
+      "b": "Block_RuinBase_123",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_109",
+      "b": "Block_RuinBase_124",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_109",
+      "b": "Block_RuinBase_125",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_109",
+      "b": "Block_RuinBase_126",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0098
+    },
+    {
+      "a": "Block_RuinBase_109",
+      "b": "Block_RuinBase_127",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_110",
+      "b": "Block_RuinBase_111",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3501
+    },
+    {
+      "a": "Block_RuinBase_110",
+      "b": "Block_RuinBase_124",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.0389
+    },
+    {
+      "a": "Block_RuinBase_110",
+      "b": "Block_RuinBase_125",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0102
+    },
+    {
+      "a": "Block_RuinBase_110",
+      "b": "Block_RuinBase_126",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_110",
+      "b": "Block_RuinBase_127",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_111",
+      "b": "Block_RuinBase_124",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.01
+    },
+    {
+      "a": "Block_RuinBase_111",
+      "b": "Block_RuinBase_125",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.036
+    },
+    {
+      "a": "Block_RuinBase_111",
+      "b": "Block_RuinBase_126",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0616
+    },
+    {
+      "a": "Block_RuinBase_111",
+      "b": "Block_RuinBase_127",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2252
+    },
+    {
+      "a": "Block_RuinBase_112",
+      "b": "Block_RuinBase_113",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.351
+    },
+    {
+      "a": "Block_RuinBase_112",
+      "b": "Block_RuinBase_114",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2244
+    },
+    {
+      "a": "Block_RuinBase_112",
+      "b": "Block_RuinBase_115",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0614
+    },
+    {
+      "a": "Block_RuinBase_113",
+      "b": "Block_RuinBase_114",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0613
+    },
+    {
+      "a": "Block_RuinBase_113",
+      "b": "Block_RuinBase_115",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2228
+    },
+    {
+      "a": "Block_RuinBase_114",
+      "b": "Block_RuinBase_115",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.352
+    },
+    {
+      "a": "Block_RuinBase_114",
+      "b": "Block_RuinBase_116",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2229
+    },
+    {
+      "a": "Block_RuinBase_114",
+      "b": "Block_RuinBase_117",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0613
+    },
+    {
+      "a": "Block_RuinBase_115",
+      "b": "Block_RuinBase_116",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0606
+    },
+    {
+      "a": "Block_RuinBase_115",
+      "b": "Block_RuinBase_117",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2248
+    },
+    {
+      "a": "Block_RuinBase_116",
+      "b": "Block_RuinBase_117",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.349
+    },
+    {
+      "a": "Block_RuinBase_116",
+      "b": "Block_RuinBase_118",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2216
+    },
+    {
+      "a": "Block_RuinBase_116",
+      "b": "Block_RuinBase_119",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0609
+    },
+    {
+      "a": "Block_RuinBase_117",
+      "b": "Block_RuinBase_118",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0615
+    },
+    {
+      "a": "Block_RuinBase_117",
+      "b": "Block_RuinBase_119",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2245
+    },
+    {
+      "a": "Block_RuinBase_118",
+      "b": "Block_RuinBase_119",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3522
+    },
+    {
+      "a": "Block_RuinBase_118",
+      "b": "Block_RuinBase_120",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.223
+    },
+    {
+      "a": "Block_RuinBase_118",
+      "b": "Block_RuinBase_121",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0609
+    },
+    {
+      "a": "Block_RuinBase_119",
+      "b": "Block_RuinBase_120",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0613
+    },
+    {
+      "a": "Block_RuinBase_119",
+      "b": "Block_RuinBase_121",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2237
+    },
+    {
+      "a": "Block_RuinBase_120",
+      "b": "Block_RuinBase_121",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3533
+    },
+    {
+      "a": "Block_RuinBase_120",
+      "b": "Block_RuinBase_122",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2233
+    },
+    {
+      "a": "Block_RuinBase_120",
+      "b": "Block_RuinBase_123",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0613
+    },
+    {
+      "a": "Block_RuinBase_121",
+      "b": "Block_RuinBase_122",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0609
+    },
+    {
+      "a": "Block_RuinBase_121",
+      "b": "Block_RuinBase_123",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2237
+    },
+    {
+      "a": "Block_RuinBase_122",
+      "b": "Block_RuinBase_123",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3527
+    },
+    {
+      "a": "Block_RuinBase_122",
+      "b": "Block_RuinBase_124",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2249
+    },
+    {
+      "a": "Block_RuinBase_122",
+      "b": "Block_RuinBase_125",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0612
+    },
+    {
+      "a": "Block_RuinBase_123",
+      "b": "Block_RuinBase_124",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0613
+    },
+    {
+      "a": "Block_RuinBase_123",
+      "b": "Block_RuinBase_125",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2248
+    },
+    {
+      "a": "Block_RuinBase_124",
+      "b": "Block_RuinBase_125",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3515
+    },
+    {
+      "a": "Block_RuinBase_124",
+      "b": "Block_RuinBase_126",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2224
+    },
+    {
+      "a": "Block_RuinBase_124",
+      "b": "Block_RuinBase_127",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0608
+    },
+    {
+      "a": "Block_RuinBase_125",
+      "b": "Block_RuinBase_126",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.0613
+    },
+    {
+      "a": "Block_RuinBase_125",
+      "b": "Block_RuinBase_127",
+      "kind": "contact",
+      "strength": 1.148,
+      "area": 0.2241
+    },
+    {
+      "a": "Block_RuinBase_126",
+      "b": "Block_RuinBase_127",
+      "kind": "contact",
+      "strength": 1.512,
+      "area": 0.3539
+    }
+  ],
+  "anchors": [
+    "Block_RuinBase_000",
+    "Block_RuinBase_001",
+    "Block_RuinBase_002",
+    "Block_RuinBase_003",
+    "Block_RuinBase_004",
+    "Block_RuinBase_005",
+    "Block_RuinBase_006",
+    "Block_RuinBase_007",
+    "Block_RuinBase_008",
+    "Block_RuinBase_009",
+    "Block_RuinBase_010",
+    "Block_RuinBase_011",
+    "Block_RuinBase_012",
+    "Block_RuinBase_013",
+    "Block_RuinBase_014",
+    "Block_RuinBase_015",
+    "Block_RuinBase_016",
+    "Block_RuinBase_017",
+    "Block_RuinBase_018",
+    "Block_RuinBase_019",
+    "Block_RuinBase_020",
+    "Block_RuinBase_021",
+    "Block_RuinBase_022",
+    "Block_RuinBase_023",
+    "Block_RuinBase_024",
+    "Block_RuinBase_025",
+    "Block_RuinBase_026",
+    "Block_RuinBase_027",
+    "Block_RuinBase_028",
+    "Block_RuinBase_029",
+    "Block_RuinBase_030",
+    "Block_RuinBase_031",
+    "Block_RuinBase_032",
+    "Block_RuinBase_033",
+    "Block_RuinBase_034",
+    "Block_RuinBase_035",
+    "Block_RuinBase_036",
+    "Block_RuinBase_037",
+    "Block_RuinBase_038",
+    "Block_RuinBase_039",
+    "Block_RuinBase_040",
+    "Block_RuinBase_041",
+    "Block_RuinBase_042",
+    "Block_RuinBase_043",
+    "Block_RuinBase_044",
+    "Block_RuinBase_045",
+    "Block_RuinBase_046",
+    "Block_RuinBase_047",
+    "Block_RuinBase_048",
+    "Block_RuinBase_049",
+    "Block_RuinBase_050",
+    "Block_RuinBase_051",
+    "Block_RuinBase_052",
+    "Block_RuinBase_053",
+    "Block_RuinBase_054",
+    "Block_RuinBase_055",
+    "Block_RuinBase_056",
+    "Block_RuinBase_057",
+    "Block_RuinBase_058",
+    "Block_RuinBase_059",
+    "Block_RuinBase_060",
+    "Block_RuinBase_061",
+    "Block_RuinBase_062",
+    "Block_RuinBase_063",
+    "Block_RuinBase_064",
+    "Block_RuinBase_065",
+    "Block_RuinBase_066",
+    "Block_RuinBase_067",
+    "Block_RuinBase_068",
+    "Block_RuinBase_069",
+    "Block_RuinBase_070",
+    "Block_RuinBase_071",
+    "Block_RuinBase_072",
+    "Block_RuinBase_073",
+    "Block_RuinBase_074",
+    "Block_RuinBase_075",
+    "Block_RuinBase_076",
+    "Block_RuinBase_077",
+    "Block_RuinBase_078",
+    "Block_RuinBase_079",
+    "Block_RuinBase_080",
+    "Block_RuinBase_081",
+    "Block_RuinBase_082",
+    "Block_RuinBase_083",
+    "Block_RuinBase_084",
+    "Block_RuinBase_085",
+    "Block_RuinBase_086",
+    "Block_RuinBase_087",
+    "Block_RuinBase_088",
+    "Block_RuinBase_089",
+    "Block_RuinBase_090",
+    "Block_RuinBase_091",
+    "Block_RuinBase_092",
+    "Block_RuinBase_093",
+    "Block_RuinBase_094",
+    "Block_RuinBase_095",
+    "Block_RuinBase_096",
+    "Block_RuinBase_097",
+    "Block_RuinBase_098",
+    "Block_RuinBase_099",
+    "Block_RuinBase_100",
+    "Block_RuinBase_101",
+    "Block_RuinBase_102",
+    "Block_RuinBase_103",
+    "Block_RuinBase_104",
+    "Block_RuinBase_105",
+    "Block_RuinBase_106",
+    "Block_RuinBase_107",
+    "Block_RuinBase_108",
+    "Block_RuinBase_109",
+    "Block_RuinBase_110",
+    "Block_RuinBase_111",
+    "Block_RuinBase_112",
+    "Block_RuinBase_113",
+    "Block_RuinBase_114",
+    "Block_RuinBase_115",
+    "Block_RuinBase_116",
+    "Block_RuinBase_117",
+    "Block_RuinBase_118",
+    "Block_RuinBase_119",
+    "Block_RuinBase_120",
+    "Block_RuinBase_121",
+    "Block_RuinBase_122",
+    "Block_RuinBase_123",
+    "Block_RuinBase_124",
+    "Block_RuinBase_125",
+    "Block_RuinBase_126",
+    "Block_RuinBase_127"
+  ],
+  "block_counts": {}
+}

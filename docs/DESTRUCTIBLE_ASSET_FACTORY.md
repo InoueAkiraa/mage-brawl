@@ -144,8 +144,8 @@ No Editor: `DestructibleBuildingStudio.RunFactory` / `RunBatchPlanOnly` / `RunHi
 `HierarchyManifestBinder` prefere `*.hier.manifest.json`, spawna shards `Block_Frag_*` ausentes e desativa shells expandidos ao montar prefabs/lab.
 
 Cobertura de arenas (todas as estruturas elegíveis): menu  
-`Brawl Arcano/Destruction/Generate Structure Coverage Report` (Editor inspector path) **ou** `Run Coverage Report (headless)` / Studio **Coverage** (mesmo `structure_coverage_report.py`). 
-→ `docs/unity/destruction_structure_coverage.json`.
+`Run Coverage Report (headless)` / Studio **Coverage** → `structure_coverage_report.py` → `docs/unity/destruction_structure_coverage.json` (fidelidade v6).  
+`Generate Structure Bind Audit (Editor)` → `docs/unity/destruction_structure_bind_audit.json` (bind por prefab; schema distinto — não misturar).
 
 ## Fragmentação (bake)
 

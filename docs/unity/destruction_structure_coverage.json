@@ -1,6 +1,6 @@
 {
   "schema": "destruction.structure_coverage.v6",
-  "generated_at_utc": "2026-12-09T03:42:13.326731+00:00",
+  "generated_at_utc": "2026-12-09T03:50:51.405351+00:00",
   "source": "data/arenas/*.json + ArenaFactory + KitLayouts/Plans + Resources/Factory",
   "policy": {
     "bind_temporary": true,
@@ -1593,8 +1593,8 @@
             "gate_33.fbx"
           ],
           "runtime_plan": true,
-          "kit_layout": false,
-          "damage_kit_fbx": false,
+          "kit_layout": true,
+          "damage_kit_fbx": true,
           "prefer_factory": true,
           "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind gate_33 structural ashlar first (DamageKits only on miss)."
         }
@@ -4252,8 +4252,8 @@
             "gate_33.fbx"
           ],
           "runtime_plan": true,
-          "kit_layout": false,
-          "damage_kit_fbx": false,
+          "kit_layout": true,
+          "damage_kit_fbx": true,
           "prefer_factory": true,
           "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind gate_33 structural ashlar first (DamageKits only on miss)."
         },
@@ -4597,8 +4597,8 @@
             "gate_33.fbx"
           ],
           "runtime_plan": true,
-          "kit_layout": false,
-          "damage_kit_fbx": false,
+          "kit_layout": true,
+          "damage_kit_fbx": true,
           "prefer_factory": true,
           "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind gate_33 structural ashlar first (DamageKits only on miss)."
         },
@@ -5474,8 +5474,8 @@
             "gate_33.fbx"
           ],
           "runtime_plan": true,
-          "kit_layout": false,
-          "damage_kit_fbx": false,
+          "kit_layout": true,
+          "damage_kit_fbx": true,
           "prefer_factory": true,
           "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind gate_33 structural ashlar first (DamageKits only on miss)."
         },

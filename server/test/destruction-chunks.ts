@@ -252,6 +252,33 @@ if (towerCells.length < 183) {
   fail(`tower must keep full structural ashlar (≥183), got ${towerCells.length} — 64-clip regression`);
 }
 
+// Hero kits (non-PreferFactory) must stay dense ashlar — not anonymous grid.
+for (const [kind, minChunks] of [
+  ["tree", 20],
+  ["statue", 40],
+  ["glacier_portal", 40],
+] as const) {
+  const sd: StructureDef = {
+    id: `s_${kind}_kit`,
+    kind,
+    shape: kind === "tree" || kind === "statue" ? "cyl" : "box",
+    x: 0,
+    z: 0,
+    h: kind.includes("portal") ? 7 : 5,
+    w: 4,
+    d: 2,
+    r: 0.5,
+    hp: 100,
+  };
+  const cells = layoutChunks(sd);
+  if (cells.length < minChunks) {
+    fail(`${kind} kit ashlar too sparse: ${cells.length} < ${minChunks}`);
+  }
+  if (!cells.every((c) => c.name.startsWith("Block_"))) {
+    fail(`${kind} kit must keep Block_* names`);
+  }
+}
+
 // Factory-only stems must PreferFactory (not anonymous grid) so ids match client Factory FBX.
 for (const kind of ["gate", "stairs", "window", "door", "foundation"] as const) {
   if (!preferFactoryKind(kind)) fail(`${kind} must be PreferFactory`);

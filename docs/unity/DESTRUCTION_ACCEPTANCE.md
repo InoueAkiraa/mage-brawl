@@ -34,8 +34,11 @@ blender --background --factory-startup --python tools/asset_factory/render_previ
   --out unity/Assets/BrawlArcano/Art/Generated/Buildings/wall_stone_42_preview.png
 ```
 
-Editor (sem PlayMode): `Brawl Arcano/Destruction/Generate Structure Coverage Report`  
-Gera `docs/unity/destruction_structure_coverage.json` com `total/eligible/bound/failed` por arena prefab.
+Editor bind audit (sem PlayMode): `Brawl Arcano/Destruction/Generate Structure Bind Audit (Editor)`  
+→ `docs/unity/destruction_structure_bind_audit.json` (`total/eligible/bound/failed` por prefab).  
+Fidelidade headless (schema v6): `Run Coverage Report (headless)` / `structure_coverage_report.py` → `docs/unity/destruction_structure_coverage.json` (não sobrescrever com o audit Editor).
+
+**Escopo “todas as construções”:** toda estrutura **elegível** (não-`fixed`) tem ashlar localizado. Exceções intencionais de gameplay: `bigtree` perimetral na Floresta e `obelisk` em Traps (`fixed: true`, HP 9999) — não bindam ashlar.
 
 Auditoria consolidada (headless):
 ```bash
@@ -85,5 +88,6 @@ Não versionar licenças/tokens (estão no `.gitignore`). Personal só se a cont
    - Só copiar o XML **sem** token de acesso costuma falhar headless — por isso email/senha é o caminho mais confiável nesta VM.
 4. Readiness (sem licença): `python3 tools/unity_pipeline/destruction_physx_readiness.py` → `docs/unity/destruction_physx_readiness.json` (`headless_ready`).
 5. Gate PhysX A–M: `python3 tools/unity_pipeline/destruction_physx_gate.py` → EditMode+PlayMode + `destruction_lab_suite_t.json` (`failed: 0`, **`physx: true`**, **`proxy: false`**) + metrics `destruction.test_m.physx.v1` em `docs/unity/destruction_test_m_physx_metrics.json` (summary em `destruction_test_m_physx.json`). O proxy headless (`write_lab_suite_t_proxy.py`) **não** satisfaz o gate.
+6. **No Windows com Hub já logado (Store ok):** `powershell -File tools/unity_pipeline/run_physx_gate_local.ps1` (ou `run_physx_gate_local.sh` no Linux) e faça commit dos artefatos gerados.
 
 Enterprise/Industry/serial legado: `alf` + https://license.unity3d.com/manual ainda vale (`python3 tools/unity_pipeline/unity_personal_license.py alf`).

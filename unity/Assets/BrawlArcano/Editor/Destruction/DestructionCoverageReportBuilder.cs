@@ -25,24 +25,28 @@ namespace BrawlArcano.EditorTools {
             public bool ok;
         }
         [Serializable] class CoverageReport {
+            public string schema;
             public string generatedAtUtc;
             public string catalogAssetPath;
+            public string note;
             public ArenaRow[] arenas;
             public bool ok;
         }
 
-        const string Menu = "Brawl Arcano/Destruction/Generate Structure Coverage Report";
+        // Prefab bind audit — do NOT overwrite headless fidelity report
+        // (docs/unity/destruction_structure_coverage.json from structure_coverage_report.py).
+        const string Menu = "Brawl Arcano/Destruction/Generate Structure Bind Audit (Editor)";
         const string CatalogPath = "Assets/BrawlArcano/Baked/Data/GameCatalog.asset";
 
         [MenuItem(Menu)]
         public static void Generate(){
             var report = Build();
             var root = Path.GetFullPath(Path.Combine(Application.dataPath, "..", ".."));
-            var outPath = Path.Combine(root, "docs", "unity", "destruction_structure_coverage.json");
+            var outPath = Path.Combine(root, "docs", "unity", "destruction_structure_bind_audit.json");
             Directory.CreateDirectory(Path.GetDirectoryName(outPath)!);
             File.WriteAllText(outPath, JsonUtility.ToJson(report, true) + "\n");
             AssetDatabase.Refresh();
-            Debug.Log($"[DestructionCoverage] ok={report.ok} arenas={report.arenas.Length} -> {outPath}");
+            Debug.Log($"[DestructionBindAudit] ok={report.ok} arenas={report.arenas.Length} -> {outPath}");
         }
 
         /// <summary>Programmatic entry for agents/tools.</summary>
@@ -103,8 +107,10 @@ namespace BrawlArcano.EditorTools {
                 EditorSceneManager.OpenScene(current.path, OpenSceneMode.Single);
 
             var report = new CoverageReport{
+                schema = "destruction.structure_bind_audit.v1",
                 generatedAtUtc = DateTime.UtcNow.ToString("o"),
                 catalogAssetPath = CatalogPath,
+                note = "Editor prefab bind audit. Fidelity/coverage stays in destruction_structure_coverage.json (headless).",
                 arenas = rows.ToArray(),
             };
             bool ok = true;

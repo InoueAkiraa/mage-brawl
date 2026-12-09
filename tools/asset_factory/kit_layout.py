@@ -1087,6 +1087,24 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
         return kit_tree(kind, seed=202, height=6.8, radius=0.55, drums=14), 202, "pillar"
     if kind == "statue":
         return kit_statue(seed=303), 303, "pillar"
+    # PreferFactory-only stems: keep KitLayouts aligned with Factory hier.manifest
+    # so DamageKit fallback ids match layoutFromFactory / client Factory FBX.
+    prefer_factory_stems = {
+        "gate": ("gate_33.hier.manifest.json", 33, 96),
+        "stairs": ("stairs_14.hier.manifest.json", 14, 48),
+        "window": ("window_08.hier.manifest.json", 8, 64),
+        "door": ("door_05.hier.manifest.json", 5, 32),
+        "foundation": ("foundation_02.hier.manifest.json", 2, 160),
+    }
+    if kind in prefer_factory_stems:
+        stem, seed, budget = prefer_factory_stems[kind]
+        factory = ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/Factory" / stem
+        uplift = _layout_from_factory_manifest(
+            kind, factory, seed=seed, generator=f"{stem.split('.')[0]}_factory", max_chunks=budget
+        )
+        if uplift:
+            return uplift
+        raise SystemExit(f"PreferFactory kind {kind} missing factory layout at {factory}")
     raise KeyError(kind)
 
 
@@ -1137,6 +1155,12 @@ KINDS = (
     "tree",
     "bigtree",
     "statue",
+    # PreferFactory stems (Factory hier → KitLayout for DamageKit fallback parity)
+    "gate",
+    "stairs",
+    "window",
+    "door",
+    "foundation",
 )
 
 
