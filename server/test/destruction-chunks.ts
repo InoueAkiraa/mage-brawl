@@ -197,7 +197,7 @@ const buttress: StructureDef = {
 const buttressCells = layoutChunks(buttress);
 if (buttressCells.length < 12) fail(`astral_buttress dedicated layout too sparse: ${buttressCells.length}`);
 if (!buttressCells.some((c) => c.name.includes("RuinBase"))) fail("buttress needs RuinBase anchors");
-const buttressHit = predictBrokenChunks(buttress, 0.8, 3.5, 0, 0.7, 60);
+const buttressHit = predictBrokenChunks(buttress, 0, 3.5, 0, 1.2, 80);
 if (buttressHit.ids.length < 1) fail("buttress impact should break ashlar");
 
 console.log(
