@@ -1,8 +1,8 @@
 {
   "id": "volcano",
-  "name": "Templo Vulc\u00e2nico",
+  "name": "Templo Vulcânico",
   "order": 2,
-  "desc": "Arena pequena com po\u00e7as de lava que queimam e colunas de basalto para se esconder.",
+  "desc": "Arena pequena com poças de lava que queimam e colunas de basalto para se esconder.",
   "radius": 24,
   "killY": -12,
   "floors": [
@@ -377,6 +377,166 @@
       "w": 3.6,
       "d": 0.85,
       "ry": 0.8
+    },
+    {
+      "id": "s25",
+      "kind": "wall",
+      "shape": "box",
+      "x": 7,
+      "z": 7,
+      "h": 2.5,
+      "hp": 160,
+      "w": 3.5,
+      "d": 0.9,
+      "ry": 0.8
+    },
+    {
+      "id": "s26",
+      "kind": "wall",
+      "shape": "box",
+      "x": -7,
+      "z": 7,
+      "h": 2.5,
+      "hp": 160,
+      "w": 3.5,
+      "d": 0.9,
+      "ry": -0.8
+    },
+    {
+      "id": "s27",
+      "kind": "wall",
+      "shape": "box",
+      "x": 7,
+      "z": -7,
+      "h": 2.5,
+      "hp": 160,
+      "w": 3.5,
+      "d": 0.9,
+      "ry": 1.2
+    },
+    {
+      "id": "s28",
+      "kind": "wall",
+      "shape": "box",
+      "x": -7,
+      "z": -7,
+      "h": 2.5,
+      "hp": 160,
+      "w": 3.5,
+      "d": 0.9,
+      "ry": -1.2
+    },
+    {
+      "id": "s29",
+      "kind": "wall",
+      "shape": "box",
+      "x": 11,
+      "z": 0,
+      "h": 2.5,
+      "hp": 160,
+      "w": 3.5,
+      "d": 0.9,
+      "ry": 0.0
+    },
+    {
+      "id": "s30",
+      "kind": "wall",
+      "shape": "box",
+      "x": -11,
+      "z": 0,
+      "h": 2.5,
+      "hp": 160,
+      "w": 3.5,
+      "d": 0.9,
+      "ry": 1.57
+    },
+    {
+      "id": "s31",
+      "kind": "wall",
+      "shape": "box",
+      "x": 0,
+      "z": 11,
+      "h": 2.5,
+      "hp": 160,
+      "w": 3.5,
+      "d": 0.9,
+      "ry": 0.4
+    },
+    {
+      "id": "s32",
+      "kind": "wall",
+      "shape": "box",
+      "x": 0,
+      "z": -11,
+      "h": 2.5,
+      "hp": 160,
+      "w": 3.5,
+      "d": 0.9,
+      "ry": -0.4
+    },
+    {
+      "id": "s33",
+      "kind": "boulder",
+      "shape": "cyl",
+      "x": 5,
+      "z": 3,
+      "h": 1.5,
+      "hp": 85,
+      "r": 0.9
+    },
+    {
+      "id": "s34",
+      "kind": "boulder",
+      "shape": "cyl",
+      "x": -5,
+      "z": 3,
+      "h": 1.5,
+      "hp": 85,
+      "r": 0.9
+    },
+    {
+      "id": "s35",
+      "kind": "boulder",
+      "shape": "cyl",
+      "x": 5,
+      "z": -4,
+      "h": 1.5,
+      "hp": 85,
+      "r": 0.9
+    },
+    {
+      "id": "s36",
+      "kind": "boulder",
+      "shape": "cyl",
+      "x": -5,
+      "z": -4,
+      "h": 1.5,
+      "hp": 85,
+      "r": 0.9
+    },
+    {
+      "id": "s37",
+      "kind": "curtain",
+      "shape": "box",
+      "x": 0.0,
+      "z": 8.0,
+      "h": 3.0,
+      "hp": 140,
+      "w": 5.0,
+      "d": 0.85,
+      "ry": 0.0
+    },
+    {
+      "id": "s38",
+      "kind": "gate",
+      "shape": "box",
+      "x": 0.0,
+      "z": -8.0,
+      "h": 3.6,
+      "hp": 150,
+      "w": 4.4,
+      "d": 1.1,
+      "ry": 0.0
     }
   ],
   "theme": {

@@ -46,6 +46,7 @@ class StructureCoverageTests(unittest.TestCase):
             + fid.get("factory_prefer_runtime", 0)
         ) / max(1, report["summary"]["eligible"])
         self.assertGreaterEqual(dense, 0.50)
+        self.assertGreaterEqual(report["summary"]["authored_ashlar_ratio"], 0.50)
         self.assertGreater(fid.get("factory_prefer_runtime", 0), 0)
 
     def test_write_out(self):
