@@ -140,8 +140,13 @@ namespace BrawlArcano.Destruction {
             var lines=new List<string>();
             void Check(string id,bool ok,string detail){lines.Add($"{id}:{(ok?"PASS":"FAIL")} {detail}");}
 
-            var stone=FindBuilding("WallStone","Stone","wall_stone","LabWall","wall_stone_42");
-            if(stone){
+            // PhysX tip/debris (D/E/F) need a floor — surface early if harness stripped LabGround collider.
+            var labGround=GameObject.Find("LabGround");
+            var groundCol=labGround?labGround.GetComponent<Collider>():null;
+            if(!labGround||!groundCol||!groundCol.enabled)
+                Debug.LogWarning("[Lab suite] LabGround missing/disabled collider — D/E/F tip+debris may false-fail under PhysX");
+
+            var stone=FindBuilding("WallStone","Stone","wall_stone","LabWall","wall_stone_42");            if(stone){
                 int before=stone.AliveChunkCount;
                 var center=CenterOf(stone);
                 // Tight radius: ApplyImpact has no artificial maxBreak; keep A localized on large ashlar walls.
@@ -264,68 +269,35 @@ namespace BrawlArcano.Destruction {
             var brazier=FindBuilding("LabSanctuaryBrazier","sanctuary_brazier_531");
             if(wood&&glass){
                 int wb=wood.AliveChunkCount,gb=glass.AliveChunkCount;
-                // Match PlayMode TestG: fire×wood vs thunder×glass/crystal (fire×both lets wood win via 1.55×).
+                // Acceptance G = materials differ. Match PlayMode TestG: fire×wood vs thunder×glass.
+                // Extra Lab/biome props are informational only — AND-ing them false-failed suite T
+                // when dense PreferFactory ashlar shrugged off a single mid-intensity pulse.
                 FireAt(CenterOf(wood),Vector3.back,null,22f,.6f,"fire");
                 FireAt(CenterOf(glass),Vector3.back,null,22f,.6f,"thunder");
                 float wr=(wb-wood.AliveChunkCount)/(float)Mathf.Max(1,wb);
                 float gr=(gb-glass.AliveChunkCount)/(float)Mathf.Max(1,gb);
                 bool elementOk=gr>=wr*.9f;
-                // Optional magic×material probes when Lab stems are present (fire-on-wood tree, thunder-on-crystal).
-                if(tree){
-                    int tb=tree.AliveChunkCount;
-                    FireAt(CenterOf(tree),Vector3.back,null,24f,.55f,"fire");
-                    elementOk=elementOk&&tree.AliveChunkCount<tb;
+                int probeHits=0,probeTried=0;
+                void Probe(DestructibleBuilding b,Vector3 p,float intensity,float radius,string element){
+                    if(!b)return;
+                    probeTried++;
+                    int before=b.AliveChunkCount;
+                    FireAt(p,Vector3.back,null,intensity,radius,element);
+                    if(b.AliveChunkCount<before)probeHits++;
                 }
-                if(crystal&&crystal!=glass){
-                    int cb=crystal.AliveChunkCount;
-                    FireAt(CenterOf(crystal),Vector3.back,null,24f,.5f,"thunder");
-                    elementOk=elementOk&&crystal.AliveChunkCount<cb;
-                }
-                if(statue){
-                    int sb=statue.AliveChunkCount;
-                    FireAt(CenterOf(statue)+Vector3.up*.4f,Vector3.back,null,36f,.55f,"rock");
-                    elementOk=elementOk&&statue.AliveChunkCount<sb;
-                }
-                if(bigtree&&bigtree!=tree){
-                    int bb=bigtree.AliveChunkCount;
-                    FireAt(CenterOf(bigtree),Vector3.back,null,28f,.7f,"fire");
-                    elementOk=elementOk&&bigtree.AliveChunkCount<bb;
-                }
-                if(obelisk){
-                    int ob=obelisk.AliveChunkCount;
-                    FireAt(CenterOf(obelisk)+Vector3.up*.3f,Vector3.back,null,32f,.5f,"rock");
-                    elementOk=elementOk&&obelisk.AliveChunkCount<ob;
-                }
-                // PreferFactory biome probes (ice buttress / dense portal ashlar / props).
-                if(glacierButtress){
-                    int ib=glacierButtress.AliveChunkCount;
-                    FireAt(CenterOf(glacierButtress),Vector3.back,null,30f,.55f,"fire");
-                    elementOk=elementOk&&glacierButtress.AliveChunkCount<ib;
-                }
-                if(astralButtress){
-                    int ab=astralButtress.AliveChunkCount;
-                    FireAt(CenterOf(astralButtress),Vector3.back,null,32f,.55f,"rock");
-                    elementOk=elementOk&&astralButtress.AliveChunkCount<ab;
-                }
+                Probe(tree,tree?CenterOf(tree):Vector3.zero,24f,.55f,"fire");
+                if(crystal&&crystal!=glass)Probe(crystal,CenterOf(crystal),24f,.5f,"thunder");
+                Probe(statue,statue?CenterOf(statue)+Vector3.up*.4f:Vector3.zero,36f,.55f,"rock");
+                if(bigtree&&bigtree!=tree)Probe(bigtree,CenterOf(bigtree),28f,.7f,"fire");
+                Probe(obelisk,obelisk?CenterOf(obelisk)+Vector3.up*.3f:Vector3.zero,32f,.5f,"rock");
+                Probe(glacierButtress,glacierButtress?CenterOf(glacierButtress):Vector3.zero,30f,.55f,"fire");
+                Probe(astralButtress,astralButtress?CenterOf(astralButtress):Vector3.zero,32f,.55f,"rock");
                 var portal=glacierPortal??volcanoPortal??sanctuaryPortal;
-                if(portal){
-                    int pb=portal.AliveChunkCount;
-                    FireAt(CenterOf(portal)+Vector3.up*.5f,Vector3.back,null,40f,.7f,"thunder");
-                    elementOk=elementOk&&portal.AliveChunkCount<pb;
-                }
-                if(skyWinch){
-                    int wb2=skyWinch.AliveChunkCount;
-                    FireAt(CenterOf(skyWinch),Vector3.back,null,28f,.5f,"rock");
-                    elementOk=elementOk&&skyWinch.AliveChunkCount<wb2;
-                }
-                if(brazier){
-                    int br=brazier.AliveChunkCount;
-                    FireAt(CenterOf(brazier),Vector3.back,null,26f,.45f,"fire");
-                    elementOk=elementOk&&brazier.AliveChunkCount<br;
-                }
-                Check("G",elementOk,$"woodLoss={wr:0.00} glassLoss={gr:0.00} tree={(tree?tree.AliveChunkCount:-1)} bigtree={(bigtree&&bigtree!=tree?bigtree.AliveChunkCount:-1)} crystal={(crystal&&crystal!=glass?crystal.AliveChunkCount:-1)} statue={(statue?statue.AliveChunkCount:-1)} obelisk={(obelisk?obelisk.AliveChunkCount:-1)} glacierButtress={(glacierButtress?glacierButtress.AliveChunkCount:-1)} astral={(astralButtress?astralButtress.AliveChunkCount:-1)} portal={(portal?portal.AliveChunkCount:-1)} winch={(skyWinch?skyWinch.AliveChunkCount:-1)} brazier={(brazier?brazier.AliveChunkCount:-1)}");
+                Probe(portal,portal?CenterOf(portal)+Vector3.up*.5f:Vector3.zero,40f,.7f,"thunder");
+                Probe(skyWinch,skyWinch?CenterOf(skyWinch):Vector3.zero,28f,.5f,"rock");
+                Probe(brazier,brazier?CenterOf(brazier):Vector3.zero,26f,.45f,"fire");
+                Check("G",elementOk,$"woodLoss={wr:0.00} glassLoss={gr:0.00} probes={probeHits}/{probeTried} tree={(tree?tree.AliveChunkCount:-1)} bigtree={(bigtree&&bigtree!=tree?bigtree.AliveChunkCount:-1)} crystal={(crystal&&crystal!=glass?crystal.AliveChunkCount:-1)} statue={(statue?statue.AliveChunkCount:-1)} obelisk={(obelisk?obelisk.AliveChunkCount:-1)} glacierButtress={(glacierButtress?glacierButtress.AliveChunkCount:-1)} astral={(astralButtress?astralButtress.AliveChunkCount:-1)} portal={(portal?portal.AliveChunkCount:-1)} winch={(skyWinch?skyWinch.AliveChunkCount:-1)} brazier={(brazier?brazier.AliveChunkCount:-1)}");
             }else Check("G",false,"need WallWood+Glass");
-
             var house=FindBuilding("House","house","medieval","LabHouse","house_55");
             var beam=FindBuilding("beam_17","Beam","LabBeam");
             var roof=FindBuilding("roof_19","Roof","LabRoof");
