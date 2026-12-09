@@ -208,6 +208,18 @@ namespace BrawlArcano.EditorTools {
             UnityEngine.Debug.Log("[AssetFactory] headless Suite T proxy refreshed (physx:false).");
         }
 
+        [MenuItem(Menu+"Validate Factory Structural Parity")]
+        public static void MenuFactoryStructuralParity(){
+            RunPython(Path.Combine(RepoRoot,"tools","asset_factory","tests","test_factory_structural_parity.py"),"");
+            UnityEngine.Debug.Log("[AssetFactory] PreferFactory structural id parity checked.");
+        }
+
+        [MenuItem(Menu+"Run Acceptance A–M (headless)")]
+        public static void MenuAcceptanceAM(){
+            RunPython(Path.Combine(RepoRoot,"tools","asset_factory","tests","test_acceptance_am.py"),"");
+            UnityEngine.Debug.Log("[AssetFactory] headless acceptance A–M finished.");
+        }
+
         [MenuItem(Menu+"Sync Factory/DamageKits → Resources")]
         public static void MenuSyncResources(){
             SyncRuntimeResources();

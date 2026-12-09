@@ -55,11 +55,14 @@ namespace BrawlArcano.Destruction {
                 var key=string.IsNullOrEmpty(mc.name)?mc.id:mc.name;
                 if(string.IsNullOrEmpty(key))continue;
 
-                // Expanded shells stay as visuals only until children cover the region.
-                if(mc.expanded||mc.shell){
+                // Non-structural shells: visuals only. Structural shells stay in the graph —
+                // server layoutFromSource keeps structural===true even when shell/expanded.
+                if((mc.expanded||mc.shell)&&!mc.structural){
                     if(TryFind(byName,mc,out var shellTf)){
                         var col=shellTf.GetComponent<Collider>();
                         if(col)col.enabled=false;
+                        var mr=shellTf.GetComponent<MeshRenderer>();
+                        if(mr)mr.enabled=false;
                     }
                     continue;
                 }
@@ -83,16 +86,15 @@ namespace BrawlArcano.Destruction {
                 if(tf)bindList.Add(tf);
             }
 
-            // Hide shell meshes that were expanded (children now represent volume).
+            // Hide non-structural authored meshes (L4 Frag / cosmetic infill / non-structural shells).
             for(int i=0;i<man.chunks.Count;i++){
                 var mc=man.chunks[i];
-                if(!(mc.expanded||mc.shell))continue;
-                var key=string.IsNullOrEmpty(mc.name)?mc.id:mc.name;
-                if(string.IsNullOrEmpty(key))continue;
-                if(!byName.TryGetValue(key,out var shellTf)&&!( !string.IsNullOrEmpty(mc.id)&&byName.TryGetValue(mc.id,out shellTf)))
-                    continue;
-                var mr=shellTf.GetComponent<MeshRenderer>();
+                if(mc.structural)continue;
+                if(!TryFind(byName,mc,out var hideTf)||!hideTf)continue;
+                var mr=hideTf.GetComponent<MeshRenderer>();
                 if(mr)mr.enabled=false;
+                var col=hideTf.GetComponent<Collider>();
+                if(col)col.enabled=false;
             }
 
             if(bindList.Count==0)return false;

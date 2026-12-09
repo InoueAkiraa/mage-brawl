@@ -89,6 +89,17 @@ namespace BrawlArcano.EditorTools {
             }){text="Suite T proxy",style={flexGrow=1}});
             root.Add(syncRow);
 
+            var validateRow=new VisualElement{style={flexDirection=FlexDirection.Row,marginTop=6}};
+            validateRow.Add(new Button(()=>{
+                DestructibleBuildingStudio.MenuFactoryStructuralParity();
+                log.text="Factory structural parity (server layoutChunks ≡ hier structural ids).";
+            }){text="Structural parity",style={flexGrow=1}});
+            validateRow.Add(new Button(()=>{
+                DestructibleBuildingStudio.MenuAcceptanceAM();
+                log.text="Headless acceptance A–M finished (see Console).";
+            }){text="Accept A–M",style={flexGrow=1}});
+            root.Add(validateRow);
+
             var debug=new EnumField("Debug overlay",debugMode);
             debug.RegisterValueChangedCallback(e=>{
                 debugMode=(DestructionDebugDraw.Mode)e.newValue;
