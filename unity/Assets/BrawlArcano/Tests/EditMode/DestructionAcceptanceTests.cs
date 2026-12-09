@@ -15,6 +15,28 @@ public sealed class DestructionAcceptanceTests {
         return g;
     }
 
+    [Test] public void ApplyImpactHasNoArtificialMaxBreakCap(){
+        // Former maxBreak≈3+energy*0.08 under-broke vs server; radius must be the only localizer.
+        var root=new GameObject("wide_wall");
+        var building=root.AddComponent<DestructibleBuilding>();
+        var chunks=new Transform[12];
+        for(int i=0;i<12;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_Damage_{i:000}";
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3((i%6)-2.5f,(i/6)*.9f,0);
+            chunks[i]=g.transform;
+        }
+        building.BindChunks(chunks);
+        int before=building.AliveChunkCount;
+        var center=chunks[4].position;
+        Assert.That(building.ApplyImpact(DestructionImpact.FromSpell(center,Vector3.back,center+Vector3.back,80f,1.6f,"rock")),Is.True);
+        int broke=before-building.AliveChunkCount;
+        Assert.That(broke,Is.GreaterThan(4),"high-energy wide radius must break more than the old maxBreak formula");
+        Assert.That(building.AliveChunkCount,Is.GreaterThan(0),"must not vaporize entire wall");
+        Object.DestroyImmediate(root);
+    }
+
     [Test] public void TestA_LocalizedImpactOnlyNearbyChunks(){
         var hash=new ChunkSpatialHash(.4f);
         var centers=new Vector3[20];

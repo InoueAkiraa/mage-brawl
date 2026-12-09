@@ -254,9 +254,8 @@ namespace BrawlArcano.Destruction {
                 toDetach.Add(i);
             }
             // Prefer detaching finer levels first so a hit opens a hole without liberating whole modules.
+            // No artificial maxBreak — radius/intensity already localize; server predictBrokenChunks has no cap.
             toDetach.Sort((a,b)=>graph.Nodes[b].level.CompareTo(graph.Nodes[a].level));
-            int maxBreak=Mathf.Max(1,Mathf.CeilToInt(3f+energy*.08f));
-            if(toDetach.Count>maxBreak)toDetach.RemoveRange(maxBreak,toDetach.Count-maxBreak);
             for(int t=0;t<toDetach.Count;t++){
                 int idx=toDetach[t];
                 brokenIds.Add(graph.Nodes[idx].id);

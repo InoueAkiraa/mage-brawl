@@ -1,4 +1,5 @@
 import {
+  CHUNK_CONTACT_PAD,
   predictBrokenChunkIds,
   predictBrokenChunks,
   layoutChunks,
@@ -119,6 +120,10 @@ if (intactSolidAt(icewall, 0, 1.1, 0, 0.05, iceBroken)) fail("icewall broken cen
 const iceRay = sweepStructureSolid(icewall, -0.12, 1.1, 0, 0.12, 1.1, 0, 0.02, iceBroken);
 if (iceRay !== null) fail("short ray through icewall hole must not collide");
 
+if (CHUNK_CONTACT_PAD !== 0.12) {
+  fail(`CHUNK_CONTACT_PAD must stay 0.12 (Unity ContactPad parity), got ${CHUNK_CONTACT_PAD}`);
+}
+
 console.log(
-  `destruction-chunks ok columnCells=${cells.length} broken=${hit.length} treeTrunkH=${envTree.sizeY.toFixed(2)} treeBroken=${treeHit.length} wallHole=${holeIds.length} iceHole=${iceHit.ids.length} sweepBefore=${beforeSweep?.toFixed?.(3)}`,
+  `destruction-chunks ok columnCells=${cells.length} broken=${hit.length} treeTrunkH=${envTree.sizeY.toFixed(2)} treeBroken=${treeHit.length} wallHole=${holeIds.length} iceHole=${iceHit.ids.length} sweepBefore=${beforeSweep?.toFixed?.(3)} contactPad=${CHUNK_CONTACT_PAD}`,
 );

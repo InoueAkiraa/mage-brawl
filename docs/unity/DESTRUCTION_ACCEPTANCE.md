@@ -4,7 +4,7 @@ Evidence sources: headless Python (`simulate_destruction`, factory tests), EditM
 
 | ID | Requirement | Headless evidence | Unity evidence |
 |---|---|---|---|
-| **A** | Localized hole at impact | `simulate_destruction … --scenario A` → `localized`+`hole_probe` | PlayMode `TestA_*`; Lab fire at WallStone |
+| **A** | Localized hole at impact | `simulate_destruction … --scenario A` → `localized`+`hole_probe`; EditMode no artificial maxBreak | PlayMode `TestA_*`; Lab fire at WallStone |
 | **B** | Successive hits accumulate | `test_b_successive_hits` + sim `--scenario B` | Lab suite B / PlayMode `TestB_*` |
 | **C** | Support removal drops upper | sim C (wall/pillar/tower/bridge/house); server `predictBrokenChunks` cascade | PlayMode `TestC_*` |
 | **D** | Asymmetric base → tombamento | sim D + rigid proxy + `simulate_blender_phys_collapse.py --scenario D` (Bullet) | PlayMode `TestD_*` (PhysX tip motion) |

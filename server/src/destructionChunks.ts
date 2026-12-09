@@ -424,7 +424,10 @@ export type BrokenChunkHit = {
   centers: Array<{ x: number; y: number; z: number }>;
 };
 
-function aabbTouch(a: SizedCell, b: SizedCell, pad = 0.12): boolean {
+/** Contact pad for support neighbors — keep in sync with DestructibleBuilding.ContactPad (0.12). */
+export const CHUNK_CONTACT_PAD = 0.12;
+
+function aabbTouch(a: SizedCell, b: SizedCell, pad = CHUNK_CONTACT_PAD): boolean {
   return (
     Math.abs(a.x - b.x) <= a.hx + b.hx + pad &&
     Math.abs(a.y - b.y) <= a.hy + b.hy + pad &&
