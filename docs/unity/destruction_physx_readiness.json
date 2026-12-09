@@ -1,6 +1,6 @@
 {
   "schema": "destruction.physx_readiness.v1",
-  "generated_at_utc": "2026-12-09T00:57:56.675023+00:00",
+  "generated_at_utc": "2026-12-09T01:22:20.122236+00:00",
   "headless_ready": true,
   "license_ok": false,
   "physx_artifacts_present": false,
@@ -14,7 +14,7 @@
     "lab_smoke_playmode": true,
     "gate_script": true,
     "metrics_path_const": true,
-    "lab_suite_artifact": false,
+    "lab_suite_artifact": true,
     "metrics_artifact": false,
     "editmode_xml": false,
     "playmode_xml": false,

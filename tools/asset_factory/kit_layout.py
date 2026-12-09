@@ -354,6 +354,62 @@ def kit_footprint(*, seed: int = 404, floors: int = 4) -> KitLayout:
     return lay
 
 
+def kit_shrine(*, seed: int = 55) -> KitLayout:
+    """Plinth + niche walls + roof mass (not a solid wall-box)."""
+    rng = random.Random(seed)
+    lay = KitLayout("shrine")
+    w, d, h = 2.8, 2.2, 2.4
+    lay.add("RuinBase", (0, 0, 0.12), (w + 0.35, d + 0.35, 0.24), strength=1.5, anchored=True)
+    # Side walls with center niches (recessed DamageMiddle).
+    for side in (-1, 1):
+        x = side * (w * 0.42)
+        for i in range(4):
+            z = 0.4 + i * 0.45
+            stage = stage_for(z, h)
+            deep = d * (0.55 if i in (1, 2) else 0.85)
+            lay.add(
+                stage,
+                (x + rng.uniform(-0.01, 0.01), rng.uniform(-0.02, 0.02), z),
+                (0.38, deep, 0.4),
+                strength=1.1 if stage != "DamageTop" else 0.85,
+            )
+    # Back wall
+    for i in range(4):
+        z = 0.4 + i * 0.45
+        stage = stage_for(z, h)
+        lay.add(stage, (0, d * 0.38, z), (w * 0.85, 0.35, 0.4), strength=1.05)
+    # Columns at front corners
+    for side in (-1, 1):
+        lay.add("DamageLower", (side * w * 0.4, -d * 0.35, 0.7), (0.32, 0.32, 1.1), strength=1.15)
+        lay.add("DamageMiddle", (side * w * 0.4, -d * 0.35, 1.55), (0.28, 0.28, 0.7), strength=1.0)
+    # Roof / pediment
+    lay.add("DamageTop", (0, 0, h - 0.15), (w + 0.2, d + 0.15, 0.32), strength=0.82)
+    lay.add("DamageTop", (0, -0.1, h + 0.15), (w * 0.55, d * 0.4, 0.28), strength=0.75)
+    return lay
+
+
+def kit_reliquary(*, seed: int = 56) -> KitLayout:
+    """Small chest vault: heavy plinth, cavity walls, lid mass."""
+    rng = random.Random(seed)
+    lay = KitLayout("reliquary")
+    w, d, h = 2.2, 1.8, 2.0
+    lay.add("RuinBase", (0, 0, 0.1), (w + 0.25, d + 0.25, 0.22), strength=1.55, anchored=True)
+    for i in range(3):
+        z = 0.35 + i * 0.42
+        stage = stage_for(z, h)
+        # Hollow ring — skip center cell for cavity.
+        for j, (x, y) in enumerate(((-0.7, 0), (0.7, 0), (0, -0.55), (0, 0.55))):
+            lay.add(
+                stage,
+                (x + rng.uniform(-0.01, 0.01), y + rng.uniform(-0.01, 0.01), z),
+                (0.45, 0.4, 0.38),
+                strength=1.12 if i == 0 else 0.95,
+            )
+    lay.add("DamageTop", (0, 0, h - 0.12), (w * 0.95, d * 0.95, 0.28), strength=0.8)
+    lay.add("DamageTop", (0, 0, h + 0.12), (w * 0.55, d * 0.55, 0.2), strength=0.72)
+    return lay
+
+
 def kit_house(*, seed: int = 5) -> KitLayout:
     """5×4 facade shell with center-column door cavity (≥1.1×2.05 clear) for Lab suite H."""
     rng = random.Random(seed)
@@ -489,9 +545,9 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
     if kind == "ruin":
         return kit_wall(kind, seed=88, width=5.0, height=2.2, depth=0.6), 88, "stone_wall"
     if kind == "shrine":
-        return kit_wall(kind, seed=55, width=2.8, height=2.4, depth=2.2), 55, "house"
+        return kit_shrine(seed=55), 55, "shrine"
     if kind == "reliquary":
-        return kit_wall(kind, seed=56, width=2.2, height=2.0, depth=1.8), 56, "house"
+        return kit_reliquary(seed=56), 56, "reliquary"
     if kind == "tower":
         # Prefer wizard_tower factory ashlar when Resources Factory manifest exists (not 11 drums).
         factory = (

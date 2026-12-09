@@ -57,8 +57,8 @@
     },
     {
       "kind": "reliquary",
-      "chunks": 23,
-      "bonds": 53
+      "chunks": 15,
+      "bonds": 13
     },
     {
       "kind": "ruin",
@@ -77,8 +77,8 @@
     },
     {
       "kind": "shrine",
-      "chunks": 34,
-      "bonds": 82
+      "chunks": 19,
+      "bonds": 47
     },
     {
       "kind": "sky_winch",

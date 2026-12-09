@@ -195,25 +195,25 @@
     },
     {
       "kind": "shrine",
-      "chunks": 34,
-      "bonds": 82,
+      "chunks": 19,
+      "bonds": 47,
       "block_counts": {
-        "RuinBase": 6,
-        "DamageLower": 11,
-        "DamageMiddle": 11,
-        "DamageTop": 6
+        "RuinBase": 1,
+        "DamageLower": 8,
+        "DamageMiddle": 8,
+        "DamageTop": 2
       },
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/shrine.json"
     },
     {
       "kind": "reliquary",
-      "chunks": 23,
-      "bonds": 53,
+      "chunks": 15,
+      "bonds": 13,
       "block_counts": {
-        "RuinBase": 5,
-        "DamageLower": 5,
-        "DamageMiddle": 9,
-        "DamageTop": 4
+        "RuinBase": 1,
+        "DamageLower": 8,
+        "DamageMiddle": 4,
+        "DamageTop": 2
       },
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/reliquary.json"
     },

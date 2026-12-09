@@ -1,0 +1,199 @@
+[
+  {
+    "output": "damage_glacier_portal.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 42,
+    "block_counts": {
+      "RuinBase": 5,
+      "DamageLower": 8,
+      "DamageMiddle": 16,
+      "DamageTop": 13
+    },
+    "triangles": 2520,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Patina",
+      "StoneLight"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "glacier_portal"
+  },
+  {
+    "output": "damage_volcano_portal.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 84,
+    "block_counts": {
+      "RuinBase": 9,
+      "DamageLower": 19,
+      "DamageMiddle": 33,
+      "DamageTop": 23
+    },
+    "triangles": 5040,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark",
+      "StoneLight"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "volcano_portal"
+  },
+  {
+    "output": "damage_sanctuary_portal.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 84,
+    "block_counts": {
+      "RuinBase": 9,
+      "DamageLower": 19,
+      "DamageMiddle": 33,
+      "DamageTop": 23
+    },
+    "triangles": 5040,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark",
+      "StoneLight"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "sanctuary_portal"
+  },
+  {
+    "output": "damage_sky_winch.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 5,
+    "block_counts": {
+      "RuinBase": 1,
+      "DamageLower": 2,
+      "DamageMiddle": 1,
+      "DamageTop": 1
+    },
+    "triangles": 300,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark",
+      "StoneLight"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "sky_winch"
+  },
+  {
+    "output": "damage_sanctuary_brazier.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 4,
+    "block_counts": {
+      "RuinBase": 1,
+      "DamageLower": 1,
+      "DamageMiddle": 1,
+      "DamageTop": 1
+    },
+    "triangles": 240,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark",
+      "StoneLight"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "sanctuary_brazier"
+  },
+  {
+    "output": "damage_shrine.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 19,
+    "block_counts": {
+      "RuinBase": 1,
+      "DamageLower": 8,
+      "DamageMiddle": 8,
+      "DamageTop": 2
+    },
+    "triangles": 1140,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Bronze",
+      "Sandstone",
+      "StoneDark",
+      "StoneLight"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "shrine"
+  },
+  {
+    "output": "damage_reliquary.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 15,
+    "block_counts": {
+      "RuinBase": 1,
+      "DamageLower": 8,
+      "DamageMiddle": 4,
+      "DamageTop": 2
+    },
+    "triangles": 900,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Bronze",
+      "Sandstone",
+      "StoneDark",
+      "StoneLight"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "reliquary"
+  }
+]
