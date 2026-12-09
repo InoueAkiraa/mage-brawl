@@ -39,19 +39,31 @@ def stage_for(z: float, height: float) -> str:
 
 
 def kit_column(*, seed: int = 11, height: float = 4.0, radius: float = 0.42, drums: int = 8) -> StagedMasonry:
+    """Multi-wedge pillar — matches kit_layout.kit_column."""
+    import math
+
     rng = random.Random(seed)
     staged = StagedMasonry()
-    pitch = height / drums
+    wedges = 4
+    courses = max(5, drums)
+    pitch = height / courses
     staged.block("RuinBase", (0, 0, 0.12), (radius * 2.5, radius * 2.5, 0.22), "StoneDark", 0.05)
-    for i in range(drums):
+    for i in range(courses):
         z = pitch * (i + 0.5)
+        stage = "DamageLower" if i == 0 else stage_for(z, height)
+        if stage == "RuinBase":
+            stage = "DamageLower"
         r = radius * (1.0 + rng.uniform(-0.03, 0.03))
         if i == 0:
             r *= 1.12
-        if i == drums - 1:
+        if i == courses - 1:
             r *= 1.08
         mat = "Sandstone" if i % 2 == 0 else "StoneLight"
-        staged.block(stage_for(z, height), (0, 0, z), (r * 2, r * 2, pitch - 0.03), mat, 0.04)
+        for wi in range(wedges):
+            ang = (wi + 0.5) * (2.0 * math.pi / wedges) + rng.uniform(-0.03, 0.03)
+            ox = r * 0.52 * math.cos(ang)
+            oy = r * 0.52 * math.sin(ang)
+            staged.block(stage, (ox, oy, z), (r * 1.05, r * 0.82, pitch - 0.03), mat, 0.04)
     return staged
 
 
@@ -98,13 +110,28 @@ def kit_boulder(*, seed: int = 2) -> StagedMasonry:
 
 
 def kit_crystal(*, seed: int = 3) -> StagedMasonry:
+    """Faceted crystal rings — matches kit_layout.kit_crystal."""
+    import math
+
     rng = random.Random(seed)
     staged = StagedMasonry()
-    staged.block("RuinBase", (0, 0, 0.08), (0.9, 0.9, 0.12), "StoneDark", 0.02)
-    for i in range(8):
-        z = 0.25 + i * 0.22
-        s = 0.55 - i * 0.04
-        staged.block(stage_for(z, 2.0), (rng.uniform(-0.05, 0.05), 0, z), (s, s * 0.7, 0.2), "Crystal", 0.02)
+    staged.block("RuinBase", (0, 0, 0.08), (0.95, 0.95, 0.12), "StoneDark", 0.02)
+    facets = 4
+    rings = 5
+    height = 2.05
+    pitch = height / rings
+    for i in range(rings):
+        z = 0.22 + pitch * (i + 0.45)
+        stage = "DamageLower" if i == 0 else stage_for(z, height)
+        if stage == "RuinBase":
+            stage = "DamageLower"
+        s = 0.58 - i * 0.06
+        for fi in range(facets):
+            ang = (fi + 0.5) * (2.0 * math.pi / facets) + rng.uniform(-0.04, 0.04)
+            ox = s * 0.45 * math.cos(ang)
+            oy = s * 0.45 * math.sin(ang)
+            staged.block(stage, (ox, oy, z), (s * 0.95, s * 0.7, pitch - 0.04), "Crystal", 0.02)
+    staged.block("DamageTop", (0, 0, height + 0.05), (0.28, 0.22, 0.22), "Crystal", 0.02)
     return staged
 
 

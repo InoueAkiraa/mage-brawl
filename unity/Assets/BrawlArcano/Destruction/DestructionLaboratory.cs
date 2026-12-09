@@ -184,13 +184,27 @@ namespace BrawlArcano.Destruction {
 
             var wood=FindBuilding("WallWood","Wood","wall_wood","LabWallWood","wall_wood_07");
             var glass=FindBuilding("Glass","glass","LabGlass","glass_03");
+            var tree=FindBuilding("Tree","tree","LabTree","bigtree");
+            var crystal=FindBuilding("Crystal","crystal","LabCrystal","glass_03");
             if(wood&&glass){
                 int wb=wood.AliveChunkCount,gb=glass.AliveChunkCount;
                 FireAt(CenterOf(wood),Vector3.back,null,22f,.6f,"fire");
                 FireAt(CenterOf(glass),Vector3.back,null,22f,.6f,"fire");
                 float wr=(wb-wood.AliveChunkCount)/(float)Mathf.Max(1,wb);
                 float gr=(gb-glass.AliveChunkCount)/(float)Mathf.Max(1,gb);
-                Check("G",gr>=wr*.9f,$"woodLoss={wr:0.00} glassLoss={gr:0.00}");
+                bool elementOk=gr>=wr*.9f;
+                // Optional magic×material probes when Lab stems are present (fire-on-wood tree, thunder-on-crystal).
+                if(tree){
+                    int tb=tree.AliveChunkCount;
+                    FireAt(CenterOf(tree),Vector3.back,null,24f,.55f,"fire");
+                    elementOk=elementOk&&tree.AliveChunkCount<tb;
+                }
+                if(crystal&&crystal!=glass){
+                    int cb=crystal.AliveChunkCount;
+                    FireAt(CenterOf(crystal),Vector3.back,null,24f,.5f,"thunder");
+                    elementOk=elementOk&&crystal.AliveChunkCount<cb;
+                }
+                Check("G",elementOk,$"woodLoss={wr:0.00} glassLoss={gr:0.00} tree={(tree?tree.AliveChunkCount:-1)} crystal={(crystal&&crystal!=glass?crystal.AliveChunkCount:-1)}");
             }else Check("G",false,"need WallWood+Glass");
 
             var house=FindBuilding("House","house","medieval","LabHouse","house_55");

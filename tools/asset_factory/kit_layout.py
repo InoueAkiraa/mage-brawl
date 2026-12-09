@@ -181,26 +181,49 @@ def bonds_from_chunks(chunks: list[dict]) -> list[dict]:
 
 
 def kit_column(kind: str, *, seed: int, height: float, radius: float, drums: int) -> KitLayout:
+    """Multi-wedge pillar ashlar — localized sector breaks instead of whole-drum vaporize."""
     rng = random.Random(seed)
     lay = KitLayout(kind)
-    pitch = height / drums
-    lay.add("RuinBase", (0, 0, 0.12), (radius * 2.5, radius * 2.5, 0.22), strength=1.4, anchored=True)
-    for i in range(drums):
+    wedges = 4
+    courses = max(5, drums)
+    pitch = height / courses
+    ice = "ice" in kind.lower() or "glacier" in kind.lower()
+    material = "GlacierAshlar" if ice else "CitadelAshlar"
+    lay.add(
+        "RuinBase",
+        (0, 0, 0.12),
+        (radius * 2.5, radius * 2.5, 0.22),
+        strength=1.4,
+        anchored=True,
+        material=material,
+    )
+    for i in range(courses):
         z = pitch * (i + 0.5)
+        stage = "DamageLower" if i == 0 else stage_for(z, height)
+        if stage == "RuinBase":
+            stage = "DamageLower"
         r = radius * (1.0 + rng.uniform(-0.03, 0.03))
         if i == 0:
             r *= 1.12
-        if i == drums - 1:
+        if i == courses - 1:
             r *= 1.08
-        stage = stage_for(z, height)
-        # Base drums hold; tip drums shear off for localized pillar breaks.
         if i == 0:
             strength = 1.28
         elif stage == "DamageTop":
             strength = 0.82
         else:
             strength = 1.05
-        lay.add(stage, (0, 0, z), (r * 2, r * 2, pitch - 0.03), strength=strength)
+        for wi in range(wedges):
+            ang = (wi + 0.5) * (2.0 * math.pi / wedges) + rng.uniform(-0.03, 0.03)
+            ox = r * 0.52 * math.cos(ang)
+            oy = r * 0.52 * math.sin(ang)
+            lay.add(
+                stage,
+                (ox, oy, z),
+                (r * 1.05, r * 0.82, pitch - 0.03),
+                strength=strength,
+                material=material,
+            )
     return lay
 
 
@@ -250,13 +273,33 @@ def kit_boulder(*, seed: int = 2) -> KitLayout:
 
 
 def kit_crystal(*, seed: int = 3) -> KitLayout:
+    """Faceted crystal rings — thunder/rock can shear a facet without deleting the shard stack."""
     rng = random.Random(seed)
     lay = KitLayout("crystal")
-    lay.add("RuinBase", (0, 0, 0.08), (0.9, 0.9, 0.12), strength=1.2, anchored=True)
-    for i in range(8):
-        z = 0.25 + i * 0.22
-        s = 0.55 - i * 0.04
-        lay.add(stage_for(z, 2.0), (rng.uniform(-0.05, 0.05), 0, z), (s, s * 0.7, 0.2), strength=0.7)
+    lay.add("RuinBase", (0, 0, 0.08), (0.95, 0.95, 0.12), strength=1.2, anchored=True)
+    facets = 4
+    rings = 5
+    height = 2.05
+    pitch = height / rings
+    for i in range(rings):
+        z = 0.22 + pitch * (i + 0.45)
+        stage = "DamageLower" if i == 0 else stage_for(z, height)
+        if stage == "RuinBase":
+            stage = "DamageLower"
+        s = 0.58 - i * 0.06
+        for fi in range(facets):
+            ang = (fi + 0.5) * (2.0 * math.pi / facets) + rng.uniform(-0.04, 0.04)
+            ox = s * 0.45 * math.cos(ang)
+            oy = s * 0.45 * math.sin(ang)
+            lay.add(
+                stage,
+                (ox, oy, z),
+                (s * 0.95, s * 0.7, pitch - 0.04),
+                strength=0.78 if stage != "DamageTop" else 0.62,
+                material="Crystal",
+            )
+    # Tip shard
+    lay.add("DamageTop", (0, 0, height + 0.05), (0.28, 0.22, 0.22), strength=0.55, material="Crystal")
     return lay
 
 

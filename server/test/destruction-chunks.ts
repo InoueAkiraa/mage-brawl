@@ -252,6 +252,26 @@ if (ruinCells.length < 20) fail(`ruin factory uplift too sparse: ${ruinCells.len
 if (treeHit.length >= layoutChunks(tree).length) fail("tree hit must not erase every trunk wedge");
 if (layoutChunks(tree).length < 20) fail(`tree wedge ashlar too sparse: ${layoutChunks(tree).length}`);
 
+const crystal: StructureDef = {
+  id: "s_crystal_1",
+  kind: "crystal",
+  shape: "cyl",
+  x: 1,
+  z: 1,
+  h: 2.2,
+  r: 0.45,
+  hp: 50,
+};
+const crystalCells = layoutChunks(crystal);
+if (crystalCells.length < 16) fail(`crystal facet ashlar too sparse: ${crystalCells.length}`);
+const crystalHit = predictBrokenChunkIds(crystal, crystal.x, crystal.h * 0.45, crystal.z, 0.45, 28);
+if (crystalHit.length < 1) fail("crystal facet impact should break shards");
+if (crystalHit.length >= crystalCells.length) fail("crystal hit must not erase every facet");
+if (elementIntensityScale("crystal", "thunder") < 1.3) fail("thunder-on-crystal should amplify");
+
+if (cells.length < 16) fail(`column wedge ashlar too sparse: ${cells.length}`);
+if (hit.length >= cells.length) fail("column hit must not erase every wedge");
+
 // Softener residual: weakened survivors break more easily on the next hit.
 const softScale = new Map<string, number>();
 for (const c of cells) softScale.set(c.name, 0.35);
