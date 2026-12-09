@@ -23,6 +23,7 @@ Pedidos de muro, torre, casa, ponte, ruína, portão, parede cortina, conversão
 5. Cobertura de arenas (headless): `python3 tools/asset_factory/structure_coverage_report.py`
 6. Unity: Building Studio / menus `Generate/*` (17 stems Lab) / `DestructiblePrefabBuilder` / Lab; magias via `DestructionSpellRouter` → `DestructionImpact`
    - Router: prep ice/fire/water/thunder/chaos/**wind**; wind cut (+OpenFracture); quake `rock_quake`; tele gravity/`*tele*`; fallback FromSpell
+   - Online authority: `predictBrokenChunks(..., {spellId,dirX,dirZ})` — wind → `predictDirectionalCut` slab; quake → foundation band; tele → gravity rip (same specialty contract as the router, ids applied via `ApplyAuthoritativeBreaks`)
    - Lab Shift+E cicla spellIds reais (`rock_quake`,`wind_gust`,`gravity_repulse`,…)
    - Sem ProjectBuilder: `sync_factory_buildings_to_resources.py` + `sync_damage_kits_to_resources.py` + `kit_layout.py`
    - Coverage: menu **Run Coverage Report (headless)** (= `structure_coverage_report.py`) ou **Generate Structure Coverage Report** (inclui `traps` + biome props; forest perimeter `bigtree` fixo)

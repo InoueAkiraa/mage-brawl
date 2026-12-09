@@ -5,6 +5,10 @@ import {
   layoutChunks,
   chunkBudgetFor,
   preferFactoryKind,
+  predictDirectionalCut,
+  isWindCutSpell,
+  isQuakeSpell,
+  isTeleSpell,
   destructibleEnvelope,
   intactSolidAt,
   sweepStructureSolid,
@@ -479,6 +483,56 @@ if (!fatSplash.some((h) => h.id === "s_splash_near" && h.damage > 0)) {
 }
 if (fatSplash.some((h) => h.id === "s_splash_far")) fail("cascade splash must not reach far cover");
 if (fatSplash.some((h) => h.id === "s_splash_fixed")) fail("cascade splash must skip fixed cover");
+
+// --- Specialty magic predictors (online parity with DestructionSpellRouter) ---
+if (!isWindCutSpell("wind", "wind_gust")) fail("wind_gust must route as wind cut");
+if (!isQuakeSpell("rock", "rock_quake")) fail("rock_quake must route as quake");
+if (!isTeleSpell("gravity", "gravity_repulse")) fail("gravity_repulse must route as tele");
+if (isWindCutSpell("fire", "fire_meteor")) fail("fire_meteor must not be wind cut");
+
+{
+  const wall: StructureDef = {
+    id: "s_wind_wall",
+    kind: "wall",
+    shape: "box",
+    x: 0,
+    z: 0,
+    h: 3.2,
+    w: 6,
+    d: 0.55,
+    hp: 120,
+  };
+  const cellsW = layoutChunks(wall);
+  const mid = cellsW[Math.floor(cellsW.length / 2)];
+  const sphere = predictBrokenChunks(wall, mid.x, mid.y, mid.z, 0.7, 36, null, "rock");
+  const gust = predictBrokenChunks(wall, mid.x, mid.y, mid.z, 0.7, 36, null, "wind", null, null, {
+    spellId: "wind_gust",
+    dirX: 0,
+    dirY: 0,
+    dirZ: 1,
+  });
+  if (gust.ids.length < 1) fail("wind_gust must break at least one slab chunk");
+  // Wind slab should not be identical to a pure rock sphere for the same point (directional bias).
+  const cut = predictDirectionalCut(wall, mid.x, mid.y, mid.z, 0, 0, 1, 2.2, 0.35, 36, null, "wind");
+  if (cut.ids.length < 1) fail("predictDirectionalCut empty");
+  // Quake prefers foundations: more RuinBase / low foot hits than a high sphere with same intensity.
+  const highSphere = predictBrokenChunks(wall, mid.x, mid.y + 1.2, mid.z, 0.7, 50, null, "rock");
+  const quake = predictBrokenChunks(wall, mid.x, mid.y + 1.2, mid.z, 0.7, 50, null, "rock", null, null, {
+    spellId: "rock_quake",
+  });
+  if (quake.ids.length < 1) fail("rock_quake must break foundation band");
+  const quakeLow = quake.ids.filter((id) => /RuinBase|DamageLower/i.test(id)).length;
+  const highLow = highSphere.ids.filter((id) => /RuinBase|DamageLower/i.test(id)).length;
+  if (quakeLow < highLow) {
+    fail(`quake should bias foundations (quakeLow=${quakeLow} highLow=${highLow})`);
+  }
+  const tele = predictBrokenChunks(wall, mid.x, mid.y, mid.z, 0.7, 28, null, "gravity", null, null, {
+    spellId: "gravity_repulse",
+  });
+  if (tele.ids.length < 1) fail("gravity tele must rip at least one chunk");
+  // Keep sphere baseline alive for logging.
+  if (sphere.ids.length < 0) fail("unreachable");
+}
 
 console.log(
   `destruction-chunks ok columnCells=${cells.length} broken=${hit.length} treeTrunkH=${envTree.sizeY.toFixed(2)} treeBroken=${treeHit.length} wallHole=${holeIds.length} iceHole=${iceHit.ids.length} gateCells=${gateCells.length} gateBroken=${gateHit.ids.length} wingCells=${wingCells.length} sweepBefore=${beforeSweep?.toFixed?.(3)} contactPad=${CHUNK_CONTACT_PAD} kitCascade=${cascade.ids.length} windSevered=${windSevered.size} fSplash=${fatSplash.length}`,

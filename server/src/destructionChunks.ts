@@ -829,6 +829,146 @@ export function applySoftenBondCuts(
   }
 }
 
+/** Optional spell routing — mirrors Unity DestructionSpellRouter (wind cut / quake / tele). */
+export type PredictSpellOpts = {
+  spellId?: string | null;
+  /** Aim / blast direction (world). Used for wind slab cuts. */
+  dirX?: number;
+  dirY?: number;
+  dirZ?: number;
+};
+
+export function isWindCutSpell(
+  element: string | null | undefined,
+  spellId: string | null | undefined,
+): boolean {
+  const e = (element ?? "").trim().toLowerCase();
+  const s = (spellId ?? "").trim().toLowerCase();
+  return e === "wind" || s.includes("blade") || s.includes("slash");
+}
+
+export function isQuakeSpell(
+  element: string | null | undefined,
+  spellId: string | null | undefined,
+): boolean {
+  const e = (element ?? "").trim().toLowerCase();
+  const s = (spellId ?? "").trim().toLowerCase();
+  return s === "rock_quake" || (e === "rock" && s.includes("quake"));
+}
+
+export function isTeleSpell(
+  element: string | null | undefined,
+  spellId: string | null | undefined,
+): boolean {
+  const e = (element ?? "").trim().toLowerCase();
+  const s = (spellId ?? "").trim().toLowerCase();
+  return e === "gravity" || s.includes("tele");
+}
+
+function normalizeDir(x: number, y: number, z: number): { x: number; y: number; z: number } {
+  const len = Math.hypot(x, y, z);
+  if (len < 1e-6) return { x: 0, y: 0, z: 1 };
+  return { x: x / len, y: y / len, z: z / len };
+}
+
+function finalizeBrokenHits(
+  sd: StructureDef,
+  cells: SizedCell[],
+  hits: SizedCell[],
+  hitNames: Set<string>,
+  priorBroken: ReadonlySet<string> | null,
+  severedBonds: ReadonlySet<string> | null,
+): BrokenChunkHit {
+  const allBroken = new Set<string>(priorBroken ?? []);
+  for (const n of hitNames) allBroken.add(n);
+  const adj = filterBondAdjacency(bondAdjacencyFor(sd, chunkBudgetFor(sd.kind), cells), severedBonds);
+  for (const c of unsupportedAfterBreaks(cells, allBroken, adj)) {
+    if (hitNames.has(c.name)) continue;
+    hits.push(c);
+    hitNames.add(c.name);
+  }
+  return {
+    ids: hits.map((c) => c.name),
+    centers: hits.map((c) => ({ x: c.x, y: c.y, z: c.z })),
+  };
+}
+
+/**
+ * Wind blade / gust slab — parity with DestructibleBuilding.ApplyDirectionalCut (no mesh OpenFracture).
+ * Plane normal = cut direction; keep chunks within thickness of the plane and along 0..length.
+ */
+export function predictDirectionalCut(
+  sd: StructureDef,
+  ox: number,
+  oy: number,
+  oz: number,
+  dirX: number,
+  dirY: number,
+  dirZ: number,
+  length: number,
+  thickness: number,
+  intensity: number,
+  priorBroken: ReadonlySet<string> | null = null,
+  element: string | null = "wind",
+  strengthScale: ReadonlyMap<string, number> | null = null,
+  severedBonds: ReadonlySet<string> | null = null,
+): BrokenChunkHit {
+  const cells = layoutChunksWithSize(sd);
+  const dir = normalizeDir(dirX, dirY, dirZ);
+  // Client starts the slab slightly behind the hit so the plane catches face bricks.
+  const originX = ox - dir.x * 0.2;
+  const originY = oy - dir.y * 0.2;
+  const originZ = oz - dir.z * 0.2;
+  const half = Math.max(0.08, thickness * 0.5);
+  const planeSlop = half + 0.25;
+  const len = Math.max(0.5, length);
+  const scaled = intensity * elementIntensityScale(sd.kind, element);
+  const hits: SizedCell[] = [];
+  const hitNames = new Set<string>();
+  for (const c of cells) {
+    if (priorBroken?.has(c.name)) continue;
+    const vx = c.x - originX;
+    const vy = c.y - originY;
+    const vz = c.z - originZ;
+    const along = vx * dir.x + vy * dir.y + vz * dir.z;
+    if (along < -0.1 || along > len) continue;
+    // Distance to plane through origin with normal=dir.
+    const dist = Math.abs(along === 0 ? Math.hypot(vx, vy, vz) : Math.hypot(vx - dir.x * along, vy - dir.y * along, vz - dir.z * along));
+    if (dist > planeSlop) continue;
+    const soft = strengthScale?.get(c.name) ?? 1;
+    const need = c.strength * Math.max(0.08, soft) * 0.55;
+    // Along-slab falloff: stronger near the entry face.
+    const falloff = 1 - Math.min(1, Math.max(0, along) / Math.max(0.01, len)) * 0.35;
+    if (scaled * falloff >= need * 0.28) {
+      hits.push(c);
+      hitNames.add(c.name);
+    }
+  }
+  if (hits.length === 0 && cells.length > 0 && scaled > 0.5) {
+    // Nearest cell to the cut origin still in front of the blade.
+    let best: SizedCell | null = null;
+    let bestD = Infinity;
+    for (const c of cells) {
+      if (priorBroken?.has(c.name)) continue;
+      const vx = c.x - originX;
+      const vy = c.y - originY;
+      const vz = c.z - originZ;
+      const along = vx * dir.x + vy * dir.y + vz * dir.z;
+      if (along < -0.1 || along > len) continue;
+      const d = vx * vx + vy * vy + vz * vz;
+      if (d < bestD) {
+        bestD = d;
+        best = c;
+      }
+    }
+    if (best) {
+      hits.push(best);
+      hitNames.add(best.name);
+    }
+  }
+  return finalizeBrokenHits(sd, cells, hits, hitNames, priorBroken, severedBonds);
+}
+
 export function predictBrokenChunks(
   sd: StructureDef,
   ox: number,
@@ -842,23 +982,80 @@ export function predictBrokenChunks(
   strengthScale: ReadonlyMap<string, number> | null = null,
   /** Softener-severed contact bonds (edge keys from bondEdgeKey). */
   severedBonds: ReadonlySet<string> | null = null,
+  /** Spell routing (wind slab / foundation quake / tele). */
+  spell: PredictSpellOpts | null = null,
 ): BrokenChunkHit {
+  const spellId = spell?.spellId ?? null;
+
+  // Wind: authoritative directional slab (same contract as ApplyDirectionalCut).
+  if (isWindCutSpell(element, spellId)) {
+    const dirX = spell?.dirX ?? 0;
+    const dirY = spell?.dirY ?? 0;
+    const dirZ = spell?.dirZ ?? 0;
+    const dir = normalizeDir(dirX, dirY, dirZ);
+    const length = Math.max(1.2, radius * 2.5);
+    const thickness = 0.35;
+    return predictDirectionalCut(
+      sd,
+      ox,
+      oy,
+      oz,
+      dir.x,
+      dir.y,
+      dir.z,
+      length,
+      thickness,
+      intensity,
+      priorBroken,
+      element ?? "wind",
+      strengthScale,
+      severedBonds,
+    );
+  }
+
   const cells = layoutChunksWithSize(sd);
-  const r = Math.max(0.25, radius);
+  let useOx = ox;
+  let useOy = oy;
+  let useOz = oz;
+  let r = Math.max(0.25, radius);
+  const quake = isQuakeSpell(element, spellId);
+  const tele = isTeleSpell(element, spellId);
+  let minFoot = Infinity;
+  if (cells.length > 0) {
+    for (const c of cells) minFoot = Math.min(minFoot, c.y - c.hy);
+  }
+  if (quake && Number.isFinite(minFoot)) {
+    // ApplyQuakeToFoundations: blast near foot anchors with a wider band.
+    useOy = minFoot + 0.25;
+    r = Math.max(r, 1.2, radius * 1.5);
+  }
+  if (tele) {
+    // TryTelekinesisRip uses a tighter rip radius around the grab point.
+    r = Math.max(0.35, Math.min(r, Math.max(0.55, radius)));
+  }
+
   const scaled = intensity * elementIntensityScale(sd.kind, element);
   const hits: SizedCell[] = [];
   const hitNames = new Set<string>();
+  const heightBand = Math.max(1.1, r * 0.85);
   for (const c of cells) {
     if (priorBroken?.has(c.name)) continue;
-    const dx = c.x - ox;
-    const dy = c.y - oy;
-    const dz = c.z - oz;
+    const dx = c.x - useOx;
+    const dy = c.y - useOy;
+    const dz = c.z - useOz;
     const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
     if (dist > r) continue;
     const falloff = 1 - Math.min(1, dist / r);
     const soft = strengthScale?.get(c.name) ?? 1;
     const need = c.strength * Math.max(0.08, soft) * 0.55;
-    if (scaled * falloff >= need * 0.35) {
+    let boost = 1;
+    if (quake) {
+      const nearFoot = c.y - c.hy <= minFoot + heightBand;
+      const namedBase = /RuinBase|foundation|plinth/i.test(c.name);
+      if (nearFoot || namedBase) boost = 1.4;
+    }
+    if (tele) boost = 1.15;
+    if (scaled * falloff * boost >= need * 0.35) {
       hits.push(c);
       hitNames.add(c.name);
     }
@@ -868,7 +1065,7 @@ export function predictBrokenChunks(
     let bestD = Infinity;
     for (const c of cells) {
       if (priorBroken?.has(c.name)) continue;
-      const d = (c.x - ox) ** 2 + (c.y - oy) ** 2 + (c.z - oz) ** 2;
+      const d = (c.x - useOx) ** 2 + (c.y - useOy) ** 2 + (c.z - useOz) ** 2;
       if (d < bestD) {
         bestD = d;
         best = c;
@@ -879,18 +1076,7 @@ export function predictBrokenChunks(
       hitNames.add(best.name);
     }
   }
-  const allBroken = new Set<string>(priorBroken ?? []);
-  for (const n of hitNames) allBroken.add(n);
-  const adj = filterBondAdjacency(bondAdjacencyFor(sd, chunkBudgetFor(sd.kind), cells), severedBonds);
-  for (const c of unsupportedAfterBreaks(cells, allBroken, adj)) {
-    if (hitNames.has(c.name)) continue;
-    hits.push(c);
-    hitNames.add(c.name);
-  }
-  return {
-    ids: hits.map((c) => c.name),
-    centers: hits.map((c) => ({ x: c.x, y: c.y, z: c.z })),
-  };
+  return finalizeBrokenHits(sd, cells, hits, hitNames, priorBroken, severedBonds);
 }
 
 export function predictBrokenChunkIds(

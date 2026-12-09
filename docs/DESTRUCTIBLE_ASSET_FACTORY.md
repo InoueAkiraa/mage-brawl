@@ -78,6 +78,7 @@ blender --background --factory-startup --python tools/asset_factory/convert_exte
 - Wind cut (+ OpenFracture opcional) quando `element=wind` ou `spellId` contém blade/slash
 - Quake: `rock_quake`; telekinesis: `element=gravity` ou spellId com `tele`
 - Fallback: `DestructionImpact.FromSpell` → `ApplyImpact`
+- **Online:** `BrawlRoom` → `predictBrokenChunks(..., {spellId,dirX,dirZ})` — wind slab / quake foundations / tele rip com os mesmos ids autoritativos (`brokenChunkIds`)
 
 Online: servidor manda `element` + `spellId` + `brokenChunkIds`; `DestructionNetApplicator` aplica buracos autoritativos + softener, senão o mesmo router. Não acoplar magias a fragmentos internos.
 
