@@ -41,9 +41,19 @@ namespace BrawlArcano.Destruction {
 
         public void AddBond(string a,string b,float strength,float area){
             if(!byId.TryGetValue(a,out int ia)||!byId.TryGetValue(b,out int ib)||ia==ib)return;
+            // Skip duplicate undirected edges.
+            for(int k=0;k<nodes[ia].bonds.Count;k++){
+                var existing=bonds[nodes[ia].bonds[k]];
+                if((existing.a==ia&&existing.b==ib)||(existing.a==ib&&existing.b==ia))return;
+            }
             int bi=bonds.Count;
             bonds.Add(new Bond{a=ia,b=ib,strength=Mathf.Max(.05f,strength),area=Mathf.Max(.01f,area)});
             nodes[ia].bonds.Add(bi);nodes[ib].bonds.Add(bi);
+        }
+
+        public int Degree(int index){
+            if(index<0||index>=nodes.Count)return 0;
+            return nodes[index].bonds.Count;
         }
 
         public bool TryGet(string id,out Node node){

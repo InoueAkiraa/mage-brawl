@@ -9,7 +9,7 @@ PhysX is **not** deterministic across machines. Do not sync every debris Rigidbo
 | Structure HP / stage | Server `StructureState` (existing) |
 | Which chunks broke (gameplay holes) | Server tracks `brokenChunks` + emits `brokenChunkIds`; `sweep`/`pushOut`/`contains` ignore broken cells; clients `ApplyBrokenChunkIds` + envelope adopted off |
 | Cosmetic dust / tiny shards | Local only |
-| Large dynamic clusters pose | Occasional correction snapshots (future) |
+| Large dynamic clusters pose | Local PhysX after authoritative hole set; optional pose correction later |
 
 ## Event payload
 
@@ -17,17 +17,16 @@ Matches `BrawlArcano.Destruction.DestructionNetEvent`:
 
 ```json
 {
-  "assetId": "stone_wall",
-  "buildingInstanceId": "tower_a",
-  "seed": 42,
-  "point": [x,y,z],
-  "normal": [nx,ny,nz],
+  "id": "s12",
+  "ox": 1.2, "oy": 1.1, "oz": -0.4,
+  "dx": 0.0, "dz": 1.0,
   "intensity": 28,
   "radius": 0.9,
   "impulse": 6,
   "element": "fire",
-  "brokenChunkIds": ["wall_..._0012", "..."],
-  "sequence": 7
+  "spellId": "fire_meteor",
+  "brokenChunkIds": ["Block_DamageLower_003", "Block_DamageMiddle_002"],
+  "brokenCenters": [{"x": 1.1, "y": 0.9, "z": -0.4}, {"x": 1.1, "y": 1.5, "z": -0.4}]
 }
 ```
 
@@ -37,9 +36,9 @@ Matches `BrawlArcano.Destruction.DestructionNetEvent`:
 
 - `struct_hit` / `struct_break` include `ox,oy,oz,dx,dz,intensity,radius,impulse,element`
 - **`brokenChunkIds`**: deterministic `Block_*` list from `server/src/destructionChunks.ts` — same order as Unity runtime: **DamageKits FBX / KitLayouts → Plans → grid** (`layoutChunks`). Parity: `python3 tools/asset_factory/tests/test_plan_layout_parity.py` + `test_kit_layout.py`. Temporary `icewall` uses the same set (server `brokenFor` + `struct_hit`).
-- **`brokenCenters`**: world `{x,y,z}` parallel to `brokenChunkIds`. Authored `damage_*` kits use `Block_DamageLower_*` / `Block_RuinBase_*` names; clients `ApplyAuthoritativeBreaks` match ids first, then nearest chunk to each center so holes still open.
+- **`brokenCenters`**: world `{x,y,z}` parallel to `brokenChunkIds`. Authored `damage_*` kits use `Block_DamageLower_*` / `Block_RuinBase_*` names; clients `ApplyAuthoritativeBreaks` match ids **and** centers (no early-return on partial id match). Net path does **not** run local `ReleaseUnsupported` — server cascade owns support.
 
-Clients call `DestructionNetApplicator.TryApply`: applies `DestructionSpellRouter.ApplyElementPrep` first, then **authoritative breaks** when the list is present (holes + residual softener); falls back to full `DestructionSpellRouter` (wind/quake/tele) and only then raw `ApplyImpact` if the list is empty/mismatched. Server `struct_hit` / `struct_break` carry real `element` (from `SPELLS`) separate from `spellId`/`kind`, plus cascade unsupported chunk ids. `DestructionNetBridge` also handles `wall_placed` / `wall_break` to spawn/despawn temporary ice cover.
+Clients call `DestructionNetApplicator.TryApply`: `ApplyElementPrep` then authoritative breaks when the list is present; falls back to full `DestructionSpellRouter` / `ApplyImpact` if empty/mismatched. Payloads carry `element` + `spellId` + cascaded `brokenChunkIds`. `DestructionNetBridge` also handles `wall_placed` / `wall_break` for temporary ice cover.
 
 Wire path (automatic on join):
 

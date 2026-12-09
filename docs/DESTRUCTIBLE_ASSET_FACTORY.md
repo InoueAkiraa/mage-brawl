@@ -142,7 +142,7 @@ Cobertura de arenas (todas as estruturas elegíveis): menu
 
 ```bash
 # Perfis por material + fallback procedural (Cell Fracture quando a extensão existir)
-python3 - <<'PY'
+cd tools/asset_factory && python3 - <<'PY'
 from fracturing.cell_fracture import fracture_plan_chunk, profile_for
 print(profile_for("wood"))
 print(len(fracture_plan_chunk({"id":"c","center":[0,1,0],"size":[1,1,.5],"level":2,"material":"stone"}, seed=1)))
@@ -167,7 +167,7 @@ Skill dedicada: `.agents/skills/destructible-asset-factory/SKILL.md`.
 3. Rodar `generate_asset.py` (ou `batch_generate.py`); checar `report.json` / `ok`.
 4. Import Unity: `DestructiblePrefabBuilder` / Studio **Generate**.
 5. Validar: `simulate_destruction.py` (A/C/E) + `test_acceptance_am.py` + `structure_coverage_report.py`.
-6. Magias novas: só emitir `DestructionImpact` / helpers (`TryTelekinesisRip`, `ApplyIceBrittle`, `ApplyFireWeaken`, `ApplyWaterSoak`, `ApplyThunderShock`, `ApplyDirectionalCut`).
+6. Magias novas: passar por `DestructionSpellRouter` (mesmo caminho do `SpellCombat` / Lab). Não acoplar magias a fragmentos internos.
 7. Online: `ColyseusSession.JoinAsync` chama `OnlineDestructionBootstrap.NotifyJoined` automaticamente (struct_hit → buracos locais).
 8. Cobertura de arenas (headless): `docs/unity/destruction_structure_coverage.json` lista todas as estruturas elegíveis (não-`fixed`) esperadas como destrutíveis.
 9. Arenas sem Block_* autorados: `RuntimeMeshChunker` gera cantaria runtime; após bind, colliders de chunk abrem buracos (envelope StructureView desativado). Servidor: `brokenChunks` + `sweepStructureSolid`.

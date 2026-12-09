@@ -108,19 +108,9 @@ namespace BrawlArcano.Destruction {
                     graph.AddBond(bond.a,bond.b,bond.strength,bond.area);
                 }
             }
-            // Fallback proximity bonds for chunks missing from manifest
-            if(manifest.bonds==null||manifest.bonds.Count==0){
-                for(int i=0;i<n;i++){
-                    var bi=BoundsOf(chunks[i]);
-                    for(int j=i+1;j<n;j++){
-                        var bj=BoundsOf(chunks[j]);
-                        if(!Expand(bi,.04f).Intersects(bj))continue;
-                        float area=ContactAreaApprox(bi,bj);
-                        if(area<.002f)continue;
-                        graph.AddBond(graph.Nodes[i].id,graph.Nodes[j].id,area*2f,area);
-                    }
-                }
-            }
+            // Proximity bonds when manifest has none, or for orphan nodes (degree 0) after sparse bonds.
+            // Pad 0.12 matches server aabbTouch in destructionChunks.ts.
+            FillProximityBonds(chunks,n,onlyOrphans:manifest.bonds!=null&&manifest.bonds.Count>0);
             hash=new ChunkSpatialHash(.4f);hash.Rebuild(centers,n);aliveStructural=n;
             poses.Capture(transform,chunks);
             RecomputeSupport();
@@ -174,18 +164,8 @@ namespace BrawlArcano.Destruction {
                     ||t.name.IndexOf("RuinBase",System.StringComparison.OrdinalIgnoreCase)>=0;
                 graph.AddNode(t.name,centers[i],str,mass,true,anchor);
             }
-            // Contact bonds from AABB proximity
-            for(int i=0;i<n;i++){
-                var bi=BoundsOf(chunks[i]);
-                for(int j=i+1;j<n;j++){
-                    var bj=BoundsOf(chunks[j]);
-                    if(!Expand(bi,.04f).Intersects(bj))continue;
-                    float area=ContactAreaApprox(bi,bj);
-                    if(area<.002f)continue;
-                    float bond=str*(.4f+area*2f)*bondBreakScale;
-                    graph.AddBond(chunks[i].name,chunks[j].name,bond,area);
-                }
-            }
+            // Contact bonds from AABB proximity (pad 0.12 = server cascade aabbTouch).
+            FillProximityBonds(chunks,n,onlyOrphans:false,strengthScale:str);
             hash=new ChunkSpatialHash(.4f);
             hash.Rebuild(centers,n);
             aliveStructural=n;
@@ -296,8 +276,11 @@ namespace BrawlArcano.Destruction {
             return any;
         }
 
-        /// <summary>Late-join / snapshot: mark listed chunk ids broken without inventing new geometry.</summary>
-        public int ApplyBrokenChunkIds(IEnumerable<string> ids){
+        /// <summary>
+        /// Late-join / net snapshot: mark listed chunk ids broken without inventing new geometry.
+        /// Default skips local ReleaseUnsupported — server already cascaded unsupported ids into the payload.
+        /// </summary>
+        public int ApplyBrokenChunkIds(IEnumerable<string> ids,bool releaseLocalUnsupported=false){
             if(graph==null||ids==null||chunkTransforms==null)return 0;
             var set=new HashSet<string>(ids);
             int n=0;
@@ -307,15 +290,19 @@ namespace BrawlArcano.Destruction {
                 if(!set.Contains(graph.Nodes[i].id)&&!set.Contains(chunkTransforms[i]?chunkTransforms[i].name:""))continue;
                 DetachChunk(i,dummy);n++;
             }
-            if(n>0){graph.ApplyApproximateLoad();RecomputeSupport();ReleaseUnsupported(dummy);}
+            if(n>0){
+                graph.ApplyApproximateLoad();
+                RecomputeSupport();
+                if(releaseLocalUnsupported)ReleaseUnsupported(dummy);
+            }
             return n;
         }
 
         /// <summary>
         /// Authoritative holes when client ashlar names differ (Block_DamageLower_* kits vs server Block_Damage_###).
-        /// Breaks the nearest alive chunk to each world center.
+        /// Breaks the nearest alive chunk to each world center. No local cascade by default (server owns support).
         /// </summary>
-        public int ApplyBrokenCenters(IEnumerable<Vector3> worldCenters,float maxDist=1.25f){
+        public int ApplyBrokenCenters(IEnumerable<Vector3> worldCenters,float maxDist=1.25f,bool releaseLocalUnsupported=false){
             if(graph==null||worldCenters==null||chunkTransforms==null||centers==null)return 0;
             float maxSqr=maxDist*maxDist;
             int n=0;
@@ -330,15 +317,45 @@ namespace BrawlArcano.Destruction {
                 if(best<0)continue;
                 DetachChunk(best,dummy);n++;
             }
-            if(n>0){graph.ApplyApproximateLoad();RecomputeSupport();ReleaseUnsupported(dummy);}
+            if(n>0){
+                graph.ApplyApproximateLoad();
+                RecomputeSupport();
+                if(releaseLocalUnsupported)ReleaseUnsupported(dummy);
+            }
             return n;
         }
 
-        /// <summary>Prefer id match; if authored kits use different Block_* names, fall back to centers.</summary>
+        /// <summary>
+        /// Match ids first, then apply centers for remaining/mismatched ashlar names.
+        /// Never early-returns after partial id success (cascade members often only match via centers).
+        /// </summary>
         public int ApplyAuthoritativeBreaks(IEnumerable<string> ids,IEnumerable<Vector3> worldCenters){
-            int n=ApplyBrokenChunkIds(ids);
-            if(n>0)return n;
-            return ApplyBrokenCenters(worldCenters);
+            int n=ApplyBrokenChunkIds(ids,releaseLocalUnsupported:false);
+            n+=ApplyBrokenCenters(worldCenters,releaseLocalUnsupported:false);
+            return n;
+        }
+
+        const float ContactPad=0.12f; // parity with server aabbTouch pad
+
+        void FillProximityBonds(Transform[] chunks,int n,bool onlyOrphans,float strengthScale=1f){
+            if(chunks==null||graph==null||n<=0)return;
+            bool[] orphan=null;
+            if(onlyOrphans){
+                orphan=new bool[n];
+                for(int i=0;i<n;i++)orphan[i]=graph.Degree(i)<=0;
+            }
+            for(int i=0;i<n;i++){
+                var bi=BoundsOf(chunks[i]);
+                for(int j=i+1;j<n;j++){
+                    if(onlyOrphans&&!orphan[i]&&!orphan[j])continue;
+                    var bj=BoundsOf(chunks[j]);
+                    if(!Expand(bi,ContactPad).Intersects(bj))continue;
+                    float area=ContactAreaApprox(bi,bj);
+                    if(area<.002f)continue;
+                    float bond=strengthScale*(.4f+area*2f)*bondBreakScale;
+                    graph.AddBond(graph.Nodes[i].id,graph.Nodes[j].id,bond,area);
+                }
+            }
         }
 
         /// <summary>

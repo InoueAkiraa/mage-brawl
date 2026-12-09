@@ -17,7 +17,11 @@ namespace BrawlArcano.Destruction {
         [SerializeField] float cameraShakeAmp=.08f;
         [SerializeField] float cameraShakeTime=.12f;
         static readonly string[] Elements={"fire","wind","ice","thunder","gravity","rock","water","chaos","chaos_neutral"};
+        /// <summary>Optional spell ids cycled with Shift+E so Lab exercises quake/blade paths.</summary>
+        static readonly string[] SpellIds={"","rock_quake","wind_blade","gravity_tele","fire_meteor"};
         int elementIndex;
+        int spellIndex;
+        string spellId="";
         Camera cam;
         DestructionMetrics metrics;
         DestructionQualityProfile quality;
@@ -55,9 +59,15 @@ namespace BrawlArcano.Destruction {
         void Update(){
             TickCameraShake();
             if(Input.GetKeyDown(cycleElementKey)){
-                elementIndex=(elementIndex+1)%Elements.Length;
-                element=Elements[elementIndex];
-                Debug.Log($"[Lab] element={element}");
+                if(Input.GetKey(KeyCode.LeftShift)||Input.GetKey(KeyCode.RightShift)){
+                    spellIndex=(spellIndex+1)%SpellIds.Length;
+                    spellId=SpellIds[spellIndex];
+                    Debug.Log($"[Lab] spellId={(string.IsNullOrEmpty(spellId)?"(none)":spellId)}");
+                }else{
+                    elementIndex=(elementIndex+1)%Elements.Length;
+                    element=Elements[elementIndex];
+                    Debug.Log($"[Lab] element={element}");
+                }
             }
             if(Input.GetKeyDown(reconstructKey))ResetAll();
             if(Input.GetKeyDown(suiteKey))lastSuite=RunAcceptanceSuite();
@@ -98,12 +108,13 @@ namespace BrawlArcano.Destruction {
             string shotElement=el??element;
             if(quality)building.ApplyQuality(quality);
             // Same elemental routing as SpellCombat (wind cut / brittle / weaken / quake / tele).
-            bool any=DestructionSpellRouter.ApplyLabShot(building,point,normal,shotIntensity,shotRadius,shotElement);
+            // Shift+E cycles spellId (rock_quake / wind_blade / …); plain E only changes element.
+            bool any=DestructionSpellRouter.ApplyLabShot(building,point,normal,shotIntensity,shotRadius,shotElement,spellId);
             lastHits=before-building.AliveChunkCount;
             lastImpactTime=Time.time;
             metrics?.NoteImpact();
             if(any)PulseCameraShake(shotIntensity);
-            Debug.Log($"[Lab] hit {building.name} broke={lastHits} alive={building.AliveChunkCount} element={shotElement}");
+            Debug.Log($"[Lab] hit {building.name} broke={lastHits} alive={building.AliveChunkCount} element={shotElement} spellId={(string.IsNullOrEmpty(spellId)?"(none)":spellId)}");
             return any;
         }
 
@@ -320,7 +331,7 @@ namespace BrawlArcano.Destruction {
         }
 
         void OnGUI(){
-            GUI.Label(new Rect(12,12,720,80),$"Destruction Lab | element={element} (E) | F/click fire | R reconstruct | T suite\nlast broke={lastHits} t={lastImpactTime:0.00}\n{lastSuite}");
+            GUI.Label(new Rect(12,12,720,80),$"Destruction Lab | element={element} (E) spellId={(string.IsNullOrEmpty(spellId)?"(none)":spellId)} (Shift+E) | F/click fire | R reconstruct | T suite\nlast broke={lastHits} t={lastImpactTime:0.00}\n{lastSuite}");
         }
     }
 }

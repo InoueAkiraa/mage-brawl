@@ -4,8 +4,8 @@ using UnityEngine;
 
 namespace BrawlArcano.Destruction {
     /// <summary>
-    /// Session log of broken chunk ids per building for late join / reconstruct divergence.
-    /// Server can eventually snapshot this; locally it accumulates from ApplyImpact / net events.
+    /// Local session log of broken chunk ids per building (lab / reconstruct divergence).
+    /// Online late-join uses server `destruction_sync`; this remains a compact local sink.
     /// </summary>
     public sealed class DestructionStateLog : MonoBehaviour {
         [Serializable] struct Snapshot {

@@ -255,14 +255,58 @@ public sealed class DestructionAcceptanceTests {
             var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
             g.name=$"Block_Damage_{i:000}";
             g.transform.SetParent(root.transform,false);
-            g.transform.localPosition=new Vector3(i,0.5f,0);
+            // Vertical stack with RuinBase anchor so residual graph stays supported without local cascade.
+            g.transform.localPosition=new Vector3(0,i*.55f,0);
+            if(i==0)g.name="Block_RuinBase_001";
             chunks[i]=g.transform;
         }
         building.BindChunks(chunks);
-        // Graph node ids equal transform names when bound without manifest
-        int n=building.ApplyBrokenChunkIds(new[]{chunks[1].name,chunks[2].name});
+        int before=building.AliveChunkCount;
+        // Net/late-join must not ReleaseUnsupported — server already cascaded into the id list.
+        int n=building.ApplyBrokenChunkIds(new[]{chunks[1].name,chunks[2].name},releaseLocalUnsupported:false);
         Assert.That(n,Is.EqualTo(2));
-        Assert.That(building.AliveChunkCount,Is.EqualTo(2));
+        Assert.That(building.AliveChunkCount,Is.EqualTo(before-2),"authoritative path must not over-release");
+        Object.DestroyImmediate(root);
+    }
+
+    [Test] public void AuthoritativeBreaksMergesPartialIdsWithCenters(){
+        var root=new GameObject("kit_merge");
+        var building=root.AddComponent<DestructibleBuilding>();
+        var chunks=new Transform[4];
+        string[] names={"Block_RuinBase_001","Block_DamageLower_001","Block_DamageMiddle_001","Block_DamageTop_001"};
+        for(int i=0;i<4;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=names[i];
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(0,i*.55f,0);
+            chunks[i]=g.transform;
+        }
+        building.BindChunks(chunks);
+        // One id matches kit naming; cascade member only present as center (server Block_Damage_###).
+        var centers=new[]{chunks[2].position,chunks[3].position};
+        int n=building.ApplyAuthoritativeBreaks(new[]{"Block_DamageLower_001","Block_Damage_099"},centers);
+        Assert.That(n,Is.GreaterThanOrEqualTo(2),"partial ids must still apply unmatched centers");
+        Assert.That(building.AliveChunkCount,Is.LessThanOrEqualTo(2));
+        Object.DestroyImmediate(root);
+    }
+
+    [Test] public void AuthoritativeBreaksDoNotLocalCascade(){
+        var root=new GameObject("no_cascade");
+        var building=root.AddComponent<DestructibleBuilding>();
+        var chunks=new Transform[5];
+        for(int i=0;i<5;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=i==0?"Block_RuinBase_001":$"Block_Damage_{i:000}";
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(0,i*.55f,0);
+            chunks[i]=g.transform;
+        }
+        building.BindChunks(chunks);
+        int before=building.AliveChunkCount;
+        // Break only mid drum — without local cascade upper must stay (server would list them if unsupported).
+        int n=building.ApplyAuthoritativeBreaks(new[]{chunks[2].name},new[]{chunks[2].position});
+        Assert.That(n,Is.GreaterThanOrEqualTo(1));
+        Assert.That(building.AliveChunkCount,Is.EqualTo(before-n),"no extra ReleaseUnsupported on net path");
         Object.DestroyImmediate(root);
     }
 

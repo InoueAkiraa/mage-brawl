@@ -1,6 +1,6 @@
 # Destruction Goal Audit (Headless Evidence)
 
-- Generated at (UTC): `2026-12-09T00:03:14.645215+00:00`
+- Generated at (UTC): `2026-12-09T00:13:04.634220+00:00`
 - Overall headless OK: **True**
 
 ## Tests
@@ -14,6 +14,8 @@
 - `✅` `python3 tools/asset_factory/stress_destruction.py` (exit=0)
 - `✅` `python3 tools/asset_factory/structure_coverage_report.py` (exit=0)
 - `✅` `python3 tools/unity_pipeline/compile_references.py` (exit=0)
+- `✅` `npx --prefix server tsx server/test/destruction-chunks.ts` (exit=0)
+- `✅` `npx --prefix server tsx server/test/destruction-element.ts` (exit=0)
 - `✅` `npx --prefix server tsx server/test/icewall-lifecycle.ts` (exit=0)
 - `✅` `python3 tools/asset_factory/simulate_rigid_collapse.py --type wizard_tower --seed 99 --scenario both --out docs/unity/destruction_rigid_collapse.json` (exit=0)
 - `✅` `python3 tools/unity_pipeline/write_factory_import_meta.py --check` (exit=0)
