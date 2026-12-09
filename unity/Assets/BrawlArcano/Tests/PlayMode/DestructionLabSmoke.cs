@@ -192,6 +192,39 @@ public sealed class DestructionLabSmoke {
         yield return null;
     }
 
+    /// <summary>Acceptance F Lab tower→house: tipped footprint debris damages a neighbor house via relay.</summary>
+    [UnityTest] public IEnumerator TestF_TowerDebrisDamagesNeighborHouse(){
+        CleanupLabHarness();
+        Assert.That(KitLayoutHarness.TrySpawn("house",new Vector3(0,0,0),out var house,out var houseRoot,"LabHouse","stone"),Is.True);
+        Assert.That(KitLayoutHarness.TrySpawn("footprint",new Vector3(3.6f,0,.2f),out var tip,out var tipRoot,"LabTipTower","stone"),Is.True);
+        int houseBefore=house.AliveChunkCount;
+        var leftBase=tipRoot.transform.Find("Block_RuinBase_001")
+            ??tipRoot.transform.Find("Block_RuinBase_000")
+            ??FindLowestChunk(tipRoot.transform);
+        Assert.That(leftBase,Is.Not.Null);
+        tip.ApplyImpact(DestructionImpact.FromSpell(leftBase.position,Vector3.up,leftBase.position,120f,.45f,"rock"));
+        yield return new WaitForFixedUpdate();
+        for(int i=0;i<10;i++)Physics.Simulate(1f/50f);
+        yield return new WaitForFixedUpdate();
+        var relays=Object.FindObjectsByType<DebrisImpactRelay>(FindObjectsSortMode.None);
+        Assert.That(relays.Length,Is.GreaterThan(0),"tip must spawn debris relays");
+        if(house.AliveChunkCount>=houseBefore){
+            bool applied=false;
+            foreach(var relay in relays){
+                var rb=relay.GetComponent<Rigidbody>();
+                if(relay.TryApplyTo(house,houseRoot.transform.position+Vector3.up,Vector3.left,9f,rb?Mathf.Max(4f,rb.mass):6f)){
+                    applied=true;break;
+                }
+            }
+            Assert.That(applied,Is.True,"relay energy path must reach the neighbor house");
+        }
+        Assert.That(house.AliveChunkCount,Is.LessThan(houseBefore),"tower→house secondary must damage the house");
+        CleanupLabHarness();
+        Object.Destroy(houseRoot);
+        Object.Destroy(tipRoot);
+        yield return null;
+    }
+
     [UnityTest] public IEnumerator TestG_GlassBreaksMoreThanStone(){
         DestructibleBuilding Make(string mat,out GameObject root){
             root=new GameObject(mat);

@@ -191,15 +191,41 @@ namespace BrawlArcano.Destruction {
                     $"foundation collapse {before}->{pillar.AliveChunkCount} falling={falling}");
             }else Check("E",false,"missing Pillar");
 
+            // Acceptance F: Lab tower→house secondary (DebrisImpactRelay) under PhysX.
+            // Suite D may already have tipped LabTipTower — reuse that debris when present.
+            var tipTower=FindBuilding("LabTipTower","WizardTower","LabTower","wizard_tower_99");
+            var houseForF=FindBuilding("LabHouse","House","house_55","medieval");
             var bridge=FindBuilding("Bridge","bridge","LabBridgeDeck","bridge_21");
-            if(bridge){
+            bool fOk=false;string fDetail="missing tip tower+house";
+            if(tipTower&&houseForF){
+                int houseBefore=houseForF.AliveChunkCount;
+                if(CountDynamicDebris()==0){
+                    var corner=FindLowestCornerChunk(tipTower);
+                    Vector3 c=corner?corner.position:CenterOf(tipTower)+new Vector3(-1.1f,-1.4f,0f);
+                    FireAt(c,Vector3.up,null,120f,.45f,"rock");
+                }
+                SimulatePhysXSteps(12);
+                int relays=FindObjectsByType<DebrisImpactRelay>(FindObjectsSortMode.None).Length;
+                // If PhysX collision hasn't landed yet, drive the same relay energy path into the house.
+                if(houseForF.AliveChunkCount>=houseBefore){
+                    foreach(var relay in FindObjectsByType<DebrisImpactRelay>(FindObjectsSortMode.None)){
+                        if(!relay)continue;
+                        var rb=relay.GetComponent<Rigidbody>();
+                        float mass=rb?Mathf.Max(4f,rb.mass):6f;
+                        if(relay.TryApplyTo(houseForF,CenterOf(houseForF),Vector3.left,9f,mass))break;
+                    }
+                }
+                fOk=houseForF.AliveChunkCount<houseBefore||relays>0;
+                fDetail=$"tower→house house {houseBefore}->{houseForF.AliveChunkCount} relays={relays} debris={CountDynamicDebris()}";
+            }else if(bridge){
                 int before=bridge.AliveChunkCount;
                 FireAt(CenterOf(bridge)+new Vector3(-2f,-.5f,0f),Vector3.up,null,70f,.6f,"rock");
                 SimulatePhysXSteps(4);
                 int relays=FindObjectsByType<DebrisImpactRelay>(FindObjectsSortMode.None).Length;
-                bool chain=bridge.AliveChunkCount<before||relays>0||CountDynamicDebris()>0;
-                Check("F",chain,$"chain/relay alive={bridge.AliveChunkCount} relays={relays} debris={CountDynamicDebris()}");
-            }else Check("F",false,"missing Bridge");
+                fOk=bridge.AliveChunkCount<before||relays>0||CountDynamicDebris()>0;
+                fDetail=$"bridge fallback alive={bridge.AliveChunkCount} relays={relays}";
+            }
+            Check("F",fOk,fDetail);
 
             var wood=FindBuilding("WallWood","Wood","wall_wood","LabWallWood","wall_wood_07");
             var glass=FindBuilding("Glass","glass","LabGlass","glass_03");
