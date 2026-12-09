@@ -216,12 +216,13 @@
     },
     {
       "kind": "boulder",
-      "chunks": 10,
-      "bonds": 17,
+      "chunks": 23,
+      "bonds": 93,
       "block_counts": {
-        "RuinBase": 1,
-        "DamageLower": 3,
-        "DamageMiddle": 6
+        "RuinBase": 6,
+        "DamageLower": 4,
+        "DamageMiddle": 4,
+        "DamageTop": 9
       },
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/boulder.json"
     },

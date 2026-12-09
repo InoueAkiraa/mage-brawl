@@ -92,20 +92,42 @@ def kit_wall(*, seed: int = 42, width: float = 4.0, height: float = 2.8, depth: 
 
 
 def kit_boulder(*, seed: int = 2) -> StagedMasonry:
+    """Stacked rubble facets — matches kit_layout.kit_boulder."""
+    import math
+
     rng = random.Random(seed)
     staged = StagedMasonry()
-    staged.block("RuinBase", (0, 0, 0.15), (1.6, 1.4, 0.28), "StoneDark", 0.06)
-    for i in range(9):
-        x = rng.uniform(-0.55, 0.55)
-        y = rng.uniform(-0.45, 0.45)
-        z = 0.35 + (i % 3) * 0.32
+    height = 1.55
+    staged.block("RuinBase", (0, 0, 0.12), (1.65, 1.45, 0.24), "StoneDark", 0.06)
+    for wi in range(5):
+        ang = (wi + 0.5) * (2.0 * math.pi / 5) + rng.uniform(-0.05, 0.05)
+        r = 0.55 + rng.uniform(-0.05, 0.08)
         staged.block(
-            stage_for(z, 1.4),
-            (x, y, z),
-            (rng.uniform(0.35, 0.7), rng.uniform(0.3, 0.6), rng.uniform(0.25, 0.45)),
-            rng.choice(["Sandstone", "StoneDark"]),
+            "RuinBase",
+            (r * math.cos(ang), r * math.sin(ang), 0.18),
+            (0.42, 0.38, 0.22),
+            "StoneDark",
             0.05,
         )
+    layers = 4
+    facets = 4
+    pitch = height / layers
+    for i in range(layers):
+        z = 0.32 + pitch * (i + 0.4)
+        stage = "DamageLower" if i == 0 else stage_for(z, height)
+        if stage == "RuinBase":
+            stage = "DamageLower"
+        for fi in range(facets):
+            ang = (fi + 0.25 * (i % 2)) * (2.0 * math.pi / facets) + rng.uniform(-0.04, 0.04)
+            rad = 0.48 - i * 0.06 + rng.uniform(-0.03, 0.03)
+            staged.block(
+                stage,
+                (rad * 0.55 * math.cos(ang), rad * 0.55 * math.sin(ang), z),
+                (rad * 0.9, rad * 0.75, pitch - 0.05),
+                rng.choice(["Sandstone", "StoneDark"]),
+                0.045,
+            )
+    staged.block("DamageTop", (0, 0, height + 0.05), (0.55, 0.48, 0.28), "StoneLight", 0.04)
     return staged
 
 

@@ -56,8 +56,10 @@ blender --background --factory-startup --python tools/asset_factory/convert_exte
   - `DestructionImpact` — contrato magia → engine (`SpellCombat.DamageStructure` já encaminha)
   - `ExistingAssetAdapter` — liga `Block_*` existentes
   - `IFractureBackend` — OpenFracture opcional (null por padrão)
-- Editor: **Building Studio** (`Brawl Arcano/Destruction/Building Studio`) + menus `Generate/*` (17 tipos Lab), NL, Bake hierarchy, `DestructiblePrefabBuilder`, `DestructionLabBuilder`, **Sync → Resources** / **Run Coverage Report (headless)** / **Run Goal Audit**
-- Lab: `Brawl Arcano/Destruction/Create / Refresh Laboratory Scene`
+- Editor: **Building Studio** (`Brawl Arcano/Destruction/Building Studio`) + menus `Generate/*` (17 tipos Lab), NL, Bake hierarchy, `DestructiblePrefabBuilder`, `DestructionLabBuilder`, **Sync → Resources** / **Export Arena/Biome Damage Kits** / **Run Coverage Report (headless)** / **Run Goal Audit**
+- Lab: `Brawl Arcano/Destruction/Create / Refresh Laboratory Scene` (Tree/Crystal/Statue para probes de magia)
+- Softener online: server aplica prep (força + corte de bonds) **antes** de `predictBrokenChunks` — parity com `ApplyElementPrep` → `ApplyImpact`
+- PreferFactory: `tower`/`house`/`ruin` usam ashlar Factory denso antes dos DamageKits finos
 - Arte: `ArtStyleProfile` em `tools/asset_factory/art_style/citadel_profile.json`
 - Arquitetura: `docs/unity/DESTRUCTION_ARCHITECTURE.md`
 - Aceitação (EditMode graph): `DestructionAcceptanceTests` (A/C/E/G/J/K + load/poses)

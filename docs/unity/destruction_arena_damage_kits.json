@@ -287,19 +287,21 @@
       "DamageMiddle",
       "DamageTop"
     ],
-    "blocks": 10,
+    "blocks": 23,
     "block_counts": {
-      "RuinBase": 1,
-      "DamageLower": 3,
-      "DamageMiddle": 6,
-      "DamageTop": 0
+      "RuinBase": 6,
+      "DamageLower": 4,
+      "DamageMiddle": 4,
+      "DamageTop": 9
     },
-    "triangles": 600,
+    "triangles": 1380,
     "degenerate_triangles": 0,
     "uv": true,
     "normals_finite": true,
     "materials": [
-      "StoneDark"
+      "Sandstone",
+      "StoneDark",
+      "StoneLight"
     ],
     "roundtrip": "pass",
     "authored_blocks": true,

@@ -208,6 +208,46 @@ namespace BrawlArcano.EditorTools {
             UnityEngine.Debug.Log("[AssetFactory] Resources sync done.");
         }
 
+        [MenuItem(Menu+"Export Arena Damage Kits (Blender)")]
+        public static void MenuExportDamageKits(){
+            var blender=FindBlender();
+            if(string.IsNullOrEmpty(blender)){
+                UnityEngine.Debug.LogError("[AssetFactory] Blender not found (set BRAWL_BLENDER).");
+                return;
+            }
+            var script=Path.Combine(RepoRoot,"tools","asset_factory","export_arena_damage_kits.py");
+            var psi=new ProcessStartInfo(blender,$"--background --factory-startup --python \"{script}\""){
+                WorkingDirectory=RepoRoot,RedirectStandardOutput=true,RedirectStandardError=true,UseShellExecute=false
+            };
+            using var p=Process.Start(psi);
+            p.WaitForExit(600000);
+            SyncRuntimeResources();
+            AssetDatabase.Refresh();
+            UnityEngine.Debug.Log($"[AssetFactory] DamageKits export exit={p.ExitCode}; Resources synced.");
+        }
+
+        [MenuItem(Menu+"Export Biome Damage Kits (Blender)")]
+        public static void MenuExportBiomeDamageKits(){
+            var blender=FindBlender();
+            if(string.IsNullOrEmpty(blender)){
+                UnityEngine.Debug.LogError("[AssetFactory] Blender not found (set BRAWL_BLENDER).");
+                return;
+            }
+            var script=Path.Combine(RepoRoot,"tools","asset_factory","export_biome_damage_kits.py");
+            if(!File.Exists(script)){
+                UnityEngine.Debug.LogError("[AssetFactory] export_biome_damage_kits.py missing.");
+                return;
+            }
+            var psi=new ProcessStartInfo(blender,$"--background --factory-startup --python \"{script}\""){
+                WorkingDirectory=RepoRoot,RedirectStandardOutput=true,RedirectStandardError=true,UseShellExecute=false
+            };
+            using var p=Process.Start(psi);
+            p.WaitForExit(600000);
+            SyncRuntimeResources();
+            AssetDatabase.Refresh();
+            UnityEngine.Debug.Log($"[AssetFactory] Biome DamageKits export exit={p.ExitCode}; Resources synced.");
+        }
+
         static string FindBlender(){
             var env=System.Environment.GetEnvironmentVariable("BRAWL_BLENDER");
             if(!string.IsNullOrEmpty(env)&&File.Exists(env))return env;
