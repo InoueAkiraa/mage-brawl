@@ -215,6 +215,7 @@ def gather() -> dict:
     }
 
     physx_report = ROOT / "docs/unity/destruction_test_m_physx.json"
+    physx_metrics = ROOT / "docs/unity/destruction_test_m_physx_metrics.json"
     physx_payload = {}
     if physx_report.is_file():
         try:
@@ -225,11 +226,15 @@ def gather() -> dict:
         "playmode_required": True,
         "completed_on_this_vm": bool(physx_payload.get("overall_ok")),
         "report": str(physx_report.relative_to(ROOT)) if physx_report.is_file() else None,
+        "metrics": str(physx_metrics.relative_to(ROOT)),
+        "metrics_present": physx_metrics.is_file(),
+        "lab_suite_t": "docs/unity/destruction_lab_suite_t.json",
         "license": physx_payload.get("license", "unknown"),
         "blocker": physx_payload.get("blocker")
         or "Unity Personal requires Hub-activated Unity_lic.ulf on this VM",
         "note": "Headless graph/sim/Blender demos are not PhysX collapse proof. "
-        "Personal: Hub → copy Unity_lic.ulf → unity_personal_license.py install-lic.",
+        "Personal: Hub → copy Unity_lic.ulf → unity_personal_license.py install-lic. "
+        "Gate needs EditMode+PlayMode + suite T failed:0 + metrics destruction.test_m.physx.v1.",
     }
 
     return {

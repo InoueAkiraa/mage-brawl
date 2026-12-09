@@ -1,6 +1,6 @@
 # Destruction Goal Audit (Headless Evidence)
 
-- Generated at (UTC): `2026-12-09T00:13:04.634220+00:00`
+- Generated at (UTC): `2026-12-09T00:24:26.348093+00:00`
 - Overall headless OK: **True**
 
 ## Tests
@@ -116,5 +116,5 @@
 - License: `missing`
 - Report: `docs/unity/destruction_test_m_physx.json`
 - Blocker: Unity Editor license entitlement unavailable
-- Note: Headless graph/sim/Blender demos are not PhysX collapse proof. Personal: Hub → copy Unity_lic.ulf → unity_personal_license.py install-lic.
+- Note: Headless graph/sim/Blender demos are not PhysX collapse proof. Personal: Hub → copy Unity_lic.ulf → unity_personal_license.py install-lic. Gate needs EditMode+PlayMode + suite T failed:0 + metrics destruction.test_m.physx.v1.
 

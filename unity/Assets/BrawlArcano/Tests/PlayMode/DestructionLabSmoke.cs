@@ -219,8 +219,8 @@ public sealed class DestructionLabSmoke {
         building.BindChunks(chunks.ToArray());
         // Probe doorway center for clear capsule (player-ish)
         // 1.1×2.05 clear box centered in the skipped column (x==2 → world x=0).
-        var doorCenter=new Vector3(0f,1.025f,0f);
-        bool blocked=Physics.CheckBox(doorCenter,new Vector3(.5f,1.025f,.15f),Quaternion.identity);
+        var doorCenter=root.transform.TransformPoint(new Vector3(0f,1.025f,0f));
+        bool blocked=Physics.CheckBox(doorCenter,new Vector3(.55f,1.025f,.2f),Quaternion.identity);
         Assert.That(blocked,Is.False,"door clear ≥1.1×2.05 must remain open");
         Assert.That(building.AliveChunkCount,Is.GreaterThan(8),"walls around door remain");
         Object.Destroy(root);

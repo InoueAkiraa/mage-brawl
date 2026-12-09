@@ -614,4 +614,39 @@ public sealed class DestructionAcceptanceTests {
         Assert.That(building.AliveChunkCount,Is.LessThan(before));
         Object.DestroyImmediate(root);
     }
+
+    [Test] public void HouseDoorCavityClearsPlayableProbe(){
+        // Suite H geometry: 5×4 shell, center column open (x==2,y<3) → ≥1.1×2.05 clear.
+        var root=new GameObject("LabHouseDoorEdit");
+        root.transform.position=new Vector3(0,0,-8f);
+        var building=root.AddComponent<DestructibleBuilding>();
+        var chunks=new System.Collections.Generic.List<Transform>();
+        int id=0;
+        for(int y=0;y<4;y++)
+        for(int x=0;x<5;x++){
+            if(x==2&&y<3)continue;
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_Damage_{id:000}";
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(x-2f,y+.5f,0);
+            g.transform.localScale=new Vector3(.95f,.95f,.4f);
+            chunks.Add(g.transform);
+            id++;
+        }
+        building.BindChunks(chunks.ToArray());
+        var door=root.transform.TransformPoint(new Vector3(0f,1.025f,0f));
+        bool blocked=Physics.CheckBox(door,new Vector3(.55f,1.025f,.2f),Quaternion.identity);
+        Assert.That(blocked,Is.False,"door probe must sit in cavity, not through masonry");
+        Assert.That(building.AliveChunkCount,Is.GreaterThan(8));
+        // Solid column at x==2 would block — sanity that cavity is what clears the probe.
+        var filler=GameObject.CreatePrimitive(PrimitiveType.Cube);
+        filler.name="Block_Damage_DoorFill";
+        filler.transform.SetParent(root.transform,false);
+        filler.transform.localPosition=new Vector3(0f,1.025f,0f);
+        filler.transform.localScale=new Vector3(.95f,2.05f,.4f);
+        Physics.SyncTransforms();
+        Assert.That(Physics.CheckBox(door,new Vector3(.55f,1.025f,.2f),Quaternion.identity),Is.True,
+            "filled doorway must fail the same probe");
+        Object.DestroyImmediate(root);
+    }
 }

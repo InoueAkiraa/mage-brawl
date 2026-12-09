@@ -33,8 +33,5 @@
   "lever_m": 1.2776,
   "note": "Blender Bullet evidence \u2014 Unity PhysX PlayMode still required for destruction_physx_gate.py",
   "blender": "4.3.2",
-  "renders": {
-    "before": "docs/unity/media/wizard_tower_99_D_before.png",
-    "after": "docs/unity/media/wizard_tower_99_D_after.png"
-  }
+  "renders": null
 }
