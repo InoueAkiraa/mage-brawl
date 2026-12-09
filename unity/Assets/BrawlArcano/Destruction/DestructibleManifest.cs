@@ -57,6 +57,9 @@ namespace BrawlArcano.Destruction {
             manifest=null;
             if(string.IsNullOrEmpty(json))return false;
             try{
+                // JsonUtility bool defaults to false when the key is omitted — inject true so
+                // legacy ashlar without `structural` still binds; explicit false stays false.
+                json=DestructionJson.DefaultMissingStructuralTrue(json);
                 var dto=DestructionJson.FromJson<ManifestDto>(json);
                 if(dto==null||dto.chunks==null||dto.chunks.Length==0)return false;
                 manifest=new DestructibleManifest{

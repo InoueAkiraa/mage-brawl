@@ -30,6 +30,29 @@ namespace BrawlArcano.Destruction {
             });
         }
 
+        /// <summary>
+        /// Insert <c>"structural":true</c> into chunk objects that omit the key so JsonUtility
+        /// does not treat them as non-structural (bool default false). Explicit false is preserved.
+        /// </summary>
+        public static string DefaultMissingStructuralTrue(string json){
+            if(string.IsNullOrEmpty(json)||json.IndexOf("\"chunks\"",System.StringComparison.Ordinal)<0)
+                return json;
+            // Chunk objects that already declare structural (true|false) are left alone.
+            return Regex.Replace(
+                json,
+                "\\{(?:(?!\\})[\\s\\S])*?\\}",
+                m=>{
+                    string body=m.Value;
+                    // Only rewrite objects that look like chunks (have center or Block_/id name).
+                    if(body.IndexOf("\"center\"",System.StringComparison.Ordinal)<0
+                       &&body.IndexOf("\"Block_",System.StringComparison.Ordinal)<0)
+                        return body;
+                    if(body.IndexOf("\"structural\"",System.StringComparison.Ordinal)>=0)
+                        return body;
+                    return body.Insert(1,"\"structural\":true,");
+                });
+        }
+
         public static T FromJson<T>(string json){
             return JsonUtility.FromJson<T>(NormalizeVec3Arrays(json));
         }

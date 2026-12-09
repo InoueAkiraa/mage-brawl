@@ -64,6 +64,11 @@ namespace BrawlArcano.Destruction {
                     continue;
                 }
 
+                // Parity with server layoutFromSource (`structural === false` skip).
+                // hier.manifest lists L4 fragments + cosmetic infill; online predict keeps structural only
+                // (tower 183 of 411). TryParse defaults missing `structural` to true (JsonUtility false trap).
+                if(!mc.structural)continue;
+
                 Transform tf=null;
                 if(TryFind(byName,mc,out tf)){/* reuse authored mesh */}
                 else{

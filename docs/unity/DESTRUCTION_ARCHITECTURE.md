@@ -31,7 +31,7 @@
 
 Manifest `destruction.manifest.v1` (JSON next to FBX): seed, generator version, chunks[], bonds[], anchors[], materials[].
 Parsed via `DestructionJson` (rewrites `center`/`size` `[x,y,z]` arrays for JsonUtility) → `DestructibleManifest.TryParse` / runtime plans.
-Online: client prefers DamageKits FBX → **Factory Buildings FBX** → KitLayouts JSON → Plans → grid (`RuntimeMeshChunker`). Server KitLayouts emit stage ids (`Block_DamageLower_*`); `brokenCenters` maps when Factory/DamageKits names diverge.
+Online: client prefers DamageKits FBX → **Factory Buildings FBX** → KitLayouts JSON → Plans → grid (`RuntimeMeshChunker`). `HierarchyManifestBinder` binds **structural only** (same filter as server `layoutFromSource`) so hier.manifest L4 fragments do not inflate client graphs past predict ids. Server KitLayouts emit stage ids (`Block_DamageLower_*`); `brokenCenters` maps when Factory/DamageKits names diverge.
 With chunk gameplay collision, `StructureView.PresentStage` keeps Damage* bands active (no HP-stage vaporization of whole courses).
 
 ## Implementation status

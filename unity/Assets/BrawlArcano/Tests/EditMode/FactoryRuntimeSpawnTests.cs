@@ -23,6 +23,16 @@ public sealed class FactoryRuntimeSpawnTests {
         Assert.That(norm,Does.Contain("\"z\":2.0"));
     }
 
+    [Test] public void DestructionJsonDefaultsMissingStructuralTrueButKeepsFalse(){
+        const string missing="{\"chunks\":[{\"name\":\"Block_Damage_000\",\"center\":[0,0,1],\"size\":[1,1,1]}]}";
+        string filled=DestructionJson.DefaultMissingStructuralTrue(missing);
+        Assert.That(filled,Does.Contain("\"structural\":true"));
+        const string explicitFalse=
+            "{\"chunks\":[{\"name\":\"Block_Frag_000\",\"structural\":false,\"center\":[0,0,1],\"size\":[1,1,1]}]}";
+        Assert.That(DestructionJson.DefaultMissingStructuralTrue(explicitFalse),Does.Contain("\"structural\":false"));
+        Assert.That(DestructionJson.DefaultMissingStructuralTrue(explicitFalse),Does.Not.Contain("\"structural\":true"));
+    }
+
     [Test] public void TryParseReadsRealWallStoneManifestFromDisk(){
         var path=Path.GetFullPath(Path.Combine(Application.dataPath,"BrawlArcano/Art/Generated/Buildings/wall_stone_42.manifest.json"));
         Assert.That(File.Exists(path),Is.True,path);
@@ -52,6 +62,27 @@ public sealed class FactoryRuntimeSpawnTests {
         Assert.That(HierarchyManifestBinder.TryBind(root,json,building,out var spawned),Is.True);
         Assert.That(spawned,Is.GreaterThanOrEqualTo(2));
         Assert.That(building.AliveChunkCount,Is.GreaterThanOrEqualTo(2));
+        Object.DestroyImmediate(root);
+    }
+
+    [Test] public void HierarchyManifestBinderSkipsNonStructuralTowerFragments(){
+        var path=Path.GetFullPath(Path.Combine(
+            Application.dataPath,"BrawlArcano/Resources/Destruction/Factory/wizard_tower_99.hier.manifest.json"));
+        Assert.That(File.Exists(path),Is.True,path);
+        var json=File.ReadAllText(path);
+        Assert.That(DestructibleManifest.TryParse(json,out var man),Is.True);
+        int structural=0,nonStructural=0;
+        for(int i=0;i<man.chunks.Count;i++){
+            if(man.chunks[i].structural)structural++;
+            else nonStructural++;
+        }
+        Assert.That(structural,Is.EqualTo(183),"server layoutFromFactory keeps 183 structural");
+        Assert.That(nonStructural,Is.GreaterThan(100),"hier lists L4 fragments to skip");
+        var root=new GameObject("tower_struct_parity");
+        var building=root.AddComponent<DestructibleBuilding>();
+        Assert.That(HierarchyManifestBinder.TryBind(root,json,building,out _),Is.True);
+        Assert.That(building.AliveChunkCount,Is.EqualTo(structural),
+            "client bind must match server structural count (no L4 fragment inflation)");
         Object.DestroyImmediate(root);
     }
 
