@@ -283,17 +283,19 @@ namespace BrawlArcano.Destruction {
         /// <summary>
         /// Late-join / net snapshot: mark listed chunk ids broken without inventing new geometry.
         /// Default skips local ReleaseUnsupported — server already cascaded unsupported ids into the payload.
+        /// Connected multi-chunk runs use SpawnCluster (compound tip) instead of N soft-launches.
         /// </summary>
         public int ApplyBrokenChunkIds(IEnumerable<string> ids,bool releaseLocalUnsupported=false){
             if(graph==null||ids==null||chunkTransforms==null)return 0;
             var set=new HashSet<string>(ids);
-            int n=0;
-            var dummy=new DestructionImpact{point=transform.position,normal=Vector3.up,direction=Vector3.up,intensity=8f,radius=.4f,impulse=2f,element="net"};
+            var indices=new List<int>(8);
             for(int i=0;i<graph.Nodes.Count;i++){
-                if(!alive[i])continue;
+                if(!alive[i]||dynamic[i])continue;
                 if(!set.Contains(graph.Nodes[i].id)&&!set.Contains(chunkTransforms[i]?chunkTransforms[i].name:""))continue;
-                DetachChunk(i,dummy);n++;
+                indices.Add(i);
             }
+            var dummy=new DestructionImpact{point=transform.position,normal=Vector3.up,direction=Vector3.up,intensity=8f,radius=.4f,impulse=2f,element="net"};
+            int n=ReleaseAuthoritativeIndices(indices,dummy);
             if(n>0){
                 graph.ApplyApproximateLoad();
                 RecomputeSupport();
@@ -309,18 +311,21 @@ namespace BrawlArcano.Destruction {
         public int ApplyBrokenCenters(IEnumerable<Vector3> worldCenters,float maxDist=1.25f,bool releaseLocalUnsupported=false){
             if(graph==null||worldCenters==null||chunkTransforms==null||centers==null)return 0;
             float maxSqr=maxDist*maxDist;
-            int n=0;
-            var dummy=new DestructionImpact{point=transform.position,normal=Vector3.up,direction=Vector3.up,intensity=8f,radius=.45f,impulse=2f,element="net"};
+            var indices=new List<int>(8);
+            var taken=new HashSet<int>();
             foreach(var c in worldCenters){
                 int best=-1;float bestD=maxSqr;
                 for(int i=0;i<centers.Length;i++){
-                    if(!alive[i]||dynamic[i])continue;
+                    if(!alive[i]||dynamic[i]||taken.Contains(i))continue;
                     float d=(centers[i]-c).sqrMagnitude;
                     if(d<=bestD){bestD=d;best=i;}
                 }
                 if(best<0)continue;
-                DetachChunk(best,dummy);n++;
+                taken.Add(best);
+                indices.Add(best);
             }
+            var dummy=new DestructionImpact{point=transform.position,normal=Vector3.up,direction=Vector3.up,intensity=8f,radius=.45f,impulse=2f,element="net"};
+            int n=ReleaseAuthoritativeIndices(indices,dummy);
             if(n>0){
                 graph.ApplyApproximateLoad();
                 RecomputeSupport();
@@ -331,11 +336,66 @@ namespace BrawlArcano.Destruction {
 
         /// <summary>
         /// Match ids first, then apply centers for remaining/mismatched ashlar names.
-        /// Never early-returns after partial id success (cascade members often only match via centers).
+        /// Clusters connected authoritative breaks into SpawnCluster for tip torque.
         /// </summary>
         public int ApplyAuthoritativeBreaks(IEnumerable<string> ids,IEnumerable<Vector3> worldCenters){
-            int n=ApplyBrokenChunkIds(ids,releaseLocalUnsupported:false);
-            n+=ApplyBrokenCenters(worldCenters,releaseLocalUnsupported:false);
+            var indices=new List<int>(16);
+            var taken=new HashSet<int>();
+            if(ids!=null&&graph!=null&&chunkTransforms!=null){
+                var set=new HashSet<string>(ids);
+                for(int i=0;i<graph.Nodes.Count;i++){
+                    if(!alive[i]||dynamic[i])continue;
+                    if(!set.Contains(graph.Nodes[i].id)&&!set.Contains(chunkTransforms[i]?chunkTransforms[i].name:""))continue;
+                    taken.Add(i);indices.Add(i);
+                }
+            }
+            if(worldCenters!=null&&centers!=null){
+                const float maxDist=1.25f;float maxSqr=maxDist*maxDist;
+                foreach(var c in worldCenters){
+                    int best=-1;float bestD=maxSqr;
+                    for(int i=0;i<centers.Length;i++){
+                        if(!alive[i]||dynamic[i]||taken.Contains(i))continue;
+                        float d=(centers[i]-c).sqrMagnitude;
+                        if(d<=bestD){bestD=d;best=i;}
+                    }
+                    if(best<0)continue;
+                    taken.Add(best);indices.Add(best);
+                }
+            }
+            var dummy=new DestructionImpact{point=transform.position,normal=Vector3.up,direction=Vector3.up,intensity=8f,radius=.45f,impulse=2f,element="net"};
+            return ReleaseAuthoritativeIndices(indices,dummy);
+        }
+
+        /// <summary>
+        /// Soft-launch only the listed indices. Multi-chunk bond-connected runs become one Rigidbody
+        /// (SpawnCluster tip/lever); singles DetachChunk. Does not invent extra cascade members.
+        /// </summary>
+        int ReleaseAuthoritativeIndices(List<int> indices,in DestructionImpact impact){
+            if(indices==null||indices.Count==0||graph==null)return 0;
+            var inSet=new HashSet<int>(indices);
+            var seen=new HashSet<int>();
+            int n=0;
+            for(int s=0;s<indices.Count;s++){
+                int start=indices[s];
+                if(!alive[start]||dynamic[start]||seen.Contains(start))continue;
+                var comp=new List<int>(4);
+                var q=new Queue<int>();
+                q.Enqueue(start);seen.Add(start);
+                while(q.Count>0){
+                    int u=q.Dequeue();comp.Add(u);
+                    var node=graph.Nodes[u];
+                    for(int b=0;b<node.bonds.Count;b++){
+                        var bond=graph.Bonds[node.bonds[b]];
+                        if(!bond.Intact)continue;
+                        int v=bond.a==u?bond.b:bond.a;
+                        if(!inSet.Contains(v)||!alive[v]||dynamic[v]||seen.Contains(v))continue;
+                        seen.Add(v);q.Enqueue(v);
+                    }
+                }
+                if(comp.Count>=2)SpawnCluster(comp,impact);
+                else DetachChunk(comp[0],impact);
+                n+=comp.Count;
+            }
             return n;
         }
 

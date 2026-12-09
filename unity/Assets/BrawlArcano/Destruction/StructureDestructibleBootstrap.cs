@@ -73,12 +73,28 @@ namespace BrawlArcano.Destruction {
 
             var building=st.gameObject.AddComponent<DestructibleBuilding>();
             building.MaterialProfile=DestructibleMaterialCatalog.Get(MaterialKind(st));
-            // Prefer KitLayout bonds/strength/anchors when Block_* names match (DamageKits + AABB kits).
-            if(TryBindFromKitLayout(building,root,planKind))
+            // Factory hier.manifest bonds first, then KitLayout, else proximity BindFromChildren.
+            if(TryBindFromFactoryManifest(building,root,planKind)
+               ||TryBindFromKitLayout(building,root,planKind))
                 building.SetIdentity(st.spec.id,Hash(st.spec.id));
             else
                 building.BindFromChildren(st.spec.id,Hash(st.spec.id));
             return building;
+        }
+
+        /// <summary>
+        /// Bind authored factory FBX chunks with Resources/Destruction/Factory/{stem}*.manifest bonds.
+        /// Arena factory fallback previously skipped hier.manifest (Lab FactoryRuntimeSpawn did not).
+        /// </summary>
+        public static bool TryBindFromFactoryManifest(DestructibleBuilding building,Transform root,string kind){
+            if(!building||!root)return false;
+            var stem=RuntimeMeshChunker.FactoryStemFor(kind);
+            if(string.IsNullOrEmpty(stem))return false;
+            var man=FactoryRuntimeSpawn.TryLoadManifest(stem);
+            if(!man||string.IsNullOrEmpty(man.text))return false;
+            if(!HierarchyManifestBinder.TryBind(root.gameObject,man.text,building,out _))
+                return false;
+            return building.AliveChunkCount>=4;
         }
 
         /// <summary>

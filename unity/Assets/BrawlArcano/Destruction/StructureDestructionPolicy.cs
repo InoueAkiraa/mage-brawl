@@ -19,7 +19,8 @@ namespace BrawlArcano.Destruction {
         [Header("Chunking defaults")]
         public float defaultCell=.58f;
         public float towerCell=.48f;
-        public int defaultBudget=48;
+        /// <summary>Match server layoutChunksWithSize default (64) so walls keep RuinBase anchors.</summary>
+        public int defaultBudget=64;
         public int towerBudget=96;
 
         public bool ShouldBind(StructureView st){

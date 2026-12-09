@@ -196,6 +196,34 @@ public sealed class FactoryRuntimeSpawnTests {
         Object.DestroyImmediate(visual);
     }
 
+    [Test] public void AdoptDamageKitBlocksKeepsRuinBaseUnderTightBudget(){
+        var visual=new GameObject("VisualBudget");
+        var kit=new GameObject("kit_budget");
+        // Name order would prefer DamageTop_* before RuinBase_008 if only ordinal sort + chop.
+        for(int i=1;i<=8;i++){
+            var baseGo=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            baseGo.name=$"Block_RuinBase_{i:000}";
+            baseGo.transform.SetParent(kit.transform,false);
+            baseGo.transform.localPosition=new Vector3(i*.5f,0,0);
+        }
+        for(int i=1;i<=20;i++){
+            var top=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            top.name=$"Block_DamageTop_{i:000}";
+            top.transform.SetParent(kit.transform,false);
+            top.transform.localPosition=new Vector3(i*.2f,2,0);
+        }
+        var env=new Bounds(Vector3.zero,new Vector3(6,3,2));
+        int n=RuntimeMeshChunker.AdoptDamageKitBlocks(visual.transform,kit.transform,env,10);
+        Assert.That(n,Is.EqualTo(10));
+        var host=visual.transform.Find("RuntimeChunks_KitFbx");
+        int bases=0;
+        for(int i=0;i<host.childCount;i++)
+            if(host.GetChild(i).name.StartsWith("Block_RuinBase_"))bases++;
+        Assert.That(bases,Is.EqualTo(8),"all RuinBase pads must win over crowns under budget");
+        Object.DestroyImmediate(kit);
+        Object.DestroyImmediate(visual);
+    }
+
     [Test] public void MaterialWeakenZonesExistForElementMagic(){
         var root=new GameObject("magic_wall");
         var building=root.AddComponent<DestructibleBuilding>();

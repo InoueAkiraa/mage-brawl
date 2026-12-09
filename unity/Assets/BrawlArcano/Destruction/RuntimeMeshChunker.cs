@@ -217,8 +217,13 @@ namespace BrawlArcano.Destruction {
                 world.size.z/Mathf.Max(.001f,kitBounds.size.z));
 
             int adopted=0;
-            // Stable order: sort by name so server KitLayout order is not required for id match.
-            blocks.Sort((a,b)=>string.CompareOrdinal(a?a.name:"",b?b.name:""));
+            // Prefer foundations first when truncating under budget — name-sort alone dropped
+            // Block_RuinBase_004+ on walls (53>48) and left crowns without anchors.
+            blocks.Sort((a,b)=>{
+                int pa=AdoptPriority(a?a.name:""),pb=AdoptPriority(b?b.name:"");
+                if(pa!=pb)return pa.CompareTo(pb);
+                return string.CompareOrdinal(a?a.name:"",b?b.name:"");
+            });
             for(int i=0;i<blocks.Count&&adopted<maxChunks;i++){
                 var t=blocks[i];
                 if(!t)continue;
@@ -247,6 +252,18 @@ namespace BrawlArcano.Destruction {
                 var n=all[i].name;
                 if(n.StartsWith("Block_")||n.StartsWith("Chunk_"))into.Add(all[i]);
             }
+        }
+
+        /// <summary>0=anchors, 1=lower, 2=middle, 3=top/other — lower values adopted first under budget.</summary>
+        static int AdoptPriority(string name){
+            if(string.IsNullOrEmpty(name))return 5;
+            if(name.IndexOf("RuinBase",System.StringComparison.OrdinalIgnoreCase)>=0
+               ||name.IndexOf("Foundation",System.StringComparison.OrdinalIgnoreCase)>=0)
+                return 0;
+            if(name.IndexOf("DamageLower",System.StringComparison.OrdinalIgnoreCase)>=0)return 1;
+            if(name.IndexOf("DamageMiddle",System.StringComparison.OrdinalIgnoreCase)>=0)return 2;
+            if(name.IndexOf("DamageTop",System.StringComparison.OrdinalIgnoreCase)>=0)return 3;
+            return 4;
         }
 
         static void EnsureGameplayCollider(Transform t){

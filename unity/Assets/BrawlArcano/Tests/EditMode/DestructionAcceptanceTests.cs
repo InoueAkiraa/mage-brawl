@@ -351,6 +351,15 @@ public sealed class DestructionAcceptanceTests {
         int n=building.ApplyBrokenChunkIds(new[]{chunks[1].name,chunks[2].name},releaseLocalUnsupported:false);
         Assert.That(n,Is.EqualTo(2));
         Assert.That(building.AliveChunkCount,Is.EqualTo(before-2),"authoritative path must not over-release");
+        // Bond-connected pair should compound into one DebrisCluster (tip), not two free shards only.
+        var clusters=Object.FindObjectsByType<Rigidbody>(FindObjectsInactive.Exclude,FindObjectsSortMode.None);
+        int clusterBodies=0;
+        for(int i=0;i<clusters.Length;i++){
+            if(!clusters[i]||!clusters[i].name.StartsWith("DebrisCluster_"))continue;
+            clusterBodies++;
+            Object.DestroyImmediate(clusters[i].gameObject);
+        }
+        Assert.That(clusterBodies,Is.GreaterThanOrEqualTo(1),"authoritative multi-chunk run must SpawnCluster");
         Object.DestroyImmediate(root);
     }
 
