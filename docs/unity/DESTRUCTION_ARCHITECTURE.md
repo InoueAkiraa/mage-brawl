@@ -45,9 +45,11 @@ With chunk gameplay collision, `StructureView.PresentStage` keeps Damage* bands 
 | 5 OpenFracture / advanced | Done (optional) | OpenFracture **6d0ddff** wind cut + neighbor release; telekinesis rip/fling; ice/fire/water/thunder/**chaos** soften; CoACD deferred |
 | 6 Building Studio | Done | UI Toolkit + prefab/lab + NL + Sync Resources + Coverage/Audit menus |
 | 7 Perf / tests | Partial (PhysX) | Python A–M + Bullet D/E/F + demos A–H; EditMode; PlayMode `DestructionLabSmoke` A–M + `TestT` suite JSON; `destruction_physx_gate.py` v2 — **needs license** |
-| 8 Art refine | Done (headless) | Citadel wear; previews; NL; pooled FX; Resources DamageKits + Factory 17/17; KitLayouts; **true ashlar 131/131** (authored+kits, coverage v6). PhysX visual polish still license-gated |
+| 8 Art refine | Done (headless) | Citadel wear; previews; NL; pooled FX; Resources DamageKits + Factory 17/17; KitLayouts; **true ashlar 149/149** (authored+kits, coverage v6). PhysX visual polish still license-gated |
 
 **All constructions destructible:** `ArenaFactory.CreateStructure` + `StructureDestructibleBootstrap` bind every non-`fixed` StructureView (incl. temporary ice walls / `arena.Cover`). Authored `Block_*` or `RuntimeMeshChunker`. Envelope colliders + HP authority unchanged. Headless: `structure_coverage_report.py`. Skill: `.agents/skills/destructible-asset-factory/SKILL.md`.
+
+**Authored ashlar ratio:** Citadel/biome heroes stay as art keys (`factory_kit_layout_runtime` + DamageKits FBX). Ratio sobe só com cover **não-hero** (`wall`/`ruin`/`parapet`/`arcade`/…) em `data/arenas/*.json` — não trocando heroes.
 
 See `docs/DESTRUCTIBLE_ASSET_FACTORY.md` and `docs/DESTRUCTION_DEPENDENCIES.md`.
 

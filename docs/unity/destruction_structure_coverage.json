@@ -1,6 +1,6 @@
 {
   "schema": "destruction.structure_coverage.v6",
-  "generated_at_utc": "2026-12-09T00:31:41.137852+00:00",
+  "generated_at_utc": "2026-12-09T00:33:33.536967+00:00",
   "source": "data/arenas/*.json + ArenaFactory + KitLayouts/Plans + Resources/Factory",
   "policy": {
     "bind_temporary": true,
@@ -19,37 +19,37 @@
   },
   "summary": {
     "arenas": 5,
-    "total_structures": 172,
-    "eligible": 131,
+    "total_structures": 190,
+    "eligible": 149,
     "skipped": 41,
     "all_eligible_expected_destructible": true,
     "runtime_physx_verified": false,
     "fidelity": {
-      "authored_damage_blocks": 51,
+      "authored_damage_blocks": 69,
       "factory_kit_layout_runtime": 80,
       "factory_plan_runtime": 0,
       "factory_prefab_available": 0,
       "runtime_mesh_chunker_fallback": 0
     },
     "true_ashlar_eligible_ratio": 1.0,
-    "true_ashlar_eligible_count": 131,
-    "authored_ashlar_ratio": 0.3893129770992366,
+    "true_ashlar_eligible_count": 149,
+    "authored_ashlar_ratio": 0.46308724832214765,
     "localized_plan_or_ashlar_ratio": 1.0,
     "chunker_fallback_ratio": 0.0,
     "factory_buildings_generated": 17,
     "factory_resources_synced": 17,
-    "factory_assets_listed_unused": 82,
+    "factory_assets_listed_unused": 98,
     "note_factory_prefab_available_zero": "With KitLayouts present, classifier prefers kit_layout over factory_prefab_available; Citadel/biome heroes stay \u2014 factory FBX under factory_prefabs_available is unused as art key by design."
   },
   "arenas": [
     {
       "arena": "forest",
       "name": "Floresta Arcana",
-      "total": 88,
-      "eligible": 47,
+      "total": 92,
+      "eligible": 51,
       "skipped_fixed_or_excluded": 41,
       "fidelity_counts": {
-        "authored_damage_blocks": 9,
+        "authored_damage_blocks": 13,
         "factory_kit_layout_runtime": 38,
         "factory_plan_runtime": 0,
         "factory_prefab_available": 0,
@@ -806,6 +806,78 @@
           "kit_layout": true,
           "damage_kit_fbx": true,
           "notes": "Citadel/biome hero preserved; RuntimeMeshChunker prefers DamageKits FBX Block_* then KitLayouts."
+        },
+        {
+          "id": "s88",
+          "kind": "wall",
+          "fixed": false,
+          "hp": 150,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_wing_wall|damage_wall",
+          "factory_prefabs_available": [
+            "wall_stone_42.fbx",
+            "wall_wood_07.fbx",
+            "curtain_77.fbx"
+          ],
+          "runtime_plan": true,
+          "kit_layout": true,
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
+        },
+        {
+          "id": "s89",
+          "kind": "wall",
+          "fixed": false,
+          "hp": 150,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_wing_wall|damage_wall",
+          "factory_prefabs_available": [
+            "wall_stone_42.fbx",
+            "wall_wood_07.fbx",
+            "curtain_77.fbx"
+          ],
+          "runtime_plan": true,
+          "kit_layout": true,
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
+        },
+        {
+          "id": "s90",
+          "kind": "ruin",
+          "fixed": false,
+          "hp": 125,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_ruin",
+          "factory_prefabs_available": [
+            "ruins_88.fbx"
+          ],
+          "runtime_plan": true,
+          "kit_layout": true,
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
+        },
+        {
+          "id": "s91",
+          "kind": "ruin",
+          "fixed": false,
+          "hp": 125,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_ruin",
+          "factory_prefabs_available": [
+            "ruins_88.fbx"
+          ],
+          "runtime_plan": true,
+          "kit_layout": true,
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         }
       ],
       "skipped_structures": [
@@ -1138,16 +1210,16 @@
           "reason": "fixed"
         }
       ],
-      "expected_bound_ratio": 0.5340909090909091
+      "expected_bound_ratio": 0.5543478260869565
     },
     {
       "arena": "glacier",
       "name": "Geleira Partida",
-      "total": 12,
-      "eligible": 12,
+      "total": 18,
+      "eligible": 18,
       "skipped_fixed_or_excluded": 0,
       "fidelity_counts": {
-        "authored_damage_blocks": 3,
+        "authored_damage_blocks": 9,
         "factory_kit_layout_runtime": 9,
         "factory_plan_runtime": 0,
         "factory_prefab_available": 0,
@@ -1375,6 +1447,116 @@
           "kit_layout": true,
           "damage_kit_fbx": true,
           "notes": "Citadel/biome hero preserved; RuntimeMeshChunker prefers DamageKits FBX Block_* then KitLayouts."
+        },
+        {
+          "id": "s12",
+          "kind": "wall",
+          "fixed": false,
+          "hp": 150,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_wing_wall|damage_wall",
+          "factory_prefabs_available": [
+            "wall_stone_42.fbx",
+            "wall_wood_07.fbx",
+            "curtain_77.fbx"
+          ],
+          "runtime_plan": true,
+          "kit_layout": true,
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
+        },
+        {
+          "id": "s13",
+          "kind": "wall",
+          "fixed": false,
+          "hp": 150,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_wing_wall|damage_wall",
+          "factory_prefabs_available": [
+            "wall_stone_42.fbx",
+            "wall_wood_07.fbx",
+            "curtain_77.fbx"
+          ],
+          "runtime_plan": true,
+          "kit_layout": true,
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
+        },
+        {
+          "id": "s14",
+          "kind": "wall",
+          "fixed": false,
+          "hp": 150,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_wing_wall|damage_wall",
+          "factory_prefabs_available": [
+            "wall_stone_42.fbx",
+            "wall_wood_07.fbx",
+            "curtain_77.fbx"
+          ],
+          "runtime_plan": true,
+          "kit_layout": true,
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
+        },
+        {
+          "id": "s15",
+          "kind": "wall",
+          "fixed": false,
+          "hp": 150,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_wing_wall|damage_wall",
+          "factory_prefabs_available": [
+            "wall_stone_42.fbx",
+            "wall_wood_07.fbx",
+            "curtain_77.fbx"
+          ],
+          "runtime_plan": true,
+          "kit_layout": true,
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
+        },
+        {
+          "id": "s16",
+          "kind": "ruin",
+          "fixed": false,
+          "hp": 130,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_ruin",
+          "factory_prefabs_available": [
+            "ruins_88.fbx"
+          ],
+          "runtime_plan": true,
+          "kit_layout": true,
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
+        },
+        {
+          "id": "s17",
+          "kind": "ruin",
+          "fixed": false,
+          "hp": 130,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_ruin",
+          "factory_prefabs_available": [
+            "ruins_88.fbx"
+          ],
+          "runtime_plan": true,
+          "kit_layout": true,
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         }
       ],
       "skipped_structures": [],
@@ -2038,11 +2220,11 @@
     {
       "arena": "sky",
       "name": "Ru\u00ednas no C\u00e9u",
-      "total": 17,
-      "eligible": 17,
+      "total": 21,
+      "eligible": 21,
       "skipped_fixed_or_excluded": 0,
       "fidelity_counts": {
-        "authored_damage_blocks": 4,
+        "authored_damage_blocks": 8,
         "factory_kit_layout_runtime": 13,
         "factory_plan_runtime": 0,
         "factory_prefab_available": 0,
@@ -2354,6 +2536,76 @@
           "kit_layout": true,
           "damage_kit_fbx": true,
           "notes": "Citadel/biome hero preserved; RuntimeMeshChunker prefers DamageKits FBX Block_* then KitLayouts."
+        },
+        {
+          "id": "s17",
+          "kind": "ruin",
+          "fixed": false,
+          "hp": 120,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_ruin",
+          "factory_prefabs_available": [
+            "ruins_88.fbx"
+          ],
+          "runtime_plan": true,
+          "kit_layout": true,
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
+        },
+        {
+          "id": "s18",
+          "kind": "ruin",
+          "fixed": false,
+          "hp": 120,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_ruin",
+          "factory_prefabs_available": [
+            "ruins_88.fbx"
+          ],
+          "runtime_plan": true,
+          "kit_layout": true,
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
+        },
+        {
+          "id": "s19",
+          "kind": "parapet",
+          "fixed": false,
+          "hp": 110,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_parapet",
+          "factory_prefabs_available": [
+            "curtain_77.fbx",
+            "wall_stone_42.fbx"
+          ],
+          "runtime_plan": true,
+          "kit_layout": true,
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
+        },
+        {
+          "id": "s20",
+          "kind": "parapet",
+          "fixed": false,
+          "hp": 110,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_parapet",
+          "factory_prefabs_available": [
+            "curtain_77.fbx",
+            "wall_stone_42.fbx"
+          ],
+          "runtime_plan": true,
+          "kit_layout": true,
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
         }
       ],
       "skipped_structures": [],
@@ -2362,11 +2614,11 @@
     {
       "arena": "volcano",
       "name": "Templo Vulc\u00e2nico",
-      "total": 18,
-      "eligible": 18,
+      "total": 22,
+      "eligible": 22,
       "skipped_fixed_or_excluded": 0,
       "fidelity_counts": {
-        "authored_damage_blocks": 6,
+        "authored_damage_blocks": 10,
         "factory_kit_layout_runtime": 12,
         "factory_plan_runtime": 0,
         "factory_prefab_available": 0,
@@ -2695,6 +2947,70 @@
           "factory_prefabs_available": [
             "glass_03.fbx"
           ],
+          "runtime_plan": true,
+          "kit_layout": true,
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
+        },
+        {
+          "id": "s18",
+          "kind": "ruin",
+          "fixed": false,
+          "hp": 130,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_ruin",
+          "factory_prefabs_available": [
+            "ruins_88.fbx"
+          ],
+          "runtime_plan": true,
+          "kit_layout": true,
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
+        },
+        {
+          "id": "s19",
+          "kind": "ruin",
+          "fixed": false,
+          "hp": 130,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_ruin",
+          "factory_prefabs_available": [
+            "ruins_88.fbx"
+          ],
+          "runtime_plan": true,
+          "kit_layout": true,
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
+        },
+        {
+          "id": "s20",
+          "kind": "boulder",
+          "fixed": false,
+          "hp": 90,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_boulder",
+          "factory_prefabs_available": [],
+          "runtime_plan": true,
+          "kit_layout": true,
+          "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
+        },
+        {
+          "id": "s21",
+          "kind": "boulder",
+          "fixed": false,
+          "hp": 90,
+          "expected_bind": true,
+          "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
+          "fidelity": "authored_damage_blocks",
+          "hole_quality": "true_ashlar_blocks",
+          "art_key_hint": "damage_boulder",
+          "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "notes": "ArenaFactory selects damage_* kit with Damage*/Block_* ashlar."
