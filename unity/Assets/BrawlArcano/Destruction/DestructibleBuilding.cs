@@ -482,6 +482,8 @@ namespace BrawlArcano.Destruction {
             direction=direction.sqrMagnitude>.0001f?direction.normalized:Vector3.forward;
             float half=Mathf.Max(.08f,thickness*.5f);
             float len=Mathf.Max(.5f,length);
+            // Mirror server predictDirectionalCut: intensity * elementIntensityScale(kind, element).
+            float scaled=intensity*(materialProfile?materialProfile.ElementScale(element):1f);
             var toDetach=new List<int>(16);
             for(int i=0;i<centers.Length;i++){
                 if(!alive[i])continue;
@@ -497,11 +499,11 @@ namespace BrawlArcano.Destruction {
                 if(dist>half+extentPerp+ContactPad)continue;
                 float need=graph.Nodes[i].strength*.55f;
                 float falloff=1f-Mathf.Clamp01(Mathf.Max(0f,along)/Mathf.Max(.01f,len))*.35f;
-                if(intensity*falloff<need*.28f)continue;
+                if(scaled*falloff<need*.28f)continue;
                 toDetach.Add(i);
             }
             // Server nearest-cell fallback when the slab is empty but the blade still grazes cover.
-            if(toDetach.Count==0&&intensity>.5f){
+            if(toDetach.Count==0&&scaled>.5f){
                 int best=-1;float bestD=float.PositiveInfinity;
                 for(int i=0;i<centers.Length;i++){
                     if(!alive[i])continue;

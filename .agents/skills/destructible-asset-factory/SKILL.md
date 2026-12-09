@@ -23,7 +23,7 @@ Pedidos de muro, torre, casa, ponte, ruína, portão, parede cortina, conversão
 5. Cobertura de arenas (headless): `python3 tools/asset_factory/structure_coverage_report.py`
 6. Unity: Building Studio / menus `Generate/*` (Factory Resources 29 stems) / `DestructiblePrefabBuilder` / Lab; magias via `DestructionSpellRouter` → `DestructionImpact`
    - Router: prep ice/fire/water/thunder/chaos/**wind**; wind cut (+OpenFracture); quake `rock_quake`; tele gravity/`*tele*`; fallback FromSpell
-   - Online authority: `predictBrokenChunks(..., {spellId,dirX,dirZ})` — wind → `predictDirectionalCut` **ray-radial** slab (along cut + AABB extent + `CHUNK_CONTACT_PAD`; not `Plane.GetDistance≡|along|`); quake → foundation band; tele → gravity rip (ids via `ApplyAuthoritativeBreaks`)
+   - Online authority: `predictBrokenChunks(..., {spellId,dirX,dirZ})` — wind → `predictDirectionalCut` **ray-radial** slab (along cut + AABB extent + `CHUNK_CONTACT_PAD`; intensity×`elementIntensityScale`; not `Plane.GetDistance≡|along|`); quake → foundation band; tele → gravity rip (ids via `ApplyAuthoritativeBreaks`)
    - Impact contract: `DestructionImpact.FromSpell` radius `clamp(amount*0.035+0.35, 0.35, 1.8)` + impulse `clamp(amount*0.22, 1.5, 14)` (= server `damageStructure`); `spellRadius` must not widen past that
    - Lab Shift+E cicla spellIds reais (`rock_quake`,`wind_gust`,`gravity_repulse`,…)
    - Sem ProjectBuilder: `sync_factory_buildings_to_resources.py` + `sync_damage_kits_to_resources.py` + `kit_layout.py`

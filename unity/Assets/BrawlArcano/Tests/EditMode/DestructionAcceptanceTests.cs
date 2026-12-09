@@ -542,6 +542,41 @@ public sealed class DestructionAcceptanceTests {
         Object.DestroyImmediate(root);
     }
 
+    [Test] public void DirectionalCutAppliesElementIntensityScale(){
+        // Server scales wind cut by elementIntensityScale; ice resists ice, wood amplifies fire.
+        Transform[] BuildRow(GameObject root,DestructibleBuilding building,string matId){
+            building.MaterialProfile=DestructibleMaterialCatalog.Get(matId);
+            var chunks=new Transform[5];
+            for(int i=0;i<5;i++){
+                var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+                g.name=$"Block_Damage_{i:000}";
+                g.transform.SetParent(root.transform,false);
+                g.transform.localPosition=new Vector3(i-2f,1f,0);
+                chunks[i]=g.transform;
+            }
+            building.BindChunks(chunks);
+            return chunks;
+        }
+        var iceRoot=new GameObject("cut_ice");
+        var iceB=iceRoot.AddComponent<DestructibleBuilding>();
+        BuildRow(iceRoot,iceB,"ice");
+        int iceBefore=iceB.AliveChunkCount;
+        // Borderline intensity: ice×ice scale 0.7 should keep more alive than wood×fire 1.55.
+        iceB.ApplyDirectionalCut(new Vector3(-.5f,1f,0),Vector3.right,2.2f,.35f,2.2f,"ice");
+        int iceAlive=iceB.AliveChunkCount;
+        Object.DestroyImmediate(iceRoot);
+
+        var woodRoot=new GameObject("cut_wood");
+        var woodB=woodRoot.AddComponent<DestructibleBuilding>();
+        BuildRow(woodRoot,woodB,"wood");
+        woodB.ApplyDirectionalCut(new Vector3(-.5f,1f,0),Vector3.right,2.2f,.35f,2.2f,"fire");
+        int woodAlive=woodB.AliveChunkCount;
+        Object.DestroyImmediate(woodRoot);
+
+        Assert.That(iceAlive,Is.GreaterThan(woodAlive),
+            $"element scale must change cut yield (iceAlive={iceAlive} woodAlive={woodAlive} before={iceBefore})");
+    }
+
     [Test] public void DirectionalCutWithOpenFractureBackendStillDetaches(){
         var root=new GameObject("wall_of");
         var building=root.AddComponent<DestructibleBuilding>();
