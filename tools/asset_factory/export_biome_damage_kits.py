@@ -18,7 +18,6 @@ sys.path.insert(0, str(ROOT / "tools/asset_factory"))
 
 from staged_blocks import StagedMasonry, export_staged  # noqa: E402
 from export_arena_damage_kits import (  # noqa: E402
-    kit_column,
     kit_reliquary,
     kit_shrine,
     kit_wall,
