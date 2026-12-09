@@ -397,15 +397,18 @@ namespace BrawlArcano.Destruction {
                 }
             }
             if(worldCenters!=null&&centers!=null){
+                // Resolve id-mismatched authored ashlar. Nearest already taken by brokenChunkIds
+                // must NOT fall through to a neighbor (1.0m stack spacing < 1.25m pad stole survivors).
                 const float maxDist=1.25f;float maxSqr=maxDist*maxDist;
                 foreach(var c in worldCenters){
-                    int best=-1;float bestD=maxSqr;
+                    int best=-1;float bestD=float.PositiveInfinity;
                     for(int i=0;i<centers.Length;i++){
-                        if(!alive[i]||dynamic[i]||taken.Contains(i))continue;
+                        if(dynamic[i])continue;
                         float d=(centers[i]-c).sqrMagnitude;
-                        if(d<=bestD){bestD=d;best=i;}
+                        if(d<bestD){bestD=d;best=i;}
                     }
-                    if(best<0)continue;
+                    if(best<0||bestD>maxSqr)continue;
+                    if(taken.Contains(best)||!alive[best])continue;
                     taken.Add(best);indices.Add(best);
                 }
             }

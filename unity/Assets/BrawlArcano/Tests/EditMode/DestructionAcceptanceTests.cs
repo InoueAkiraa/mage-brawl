@@ -301,12 +301,13 @@ public sealed class DestructionAcceptanceTests {
             new System.Collections.Generic.List<(string,Vector3,bool)>{("near",new Vector3(3.2f,0,0),false)},
             3,Vector3.zero,40f);
         Assert.That(thin.Count,Is.EqualTo(0),"below MinChunks must not splash");
+        // SplashRadius(12)=min(4.5, 2.2+12*0.045)=2.74 — near must sit inside that band.
         var fat=MasonryCascadeSplash.Plan(
             "src",Vector3.zero,
             new System.Collections.Generic.List<(string,Vector3,bool)>{
-                ("near",new Vector3(3.2f,0,0),false),
+                ("near",new Vector3(2.0f,0,0),false),
                 ("far",new Vector3(20f,0,0),false),
-                ("fixed",new Vector3(2.5f,0,0),true)
+                ("fixed",new Vector3(1.5f,0,0),true)
             },
             12,Vector3.zero,40f);
         Assert.That(fat.Count,Is.EqualTo(1),"only near non-fixed neighbor");
@@ -365,7 +366,8 @@ public sealed class DestructionAcceptanceTests {
     }
 
     [Test] public void AsymmetricFoundationLossMarksUpperUnsupported(){
-        // Scenario D graph: kill one base node → opposite upper loses support (tip path).
+        // Scenario D: BFS support matches server unsupportedAfterBreaks (any intact adj path to anchor).
+        // Foundation kill alone still reaches midL via midR/top; tip needs residual bonds to fail.
         var g=new StructuralGraph();
         g.AddNode("baseL",new Vector3(-1,0,0),1.4f,2f,true,true);
         g.AddNode("baseR",new Vector3(1,0,0),1.4f,2f,true,true);
@@ -382,8 +384,14 @@ public sealed class DestructionAcceptanceTests {
         Assert.That(supported[4],Is.True,"top supported while both bases alive");
         g.Kill(0); // remove baseL
         g.ComputeSupport(supported);
-        Assert.That(supported[2],Is.False,"midL unsupported after baseL loss");
+        Assert.That(supported[2],Is.True,"midL still BFS-supported via midR/top (server adj parity)");
         Assert.That(supported[1],Is.True,"baseR still support root");
+        // Residual lateral/crown bonds fail under tip load (ApproximateLoad / PhysX).
+        Assert.That(g.SeverBondByIds("midL","midR"),Is.True);
+        Assert.That(g.SeverBondByIds("midL","top"),Is.True);
+        g.ComputeSupport(supported);
+        Assert.That(supported[2],Is.False,"midL unsupported after residual bonds fail");
+        Assert.That(supported[3],Is.True,"midR stays on intact right stack");
     }
 
     [Test] public void RuinBaseBlocksAreGraphAnchors(){
@@ -517,13 +525,13 @@ public sealed class DestructionAcceptanceTests {
     [Test] public void DirectionalCutWithOpenFractureBackendStillDetaches(){
         var root=new GameObject("wall_of");
         var building=root.AddComponent<DestructibleBuilding>();
-        var chunks=new Transform[5];
-        for(int i=0;i<5;i++){
+        // Same 0.5-centered spacing as DirectionalCutRemovesStrip so slab thickness 0.4 hits a chunk.
+        var chunks=new Transform[6];
+        for(int i=0;i<6;i++){
             var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
             g.name=$"Block_Damage_{i:000}";
             g.transform.SetParent(root.transform,false);
-            g.transform.localPosition=new Vector3(i-2f,1f,0);
-            // Readable mesh so OpenFractureBackend.CanFracture can succeed when Unity marks it readable.
+            g.transform.localPosition=new Vector3(i-2.5f,1f,0);
             var mf=g.GetComponent<MeshFilter>();
             if(mf&&mf.sharedMesh){
                 var copy=Object.Instantiate(mf.sharedMesh);
@@ -536,7 +544,7 @@ public sealed class DestructionAcceptanceTests {
         building.BindChunks(chunks);
         building.SetFractureBackend(new OpenFractureBackend());
         int before=building.AliveChunkCount;
-        Assert.That(building.ApplyDirectionalCut(new Vector3(-.5f,1f,0),Vector3.right,2f,.4f,35f,"wind"),Is.True);
+        Assert.That(building.ApplyDirectionalCut(new Vector3(-.5f,1f,0),Vector3.right,2.2f,.4f,35f,"wind"),Is.True);
         Assert.That(building.AliveChunkCount,Is.LessThan(before));
         Object.DestroyImmediate(root);
     }
@@ -544,14 +552,21 @@ public sealed class DestructionAcceptanceTests {
     [Test] public void OpenFractureBackendRejectsNullAndAcceptsReadableMesh(){
         var backend=new OpenFractureBackend();
         Assert.That(backend.CanFracture(null),Is.False);
+        // Closed box with CPU-side verts — MeshSlicer needs a volume; avoid non-readable builtin cube.
         var mesh=new Mesh{
             name="slice_probe",
-            vertices=new[]{Vector3.zero,Vector3.right,Vector3.up,new Vector3(1,1,0)},
-            triangles=new[]{0,2,1,1,2,3}
+            vertices=new[]{
+                new Vector3(-.5f,-.5f,-.5f),new Vector3(.5f,-.5f,-.5f),new Vector3(.5f,.5f,-.5f),new Vector3(-.5f,.5f,-.5f),
+                new Vector3(-.5f,-.5f,.5f),new Vector3(.5f,-.5f,.5f),new Vector3(.5f,.5f,.5f),new Vector3(-.5f,.5f,.5f)
+            },
+            triangles=new[]{
+                0,2,1,0,3,2,4,5,6,4,6,7,0,1,5,0,5,4,2,3,7,2,7,6,0,4,7,0,7,3,1,2,6,1,6,5
+            }
         };
         mesh.RecalculateBounds();
+        mesh.RecalculateNormals();
         Assert.That(backend.CanFracture(mesh),Is.True);
-        var plane=new Plane(Vector3.right,.5f);
+        var plane=new Plane(Vector3.right,0f);
         bool sliced=backend.TrySlice(mesh,plane,out var pos,out var neg);
         Assert.That(sliced,Is.True);
         Assert.That(pos,Is.Not.Null);

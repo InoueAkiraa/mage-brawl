@@ -79,8 +79,6 @@ def main() -> int:
 
     def load_bullet(letter: str) -> dict | None:
         path = bullet[letter]
-        if not path.is_file() and letter == "D":
-            path = DOCS / "destruction_blender_phys_collapse_d.json"
         if not path.is_file() and letter == "F":
             path = DOCS / "destruction_blender_phys_collapse_bridge_f.json"
         if not path.is_file() and letter == "E":

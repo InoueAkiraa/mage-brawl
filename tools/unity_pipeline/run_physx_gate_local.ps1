@@ -1,5 +1,5 @@
 # Run Destruction PhysX gate on Windows with Unity Personal already active in Hub
-# (Microsoft Store Hub is fine — license is UnityEntitlementLicense.xml, not .ulf).
+# (Microsoft Store Hub is fine - license is UnityEntitlementLicense.xml, not .ulf).
 # Store Hub path:
 #   %LOCALAPPDATA%\Packages\UnityTechnologies.UnityHub_*\LocalCache\Local\Unity\licenses\UnityEntitlementLicense.xml
 # From repo root:
@@ -44,7 +44,7 @@ if (-not $Editor) {
 $env:UNITY_EDITOR = $Editor
 Write-Host "UNITY_EDITOR=$Editor"
 
-# Prefer the exact Store Hub entitlement path (UnityEntitlementLicense.xml — not .ulf).
+# Prefer the exact Store Hub entitlement path (UnityEntitlementLicense.xml - not .ulf).
 $storeLic = $null
 $storeExact = Get-ChildItem -Path "$env:LOCALAPPDATA\Packages" -Directory -Filter "UnityTechnologies.UnityHub_*" -ErrorAction SilentlyContinue |
   ForEach-Object {
@@ -74,7 +74,7 @@ if ($storeLic) {
       Write-Host "UNITY_LICENSE=$($env:UNITY_LICENSE)"
     }
   } else {
-    Write-Host "No UnityEntitlementLicense.xml found under Packages or Local\Unity\licenses — Hub must be signed in with Personal."
+    Write-Host "No UnityEntitlementLicense.xml found under Packages or Local\Unity\licenses - Hub must be signed in with Personal."
   }
 }
 
@@ -86,4 +86,4 @@ python tools/unity_pipeline/destruction_physx_gate.py
 if ($LASTEXITCODE -ne 0) {
   Write-Error "PhysX gate failed (exit $LASTEXITCODE). Fix tests/license then re-run."
 }
-Write-Host "OK — commit docs/unity/destruction_lab_suite_t.json + destruction_test_m_physx*.json if green"
+Write-Host "OK - commit docs/unity/destruction_lab_suite_t.json + destruction_test_m_physx*.json if green"

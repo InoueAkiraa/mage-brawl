@@ -11,9 +11,18 @@ namespace BrawlArcano.Destruction {
 
         public bool CanFracture(Mesh mesh){
             if(!Enabled||mesh==null)return false;
-            if(!mesh.isReadable)return false;
             if(mesh.subMeshCount>1)return false;
-            if(mesh.vertexCount<4||mesh.triangles==null||mesh.triangles.Length<3)return false;
+            // Unity 6 EditMode may report isReadable=false on freshly allocated Mesh even when
+            // vertices are accessible — probe access instead of trusting the flag alone.
+            Vector3[] verts;
+            int[] tris;
+            try{
+                verts=mesh.vertices;
+                tris=mesh.triangles;
+            }catch{
+                return false;
+            }
+            if(verts==null||verts.Length<4||tris==null||tris.Length<3)return false;
             return true;
         }
 

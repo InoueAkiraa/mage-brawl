@@ -148,8 +148,8 @@ def gather() -> dict:
         "rigid_collapse_bridge_f": file_exists(ROOT / "docs/unity/destruction_rigid_collapse_bridge_f.json"),
         "blender_bullet_collapse_e": file_exists(ROOT / "docs/unity/destruction_blender_phys_collapse.json")
         or file_exists(ROOT / "docs/unity/destruction_blender_phys_collapse_E.json"),
-        "blender_bullet_collapse_d": file_exists(ROOT / "docs/unity/destruction_blender_phys_collapse_d.json")
-        or file_exists(ROOT / "docs/unity/destruction_blender_phys_collapse_D.json"),
+        # Uppercase _D only — Windows cannot keep _d.json and _D.json side by side.
+        "blender_bullet_collapse_d": file_exists(ROOT / "docs/unity/destruction_blender_phys_collapse_D.json"),
         "blender_bullet_collapse_bridge_f": file_exists(
             ROOT / "docs/unity/destruction_blender_phys_collapse_bridge_f.json"
         )

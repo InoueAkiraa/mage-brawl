@@ -73,13 +73,13 @@ public sealed class DestructionGraphTests {
     }
 
     [Test] public void ImpactRadiusMatchesServerStructureFormula(){
-        // Server: clamp(amount*0.035+0.35, 0.35, 1.8) — client must not under-blast high structure hits.
+        // Server damageStructure: clamp(amount*0.035+0.35, 0.35, 1.8). spellRadius must not widen past that.
         var rock=DestructionImpact.FromSpell(Vector3.zero,Vector3.back,Vector3.forward,58f,.7f,"rock");
         Assert.That(rock.radius,Is.EqualTo(1.8f).Within(.001f));
         var tiny=DestructionImpact.FromSpell(Vector3.zero,Vector3.back,Vector3.forward,5f,0f,"ice");
         Assert.That(tiny.radius,Is.EqualTo(.35f+5f*.035f).Within(.001f));
         var wide=DestructionImpact.FromSpell(Vector3.zero,Vector3.back,Vector3.forward,10f,2.5f,"water");
-        Assert.That(wide.radius,Is.GreaterThanOrEqualTo(2.5f*.85f+.2f-.001f));
+        Assert.That(wide.radius,Is.EqualTo(.35f+10f*.035f).Within(.001f),"spellRadius 2.5 must not bypass server clamp");
     }
 
     [Test] public void ApproximateLoadBreaksTinyResidualUnderHeavyOverhang(){
