@@ -191,8 +191,8 @@ def kit_tree(*, seed: int = 201, height: float = 4.5, radius: float = 0.34, drum
 
     rng = random.Random(seed)
     staged = StagedMasonry()
-    wedges = 4
-    courses = max(5, drums - 1)
+    wedges = 6
+    courses = max(7, drums - 1)
     pitch = height / courses
     wood_mat = "Sandstone"  # staged palette; runtime tints Wood via kit_layout material
     for wi in range(wedges):
@@ -201,7 +201,7 @@ def kit_tree(*, seed: int = 201, height: float = 4.5, radius: float = 0.34, drum
         staged.block(
             "RuinBase",
             (rx * math.cos(ang), rx * math.sin(ang), 0.09),
-            (radius * 1.35, radius * 1.35, 0.18),
+            (radius * 1.25, radius * 1.25, 0.16),
             "StoneDark",
             0.04,
         )
@@ -218,20 +218,31 @@ def kit_tree(*, seed: int = 201, height: float = 4.5, radius: float = 0.34, drum
             staged.block(
                 stage,
                 (ox, oy, z),
-                (r * 1.05, r * 0.85, pitch - 0.03),
+                (r * 0.95, r * 0.78, pitch - 0.025),
                 wood_mat,
                 0.035,
             )
     crown_z = height - pitch * 0.35
-    forks = 2 if drums <= 8 else 3
+    forks = 3 if drums <= 11 else 4
     for wi in range(forks):
-        ang = wi * 2.1 + 0.3
+        ang = wi * (2.0 * math.pi / forks) + 0.25
         staged.block(
             "DamageTop",
-            (radius * 0.9 * math.cos(ang), radius * 0.9 * math.sin(ang), crown_z),
-            (radius * 1.1, radius * 0.7, pitch * 0.55),
+            (radius * 0.95 * math.cos(ang), radius * 0.95 * math.sin(ang), crown_z),
+            (radius * 1.0, radius * 0.65, pitch * 0.5),
             wood_mat,
             0.03,
+        )
+        staged.block(
+            "DamageTop",
+            (
+                radius * 1.25 * math.cos(ang + 0.2),
+                radius * 1.25 * math.sin(ang + 0.2),
+                crown_z + pitch * 0.35,
+            ),
+            (radius * 0.7, radius * 0.5, pitch * 0.35),
+            wood_mat,
+            0.025,
         )
     return staged
 
@@ -244,38 +255,43 @@ def kit_statue(*, seed: int = 303) -> StagedMasonry:
     staged = StagedMasonry()
     height = 3.1
     staged.block("RuinBase", (0, 0, 0.12), (1.25, 1.05, 0.22), "StoneDark", 0.05)
-    for i in range(3):
-        z = 0.35 + i * 0.32
+    for sx, sy in ((-1, -1), (-1, 1), (1, -1), (1, 1)):
+        staged.block("RuinBase", (sx * 0.48, sy * 0.4, 0.1), (0.32, 0.28, 0.16), "StoneDark", 0.04)
+    for i in range(4):
+        z = 0.32 + i * 0.28
         stage = "DamageLower" if i < 2 else "DamageMiddle"
-        r = 0.55 - i * 0.04
-        for wi in range(4):
-            ang = (wi + 0.5) * (2.0 * math.pi / 4) + rng.uniform(-0.03, 0.03)
+        r = 0.55 - i * 0.035
+        for wi in range(6):
+            ang = (wi + 0.5) * (2.0 * math.pi / 6) + rng.uniform(-0.03, 0.03)
             staged.block(
                 stage,
                 (r * 0.5 * math.cos(ang), r * 0.5 * math.sin(ang), z),
-                (r * 0.95, r * 0.75, 0.28),
+                (r * 0.85, r * 0.68, 0.24),
                 rng.choice(["Sandstone", "StoneLight"]),
                 0.04,
             )
-    for i in range(3):
-        z = 1.35 + i * 0.38
+    for i in range(4):
+        z = 1.35 + i * 0.32
         stage = stage_for(z, height)
         if stage == "RuinBase":
             stage = "DamageMiddle"
-        w = 0.62 - i * 0.05
-        for wi in range(4):
-            ang = (wi + 0.25) * (2.0 * math.pi / 4)
+        w = 0.62 - i * 0.04
+        for wi in range(6):
+            ang = (wi + 0.25) * (2.0 * math.pi / 6)
             staged.block(
                 stage,
                 (w * 0.4 * math.cos(ang), w * 0.35 * math.sin(ang), z),
-                (w * 0.85, w * 0.65, 0.34),
+                (w * 0.75, w * 0.58, 0.28),
                 rng.choice(["Sandstone", "StoneLight"]),
                 0.035,
             )
     for side in (-1, 1):
         staged.block("DamageMiddle", (side * 0.55, 0.05, 1.85), (0.28, 0.22, 0.55), "StoneLight", 0.035)
+        staged.block("DamageMiddle", (side * 0.68, 0.02, 2.05), (0.2, 0.16, 0.35), "StoneLight", 0.03)
         staged.block("DamageTop", (side * 0.72, 0.0, 2.25), (0.22, 0.18, 0.4), "Sandstone", 0.03)
+        staged.block("DamageTop", (side * 0.85, -0.02, 2.45), (0.16, 0.14, 0.28), "Sandstone", 0.025)
     staged.block("DamageTop", (0, 0, 2.85), (0.38, 0.34, 0.36), "StoneLight", 0.03)
+    staged.block("DamageTop", (0, 0, 3.05), (0.28, 0.24, 0.18), "StoneLight", 0.025)
     return staged
 
 
@@ -459,8 +475,8 @@ KITS = {
     "tower": lambda: kit_column(seed=99, height=5.5, radius=0.7, drums=10),  # PreferFactory → wizard_tower_99
     "boulder": kit_boulder,
     "crystal": kit_crystal,
-    "tree": lambda: kit_tree(seed=201, height=4.5, radius=0.34, drums=8),
-    "bigtree": lambda: kit_tree(seed=202, height=6.8, radius=0.55, drums=10),
+    "tree": lambda: kit_tree(seed=201, height=4.5, radius=0.34, drums=11),
+    "bigtree": lambda: kit_tree(seed=202, height=6.8, radius=0.55, drums=14),
     "statue": kit_statue,
     "astral_buttress": lambda: kit_buttress(seed=701, height=7.05, ice=False),
     "glacier_buttress": lambda: kit_buttress(seed=702, height=6.4, ice=True),

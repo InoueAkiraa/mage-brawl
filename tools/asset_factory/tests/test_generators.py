@@ -79,6 +79,8 @@ def test_beam_roof_floor_generators_exist():
     assert b.get("anchors") and f.get("anchors")
     assert len(b["chunks"]) >= 24  # twin segmented beam v2
     assert len(f["chunks"]) >= 64  # denser floor ashlar v2
+    assert len(r["chunks"]) >= 80  # denser roof tiles + ridge beam v2
+    assert any(c.get("structural") for c in r["chunks"])
 
 
 def test_door_stairs_foundation_dense():

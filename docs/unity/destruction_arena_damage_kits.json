@@ -342,7 +342,7 @@
       "DamageMiddle",
       "DamageTop"
     ],
-    "blocks": 34,
+    "blocks": 72,
     "block_counts": {
       "RuinBase": 4,
       "DamageLower": 12,
@@ -369,7 +369,7 @@
       "DamageMiddle",
       "DamageTop"
     ],
-    "blocks": 43,
+    "blocks": 92,
     "block_counts": {
       "RuinBase": 4,
       "DamageLower": 16,
@@ -396,7 +396,7 @@
       "DamageMiddle",
       "DamageTop"
     ],
-    "blocks": 30,
+    "blocks": 63,
     "block_counts": {
       "RuinBase": 1,
       "DamageLower": 8,

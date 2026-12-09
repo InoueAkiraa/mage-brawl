@@ -172,6 +172,7 @@ def build_blender(plan: dict, out_fbx: Path, out_manifest: Path):
         ("CitadelTrim", "StoneLight"),
         ("CitadelRecess", "StoneDark"),
         ("BrokenInterior", "StoneDark"),
+        ("Timber", "Wood"),
     ]:
         mats[alias] = mats[src].copy()
         mats[alias].name = alias

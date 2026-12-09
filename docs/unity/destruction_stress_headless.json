@@ -1,8 +1,8 @@
 {
   "ok": true,
   "buildings": 17,
-  "plan_ms": 40.01,
-  "sim_ms": 30.36,
+  "plan_ms": 40.16,
+  "sim_ms": 34.86,
   "note": "Not PhysX \u2014 structural graph stress only. PlayMode DestructionMetrics required for FPS/CPU.",
   "results": [
     {
@@ -128,10 +128,10 @@
     {
       "type": "roof",
       "seed": 19,
-      "chunks": 54,
-      "alive_before": 54,
-      "alive_after": 46,
-      "broken_direct": 8
+      "chunks": 143,
+      "alive_before": 143,
+      "alive_after": 112,
+      "broken_direct": 31
     },
     {
       "type": "floor",

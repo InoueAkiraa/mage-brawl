@@ -239,37 +239,37 @@
     },
     {
       "kind": "tree",
-      "chunks": 34,
-      "bonds": 162,
+      "chunks": 72,
+      "bonds": 525,
       "block_counts": {
-        "RuinBase": 4,
-        "DamageLower": 12,
-        "DamageMiddle": 8,
-        "DamageTop": 10
+        "RuinBase": 6,
+        "DamageLower": 24,
+        "DamageMiddle": 24,
+        "DamageTop": 18
       },
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/tree.json"
     },
     {
       "kind": "bigtree",
-      "chunks": 43,
-      "bonds": 197,
+      "chunks": 92,
+      "bonds": 639,
       "block_counts": {
-        "RuinBase": 4,
-        "DamageLower": 16,
-        "DamageMiddle": 12,
-        "DamageTop": 11
+        "RuinBase": 6,
+        "DamageLower": 30,
+        "DamageMiddle": 30,
+        "DamageTop": 26
       },
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/bigtree.json"
     },
     {
       "kind": "statue",
-      "chunks": 30,
-      "bonds": 134,
+      "chunks": 63,
+      "bonds": 409,
       "block_counts": {
-        "RuinBase": 1,
-        "DamageLower": 8,
-        "DamageMiddle": 18,
-        "DamageTop": 3
+        "RuinBase": 5,
+        "DamageLower": 12,
+        "DamageMiddle": 40,
+        "DamageTop": 6
       },
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/statue.json"
     }

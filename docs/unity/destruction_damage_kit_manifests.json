@@ -2,43 +2,43 @@
   "kits": [
     {
       "kind": "arcade",
-      "chunks": 18,
-      "bonds": 16
+      "chunks": 69,
+      "bonds": 237
     },
     {
       "kind": "astral_buttress",
-      "chunks": 22,
-      "bonds": 22
+      "chunks": 49,
+      "bonds": 207
     },
     {
       "kind": "basalt",
-      "chunks": 8,
-      "bonds": 7
+      "chunks": 33,
+      "bonds": 164
     },
     {
       "kind": "bigtree",
-      "chunks": 11,
-      "bonds": 10
+      "chunks": 92,
+      "bonds": 639
     },
     {
       "kind": "boulder",
-      "chunks": 10,
-      "bonds": 17
+      "chunks": 30,
+      "bonds": 132
     },
     {
       "kind": "column",
-      "chunks": 9,
-      "bonds": 8
+      "chunks": 33,
+      "bonds": 164
     },
     {
       "kind": "crystal",
-      "chunks": 9,
-      "bonds": 8
+      "chunks": 32,
+      "bonds": 195
     },
     {
       "kind": "glacier_buttress",
-      "chunks": 22,
-      "bonds": 22
+      "chunks": 49,
+      "bonds": 207
     },
     {
       "kind": "glacier_portal",
@@ -47,28 +47,28 @@
     },
     {
       "kind": "icepillar",
-      "chunks": 8,
-      "bonds": 7
+      "chunks": 33,
+      "bonds": 164
     },
     {
       "kind": "parapet",
-      "chunks": 27,
-      "bonds": 64
+      "chunks": 43,
+      "bonds": 117
     },
     {
       "kind": "reliquary",
-      "chunks": 15,
-      "bonds": 13
+      "chunks": 42,
+      "bonds": 56
     },
     {
       "kind": "ruin",
-      "chunks": 48,
-      "bonds": 131
+      "chunks": 64,
+      "bonds": 150
     },
     {
       "kind": "sanctuary_brazier",
-      "chunks": 4,
-      "bonds": 3
+      "chunks": 25,
+      "bonds": 124
     },
     {
       "kind": "sanctuary_portal",
@@ -77,28 +77,28 @@
     },
     {
       "kind": "shrine",
-      "chunks": 19,
-      "bonds": 47
+      "chunks": 75,
+      "bonds": 297
     },
     {
       "kind": "sky_winch",
-      "chunks": 5,
-      "bonds": 4
+      "chunks": 29,
+      "bonds": 142
     },
     {
       "kind": "statue",
-      "chunks": 8,
-      "bonds": 7
+      "chunks": 63,
+      "bonds": 409
     },
     {
       "kind": "tower",
       "chunks": 64,
-      "bonds": 113
+      "bonds": 111
     },
     {
       "kind": "tree",
-      "chunks": 9,
-      "bonds": 8
+      "chunks": 72,
+      "bonds": 525
     },
     {
       "kind": "volcano_portal",

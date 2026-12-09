@@ -62,6 +62,8 @@ class KitLayoutTests(unittest.TestCase):
             payload = lay.payload(seed=seed, generator=gen)
             mats = {c["material"] for c in payload["chunks"]}
             self.assertEqual(mats, {"Wood"}, f"{kind} materials={mats}")
+            self.assertGreaterEqual(len(payload["chunks"]), 60, f"{kind} denser wedge ashlar")
+            self.assertGreaterEqual(len([c for c in payload["chunks"] if c.get("anchored")]), 6)
 
     def test_export_writes_resources(self):
         report = export_all(["column", "wall"])

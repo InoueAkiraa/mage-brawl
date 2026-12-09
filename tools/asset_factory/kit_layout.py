@@ -334,8 +334,8 @@ def kit_tree(kind: str, *, seed: int, height: float, radius: float, drums: int) 
     rng = random.Random(seed)
     lay = KitLayout(kind)
     wood = "Wood"
-    wedges = 4
-    courses = max(5, drums - 1)
+    wedges = 6
+    courses = max(7, drums - 1)
     pitch = height / courses
     # Root flare pads (anchored) so support removal tips the trunk.
     for wi in range(wedges):
@@ -344,7 +344,7 @@ def kit_tree(kind: str, *, seed: int, height: float, radius: float, drums: int) 
         lay.add(
             "RuinBase",
             (rx * math.cos(ang), rx * math.sin(ang), 0.09),
-            (radius * 1.35, radius * 1.35, 0.18),
+            (radius * 1.25, radius * 1.25, 0.16),
             strength=1.35,
             anchored=True,
             material=wood,
@@ -365,23 +365,36 @@ def kit_tree(kind: str, *, seed: int, height: float, radius: float, drums: int) 
             lay.add(
                 stage,
                 (ox, oy, z),
-                (r * 1.05, r * 0.85, pitch - 0.03),
+                (r * 0.95, r * 0.78, pitch - 0.025),
                 strength=strength,
                 material=wood,
             )
     # Crown fork stubs (secondary fracture targets).
     crown_z = height - pitch * 0.35
-    for wi in range(2 if kind == "tree" else 3):
-        ang = wi * 2.1 + 0.3
+    forks = 3 if kind == "tree" else 4
+    for wi in range(forks):
+        ang = wi * (2.0 * math.pi / forks) + 0.25
         lay.add(
             "DamageTop",
             (
-                radius * 0.9 * math.cos(ang),
-                radius * 0.9 * math.sin(ang),
+                radius * 0.95 * math.cos(ang),
+                radius * 0.95 * math.sin(ang),
                 crown_z,
             ),
-            (radius * 1.1, radius * 0.7, pitch * 0.55),
+            (radius * 1.0, radius * 0.65, pitch * 0.5),
             strength=0.62,
+            material=wood,
+        )
+        # Upper canopy tips for successive hits (suite B on trees).
+        lay.add(
+            "DamageTop",
+            (
+                radius * 1.25 * math.cos(ang + 0.2),
+                radius * 1.25 * math.sin(ang + 0.2),
+                crown_z + pitch * 0.35,
+            ),
+            (radius * 0.7, radius * 0.5, pitch * 0.35),
+            strength=0.5,
             material=wood,
         )
     return lay
@@ -393,40 +406,52 @@ def kit_statue(*, seed: int = 303) -> KitLayout:
     lay = KitLayout("statue")
     height = 3.1
     lay.add("RuinBase", (0, 0, 0.12), (1.25, 1.05, 0.22), strength=1.45, anchored=True)
-    # Pedestal courses (3 rings × 4 wedges).
-    for i in range(3):
-        z = 0.35 + i * 0.32
+    # Corner pedestal feet for asymmetric tip (suite D).
+    for sx, sy in ((-1, -1), (-1, 1), (1, -1), (1, 1)):
+        lay.add(
+            "RuinBase",
+            (sx * 0.48, sy * 0.4, 0.1),
+            (0.32, 0.28, 0.16),
+            strength=1.4,
+            anchored=True,
+        )
+    # Pedestal courses (4 rings × 6 wedges).
+    for i in range(4):
+        z = 0.32 + i * 0.28
         stage = "DamageLower" if i < 2 else "DamageMiddle"
-        r = 0.55 - i * 0.04
-        for wi in range(4):
-            ang = (wi + 0.5) * (2.0 * math.pi / 4) + rng.uniform(-0.03, 0.03)
+        r = 0.55 - i * 0.035
+        for wi in range(6):
+            ang = (wi + 0.5) * (2.0 * math.pi / 6) + rng.uniform(-0.03, 0.03)
             lay.add(
                 stage,
                 (r * 0.5 * math.cos(ang), r * 0.5 * math.sin(ang), z),
-                (r * 0.95, r * 0.75, 0.28),
+                (r * 0.85, r * 0.68, 0.24),
                 strength=1.15 if i == 0 else 1.0,
             )
-    # Torso plates
-    for i in range(3):
-        z = 1.35 + i * 0.38
+    # Torso plates (4 courses × 6 wedges)
+    for i in range(4):
+        z = 1.35 + i * 0.32
         stage = stage_for(z, height)
         if stage == "RuinBase":
             stage = "DamageMiddle"
-        w = 0.62 - i * 0.05
-        for wi in range(4):
-            ang = (wi + 0.25) * (2.0 * math.pi / 4)
+        w = 0.62 - i * 0.04
+        for wi in range(6):
+            ang = (wi + 0.25) * (2.0 * math.pi / 6)
             lay.add(
                 stage,
                 (w * 0.4 * math.cos(ang), w * 0.35 * math.sin(ang), z),
-                (w * 0.85, w * 0.65, 0.34),
+                (w * 0.75, w * 0.58, 0.28),
                 strength=0.95 if stage != "DamageTop" else 0.75,
             )
-    # Arms (secondary fracture targets)
+    # Arms (secondary fracture targets) — upper + forearm segments
     for side in (-1, 1):
         lay.add("DamageMiddle", (side * 0.55, 0.05, 1.85), (0.28, 0.22, 0.55), strength=0.82)
+        lay.add("DamageMiddle", (side * 0.68, 0.02, 2.05), (0.2, 0.16, 0.35), strength=0.78)
         lay.add("DamageTop", (side * 0.72, 0.0, 2.25), (0.22, 0.18, 0.4), strength=0.7)
-    # Head
+        lay.add("DamageTop", (side * 0.85, -0.02, 2.45), (0.16, 0.14, 0.28), strength=0.62)
+    # Head + headdress shards
     lay.add("DamageTop", (0, 0, 2.85), (0.38, 0.34, 0.36), strength=0.68)
+    lay.add("DamageTop", (0, 0, 3.05), (0.28, 0.24, 0.18), strength=0.55)
     return lay
 
 
@@ -913,9 +938,9 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
     if kind == "crystal":
         return kit_crystal(seed=3), 3, "glass"
     if kind == "tree":
-        return kit_tree(kind, seed=201, height=4.5, radius=0.34, drums=8), 201, "pillar"
+        return kit_tree(kind, seed=201, height=4.5, radius=0.34, drums=11), 201, "pillar"
     if kind == "bigtree":
-        return kit_tree(kind, seed=202, height=6.8, radius=0.55, drums=10), 202, "pillar"
+        return kit_tree(kind, seed=202, height=6.8, radius=0.55, drums=14), 202, "pillar"
     if kind == "statue":
         return kit_statue(seed=303), 303, "pillar"
     raise KeyError(kind)
