@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-09T04:33:01.492195+00:00",
+  "generated_at_utc": "2026-12-09T04:41:52.691574+00:00",
   "tests": [
     {
       "cmd": "python3 tools/asset_factory/tests/test_nl_request.py",
@@ -19,7 +19,7 @@
       "cmd": "python3 tools/asset_factory/tests/test_acceptance_am.py",
       "exit_code": 0,
       "ok": true,
-      "stdout_tail": " \"mass\": 0.581,\n          \"lever_m\": 0.0,\n          \"com_drop_m\": 0.0,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            0.0,\n            0.05,\n            2.225\n          ]\n        },\n        {\n          \"chunks\": 3,\n          \"mass\": 0.977,\n          \"lever_m\": 0.0,\n          \"com_drop_m\": 0.0,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            2.055,\n            0.598,\n            5.624\n          ]\n        }\n      ],\n      \"ok\": true\n    }\n  }\n}\nWROTE /agent/repos/mage-brawl/docs/unity/destruction_rigid_collapse_bridge_f.json\n{\n  \"ok\": true,\n  \"type\": \"bridge\",\n  \"seed\": 21,\n  \"method\": \"headless_rigid_collapse_proxy\",\n  \"note\": \"Not PhysX; licensed PlayMode remains required for destruction_physx_gate.py\",\n  \"results\": {\n    \"F\": {\n      \"scenario\": \"F\",\n      \"unsupported_clusters\": 1,\n      \"clusters\": [\n        {\n          \"chunks\": 50,\n          \"mass\": 5.311,\n          \"lever_m\": 0.257,\n          \"com_drop_m\": 0.97,\n          \"tip_deg\": 80.0,\n          \"final_com\": [\n            1.389,\n            -0.97,\n            1.016\n          ]\n        }\n      ],\n      \"mode\": \"cantilever_tip\",\n      \"ok\": true\n    }\n  }\n}\ntest_m_plan_ms=10.0\nacceptance_am_ok\n",
+      "stdout_tail": " \"mass\": 0.977,\n          \"lever_m\": 0.0,\n          \"com_drop_m\": 0.0,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            2.055,\n            0.598,\n            5.624\n          ]\n        },\n        {\n          \"chunks\": 2,\n          \"mass\": 0.581,\n          \"lever_m\": 0.0,\n          \"com_drop_m\": 0.0,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            0.0,\n            0.05,\n            2.225\n          ]\n        }\n      ],\n      \"ok\": true\n    }\n  }\n}\nWROTE /agent/repos/mage-brawl/docs/unity/destruction_rigid_collapse_bridge_f.json\n{\n  \"ok\": true,\n  \"type\": \"bridge\",\n  \"seed\": 21,\n  \"method\": \"headless_rigid_collapse_proxy\",\n  \"note\": \"Not PhysX; licensed PlayMode remains required for destruction_physx_gate.py\",\n  \"results\": {\n    \"F\": {\n      \"scenario\": \"F\",\n      \"unsupported_clusters\": 1,\n      \"clusters\": [\n        {\n          \"chunks\": 50,\n          \"mass\": 5.311,\n          \"lever_m\": 0.257,\n          \"com_drop_m\": 0.97,\n          \"tip_deg\": 80.0,\n          \"final_com\": [\n            1.389,\n            -0.97,\n            1.016\n          ]\n        }\n      ],\n      \"mode\": \"cantilever_tip\",\n      \"ok\": true\n    }\n  }\n}\ntest_m_plan_ms=10.6\nacceptance_am_ok\n",
       "stderr_tail": ""
     },
     {
@@ -33,7 +33,7 @@
       "cmd": "python3 tools/asset_factory/tests/test_structure_coverage.py",
       "exit_code": 0,
       "ok": true,
-      "stdout_tail": "{\"ok\": true, \"out\": \"/tmp/tmp2u4y5zkz/coverage.json\", \"arenas\": 6, \"eligible\": 398, \"total\": 398, \"fidelity\": {\"authored_damage_blocks\": 199, \"factory_prefer_runtime\": 199, \"factory_kit_layout_runtime\": 0, \"factory_plan_runtime\": 0, \"factory_prefab_available\": 0, \"runtime_mesh_chunker_fallback\": 0}}\n",
+      "stdout_tail": "{\"ok\": true, \"out\": \"/tmp/tmpu0qc4vma/coverage.json\", \"arenas\": 6, \"eligible\": 398, \"total\": 398, \"fidelity\": {\"authored_damage_blocks\": 199, \"factory_prefer_runtime\": 199, \"factory_kit_layout_runtime\": 0, \"factory_plan_runtime\": 0, \"factory_prefab_available\": 0, \"runtime_mesh_chunker_fallback\": 0}}\n",
       "stderr_tail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.045s\n\nOK\n"
     },
     {
@@ -54,21 +54,21 @@
       "cmd": "python3 tools/asset_factory/tests/test_factory_structural_parity.py",
       "exit_code": 0,
       "ok": true,
-      "stdout_tail": "ok wizard_tower_99 kind=tower n=183\nok house_55 kind=house n=144\nok curtain_77 kind=curtain n=163\nok ruins_88 kind=ruin n=102\nok bridge_21 kind=bridge n=70\nok pillar_11 kind=column n=71\nok gate_33 kind=gate n=74\nok stairs_14 kind=stairs n=42\nok window_08 kind=window n=46\nok door_05 kind=door n=14\nok foundation_02 kind=foundation n=128\nok tree_201 kind=tree n=72\nok bigtree_202 kind=bigtree n=92\nok statue_303 kind=statue n=63\nok obelisk_404 kind=obelisk n=62\nok crystal_301 kind=crystal n=56\nok glass_03 kind=glass n=46\nok astral_buttress_501 kind=astral_buttress n=82\nok glacier_buttress_502 kind=glacier_buttress n=82\nok glacier_portal_511 kind=glacier_portal n=227\nok volcano_portal_512 kind=volcano_portal n=227\nok sanctuary_portal_513 kind=sanctuary_portal n=227\nok sky_winch_521 kind=sky_winch n=69\nok sanctuary_brazier_531 kind=sanctuary_brazier n=52\nfactory_structural_parity_ok\n",
+      "stdout_tail": "ok wizard_tower_99 kind=tower n=183\nok house_55 kind=house n=144\nok curtain_77 kind=curtain n=163\nok ruins_88 kind=ruin n=102\nok bridge_21 kind=bridge n=70\nok pillar_11 kind=column n=71\nok gate_33 kind=gate n=74\nok stairs_14 kind=stairs n=42\nok window_08 kind=window n=46\nok door_05 kind=door n=14\nok foundation_02 kind=foundation n=128\nok beam_17 kind=beam n=30\nok floor_27 kind=floor n=81\nok roof_19 kind=roof n=39\nok tree_201 kind=tree n=72\nok bigtree_202 kind=bigtree n=92\nok statue_303 kind=statue n=63\nok obelisk_404 kind=obelisk n=62\nok crystal_301 kind=crystal n=56\nok glass_03 kind=glass n=46\nok astral_buttress_501 kind=astral_buttress n=82\nok glacier_buttress_502 kind=glacier_buttress n=82\nok glacier_portal_511 kind=glacier_portal n=227\nok volcano_portal_512 kind=volcano_portal n=227\nok sanctuary_portal_513 kind=sanctuary_portal n=227\nok sky_winch_521 kind=sky_winch n=69\nok sanctuary_brazier_531 kind=sanctuary_brazier n=52\nfactory_structural_parity_ok\n",
       "stderr_tail": ""
     },
     {
       "cmd": "python3 tools/asset_factory/tests/test_prefer_factory_registry_sync.py",
       "exit_code": 0,
       "ok": true,
-      "stdout_tail": "prefer_factory_registry_sync_ok kinds=27 stems=24\n",
+      "stdout_tail": "prefer_factory_registry_sync_ok kinds=30 stems=27\n",
       "stderr_tail": ""
     },
     {
       "cmd": "python3 tools/asset_factory/tests/test_export_damage_kits_covers_prefer_factory.py",
       "exit_code": 0,
       "ok": true,
-      "stdout_tail": "export_damage_kits_covers_prefer_factory_ok kinds=25 prefer=27\n",
+      "stdout_tail": "export_damage_kits_covers_prefer_factory_ok kinds=28 prefer=30\n",
       "stderr_tail": ""
     },
     {
@@ -89,7 +89,7 @@
       "cmd": "python3 tools/unity_pipeline/compile_references.py",
       "exit_code": 0,
       "ok": true,
-      "stdout_tail": "t value false\nReference compile BrawlArcano.Editor 9 sources\nunity/Assets/BrawlArcano/Editor/ProjectBuilder.cs(763,71): info CS9236: Compiling requires binding the lambda expression at least 100 times. Consider declaring the lambda expression with explicit parameter types, or if the containing method call is generic, consider using explicit type arguments.\nunity/Assets/BrawlArcano/Editor/ProjectBuilder.cs(274,80): warning CS0649: Field 'ProjectBuilder.GeneratedInventory.assets' is never assigned to, and will always have its default value null\nunity/Assets/BrawlArcano/Editor/ProjectBuilder.cs(273,84): warning CS0649: Field 'ProjectBuilder.GeneratedItem.triangles' is never assigned to, and will always have its default value 0\nunity/Assets/BrawlArcano/Editor/ProjectBuilder.cs(273,66): warning CS0649: Field 'ProjectBuilder.GeneratedItem.output' is never assigned to, and will always have its default value null\nReference compile BrawlArcano.Networking 11 sources\nReference compile BrawlArcano.EditModeTests 6 sources\nReference compile BrawlArcano.PlayModeTests 7 sources\nREFERENCE COMPILE PASS: 7 assemblies against actual Unity Editor/template DLLs; licensed editor import remains separate.\n",
+      "stdout_tail": "lt value null\nReference compile BrawlArcano.Editor 9 sources\nunity/Assets/BrawlArcano/Editor/ProjectBuilder.cs(763,71): info CS9236: Compiling requires binding the lambda expression at least 100 times. Consider declaring the lambda expression with explicit parameter types, or if the containing method call is generic, consider using explicit type arguments.\nunity/Assets/BrawlArcano/Editor/ProjectBuilder.cs(273,66): warning CS0649: Field 'ProjectBuilder.GeneratedItem.output' is never assigned to, and will always have its default value null\nunity/Assets/BrawlArcano/Editor/ProjectBuilder.cs(274,80): warning CS0649: Field 'ProjectBuilder.GeneratedInventory.assets' is never assigned to, and will always have its default value null\nunity/Assets/BrawlArcano/Editor/ProjectBuilder.cs(273,84): warning CS0649: Field 'ProjectBuilder.GeneratedItem.triangles' is never assigned to, and will always have its default value 0\nReference compile BrawlArcano.Networking 11 sources\nReference compile BrawlArcano.EditModeTests 6 sources\nReference compile BrawlArcano.PlayModeTests 7 sources\nREFERENCE COMPILE PASS: 7 assemblies against actual Unity Editor/template DLLs; licensed editor import remains separate.\n",
       "stderr_tail": ""
     },
     {
@@ -117,7 +117,7 @@
       "cmd": "python3 tools/asset_factory/simulate_rigid_collapse.py --type wizard_tower --seed 99 --scenario both --out docs/unity/destruction_rigid_collapse.json",
       "exit_code": 0,
       "ok": true,
-      "stdout_tail": "    \"lever_m\": 0.0,\n          \"com_drop_m\": 0.0,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            2.055,\n            0.598,\n            5.624\n          ]\n        },\n        {\n          \"chunks\": 64,\n          \"mass\": 17.855,\n          \"lever_m\": 0.0,\n          \"com_drop_m\": 1.977,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            0.01,\n            -2.011,\n            1.854\n          ]\n        },\n        {\n          \"chunks\": 70,\n          \"mass\": 19.687,\n          \"lever_m\": 0.0,\n          \"com_drop_m\": 1.943,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            0.018,\n            -2.011,\n            7.817\n          ]\n        },\n        {\n          \"chunks\": 67,\n          \"mass\": 18.735,\n          \"lever_m\": 0.0,\n          \"com_drop_m\": 1.964,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            -0.176,\n            -2.012,\n            4.771\n          ]\n        },\n        {\n          \"chunks\": 2,\n          \"mass\": 0.581,\n          \"lever_m\": 0.0,\n          \"com_drop_m\": 0.0,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            0.0,\n            0.05,\n            2.225\n          ]\n        }\n      ],\n      \"ok\": true\n    }\n  }\n}\n",
+      "stdout_tail": "      \"lever_m\": 0.0,\n          \"com_drop_m\": 1.943,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            0.018,\n            -2.011,\n            7.817\n          ]\n        },\n        {\n          \"chunks\": 64,\n          \"mass\": 17.855,\n          \"lever_m\": 0.0,\n          \"com_drop_m\": 1.977,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            0.01,\n            -2.011,\n            1.854\n          ]\n        },\n        {\n          \"chunks\": 67,\n          \"mass\": 18.735,\n          \"lever_m\": 0.0,\n          \"com_drop_m\": 1.964,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            -0.176,\n            -2.012,\n            4.771\n          ]\n        },\n        {\n          \"chunks\": 2,\n          \"mass\": 0.581,\n          \"lever_m\": 0.0,\n          \"com_drop_m\": 0.0,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            0.0,\n            0.05,\n            2.225\n          ]\n        },\n        {\n          \"chunks\": 3,\n          \"mass\": 0.977,\n          \"lever_m\": 0.0,\n          \"com_drop_m\": 0.0,\n          \"tip_deg\": 0.0,\n          \"final_com\": [\n            2.055,\n            0.598,\n            5.624\n          ]\n        }\n      ],\n      \"ok\": true\n    }\n  }\n}\n",
       "stderr_tail": ""
     },
     {
@@ -131,7 +131,7 @@
       "cmd": "python3 tools/unity_pipeline/sync_damage_kits_to_resources.py --check",
       "exit_code": 0,
       "ok": true,
-      "stdout_tail": "SRC 33 DST_missing 0\nsync_damage_kits_ok\n",
+      "stdout_tail": "SRC 36 DST_missing 0\nsync_damage_kits_ok\n",
       "stderr_tail": ""
     },
     {
@@ -153,7 +153,7 @@
       "exit_code": 0,
       "ok": true,
       "stdout_tail": "KIT_LAYOUT column 71 bonds 528\nKIT_LAYOUT wall 69 bonds 194\n",
-      "stderr_tail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.094s\n\nOK\n"
+      "stderr_tail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.099s\n\nOK\n"
     },
     {
       "cmd": "python3 tools/asset_factory/tests/test_factory_stem_resources.py",
@@ -166,7 +166,7 @@
       "cmd": "python3 tools/asset_factory/kit_layout.py",
       "exit_code": 0,
       "ok": true,
-      "stdout_tail": "KIT_LAYOUT column 71 bonds 528\nKIT_LAYOUT basalt 71 bonds 528\nKIT_LAYOUT icepillar 71 bonds 528\nKIT_LAYOUT wall 69 bonds 194\nKIT_LAYOUT parapet 81 bonds 255\nKIT_LAYOUT arcade 69 bonds 237\nKIT_LAYOUT curtain 163 bonds 552\nKIT_LAYOUT bridge 70 bonds 295\nKIT_LAYOUT footprint 32 bonds 160\nKIT_LAYOUT house 144 bonds 313\nKIT_LAYOUT astral_buttress 82 bonds 559\nKIT_LAYOUT glacier_buttress 82 bonds 563\nKIT_LAYOUT glacier_portal 227 bonds 681\nKIT_LAYOUT volcano_portal 227 bonds 681\nKIT_LAYOUT sanctuary_portal 227 bonds 681\nKIT_LAYOUT sky_winch 69 bonds 458\nKIT_LAYOUT sanctuary_brazier 52 bonds 296\nKIT_LAYOUT ruin 102 bonds 261\nKIT_LAYOUT shrine 75 bonds 297\nKIT_LAYOUT reliquary 68 bonds 123\nKIT_LAYOUT tower 183 bonds 312\nKIT_LAYOUT boulder 61 bonds 487\nKIT_LAYOUT crystal 56 bonds 414\nKIT_LAYOUT tree 72 bonds 525\nKIT_LAYOUT bigtree 92 bonds 639\nKIT_LAYOUT statue 63 bonds 409\nKIT_LAYOUT obelisk 62 bonds 416\nKIT_LAYOUT gate 74 bonds 303\nKIT_LAYOUT stairs 42 bonds 164\nKIT_LAYOUT window 46 bonds 161\nKIT_LAYOUT door 14 bonds 18\nKIT_LAYOUT foundation 128 bonds 904\n{\"ok\": true, \"count\": 32, \"report\": \"/agent/repos/mage-brawl/docs/unity/destruction_kit_layouts.json\"}\n",
+      "stdout_tail": "ds 528\nKIT_LAYOUT icepillar 71 bonds 528\nKIT_LAYOUT wall 69 bonds 194\nKIT_LAYOUT parapet 81 bonds 255\nKIT_LAYOUT arcade 69 bonds 237\nKIT_LAYOUT curtain 163 bonds 552\nKIT_LAYOUT bridge 70 bonds 295\nKIT_LAYOUT footprint 32 bonds 160\nKIT_LAYOUT house 144 bonds 313\nKIT_LAYOUT astral_buttress 82 bonds 559\nKIT_LAYOUT glacier_buttress 82 bonds 563\nKIT_LAYOUT glacier_portal 227 bonds 681\nKIT_LAYOUT volcano_portal 227 bonds 681\nKIT_LAYOUT sanctuary_portal 227 bonds 681\nKIT_LAYOUT sky_winch 69 bonds 458\nKIT_LAYOUT sanctuary_brazier 52 bonds 296\nKIT_LAYOUT ruin 102 bonds 261\nKIT_LAYOUT shrine 75 bonds 297\nKIT_LAYOUT reliquary 68 bonds 123\nKIT_LAYOUT tower 183 bonds 312\nKIT_LAYOUT boulder 61 bonds 487\nKIT_LAYOUT crystal 56 bonds 414\nKIT_LAYOUT tree 72 bonds 525\nKIT_LAYOUT bigtree 92 bonds 639\nKIT_LAYOUT statue 63 bonds 409\nKIT_LAYOUT obelisk 62 bonds 416\nKIT_LAYOUT gate 74 bonds 303\nKIT_LAYOUT stairs 42 bonds 164\nKIT_LAYOUT window 46 bonds 161\nKIT_LAYOUT door 14 bonds 18\nKIT_LAYOUT foundation 128 bonds 904\nKIT_LAYOUT beam 30 bonds 90\nKIT_LAYOUT floor 81 bonds 272\nKIT_LAYOUT roof 39 bonds 147\n{\"ok\": true, \"count\": 35, \"report\": \"/agent/repos/mage-brawl/docs/unity/destruction_kit_layouts.json\"}\n",
       "stderr_tail": ""
     },
     {
@@ -174,7 +174,7 @@
       "exit_code": 0,
       "ok": true,
       "stdout_tail": "",
-      "stderr_tail": "..\n----------------------------------------------------------------------\nRan 2 tests in 18.248s\n\nOK\n"
+      "stderr_tail": "..\n----------------------------------------------------------------------\nRan 2 tests in 18.176s\n\nOK\n"
     },
     {
       "cmd": "python3 tools/asset_factory/nl_demo_acceptance.py",
@@ -187,7 +187,7 @@
       "cmd": "python3 tools/asset_factory/benchmark_generation.py",
       "exit_code": 0,
       "ok": true,
-      "stdout_tail": "ype\": \"gate\",\n      \"seed\": 33,\n      \"plan_ms\": 1.275,\n      \"chunks\": 76,\n      \"bonds\": 253,\n      \"hash\": \"65650d39053a6933\"\n    },\n    {\n      \"type\": \"stairs\",\n      \"seed\": 14,\n      \"plan_ms\": 0.726,\n      \"chunks\": 42,\n      \"bonds\": 118,\n      \"hash\": \"66c78e7732131ad0\"\n    },\n    {\n      \"type\": \"door\",\n      \"seed\": 5,\n      \"plan_ms\": 0.794,\n      \"chunks\": 41,\n      \"bonds\": 110,\n      \"hash\": \"a675de6447645a48\"\n    },\n    {\n      \"type\": \"window\",\n      \"seed\": 8,\n      \"plan_ms\": 0.756,\n      \"chunks\": 46,\n      \"bonds\": 161,\n      \"hash\": \"c9290c6a7d9b8962\"\n    },\n    {\n      \"type\": \"foundation\",\n      \"seed\": 2,\n      \"plan_ms\": 0.864,\n      \"chunks\": 128,\n      \"bonds\": 288,\n      \"hash\": \"3e76806953d617da\"\n    },\n    {\n      \"type\": \"beam\",\n      \"seed\": 17,\n      \"plan_ms\": 0.536,\n      \"chunks\": 30,\n      \"bonds\": 40,\n      \"hash\": \"826938d544cf13e2\"\n    },\n    {\n      \"type\": \"roof\",\n      \"seed\": 19,\n      \"plan_ms\": 0.641,\n      \"chunks\": 143,\n      \"bonds\": 275,\n      \"hash\": \"b8127e377c20806c\"\n    },\n    {\n      \"type\": \"floor\",\n      \"seed\": 27,\n      \"plan_ms\": 0.619,\n      \"chunks\": 81,\n      \"bonds\": 144,\n      \"hash\": \"38ccb8acc473470f\"\n    }\n  ]\n}\n",
+      "stdout_tail": "ype\": \"gate\",\n      \"seed\": 33,\n      \"plan_ms\": 1.237,\n      \"chunks\": 76,\n      \"bonds\": 253,\n      \"hash\": \"65650d39053a6933\"\n    },\n    {\n      \"type\": \"stairs\",\n      \"seed\": 14,\n      \"plan_ms\": 0.754,\n      \"chunks\": 42,\n      \"bonds\": 118,\n      \"hash\": \"66c78e7732131ad0\"\n    },\n    {\n      \"type\": \"door\",\n      \"seed\": 5,\n      \"plan_ms\": 0.767,\n      \"chunks\": 41,\n      \"bonds\": 110,\n      \"hash\": \"a675de6447645a48\"\n    },\n    {\n      \"type\": \"window\",\n      \"seed\": 8,\n      \"plan_ms\": 0.785,\n      \"chunks\": 46,\n      \"bonds\": 161,\n      \"hash\": \"c9290c6a7d9b8962\"\n    },\n    {\n      \"type\": \"foundation\",\n      \"seed\": 2,\n      \"plan_ms\": 0.891,\n      \"chunks\": 128,\n      \"bonds\": 288,\n      \"hash\": \"3e76806953d617da\"\n    },\n    {\n      \"type\": \"beam\",\n      \"seed\": 17,\n      \"plan_ms\": 0.596,\n      \"chunks\": 30,\n      \"bonds\": 40,\n      \"hash\": \"826938d544cf13e2\"\n    },\n    {\n      \"type\": \"roof\",\n      \"seed\": 19,\n      \"plan_ms\": 0.649,\n      \"chunks\": 143,\n      \"bonds\": 275,\n      \"hash\": \"b8127e377c20806c\"\n    },\n    {\n      \"type\": \"floor\",\n      \"seed\": 27,\n      \"plan_ms\": 0.635,\n      \"chunks\": 81,\n      \"bonds\": 144,\n      \"hash\": \"38ccb8acc473470f\"\n    }\n  ]\n}\n",
       "stderr_tail": ""
     },
     {

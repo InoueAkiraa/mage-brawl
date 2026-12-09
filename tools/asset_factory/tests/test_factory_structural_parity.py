@@ -23,6 +23,9 @@ CASES = (
     ("window_08", "window", 46),
     ("door_05", "door", 14),
     ("foundation_02", "foundation", 128),
+    ("beam_17", "beam", 30),
+    ("floor_27", "floor", 81),
+    ("roof_19", "roof", 39),
     # PreferFactory hero / biome stems (server layoutChunks ≡ Factory hier structural ids)
     ("tree_201", "tree", 72),
     ("bigtree_202", "bigtree", 92),

@@ -282,7 +282,7 @@ for (const [kind, minChunks] of [
 }
 
 // Factory-only stems must PreferFactory (not anonymous grid) so ids match client Factory FBX.
-for (const kind of ["gate", "stairs", "window", "door", "foundation"] as const) {
+for (const kind of ["gate", "stairs", "window", "door", "foundation", "beam", "floor", "roof"] as const) {
   if (!preferFactoryKind(kind)) fail(`${kind} must be PreferFactory`);
   const sd: StructureDef = {
     id: `s_${kind}_pf`,
@@ -290,7 +290,7 @@ for (const kind of ["gate", "stairs", "window", "door", "foundation"] as const) 
     shape: "box",
     x: 0,
     z: 0,
-    h: kind === "foundation" ? 2.2 : 4,
+    h: kind === "foundation" ? 2.2 : kind === "beam" ? 1.2 : kind === "floor" ? 0.6 : 4,
     w: 3.2,
     d: 1.1,
     hp: 120,
@@ -302,6 +302,9 @@ for (const kind of ["gate", "stairs", "window", "door", "foundation"] as const) 
     window: 46,
     door: 14,
     foundation: 128,
+    beam: 30,
+    floor: 81,
+    roof: 39,
   };
   if (cells.length < mins[kind]) {
     fail(`${kind} PreferFactory too sparse: ${cells.length} < ${mins[kind]} (grid regression?)`);

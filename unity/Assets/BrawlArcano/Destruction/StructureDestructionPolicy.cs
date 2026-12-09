@@ -82,7 +82,10 @@ namespace BrawlArcano.Destruction {
                 case "gate": return 96;
                 case "stairs": return 64;
                 case "window": return 64;
-                case "door": return 32;
+                case "door": return 32; // door_05 structural 14
+                case "beam": return 48; // beam_17 structural 30
+                case "floor": return 96; // floor_27 structural 81
+                case "roof": return 48; // roof_19 structural 39
                 case "foundation": return 160;
                 default: return 96;
             }

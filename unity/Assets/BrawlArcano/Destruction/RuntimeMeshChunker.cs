@@ -73,6 +73,8 @@ namespace BrawlArcano.Destruction {
                 ||kind=="column"||kind=="pillar"||kind=="basalt"||kind=="icepillar"
                 // Factory-only stems — avoid grid fallback while client binds Factory FBX.
                 ||kind=="gate"||kind=="stairs"||kind=="window"||kind=="door"||kind=="foundation"
+                // Lab/Factory stems that otherwise fell through to anonymous grid on the server.
+                ||kind=="beam"||kind=="floor"||kind=="roof"
                 // Hero ashlar Factory stems (from KitLayout export).
                 ||kind=="tree"||kind=="bigtree"||kind=="statue"||kind=="obelisk"
                 ||kind=="crystal"||kind=="glass"
@@ -213,19 +215,50 @@ namespace BrawlArcano.Destruction {
             temp.transform.position=Vector3.zero;
             temp.transform.rotation=Quaternion.identity;
             temp.transform.localScale=Vector3.one;
-            int n=AdoptDamageKitBlocks(visualRoot,temp.transform,world,maxChunks);
+            // Same structural filter as server layoutFromFactory (skip structural:false shells/infill).
+            var structural=LoadFactoryStructuralNames(stem);
+            // PreferFactory ashlar must never silent-clip — expand budget to full structural set.
+            if(PreferFactoryOverDamageKit(kind)&&structural!=null&&structural.Count>maxChunks)
+                maxChunks=structural.Count;
+            int n=AdoptDamageKitBlocks(visualRoot,temp.transform,world,maxChunks,structural);
             UnityEngine.Object.Destroy(temp);
             return n;
+        }
+
+        /// <summary>Structural Block_* names from Resources Factory hier.manifest (null = adopt all Block_*).</summary>
+        public static System.Collections.Generic.HashSet<string> LoadFactoryStructuralNames(string stem){
+            if(string.IsNullOrEmpty(stem))return null;
+            var man=Resources.Load<TextAsset>("Destruction/Factory/"+stem+".hier.manifest")
+                     ??Resources.Load<TextAsset>("Destruction/Factory/"+stem+".manifest");
+            if(!man||string.IsNullOrEmpty(man.text))return null;
+            if(!DestructibleManifest.TryParse(man.text,out var parsed)||parsed?.chunks==null)return null;
+            var names=new System.Collections.Generic.HashSet<string>();
+            for(int i=0;i<parsed.chunks.Count;i++){
+                var c=parsed.chunks[i];
+                if(c==null||c.structural==false||c.expanded||c.shell)continue;
+                var n=(c.name??c.id??"").Trim();
+                if(!string.IsNullOrEmpty(n))names.Add(n);
+            }
+            return names.Count>0?names:null;
         }
 
         /// <summary>
         /// Fit an already-instantiated damage kit under visualRoot into world envelope.
         /// Public for EditMode tests with synthetic Block_* hierarchies.
         /// </summary>
-        public static int AdoptDamageKitBlocks(Transform visualRoot,Transform kitRoot,Bounds world,int maxChunks){
+        public static int AdoptDamageKitBlocks(Transform visualRoot,Transform kitRoot,Bounds world,int maxChunks)=>
+            AdoptDamageKitBlocks(visualRoot,kitRoot,world,maxChunks,null);
+
+        public static int AdoptDamageKitBlocks(
+            Transform visualRoot,Transform kitRoot,Bounds world,int maxChunks,
+            System.Collections.Generic.HashSet<string> structuralOnly
+        ){
             if(!visualRoot||!kitRoot||world.size.sqrMagnitude<.01f)return 0;
             var blocks=new System.Collections.Generic.List<Transform>(64);
             CollectBlockTransforms(kitRoot,blocks);
+            if(structuralOnly!=null&&structuralOnly.Count>0){
+                blocks.RemoveAll(t=>!t||!structuralOnly.Contains(t.name));
+            }
             if(blocks.Count<4)return 0;
 
             Bounds kitBounds=default;

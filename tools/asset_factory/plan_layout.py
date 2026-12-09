@@ -34,6 +34,9 @@ PREFER_FACTORY_STEM: dict[str, str] = {  # noqa: keep in sync with server + Runt
     "window": "window_08",
     "door": "door_05",
     "foundation": "foundation_02",
+    "beam": "beam_17",
+    "floor": "floor_27",
+    "roof": "roof_19",
     "tree": "tree_201",
     "bigtree": "bigtree_202",
     "statue": "statue_303",
@@ -86,6 +89,9 @@ def chunk_budget_for(kind: str | None) -> int:
         "stairs": 64,
         "window": 64,
         "door": 32,
+        "beam": 48,
+        "floor": 96,
+        "roof": 48,
         "foundation": 160,
     }
     return budgets.get(key, 96)

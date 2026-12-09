@@ -1133,6 +1133,9 @@ def build(kind: str) -> tuple[KitLayout, int, str]:
         "window": ("window_08.hier.manifest.json", 8, 64),
         "door": ("door_05.hier.manifest.json", 5, 32),
         "foundation": ("foundation_02.hier.manifest.json", 2, 160),
+        "beam": ("beam_17.hier.manifest.json", 17, 48),
+        "floor": ("floor_27.hier.manifest.json", 27, 96),
+        "roof": ("roof_19.hier.manifest.json", 19, 48),
     }
     if kind in prefer_factory_stems:
         stem, seed, budget = prefer_factory_stems[kind]
@@ -1164,6 +1167,9 @@ PREFER_FACTORY_KINDS = frozenset(
         "window",
         "door",
         "foundation",
+        "beam",
+        "floor",
+        "roof",
         "tree",
         "bigtree",
         "statue",
@@ -1214,6 +1220,9 @@ KINDS = (
     "window",
     "door",
     "foundation",
+    "beam",
+    "floor",
+    "roof",
 )
 
 

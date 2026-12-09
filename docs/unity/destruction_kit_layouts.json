@@ -319,6 +319,27 @@
       "bonds": 904,
       "block_counts": {},
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/foundation.json"
+    },
+    {
+      "kind": "beam",
+      "chunks": 30,
+      "bonds": 90,
+      "block_counts": {},
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/beam.json"
+    },
+    {
+      "kind": "floor",
+      "chunks": 81,
+      "bonds": 272,
+      "block_counts": {},
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/floor.json"
+    },
+    {
+      "kind": "roof",
+      "chunks": 39,
+      "bonds": 147,
+      "block_counts": {},
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/roof.json"
     }
   ],
   "naming": "Block_{RuinBase|DamageLower|DamageMiddle|DamageTop}_###",

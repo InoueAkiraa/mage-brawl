@@ -76,6 +76,10 @@ const PREFER_FACTORY_STEM: Record<string, string> = {
   window: "window_08",
   door: "door_05",
   foundation: "foundation_02",
+  // Lab/Factory stems — without PreferFactory server used layoutFromGrid while client bound FBX.
+  beam: "beam_17",
+  floor: "floor_27",
+  roof: "roof_19",
   tree: "tree_201",
   bigtree: "bigtree_202",
   statue: "statue_303",
@@ -151,6 +155,12 @@ export function chunkBudgetFor(kind: string | undefined | null): number {
       return 64; // window_08 structural 46
     case "door":
       return 32; // door_05 structural 14
+    case "beam":
+      return 48; // beam_17 structural 30
+    case "floor":
+      return 96; // floor_27 structural 81
+    case "roof":
+      return 48; // roof_19 structural 39
     case "foundation":
       return 160; // foundation_02 structural 128
     default:
