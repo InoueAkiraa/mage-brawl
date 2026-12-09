@@ -19,6 +19,8 @@ OUT = ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts"
 REPORT = ROOT / "docs/unity/destruction_kit_layouts.json"
 
 STAGES = ("RuinBase", "DamageLower", "DamageMiddle", "DamageTop")
+# Matches server aabbTouch / DestructibleBuilding.FillProximityBonds pad.
+CONTACT_PAD = 0.12
 
 
 def guid_for(rel_posix: str) -> str:
@@ -111,15 +113,70 @@ class KitLayout:
         )
 
     def payload(self, *, seed: int, generator: str) -> dict:
+        bonds = bonds_from_chunks(self.chunks)
         return {
             "schema": "destruction.kit_layout.v1",
             "kind": self.kind,
             "generator": generator,
             "seed": seed,
             "chunks": self.chunks,
+            "bonds": bonds,
             "anchors": [c["id"] for c in self.chunks if c.get("anchored")],
             "block_counts": {k: v for k, v in self._counts.items() if v},
         }
+
+
+def _aabb_touch(a: dict, b: dict, pad: float = CONTACT_PAD) -> bool:
+    ac, asz = a["center"], a["size"]
+    bc, bsz = b["center"], b["size"]
+    for i in range(3):
+        if abs(ac[i] - bc[i]) > (asz[i] + bsz[i]) * 0.5 + pad:
+            return False
+    return True
+
+
+def _contact_area(a: dict, b: dict) -> float:
+    """Approximate shared face area from overlapping AABB extents."""
+    ac, asz = a["center"], a["size"]
+    bc, bsz = b["center"], b["size"]
+    overlap = []
+    for i in range(3):
+        half = (asz[i] + bsz[i]) * 0.5
+        gap = abs(ac[i] - bc[i])
+        overlap.append(max(0.01, half - gap + CONTACT_PAD))
+    # Smallest axis ≈ contact normal; product of the other two ≈ area.
+    overlap.sort()
+    return float(overlap[1] * overlap[2])
+
+
+def bonds_from_chunks(chunks: list[dict]) -> list[dict]:
+    """AABB contact bonds with stage-aware strength (tops weaker → local holes)."""
+    bonds: list[dict] = []
+    n = len(chunks)
+    for i in range(n):
+        for j in range(i + 1, n):
+            a, b = chunks[i], chunks[j]
+            if not _aabb_touch(a, b):
+                continue
+            dz = abs(a["center"][2] - b["center"][2])
+            vertical = dz >= max(a["size"][2], b["size"][2]) * 0.35
+            sa = float(a.get("strength") or 1.0)
+            sb = float(b.get("strength") or 1.0)
+            # Stack bonds hold drums; lateral mortar is weaker so spells open holes.
+            mul = 1.08 if vertical else 0.82
+            # DamageTop contacts fracture first under impact.
+            if "DamageTop" in a["name"] or "DamageTop" in b["name"]:
+                mul *= 0.78
+            bonds.append(
+                {
+                    "a": a["id"],
+                    "b": b["id"],
+                    "kind": "contact",
+                    "strength": round(min(sa, sb) * mul, 4),
+                    "area": round(_contact_area(a, b), 4),
+                }
+            )
+    return bonds
 
 
 def kit_column(kind: str, *, seed: int, height: float, radius: float, drums: int) -> KitLayout:
@@ -134,7 +191,15 @@ def kit_column(kind: str, *, seed: int, height: float, radius: float, drums: int
             r *= 1.12
         if i == drums - 1:
             r *= 1.08
-        lay.add(stage_for(z, height), (0, 0, z), (r * 2, r * 2, pitch - 0.03), strength=1.05 if i else 1.25)
+        stage = stage_for(z, height)
+        # Base drums hold; tip drums shear off for localized pillar breaks.
+        if i == 0:
+            strength = 1.28
+        elif stage == "DamageTop":
+            strength = 0.82
+        else:
+            strength = 1.05
+        lay.add(stage, (0, 0, z), (r * 2, r * 2, pitch - 0.03), strength=strength)
     return lay
 
 
@@ -145,6 +210,12 @@ def kit_wall(kind: str, *, seed: int, width: float, height: float, depth: float)
     pitch = height / rows
     cols = max(4, int(width / 0.55))
     lay.add("RuinBase", (0, 0, 0.1), (width + 0.2, depth + 0.25, 0.18), strength=1.4, anchored=True)
+    stage_strength = {
+        "RuinBase": 1.35,
+        "DamageLower": 1.12,
+        "DamageMiddle": 1.0,
+        "DamageTop": 0.78,
+    }
     for i in range(rows):
         z = pitch * (i + 0.5)
         stage = stage_for(z, height)
@@ -156,7 +227,7 @@ def kit_wall(kind: str, *, seed: int, width: float, height: float, depth: float)
                 stage,
                 (x, rng.uniform(-0.012, 0.012), z),
                 (w, depth, pitch - 0.03),
-                strength=1.0 + (0.05 if stage == "DamageLower" else 0),
+                strength=stage_strength.get(stage, 1.0),
             )
     return lay
 
@@ -204,11 +275,13 @@ def kit_tree(kind: str, *, seed: int, height: float, radius: float, drums: int) 
     for i in range(drums):
         z = pitch * (i + 0.5)
         r = radius * (1.0 + rng.uniform(-0.04, 0.04)) * (1.05 if i == 0 else 1.0)
+        stage = stage_for(z, height)
+        strength = 1.05 if i == 0 else (0.72 if stage == "DamageTop" else 0.92)
         lay.add(
-            stage_for(z, height),
+            stage,
             (0, 0, z),
             (r * 2, r * 2, pitch - 0.025),
-            strength=0.95,
+            strength=strength,
             material=wood,
         )
     return lay
@@ -315,12 +388,18 @@ def export_all(kinds: list[str] | None = None) -> dict:
             {
                 "kind": kind,
                 "chunks": len(payload["chunks"]),
+                "bonds": len(payload["bonds"]),
                 "block_counts": payload["block_counts"],
                 "path": str(path.relative_to(ROOT)),
             }
         )
-        print("KIT_LAYOUT", kind, len(payload["chunks"]))
-    report = {"ok": True, "layouts": written, "naming": "Block_{RuinBase|DamageLower|DamageMiddle|DamageTop}_###"}
+        print("KIT_LAYOUT", kind, len(payload["chunks"]), "bonds", len(payload["bonds"]))
+    report = {
+        "ok": True,
+        "layouts": written,
+        "naming": "Block_{RuinBase|DamageLower|DamageMiddle|DamageTop}_###",
+        "bonds": "aabb_contact_pad_0.12",
+    }
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return report

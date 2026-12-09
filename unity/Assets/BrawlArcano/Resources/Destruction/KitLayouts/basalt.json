@@ -30,7 +30,7 @@
       "material": "CitadelAshlar",
       "structural": true,
       "anchored": true,
-      "strength": 1.25,
+      "strength": 1.28,
       "center": [
         0.0,
         0.0,
@@ -125,7 +125,7 @@
       "material": "CitadelAshlar",
       "structural": true,
       "anchored": false,
-      "strength": 1.05,
+      "strength": 0.82,
       "center": [
         0.0,
         0.0,
@@ -144,7 +144,7 @@
       "material": "CitadelAshlar",
       "structural": true,
       "anchored": false,
-      "strength": 1.05,
+      "strength": 0.82,
       "center": [
         0.0,
         0.0,
@@ -155,6 +155,57 @@
         1.022743986660668,
         0.4842857142857143
       ]
+    }
+  ],
+  "bonds": [
+    {
+      "a": "Block_RuinBase_001",
+      "b": "Block_RuinBase_002",
+      "kind": "contact",
+      "strength": 1.0496,
+      "area": 1.5795
+    },
+    {
+      "a": "Block_RuinBase_002",
+      "b": "Block_DamageLower_001",
+      "kind": "contact",
+      "strength": 1.134,
+      "area": 1.3026
+    },
+    {
+      "a": "Block_DamageLower_001",
+      "b": "Block_DamageLower_002",
+      "kind": "contact",
+      "strength": 1.134,
+      "area": 1.1866
+    },
+    {
+      "a": "Block_DamageLower_002",
+      "b": "Block_DamageMiddle_001",
+      "kind": "contact",
+      "strength": 1.134,
+      "area": 1.1545
+    },
+    {
+      "a": "Block_DamageMiddle_001",
+      "b": "Block_DamageMiddle_002",
+      "kind": "contact",
+      "strength": 1.134,
+      "area": 1.1143
+    },
+    {
+      "a": "Block_DamageMiddle_002",
+      "b": "Block_DamageTop_001",
+      "kind": "contact",
+      "strength": 0.6908,
+      "area": 1.1285
+    },
+    {
+      "a": "Block_DamageTop_001",
+      "b": "Block_DamageTop_002",
+      "kind": "contact",
+      "strength": 0.6908,
+      "area": 1.2271
     }
   ],
   "anchors": [

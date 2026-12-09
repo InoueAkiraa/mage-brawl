@@ -32,6 +32,18 @@ class KitLayoutTests(unittest.TestCase):
         lowers = [c for c in payload["chunks"] if c["name"].startswith("Block_DamageLower_")]
         self.assertGreaterEqual(len(lowers), 2)
 
+    def test_payload_includes_contact_bonds(self):
+        for kind in ("column", "wall", "tree"):
+            lay, seed, gen = build(kind)
+            payload = lay.payload(seed=seed, generator=gen)
+            self.assertGreaterEqual(len(payload["bonds"]), len(payload["chunks"]) - 1, kind)
+            ids = {c["id"] for c in payload["chunks"]}
+            for b in payload["bonds"]:
+                self.assertIn(b["a"], ids, kind)
+                self.assertIn(b["b"], ids, kind)
+                self.assertGreater(b["strength"], 0.0, kind)
+                self.assertEqual(b["kind"], "contact")
+
     def test_tree_kits_use_wood_material(self):
         for kind in ("tree", "bigtree"):
             lay, seed, gen = build(kind)

@@ -40,6 +40,11 @@ namespace BrawlArcano.Destruction {
         public int Seed=>seed;
         public int AliveChunkCount{get{int n=0;for(int i=0;i<(alive?.Length??0);i++)if(alive[i])n++;return n;}}
         public StructuralGraph Graph=>graph;
+        /// <summary>Override net identity after BindFromManifest (kit generator ≠ StructureSpec.id).</summary>
+        public void SetIdentity(string id,int generationSeed=0){
+            if(!string.IsNullOrEmpty(id))assetId=id;
+            seed=generationSeed;
+        }
         public FragmentPoseRegistry Poses=>poses;
         public DestructibleMaterialProfile MaterialProfile{get=>materialProfile;set=>materialProfile=value;}
         public bool[] AliveFlags=>alive;

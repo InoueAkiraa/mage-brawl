@@ -195,6 +195,127 @@
       ]
     }
   ],
+  "bonds": [
+    {
+      "a": "Block_RuinBase_001",
+      "b": "Block_DamageLower_001",
+      "kind": "contact",
+      "strength": 1.08,
+      "area": 0.3497
+    },
+    {
+      "a": "Block_RuinBase_001",
+      "b": "Block_DamageLower_002",
+      "kind": "contact",
+      "strength": 1.08,
+      "area": 0.4084
+    },
+    {
+      "a": "Block_RuinBase_001",
+      "b": "Block_DamageLower_003",
+      "kind": "contact",
+      "strength": 1.08,
+      "area": 0.7864
+    },
+    {
+      "a": "Block_DamageLower_001",
+      "b": "Block_DamageMiddle_001",
+      "kind": "contact",
+      "strength": 1.08,
+      "area": 0.0797
+    },
+    {
+      "a": "Block_DamageLower_001",
+      "b": "Block_DamageLower_002",
+      "kind": "contact",
+      "strength": 0.82,
+      "area": 0.2652
+    },
+    {
+      "a": "Block_DamageMiddle_001",
+      "b": "Block_DamageMiddle_002",
+      "kind": "contact",
+      "strength": 1.08,
+      "area": 0.0785
+    },
+    {
+      "a": "Block_DamageMiddle_001",
+      "b": "Block_DamageLower_002",
+      "kind": "contact",
+      "strength": 1.08,
+      "area": 0.109
+    },
+    {
+      "a": "Block_DamageMiddle_001",
+      "b": "Block_DamageMiddle_004",
+      "kind": "contact",
+      "strength": 1.08,
+      "area": 0.1878
+    },
+    {
+      "a": "Block_DamageMiddle_001",
+      "b": "Block_DamageLower_003",
+      "kind": "contact",
+      "strength": 1.08,
+      "area": 0.0322
+    },
+    {
+      "a": "Block_DamageMiddle_001",
+      "b": "Block_DamageMiddle_005",
+      "kind": "contact",
+      "strength": 0.82,
+      "area": 0.2188
+    },
+    {
+      "a": "Block_DamageMiddle_001",
+      "b": "Block_DamageMiddle_006",
+      "kind": "contact",
+      "strength": 1.08,
+      "area": 0.3059
+    },
+    {
+      "a": "Block_DamageMiddle_002",
+      "b": "Block_DamageMiddle_003",
+      "kind": "contact",
+      "strength": 1.08,
+      "area": 0.0656
+    },
+    {
+      "a": "Block_DamageMiddle_002",
+      "b": "Block_DamageMiddle_004",
+      "kind": "contact",
+      "strength": 0.82,
+      "area": 0.1342
+    },
+    {
+      "a": "Block_DamageMiddle_002",
+      "b": "Block_DamageMiddle_006",
+      "kind": "contact",
+      "strength": 0.82,
+      "area": 0.2194
+    },
+    {
+      "a": "Block_DamageMiddle_003",
+      "b": "Block_DamageLower_003",
+      "kind": "contact",
+      "strength": 1.08,
+      "area": 0.1675
+    },
+    {
+      "a": "Block_DamageMiddle_004",
+      "b": "Block_DamageMiddle_006",
+      "kind": "contact",
+      "strength": 0.82,
+      "area": 0.2288
+    },
+    {
+      "a": "Block_DamageMiddle_005",
+      "b": "Block_DamageMiddle_006",
+      "kind": "contact",
+      "strength": 1.08,
+      "area": 0.1383
+    }
+  ],
   "anchors": [
     "Block_RuinBase_001"
   ],

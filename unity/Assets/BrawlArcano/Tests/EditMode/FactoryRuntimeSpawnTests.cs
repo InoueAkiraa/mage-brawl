@@ -90,6 +90,45 @@ public sealed class FactoryRuntimeSpawnTests {
         Assert.That(RuntimeMeshChunker.DamageKitResourcePath("nope"),Is.Null);
     }
 
+    [Test] public void KitLayoutManifestParsesContactBondsFromDisk(){
+        var path=Path.GetFullPath(Path.Combine(Application.dataPath,"BrawlArcano/Resources/Destruction/KitLayouts/column.json"));
+        Assert.That(File.Exists(path),Is.True,path);
+        var json=File.ReadAllText(path);
+        Assert.That(DestructibleManifest.TryParse(json,out var man),Is.True);
+        Assert.That(man.bonds,Is.Not.Null);
+        Assert.That(man.bonds.Count,Is.GreaterThanOrEqualTo(man.chunks.Count-1));
+        Assert.That(man.chunks.Exists(c=>c.anchored),Is.True);
+    }
+
+    [Test] public void BootstrapBindsKitLayoutBondsWhenBlockNamesMatch(){
+        var root=new GameObject("kit_column");
+        var st=root.AddComponent<BrawlArcano.World.StructureView>();
+        st.spec=new BrawlArcano.Core.StructureSpec{id="col_test",kind="column",h=4,w=1,d=1,hp=80};
+        st.visual=root.transform;
+        // Names mirror KitLayouts/column.json stages (RuinBase + drums).
+        string[] names={
+            "Block_RuinBase_001","Block_DamageLower_001","Block_DamageLower_002",
+            "Block_DamageMiddle_001","Block_DamageMiddle_002","Block_DamageMiddle_003",
+            "Block_DamageTop_001","Block_DamageTop_002","Block_DamageTop_003"
+        };
+        for(int i=0;i<names.Length;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=names[i];
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(0,i*.45f,0);
+        }
+        var building=StructureDestructibleBootstrap.TryBind(st);
+        Assert.That(building,Is.Not.Null);
+        Assert.That(building.AssetId,Is.EqualTo("col_test"));
+        Assert.That(building.Graph,Is.Not.Null);
+        Assert.That(building.Graph.Bonds.Count,Is.GreaterThanOrEqualTo(names.Length-1));
+        // KitLayout strengths: tip drums weaker than anchored base (proximity-only would leave both at 1).
+        Assert.That(building.Graph.TryGet("Block_RuinBase_001",out var baseNode),Is.True);
+        Assert.That(building.Graph.TryGet("Block_DamageTop_001",out var tipNode),Is.True);
+        Assert.That(tipNode.strength,Is.LessThan(baseNode.strength));
+        Object.DestroyImmediate(root);
+    }
+
     [Test] public void IceKindsMapToIcepillarPlanAndTint(){
         Assert.That(RuntimeMeshChunker.IsIceKind("icewall"),Is.True);
         Assert.That(RuntimeMeshChunker.IsIceKind("icepillar"),Is.True);

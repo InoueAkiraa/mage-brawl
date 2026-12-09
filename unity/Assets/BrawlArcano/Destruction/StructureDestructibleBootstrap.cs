@@ -62,10 +62,10 @@ namespace BrawlArcano.Destruction {
             if(existing)return existing;
 
             Transform root=st.visual?st.visual:st.transform;
+            // Prefer StructureSpec.kind so Resources/Destruction/Plans/{kind} can match
+            // (column→drums, wall→ashlar). Material kind remains for PhysX profiles.
+            string planKind=!string.IsNullOrEmpty(st.spec.kind)?st.spec.kind:MaterialKind(st);
             if(CountAuthored(root)<4){
-                // Prefer StructureSpec.kind so Resources/Destruction/Plans/{kind} can match
-                // (column→drums, wall→ashlar). Material kind remains for PhysX profiles.
-                string planKind=!string.IsNullOrEmpty(st.spec.kind)?st.spec.kind:MaterialKind(st);
                 float cell=policy.CellFor(st);
                 int budget=policy.BudgetFor(st);
                 RuntimeMeshChunker.EnsureChunks(root,planKind,cell,budget,st.spec);
@@ -73,8 +73,49 @@ namespace BrawlArcano.Destruction {
 
             var building=st.gameObject.AddComponent<DestructibleBuilding>();
             building.MaterialProfile=DestructibleMaterialCatalog.Get(MaterialKind(st));
-            building.BindFromChildren(st.spec.id,Hash(st.spec.id));
+            // Prefer KitLayout bonds/strength/anchors when Block_* names match (DamageKits + AABB kits).
+            if(TryBindFromKitLayout(building,root,planKind))
+                building.SetIdentity(st.spec.id,Hash(st.spec.id));
+            else
+                building.BindFromChildren(st.spec.id,Hash(st.spec.id));
             return building;
+        }
+
+        /// <summary>
+        /// Rebind graph from Resources/Destruction/KitLayouts/{kind}.json when enough
+        /// Block_* names overlap — authored ashlar gets contact bonds instead of proximity-only.
+        /// </summary>
+        public static bool TryBindFromKitLayout(DestructibleBuilding building,Transform root,string kind){
+            if(!building||!root)return false;
+            var key=RuntimeMeshChunker.PlanKeyFor(kind);
+            if(string.IsNullOrEmpty(key))return false;
+            var ta=Resources.Load<TextAsset>("Destruction/KitLayouts/"+key);
+            if(!ta||string.IsNullOrEmpty(ta.text))return false;
+            if(!DestructibleManifest.TryParse(ta.text,out var man)||man.bonds==null||man.bonds.Count==0)
+                return false;
+
+            var chunks=new System.Collections.Generic.List<Transform>(32);
+            var all=root.GetComponentsInChildren<Transform>(true);
+            for(int i=0;i<all.Length;i++){
+                var t=all[i];
+                if(t==root)continue;
+                if(t.name.StartsWith("Block_")||t.name.StartsWith("Chunk_"))chunks.Add(t);
+            }
+            if(chunks.Count<4)return false;
+
+            int named=0;
+            for(int i=0;i<man.chunks.Count;i++){
+                var mc=man.chunks[i];
+                if(mc==null)continue;
+                for(int c=0;c<chunks.Count;c++){
+                    if(chunks[c].name==mc.name||chunks[c].name==mc.id){named++;break;}
+                }
+            }
+            // Need majority name overlap so bonds wire to real ashlar (not Plan Block_Damage_###).
+            if(named*2<chunks.Count)return false;
+
+            building.BindFromManifest(man,chunks.ToArray());
+            return building.AliveChunkCount>=4;
         }
 
         static int CountAuthored(Transform root){

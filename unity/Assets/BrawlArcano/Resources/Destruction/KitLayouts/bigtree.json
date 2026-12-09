@@ -30,7 +30,7 @@
       "material": "Wood",
       "structural": true,
       "anchored": true,
-      "strength": 0.95,
+      "strength": 1.05,
       "center": [
         0.0,
         0.0,
@@ -49,7 +49,7 @@
       "material": "Wood",
       "structural": true,
       "anchored": false,
-      "strength": 0.95,
+      "strength": 0.92,
       "center": [
         0.0,
         0.0,
@@ -68,7 +68,7 @@
       "material": "Wood",
       "structural": true,
       "anchored": false,
-      "strength": 0.95,
+      "strength": 0.92,
       "center": [
         0.0,
         0.0,
@@ -87,7 +87,7 @@
       "material": "Wood",
       "structural": true,
       "anchored": false,
-      "strength": 0.95,
+      "strength": 0.92,
       "center": [
         0.0,
         0.0,
@@ -106,7 +106,7 @@
       "material": "Wood",
       "structural": true,
       "anchored": false,
-      "strength": 0.95,
+      "strength": 0.92,
       "center": [
         0.0,
         0.0,
@@ -125,7 +125,7 @@
       "material": "Wood",
       "structural": true,
       "anchored": false,
-      "strength": 0.95,
+      "strength": 0.92,
       "center": [
         0.0,
         0.0,
@@ -144,7 +144,7 @@
       "material": "Wood",
       "structural": true,
       "anchored": false,
-      "strength": 0.95,
+      "strength": 0.92,
       "center": [
         0.0,
         0.0,
@@ -163,7 +163,7 @@
       "material": "Wood",
       "structural": true,
       "anchored": false,
-      "strength": 0.95,
+      "strength": 0.92,
       "center": [
         0.0,
         0.0,
@@ -182,7 +182,7 @@
       "material": "Wood",
       "structural": true,
       "anchored": false,
-      "strength": 0.95,
+      "strength": 0.72,
       "center": [
         0.0,
         0.0,
@@ -201,7 +201,7 @@
       "material": "Wood",
       "structural": true,
       "anchored": false,
-      "strength": 0.95,
+      "strength": 0.72,
       "center": [
         0.0,
         0.0,
@@ -212,6 +212,78 @@
         1.1024451716295431,
         0.6549999999999999
       ]
+    }
+  ],
+  "bonds": [
+    {
+      "a": "Block_RuinBase_001",
+      "b": "Block_RuinBase_002",
+      "kind": "contact",
+      "strength": 1.134,
+      "area": 2.1895
+    },
+    {
+      "a": "Block_RuinBase_002",
+      "b": "Block_DamageLower_001",
+      "kind": "contact",
+      "strength": 0.9936,
+      "area": 1.6029
+    },
+    {
+      "a": "Block_DamageLower_001",
+      "b": "Block_DamageLower_002",
+      "kind": "contact",
+      "strength": 0.9936,
+      "area": 1.4942
+    },
+    {
+      "a": "Block_DamageLower_002",
+      "b": "Block_DamageLower_003",
+      "kind": "contact",
+      "strength": 0.9936,
+      "area": 1.4466
+    },
+    {
+      "a": "Block_DamageLower_003",
+      "b": "Block_DamageMiddle_001",
+      "kind": "contact",
+      "strength": 0.9936,
+      "area": 1.475
+    },
+    {
+      "a": "Block_DamageMiddle_001",
+      "b": "Block_DamageMiddle_002",
+      "kind": "contact",
+      "strength": 0.9936,
+      "area": 1.5586
+    },
+    {
+      "a": "Block_DamageMiddle_002",
+      "b": "Block_DamageMiddle_003",
+      "kind": "contact",
+      "strength": 0.9936,
+      "area": 1.5313
+    },
+    {
+      "a": "Block_DamageMiddle_003",
+      "b": "Block_DamageMiddle_004",
+      "kind": "contact",
+      "strength": 0.9936,
+      "area": 1.5185
+    },
+    {
+      "a": "Block_DamageMiddle_004",
+      "b": "Block_DamageTop_001",
+      "kind": "contact",
+      "strength": 0.6065,
+      "area": 1.4763
+    },
+    {
+      "a": "Block_DamageTop_001",
+      "b": "Block_DamageTop_002",
+      "kind": "contact",
+      "strength": 0.6065,
+      "area": 1.4419
     }
   ],
   "anchors": [
