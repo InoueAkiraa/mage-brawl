@@ -1,6 +1,6 @@
 {
-  "schema": "destruction.structure_coverage.v5",
-  "generated_at_utc": "2026-12-09T00:01:38.942247+00:00",
+  "schema": "destruction.structure_coverage.v6",
+  "generated_at_utc": "2026-12-09T00:02:39.594279+00:00",
   "source": "data/arenas/*.json + ArenaFactory + KitLayouts/Plans + Resources/Factory",
   "policy": {
     "bind_temporary": true,
@@ -31,7 +31,9 @@
       "factory_prefab_available": 0,
       "runtime_mesh_chunker_fallback": 0
     },
-    "true_ashlar_eligible_ratio": 0.3893129770992366,
+    "true_ashlar_eligible_ratio": 1.0,
+    "true_ashlar_eligible_count": 131,
+    "authored_ashlar_ratio": 0.3893129770992366,
     "localized_plan_or_ashlar_ratio": 1.0,
     "chunker_fallback_ratio": 0.0,
     "factory_buildings_generated": 17,

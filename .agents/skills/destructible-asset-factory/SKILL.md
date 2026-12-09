@@ -27,7 +27,7 @@ Pedidos de muro, torre, casa, ponte, ruína, portão, parede cortina, conversão
 7. Online: `ColyseusSession.JoinAsync` → `OnlineDestructionBootstrap.NotifyJoined` (seed `state.walls`); late join `destruction_sync` aplica furos sem reviver walls mortas (ox-only); icewall: `wall_placed`/`struct_hit` (pose `x/w/h`) / TTL→`wall_break` — sem mudar schema `StructureState`
 8. Evidência visual headless A/C/D/E: `batch_destruction_demos.py`; colapso Bullet D/E/F: `simulate_blender_phys_collapse.py --render-dir docs/unity/media`
 9. Lab Unity: menu **Create / Refresh Laboratory Scene** (ver `unity/Assets/BrawlArcano/Sandbox/README.md`); `FireAt` usa o mesmo router elemental do combate
-10. Fidelidade de cover: `authored_damage_blocks` > `factory_kit_layout_runtime` > Plans > grid (`structure_coverage_report.py`). `factory_prefab_available=0` com kits presentes é esperado (Citadel/biome heroes preservados).
+10. Fidelidade de cover: `authored_damage_blocks` > `factory_kit_layout_runtime` > Plans > grid (`structure_coverage_report.py` v6). `true_ashlar_eligible_ratio` = authored Damage* **ou** DamageKits FBX; `authored_ashlar_ratio` isola só Damage*. `factory_prefab_available=0` com kits presentes é esperado (Citadel/biome heroes preservados).
 
 ## Regras duras
 - Não substituir `SpellCombat`, URP, Colyseus schema, nem envelopes de colisão de cover HP.

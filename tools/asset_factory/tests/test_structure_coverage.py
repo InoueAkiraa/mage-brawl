@@ -21,10 +21,16 @@ class StructureCoverageTests(unittest.TestCase):
 
     def test_report_covers_arenas(self):
         report = build_report()
-        self.assertEqual(report["schema"], "destruction.structure_coverage.v5")
+        self.assertEqual(report["schema"], "destruction.structure_coverage.v6")
         self.assertGreaterEqual(report["summary"]["arenas"], 5)
         self.assertGreater(report["summary"]["eligible"], 0)
         self.assertTrue(report["summary"]["all_eligible_expected_destructible"])
+        # Authored Damage* + DamageKits FBX both count as true ashlar (v6).
+        self.assertGreaterEqual(report["summary"]["true_ashlar_eligible_ratio"], 0.99)
+        self.assertEqual(
+            report["summary"]["true_ashlar_eligible_count"],
+            report["summary"]["eligible"],
+        )
         # Forest border trees are fixed → skipped; island towers eligible
         by_id = {a["arena"]: a for a in report["arenas"]}
         self.assertIn("island", by_id)

@@ -318,6 +318,14 @@ def build_report() -> dict:
         + fidelity.get("factory_kit_layout_runtime", 0)
         + fidelity["factory_plan_runtime"]
     )
+    # True ashlar = authored Damage* bands OR DamageKits FBX Block_* (scaled kit).
+    # KitLayouts JSON-only (no FBX) still localize via stage AABBs but are not "true ashlar".
+    true_ashlar = 0
+    for a in arenas:
+        for st in a.get("eligible_structures") or []:
+            hq = st.get("hole_quality") or ""
+            if hq.startswith("true_ashlar"):
+                true_ashlar += 1
     factory_fbx = sorted({p.stem for p in FACTORY.glob("*.fbx")}) if FACTORY.is_dir() else []
     resources_factory = ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/Factory"
     resources_synced = (
@@ -330,7 +338,7 @@ def build_report() -> dict:
             if prefs and st.get("fidelity") != "factory_prefab_available":
                 listed_unused += 1
     return {
-        "schema": "destruction.structure_coverage.v5",
+        "schema": "destruction.structure_coverage.v6",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "source": "data/arenas/*.json + ArenaFactory + KitLayouts/Plans + Resources/Factory",
         "policy": {
@@ -356,7 +364,10 @@ def build_report() -> dict:
             "all_eligible_expected_destructible": True,
             "runtime_physx_verified": False,
             "fidelity": fidelity,
-            "true_ashlar_eligible_ratio": (fidelity["authored_damage_blocks"] / eligible) if eligible else 0.0,
+            # v6: authored Damage* OR DamageKits FBX (hole_quality true_ashlar_*). Was undercounted as authored-only in v5.
+            "true_ashlar_eligible_ratio": (true_ashlar / eligible) if eligible else 0.0,
+            "true_ashlar_eligible_count": true_ashlar,
+            "authored_ashlar_ratio": (fidelity["authored_damage_blocks"] / eligible) if eligible else 0.0,
             "localized_plan_or_ashlar_ratio": (ashlarish / eligible) if eligible else 0.0,
             "chunker_fallback_ratio": (fidelity["runtime_mesh_chunker_fallback"] / eligible) if eligible else 0.0,
             "factory_buildings_generated": len(factory_fbx),
