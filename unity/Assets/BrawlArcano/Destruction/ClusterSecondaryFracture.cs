@@ -22,10 +22,9 @@ namespace BrawlArcano.Destruction {
             if(body.mass<minMassToSplit)return;
             float speed=collision.relativeVelocity.magnitude;
             if(speed<minRelativeSpeed)return;
-            // Avoid infinite ping-pong with other soft debris
-            if(collision.collider.GetComponentInParent<DebrisImpactRelay>()&&
-               !collision.collider.CompareTag("Untagged")&&
-               collision.rigidbody&&collision.rigidbody.mass<body.mass*.35f)
+            // Avoid infinite ping-pong with lighter debris (most debris is Untagged — do not require tags).
+            if(collision.collider.GetComponentInParent<DebrisImpactRelay>()
+               &&collision.rigidbody&&collision.rigidbody.mass<body.mass*.35f)
                 return;
             next=Time.time+cooldown;
             Split(collision.relativeVelocity,collision.GetContact(0).point);

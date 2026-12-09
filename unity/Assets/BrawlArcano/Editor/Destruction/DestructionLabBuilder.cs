@@ -41,13 +41,19 @@ namespace BrawlArcano.EditorTools {
             Place("Floor",$"{Gen}/floor_27.fbx",new Vector3(0,0,-10));
             Place("Roof",$"{Gen}/roof_19.fbx",new Vector3(6,2.5f,-8));
             Place("Stairs",$"{Gen}/stairs_14.fbx",new Vector3(-12,0,-6));
-            // DamageKit ashlar props for Lab suite G magic probes + all-construction cover.
-            const string Kits="Assets/BrawlArcano/Art/Generated/DamageKits";
-            Place("Tree",$"{Kits}/damage_tree.fbx",new Vector3(-14,0,6));
-            Place("BigTree",$"{Kits}/damage_bigtree.fbx",new Vector3(-16,0,10));
-            Place("Crystal",$"{Kits}/damage_crystal.fbx",new Vector3(12,0,6));
-            Place("Statue",$"{Kits}/damage_statue.fbx",new Vector3(2,0,12));
-            Place("Obelisk",$"{Kits}/damage_obelisk.fbx",new Vector3(14,0,10));
+            // PreferFactory Factory stems (same bind order as arenas / AutoPopulate Lab*).
+            Place("LabTree",$"{Gen}/tree_201.fbx",new Vector3(-14,0,6));
+            Place("LabBigTree",$"{Gen}/bigtree_202.fbx",new Vector3(-16,0,10));
+            Place("LabCrystal",$"{Gen}/crystal_301.fbx",new Vector3(12,0,6));
+            Place("LabStatue",$"{Gen}/statue_303.fbx",new Vector3(2,0,12));
+            Place("LabObelisk",$"{Gen}/obelisk_404.fbx",new Vector3(14,0,10));
+            Place("LabAstralButtress",$"{Gen}/astral_buttress_501.fbx",new Vector3(-18,0,2));
+            Place("LabGlacierButtress",$"{Gen}/glacier_buttress_502.fbx",new Vector3(-18,0,6));
+            Place("LabGlacierPortal",$"{Gen}/glacier_portal_511.fbx",new Vector3(18,0,0));
+            Place("LabVolcanoPortal",$"{Gen}/volcano_portal_512.fbx",new Vector3(18,0,6));
+            Place("LabSanctuaryPortal",$"{Gen}/sanctuary_portal_513.fbx",new Vector3(18,0,12));
+            Place("LabSkyWinch",$"{Gen}/sky_winch_521.fbx",new Vector3(-2,0,16));
+            Place("LabSanctuaryBrazier",$"{Gen}/sanctuary_brazier_531.fbx",new Vector3(2,0,16));
 
             var cam=Camera.main;
             if(cam){cam.transform.position=new Vector3(0,8,-14);cam.transform.rotation=Quaternion.Euler(25,0,0);}
@@ -70,6 +76,9 @@ namespace BrawlArcano.EditorTools {
             go.name=name;
             go.transform.position=pos;
             var building=go.GetComponent<DestructibleBuilding>()??go.AddComponent<DestructibleBuilding>();
+            var stem=System.IO.Path.GetFileNameWithoutExtension(fbxPath);
+            if(stem.StartsWith("damage_"))stem=stem.Substring("damage_".Length);
+            building.MaterialProfile=DestructibleMaterialCatalog.Get(FactoryRuntimeSpawn.MaterialForStem(stem));
             if(!go.GetComponent<DestructionDebugDraw>())go.AddComponent<DestructionDebugDraw>();
             var manPath=HierarchyManifestBinder.ResolveManifestAssetPath(fbxPath)??fbxPath.Replace(".fbx",".manifest.json");
             var abs=Path.Combine(Directory.GetParent(Application.dataPath)!.FullName,manPath);

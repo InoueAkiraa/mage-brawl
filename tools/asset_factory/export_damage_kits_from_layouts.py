@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT / "tools/unity_pipeline"))
 sys.path.insert(0, str(ROOT / "tools/art_pipeline"))
 from staged_blocks import StagedMasonry, export_staged  # noqa: E402
 
-# PreferFactoryOverDamageKit kinds that share Factory uplift KitLayouts.
+# PreferFactoryOverDamageKit kinds with KitLayouts (pillar aliases column; glass → crystal FBX).
 KINDS = (
     "column",
     "basalt",
@@ -40,6 +40,14 @@ KINDS = (
     "bigtree",
     "tree",
     "statue",
+    "crystal",
+    "astral_buttress",
+    "glacier_buttress",
+    "glacier_portal",
+    "volcano_portal",
+    "sanctuary_portal",
+    "sky_winch",
+    "sanctuary_brazier",
 )
 
 MAT_ALIAS = {

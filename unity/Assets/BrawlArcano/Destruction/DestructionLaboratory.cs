@@ -255,6 +255,9 @@ namespace BrawlArcano.Destruction {
             var crystal=FindBuilding("LabCrystal","crystal_301");
             var statue=FindBuilding("LabStatue","statue_303");
             var obelisk=FindBuilding("LabObelisk","obelisk_404");
+            var glacierButtress=FindBuilding("LabGlacierButtress","glacier_buttress_502");
+            var glacierPortal=FindBuilding("LabGlacierPortal","glacier_portal_511");
+            var sanctuaryPortal=FindBuilding("LabSanctuaryPortal","sanctuary_portal_513");
             if(wood&&glass){
                 int wb=wood.AliveChunkCount,gb=glass.AliveChunkCount;
                 FireAt(CenterOf(wood),Vector3.back,null,22f,.6f,"fire");
@@ -288,7 +291,19 @@ namespace BrawlArcano.Destruction {
                     FireAt(CenterOf(obelisk)+Vector3.up*.3f,Vector3.back,null,32f,.5f,"rock");
                     elementOk=elementOk&&obelisk.AliveChunkCount<ob;
                 }
-                Check("G",elementOk,$"woodLoss={wr:0.00} glassLoss={gr:0.00} tree={(tree?tree.AliveChunkCount:-1)} bigtree={(bigtree&&bigtree!=tree?bigtree.AliveChunkCount:-1)} crystal={(crystal&&crystal!=glass?crystal.AliveChunkCount:-1)} statue={(statue?statue.AliveChunkCount:-1)} obelisk={(obelisk?obelisk.AliveChunkCount:-1)}");
+                // PreferFactory biome probes (ice buttress / dense portal ashlar).
+                if(glacierButtress){
+                    int ib=glacierButtress.AliveChunkCount;
+                    FireAt(CenterOf(glacierButtress),Vector3.back,null,30f,.55f,"fire");
+                    elementOk=elementOk&&glacierButtress.AliveChunkCount<ib;
+                }
+                var portal=glacierPortal??sanctuaryPortal;
+                if(portal){
+                    int pb=portal.AliveChunkCount;
+                    FireAt(CenterOf(portal)+Vector3.up*.5f,Vector3.back,null,40f,.7f,"thunder");
+                    elementOk=elementOk&&portal.AliveChunkCount<pb;
+                }
+                Check("G",elementOk,$"woodLoss={wr:0.00} glassLoss={gr:0.00} tree={(tree?tree.AliveChunkCount:-1)} bigtree={(bigtree&&bigtree!=tree?bigtree.AliveChunkCount:-1)} crystal={(crystal&&crystal!=glass?crystal.AliveChunkCount:-1)} statue={(statue?statue.AliveChunkCount:-1)} obelisk={(obelisk?obelisk.AliveChunkCount:-1)} glacierButtress={(glacierButtress?glacierButtress.AliveChunkCount:-1)} portal={(portal?portal.AliveChunkCount:-1)}");
             }else Check("G",false,"need WallWood+Glass");
 
             var house=FindBuilding("House","house","medieval","LabHouse","house_55");
@@ -327,14 +342,17 @@ namespace BrawlArcano.Destruction {
             float t0=Time.realtimeSinceStartup;
             // L: stability after PhysX steps (not only SyncTransforms).
             int stableChecks=0;int stablePass=0;
-            foreach(var probeName in new[]{"LabWall","LabHouse","LabBeam","wall_stone_42","house_55"}){
+            foreach(var probeName in new[]{
+                "LabWall","LabHouse","LabBeam","wall_stone_42","house_55",
+                "LabGlacierPortal","glacier_portal_511","LabSkyWinch","sky_winch_521"
+            }){
                 var b=FindBuilding(probeName);
                 if(!b||b.AliveChunkCount<=0)continue;
                 int a=b.AliveChunkCount;
                 for(int s=0;s<10;s++)Physics.Simulate(1f/50f);
                 if(b.AliveChunkCount==a)stablePass++;
                 stableChecks++;
-                if(stableChecks>=2)break;
+                if(stableChecks>=3)break;
             }
             if(stableChecks==0){
                 foreach(var b in FindObjectsByType<DestructibleBuilding>(FindObjectsSortMode.None)){

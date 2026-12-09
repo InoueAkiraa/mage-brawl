@@ -76,7 +76,8 @@ public sealed class DestructionAcceptanceTests {
         var need=new[]{
             "wall_stone_42","pillar_11","wizard_tower_99","bridge_21","house_55","wall_wood_07","glass_03",
             "tree_201","bigtree_202","statue_303","obelisk_404","crystal_301",
-            "astral_buttress_501","glacier_portal_511","sky_winch_521","sanctuary_brazier_531"
+            "astral_buttress_501","glacier_buttress_502","glacier_portal_511","volcano_portal_512",
+            "sanctuary_portal_513","sky_winch_521","sanctuary_brazier_531"
         };
         foreach(var stem in need)
             Assert.That(System.Array.Exists(FactoryRuntimeSpawn.LabHeroes,h=>h==stem),Is.True,stem);
@@ -858,6 +859,32 @@ public sealed class DestructionAcceptanceTests {
         Assert.That(root.GetComponent<MaterialWeakenZone>(),Is.Null,
             "softenScales path must skip local ApplyElementPrep (no MaterialWeakenZone)");
         Assert.That(building.Graph.Nodes[1].strength,Is.LessThan(before*.9f));
+        Object.DestroyImmediate(root);
+    }
+
+    [Test] public void NetApplicatorGravitySpellWithoutBrokenIdsUsesRouterTele(){
+        var root=new GameObject("s_gravity");
+        var st=root.AddComponent<BrawlArcano.World.StructureView>();
+        st.spec=new BrawlArcano.Core.StructureSpec{id="s_gravity",kind="column",h=4f,hp=100};
+        var building=root.AddComponent<DestructibleBuilding>();
+        building.MaterialProfile=DestructibleMaterialCatalog.Get("stone");
+        var chunks=new Transform[6];
+        for(int i=0;i<6;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_Damage_{i:000}";
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3((i%3)-1f,(i/3)*.9f,0);
+            chunks[i]=g.transform;
+        }
+        building.BindChunks(chunks);
+        int before=building.AliveChunkCount;
+        var payload=new System.Collections.Generic.Dictionary<string,object>{
+            {"id","s_gravity"},{"ox",0f},{"oy",.9f},{"oz",0f},{"dx",0f},{"dz",1f},
+            {"intensity",55f},{"radius",.75f},{"impulse",8f},
+            {"element","gravity"},{"spellId","gravity_repulse"}
+        };
+        Assert.That(DestructionNetApplicator.TryApply("s_gravity",payload),Is.True);
+        Assert.That(building.AliveChunkCount,Is.LessThan(before),"gravity net fallback must rip without brokenChunkIds");
         Object.DestroyImmediate(root);
     }
 

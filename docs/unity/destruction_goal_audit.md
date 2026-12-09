@@ -1,6 +1,6 @@
 # Destruction Goal Audit (Headless Evidence)
 
-- Generated at (UTC): `2026-12-09T04:23:03.695810+00:00`
+- Generated at (UTC): `2026-12-09T04:27:42.831772+00:00`
 - Overall headless OK: **True**
 
 ## Tests
@@ -13,6 +13,7 @@
 - `✅` `python3 tools/asset_factory/tests/test_fracture.py` (exit=0)
 - `✅` `python3 tools/asset_factory/tests/test_factory_structural_parity.py` (exit=0)
 - `✅` `python3 tools/asset_factory/tests/test_prefer_factory_registry_sync.py` (exit=0)
+- `✅` `python3 tools/asset_factory/tests/test_export_damage_kits_covers_prefer_factory.py` (exit=0)
 - `✅` `python3 tools/asset_factory/stress_destruction.py` (exit=0)
 - `✅` `python3 tools/asset_factory/structure_coverage_report.py` (exit=0)
 - `✅` `python3 tools/unity_pipeline/compile_references.py` (exit=0)

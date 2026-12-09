@@ -160,7 +160,7 @@ def main() -> int:
             man = json.loads(wall_man.read_text())
             h = man.get("input_hash") or (man.get("params") or {}).get("input_hash")
             fbx_n = len(list(factory_dir.glob("*.fbx")))
-            j_ok = bool(h) and fbx_n >= 17
+            j_ok = bool(h) and fbx_n >= 29
             j_detail = f"hash={h} factory_fbx={fbx_n}"
         except json.JSONDecodeError:
             j_detail = "factory_manifest_bad_json"

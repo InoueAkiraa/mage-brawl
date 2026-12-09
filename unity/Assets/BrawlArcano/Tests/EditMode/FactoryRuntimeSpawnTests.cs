@@ -119,6 +119,10 @@ public sealed class FactoryRuntimeSpawnTests {
         var bound=StructureDestructibleBootstrap.TryBind(st);
         Assert.That(bound,Is.Not.Null);
         Assert.That(bound.AliveChunkCount,Is.GreaterThanOrEqualTo(4));
+        int before=bound.AliveChunkCount;
+        Assert.That(relay.TryApplyTo(bound,root.transform.position+Vector3.up,Vector3.back,9f,6f),Is.True,
+            "StructureView-bound cover must take debris TryApplyTo damage");
+        Assert.That(bound.AliveChunkCount,Is.LessThan(before));
         Object.DestroyImmediate(debris);
         Object.DestroyImmediate(root);
     }
@@ -396,7 +400,32 @@ public sealed class FactoryRuntimeSpawnTests {
         int before=building.AliveChunkCount;
         bool any=DestructionSpellRouter.ApplyLabShot(
             building,root.transform.GetChild(1).position,Vector3.back,50f,.7f,"gravity","tele_pull");
-        Assert.That(any||building.AliveChunkCount<=before,Is.True);
+        Assert.That(any,Is.True,"tele_pull must localize via TryTelekinesisRip or ApplyImpact");
+        Assert.That(building.AliveChunkCount,Is.LessThan(before));
+        Object.DestroyImmediate(root);
+    }
+
+    [Test] public void SpellRouterChaosLabShotAppliesRattleZone(){
+        var root=new GameObject("chaos_wall");
+        var building=root.AddComponent<DestructibleBuilding>();
+        building.MaterialProfile=DestructibleMaterialCatalog.Get("stone");
+        for(int i=0;i<5;i++){
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name=$"Block_Damage_{i:000}";
+            g.transform.SetParent(root.transform,false);
+            g.transform.localPosition=new Vector3(0,i+.5f,0);
+        }
+        building.BindFromChildren("chaos_wall",2);
+        int before=building.AliveChunkCount;
+        float strengthBefore=building.Graph.Nodes[1].strength;
+        Assert.That(
+            DestructionSpellRouter.ApplyLabShot(building,root.transform.GetChild(1).position,Vector3.back,40f,.7f,"chaos","chaos_burst"),
+            Is.True);
+        Assert.That(root.GetComponent<MaterialWeakenZone>(),Is.Not.Null);
+        Assert.That(
+            building.AliveChunkCount<before||building.Graph.Nodes[1].strength<strengthBefore,
+            Is.True,
+            "chaos LabShot must break chunks or rattle bond strength");
         Object.DestroyImmediate(root);
     }
 }

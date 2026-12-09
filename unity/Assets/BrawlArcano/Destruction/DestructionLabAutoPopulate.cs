@@ -85,17 +85,31 @@ namespace BrawlArcano.Destruction {
                 KitLayoutHarness.TrySpawn("footprint",tipPos,out _,out _,"LabTipTower","stone");
             }
 
-            // Magic×material probes for Lab suite G + full-cover ashlar (tree/bigtree/obelisk/statue).
-            if(!GameObject.Find("LabTree")&&!GameObject.Find("Tree"))
+            // Magic×material probes for Lab suite G + PreferFactory biome ashlar (KitLayout fallback).
+            if(!GameObject.Find("LabTree")&&!GameObject.Find("Tree")&&!GameObject.Find("tree_201"))
                 KitLayoutHarness.TrySpawn("tree",new Vector3(-14f,0,6f),out _,out _,"LabTree","wood");
-            if(!GameObject.Find("LabBigTree")&&!GameObject.Find("BigTree"))
+            if(!GameObject.Find("LabBigTree")&&!GameObject.Find("BigTree")&&!GameObject.Find("bigtree_202"))
                 KitLayoutHarness.TrySpawn("bigtree",new Vector3(-16f,0,10f),out _,out _,"LabBigTree","wood");
-            if(!GameObject.Find("LabCrystal")&&!GameObject.Find("Crystal"))
+            if(!GameObject.Find("LabCrystal")&&!GameObject.Find("Crystal")&&!GameObject.Find("crystal_301"))
                 KitLayoutHarness.TrySpawn("crystal",new Vector3(12f,0,6f),out _,out _,"LabCrystal","crystal");
-            if(!GameObject.Find("LabStatue")&&!GameObject.Find("Statue"))
+            if(!GameObject.Find("LabStatue")&&!GameObject.Find("Statue")&&!GameObject.Find("statue_303"))
                 KitLayoutHarness.TrySpawn("statue",new Vector3(2f,0,12f),out _,out _,"LabStatue","stone");
-            if(!GameObject.Find("LabObelisk")&&!GameObject.Find("Obelisk"))
+            if(!GameObject.Find("LabObelisk")&&!GameObject.Find("Obelisk")&&!GameObject.Find("obelisk_404"))
                 KitLayoutHarness.TrySpawn("obelisk",new Vector3(14f,0,10f),out _,out _,"LabObelisk","stone");
+            if(!GameObject.Find("LabAstralButtress")&&!GameObject.Find("astral_buttress_501"))
+                KitLayoutHarness.TrySpawn("astral_buttress",new Vector3(-18f,0,2f),out _,out _,"LabAstralButtress","stone");
+            if(!GameObject.Find("LabGlacierButtress")&&!GameObject.Find("glacier_buttress_502"))
+                KitLayoutHarness.TrySpawn("glacier_buttress",new Vector3(-18f,0,6f),out _,out _,"LabGlacierButtress","ice");
+            if(!GameObject.Find("LabGlacierPortal")&&!GameObject.Find("glacier_portal_511"))
+                KitLayoutHarness.TrySpawn("glacier_portal",new Vector3(18f,0,0f),out _,out _,"LabGlacierPortal","ice");
+            if(!GameObject.Find("LabVolcanoPortal")&&!GameObject.Find("volcano_portal_512"))
+                KitLayoutHarness.TrySpawn("volcano_portal",new Vector3(18f,0,6f),out _,out _,"LabVolcanoPortal","stone");
+            if(!GameObject.Find("LabSanctuaryPortal")&&!GameObject.Find("sanctuary_portal_513"))
+                KitLayoutHarness.TrySpawn("sanctuary_portal",new Vector3(18f,0,12f),out _,out _,"LabSanctuaryPortal","stone");
+            if(!GameObject.Find("LabSkyWinch")&&!GameObject.Find("sky_winch_521"))
+                KitLayoutHarness.TrySpawn("sky_winch",new Vector3(-2f,0,16f),out _,out _,"LabSkyWinch","metal");
+            if(!GameObject.Find("LabSanctuaryBrazier")&&!GameObject.Find("sanctuary_brazier_531"))
+                KitLayoutHarness.TrySpawn("sanctuary_brazier",new Vector3(2f,0,16f),out _,out _,"LabSanctuaryBrazier","stone");
 
             if(!Camera.main){
                 var camGo=new GameObject("LabCamera");
