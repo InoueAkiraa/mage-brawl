@@ -429,6 +429,8 @@ public sealed class DestructionLabSmoke {
 
     /// <summary>Lab suite T under PhysX: builds harness, runs A–M checks, writes suite JSON artifact.</summary>
     [UnityTest] public IEnumerator TestT_LabAcceptanceSuiteExportsJson(){
+        CleanupLabHarness();
+        yield return null;
         DestructionLabAutoPopulate.BuildMinimalHarness();
         yield return null;
         yield return new WaitForFixedUpdate();
@@ -494,6 +496,7 @@ public sealed class DestructionLabSmoke {
             "LabWall","LabPillar","LabTower","LabTipTower","LabBridgeDeck","LabWallWood","LabGlass",
             "LabHouse","LabGate","LabRuins","LabCurtain","LabDoor","LabWindow","LabStairs",
             "LabFoundation","LabBeam","LabRoof","LabFloor","LabTree","LabBigTree","LabCrystal","LabStatue","LabObelisk",
+            "LabPillarE",
             // PreferFactory biome aliases from DestructionLabAutoPopulate — leftover RBs pollute later letters.
             "LabAstralButtress","LabGlacierButtress","LabGlacierPortal","LabVolcanoPortal",
             "LabSanctuaryPortal","LabSkyWinch","LabSanctuaryBrazier"

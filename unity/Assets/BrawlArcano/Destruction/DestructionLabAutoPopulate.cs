@@ -18,15 +18,48 @@ namespace BrawlArcano.Destruction {
             _=lab;
         }
 
+        /// <summary>LabGround Plane with MeshCollider — required for PhysX tip/debris (D/E/F).</summary>
+        public static bool EnsureLabGround(){
+            var existing=GameObject.Find("LabGround");
+            if(existing){
+                var col=existing.GetComponent<Collider>();
+                if(col&&col.enabled)return true;
+                if(Application.isPlaying)Object.Destroy(existing);
+                else Object.DestroyImmediate(existing);
+            }
+            var ground=GameObject.CreatePrimitive(PrimitiveType.Plane);
+            ground.name="LabGround";
+            ground.transform.position=Vector3.zero;
+            ground.transform.localScale=new Vector3(8,1,8);
+            ground.isStatic=true;
+            return ground.GetComponent<Collider>()!=null;
+        }
+
+        /// <summary>2×2 footprint beside LabHouse for suite D tip + F tower→house.</summary>
+        public static bool EnsureTipTower(){
+            if(GameObject.Find("LabTipTower"))return true;
+            var houseGo=GameObject.Find("LabHouse")??GameObject.Find("house_55");
+            Vector3 tipPos=houseGo
+                ?houseGo.transform.position+new Vector3(3.6f,0f,.2f)
+                :new Vector3(16f,0f,4f);
+            if(KitLayoutHarness.TrySpawn("footprint",tipPos,out _,out _,"LabTipTower","stone"))return true;
+            PlaceTower("LabTipTower",tipPos,4);
+            return GameObject.Find("LabTipTower")!=null;
+        }
+
+        /// <summary>Fresh height-6 pillar for suite E (LabPillar may already be damaged by letter C).</summary>
+        public static void EnsureFreshCollapsePillar(){
+            var stale=GameObject.Find("LabPillarE");
+            if(stale){
+                if(Application.isPlaying)Object.Destroy(stale);
+                else Object.DestroyImmediate(stale);
+            }
+            PlacePillar("LabPillarE",new Vector3(-6f,0,8f),6);
+        }
+
         public static void BuildMinimalHarness(){
             // Keep MeshCollider — PhysX tip/debris (suite D/E/F) need a floor; probes sit above y≈1.
-            if(!GameObject.Find("LabGround")){
-                var ground=GameObject.CreatePrimitive(PrimitiveType.Plane);
-                ground.name="LabGround";
-                ground.transform.position=Vector3.zero;
-                ground.transform.localScale=new Vector3(8,1,8);
-                ground.isStatic=true;
-            }
+            EnsureLabGround();
 
             // Prefer factory Resources heroes (true ashlar/FBX) when synced; else primitive grid.
             int factory=FactoryRuntimeSpawn.SpawnLabHeroes(new Vector3(-12f,0,-4f),7f);
@@ -79,14 +112,7 @@ namespace BrawlArcano.Destruction {
             }
 
             // Dedicated 2×2 footprint for Lab/PhysX suite D tip + suite F tower→house chain.
-            // Place beside LabHouse so falling tip mass can strike the neighbor under PhysX.
-            if(!GameObject.Find("LabTipTower")){
-                var houseGo=GameObject.Find("LabHouse")??GameObject.Find("house_55");
-                Vector3 tipPos=houseGo
-                    ?houseGo.transform.position+new Vector3(3.6f,0f,.2f)
-                    :new Vector3(16f,0f,4f);
-                KitLayoutHarness.TrySpawn("footprint",tipPos,out _,out _,"LabTipTower","stone");
-            }
+            EnsureTipTower();
 
             // Magic×material probes for Lab suite G + PreferFactory biome ashlar (KitLayout fallback).
             if(!GameObject.Find("LabTree")&&!GameObject.Find("Tree")&&!GameObject.Find("tree_201"))
