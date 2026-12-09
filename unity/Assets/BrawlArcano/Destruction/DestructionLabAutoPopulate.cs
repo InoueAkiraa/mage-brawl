@@ -172,6 +172,9 @@ namespace BrawlArcano.Destruction {
 
         /// <summary>5×4 shell with center column door cavity (≥1.1×2.05 clear) for suite H.</summary>
         static void PlaceHouseWithDoor(string name,Vector3 pos){
+            // Prefer KitLayout house (authored bonds + same door cavity) for PhysX suite H.
+            if(KitLayoutHarness.TrySpawn("house",pos,out _,out _,name,"stone"))return;
+
             var root=new GameObject(name);
             root.transform.position=pos;
             var building=root.AddComponent<DestructibleBuilding>();

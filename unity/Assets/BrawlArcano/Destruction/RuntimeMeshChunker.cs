@@ -359,7 +359,7 @@ namespace BrawlArcano.Destruction {
                 "wood"=>"tree",
                 "curtain"=>"wall",
                 "column" or "basalt" or "icepillar" or "wall" or "parapet" or "arcade"
-                    or "footprint" or "ruin" or "shrine" or "reliquary" or "tower" or "boulder" or "crystal"
+                    or "footprint" or "house" or "ruin" or "shrine" or "reliquary" or "tower" or "boulder" or "crystal"
                     or "tree" or "bigtree" or "statue"=>kind,
                 // Citadel wings/gates: KitLayout bonds from wall/arcade; DamageKits keep dedicated FBX.
                 "wing_wall"=>"wall",

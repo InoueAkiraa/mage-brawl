@@ -464,7 +464,8 @@ namespace BrawlArcano.Destruction {
                         var sliceImpact=new DestructionImpact{point=origin,normal=direction,direction=direction,intensity=intensity,radius=thickness,impulse=intensity*.2f,element=element};
                         brokenIds.Clear();
                         brokenIds.Add(graph.Nodes[best].id);
-                        DetachChunk(best,sliceImpact);
+                        // Halves own debris mass — hide source so Test K does not triple mass.
+                        ConsumeChunkForSlice(best);
                         var rest=new List<int>(toDetach.Count);
                         for(int t=0;t<toDetach.Count;t++){
                             int i=toDetach[t];
@@ -535,6 +536,32 @@ namespace BrawlArcano.Destruction {
         void WeakenBondsAt(int node,float amount){
             var n=graph.Nodes[node];
             for(int b=0;b<n.bonds.Count;b++)graph.DamageBond(n.bonds[b],amount);
+        }
+
+        /// <summary>
+        /// Mark chunk dead and hide its mesh/colliders after OpenFracture spawned halves.
+        /// Does not soft-launch — avoids duplicating mass/visual with SpawnSlicedHalf.
+        /// </summary>
+        void ConsumeChunkForSlice(int i){
+            if(i<0||i>=alive.Length||!alive[i])return;
+            alive[i]=false;
+            graph.Kill(i);
+            hash.Remove(i);
+            aliveStructural--;
+            var t=chunkTransforms[i];
+            if(!t)return;
+            var cols=t.GetComponentsInChildren<Collider>(true);
+            for(int c=0;c<cols.Length;c++)if(cols[c])cols[c].enabled=false;
+            var rends=t.GetComponentsInChildren<Renderer>(true);
+            for(int r=0;r<rends.Length;r++)if(rends[r])rends[r].enabled=false;
+            var rb=chunkBodies[i];
+            if(rb){
+                rb.isKinematic=true;
+                rb.detectCollisions=false;
+                rb.linearVelocity=Vector3.zero;
+                rb.angularVelocity=Vector3.zero;
+            }
+            dynamic[i]=false;
         }
 
         void DetachChunk(int i,in DestructionImpact impact){

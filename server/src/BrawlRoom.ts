@@ -813,14 +813,14 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     const hz=oz??w.z;
     const intensity=Math.round(applied*10)/10;
     const radius=Math.max(0.35,Math.min(1.8,applied*0.035+0.35));
-    const prior=this.brokenChunks.get(id)??null;
-    const hit=predictBrokenChunks(sd,hx,hy,hz,radius,intensity,prior);
-    this.rememberBrokenChunks(id,hit.ids);
-    // Include wall pose so clients that missed wall_placed can spawn at the real envelope (not blast ox).
-    const pose={x:w.x,y:w.y,z:w.z,ry:w.ry,w:w.w,d:w.d,h:w.h,hp:w.hp};
     const spell=SPELLS.get(kind);
     const spellId=spell?.id??kind;
     const element=spell?.element??(e??kind);
+    const prior=this.brokenChunks.get(id)??null;
+    const hit=predictBrokenChunks(sd,hx,hy,hz,radius,intensity,prior,element);
+    this.rememberBrokenChunks(id,hit.ids);
+    // Include wall pose so clients that missed wall_placed can spawn at the real envelope (not blast ox).
+    const pose={x:w.x,y:w.y,z:w.z,ry:w.ry,w:w.w,d:w.d,h:w.h,hp:w.hp};
     const destruction={
       ox:hx,oy:hy,oz:hz,dx,dz,
       intensity,
@@ -971,16 +971,17 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     // use point/normal/intensity to open localized holes without changing StructureState schema.
     const intensity = Math.round(amount * 10) / 10;
     const radius = Math.max(0.35, Math.min(1.8, amount * 0.035 + 0.35));
-    // ids match plan/grid Block_Damage_###; centers let authored damage_* ashlar (Block_DamageLower_*) map by nearest point.
-    const prior = this.brokenChunks.get(id) ?? null;
-    const hit = predictBrokenChunks(sd, ox, oy, oz, radius, intensity, prior);
-    const brokenChunkIds = hit.ids;
-    const brokenCenters = hit.centers;
-    this.rememberBrokenChunks(id, brokenChunkIds);
     // `cause` is usually the spell id; clients need real element for softener/router paths.
     const spell = SPELLS.get(cause);
     const spellId = spell?.id ?? cause;
     const element = spell?.element ?? cause;
+    // ids match plan/grid Block_Damage_###; centers let authored damage_* ashlar (Block_DamageLower_*) map by nearest point.
+    // Pass element so fire-on-wood / thunder-on-glass match client ElementScale.
+    const prior = this.brokenChunks.get(id) ?? null;
+    const hit = predictBrokenChunks(sd, ox, oy, oz, radius, intensity, prior, element);
+    const brokenChunkIds = hit.ids;
+    const brokenCenters = hit.centers;
+    this.rememberBrokenChunks(id, brokenChunkIds);
     const destruction = {
       ox, oy, oz, dx, dz,
       intensity,

@@ -157,7 +157,7 @@ namespace BrawlArcano.EditorTools {
         }
 
         /// <summary>Programmatic entry for AI/agents — same as menu.</summary>
-        public static int RunFactory(string type,int seed,string unityRelativeStem,float width=4f,float height=2.8f,int floors=3){
+        public static int RunFactory(string type,int seed,string unityRelativeStem,float width=4f,float height=2.8f,int floors=3,float thickness=.55f){
             var root=RepoRoot;
             var outStem=Path.Combine(root,"unity",unityRelativeStem.Replace('\\','/'));
             Directory.CreateDirectory(Path.GetDirectoryName(outStem)!);
@@ -167,8 +167,9 @@ namespace BrawlArcano.EditorTools {
                 UnityEngine.Debug.LogError("Blender not found. Install Blender 4.x or set BRAWL_BLENDER.");
                 return 1;
             }
-            var floorsArg=type=="wizard_tower"?$" --floors {Mathf.Max(1,floors)}":"";
-            var args=$"--background --factory-startup --python \"{py}\" -- --type {type} --seed {seed} --width {width} --height {height}{floorsArg} --out \"{outStem}\"";
+            var floorsArg=(type=="wizard_tower"||type=="medieval_house")?$" --floors {Mathf.Max(1,floors)}":"";
+            var thickArg=$" --thickness {Mathf.Max(.05f,thickness)}";
+            var args=$"--background --factory-startup --python \"{py}\" -- --type {type} --seed {seed} --width {width} --height {height}{thickArg}{floorsArg} --out \"{outStem}\"";
             var psi=new ProcessStartInfo(blender,args){WorkingDirectory=root,RedirectStandardOutput=true,RedirectStandardError=true,UseShellExecute=false};
             using var p=Process.Start(psi);
             var stdout=p.StandardOutput.ReadToEnd();

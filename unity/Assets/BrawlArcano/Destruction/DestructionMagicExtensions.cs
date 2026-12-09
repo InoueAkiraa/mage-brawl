@@ -122,12 +122,18 @@ namespace BrawlArcano.Destruction {
                 original=new float[nodes.Count];
                 for(int i=0;i<nodes.Count;i++)original[i]=nodes[i].strength;
             }
+            // Water/thunder prioritize mortar; wind is a light scour after directional cut.
+            float bondMul=element=="water"?0.62f:element=="thunder"?0.72f:element=="wind"?0.35f:0.42f;
+            float bondDmg=Mathf.Clamp(extra*bondMul,.05f,.85f);
             for(int i=0;i<nodes.Count;i++){
                 if(!nodes[i].alive)continue;
                 if((nodes[i].center-point).sqrMagnitude>radius*radius)continue;
                 float scale=1f-extra;
                 if(element=="thunder")scale=1f-extra*1.15f;
                 nodes[i].strength=Mathf.Max(.08f,original[i]*scale);
+                var bonds=nodes[i].bonds;
+                for(int bIdx=0;bIdx<bonds.Count;bIdx++)
+                    building.Graph.DamageBond(bonds[bIdx],bondDmg);
             }
         }
 

@@ -90,6 +90,7 @@ export function planKeyFor(kind: string | undefined | null): string | null {
     case "boulder":
     case "crystal":
     case "curtain":
+    case "house":
     case "tree":
     case "bigtree":
     case "statue":
@@ -585,6 +586,33 @@ function unsupportedAfterBreaks(
   return extra;
 }
 
+/** Material bucket for kind — mirrors DestructibleMaterialCatalog / StructureDestructibleBootstrap. */
+function materialForKind(kind: string | undefined | null): string {
+  const k = (kind || "").trim().toLowerCase();
+  if (k === "tree" || k === "bigtree" || k === "wood") return "wood";
+  if (k === "icewall" || k === "icepillar" || k.includes("ice") || k.includes("glacier")) return "ice";
+  if (k === "crystal" || k === "glass") return "crystal";
+  if (k === "basalt") return "stone";
+  return "stone";
+}
+
+/**
+ * Element vs material multipliers — keep in sync with DestructibleMaterialCatalog defaults.
+ * Used so authoritative holes match client ElementScale (fire-on-wood, thunder-on-glass, …).
+ */
+export function elementIntensityScale(kind: string | undefined | null, element: string | undefined | null): number {
+  const e = (element || "").trim().toLowerCase();
+  if (!e) return 1;
+  const mat = materialForKind(kind);
+  const table: Record<string, Record<string, number>> = {
+    wood: { fire: 1.55, water: 1.15, ice: 1.0, wind: 1.05, thunder: 1.1, rock: 1.05, gravity: 1.1, chaos: 1.25 },
+    ice: { fire: 1.6, ice: 0.7, water: 0.95, wind: 1.0, thunder: 1.2, rock: 1.05, gravity: 1.1, chaos: 1.25 },
+    crystal: { fire: 1.05, ice: 1.1, water: 0.9, wind: 1.0, thunder: 1.45, rock: 1.15, gravity: 1.1, chaos: 1.3 },
+    stone: { fire: 1.0, ice: 1.05, water: 0.9, wind: 1.0, thunder: 1.15, rock: 1.05, gravity: 1.1, chaos: 1.25 },
+  };
+  return table[mat]?.[e] ?? 1;
+}
+
 export function predictBrokenChunks(
   sd: StructureDef,
   ox: number,
@@ -593,9 +621,11 @@ export function predictBrokenChunks(
   radius: number,
   intensity: number,
   priorBroken: ReadonlySet<string> | null = null,
+  element: string | null = null,
 ): BrokenChunkHit {
   const cells = layoutChunksWithSize(sd);
   const r = Math.max(0.25, radius);
+  const scaled = intensity * elementIntensityScale(sd.kind, element);
   const hits: SizedCell[] = [];
   const hitNames = new Set<string>();
   for (const c of cells) {
@@ -607,12 +637,12 @@ export function predictBrokenChunks(
     if (dist > r) continue;
     const falloff = 1 - Math.min(1, dist / r);
     const need = c.strength * 0.55;
-    if (intensity * falloff >= need * 0.35) {
+    if (scaled * falloff >= need * 0.35) {
       hits.push(c);
       hitNames.add(c.name);
     }
   }
-  if (hits.length === 0 && cells.length > 0 && intensity > 0.5) {
+  if (hits.length === 0 && cells.length > 0 && scaled > 0.5) {
     let best = cells[0];
     let bestD = Infinity;
     for (const c of cells) {

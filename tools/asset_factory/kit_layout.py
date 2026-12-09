@@ -354,7 +354,38 @@ def kit_footprint(*, seed: int = 404, floors: int = 4) -> KitLayout:
     return lay
 
 
+def kit_house(*, seed: int = 5) -> KitLayout:
+    """5×4 facade shell with center-column door cavity (≥1.1×2.05 clear) for Lab suite H."""
+    rng = random.Random(seed)
+    lay = KitLayout("house")
+    width, height, depth = 5.0, 4.0, 0.45
+    lay.add("RuinBase", (0.0, 0.0, 0.1), (width + 0.25, depth + 0.2, 0.2), strength=1.45, anchored=True)
+    cols, rows = 5, 4
+    pitch = height / rows
+    cell = width / cols
+    for row in range(rows):
+        z = pitch * (row + 0.5)
+        stage = stage_for(z, height)
+        strength = 1.2 if stage == "DamageLower" else 1.0 if stage == "DamageMiddle" else 0.82
+        for col in range(cols):
+            # Center column open for doorway (matches PlaceHouseWithDoor / suite H probe).
+            if col == 2 and row < 3:
+                continue
+            x = -width * 0.5 + cell * (col + 0.5)
+            lay.add(
+                stage,
+                (x + rng.uniform(-0.01, 0.01), rng.uniform(-0.01, 0.01), z),
+                (cell - 0.05, depth, pitch - 0.05),
+                strength=strength,
+            )
+    # Lintel over door
+    lay.add("DamageTop", (0.0, 0.0, pitch * 3.05), (cell * 1.05, depth + 0.05, pitch * 0.55), strength=0.9)
+    return lay
+
+
 def build(kind: str) -> tuple[KitLayout, int, str]:
+    if kind == "house":
+        return kit_house(seed=5), 5, "medieval_house"
     if kind == "column":
         return kit_column(kind, seed=11, height=4.0, radius=0.42, drums=8), 11, "pillar"
     if kind == "basalt":
@@ -398,6 +429,7 @@ KINDS = (
     "parapet",
     "arcade",
     "footprint",
+    "house",
     "ruin",
     "shrine",
     "reliquary",

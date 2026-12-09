@@ -86,6 +86,18 @@
       "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/footprint.json"
     },
     {
+      "kind": "house",
+      "chunks": 19,
+      "bonds": 45,
+      "block_counts": {
+        "RuinBase": 1,
+        "DamageLower": 8,
+        "DamageMiddle": 4,
+        "DamageTop": 6
+      },
+      "path": "unity/Assets/BrawlArcano/Resources/Destruction/KitLayouts/house.json"
+    },
+    {
       "kind": "ruin",
       "chunks": 48,
       "bonds": 131,

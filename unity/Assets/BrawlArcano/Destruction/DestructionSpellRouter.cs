@@ -50,6 +50,12 @@ namespace BrawlArcano.Destruction {
             if(element=="thunder")building.ApplyThunderShock(hitPoint,Mathf.Max(.55f,r),.42f,3.5f);
             if(element=="chaos"||element=="chaos_neutral")
                 building.ApplyChaosRattle(hitPoint,Mathf.Max(.65f,r),.48f,4f);
+            if(element=="wind"){
+                // Light residual after directional cut — windMultiplier otherwise only hits ApplyImpact fallback.
+                var host=building.gameObject.GetComponent<MaterialWeakenZone>()
+                    ??building.gameObject.AddComponent<MaterialWeakenZone>();
+                host.Configure(building,hitPoint,Mathf.Max(.55f,r),.18f,3f,"wind");
+            }
         }
 
         public static bool Apply(DestructibleBuilding building,in Request req){
@@ -71,6 +77,7 @@ namespace BrawlArcano.Destruction {
                 building.SetFractureBackend(new OpenFractureBackend());
                 localized=building.ApplyDirectionalCut(
                     hitPoint-dir.normalized*.2f,dir.normalized,Mathf.Max(1.2f,radius*2.5f),.35f,amount,"wind");
+                if(localized)ApplyElementPrep(building,hitPoint,radius,"wind");
             }
 
             if(!localized){

@@ -47,7 +47,7 @@ namespace BrawlArcano.EditorTools {
             thickField.RegisterValueChangedCallback(e=>thickness=e.newValue);
             root.Add(thickField);
 
-            var floorsField=new IntegerField("Floors (tower)"){value=floors};
+            var floorsField=new IntegerField("Floors (tower/house)"){value=floors};
             floorsField.RegisterValueChangedCallback(e=>floors=Mathf.Max(1,e.newValue));
             root.Add(floorsField);
 
@@ -106,7 +106,7 @@ namespace BrawlArcano.EditorTools {
             var stemName=DestructibleBuildingStudio.StemFor(assetType,seed);
             var stem=$"Assets/BrawlArcano/Art/Generated/Buildings/{stemName}";
             log.text=$"Gerando {assetType} seed={seed}…";
-            int code=DestructibleBuildingStudio.RunFactory(assetType,seed,stem,width,height,floors);
+            int code=DestructibleBuildingStudio.RunFactory(assetType,seed,stem,width,height,floors,thickness);
             log.text=code==0?$"OK → {stem}.fbx + manifest":$"Falhou exit={code}. Verifique Blender / BRAWL_BLENDER.";
         }
 

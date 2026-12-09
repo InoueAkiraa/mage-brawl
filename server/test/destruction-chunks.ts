@@ -7,6 +7,7 @@ import {
   intactSolidAt,
   sweepStructureSolid,
   planKeyFor,
+  elementIntensityScale,
 } from "../src/destructionChunks.js";
 import type { StructureDef } from "../src/data.js";
 import { sweepStructure } from "../src/structures.js";
@@ -41,8 +42,12 @@ const tree: StructureDef = {
 if (planKeyFor("column") !== "column") fail("planKeyFor column");
 if (planKeyFor("curtain") !== "wall") fail("planKeyFor curtain→wall");
 if (planKeyFor("glass") !== "crystal") fail("planKeyFor glass→crystal");
+if (planKeyFor("house") !== "house") fail("planKeyFor house");
 if (planKeyFor("wing_wall") !== "wall") fail("planKeyFor wing_wall→wall");
 if (planKeyFor("observatory_gate") !== "arcade") fail("planKeyFor observatory_gate→arcade");
+if (elementIntensityScale("tree", "fire") < 1.4) fail("fire-on-wood should amplify");
+if (elementIntensityScale("crystal", "thunder") < 1.3) fail("thunder-on-crystal should amplify");
+if (elementIntensityScale("icewall", "ice") > 0.85) fail("ice-on-ice should resist");
 
 const cells = layoutChunks(column);
 if (cells.length < 4) fail(`column layout too small: ${cells.length}`);
@@ -159,6 +164,22 @@ const wingCells = layoutChunks(wing);
 if (wingCells.length < 16) fail(`wing_wall DamageKit layout too sparse: ${wingCells.length}`);
 const wingHit = predictBrokenChunks(wing, 0, 1.4, 0, 0.85, 55);
 if (wingHit.ids.length < 1) fail("wing_wall impact should break ashlar");
+
+const woodTree: StructureDef = {
+  id: "s_tree_fire",
+  kind: "tree",
+  shape: "cyl",
+  x: 0,
+  z: 0,
+  h: 8,
+  r: 0.5,
+  hp: 80,
+};
+const weak = predictBrokenChunks(woodTree, 0, 2.0, 0, 0.7, 12, null, "rock");
+const hot = predictBrokenChunks(woodTree, 0, 2.0, 0, 0.7, 12, null, "fire");
+if (hot.ids.length < weak.ids.length) {
+  fail(`fire-on-wood should break ≥ rock-on-wood (${hot.ids.length} < ${weak.ids.length})`);
+}
 
 console.log(
   `destruction-chunks ok columnCells=${cells.length} broken=${hit.length} treeTrunkH=${envTree.sizeY.toFixed(2)} treeBroken=${treeHit.length} wallHole=${holeIds.length} iceHole=${iceHit.ids.length} gateCells=${gateCells.length} gateBroken=${gateHit.ids.length} wingCells=${wingCells.length} sweepBefore=${beforeSweep?.toFixed?.(3)} contactPad=${CHUNK_CONTACT_PAD}`,

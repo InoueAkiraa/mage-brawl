@@ -4,6 +4,8 @@ This is the playable Brawl Arcano client. Online authority remains `../server` (
 
 Read `../docs/unity/MIGRATION.md`, `AI_PIPELINE.md`, `VALIDATION.md`, plus the Art Bible and Asset Licenses before changing visuals.
 
+Destructible buildings / ashlar / Lab A–M: also read `../.agents/skills/destructible-asset-factory/SKILL.md` and `../docs/DESTRUCTIBLE_ASSET_FACTORY.md`. Do not invent a parallel fracture path — use KitLayouts, DamageKits, and the Destruction Engine.
+
 - Do not silently change damage, shape, radius, spawn, IDs or protocol. Generate derived data from `../data`.
 - `Core` must stay Unity-independent; run `coretest` and `syntax` after edits. For network changes regenerate schema and run `networktest` plus `npm --prefix server test`.
 - Assets: original procedural source or audited permissive licenses only. Preserve provenance. Never commit restricted packs, account tokens, Unity license, Library, builds or generated caches. Review `docs/unity/asset_inventory.json`.
