@@ -1163,6 +1163,10 @@ PREFER_FACTORY_KINDS = frozenset(
         "window",
         "door",
         "foundation",
+        "tree",
+        "bigtree",
+        "statue",
+        "obelisk",
     }
 )
 

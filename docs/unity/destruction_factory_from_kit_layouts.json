@@ -1,0 +1,113 @@
+{
+  "ok": true,
+  "assets": [
+    {
+      "output": "tree_201.fbx",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "blocks": 72,
+      "block_counts": {
+        "RuinBase": 6,
+        "DamageLower": 24,
+        "DamageMiddle": 24,
+        "DamageTop": 18
+      },
+      "triangles": 4320,
+      "degenerate_triangles": 0,
+      "uv": true,
+      "normals_finite": true,
+      "materials": [
+        "Sandstone"
+      ],
+      "roundtrip": "pass",
+      "authored_blocks": true,
+      "kind": "tree",
+      "stem": "tree_201"
+    },
+    {
+      "output": "bigtree_202.fbx",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "blocks": 92,
+      "block_counts": {
+        "RuinBase": 6,
+        "DamageLower": 30,
+        "DamageMiddle": 30,
+        "DamageTop": 26
+      },
+      "triangles": 5520,
+      "degenerate_triangles": 0,
+      "uv": true,
+      "normals_finite": true,
+      "materials": [
+        "Sandstone"
+      ],
+      "roundtrip": "pass",
+      "authored_blocks": true,
+      "kind": "bigtree",
+      "stem": "bigtree_202"
+    },
+    {
+      "output": "statue_303.fbx",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "blocks": 63,
+      "block_counts": {
+        "RuinBase": 5,
+        "DamageLower": 12,
+        "DamageMiddle": 40,
+        "DamageTop": 6
+      },
+      "triangles": 3780,
+      "degenerate_triangles": 0,
+      "uv": true,
+      "normals_finite": true,
+      "materials": [
+        "Sandstone"
+      ],
+      "roundtrip": "pass",
+      "authored_blocks": true,
+      "kind": "statue",
+      "stem": "statue_303"
+    },
+    {
+      "output": "obelisk_404.fbx",
+      "groups": [
+        "RuinBase",
+        "DamageLower",
+        "DamageMiddle",
+        "DamageTop"
+      ],
+      "blocks": 62,
+      "block_counts": {
+        "RuinBase": 5,
+        "DamageLower": 22,
+        "DamageMiddle": 22,
+        "DamageTop": 13
+      },
+      "triangles": 3720,
+      "degenerate_triangles": 0,
+      "uv": true,
+      "normals_finite": true,
+      "materials": [
+        "Sandstone"
+      ],
+      "roundtrip": "pass",
+      "authored_blocks": true,
+      "kind": "obelisk",
+      "stem": "obelisk_404"
+    }
+  ]
+}

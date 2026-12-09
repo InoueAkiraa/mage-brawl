@@ -72,7 +72,9 @@ namespace BrawlArcano.Destruction {
                 ||kind=="curtain"||kind=="bridge"
                 ||kind=="column"||kind=="pillar"||kind=="basalt"||kind=="icepillar"
                 // Factory-only stems — avoid grid fallback while client binds Factory FBX.
-                ||kind=="gate"||kind=="stairs"||kind=="window"||kind=="door"||kind=="foundation";
+                ||kind=="gate"||kind=="stairs"||kind=="window"||kind=="door"||kind=="foundation"
+                // Hero ashlar Factory stems (from KitLayout export).
+                ||kind=="tree"||kind=="bigtree"||kind=="statue"||kind=="obelisk";
         }
 
         static int TrySpawnAshlarPipeline(Transform visualRoot,string kind,Bounds world,Material mat,float cell,int maxChunks){
@@ -158,6 +160,10 @@ namespace BrawlArcano.Destruction {
                 "foundation" or "beam" or "floor" or "roof"=>kind=="foundation"?"foundation_02":kind=="beam"?"beam_17":kind=="floor"?"floor_27":"roof_19",
                 "shrine" or "reliquary"=>"house_55",
                 "ice" or "icewall"=>"pillar_11",
+                "tree"=>"tree_201",
+                "bigtree"=>"bigtree_202",
+                "statue"=>"statue_303",
+                "obelisk"=>"obelisk_404",
                 _=>null
             };
         }

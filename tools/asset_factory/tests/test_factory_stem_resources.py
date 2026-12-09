@@ -23,6 +23,10 @@ STEMS = {
     "window": "window_08",
     "stairs": "stairs_14",
     "foundation": "foundation_02",
+    "tree": "tree_201",
+    "bigtree": "bigtree_202",
+    "statue": "statue_303",
+    "obelisk": "obelisk_404",
 }
 
 
@@ -37,9 +41,9 @@ class FactoryStemResourcesTests(unittest.TestCase):
                 missing.append(f"{kind}->{stem}")
         self.assertEqual(missing, [], f"Resources Factory missing: {missing}")
 
-    def test_seventeen_factory_fbx_synced(self):
+    def test_twentyone_factory_fbx_synced(self):
         fbxs = sorted(FACTORY.glob("*.fbx"))
-        self.assertGreaterEqual(len(fbxs), 17, f"expected ≥17 factory FBX, got {len(fbxs)}")
+        self.assertGreaterEqual(len(fbxs), 21, f"expected ≥21 factory FBX, got {len(fbxs)}")
 
 
 if __name__ == "__main__":

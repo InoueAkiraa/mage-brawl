@@ -34,6 +34,10 @@ HEROES = (
     "window_08",
     "stairs_14",
     "foundation_02",
+    "tree_201",
+    "bigtree_202",
+    "statue_303",
+    "obelisk_404",
 )
 
 SUFFIXES = (

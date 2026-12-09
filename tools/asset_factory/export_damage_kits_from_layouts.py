@@ -38,6 +38,8 @@ KINDS = (
     "foundation",
     "obelisk",
     "bigtree",
+    "tree",
+    "statue",
 )
 
 MAT_ALIAS = {

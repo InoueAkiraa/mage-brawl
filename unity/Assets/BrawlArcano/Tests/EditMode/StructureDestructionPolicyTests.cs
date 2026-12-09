@@ -50,6 +50,11 @@ public sealed class StructureDestructionPolicyTests {
         Assert.That(StructureDestructionPolicy.BudgetForKind("door"),Is.EqualTo(32));
         Assert.That(RuntimeMeshChunker.PreferFactoryOverDamageKit("gate"),Is.True);
         Assert.That(RuntimeMeshChunker.PreferFactoryOverDamageKit("stairs"),Is.True);
+        Assert.That(StructureDestructionPolicy.BudgetForKind("tree"),Is.EqualTo(100));
+        Assert.That(StructureDestructionPolicy.BudgetForKind("bigtree"),Is.EqualTo(100));
+        Assert.That(StructureDestructionPolicy.BudgetForKind("statue"),Is.EqualTo(80));
+        Assert.That(StructureDestructionPolicy.BudgetForKind("obelisk"),Is.EqualTo(80));
+        Assert.That(RuntimeMeshChunker.PreferFactoryOverDamageKit("obelisk"),Is.True);
         Object.DestroyImmediate(portal.gameObject);
         Object.DestroyImmediate(tower.gameObject);
         Object.DestroyImmediate(wall.gameObject);

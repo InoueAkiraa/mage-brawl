@@ -98,6 +98,10 @@ PREFER_FACTORY_STEM = {
     "window": "window_08",
     "door": "door_05",
     "foundation": "foundation_02",
+    "tree": "tree_201",
+    "bigtree": "bigtree_202",
+    "statue": "statue_303",
+    "obelisk": "obelisk_404",
 }
 RESOURCES_FACTORY = ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/Factory"
 

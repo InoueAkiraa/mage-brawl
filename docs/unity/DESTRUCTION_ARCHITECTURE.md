@@ -14,7 +14,7 @@
 | Arena | Procedural `ArenaFactory` / Citadel*; envelopes de colisão preservados |
 | Multiplayer | Colyseus; HP no servidor; `element`+`spellId`+`brokenChunkIds`/`brokenCenters` + pose em `struct_hit` (icewall); cascade suporte no servidor (`finalizeBrokenHits` + `planMasonryCascadeSplash`); TTL→`wall_break`; late-join seed `walls` + sync sem fantasmas; sem mudar schema `StructureState` |
 | Ferramentas | `tools/asset_factory/*`, `tools/unity_pipeline/*`, Blender headless |
-| Limite atual | **PhysX PlayMode A–M** bloqueado sem `Unity_lic.ulf` (Hub Personal). Headless Bullet/proxy ≠ PhysX |
+| Limite atual | **PhysX PlayMode A–M** bloqueado sem entitlement Personal (`UnityEntitlementLicense.xml` / `UNITY_EMAIL`+`UNITY_PASSWORD`; `.ulf` é legado). Headless Bullet/proxy ≠ PhysX |
 
 ## Decisions
 
@@ -45,7 +45,7 @@ With chunk gameplay collision, `StructureView.PresentStage` keeps Damage* bands 
 | 5 OpenFracture / advanced | Done (optional) | OpenFracture **6d0ddff** wind cut + neighbor release; telekinesis rip/fling; ice/fire/water/thunder/chaos/**wind** soften; CoACD deferred |
 | 6 Building Studio | Done | UI Toolkit + prefab/lab + NL + Sync Resources + Coverage/Audit menus |
 | 7 Perf / tests | Partial (PhysX) | Python A–M + Bullet D/E/F + demos A–H; EditMode (incl. `MasonryCascadeSplash` formula); PlayMode A–M + `TestF_TowerDebrisDamagesNeighborHouse` + `TestT`; Lab D tip + F tower→house (`LabTipTower`↔`LabHouse` + splash fallback); gate rejects `proxy:true` — **needs license** |
-| 8 Art refine | Done (runtime budgets) | Citadel wear; previews; NL; pooled FX; Resources DamageKits + Factory 17/17; KitLayouts; PreferFactory + `chunkBudgetFor` / `StructureDestructionPolicy.BudgetForKind` keep **full structural ashlar online** (tower 183 / curtain 163 / house 144 / ruin 102 / bridge 70 / column 71 / gate 74 / foundation 128 / stairs 42 / window 46 / door 14 — no silent 64-clip; no grid fallback for Factory-only stems); trees/statues hide hero monolith once Block_* spawn; **true ashlar 212/212** (coverage v6). PhysX visual polish still license-gated |
+| 8 Art refine | Done (runtime budgets) | Citadel wear; previews; NL; pooled FX; Resources DamageKits + Factory 21/21 (incl. tree_201 / bigtree_202 / statue_303 / obelisk_404 PreferFactory heroes); KitLayouts; PreferFactory + `chunkBudgetFor` / `StructureDestructionPolicy.BudgetForKind` keep **full structural ashlar online** (tower 183 / curtain 163 / house 144 / ruin 102 / bridge 70 / column 71 / gate 74 / foundation 128 / stairs 42 / window 46 / door 14 / tree 72 / bigtree 92 / statue 63 / obelisk 62 — no silent 64-clip; no grid fallback for Factory-only stems); trees/statues hide hero monolith once Block_* spawn. PhysX visual polish still license-gated |
 
 **All constructions destructible:** `ArenaFactory.CreateStructure` + `StructureDestructibleBootstrap` bind every non-`fixed` StructureView (incl. temporary ice walls / `arena.Cover`, forest `bigtree`, traps `obelisk`). Authored `Block_*` or `RuntimeMeshChunker`. Envelope colliders + HP authority unchanged. Headless: `structure_coverage_report.py`. Editor bind audit: `destruction_structure_bind_audit.json`. Skill: `.agents/skills/destructible-asset-factory/SKILL.md`.
 

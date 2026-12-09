@@ -1,6 +1,6 @@
 {
   "schema": "destruction.structure_coverage.v6",
-  "generated_at_utc": "2026-12-09T03:58:24.421553+00:00",
+  "generated_at_utc": "2026-12-09T04:02:49.920998+00:00",
   "source": "data/arenas/*.json + ArenaFactory + KitLayouts/Plans + Resources/Factory",
   "policy": {
     "bind_temporary": true,
@@ -27,8 +27,8 @@
     "runtime_physx_verified": false,
     "fidelity": {
       "authored_damage_blocks": 183,
-      "factory_prefer_runtime": 69,
-      "factory_kit_layout_runtime": 113,
+      "factory_prefer_runtime": 158,
+      "factory_kit_layout_runtime": 24,
       "factory_plan_runtime": 0,
       "factory_prefab_available": 0,
       "runtime_mesh_chunker_fallback": 0
@@ -36,12 +36,12 @@
     "true_ashlar_eligible_ratio": 1.0,
     "true_ashlar_eligible_count": 365,
     "authored_ashlar_ratio": 0.5013698630136987,
-    "prefer_factory_ratio": 0.18904109589041096,
-    "dense_ashlar_ratio": 0.6904109589041096,
+    "prefer_factory_ratio": 0.4328767123287671,
+    "dense_ashlar_ratio": 0.9342465753424658,
     "localized_plan_or_ashlar_ratio": 1.0,
     "chunker_fallback_ratio": 0.0,
-    "factory_buildings_generated": 17,
-    "factory_resources_synced": 17,
+    "factory_buildings_generated": 21,
+    "factory_resources_synced": 21,
     "factory_assets_listed_unused": 226,
     "note_factory_prefab_available_zero": "PreferFactory kinds classify as factory_prefer_runtime when Resources/Factory stem exists; other kits stay factory_kit_layout_runtime. Citadel/biome heroes keep art keys while ashlar binds Factory."
   },
@@ -54,8 +54,8 @@
       "skipped_fixed_or_excluded": 0,
       "fidelity_counts": {
         "authored_damage_blocks": 72,
-        "factory_prefer_runtime": 8,
-        "factory_kit_layout_runtime": 79,
+        "factory_prefer_runtime": 83,
+        "factory_kit_layout_runtime": 4,
         "factory_plan_runtime": 0,
         "factory_prefab_available": 0,
         "runtime_mesh_chunker_fallback": 0
@@ -68,14 +68,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s1",
@@ -84,14 +85,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s2",
@@ -100,14 +102,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s3",
@@ -116,14 +119,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s4",
@@ -132,14 +136,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s5",
@@ -148,14 +153,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s6",
@@ -164,14 +170,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s7",
@@ -180,14 +187,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s8",
@@ -196,14 +204,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s9",
@@ -212,14 +221,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s10",
@@ -228,14 +238,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s11",
@@ -244,14 +255,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s12",
@@ -260,14 +272,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s13",
@@ -276,14 +289,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s14",
@@ -292,14 +306,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s15",
@@ -308,14 +323,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s16",
@@ -324,14 +340,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s17",
@@ -340,14 +357,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s18",
@@ -356,14 +374,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s19",
@@ -372,14 +391,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s20",
@@ -388,14 +408,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s21",
@@ -404,14 +425,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s22",
@@ -420,14 +442,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s23",
@@ -436,14 +459,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s24",
@@ -452,14 +476,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s25",
@@ -468,14 +493,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s26",
@@ -484,14 +510,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s27",
@@ -500,14 +527,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s28",
@@ -516,14 +544,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s29",
@@ -532,14 +561,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s30",
@@ -548,14 +578,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s31",
@@ -564,14 +595,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s32",
@@ -580,14 +612,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s33",
@@ -596,14 +629,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s34",
@@ -612,14 +646,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s35",
@@ -628,14 +663,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s36",
@@ -644,14 +680,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s37",
@@ -660,14 +697,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s38",
@@ -676,14 +714,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s39",
@@ -692,14 +731,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s40",
@@ -708,14 +748,15 @@
           "hp": 600,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/bigtree_202",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind bigtree_202 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s41",
@@ -931,14 +972,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s55",
@@ -947,14 +989,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s56",
@@ -963,14 +1006,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s57",
@@ -979,14 +1023,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s58",
@@ -995,14 +1040,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s59",
@@ -1011,14 +1057,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s60",
@@ -1027,14 +1074,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s61",
@@ -1043,14 +1091,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s62",
@@ -1059,14 +1108,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s63",
@@ -1075,14 +1125,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s64",
@@ -1091,14 +1142,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s65",
@@ -1107,14 +1159,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s66",
@@ -1123,14 +1176,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s67",
@@ -1139,14 +1193,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s68",
@@ -1155,14 +1210,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s69",
@@ -1171,14 +1227,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s70",
@@ -1187,14 +1244,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s71",
@@ -1203,14 +1261,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s72",
@@ -1219,14 +1278,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s73",
@@ -1235,14 +1295,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s74",
@@ -1251,14 +1312,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s75",
@@ -1267,14 +1329,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s76",
@@ -1283,14 +1346,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s77",
@@ -1299,14 +1363,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s78",
@@ -1315,14 +1380,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s79",
@@ -1331,14 +1397,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s80",
@@ -1347,14 +1414,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s81",
@@ -1363,14 +1431,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s82",
@@ -1379,14 +1448,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s83",
@@ -1395,14 +1465,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s84",
@@ -1411,14 +1482,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s85",
@@ -1427,14 +1499,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s86",
@@ -1443,14 +1516,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s87",
@@ -1459,14 +1533,15 @@
           "hp": 80,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/tree_201",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind tree_201 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s88",
@@ -3641,8 +3716,8 @@
       "skipped_fixed_or_excluded": 0,
       "fidelity_counts": {
         "authored_damage_blocks": 42,
-        "factory_prefer_runtime": 8,
-        "factory_kit_layout_runtime": 8,
+        "factory_prefer_runtime": 12,
+        "factory_kit_layout_runtime": 4,
         "factory_plan_runtime": 0,
         "factory_prefab_available": 0,
         "runtime_mesh_chunker_fallback": 0
@@ -3854,14 +3929,15 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/statue_303",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind statue_303 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s12",
@@ -3870,14 +3946,15 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/statue_303",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind statue_303 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s13",
@@ -3886,14 +3963,15 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/statue_303",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind statue_303 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s14",
@@ -3902,14 +3980,15 @@
           "hp": 90,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/statue_303",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind statue_303 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s15",
@@ -4647,8 +4726,8 @@
       "skipped_fixed_or_excluded": 0,
       "fidelity_counts": {
         "authored_damage_blocks": 10,
-        "factory_prefer_runtime": 14,
-        "factory_kit_layout_runtime": 9,
+        "factory_prefer_runtime": 16,
+        "factory_kit_layout_runtime": 7,
         "factory_plan_runtime": 0,
         "factory_prefab_available": 0,
         "runtime_mesh_chunker_fallback": 0
@@ -4680,14 +4759,15 @@
           "hp": 120,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/statue_303",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind statue_303 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s2",
@@ -4790,14 +4870,15 @@
           "hp": 120,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/statue_303",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind statue_303 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s8",
@@ -5268,8 +5349,8 @@
       "skipped_fixed_or_excluded": 0,
       "fidelity_counts": {
         "authored_damage_blocks": 10,
-        "factory_prefer_runtime": 8,
-        "factory_kit_layout_runtime": 13,
+        "factory_prefer_runtime": 16,
+        "factory_kit_layout_runtime": 5,
         "factory_plan_runtime": 0,
         "factory_prefab_available": 0,
         "runtime_mesh_chunker_fallback": 0
@@ -5282,14 +5363,15 @@
           "hp": 280,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/obelisk_404",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind obelisk_404 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s1",
@@ -5298,14 +5380,15 @@
           "hp": 280,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/obelisk_404",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind obelisk_404 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s2",
@@ -5314,14 +5397,15 @@
           "hp": 280,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/obelisk_404",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind obelisk_404 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s3",
@@ -5330,14 +5414,15 @@
           "hp": 280,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/obelisk_404",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind obelisk_404 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s4",
@@ -5346,14 +5431,15 @@
           "hp": 280,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/obelisk_404",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind obelisk_404 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s5",
@@ -5362,14 +5448,15 @@
           "hp": 280,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/obelisk_404",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind obelisk_404 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s6",
@@ -5378,14 +5465,15 @@
           "hp": 280,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/obelisk_404",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind obelisk_404 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s7",
@@ -5394,14 +5482,15 @@
           "hp": 280,
           "expected_bind": true,
           "bind_path": "StructureDestructibleBootstrap.TryBind / RuntimeMeshChunker|Block_*",
-          "fidelity": "factory_kit_layout_runtime",
-          "hole_quality": "true_ashlar_scaled_kit_fbx",
-          "art_key_hint": "hero_mesh+Resources_damage_kit",
+          "fidelity": "factory_prefer_runtime",
+          "hole_quality": "true_ashlar_factory",
+          "art_key_hint": "hero_mesh+Factory/obelisk_404",
           "factory_prefabs_available": [],
           "runtime_plan": true,
           "kit_layout": true,
           "damage_kit_fbx": true,
-          "notes": "Citadel/biome hero preserved; RuntimeMeshChunker: PreferFactory miss \u2192 DamageKits \u2192 KitLayouts."
+          "prefer_factory": true,
+          "notes": "PreferFactory: RuntimeMeshChunker / server layoutFromFactory bind obelisk_404 structural ashlar first (DamageKits only on miss)."
         },
         {
           "id": "s8",

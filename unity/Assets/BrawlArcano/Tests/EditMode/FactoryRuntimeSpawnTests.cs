@@ -207,6 +207,10 @@ public sealed class FactoryRuntimeSpawnTests {
         Assert.That(RuntimeMeshChunker.FactoryStemFor("tower"),Is.EqualTo("wizard_tower_99"));
         Assert.That(RuntimeMeshChunker.FactoryStemFor("bridge"),Is.EqualTo("bridge_21"));
         Assert.That(RuntimeMeshChunker.FactoryStemFor("door"),Is.EqualTo("door_05"));
+        Assert.That(RuntimeMeshChunker.FactoryStemFor("tree"),Is.EqualTo("tree_201"));
+        Assert.That(RuntimeMeshChunker.FactoryStemFor("bigtree"),Is.EqualTo("bigtree_202"));
+        Assert.That(RuntimeMeshChunker.FactoryStemFor("statue"),Is.EqualTo("statue_303"));
+        Assert.That(RuntimeMeshChunker.FactoryStemFor("obelisk"),Is.EqualTo("obelisk_404"));
         Assert.That(RuntimeMeshChunker.FactoryStemFor("nope"),Is.Null);
     }
 

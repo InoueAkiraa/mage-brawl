@@ -32,7 +32,19 @@ def test_generic_wall_uses_damage_kit():
 def test_forest_trees_preserve_hero():
     assert uses_biome_or_citadel_hero("forest", "tree")
     t = classify("tree", "forest")
-    assert t["fidelity"] == "factory_kit_layout_runtime", t
+    # PreferFactory hero stem tree_201 — ashlar Factory first; art key still hero_mesh.
+    assert t["fidelity"] == "factory_prefer_runtime", t
+    assert t.get("prefer_factory") is True
+    assert "tree_201" in t["art_key_hint"]
+    big = classify("bigtree", "forest")
+    assert big["fidelity"] == "factory_prefer_runtime", big
+    assert "bigtree_202" in big["art_key_hint"]
+    statue = classify("statue", "island")
+    assert statue["fidelity"] == "factory_prefer_runtime", statue
+    assert "statue_303" in statue["art_key_hint"]
+    ob = classify("obelisk", "traps")
+    assert ob["fidelity"] == "factory_prefer_runtime", ob
+    assert "obelisk_404" in ob["art_key_hint"]
 
 
 def test_modular_prefer_factory_cover():

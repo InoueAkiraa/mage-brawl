@@ -1,15 +1,18 @@
 {
-  "schema": 2,
+  "schema": 3,
   "method": "Unity Test Framework EditMode+PlayMode + Lab suite T after Personal license",
   "license": "missing",
   "overall_ok": false,
   "blocker": "Unity Editor license entitlement unavailable",
-  "personal_path": "Unity Hub → Personal → copy Unity_lic.ulf → install-lic",
-  "install": "python3 tools/unity_pipeline/unity_personal_license.py install-lic --ulf /caminho/Unity_lic.ulf",
-  "secret": "UNITY_LICENSE (full .ulf contents) via Cursor secure form / environment secrets",
+  "personal_path": "Hub Personal → UnityEntitlementLicense.xml (not .ulf). Microsoft Store Hub: %LOCALAPPDATA%\\Packages\\UnityTechnologies.UnityHub_*\\LocalCache\\Local\\Unity\\licenses\\UnityEntitlementLicense.xml",
+  "install": "python3 tools/unity_pipeline/unity_personal_license.py activate   # preferred: UNITY_EMAIL+UNITY_PASSWORD",
+  "install_file": "python3 tools/unity_pipeline/unity_personal_license.py install-lic --file /caminho/UnityEntitlementLicense.xml",
+  "secret": "UNITY_EMAIL + UNITY_PASSWORD (preferred); or UNITY_LICENSE = entitlement XML (legacy .ulf only if manually generated)",
+  "windows_store_hub": "%LOCALAPPDATA%\\Packages\\UnityTechnologies.UnityHub_*\\LocalCache\\Local\\Unity\\licenses\\UnityEntitlementLicense.xml",
   "after_license": [
     "python3 tools/unity_pipeline/unity_personal_license.py status",
-    "python3 tools/unity_pipeline/destruction_physx_gate.py"
+    "python3 tools/unity_pipeline/destruction_physx_gate.py",
+    "OR local: tools/unity_pipeline/run_physx_gate_local.ps1 (Editor already licensed by Hub)"
   ],
   "artifacts": {
     "lab_suite_t": "docs/unity/destruction_lab_suite_t.json",
@@ -18,5 +21,5 @@
     "editmode": "art-review/unity-migration/editmode.xml",
     "playmode": "art-review/unity-migration/playmode.xml"
   },
-  "note": "Unity 6 Personal is Hub-only; ALF→ULF is not for Personal. Headless Bullet ≠ PhysX."
+  "note": "Unity 6 Hub stores entitlement XML, not Unity_lic.ulf. Copying XML alone often fails headless without access token — prefer online activate or run_physx_gate_local.ps1. Headless Bullet ≠ PhysX."
 }

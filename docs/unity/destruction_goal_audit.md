@@ -1,6 +1,6 @@
 # Destruction Goal Audit (Headless Evidence)
 
-- Generated at (UTC): `2026-12-09T03:58:52.922210+00:00`
+- Generated at (UTC): `2026-12-09T04:03:17.346143+00:00`
 - Overall headless OK: **True**
 
 ## Tests
@@ -104,11 +104,11 @@
 - `✅` `editor_hooks.laboratory_scene_writer`
 
 ## Import metas (factory Buildings)
-- FBX metas: **17/17** (`✅`)
+- FBX metas: **21/21** (`✅`)
 
 ## Fidelity (eligible arena structures)
 - `authored_damage_blocks`: **183**
-- `factory_kit_layout_runtime`: **113**
+- `factory_kit_layout_runtime`: **24**
 - `factory_plan_runtime`: **0**
 - `factory_prefab_available`: **0**
 - `runtime_mesh_chunker_fallback`: **0**
@@ -120,5 +120,5 @@
 - License: `missing`
 - Report: `docs/unity/destruction_test_m_physx.json`
 - Blocker: Unity Editor license entitlement unavailable
-- Note: Headless graph/sim/Blender demos are not PhysX collapse proof. Personal: Hub → copy Unity_lic.ulf → unity_personal_license.py install-lic. Gate needs EditMode+PlayMode + suite T failed:0 + metrics destruction.test_m.physx.v1.
+- Note: Headless graph/sim/Blender demos are not PhysX collapse proof. Personal: Hub → UnityEntitlementLicense.xml (MS Store Hub under %LOCALAPPDATA%\Packages\UnityTechnologies.UnityHub_*\LocalCache\Local\Unity\licenses\) + UNITY_EMAIL+UNITY_PASSWORD activate, or run_physx_gate_local.ps1. .ulf is legacy. Gate needs EditMode+PlayMode + suite T failed:0 + metrics destruction.test_m.physx.v1.
 

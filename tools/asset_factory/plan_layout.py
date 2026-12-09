@@ -19,7 +19,7 @@ FACTORY_DIR = ROOT / "unity/Assets/BrawlArcano/Resources/Destruction/Factory"
 
 # Mirrors server PREFER_FACTORY_STEM / RuntimeMeshChunker.PreferFactoryOverDamageKit.
 # arcade stays off PreferFactory (authored damage_arcade needs layout↔FBX parity).
-PREFER_FACTORY_STEM: dict[str, str] = {
+PREFER_FACTORY_STEM: dict[str, str] = {  # noqa: keep in sync with server + RuntimeMeshChunker
     "tower": "wizard_tower_99",
     "house": "house_55",
     "ruin": "ruins_88",
@@ -34,6 +34,10 @@ PREFER_FACTORY_STEM: dict[str, str] = {
     "window": "window_08",
     "door": "door_05",
     "foundation": "foundation_02",
+    "tree": "tree_201",
+    "bigtree": "bigtree_202",
+    "statue": "statue_303",
+    "obelisk": "obelisk_404",
 }
 
 

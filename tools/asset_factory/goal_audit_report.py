@@ -259,9 +259,11 @@ def gather() -> dict:
         "headless_ready": bool(readiness_payload.get("headless_ready")),
         "license": physx_payload.get("license", "unknown"),
         "blocker": physx_payload.get("blocker")
-        or "Unity Personal requires Hub-activated Unity_lic.ulf on this VM",
+        or "Unity Editor license entitlement unavailable",
         "note": "Headless graph/sim/Blender demos are not PhysX collapse proof. "
-        "Personal: Hub → copy Unity_lic.ulf → unity_personal_license.py install-lic. "
+        "Personal: Hub → UnityEntitlementLicense.xml (MS Store Hub under "
+        "%LOCALAPPDATA%\\Packages\\UnityTechnologies.UnityHub_*\\LocalCache\\Local\\Unity\\licenses\\) "
+        "+ UNITY_EMAIL+UNITY_PASSWORD activate, or run_physx_gate_local.ps1. .ulf is legacy. "
         "Gate needs EditMode+PlayMode + suite T failed:0 + metrics destruction.test_m.physx.v1.",
     }
 

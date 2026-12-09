@@ -76,6 +76,10 @@ const PREFER_FACTORY_STEM: Record<string, string> = {
   window: "window_08",
   door: "door_05",
   foundation: "foundation_02",
+  tree: "tree_201",
+  bigtree: "bigtree_202",
+  statue: "statue_303",
+  obelisk: "obelisk_404",
 };
 
 /**
