@@ -9,7 +9,20 @@ import {
   type ArenaDef, type SpellDef, type StructureDef, type TrapDef,
 } from "./data.js";
 import { floorAt, floorOffset, nearestFloor, type FloorHit } from "./floors.js";
-import { contains, pushOut, surfaceDistance, sweepStructure } from "./structures.js";
+import { pushOut, surfaceDistance } from "./structures.js";
+import {
+  predictBrokenChunks,
+  containsSolid,
+  pushOutSolid,
+  sweepStructureSolid,
+  layoutChunksWithSize,
+  isSoftenElement,
+  softenAmountForElement,
+  applySoftenBondCuts,
+  softenBlastRadius,
+  planMasonryCascadeSplash,
+  MASONRY_CASCADE_SPLASH_MIN_CHUNKS,
+} from "./destructionChunks.js";
 
 const TICK_MS = 1000 / 30;
 const GRAVITY = 25;
@@ -90,7 +103,18 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
   private arena: ArenaDef = ARENAS.get(DEFAULT_ARENA)!;
   private structDefs = new Map<string, StructureDef>();
   private brokenAt = new Map<string, number>();
+  /** Authoritative playable holes: structure id → broken Block_Damage_* names. */
+  private brokenChunks = new Map<string, Set<string>>();
+  /** Residual strength scales from elemental softeners (structure id → chunk → 0..1). */
+  private chunkSoften = new Map<string, Map<string, number>>();
+  /** Softener mortar health (structure id → bondEdgeKey → remaining). */
+  private chunkSoftenBondHealth = new Map<string, Map<string, number>>();
+  /** Softener-severed contact bonds (structure id → bondEdgeKey set). */
+  private chunkSoftenSevered = new Map<string, Set<string>>();
   private traps: TrapRun[] = [];
+  /** Opaque late-join ferry: recent structure destruction impacts (no StructureState schema change). */
+  private destructionEvents: Array<Record<string, unknown>> = [];
+  private static readonly DESTRUCTION_EVENT_CAP = 240;
 
   messages = {
     move: (client: Client, m: { x: number; y: number; z: number; ry: number }) => {
@@ -163,6 +187,10 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     const name = String(options?.name ?? "").trim().slice(0, 14) || `Mago ${this.clients.length}`;
     this.addPlayer(client.sessionId, name, false, resolveLoadout(options?.loadout), String(options?.ultimate ?? DEFAULT_ULTIMATE));
     if (!this.state.host) this.state.host = client.sessionId;
+    // Late join: replay localized destruction impacts so holes match peers (clients ignore if no DestructibleBuilding).
+    if (this.destructionEvents.length > 0) {
+      client.send("destruction_sync", { events: this.destructionEvents });
+    }
   }
 
   onLeave(client: Client) {
@@ -186,6 +214,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     this.state.structures.clear();
     this.structDefs.clear();
     this.brokenAt.clear();
+    this.destructionEvents = [];
     for (const d of this.arena.structures) {
       const st = new StructureState();
       st.hp = d.hp;
@@ -581,7 +610,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       let stop=1.001, obstacle:StructureDef|undefined;
       for(const sd of this.liveCover()){
         if(sd.id===meta.ignore)continue;
-        const t=sweepStructure(sd,ox,oy,oz,proj.x,proj.y,proj.z,def.radius*0.5);
+        const t=this.sweepCoverSolid(sd,ox,oy,oz,proj.x,proj.y,proj.z,def.radius*0.5);
         if(t!==null && t<stop){stop=t;obstacle=sd;}
       }
       const victims:{id:string,p:PlayerT,t:number}[]=[];
@@ -608,7 +637,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       if(obstacle){
         const hx=ox+(proj.x-ox)*stop,hy=oy+(proj.y-oy)*stop,hz=oz+(proj.z-oz)*stop;
         const len=Math.hypot(proj.vx,proj.vz)||1;
-        if(this.state.walls.has(obstacle.id))this.damageWall(obstacle.id,def.structure??0,def.id);
+        if(this.state.walls.has(obstacle.id))this.damageWall(obstacle.id,def.structure??0,def.id,hx,hy,hz,proj.vx/len,proj.vz/len);
         else this.damageStructure(obstacle.id,def.structure??0,def.id,proj.owner,hx,hy,hz,proj.vx/len,proj.vz/len);
         this.explode(pid,proj,def,hx,hy,hz,"",obstacle.id);
         toRemove.push(pid);return;
@@ -743,11 +772,11 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     for(const s of this.liveCover()){
       if(s.id===ignore) {
         // An explosion on the front face of a wall must not hit through it.
-        const mid=(t:number)=>contains(s,ax+(bx-ax)*t,ay+(by-ay)*t,az+(bz-az)*t,0);
+        const mid=(t:number)=>this.containsCoverSolid(s,ax+(bx-ax)*t,ay+(by-ay)*t,az+(bz-az)*t,0);
         if(mid(0.15)&&mid(0.35))return true;
         continue;
       }
-      const t=sweepStructure(s,ax,ay,az,bx,by,bz,0);
+      const t=this.sweepCoverSolid(s,ax,ay,az,bx,by,bz,0);
       if(t!==null && t>0.001 && t<0.98)return true;
     }
     return false;
@@ -768,26 +797,95 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       if(surfaceDistance(other,x,z)<spec.width*0.5+0.35 && Math.abs((other.y??0)-floor.y)<spec.height)return false;
     }
     for(const [,o] of this.state.players)if(o.alive && Math.abs(o.y-floor.y)<2.9 && pushOut(box,o.x,o.z,0.7))return false;
-    for(const [wid,w] of this.state.walls)if(w.owner===id)this.state.walls.delete(wid);
+    for(const [wid,w] of this.state.walls)if(w.owner===id){
+      this.state.walls.delete(wid);
+      this.brokenChunks.delete(wid);
+      this.clearSoften(wid);
+    }
+    const wid=`w${this.nextId++}`;
     const w=new IceWall();w.owner=id;w.x=x;w.y=floor.y;w.z=z;w.ry=ry;w.w=spec.width;w.d=spec.depth;w.h=spec.height;w.hp=spec.hp;w.maxHp=spec.hp;w.ttl=spec.time;
-    this.state.walls.set(`w${this.nextId++}`,w);
+    this.state.walls.set(wid,w);
     this.broadcast("impact",{kind:def.id,x,y:floor.y+0.1,z,r:spec.width*0.5});
+    this.broadcast("wall_placed",{id:wid,x,y:floor.y,z,ry,w:spec.width,d:spec.depth,h:spec.height,hp:spec.hp,owner:id});
     return true;
   }
-  private damageWall(id:string,amount:number,kind:string){
+  private damageWall(
+    id:string,amount:number,kind:string,
+    ox?:number,oy?:number,oz?:number,dx=0,dz=0,
+  ){
     const w=this.state.walls.get(id);if(!w || amount<=0)return;
     const e=SPELLS.get(kind)?.element;
-    w.hp-=amount*(e==="fire"?1.8:e==="rock"?1.35:e==="ice"?0.35:1);
-    if(w.hp<=0){this.state.walls.delete(id);this.broadcast("wall_break",{x:w.x,y:w.y,z:w.z,ry:w.ry});}
+    const applied=amount*(e==="fire"?1.8:e==="rock"?1.35:e==="ice"?0.35:1);
+    w.hp-=applied;
+    // Same localized hole contract as permanent structures (ice ashlar / kit icepillar).
+    const sd:StructureDef={
+      id,kind:"icewall",shape:"box",
+      x:w.x,y:w.y,z:w.z,ry:w.ry,w:w.w,d:w.d,h:w.h,hp:w.hp,
+    };
+    const hx=ox??w.x;
+    const hy=oy??(w.y+w.h*.45);
+    const hz=oz??w.z;
+    const intensity=Math.round(applied*10)/10;
+    const radius=Math.max(0.35,Math.min(1.8,applied*0.035+0.35));
+    const spell=SPELLS.get(kind);
+    const spellId=spell?.id??kind;
+    const element=spell?.element??(e??kind);
+    const prior=this.brokenChunks.get(id)??null;
+    // Prep softener before predict — mirrors client ApplyElementPrep → ApplyImpact.
+    this.applySoftenResidual(sd,hx,hy,hz,radius,element);
+    const hit=predictBrokenChunks(
+      sd,hx,hy,hz,radius,intensity,prior,element,
+      this.chunkSoften.get(id)??null,this.chunkSoftenSevered.get(id)??null,
+      {spellId,dirX:dx,dirY:0,dirZ:dz},
+    );
+    this.rememberBrokenChunks(id,hit.ids);
+    // Include wall pose so clients that missed wall_placed can spawn at the real envelope (not blast ox).
+    const pose={x:w.x,y:w.y,z:w.z,ry:w.ry,w:w.w,d:w.d,h:w.h,hp:w.hp};
+    const softPayload=this.softenerNetPayload(id);
+    const destruction={
+      ox:hx,oy:hy,oz:hz,dx,dz,
+      intensity,
+      radius,
+      impulse:Math.max(1.5,Math.min(14,applied*0.22)),
+      element,
+      spellId,
+      brokenChunkIds:hit.ids,
+      brokenCenters:hit.centers,
+      ...softPayload,
+      ...pose,
+    };
+    this.recordDestructionEvent({id,kind:e??kind,...destruction});
+    if(w.hp<=0){
+      this.state.walls.delete(id);
+      this.brokenChunks.delete(id);
+      this.clearSoften(id);
+      this.broadcast("wall_break",{id,...pose,...destruction});
+      // Clients that already bound DestructibleBuilding on the temporary wall apply ashlar holes then despawn.
+      this.broadcast("struct_break",{id,kind:e??kind,...pose,...destruction});
+      return;
+    }
+    this.broadcast("struct_hit",{id,amount:Math.round(applied),kind:e??kind,...destruction});
   }
   private damageWallsInRadius(x:number,y:number,z:number,r:number,damage:number,kind:string,ignore=""){
     for(const sd of this.liveCover()){
       if(sd.id===ignore || sd.kind!=="icewall" || Math.abs(y-(sd.y??0))>sd.h+r)continue;
-      const d=surfaceDistance(sd,x,z);if(d<r)this.damageWall(sd.id,damage*(1-d/r*0.5),kind);
+      const d=surfaceDistance(sd,x,z);if(d<r)this.damageWall(sd.id,damage*(1-d/r*0.5),kind,x,y,z);
     }
   }
   private updateWalls(dt:number){
-    for(const [id,w] of this.state.walls){w.ttl-=dt;if(w.ttl<=0)this.state.walls.delete(id);}
+    for(const [id,w] of this.state.walls){
+      w.ttl-=dt;
+      if(w.ttl<=0){
+        // Mirror shatter despawn so online clients drop ghost ice cover (SpellCombat only tracks local walls).
+        this.broadcast("wall_break",{
+          id,x:w.x,y:w.y,z:w.z,ry:w.ry,w:w.w,d:w.d,h:w.h,hp:0,
+          reason:"ttl",
+        });
+        this.state.walls.delete(id);
+        this.brokenChunks.delete(id);
+        this.clearSoften(id);
+      }
+    }
   }
 
   // ---------------------------------------------------------------- cataclysms
@@ -870,9 +968,9 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       if(st.phase!=="playing")break;
       for(const sd of this.arena.structures){
         if(!this.structureAlive(sd.id) || surfaceDistance(sd,mark.x,mark.z)>mark.radius)continue;
-        this.damageStructure(sd.id,def.id==="meteorfall"?58:def.id==="astral_shift"?28:14,def.element,st.cataclysmOwner,mark.x,mark.y,mark.z,0,0);
+        this.damageStructure(sd.id,def.id==="meteorfall"?58:def.id==="astral_shift"?28:14,def.id,st.cataclysmOwner,mark.x,mark.y,mark.z,0,0);
       }
-      this.damageWallsInRadius(mark.x,mark.y,mark.z,mark.radius,def.id==="meteorfall"?58:20,def.element);
+      this.damageWallsInRadius(mark.x,mark.y,mark.z,mark.radius,def.id==="meteorfall"?58:20,def.id);
       st.marks.delete(id);
       if(st.phase!=="playing")break;
     }
@@ -888,18 +986,211 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
   private damageStructure(
     id: string, amount: number, cause: string, by: string,
     ox: number, oy: number, oz: number, dx: number, dz: number,
+    /** 0 = primary hit; ≥1 skips masonry cascade splash (no chain recursion). */
+    splashDepth = 0,
   ) {
     const st = this.state.structures.get(id);
     const sd = this.structDefs.get(id);
     if (!st || !sd || sd.fixed || st.hp <= 0 || amount <= 0) return;
     st.hp = Math.max(0, st.hp - amount);
+    // Extra destruction fields are additive: old clients ignore them; DestructibleBuilding clients
+    // use point/normal/intensity to open localized holes without changing StructureState schema.
+    const intensity = Math.round(amount * 10) / 10;
+    const radius = Math.max(0.35, Math.min(1.8, amount * 0.035 + 0.35));
+    // `cause` is usually the spell id; clients need real element for softener/router paths.
+    const spell = SPELLS.get(cause);
+    const spellId = spell?.id ?? cause;
+    // debris_cascade is rock energy from falling ashlar (suite F); not a soften element.
+    const element = spell?.element ?? (cause === "debris_cascade" ? "rock" : cause);
+    // ids match plan/grid Block_Damage_###; centers let authored damage_* ashlar (Block_DamageLower_*) map by nearest point.
+    // Pass element so fire-on-wood / thunder-on-glass match client ElementScale.
+    const prior = this.brokenChunks.get(id) ?? null;
+    // Prep softener before predict — mirrors client ApplyElementPrep → ApplyImpact.
+    this.applySoftenResidual(sd, ox, oy, oz, radius, element);
+    const hit = predictBrokenChunks(
+      sd, ox, oy, oz, radius, intensity, prior, element,
+      this.chunkSoften.get(id) ?? null, this.chunkSoftenSevered.get(id) ?? null,
+      { spellId, dirX: dx, dirY: 0, dirZ: dz },
+    );
+    const brokenChunkIds = hit.ids;
+    const brokenCenters = hit.centers;
+    this.rememberBrokenChunks(id, brokenChunkIds);
+    const softPayload = this.softenerNetPayload(id);
+    const destruction = {
+      ox, oy, oz, dx, dz,
+      intensity,
+      radius,
+      impulse: Math.max(1.5, Math.min(14, amount * 0.22)),
+      element,
+      spellId,
+      brokenChunkIds,
+      brokenCenters,
+      ...softPayload,
+    };
+    this.recordDestructionEvent({ id, kind: cause, ...destruction });
+    // Suite F (authoritative): large ashlar cascade sprays neighbors — DebrisImpactRelay is PhysX-local only.
+    if (splashDepth < 1 && brokenChunkIds.length >= MASONRY_CASCADE_SPLASH_MIN_CHUNKS) {
+      this.applyMasonryCascadeSplash(sd, by, ox, oy, oz, brokenChunkIds.length, amount);
+    }
     if (st.hp > 0) {
-      this.broadcast("struct_hit", { id, amount: Math.round(amount), kind: cause });
+      this.broadcast("struct_hit", { id, amount: Math.round(amount), kind: cause, ...destruction });
       return;
     }
     this.brokenAt.set(id, this.time);
-    this.broadcast("struct_break", { id, kind: cause, x: ox, y: oy, z: oz, dx, dz });
+    this.broadcast("struct_break", { id, kind: cause, x: ox, y: oy, z: oz, dx, dz, ...destruction });
     if (sd.kind === "crystal") this.crystalBurst(sd, by);
+  }
+
+  /**
+   * Deterministic secondary destruction from a large chunk cascade (acceptance F).
+   * splashDepth=1 on targets prevents recursive tower→house→tower storms.
+   */
+  private applyMasonryCascadeSplash(
+    sd: StructureDef,
+    by: string,
+    ox: number,
+    oy: number,
+    oz: number,
+    chunkCount: number,
+    parentAmount: number,
+  ) {
+    const neighbors: StructureDef[] = [];
+    for (const other of this.liveCover()) {
+      if (other.id === sd.id) continue;
+      if (other.kind === "icewall" || this.structureAlive(other.id)) neighbors.push(other);
+    }
+    const plan = planMasonryCascadeSplash(sd, neighbors, {
+      chunkCount,
+      ox,
+      oy,
+      oz,
+      parentAmount,
+      surfaceDistance,
+    });
+    for (const hit of plan) {
+      if (this.state.walls.has(hit.id)) {
+        this.damageWall(hit.id, hit.damage, "debris_cascade", hit.ox, hit.oy, hit.oz, hit.dx, hit.dz);
+      } else {
+        this.damageStructure(hit.id, hit.damage, "debris_cascade", by, hit.ox, hit.oy, hit.oz, hit.dx, hit.dz, 1);
+      }
+    }
+  }
+
+  private rememberBrokenChunks(id: string, ids: string[]) {
+    if (!ids?.length) return;
+    let set = this.brokenChunks.get(id);
+    if (!set) {
+      set = new Set();
+      this.brokenChunks.set(id, set);
+    }
+    for (const name of ids) set.add(name);
+    // Softener residual only applies to survivors.
+    const soft = this.chunkSoften.get(id);
+    if (soft) for (const name of ids) soft.delete(name);
+  }
+
+  private clearSoften(id: string) {
+    this.chunkSoften.delete(id);
+    this.chunkSoftenBondHealth.delete(id);
+    this.chunkSoftenSevered.delete(id);
+  }
+
+  /**
+   * Compact softener residual for clients / late-join (additive fields; old clients ignore).
+   * Scales are absolute chunkSoften multipliers; severedBonds use bondEdgeKey "a|b".
+   */
+  private softenerNetPayload(id: string): {
+    softenScales?: Array<{ name: string; scale: number }>;
+    severedBonds?: string[];
+  } {
+    const out: {
+      softenScales?: Array<{ name: string; scale: number }>;
+      severedBonds?: string[];
+    } = {};
+    const soft = this.chunkSoften.get(id);
+    if (soft && soft.size > 0) {
+      const scales: Array<{ name: string; scale: number }> = [];
+      for (const [name, scale] of soft) {
+        if (scale < 0.999) scales.push({ name, scale: Math.round(scale * 1000) / 1000 });
+        if (scales.length >= 64) break;
+      }
+      if (scales.length) out.softenScales = scales;
+    }
+    const severed = this.chunkSoftenSevered.get(id);
+    if (severed && severed.size > 0) {
+      out.severedBonds = [...severed].slice(0, 96);
+    }
+    return out;
+  }
+
+  /** Leave residual mortar weaken for the next hit (parity with client MaterialWeakenZone). */
+  private applySoftenResidual(
+    sd: StructureDef,
+    ox: number,
+    oy: number,
+    oz: number,
+    radius: number,
+    element: string | undefined | null,
+  ) {
+    if (!isSoftenElement(element)) return;
+    const amount = softenAmountForElement(element);
+    if (amount <= 0) return;
+    const cells = layoutChunksWithSize(sd);
+    const broken = this.brokenChunks.get(sd.id);
+    let map = this.chunkSoften.get(sd.id);
+    if (!map) {
+      map = new Map();
+      this.chunkSoften.set(sd.id, map);
+    }
+    const r2 = softenBlastRadius(radius) ** 2;
+    for (const c of cells) {
+      if (broken?.has(c.name)) continue;
+      const d2 = (c.x - ox) ** 2 + (c.y - oy) ** 2 + (c.z - oz) ** 2;
+      if (d2 > r2) continue;
+      const prev = map.get(c.name) ?? 1;
+      map.set(c.name, Math.max(0.08, prev * (1 - amount)));
+    }
+    // Softener mortar cuts (MaterialWeakenZone DamageBond) — cascade uses severed edges.
+    let health = this.chunkSoftenBondHealth.get(sd.id);
+    if (!health) {
+      health = new Map();
+      this.chunkSoftenBondHealth.set(sd.id, health);
+    }
+    let severed = this.chunkSoftenSevered.get(sd.id);
+    if (!severed) {
+      severed = new Set();
+      this.chunkSoftenSevered.set(sd.id, severed);
+    }
+    applySoftenBondCuts(sd, ox, oy, oz, radius, element, health, severed);
+  }
+
+  private brokenFor(sd: StructureDef): ReadonlySet<string> | null {
+    // Temporary ice walls use the same ashlar hole set as permanent cover.
+    return this.brokenChunks.get(sd.id) ?? null;
+  }
+
+  private sweepCoverSolid(
+    sd: StructureDef,
+    ax: number, ay: number, az: number,
+    bx: number, by: number, bz: number,
+    pad: number,
+  ) {
+    return sweepStructureSolid(sd, ax, ay, az, bx, by, bz, pad, this.brokenFor(sd));
+  }
+
+  private pushCoverSolid(sd: StructureDef, x: number, z: number, pad: number) {
+    return pushOutSolid(sd, x, z, pad, this.brokenFor(sd));
+  }
+
+  private containsCoverSolid(sd: StructureDef, x: number, y: number, z: number, pad: number) {
+    return containsSolid(sd, x, y, z, pad, this.brokenFor(sd));
+  }
+
+  private recordDestructionEvent(evt: Record<string, unknown>) {
+    this.destructionEvents.push(evt);
+    if (this.destructionEvents.length > BrawlRoom.DESTRUCTION_EVENT_CAP) {
+      this.destructionEvents.splice(0, this.destructionEvents.length - BrawlRoom.DESTRUCTION_EVENT_CAP);
+    }
   }
 
   /**
@@ -942,6 +1233,8 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
       if (!all && sd && [...this.state.players.values()].some((p) => p.alive && pushOut(sd, p.x, p.z, 0.8))) return;
       st.hp = st.maxHp;
       this.brokenAt.delete(id);
+      this.brokenChunks.delete(id);
+      this.clearSoften(id);
     });
   }
 
@@ -1186,7 +1479,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     }
     for (const sd of this.arena.structures) {
       if (!this.structureAlive(sd.id)) continue;
-      const out = pushOut(sd, p.x, p.z, 1.5);
+      const out = this.pushCoverSolid(sd, p.x, p.z, 1.5);
       if (!out) continue;
       const dx = out.x - p.x, dz = out.z - p.z, d = Math.hypot(dx, dz);
       if (d > 0.01) { wx += (dx / d) * 1.5; wz += (dz / d) * 1.5; }
@@ -1220,7 +1513,7 @@ export class BrawlRoom extends Room<{ state: BrawlStateT }> {
     }
     for (const sd of this.liveCover()) {
       if (p.y >= (sd.y??0)+sd.h || p.y+1.8<(sd.y??0)) continue;
-      const out = pushOut(sd, p.x, p.z, 0.5);
+      const out = this.pushCoverSolid(sd, p.x, p.z, 0.5);
       if (out) { p.x = out.x; p.z = out.z; }
     }
 

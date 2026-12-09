@@ -1,0 +1,182 @@
+{
+  "schema": "destruction.runtime_plan.v1",
+  "kind": "bigtree",
+  "generator": "pillar",
+  "seed": 202,
+  "chunks": [
+    {
+      "id": "pillar_000000ca_0000",
+      "name": "Block_Damage_000",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.4,
+      "center": [
+        0.0,
+        0.0,
+        0.3611
+      ],
+      "size": [
+        1.285,
+        1.285,
+        0.7022
+      ]
+    },
+    {
+      "id": "pillar_000000ca_0001",
+      "name": "Block_Damage_001",
+      "role": "pillar",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        0.0,
+        0.0,
+        1.0833
+      ],
+      "size": [
+        1.1096,
+        1.1096,
+        0.7022
+      ]
+    },
+    {
+      "id": "pillar_000000ca_0002",
+      "name": "Block_Damage_002",
+      "role": "pillar",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        0.0,
+        0.0,
+        1.8056
+      ],
+      "size": [
+        1.094,
+        1.094,
+        0.7022
+      ]
+    },
+    {
+      "id": "pillar_000000ca_0003",
+      "name": "Block_Damage_003",
+      "role": "pillar",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        0.0,
+        0.0,
+        2.5278
+      ],
+      "size": [
+        1.0801,
+        1.0801,
+        0.7022
+      ]
+    },
+    {
+      "id": "pillar_000000ca_0004",
+      "name": "Block_Damage_004",
+      "role": "pillar",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        0.0,
+        0.0,
+        3.25
+      ],
+      "size": [
+        1.1117,
+        1.1117,
+        0.7022
+      ]
+    },
+    {
+      "id": "pillar_000000ca_0005",
+      "name": "Block_Damage_005",
+      "role": "pillar",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        0.0,
+        0.0,
+        3.9722
+      ],
+      "size": [
+        1.131,
+        1.131,
+        0.7022
+      ]
+    },
+    {
+      "id": "pillar_000000ca_0006",
+      "name": "Block_Damage_006",
+      "role": "pillar",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        0.0,
+        0.0,
+        4.6944
+      ],
+      "size": [
+        1.0952,
+        1.0952,
+        0.7022
+      ]
+    },
+    {
+      "id": "pillar_000000ca_0007",
+      "name": "Block_Damage_007",
+      "role": "pillar",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        0.0,
+        0.0,
+        5.4167
+      ],
+      "size": [
+        1.1232,
+        1.1232,
+        0.7022
+      ]
+    },
+    {
+      "id": "pillar_000000ca_0008",
+      "name": "Block_Damage_008",
+      "role": "capital",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.85,
+      "center": [
+        0.0,
+        0.0,
+        6.1389
+      ],
+      "size": [
+        1.1549,
+        1.1549,
+        0.7022
+      ]
+    }
+  ],
+  "anchors": [
+    "pillar_000000ca_0000"
+  ]
+}

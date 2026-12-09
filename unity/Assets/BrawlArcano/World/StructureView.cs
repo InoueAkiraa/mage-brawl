@@ -28,10 +28,26 @@ namespace BrawlArcano.World {
         void Set(Transform t,bool active){if(t)t.gameObject.SetActive(active);}
         public void RefreshPresentation()=>PresentStage();
         void PresentStage(){
-            if(!HasStages){visual.gameObject.SetActive(IsAlive);collision.enabled=IsAlive;return;}
+            // When Destruction Engine owns Block_* colliders, keep the monolithic envelope off so localized holes stay playable.
+            var destructible=GetComponent<BrawlArcano.Destruction.DestructibleBuilding>();
+            bool chunkCollision=destructible&&destructible.UsesChunkGameplayCollision;
+            if(chunkCollision){
+                // Do NOT hide DamageTop/Middle/Lower bands by HP stage — that vaporized whole ashlar courses
+                // and fought true localized holes. Engine detaches individual Block_*; keep stage empties on.
+                if(visual)visual.gameObject.SetActive(true);
+                Set(top,true);Set(middle,true);Set(lower,true);Set(ruin,true);
+                Set(instrument,IsAlive&&DamageStage==0);
+                if(collision)collision.enabled=false;
+                return;
+            }
+            if(!HasStages){
+                visual.gameObject.SetActive(IsAlive);
+                if(collision)collision.enabled=IsAlive;
+                return;
+            }
             visual.gameObject.SetActive(true);Set(top,DamageStage==0);Set(instrument,DamageStage==0);
             Set(middle,DamageStage<=1);Set(lower,DamageStage<=2);Set(ruin,true);
-            collision.enabled=IsAlive;
+            if(collision)collision.enabled=IsAlive;
             if(!IsAlive)return;
             // Keep the collision envelope aligned to the remaining geometry; never leave invisible roof cover.
             float h=spec.h;

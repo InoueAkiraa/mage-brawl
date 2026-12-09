@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "type": "bridge",
+  "seed": 21,
+  "method": "headless_rigid_collapse_proxy",
+  "note": "Not PhysX; licensed PlayMode remains required for destruction_physx_gate.py",
+  "results": {
+    "F": {
+      "scenario": "F",
+      "unsupported_clusters": 1,
+      "clusters": [
+        {
+          "chunks": 50,
+          "mass": 5.311,
+          "lever_m": 0.257,
+          "com_drop_m": 0.97,
+          "tip_deg": 80.0,
+          "final_com": [
+            1.389,
+            -0.97,
+            1.016
+          ]
+        }
+      ],
+      "mode": "cantilever_tip",
+      "ok": true
+    }
+  }
+}

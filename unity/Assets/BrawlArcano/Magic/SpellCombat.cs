@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using BrawlArcano.Art;
 using BrawlArcano.Core;
 using BrawlArcano.Data;
+using BrawlArcano.Destruction;
 using BrawlArcano.Player;
 using BrawlArcano.VFX;
 using BrawlArcano.World;
@@ -171,6 +172,8 @@ namespace BrawlArcano.Magic {
             var w=s.spec.wall;
             var spec=new StructureSpec{id="wall_"+a.State.Id+"_"+now.ToString("F3"),kind="icewall",shape="box",x=point.x,y=point.y,z=point.z,ry=Mathf.Atan2(dir.x,dir.z),w=w.width,d=w.depth,h=w.height,hp=w.hp};
             var view=ArenaFactory.CreateStructure(spec,art,arena.transform,true);view.Initialize();arena.Cover.Add(view);
+            // CreateStructure already TryBinds; re-assert so ice walls always get DestructibleBuilding.
+            BrawlArcano.Destruction.StructureDestructibleBootstrap.TryBind(view);
             walls.Add(new Wall{view=view,caster=a,expires=now+w.time});Impact(a,s,point,w.width*.5f,now);
         }
         Vector3? GroundContact(Vector3 p,float now){
@@ -207,11 +210,34 @@ namespace BrawlArcano.Magic {
             }
             if(st.temporary)amount*=s.spec.element=="fire"?1.8f:s.spec.element=="rock"?1.35f:s.spec.element=="ice"?.35f:1;
             int stage=st.DamageStage;
-            // Blast direction = spell travel (away from caster), falling back to surface normal.
-            Vector3 blast=origin.HasValue?(st.transform.position-origin.Value):(normal??Vector3.forward);
-            if(blast.sqrMagnitude<.01f)blast=normal??Vector3.forward;
             Vector3 hitPoint=origin??(st.transform.position+Vector3.up*st.spec.h*.45f);
             if(normal.HasValue&&origin.HasValue)hitPoint=origin.Value;
+            // Prefer surface normal (same as projectile hit.normal / net struct_hit) so FromSpell
+            // impact.normal opens holes along the face — not toward the structure AABB center.
+            Vector3 blast;
+            if(normal.HasValue&&normal.Value.sqrMagnitude>.0001f)blast=normal.Value;
+            else{
+                blast=origin.HasValue?(hitPoint-origin.Value):Vector3.forward;
+                if(blast.sqrMagnitude<.01f)blast=Vector3.forward;
+            }
+            // Destruction Engine path: localized chunk holes when a DestructibleBuilding is bound.
+            var destructible=st.GetComponent<DestructibleBuilding>()??st.GetComponentInChildren<DestructibleBuilding>(true);
+            bool localized=false;
+            if(destructible){
+                Vector3 from=origin??(owner?owner.Center:hitPoint-blast);
+                // Same radius as server damageStructure: clamp(amount*0.035+0.35, 0.35, 1.8).
+                float destroyRadius=Mathf.Clamp(amount*.035f+.35f,.35f,1.8f);
+                localized=DestructionSpellRouter.Apply(destructible,new DestructionSpellRouter.Request{
+                    hitPoint=hitPoint,
+                    blast=blast,
+                    origin=from,
+                    intensity=amount,
+                    radius=destroyRadius,
+                    element=s.spec.element,
+                    spellId=s.spec.id,
+                    source=owner?owner.gameObject:null
+                });
+            }
             bool collapsed=st.ApplyHp(st.Hp-amount,now,s.Color,blast,s.spec.element,hitPoint);
             if(!collapsed&&origin.HasValue)MarkStructureContact(st,s,origin.Value,normal,amount);
             var center=hitPoint;
@@ -220,13 +246,13 @@ namespace BrawlArcano.Magic {
             var material=st.temporary||st.spec.kind=="icepillar"?"ice":st.spec.kind=="tree"||st.spec.kind=="bigtree"?"wood":st.spec.kind=="basalt"?"basalt":"stone";
             bool bandLost=stage!=st.DamageStage;
             if(amount>0&&!st.spec.@fixed){
-                // Band loss already shattered the real FBX into shards. Extra hits only chip the remnant.
-                if(!bandLost){
+                // Localized engine owns physical shards; avoid duplicate cube ChipBurst over the hole.
+                if(!bandLost&&!localized){
                     int chips=s.spec.element=="fire"||s.spec.element=="thunder"?8:s.spec.element=="gravity"?10:6;
                     MasonryBreakaway.ChipBurst(center,blast,s.Color,s.spec.element,MasonryBreakaway.LiveMeshes(st),chips);
                 }
                 // Dust / surface fracture only — not a second cube rain over the masonry shards.
-                int dust=collapsed?12:bandLost?8:5;
+                int dust=collapsed?12:bandLost||localized?8:5;
                 fx.Fracture(center,s.Color,dust,material,s.spec.element,blast);
                 if(s.spec.element=="fire"||s.spec.element=="thunder")
                     fx.Impact(s,center,Mathf.Max(.8f,s.spec.radius),true,null,arena,now,blast);

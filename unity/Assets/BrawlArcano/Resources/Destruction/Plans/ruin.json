@@ -1,0 +1,952 @@
+{
+  "schema": "destruction.runtime_plan.v1",
+  "kind": "ruin",
+  "generator": "ruins",
+  "seed": 88,
+  "chunks": [
+    {
+      "id": "ruins_00000058_0000",
+      "name": "Block_Damage_000",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.1,
+      "center": [
+        -2.6053,
+        -2.25,
+        0.35
+      ],
+      "size": [
+        0.7695,
+        0.5,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0001",
+      "name": "Block_Damage_001",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.1,
+      "center": [
+        -1.9439,
+        -2.25,
+        0.35
+      ],
+      "size": [
+        0.5131,
+        0.5,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0002",
+      "name": "Block_Damage_002",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.1,
+      "center": [
+        -1.4404,
+        -2.25,
+        0.35
+      ],
+      "size": [
+        0.454,
+        0.5,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0003",
+      "name": "Block_Damage_003",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.1,
+      "center": [
+        -1.0005,
+        -2.25,
+        0.35
+      ],
+      "size": [
+        0.3858,
+        0.5,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0004",
+      "name": "Block_Damage_004",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.1,
+      "center": [
+        -0.4439,
+        -2.25,
+        0.35
+      ],
+      "size": [
+        0.6874,
+        0.5,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0005",
+      "name": "Block_Damage_005",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.1,
+      "center": [
+        0.1113,
+        -2.25,
+        0.35
+      ],
+      "size": [
+        0.3831,
+        0.5,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0006",
+      "name": "Block_Damage_006",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.1,
+      "center": [
+        0.5811,
+        -2.25,
+        0.35
+      ],
+      "size": [
+        0.5166,
+        0.5,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0007",
+      "name": "Block_Damage_007",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.1,
+      "center": [
+        1.1422,
+        -2.25,
+        0.35
+      ],
+      "size": [
+        0.5656,
+        0.5,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0008",
+      "name": "Block_Damage_008",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.1,
+      "center": [
+        1.6798,
+        -2.25,
+        0.35
+      ],
+      "size": [
+        0.4696,
+        0.5,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0009",
+      "name": "Block_Damage_009",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.1,
+      "center": [
+        2.3151,
+        -2.25,
+        0.35
+      ],
+      "size": [
+        0.7608,
+        0.5,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0010",
+      "name": "Block_Damage_010",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.1,
+      "center": [
+        2.8527,
+        -2.25,
+        0.35
+      ],
+      "size": [
+        0.2745,
+        0.5,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0033",
+      "name": "Block_Damage_033",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.1,
+      "center": [
+        -1.3498,
+        2.25,
+        0.35
+      ],
+      "size": [
+        0.5805,
+        0.5,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0034",
+      "name": "Block_Damage_034",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.1,
+      "center": [
+        -0.7513,
+        2.25,
+        0.35
+      ],
+      "size": [
+        0.5764,
+        0.5,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0035",
+      "name": "Block_Damage_035",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.1,
+      "center": [
+        -0.1767,
+        2.25,
+        0.35
+      ],
+      "size": [
+        0.533,
+        0.5,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0036",
+      "name": "Block_Damage_036",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.1,
+      "center": [
+        0.3276,
+        2.25,
+        0.35
+      ],
+      "size": [
+        0.4355,
+        0.5,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0037",
+      "name": "Block_Damage_037",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.1,
+      "center": [
+        0.841,
+        2.25,
+        0.35
+      ],
+      "size": [
+        0.5514,
+        0.5,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0038",
+      "name": "Block_Damage_038",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.1,
+      "center": [
+        1.3883,
+        2.25,
+        0.35
+      ],
+      "size": [
+        0.5033,
+        0.5,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0052",
+      "name": "Block_Damage_052",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.1,
+      "center": [
+        -2.75,
+        -2.1786,
+        0.35
+      ],
+      "size": [
+        0.5,
+        0.6227,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0053",
+      "name": "Block_Damage_053",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.1,
+      "center": [
+        -2.75,
+        -1.6256,
+        0.35
+      ],
+      "size": [
+        0.5,
+        0.4433,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0054",
+      "name": "Block_Damage_054",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.1,
+      "center": [
+        -2.75,
+        -1.1316,
+        0.35
+      ],
+      "size": [
+        0.5,
+        0.5047,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0055",
+      "name": "Block_Damage_055",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.1,
+      "center": [
+        -2.75,
+        -0.5834,
+        0.35
+      ],
+      "size": [
+        0.5,
+        0.5518,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0056",
+      "name": "Block_Damage_056",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.1,
+      "center": [
+        -2.75,
+        0.0536,
+        0.35
+      ],
+      "size": [
+        0.5,
+        0.6821,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0057",
+      "name": "Block_Damage_057",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.1,
+      "center": [
+        -2.75,
+        0.761,
+        0.35
+      ],
+      "size": [
+        0.5,
+        0.6927,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0058",
+      "name": "Block_Damage_058",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.1,
+      "center": [
+        -2.75,
+        1.3998,
+        0.35
+      ],
+      "size": [
+        0.5,
+        0.545,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0059",
+      "name": "Block_Damage_059",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.1,
+      "center": [
+        -2.75,
+        1.8912,
+        0.35
+      ],
+      "size": [
+        0.5,
+        0.3978,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0060",
+      "name": "Block_Damage_060",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.1,
+      "center": [
+        -2.75,
+        2.3,
+        0.35
+      ],
+      "size": [
+        0.5,
+        0.38,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0086",
+      "name": "Block_Damage_086",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.1,
+      "center": [
+        2.75,
+        -0.6642,
+        0.35
+      ],
+      "size": [
+        0.5,
+        0.6516,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0087",
+      "name": "Block_Damage_087",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.1,
+      "center": [
+        2.75,
+        -0.1014,
+        0.35
+      ],
+      "size": [
+        0.5,
+        0.4342,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0088",
+      "name": "Block_Damage_088",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.1,
+      "center": [
+        2.75,
+        0.5243,
+        0.35
+      ],
+      "size": [
+        0.5,
+        0.777,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0113",
+      "name": "Block_Damage_113",
+      "role": "pillar",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.0,
+      "center": [
+        1.6,
+        -1.4,
+        0.35
+      ],
+      "size": [
+        0.55,
+        0.55,
+        0.5
+      ]
+    },
+    {
+      "id": "ruins_00000058_0011",
+      "name": "Block_Damage_011",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.75,
+      "center": [
+        -2.6797,
+        -2.25,
+        0.75
+      ],
+      "size": [
+        0.6207,
+        0.5,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0015",
+      "name": "Block_Damage_015",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.75,
+      "center": [
+        -0.4177,
+        -2.25,
+        0.75
+      ],
+      "size": [
+        0.5022,
+        0.5,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0019",
+      "name": "Block_Damage_019",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.75,
+      "center": [
+        1.7868,
+        -2.25,
+        0.75
+      ],
+      "size": [
+        0.4411,
+        0.5,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0023",
+      "name": "Block_Damage_023",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.75,
+      "center": [
+        -2.2851,
+        -2.25,
+        1.15
+      ],
+      "size": [
+        0.4507,
+        0.5,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0027",
+      "name": "Block_Damage_027",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.75,
+      "center": [
+        -0.0655,
+        -2.25,
+        1.15
+      ],
+      "size": [
+        0.5896,
+        0.5,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0031",
+      "name": "Block_Damage_031",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.75,
+      "center": [
+        2.499,
+        -2.25,
+        1.15
+      ],
+      "size": [
+        0.6621,
+        0.5,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0041",
+      "name": "Block_Damage_041",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.75,
+      "center": [
+        -0.2741,
+        2.25,
+        0.75
+      ],
+      "size": [
+        0.4331,
+        0.5,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0045",
+      "name": "Block_Damage_045",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.75,
+      "center": [
+        1.5863,
+        2.25,
+        0.75
+      ],
+      "size": [
+        0.1075,
+        0.5,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0049",
+      "name": "Block_Damage_049",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.75,
+      "center": [
+        0.3893,
+        2.25,
+        1.15
+      ],
+      "size": [
+        0.5658,
+        0.5,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0062",
+      "name": "Block_Damage_062",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.75,
+      "center": [
+        -2.75,
+        -1.6818,
+        0.75
+      ],
+      "size": [
+        0.5,
+        0.4693,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0066",
+      "name": "Block_Damage_066",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.75,
+      "center": [
+        -2.75,
+        0.4849,
+        0.75
+      ],
+      "size": [
+        0.5,
+        0.7728,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0070",
+      "name": "Block_Damage_070",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.75,
+      "center": [
+        -2.75,
+        -2.2435,
+        1.15
+      ],
+      "size": [
+        0.5,
+        0.493,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0074",
+      "name": "Block_Damage_074",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.75,
+      "center": [
+        -2.75,
+        0.0592,
+        1.15
+      ],
+      "size": [
+        0.5,
+        0.5213,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0078",
+      "name": "Block_Damage_078",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.75,
+      "center": [
+        -2.75,
+        -2.2558,
+        1.55
+      ],
+      "size": [
+        0.5,
+        0.4684,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0082",
+      "name": "Block_Damage_082",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.75,
+      "center": [
+        -2.75,
+        0.2849,
+        1.55
+      ],
+      "size": [
+        0.5,
+        0.6361,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0089",
+      "name": "Block_Damage_089",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.75,
+      "center": [
+        2.75,
+        -0.6212,
+        0.75
+      ],
+      "size": [
+        0.5,
+        0.7376,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0093",
+      "name": "Block_Damage_093",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.75,
+      "center": [
+        2.75,
+        -0.1096,
+        1.15
+      ],
+      "size": [
+        0.5,
+        0.735,
+        0.38
+      ]
+    },
+    {
+      "id": "ruins_00000058_0097",
+      "name": "Block_Damage_097",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.75,
+      "center": [
+        2.75,
+        0.0044,
+        1.55
+      ],
+      "size": [
+        0.5,
+        0.4559,
+        0.38
+      ]
+    }
+  ],
+  "anchors": [
+    "ruins_00000058_0000",
+    "ruins_00000058_0001",
+    "ruins_00000058_0002",
+    "ruins_00000058_0003",
+    "ruins_00000058_0004",
+    "ruins_00000058_0005",
+    "ruins_00000058_0006",
+    "ruins_00000058_0007",
+    "ruins_00000058_0008",
+    "ruins_00000058_0009",
+    "ruins_00000058_0010",
+    "ruins_00000058_0033",
+    "ruins_00000058_0034",
+    "ruins_00000058_0035",
+    "ruins_00000058_0036",
+    "ruins_00000058_0037",
+    "ruins_00000058_0038",
+    "ruins_00000058_0052",
+    "ruins_00000058_0053",
+    "ruins_00000058_0054",
+    "ruins_00000058_0055",
+    "ruins_00000058_0056",
+    "ruins_00000058_0057",
+    "ruins_00000058_0058",
+    "ruins_00000058_0059",
+    "ruins_00000058_0060",
+    "ruins_00000058_0086",
+    "ruins_00000058_0087",
+    "ruins_00000058_0088",
+    "ruins_00000058_0113"
+  ]
+}

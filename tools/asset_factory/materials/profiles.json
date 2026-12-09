@@ -1,0 +1,78 @@
+{
+  "schema": "destruction.material_profiles.v1",
+  "profiles": {
+    "stone": {
+      "density": 2200,
+      "structuralStrength": 1.0,
+      "impactStrength": 1.0,
+      "fragility": 0.35,
+      "friction": 0.6,
+      "bounciness": 0.05,
+      "energyAbsorb": 0.4,
+      "fractureGrain": 0.35,
+      "interior": "BrokenInterior",
+      "elements": { "fire": 1.0, "ice": 1.0, "wind": 1.0, "gravity": 1.1, "thunder": 1.15, "water": 0.9, "rock": 1.05 }
+    },
+    "wood": {
+      "density": 650,
+      "structuralStrength": 0.78,
+      "impactStrength": 0.7,
+      "fragility": 0.55,
+      "friction": 0.55,
+      "bounciness": 0.08,
+      "energyAbsorb": 0.55,
+      "fractureGrain": 0.55,
+      "fiberAligned": true,
+      "interior": "Bark",
+      "elements": { "fire": 1.8, "ice": 0.7, "wind": 1.2, "gravity": 1.0, "thunder": 1.0, "water": 1.1, "rock": 0.95 }
+    },
+    "glass": {
+      "density": 2500,
+      "structuralStrength": 0.22,
+      "impactStrength": 0.18,
+      "fragility": 0.92,
+      "friction": 0.2,
+      "bounciness": 0.02,
+      "energyAbsorb": 0.1,
+      "fractureGrain": 0.2,
+      "interior": "Crystal",
+      "elements": { "fire": 1.1, "ice": 1.3, "wind": 1.4, "gravity": 1.0, "thunder": 1.5, "water": 0.8, "rock": 1.6 }
+    },
+    "metal": {
+      "density": 7800,
+      "structuralStrength": 1.6,
+      "impactStrength": 1.5,
+      "fragility": 0.15,
+      "friction": 0.45,
+      "bounciness": 0.12,
+      "energyAbsorb": 0.25,
+      "fractureGrain": 0.45,
+      "interior": "Iron",
+      "elements": { "fire": 0.7, "ice": 0.9, "wind": 0.8, "gravity": 1.2, "thunder": 1.3, "water": 1.0, "rock": 0.85 }
+    },
+    "ceramic": {
+      "density": 1800,
+      "structuralStrength": 0.4,
+      "impactStrength": 0.35,
+      "fragility": 0.8,
+      "friction": 0.5,
+      "bounciness": 0.04,
+      "energyAbsorb": 0.2,
+      "fractureGrain": 0.25,
+      "interior": "StoneLight",
+      "elements": { "fire": 1.0, "ice": 1.1, "wind": 1.0, "gravity": 1.0, "thunder": 1.2, "water": 0.9, "rock": 1.3 }
+    },
+    "magic_crystal": {
+      "density": 2100,
+      "structuralStrength": 0.9,
+      "impactStrength": 0.85,
+      "fragility": 0.5,
+      "friction": 0.35,
+      "bounciness": 0.15,
+      "energyAbsorb": 0.3,
+      "fractureGrain": 0.3,
+      "interior": "Crystal",
+      "elements": { "fire": 0.8, "ice": 0.7, "wind": 1.0, "gravity": 1.4, "thunder": 1.6, "water": 0.9, "rock": 1.0 }
+    }
+  }
+}

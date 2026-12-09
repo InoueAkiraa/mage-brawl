@@ -20,6 +20,9 @@ Data: 04/12/2026. Referência Unity: `403b3dc`. Validação do cliente Unity e d
 | Unity Editor batch | ✅ PASS | Unity Personal ativada legitimamente após autorização. Corrigida a dependência UnityWebRequestModule do SDK; Editor real gera e inspeciona 6 arenas, 202 estruturas (190 originais + 12 locais), 54 modelos, 120 setores (20 reforçados), 53 estruturas de estágios e rig de 17 ossos. |
 | Unity EditMode/PlayMode | ✅ PASS | 3 testes EditMode e 3 PlayMode nativos. Teste de campo amostra 177 posições com piso íntegro, variação de altura física >1,1 m, valida perda gradual de alvenaria/altura/colisão, buraco real e queda de CharacterController, proteção de spawns e restauração. Todos os oito elementos realizam cast, impacto confirmado e geram sua assinatura visual. Campo gravitacional persistente verificado. |
 | Unity runtime e revisão visual | ✅ PASS parcial | Player Linux real e capturas OpenGLCore 1280×720 no display virtual privado do Cloud. Sem GPU dedicada; desempenho medido via llvmpipe software não representa o hardware alvo. Áudio não pôde ser ouvido no ambiente sem dispositivo de saída; logs indicaram fallback de FMOD. |
+| **Destruction PhysX A–M** | ❌ BLOCKED | Gate: [`destruction_test_m_physx.json`](destruction_test_m_physx.json) (`overall_ok: false`, `license: missing`). Headless/Bullet ≠ PhysX. PlayMode A–M+T surface presente (`check_physx_playmode_coverage.py`). Fechar com Hub Personal já logado: `tools/unity_pipeline/run_physx_gate_local.ps1` (entitlement XML, não `.ulf`). Ver [`DESTRUCTION_ACCEPTANCE.md`](DESTRUCTION_ACCEPTANCE.md). |
+
+As linhas históricas EditMode/PlayMode **PASS** abaixo são checkpoints da migração de arenas/cliente; **não** fecham o gate PhysX de destruição A–M.
 
 ### Evidência visual de assets — Blender Cycles CPU, export FBX reimportado
 

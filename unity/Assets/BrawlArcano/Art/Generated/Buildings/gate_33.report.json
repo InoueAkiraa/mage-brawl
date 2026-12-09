@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "mode": "blender",
+  "fbx": "unity/Assets/BrawlArcano/Art/Generated/Buildings/gate_33.fbx",
+  "manifest": "unity/Assets/BrawlArcano/Art/Generated/Buildings/gate_33.manifest.json",
+  "chunks": 76,
+  "bonds": 253,
+  "seed": 33,
+  "type": "gate"
+}

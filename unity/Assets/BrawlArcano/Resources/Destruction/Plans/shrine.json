@@ -1,0 +1,967 @@
+{
+  "schema": "destruction.runtime_plan.v1",
+  "kind": "shrine",
+  "generator": "medieval_house",
+  "seed": 55,
+  "chunks": [
+    {
+      "id": "house_00000037_0000",
+      "name": "Block_Damage_000",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.2,
+      "center": [
+        -2.1123,
+        -1.8337,
+        0.2
+      ],
+      "size": [
+        0.7773,
+        0.5136,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0001",
+      "name": "Block_Damage_001",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.2,
+      "center": [
+        -1.4424,
+        -1.8349,
+        0.2
+      ],
+      "size": [
+        0.5048,
+        0.5186,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0002",
+      "name": "Block_Damage_002",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.2,
+      "center": [
+        -0.8642,
+        -1.8564,
+        0.2
+      ],
+      "size": [
+        0.605,
+        0.5088,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0003",
+      "name": "Block_Damage_003",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.2,
+      "center": [
+        1.0597,
+        -1.8683,
+        0.2
+      ],
+      "size": [
+        0.6437,
+        0.5082,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0004",
+      "name": "Block_Damage_004",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.2,
+      "center": [
+        1.7689,
+        -1.8682,
+        0.2
+      ],
+      "size": [
+        0.7299,
+        0.5001,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0005",
+      "name": "Block_Damage_005",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.2,
+      "center": [
+        2.339,
+        -1.8561,
+        0.2
+      ],
+      "size": [
+        0.3179,
+        0.4922,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0046",
+      "name": "Block_Damage_046",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.2,
+      "center": [
+        -2.2316,
+        1.8372,
+        0.2
+      ],
+      "size": [
+        0.4826,
+        0.5191,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0047",
+      "name": "Block_Damage_047",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.2,
+      "center": [
+        -1.7253,
+        1.8582,
+        0.2
+      ],
+      "size": [
+        0.5461,
+        0.5034,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0048",
+      "name": "Block_Damage_048",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.2,
+      "center": [
+        -1.1858,
+        1.8394,
+        0.2
+      ],
+      "size": [
+        0.4381,
+        0.4927,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0049",
+      "name": "Block_Damage_049",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.2,
+      "center": [
+        -0.7645,
+        1.8251,
+        0.2
+      ],
+      "size": [
+        0.3869,
+        0.4923,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0050",
+      "name": "Block_Damage_050",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.2,
+      "center": [
+        -0.2018,
+        1.8313,
+        0.2
+      ],
+      "size": [
+        0.6949,
+        0.5051,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0051",
+      "name": "Block_Damage_051",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.2,
+      "center": [
+        0.5743,
+        1.8743,
+        0.2
+      ],
+      "size": [
+        0.7916,
+        0.4908,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0052",
+      "name": "Block_Damage_052",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.2,
+      "center": [
+        1.2526,
+        1.8239,
+        0.2
+      ],
+      "size": [
+        0.5557,
+        0.5005,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0053",
+      "name": "Block_Damage_053",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.2,
+      "center": [
+        1.7898,
+        1.8559,
+        0.2
+      ],
+      "size": [
+        0.4854,
+        0.5011,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0054",
+      "name": "Block_Damage_054",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.2,
+      "center": [
+        2.2673,
+        1.8822,
+        0.2
+      ],
+      "size": [
+        0.4208,
+        0.4916,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0100",
+      "name": "Block_Damage_100",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.2,
+      "center": [
+        -2.2196,
+        -1.7098,
+        0.2
+      ],
+      "size": [
+        0.507,
+        0.7262,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0101",
+      "name": "Block_Damage_101",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.2,
+      "center": [
+        -2.2452,
+        -1.0975,
+        0.2
+      ],
+      "size": [
+        0.4982,
+        0.4666,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0102",
+      "name": "Block_Damage_102",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.2,
+      "center": [
+        -2.2492,
+        -0.5359,
+        0.2
+      ],
+      "size": [
+        0.4919,
+        0.6534,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0103",
+      "name": "Block_Damage_103",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.2,
+      "center": [
+        -2.2708,
+        0.2059,
+        0.2
+      ],
+      "size": [
+        0.5117,
+        0.7815,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0104",
+      "name": "Block_Damage_104",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.2,
+      "center": [
+        -2.2301,
+        0.8587,
+        0.2
+      ],
+      "size": [
+        0.5114,
+        0.4506,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0105",
+      "name": "Block_Damage_105",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.2,
+      "center": [
+        -2.2767,
+        1.3697,
+        0.2
+      ],
+      "size": [
+        0.4909,
+        0.5384,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0106",
+      "name": "Block_Damage_106",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.2,
+      "center": [
+        -2.2776,
+        1.8649,
+        0.2
+      ],
+      "size": [
+        0.5183,
+        0.4293,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0141",
+      "name": "Block_Damage_141",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.2,
+      "center": [
+        2.2487,
+        -1.7138,
+        0.2
+      ],
+      "size": [
+        0.498,
+        0.7166,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0142",
+      "name": "Block_Damage_142",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.2,
+      "center": [
+        2.2767,
+        -1.0784,
+        0.2
+      ],
+      "size": [
+        0.5073,
+        0.5241,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0143",
+      "name": "Block_Damage_143",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.2,
+      "center": [
+        2.2265,
+        -0.442,
+        0.2
+      ],
+      "size": [
+        0.4902,
+        0.6928,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0144",
+      "name": "Block_Damage_144",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.2,
+      "center": [
+        2.2549,
+        0.1621,
+        0.2
+      ],
+      "size": [
+        0.4984,
+        0.5173,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0145",
+      "name": "Block_Damage_145",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.2,
+      "center": [
+        2.2252,
+        0.7466,
+        0.2
+      ],
+      "size": [
+        0.4821,
+        0.6143,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0146",
+      "name": "Block_Damage_146",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.2,
+      "center": [
+        2.2161,
+        1.5928,
+        0.2
+      ],
+      "size": [
+        0.5047,
+        1.0029,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0188",
+      "name": "Block_Damage_188",
+      "role": "pillar",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.15,
+      "center": [
+        -0.5720000000000001,
+        -1.85,
+        0.9225
+      ],
+      "size": [
+        0.22,
+        0.45,
+        1.845
+      ]
+    },
+    {
+      "id": "house_00000037_0189",
+      "name": "Block_Damage_189",
+      "role": "pillar",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.15,
+      "center": [
+        0.5720000000000001,
+        -1.85,
+        0.9225
+      ],
+      "size": [
+        0.22,
+        0.45,
+        1.845
+      ]
+    },
+    {
+      "id": "house_00000037_0190",
+      "name": "Block_Damage_190",
+      "role": "floor",
+      "material": "Timber",
+      "structural": true,
+      "anchored": true,
+      "strength": 0.85,
+      "center": [
+        -1.8,
+        -0.75,
+        0.08
+      ],
+      "size": [
+        0.85,
+        0.7,
+        0.12
+      ]
+    },
+    {
+      "id": "house_00000037_0191",
+      "name": "Block_Damage_191",
+      "role": "floor",
+      "material": "Timber",
+      "structural": true,
+      "anchored": true,
+      "strength": 0.85,
+      "center": [
+        -1.8,
+        0.0,
+        0.08
+      ],
+      "size": [
+        0.85,
+        0.7,
+        0.12
+      ]
+    },
+    {
+      "id": "house_00000037_0192",
+      "name": "Block_Damage_192",
+      "role": "floor",
+      "material": "Timber",
+      "structural": true,
+      "anchored": true,
+      "strength": 0.85,
+      "center": [
+        -1.8,
+        0.75,
+        0.08
+      ],
+      "size": [
+        0.85,
+        0.7,
+        0.12
+      ]
+    },
+    {
+      "id": "house_00000037_0193",
+      "name": "Block_Damage_193",
+      "role": "floor",
+      "material": "Timber",
+      "structural": true,
+      "anchored": true,
+      "strength": 0.85,
+      "center": [
+        -0.9,
+        -0.75,
+        0.08
+      ],
+      "size": [
+        0.85,
+        0.7,
+        0.12
+      ]
+    },
+    {
+      "id": "house_00000037_0194",
+      "name": "Block_Damage_194",
+      "role": "floor",
+      "material": "Timber",
+      "structural": true,
+      "anchored": true,
+      "strength": 0.85,
+      "center": [
+        -0.9,
+        0.0,
+        0.08
+      ],
+      "size": [
+        0.85,
+        0.7,
+        0.12
+      ]
+    },
+    {
+      "id": "house_00000037_0195",
+      "name": "Block_Damage_195",
+      "role": "floor",
+      "material": "Timber",
+      "structural": true,
+      "anchored": true,
+      "strength": 0.85,
+      "center": [
+        -0.9,
+        0.75,
+        0.08
+      ],
+      "size": [
+        0.85,
+        0.7,
+        0.12
+      ]
+    },
+    {
+      "id": "house_00000037_0196",
+      "name": "Block_Damage_196",
+      "role": "floor",
+      "material": "Timber",
+      "structural": true,
+      "anchored": true,
+      "strength": 0.85,
+      "center": [
+        0.0,
+        -0.75,
+        0.08
+      ],
+      "size": [
+        0.85,
+        0.7,
+        0.12
+      ]
+    },
+    {
+      "id": "house_00000037_0197",
+      "name": "Block_Damage_197",
+      "role": "floor",
+      "material": "Timber",
+      "structural": true,
+      "anchored": true,
+      "strength": 0.85,
+      "center": [
+        0.0,
+        0.0,
+        0.08
+      ],
+      "size": [
+        0.85,
+        0.7,
+        0.12
+      ]
+    },
+    {
+      "id": "house_00000037_0198",
+      "name": "Block_Damage_198",
+      "role": "floor",
+      "material": "Timber",
+      "structural": true,
+      "anchored": true,
+      "strength": 0.85,
+      "center": [
+        0.0,
+        0.75,
+        0.08
+      ],
+      "size": [
+        0.85,
+        0.7,
+        0.12
+      ]
+    },
+    {
+      "id": "house_00000037_0199",
+      "name": "Block_Damage_199",
+      "role": "floor",
+      "material": "Timber",
+      "structural": true,
+      "anchored": true,
+      "strength": 0.85,
+      "center": [
+        0.9,
+        -0.75,
+        0.08
+      ],
+      "size": [
+        0.85,
+        0.7,
+        0.12
+      ]
+    },
+    {
+      "id": "house_00000037_0200",
+      "name": "Block_Damage_200",
+      "role": "floor",
+      "material": "Timber",
+      "structural": true,
+      "anchored": true,
+      "strength": 0.85,
+      "center": [
+        0.9,
+        0.0,
+        0.08
+      ],
+      "size": [
+        0.85,
+        0.7,
+        0.12
+      ]
+    },
+    {
+      "id": "house_00000037_0201",
+      "name": "Block_Damage_201",
+      "role": "floor",
+      "material": "Timber",
+      "structural": true,
+      "anchored": true,
+      "strength": 0.85,
+      "center": [
+        0.9,
+        0.75,
+        0.08
+      ],
+      "size": [
+        0.85,
+        0.7,
+        0.12
+      ]
+    },
+    {
+      "id": "house_00000037_0202",
+      "name": "Block_Damage_202",
+      "role": "floor",
+      "material": "Timber",
+      "structural": true,
+      "anchored": true,
+      "strength": 0.85,
+      "center": [
+        1.8,
+        -0.75,
+        0.08
+      ],
+      "size": [
+        0.85,
+        0.7,
+        0.12
+      ]
+    },
+    {
+      "id": "house_00000037_0203",
+      "name": "Block_Damage_203",
+      "role": "floor",
+      "material": "Timber",
+      "structural": true,
+      "anchored": true,
+      "strength": 0.85,
+      "center": [
+        1.8,
+        0.0,
+        0.08
+      ],
+      "size": [
+        0.85,
+        0.7,
+        0.12
+      ]
+    },
+    {
+      "id": "house_00000037_0204",
+      "name": "Block_Damage_204",
+      "role": "floor",
+      "material": "Timber",
+      "structural": true,
+      "anchored": true,
+      "strength": 0.85,
+      "center": [
+        1.8,
+        0.75,
+        0.08
+      ],
+      "size": [
+        0.85,
+        0.7,
+        0.12
+      ]
+    },
+    {
+      "id": "house_00000037_0007",
+      "name": "Block_Damage_007",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.0,
+      "center": [
+        -1.1033,
+        -1.8463,
+        0.6
+      ],
+      "size": [
+        0.7318,
+        0.4976,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0065",
+      "name": "Block_Damage_065",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.0,
+      "center": [
+        -0.9328,
+        1.8756,
+        1.0
+      ],
+      "size": [
+        0.4821,
+        0.5118,
+        0.378
+      ]
+    },
+    {
+      "id": "house_00000037_0121",
+      "name": "Block_Damage_121",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.0,
+      "center": [
+        -2.222,
+        1.7895,
+        1.4
+      ],
+      "size": [
+        0.507,
+        0.5929,
+        0.378
+      ]
+    }
+  ],
+  "anchors": [
+    "house_00000037_0000",
+    "house_00000037_0001",
+    "house_00000037_0002",
+    "house_00000037_0003",
+    "house_00000037_0004",
+    "house_00000037_0005",
+    "house_00000037_0046",
+    "house_00000037_0047",
+    "house_00000037_0048",
+    "house_00000037_0049",
+    "house_00000037_0050",
+    "house_00000037_0051",
+    "house_00000037_0052",
+    "house_00000037_0053",
+    "house_00000037_0054",
+    "house_00000037_0100",
+    "house_00000037_0101",
+    "house_00000037_0102",
+    "house_00000037_0103",
+    "house_00000037_0104",
+    "house_00000037_0105",
+    "house_00000037_0106",
+    "house_00000037_0141",
+    "house_00000037_0142",
+    "house_00000037_0143",
+    "house_00000037_0144",
+    "house_00000037_0145",
+    "house_00000037_0146",
+    "house_00000037_0188",
+    "house_00000037_0189",
+    "house_00000037_0190",
+    "house_00000037_0191",
+    "house_00000037_0192",
+    "house_00000037_0193",
+    "house_00000037_0194",
+    "house_00000037_0195",
+    "house_00000037_0196",
+    "house_00000037_0197",
+    "house_00000037_0198",
+    "house_00000037_0199",
+    "house_00000037_0200",
+    "house_00000037_0201",
+    "house_00000037_0202",
+    "house_00000037_0203",
+    "house_00000037_0204"
+  ]
+}

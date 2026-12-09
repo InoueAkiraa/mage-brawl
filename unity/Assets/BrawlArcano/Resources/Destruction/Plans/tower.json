@@ -1,0 +1,935 @@
+{
+  "schema": "destruction.runtime_plan.v1",
+  "kind": "tower",
+  "generator": "wizard_tower",
+  "seed": 99,
+  "chunks": [
+    {
+      "id": "tower_00000063_0000",
+      "name": "Block_Damage_000",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.45,
+      "center": [
+        2.0526,
+        0.55,
+        0.28
+      ],
+      "size": [
+        1.1429,
+        0.55,
+        0.55
+      ]
+    },
+    {
+      "id": "tower_00000063_0001",
+      "name": "Block_Damage_001",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.45,
+      "center": [
+        1.5026,
+        1.5026,
+        0.28
+      ],
+      "size": [
+        1.1429,
+        0.55,
+        0.55
+      ]
+    },
+    {
+      "id": "tower_00000063_0002",
+      "name": "Block_Damage_002",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.45,
+      "center": [
+        0.55,
+        2.0526,
+        0.28
+      ],
+      "size": [
+        1.1429,
+        0.55,
+        0.55
+      ]
+    },
+    {
+      "id": "tower_00000063_0003",
+      "name": "Block_Damage_003",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.45,
+      "center": [
+        -0.55,
+        2.0526,
+        0.28
+      ],
+      "size": [
+        1.1429,
+        0.55,
+        0.55
+      ]
+    },
+    {
+      "id": "tower_00000063_0004",
+      "name": "Block_Damage_004",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.45,
+      "center": [
+        -1.5026,
+        1.5026,
+        0.28
+      ],
+      "size": [
+        1.1429,
+        0.55,
+        0.55
+      ]
+    },
+    {
+      "id": "tower_00000063_0005",
+      "name": "Block_Damage_005",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.45,
+      "center": [
+        -2.0526,
+        0.55,
+        0.28
+      ],
+      "size": [
+        1.1429,
+        0.55,
+        0.55
+      ]
+    },
+    {
+      "id": "tower_00000063_0006",
+      "name": "Block_Damage_006",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.45,
+      "center": [
+        -2.0526,
+        -0.55,
+        0.28
+      ],
+      "size": [
+        1.1429,
+        0.55,
+        0.55
+      ]
+    },
+    {
+      "id": "tower_00000063_0007",
+      "name": "Block_Damage_007",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.45,
+      "center": [
+        -1.5026,
+        -1.5026,
+        0.28
+      ],
+      "size": [
+        1.1429,
+        0.55,
+        0.55
+      ]
+    },
+    {
+      "id": "tower_00000063_0008",
+      "name": "Block_Damage_008",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.45,
+      "center": [
+        -0.55,
+        -2.0526,
+        0.28
+      ],
+      "size": [
+        1.1429,
+        0.55,
+        0.55
+      ]
+    },
+    {
+      "id": "tower_00000063_0009",
+      "name": "Block_Damage_009",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.45,
+      "center": [
+        0.55,
+        -2.0526,
+        0.28
+      ],
+      "size": [
+        1.1429,
+        0.55,
+        0.55
+      ]
+    },
+    {
+      "id": "tower_00000063_0010",
+      "name": "Block_Damage_010",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.45,
+      "center": [
+        1.5026,
+        -1.5026,
+        0.28
+      ],
+      "size": [
+        1.1429,
+        0.55,
+        0.55
+      ]
+    },
+    {
+      "id": "tower_00000063_0011",
+      "name": "Block_Damage_011",
+      "role": "foundation",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.45,
+      "center": [
+        2.0526,
+        -0.55,
+        0.28
+      ],
+      "size": [
+        1.1429,
+        0.55,
+        0.55
+      ]
+    },
+    {
+      "id": "tower_00000063_0104",
+      "name": "Block_Damage_104",
+      "role": "pillar",
+      "material": "CitadelRecess",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.2,
+      "center": [
+        0.0,
+        0.0,
+        0.95
+      ],
+      "size": [
+        0.55,
+        0.55,
+        0.8
+      ]
+    },
+    {
+      "id": "tower_00000063_0012",
+      "name": "Block_Damage_012",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        2.0507,
+        0.5495,
+        0.7393
+      ],
+      "size": [
+        1.3837,
+        0.544,
+        0.3566
+      ]
+    },
+    {
+      "id": "tower_00000063_0017",
+      "name": "Block_Damage_017",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        -2.0524,
+        -0.5499,
+        0.7393
+      ],
+      "size": [
+        1.3837,
+        0.554,
+        0.3566
+      ]
+    },
+    {
+      "id": "tower_00000063_0022",
+      "name": "Block_Damage_022",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        2.0594,
+        -0.5518,
+        0.7393
+      ],
+      "size": [
+        1.3837,
+        0.5502,
+        0.3566
+      ]
+    },
+    {
+      "id": "tower_00000063_0027",
+      "name": "Block_Damage_027",
+      "role": "structural_wall",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        -2.0621,
+        0.5525,
+        1.1179
+      ],
+      "size": [
+        1.3837,
+        0.559,
+        0.3566
+      ]
+    },
+    {
+      "id": "tower_00000063_0031",
+      "name": "Block_Damage_031",
+      "role": "structural_wall",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        0.5522,
+        -2.0607,
+        1.1179
+      ],
+      "size": [
+        1.3837,
+        0.5422,
+        0.3566
+      ]
+    },
+    {
+      "id": "tower_00000063_0036",
+      "name": "Block_Damage_036",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        0.5516,
+        2.0588,
+        1.4964
+      ],
+      "size": [
+        1.3837,
+        0.5387,
+        0.3566
+      ]
+    },
+    {
+      "id": "tower_00000063_0041",
+      "name": "Block_Damage_041",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        -0.5477,
+        -2.044,
+        1.4964
+      ],
+      "size": [
+        1.3837,
+        0.5445,
+        0.3566
+      ]
+    },
+    {
+      "id": "tower_00000063_0046",
+      "name": "Block_Damage_046",
+      "role": "structural_wall",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        0.5505,
+        2.0545,
+        1.875
+      ],
+      "size": [
+        1.3837,
+        0.5686,
+        0.3566
+      ]
+    },
+    {
+      "id": "tower_00000063_0050",
+      "name": "Block_Damage_050",
+      "role": "structural_wall",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        -2.0457,
+        -0.5482,
+        1.875
+      ],
+      "size": [
+        1.3837,
+        0.5443,
+        0.3566
+      ]
+    },
+    {
+      "id": "tower_00000063_0055",
+      "name": "Block_Damage_055",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        2.0485,
+        0.5489,
+        2.2536
+      ],
+      "size": [
+        1.3837,
+        0.5614,
+        0.3566
+      ]
+    },
+    {
+      "id": "tower_00000063_0060",
+      "name": "Block_Damage_060",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        -2.0599,
+        0.552,
+        2.2536
+      ],
+      "size": [
+        1.3837,
+        0.5765,
+        0.3566
+      ]
+    },
+    {
+      "id": "tower_00000063_0064",
+      "name": "Block_Damage_064",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        0.549,
+        -2.0489,
+        2.2536
+      ],
+      "size": [
+        1.3837,
+        0.5743,
+        0.3566
+      ]
+    },
+    {
+      "id": "tower_00000063_0069",
+      "name": "Block_Damage_069",
+      "role": "structural_wall",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        0.5497,
+        2.0514,
+        2.6321
+      ],
+      "size": [
+        1.3837,
+        0.5784,
+        0.3566
+      ]
+    },
+    {
+      "id": "tower_00000063_0073",
+      "name": "Block_Damage_073",
+      "role": "structural_wall",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        -2.0609,
+        -0.5522,
+        2.6321
+      ],
+      "size": [
+        1.3837,
+        0.5466,
+        0.3566
+      ]
+    },
+    {
+      "id": "tower_00000063_0078",
+      "name": "Block_Damage_078",
+      "role": "structural_wall",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        2.0558,
+        -0.5509,
+        2.6321
+      ],
+      "size": [
+        1.3837,
+        0.5548,
+        0.3566
+      ]
+    },
+    {
+      "id": "tower_00000063_0082",
+      "name": "Block_Damage_082",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        -0.5484,
+        2.0467,
+        3.0107
+      ],
+      "size": [
+        1.3837,
+        0.5649,
+        0.3566
+      ]
+    },
+    {
+      "id": "tower_00000063_0087",
+      "name": "Block_Damage_087",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        -0.5495,
+        -2.0507,
+        3.0107
+      ],
+      "size": [
+        1.3837,
+        0.5401,
+        0.3566
+      ]
+    },
+    {
+      "id": "tower_00000063_0091",
+      "name": "Block_Damage_091",
+      "role": "floor",
+      "material": "Timber",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.9,
+      "center": [
+        -1.7,
+        0.0,
+        0.63
+      ],
+      "size": [
+        0.82,
+        0.82,
+        0.12
+      ]
+    },
+    {
+      "id": "tower_00000063_0094",
+      "name": "Block_Damage_094",
+      "role": "floor",
+      "material": "Timber",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.9,
+      "center": [
+        -0.85,
+        0.85,
+        0.63
+      ],
+      "size": [
+        0.82,
+        0.82,
+        0.12
+      ]
+    },
+    {
+      "id": "tower_00000063_0097",
+      "name": "Block_Damage_097",
+      "role": "floor",
+      "material": "Timber",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.9,
+      "center": [
+        0.0,
+        0.0,
+        0.63
+      ],
+      "size": [
+        0.82,
+        0.82,
+        0.12
+      ]
+    },
+    {
+      "id": "tower_00000063_0100",
+      "name": "Block_Damage_100",
+      "role": "floor",
+      "material": "Timber",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.9,
+      "center": [
+        0.85,
+        -0.85,
+        0.63
+      ],
+      "size": [
+        0.82,
+        0.82,
+        0.12
+      ]
+    },
+    {
+      "id": "tower_00000063_0103",
+      "name": "Block_Damage_103",
+      "role": "floor",
+      "material": "Timber",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.9,
+      "center": [
+        1.7,
+        0.0,
+        0.63
+      ],
+      "size": [
+        0.82,
+        0.82,
+        0.12
+      ]
+    },
+    {
+      "id": "tower_00000063_0107",
+      "name": "Block_Damage_107",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        2.0581,
+        0.5515,
+        3.7393
+      ],
+      "size": [
+        1.3837,
+        0.555,
+        0.3566
+      ]
+    },
+    {
+      "id": "tower_00000063_0112",
+      "name": "Block_Damage_112",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        -2.0578,
+        0.5514,
+        3.7393
+      ],
+      "size": [
+        1.3837,
+        0.544,
+        0.3566
+      ]
+    },
+    {
+      "id": "tower_00000063_0116",
+      "name": "Block_Damage_116",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        0.5493,
+        -2.0501,
+        3.7393
+      ],
+      "size": [
+        1.3837,
+        0.5601,
+        0.3566
+      ]
+    },
+    {
+      "id": "tower_00000063_0121",
+      "name": "Block_Damage_121",
+      "role": "structural_wall",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        0.5498,
+        2.0518,
+        4.1179
+      ],
+      "size": [
+        1.3837,
+        0.5408,
+        0.3566
+      ]
+    },
+    {
+      "id": "tower_00000063_0125",
+      "name": "Block_Damage_125",
+      "role": "structural_wall",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        -2.0464,
+        -0.5483,
+        4.1179
+      ],
+      "size": [
+        1.3837,
+        0.5463,
+        0.3566
+      ]
+    },
+    {
+      "id": "tower_00000063_0130",
+      "name": "Block_Damage_130",
+      "role": "structural_wall",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        2.0601,
+        -0.552,
+        4.1179
+      ],
+      "size": [
+        1.3837,
+        0.5564,
+        0.3566
+      ]
+    },
+    {
+      "id": "tower_00000063_0135",
+      "name": "Block_Damage_135",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        -2.0571,
+        0.5512,
+        4.4964
+      ],
+      "size": [
+        1.3837,
+        0.5606,
+        0.3566
+      ]
+    },
+    {
+      "id": "tower_00000063_0139",
+      "name": "Block_Damage_139",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        0.5476,
+        -2.0439,
+        4.4964
+      ],
+      "size": [
+        1.3837,
+        0.5366,
+        0.3566
+      ]
+    },
+    {
+      "id": "tower_00000063_0144",
+      "name": "Block_Damage_144",
+      "role": "structural_wall",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        -0.548,
+        2.0452,
+        4.875
+      ],
+      "size": [
+        1.3837,
+        0.5427,
+        0.3566
+      ]
+    },
+    {
+      "id": "tower_00000063_0149",
+      "name": "Block_Damage_149",
+      "role": "structural_wall",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        -0.5478,
+        -2.0445,
+        4.875
+      ],
+      "size": [
+        1.3837,
+        0.5655,
+        0.3566
+      ]
+    },
+    {
+      "id": "tower_00000063_0153",
+      "name": "Block_Damage_153",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        2.0462,
+        0.5483,
+        5.2536
+      ],
+      "size": [
+        1.3837,
+        0.5742,
+        0.3566
+      ]
+    },
+    {
+      "id": "tower_00000063_0158",
+      "name": "Block_Damage_158",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        -2.0466,
+        0.5484,
+        5.2536
+      ],
+      "size": [
+        1.3837,
+        0.5431,
+        0.3566
+      ]
+    },
+    {
+      "id": "tower_00000063_0162",
+      "name": "Block_Damage_162",
+      "role": "structural_wall",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 1.05,
+      "center": [
+        0.5509,
+        -2.0561,
+        5.2536
+      ],
+      "size": [
+        1.3837,
+        0.5394,
+        0.3566
+      ]
+    }
+  ],
+  "anchors": [
+    "tower_00000063_0000",
+    "tower_00000063_0001",
+    "tower_00000063_0002",
+    "tower_00000063_0003",
+    "tower_00000063_0004",
+    "tower_00000063_0005",
+    "tower_00000063_0006",
+    "tower_00000063_0007",
+    "tower_00000063_0008",
+    "tower_00000063_0009",
+    "tower_00000063_0010",
+    "tower_00000063_0011",
+    "tower_00000063_0104"
+  ]
+}

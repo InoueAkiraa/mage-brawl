@@ -1,0 +1,555 @@
+[
+  {
+    "output": "damage_column.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 71,
+    "block_counts": {
+      "RuinBase": 5,
+      "DamageLower": 24,
+      "DamageMiddle": 24,
+      "DamageTop": 12
+    },
+    "triangles": 4260,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark",
+      "StoneLight"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "column"
+  },
+  {
+    "output": "damage_basalt.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 71,
+    "block_counts": {
+      "RuinBase": 5,
+      "DamageLower": 24,
+      "DamageMiddle": 24,
+      "DamageTop": 12
+    },
+    "triangles": 4260,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark",
+      "StoneLight"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "basalt"
+  },
+  {
+    "output": "damage_icepillar.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 71,
+    "block_counts": {
+      "RuinBase": 5,
+      "DamageLower": 24,
+      "DamageMiddle": 24,
+      "DamageTop": 12
+    },
+    "triangles": 4260,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark",
+      "StoneLight"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "icepillar"
+  },
+  {
+    "output": "damage_wall.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 69,
+    "block_counts": {
+      "RuinBase": 9,
+      "DamageLower": 17,
+      "DamageMiddle": 26,
+      "DamageTop": 17
+    },
+    "triangles": 4140,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark",
+      "StoneLight"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "wall"
+  },
+  {
+    "output": "damage_parapet.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 81,
+    "block_counts": {
+      "RuinBase": 13,
+      "DamageLower": 21,
+      "DamageMiddle": 21,
+      "DamageTop": 26
+    },
+    "triangles": 4860,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark",
+      "StoneLight"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "parapet"
+  },
+  {
+    "output": "damage_arcade.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 69,
+    "block_counts": {
+      "RuinBase": 11,
+      "DamageLower": 14,
+      "DamageMiddle": 26,
+      "DamageTop": 18
+    },
+    "triangles": 4140,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark",
+      "StoneLight"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "arcade"
+  },
+  {
+    "output": "damage_ruin.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 102,
+    "block_counts": {
+      "RuinBase": 12,
+      "DamageLower": 23,
+      "DamageMiddle": 23,
+      "DamageTop": 12
+    },
+    "triangles": 6120,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark",
+      "StoneLight"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "ruin"
+  },
+  {
+    "output": "damage_shrine.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 75,
+    "block_counts": {
+      "RuinBase": 1,
+      "DamageLower": 30,
+      "DamageMiddle": 32,
+      "DamageTop": 12
+    },
+    "triangles": 4500,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark",
+      "StoneLight"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "shrine"
+  },
+  {
+    "output": "damage_reliquary.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 68,
+    "block_counts": {
+      "RuinBase": 5,
+      "DamageLower": 16,
+      "DamageMiddle": 24,
+      "DamageTop": 23
+    },
+    "triangles": 4080,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark",
+      "StoneLight"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "reliquary"
+  },
+  {
+    "output": "damage_tower.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 183,
+    "block_counts": {
+      "RuinBase": 5,
+      "DamageLower": 24,
+      "DamageMiddle": 24,
+      "DamageTop": 12
+    },
+    "triangles": 10980,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark",
+      "StoneLight"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "tower"
+  },
+  {
+    "output": "damage_boulder.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 61,
+    "block_counts": {
+      "RuinBase": 9,
+      "DamageLower": 14,
+      "DamageMiddle": 14,
+      "DamageTop": 24
+    },
+    "triangles": 3660,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark",
+      "StoneLight"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "boulder"
+  },
+  {
+    "output": "damage_crystal.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 56,
+    "block_counts": {
+      "RuinBase": 5,
+      "DamageLower": 18,
+      "DamageMiddle": 18,
+      "DamageTop": 15
+    },
+    "triangles": 3360,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Crystal",
+      "StoneDark"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "crystal"
+  },
+  {
+    "output": "damage_tree.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 72,
+    "block_counts": {
+      "RuinBase": 6,
+      "DamageLower": 24,
+      "DamageMiddle": 24,
+      "DamageTop": 18
+    },
+    "triangles": 4320,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "tree"
+  },
+  {
+    "output": "damage_bigtree.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 92,
+    "block_counts": {
+      "RuinBase": 6,
+      "DamageLower": 30,
+      "DamageMiddle": 30,
+      "DamageTop": 26
+    },
+    "triangles": 5520,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "bigtree"
+  },
+  {
+    "output": "damage_statue.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 63,
+    "block_counts": {
+      "RuinBase": 5,
+      "DamageLower": 12,
+      "DamageMiddle": 40,
+      "DamageTop": 6
+    },
+    "triangles": 3780,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark",
+      "StoneLight"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "statue"
+  },
+  {
+    "output": "damage_astral_buttress.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 82,
+    "block_counts": {
+      "RuinBase": 9,
+      "DamageLower": 21,
+      "DamageMiddle": 36,
+      "DamageTop": 16
+    },
+    "triangles": 4920,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark",
+      "StoneLight"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "astral_buttress"
+  },
+  {
+    "output": "damage_glacier_buttress.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 82,
+    "block_counts": {
+      "RuinBase": 8,
+      "DamageLower": 21,
+      "DamageMiddle": 37,
+      "DamageTop": 16
+    },
+    "triangles": 4920,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Patina",
+      "StoneLight"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "glacier_buttress"
+  },
+  {
+    "output": "damage_bridge.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 70,
+    "block_counts": {
+      "RuinBase": 16,
+      "DamageLower": 0,
+      "DamageMiddle": 16,
+      "DamageTop": 38
+    },
+    "triangles": 4200,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "bridge"
+  },
+  {
+    "output": "damage_curtain.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 163,
+    "block_counts": {
+      "RuinBase": 28,
+      "DamageLower": 44,
+      "DamageMiddle": 42,
+      "DamageTop": 49
+    },
+    "triangles": 9780,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "curtain"
+  },
+  {
+    "output": "damage_house.fbx",
+    "groups": [
+      "RuinBase",
+      "DamageLower",
+      "DamageMiddle",
+      "DamageTop"
+    ],
+    "blocks": 144,
+    "block_counts": {
+      "RuinBase": 45,
+      "DamageLower": 46,
+      "DamageMiddle": 52,
+      "DamageTop": 1
+    },
+    "triangles": 8640,
+    "degenerate_triangles": 0,
+    "uv": true,
+    "normals_finite": true,
+    "materials": [
+      "Sandstone",
+      "StoneDark"
+    ],
+    "roundtrip": "pass",
+    "authored_blocks": true,
+    "kind": "house"
+  }
+]

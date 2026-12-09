@@ -43,10 +43,12 @@ def main(editor_data=None,dotnet=None):
         subprocess.run([dotnet,str(compiler),"@"+str(rsp)],check=True)
         return path
     core=compile("BrawlArcano.Core",allfiles(source/"Core"),[],False)
-    runtime_dll=compile("BrawlArcano.Runtime",runtime,[core,packages["Unity.InputSystem"],packages["UnityEngine.UI"],packages["Unity.RenderPipelines.Core.Runtime"],packages["Unity.RenderPipelines.Core.Runtime.Shared"],packages["Unity.RenderPipelines.Universal.Runtime"]])
+    openfracture_src=ROOT/"unity/Packages/com.dgreenheck.openfracture/Runtime/Scripts"
+    openfracture=compile("OpenFracture.Runtime",allfiles(openfracture_src),[])
+    runtime_dll=compile("BrawlArcano.Runtime",runtime,[core,openfracture,packages["Unity.InputSystem"],packages["UnityEngine.UI"],packages["Unity.RenderPipelines.Core.Runtime"],packages["Unity.RenderPipelines.Core.Runtime.Shared"],packages["Unity.RenderPipelines.Universal.Runtime"]])
     editor=compile("BrawlArcano.Editor",allfiles(source/"Editor"),[core,runtime_dll,packages["Unity.InputSystem"],packages["Unity.RenderPipelines.Core.Runtime"],packages["Unity.RenderPipelines.Core.Runtime.Shared"],packages["Unity.RenderPipelines.Universal.Runtime"],packages["Unity.RenderPipelines.Universal.Editor"],packages["Unity.RenderPipelines.Core.Editor"]])
-    net=compile("BrawlArcano.Networking",allfiles(source/"Networking"),[nuget])
+    net=compile("BrawlArcano.Networking",allfiles(source/"Networking"),[nuget,runtime_dll])
     compile("BrawlArcano.EditModeTests",allfiles(source/"Tests/EditMode"),[core,runtime_dll,editor,*tests])
-    compile("BrawlArcano.PlayModeTests",allfiles(source/"Tests/PlayMode"),[core,runtime_dll,packages["UnityEngine.TestRunner"],packages["UnityEditor.TestRunner"],nunit])
-    print("REFERENCE COMPILE PASS: 6 assemblies against actual Unity Editor/template DLLs; licensed editor import remains separate.")
+    compile("BrawlArcano.PlayModeTests",allfiles(source/"Tests/PlayMode"),[core,runtime_dll,packages["UnityEngine.UI"],packages["Unity.InputSystem"],packages["Unity.RenderPipelines.Core.Runtime"],packages["Unity.RenderPipelines.Core.Runtime.Shared"],packages["Unity.RenderPipelines.Universal.Runtime"],packages["UnityEngine.TestRunner"],packages["UnityEditor.TestRunner"],nunit])
+    print("REFERENCE COMPILE PASS: 7 assemblies against actual Unity Editor/template DLLs; licensed editor import remains separate.")
 if __name__=="__main__":main(*sys.argv[1:])

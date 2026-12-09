@@ -1,0 +1,3488 @@
+{
+  "schema": "destruction.kit_layout.v1",
+  "kind": "floor",
+  "generator": "floor_27_factory",
+  "seed": 27,
+  "chunks": [
+    {
+      "id": "Block_RuinBase_000",
+      "name": "Block_RuinBase_000",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        -2.21717331674294,
+        0.13861917357356146,
+        -2.2222222222222223
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2772383471471229,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_001",
+      "name": "Block_RuinBase_001",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        -2.206682624131848,
+        0.13154964352723425,
+        -1.6666666666666665
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2630992870544685,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_002",
+      "name": "Block_RuinBase_002",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        -2.2369996682191493,
+        0.14033960401977522,
+        -1.1111111111111112
+      ],
+      "size": [
+        0.5333333333333333,
+        0.28067920803955043,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_003",
+      "name": "Block_RuinBase_003",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        -2.2278979560671655,
+        0.13401324607490098,
+        -0.5555555555555554
+      ],
+      "size": [
+        0.5333333333333333,
+        0.26802649214980195,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_004",
+      "name": "Block_RuinBase_004",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        -2.2115167842364247,
+        0.13136668677530994,
+        0.0
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2627333735506199,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_005",
+      "name": "Block_RuinBase_005",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        -2.2082930529685587,
+        0.1356763729445546,
+        0.5555555555555558
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2713527458891092,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_006",
+      "name": "Block_RuinBase_006",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        -2.2367967569602034,
+        0.141649373138889,
+        1.1111111111111112
+      ],
+      "size": [
+        0.5333333333333333,
+        0.283298746277778,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_007",
+      "name": "Block_RuinBase_007",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        -2.2197402727569178,
+        0.1299022497158583,
+        1.666666666666667
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2598044994317166,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_008",
+      "name": "Block_RuinBase_008",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        -2.2107105212011975,
+        0.13964741078205925,
+        2.2222222222222223
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2792948215641185,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_009",
+      "name": "Block_RuinBase_009",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        -1.6585009109045648,
+        0.13800539483541813,
+        -2.2222222222222223
+      ],
+      "size": [
+        0.5333333333333333,
+        0.27601078967083625,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageLower_000",
+      "name": "Block_DamageLower_000",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        -1.6499146888959642,
+        0.1289694495814312,
+        -1.6666666666666665
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2579388991628624,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageLower_001",
+      "name": "Block_DamageLower_001",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        -1.650536011677886,
+        0.13779847317262853,
+        -1.1111111111111112
+      ],
+      "size": [
+        0.5333333333333333,
+        0.27559694634525705,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageLower_002",
+      "name": "Block_DamageLower_002",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        -1.6750667421270709,
+        0.1373742157635309,
+        -0.5555555555555554
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2747484315270618,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageMiddle_000",
+      "name": "Block_DamageMiddle_000",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        -1.6721803687557026,
+        0.13790440003264398,
+        0.0
+      ],
+      "size": [
+        0.5333333333333333,
+        0.27580880006528796,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageMiddle_001",
+      "name": "Block_DamageMiddle_001",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        -1.6597222662541251,
+        0.13613927117268446,
+        0.5555555555555558
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2722785423453689,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageMiddle_002",
+      "name": "Block_DamageMiddle_002",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        -1.6803095625203779,
+        0.1342871724585238,
+        1.1111111111111112
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2685743449170476,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageTop_000",
+      "name": "Block_DamageTop_000",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        -1.6733974443848887,
+        0.13929175515131326,
+        1.666666666666667
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2785835103026265,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_010",
+      "name": "Block_RuinBase_010",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        -1.6520049542788846,
+        0.13965914589105313,
+        2.2222222222222223
+      ],
+      "size": [
+        0.5333333333333333,
+        0.27931829178210626,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_011",
+      "name": "Block_RuinBase_011",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        -1.110074652865542,
+        0.13118255144979069,
+        -2.2222222222222223
+      ],
+      "size": [
+        0.5333333333333333,
+        0.26236510289958137,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageLower_003",
+      "name": "Block_DamageLower_003",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        -1.1040547749529328,
+        0.1325108039674459,
+        -1.6666666666666665
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2650216079348918,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageLower_004",
+      "name": "Block_DamageLower_004",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        -1.0942030403253244,
+        0.13122073057336214,
+        -1.1111111111111112
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2624414611467243,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageLower_005",
+      "name": "Block_DamageLower_005",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        -1.0951910114793355,
+        0.12901068504697816,
+        -0.5555555555555554
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2580213700939563,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageMiddle_003",
+      "name": "Block_DamageMiddle_003",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        -1.1016009400915168,
+        0.13364900407832425,
+        0.0
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2672980081566485,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageMiddle_004",
+      "name": "Block_DamageMiddle_004",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        -1.1085925207387681,
+        0.13462136749408973,
+        0.5555555555555558
+      ],
+      "size": [
+        0.5333333333333333,
+        0.26924273498817947,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageMiddle_005",
+      "name": "Block_DamageMiddle_005",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        -1.1176419625357081,
+        0.13492759037475316,
+        1.1111111111111112
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2698551807495063,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageTop_001",
+      "name": "Block_DamageTop_001",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        -1.1003738819881526,
+        0.1337378872377992,
+        1.666666666666667
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2674757744755984,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_012",
+      "name": "Block_RuinBase_012",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        -1.1158393827941386,
+        0.13974008593049386,
+        2.2222222222222223
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2794801718609877,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_013",
+      "name": "Block_RuinBase_013",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        -0.5665134677292565,
+        0.1338035502337133,
+        -2.2222222222222223
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2676071004674266,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageLower_006",
+      "name": "Block_DamageLower_006",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        -0.5549960449364341,
+        0.1360429290673839,
+        -1.6666666666666665
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2720858581347678,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageLower_007",
+      "name": "Block_DamageLower_007",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        -0.5667770647210922,
+        0.1395020246855284,
+        -1.1111111111111112
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2790040493710568,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageLower_008",
+      "name": "Block_DamageLower_008",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        -0.5559249335940936,
+        0.1300802683016974,
+        -0.5555555555555554
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2601605366033948,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageMiddle_006",
+      "name": "Block_DamageMiddle_006",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        -0.5610510687416589,
+        0.1296007899187738,
+        0.0
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2592015798375476,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageMiddle_007",
+      "name": "Block_DamageMiddle_007",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        -0.5608684133352473,
+        0.13040036282410872,
+        0.5555555555555558
+      ],
+      "size": [
+        0.5333333333333333,
+        0.26080072564821744,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageMiddle_008",
+      "name": "Block_DamageMiddle_008",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        -0.5639076019329575,
+        0.1365826412747411,
+        1.1111111111111112
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2731652825494822,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageTop_002",
+      "name": "Block_DamageTop_002",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        -0.5491111687246172,
+        0.1329974717854866,
+        1.666666666666667
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2659949435709732,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_014",
+      "name": "Block_RuinBase_014",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        -0.5567981179413377,
+        0.13598506693574,
+        2.2222222222222223
+      ],
+      "size": [
+        0.5333333333333333,
+        0.27197013387148,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_015",
+      "name": "Block_RuinBase_015",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        0.002918903058504418,
+        0.14149724094859928,
+        -2.2222222222222223
+      ],
+      "size": [
+        0.5333333333333333,
+        0.28299448189719856,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageLower_009",
+      "name": "Block_DamageLower_009",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        -0.009635598733455463,
+        0.13962715769623915,
+        -1.6666666666666665
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2792543153924783,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageLower_010",
+      "name": "Block_DamageLower_010",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        0.0018452239368047945,
+        0.14132344594568183,
+        -1.1111111111111112
+      ],
+      "size": [
+        0.5333333333333333,
+        0.28264689189136366,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageLower_011",
+      "name": "Block_DamageLower_011",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        0.0062937796422219755,
+        0.12885445182543578,
+        -0.5555555555555554
+      ],
+      "size": [
+        0.5333333333333333,
+        0.25770890365087157,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageMiddle_009",
+      "name": "Block_DamageMiddle_009",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        -0.015045085618807817,
+        0.13995996870886523,
+        0.0
+      ],
+      "size": [
+        0.5333333333333333,
+        0.27991993741773047,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageMiddle_010",
+      "name": "Block_DamageMiddle_010",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        -0.006930536346242054,
+        0.13739879429616392,
+        0.5555555555555558
+      ],
+      "size": [
+        0.5333333333333333,
+        0.27479758859232783,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageMiddle_011",
+      "name": "Block_DamageMiddle_011",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        -0.01369871155104142,
+        0.1366701472127491,
+        1.1111111111111112
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2733402944254982,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageTop_003",
+      "name": "Block_DamageTop_003",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        -0.0030381303327994325,
+        0.1352483469300855,
+        1.666666666666667
+      ],
+      "size": [
+        0.5333333333333333,
+        0.270496693860171,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_016",
+      "name": "Block_RuinBase_016",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        -0.016882044403672095,
+        0.141340240700744,
+        2.2222222222222223
+      ],
+      "size": [
+        0.5333333333333333,
+        0.282680481401488,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_017",
+      "name": "Block_RuinBase_017",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        0.5672507086873286,
+        0.13918994261773962,
+        -2.2222222222222223
+      ],
+      "size": [
+        0.5333333333333333,
+        0.27837988523547924,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageLower_012",
+      "name": "Block_DamageLower_012",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        0.5596690775670959,
+        0.13197604287962358,
+        -1.6666666666666665
+      ],
+      "size": [
+        0.5333333333333333,
+        0.26395208575924717,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageLower_013",
+      "name": "Block_DamageLower_013",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        0.545077297598938,
+        0.14053061809279307,
+        -1.1111111111111112
+      ],
+      "size": [
+        0.5333333333333333,
+        0.28106123618558615,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageLower_014",
+      "name": "Block_DamageLower_014",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        0.549753644814337,
+        0.13417165705538037,
+        -0.5555555555555554
+      ],
+      "size": [
+        0.5333333333333333,
+        0.26834331411076073,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageMiddle_012",
+      "name": "Block_DamageMiddle_012",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        0.5684757421059881,
+        0.13362807987773262,
+        0.0
+      ],
+      "size": [
+        0.5333333333333333,
+        0.26725615975546524,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageMiddle_013",
+      "name": "Block_DamageMiddle_013",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        0.5723203737727424,
+        0.13136848534104018,
+        0.5555555555555558
+      ],
+      "size": [
+        0.5333333333333333,
+        0.26273697068208035,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageMiddle_014",
+      "name": "Block_DamageMiddle_014",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        0.5675092680238777,
+        0.13292229261739763,
+        1.1111111111111112
+      ],
+      "size": [
+        0.5333333333333333,
+        0.26584458523479526,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageTop_004",
+      "name": "Block_DamageTop_004",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        0.5432213986422271,
+        0.1352731656794837,
+        1.666666666666667
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2705463313589674,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_018",
+      "name": "Block_RuinBase_018",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        0.5665869246175944,
+        0.1302347294364461,
+        2.2222222222222223
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2604694588728922,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_019",
+      "name": "Block_RuinBase_019",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        1.1143367766098475,
+        0.1407814904624619,
+        -2.2222222222222223
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2815629809249238,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageLower_015",
+      "name": "Block_DamageLower_015",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        1.0951436514056863,
+        0.1356731375504913,
+        -1.6666666666666665
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2713462751009826,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageLower_016",
+      "name": "Block_DamageLower_016",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        1.1047289205124788,
+        0.13534415222252802,
+        -1.1111111111111112
+      ],
+      "size": [
+        0.5333333333333333,
+        0.27068830444505604,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageLower_017",
+      "name": "Block_DamageLower_017",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        1.1223710395565893,
+        0.13492030319321677,
+        -0.5555555555555554
+      ],
+      "size": [
+        0.5333333333333333,
+        0.26984060638643353,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageMiddle_015",
+      "name": "Block_DamageMiddle_015",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        1.104446534392829,
+        0.13164852851280165,
+        0.0
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2632970570256033,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageMiddle_016",
+      "name": "Block_DamageMiddle_016",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        1.1218860241654478,
+        0.130903277937037,
+        0.5555555555555558
+      ],
+      "size": [
+        0.5333333333333333,
+        0.261806555874074,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageMiddle_017",
+      "name": "Block_DamageMiddle_017",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        1.1184347186399912,
+        0.1427385982450839,
+        1.1111111111111112
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2854771964901678,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageTop_005",
+      "name": "Block_DamageTop_005",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        1.1176310003911145,
+        0.14141634268742242,
+        1.666666666666667
+      ],
+      "size": [
+        0.5333333333333333,
+        0.28283268537484485,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_020",
+      "name": "Block_RuinBase_020",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        1.098360986596697,
+        0.13731321299834565,
+        2.2222222222222223
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2746264259966913,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_021",
+      "name": "Block_RuinBase_021",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        1.6703398494355954,
+        0.12990982891483283,
+        -2.2222222222222223
+      ],
+      "size": [
+        0.5333333333333333,
+        0.25981965782966565,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageLower_018",
+      "name": "Block_DamageLower_018",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        1.6644133724580867,
+        0.1330864086077464,
+        -1.6666666666666665
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2661728172154928,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageLower_019",
+      "name": "Block_DamageLower_019",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        1.6539570367399712,
+        0.13440835890807615,
+        -1.1111111111111112
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2688167178161523,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageLower_020",
+      "name": "Block_DamageLower_020",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        1.6526189317707956,
+        0.14168132809741418,
+        -0.5555555555555554
+      ],
+      "size": [
+        0.5333333333333333,
+        0.28336265619482837,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageMiddle_018",
+      "name": "Block_DamageMiddle_018",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        1.6553080805014793,
+        0.13644133922989685,
+        0.0
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2728826784597937,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageMiddle_019",
+      "name": "Block_DamageMiddle_019",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        1.673794111399746,
+        0.1290842055605618,
+        0.5555555555555558
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2581684111211236,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageMiddle_020",
+      "name": "Block_DamageMiddle_020",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        1.6816709794136158,
+        0.1416751346819663,
+        1.1111111111111112
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2833502693639326,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_DamageTop_006",
+      "name": "Block_DamageTop_006",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.88,
+      "center": [
+        1.6693952436570108,
+        0.13609494133188182,
+        1.666666666666667
+      ],
+      "size": [
+        0.5333333333333333,
+        0.27218988266376365,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_022",
+      "name": "Block_RuinBase_022",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        1.6785885022314269,
+        0.13722630799643676,
+        2.2222222222222223
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2744526159928735,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_023",
+      "name": "Block_RuinBase_023",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        2.21276597523174,
+        0.141820658653714,
+        -2.2222222222222223
+      ],
+      "size": [
+        0.5333333333333333,
+        0.283641317307428,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_024",
+      "name": "Block_RuinBase_024",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        2.2121130615396982,
+        0.1366179728267874,
+        -1.6666666666666665
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2732359456535748,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_025",
+      "name": "Block_RuinBase_025",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        2.223794219398981,
+        0.13952660163202338,
+        -1.1111111111111112
+      ],
+      "size": [
+        0.5333333333333333,
+        0.27905320326404676,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_026",
+      "name": "Block_RuinBase_026",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        2.217654266767112,
+        0.13768803402360197,
+        -0.5555555555555554
+      ],
+      "size": [
+        0.5333333333333333,
+        0.27537606804720394,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_027",
+      "name": "Block_RuinBase_027",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        2.2123109403036705,
+        0.13854227104090916,
+        0.0
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2770845420818183,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_028",
+      "name": "Block_RuinBase_028",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        2.2107231746320766,
+        0.1336946065855713,
+        0.5555555555555558
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2673892131711426,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_029",
+      "name": "Block_RuinBase_029",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        2.222940471132045,
+        0.1389694446541809,
+        1.1111111111111112
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2779388893083618,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_030",
+      "name": "Block_RuinBase_030",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        2.236108741488917,
+        0.14228112499207293,
+        1.666666666666667
+      ],
+      "size": [
+        0.5333333333333333,
+        0.28456224998414587,
+        0.5333333333333333
+      ]
+    },
+    {
+      "id": "Block_RuinBase_031",
+      "name": "Block_RuinBase_031",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "strength": 1.05,
+      "center": [
+        2.2212191483324153,
+        0.12972651520242195,
+        2.2222222222222223
+      ],
+      "size": [
+        0.5333333333333333,
+        0.2594530304048439,
+        0.5333333333333333
+      ]
+    }
+  ],
+  "bonds": [
+    {
+      "a": "Block_RuinBase_000",
+      "b": "Block_RuinBase_001",
+      "kind": "contact",
+      "strength": 1.134,
+      "area": 0.2463
+    },
+    {
+      "a": "Block_RuinBase_000",
+      "b": "Block_RuinBase_009",
+      "kind": "contact",
+      "strength": 0.861,
+      "area": 0.2587
+    },
+    {
+      "a": "Block_RuinBase_000",
+      "b": "Block_DamageLower_000",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.037
+    },
+    {
+      "a": "Block_RuinBase_001",
+      "b": "Block_RuinBase_002",
+      "kind": "contact",
+      "strength": 1.134,
+      "area": 0.2387
+    },
+    {
+      "a": "Block_RuinBase_001",
+      "b": "Block_RuinBase_009",
+      "kind": "contact",
+      "strength": 1.134,
+      "area": 0.0403
+    },
+    {
+      "a": "Block_RuinBase_001",
+      "b": "Block_DamageLower_000",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2469
+    },
+    {
+      "a": "Block_RuinBase_001",
+      "b": "Block_DamageLower_001",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0375
+    },
+    {
+      "a": "Block_RuinBase_002",
+      "b": "Block_RuinBase_003",
+      "kind": "contact",
+      "strength": 1.134,
+      "area": 0.25
+    },
+    {
+      "a": "Block_RuinBase_002",
+      "b": "Block_DamageLower_000",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.037
+    },
+    {
+      "a": "Block_RuinBase_002",
+      "b": "Block_DamageLower_001",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2585
+    },
+    {
+      "a": "Block_RuinBase_002",
+      "b": "Block_DamageLower_002",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0386
+    },
+    {
+      "a": "Block_RuinBase_003",
+      "b": "Block_RuinBase_004",
+      "kind": "contact",
+      "strength": 1.134,
+      "area": 0.2438
+    },
+    {
+      "a": "Block_RuinBase_003",
+      "b": "Block_DamageLower_001",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0379
+    },
+    {
+      "a": "Block_RuinBase_003",
+      "b": "Block_DamageLower_002",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2535
+    },
+    {
+      "a": "Block_RuinBase_003",
+      "b": "Block_DamageMiddle_000",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0379
+    },
+    {
+      "a": "Block_RuinBase_004",
+      "b": "Block_RuinBase_005",
+      "kind": "contact",
+      "strength": 1.134,
+      "area": 0.2488
+    },
+    {
+      "a": "Block_RuinBase_004",
+      "b": "Block_DamageLower_002",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0447
+    },
+    {
+      "a": "Block_RuinBase_004",
+      "b": "Block_DamageMiddle_000",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2501
+    },
+    {
+      "a": "Block_RuinBase_004",
+      "b": "Block_DamageMiddle_001",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0389
+    },
+    {
+      "a": "Block_RuinBase_005",
+      "b": "Block_RuinBase_006",
+      "kind": "contact",
+      "strength": 1.134,
+      "area": 0.2445
+    },
+    {
+      "a": "Block_RuinBase_005",
+      "b": "Block_DamageMiddle_000",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0459
+    },
+    {
+      "a": "Block_RuinBase_005",
+      "b": "Block_DamageMiddle_001",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2557
+    },
+    {
+      "a": "Block_RuinBase_005",
+      "b": "Block_DamageMiddle_002",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0487
+    },
+    {
+      "a": "Block_RuinBase_006",
+      "b": "Block_RuinBase_007",
+      "kind": "contact",
+      "strength": 1.134,
+      "area": 0.2417
+    },
+    {
+      "a": "Block_RuinBase_006",
+      "b": "Block_DamageMiddle_001",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0384
+    },
+    {
+      "a": "Block_RuinBase_006",
+      "b": "Block_DamageMiddle_002",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2539
+    },
+    {
+      "a": "Block_RuinBase_006",
+      "b": "Block_DamageTop_000",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.039
+    },
+    {
+      "a": "Block_RuinBase_007",
+      "b": "Block_RuinBase_008",
+      "kind": "contact",
+      "strength": 1.134,
+      "area": 0.2447
+    },
+    {
+      "a": "Block_RuinBase_007",
+      "b": "Block_DamageMiddle_002",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0433
+    },
+    {
+      "a": "Block_RuinBase_007",
+      "b": "Block_DamageTop_000",
+      "kind": "contact",
+      "strength": 0.5628,
+      "area": 0.2481
+    },
+    {
+      "a": "Block_RuinBase_007",
+      "b": "Block_RuinBase_010",
+      "kind": "contact",
+      "strength": 1.134,
+      "area": 0.0371
+    },
+    {
+      "a": "Block_RuinBase_008",
+      "b": "Block_DamageTop_000",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.0462
+    },
+    {
+      "a": "Block_RuinBase_008",
+      "b": "Block_RuinBase_010",
+      "kind": "contact",
+      "strength": 0.861,
+      "area": 0.2609
+    },
+    {
+      "a": "Block_RuinBase_009",
+      "b": "Block_DamageLower_000",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2437
+    },
+    {
+      "a": "Block_RuinBase_009",
+      "b": "Block_RuinBase_011",
+      "kind": "contact",
+      "strength": 0.861,
+      "area": 0.2498
+    },
+    {
+      "a": "Block_RuinBase_009",
+      "b": "Block_DamageLower_003",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0381
+    },
+    {
+      "a": "Block_DamageLower_000",
+      "b": "Block_DamageLower_001",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2467
+    },
+    {
+      "a": "Block_DamageLower_000",
+      "b": "Block_RuinBase_011",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0429
+    },
+    {
+      "a": "Block_DamageLower_000",
+      "b": "Block_DamageLower_003",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2469
+    },
+    {
+      "a": "Block_DamageLower_000",
+      "b": "Block_DamageLower_004",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.037
+    },
+    {
+      "a": "Block_DamageLower_001",
+      "b": "Block_DamageLower_002",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2482
+    },
+    {
+      "a": "Block_DamageLower_001",
+      "b": "Block_DamageLower_003",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0411
+    },
+    {
+      "a": "Block_DamageLower_001",
+      "b": "Block_DamageLower_004",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2499
+    },
+    {
+      "a": "Block_DamageLower_001",
+      "b": "Block_DamageLower_005",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.037
+    },
+    {
+      "a": "Block_DamageLower_002",
+      "b": "Block_DamageMiddle_000",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2568
+    },
+    {
+      "a": "Block_DamageLower_002",
+      "b": "Block_DamageLower_004",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0374
+    },
+    {
+      "a": "Block_DamageLower_002",
+      "b": "Block_DamageLower_005",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.247
+    },
+    {
+      "a": "Block_DamageLower_002",
+      "b": "Block_DamageMiddle_003",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0379
+    },
+    {
+      "a": "Block_DamageMiddle_000",
+      "b": "Block_DamageMiddle_001",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2514
+    },
+    {
+      "a": "Block_DamageMiddle_000",
+      "b": "Block_DamageLower_005",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.037
+    },
+    {
+      "a": "Block_DamageMiddle_000",
+      "b": "Block_DamageMiddle_003",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.253
+    },
+    {
+      "a": "Block_DamageMiddle_000",
+      "b": "Block_DamageMiddle_004",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0381
+    },
+    {
+      "a": "Block_DamageMiddle_001",
+      "b": "Block_DamageMiddle_002",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2459
+    },
+    {
+      "a": "Block_DamageMiddle_001",
+      "b": "Block_DamageMiddle_003",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0379
+    },
+    {
+      "a": "Block_DamageMiddle_001",
+      "b": "Block_DamageMiddle_004",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2543
+    },
+    {
+      "a": "Block_DamageMiddle_001",
+      "b": "Block_DamageMiddle_005",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0434
+    },
+    {
+      "a": "Block_DamageMiddle_002",
+      "b": "Block_DamageTop_000",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.2512
+    },
+    {
+      "a": "Block_DamageMiddle_002",
+      "b": "Block_DamageMiddle_004",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.038
+    },
+    {
+      "a": "Block_DamageMiddle_002",
+      "b": "Block_DamageMiddle_005",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2539
+    },
+    {
+      "a": "Block_DamageMiddle_002",
+      "b": "Block_DamageTop_001",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.0379
+    },
+    {
+      "a": "Block_DamageTop_000",
+      "b": "Block_RuinBase_010",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.2519
+    },
+    {
+      "a": "Block_DamageTop_000",
+      "b": "Block_DamageMiddle_005",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.0381
+    },
+    {
+      "a": "Block_DamageTop_000",
+      "b": "Block_DamageTop_001",
+      "kind": "contact",
+      "strength": 0.5628,
+      "area": 0.2532
+    },
+    {
+      "a": "Block_DamageTop_000",
+      "b": "Block_RuinBase_012",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.039
+    },
+    {
+      "a": "Block_RuinBase_010",
+      "b": "Block_DamageTop_001",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.0394
+    },
+    {
+      "a": "Block_RuinBase_010",
+      "b": "Block_RuinBase_012",
+      "kind": "contact",
+      "strength": 0.861,
+      "area": 0.2609
+    },
+    {
+      "a": "Block_RuinBase_011",
+      "b": "Block_DamageLower_003",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2475
+    },
+    {
+      "a": "Block_RuinBase_011",
+      "b": "Block_RuinBase_013",
+      "kind": "contact",
+      "strength": 0.861,
+      "area": 0.2498
+    },
+    {
+      "a": "Block_RuinBase_011",
+      "b": "Block_DamageLower_006",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0376
+    },
+    {
+      "a": "Block_DamageLower_003",
+      "b": "Block_DamageLower_004",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2461
+    },
+    {
+      "a": "Block_DamageLower_003",
+      "b": "Block_RuinBase_013",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0446
+    },
+    {
+      "a": "Block_DamageLower_003",
+      "b": "Block_DamageLower_006",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2515
+    },
+    {
+      "a": "Block_DamageLower_003",
+      "b": "Block_DamageLower_007",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0447
+    },
+    {
+      "a": "Block_DamageLower_004",
+      "b": "Block_DamageLower_005",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2466
+    },
+    {
+      "a": "Block_DamageLower_004",
+      "b": "Block_DamageLower_006",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0436
+    },
+    {
+      "a": "Block_DamageLower_004",
+      "b": "Block_DamageLower_007",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2499
+    },
+    {
+      "a": "Block_DamageLower_004",
+      "b": "Block_DamageLower_008",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0437
+    },
+    {
+      "a": "Block_DamageLower_005",
+      "b": "Block_DamageMiddle_003",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2446
+    },
+    {
+      "a": "Block_DamageLower_005",
+      "b": "Block_DamageLower_007",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0472
+    },
+    {
+      "a": "Block_DamageLower_005",
+      "b": "Block_DamageLower_008",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.247
+    },
+    {
+      "a": "Block_DamageLower_005",
+      "b": "Block_DamageMiddle_006",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0451
+    },
+    {
+      "a": "Block_DamageMiddle_003",
+      "b": "Block_DamageMiddle_004",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2503
+    },
+    {
+      "a": "Block_DamageMiddle_003",
+      "b": "Block_DamageLower_008",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0409
+    },
+    {
+      "a": "Block_DamageMiddle_003",
+      "b": "Block_DamageMiddle_006",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2477
+    },
+    {
+      "a": "Block_DamageMiddle_003",
+      "b": "Block_DamageMiddle_007",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0429
+    },
+    {
+      "a": "Block_DamageMiddle_004",
+      "b": "Block_DamageMiddle_005",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2508
+    },
+    {
+      "a": "Block_DamageMiddle_004",
+      "b": "Block_DamageMiddle_006",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0401
+    },
+    {
+      "a": "Block_DamageMiddle_004",
+      "b": "Block_DamageMiddle_007",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2488
+    },
+    {
+      "a": "Block_DamageMiddle_004",
+      "b": "Block_DamageMiddle_008",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0423
+    },
+    {
+      "a": "Block_DamageMiddle_005",
+      "b": "Block_DamageTop_001",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.2465
+    },
+    {
+      "a": "Block_DamageMiddle_005",
+      "b": "Block_DamageMiddle_007",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0372
+    },
+    {
+      "a": "Block_DamageMiddle_005",
+      "b": "Block_DamageMiddle_008",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2547
+    },
+    {
+      "a": "Block_DamageMiddle_005",
+      "b": "Block_DamageTop_002",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.0377
+    },
+    {
+      "a": "Block_DamageTop_001",
+      "b": "Block_RuinBase_012",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.2472
+    },
+    {
+      "a": "Block_DamageTop_001",
+      "b": "Block_DamageMiddle_008",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.0453
+    },
+    {
+      "a": "Block_DamageTop_001",
+      "b": "Block_DamageTop_002",
+      "kind": "contact",
+      "strength": 0.5628,
+      "area": 0.2522
+    },
+    {
+      "a": "Block_DamageTop_001",
+      "b": "Block_RuinBase_014",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.0425
+    },
+    {
+      "a": "Block_RuinBase_012",
+      "b": "Block_DamageTop_002",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.0377
+    },
+    {
+      "a": "Block_RuinBase_012",
+      "b": "Block_RuinBase_014",
+      "kind": "contact",
+      "strength": 0.861,
+      "area": 0.2561
+    },
+    {
+      "a": "Block_RuinBase_013",
+      "b": "Block_DamageLower_006",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2488
+    },
+    {
+      "a": "Block_RuinBase_013",
+      "b": "Block_RuinBase_015",
+      "kind": "contact",
+      "strength": 0.861,
+      "area": 0.2532
+    },
+    {
+      "a": "Block_RuinBase_013",
+      "b": "Block_DamageLower_009",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0379
+    },
+    {
+      "a": "Block_DamageLower_006",
+      "b": "Block_DamageLower_007",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2515
+    },
+    {
+      "a": "Block_DamageLower_006",
+      "b": "Block_RuinBase_015",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0383
+    },
+    {
+      "a": "Block_DamageLower_006",
+      "b": "Block_DamageLower_009",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2562
+    },
+    {
+      "a": "Block_DamageLower_006",
+      "b": "Block_DamageLower_010",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0383
+    },
+    {
+      "a": "Block_DamageLower_007",
+      "b": "Block_DamageLower_008",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2442
+    },
+    {
+      "a": "Block_DamageLower_007",
+      "b": "Block_DamageLower_009",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.039
+    },
+    {
+      "a": "Block_DamageLower_007",
+      "b": "Block_DamageLower_010",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2607
+    },
+    {
+      "a": "Block_DamageLower_007",
+      "b": "Block_DamageLower_011",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0369
+    },
+    {
+      "a": "Block_DamageLower_008",
+      "b": "Block_DamageMiddle_006",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2458
+    },
+    {
+      "a": "Block_DamageLower_008",
+      "b": "Block_DamageLower_010",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0372
+    },
+    {
+      "a": "Block_DamageLower_008",
+      "b": "Block_DamageLower_011",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2468
+    },
+    {
+      "a": "Block_DamageLower_008",
+      "b": "Block_DamageMiddle_009",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0428
+    },
+    {
+      "a": "Block_DamageMiddle_006",
+      "b": "Block_DamageMiddle_007",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2477
+    },
+    {
+      "a": "Block_DamageMiddle_006",
+      "b": "Block_DamageLower_011",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0369
+    },
+    {
+      "a": "Block_DamageMiddle_006",
+      "b": "Block_DamageMiddle_009",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2477
+    },
+    {
+      "a": "Block_DamageMiddle_006",
+      "b": "Block_DamageMiddle_010",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0376
+    },
+    {
+      "a": "Block_DamageMiddle_007",
+      "b": "Block_DamageMiddle_008",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2476
+    },
+    {
+      "a": "Block_DamageMiddle_007",
+      "b": "Block_DamageMiddle_009",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0409
+    },
+    {
+      "a": "Block_DamageMiddle_007",
+      "b": "Block_DamageMiddle_010",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2488
+    },
+    {
+      "a": "Block_DamageMiddle_007",
+      "b": "Block_DamageMiddle_011",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0404
+    },
+    {
+      "a": "Block_DamageMiddle_008",
+      "b": "Block_DamageTop_002",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.2465
+    },
+    {
+      "a": "Block_DamageMiddle_008",
+      "b": "Block_DamageMiddle_010",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0384
+    },
+    {
+      "a": "Block_DamageMiddle_008",
+      "b": "Block_DamageMiddle_011",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2569
+    },
+    {
+      "a": "Block_DamageMiddle_008",
+      "b": "Block_DamageTop_003",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.0382
+    },
+    {
+      "a": "Block_DamageTop_002",
+      "b": "Block_RuinBase_014",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.2492
+    },
+    {
+      "a": "Block_DamageTop_002",
+      "b": "Block_DamageMiddle_011",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.0455
+    },
+    {
+      "a": "Block_DamageTop_002",
+      "b": "Block_DamageTop_003",
+      "kind": "contact",
+      "strength": 0.5628,
+      "area": 0.2522
+    },
+    {
+      "a": "Block_DamageTop_002",
+      "b": "Block_RuinBase_016",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.0467
+    },
+    {
+      "a": "Block_RuinBase_014",
+      "b": "Block_DamageTop_003",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.0389
+    },
+    {
+      "a": "Block_RuinBase_014",
+      "b": "Block_RuinBase_016",
+      "kind": "contact",
+      "strength": 0.861,
+      "area": 0.2561
+    },
+    {
+      "a": "Block_RuinBase_015",
+      "b": "Block_DamageLower_009",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2558
+    },
+    {
+      "a": "Block_RuinBase_015",
+      "b": "Block_RuinBase_017",
+      "kind": "contact",
+      "strength": 0.861,
+      "area": 0.2603
+    },
+    {
+      "a": "Block_RuinBase_015",
+      "b": "Block_DamageLower_012",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0375
+    },
+    {
+      "a": "Block_DamageLower_009",
+      "b": "Block_DamageLower_010",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2563
+    },
+    {
+      "a": "Block_DamageLower_009",
+      "b": "Block_RuinBase_017",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.039
+    },
+    {
+      "a": "Block_DamageLower_009",
+      "b": "Block_DamageLower_012",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2508
+    },
+    {
+      "a": "Block_DamageLower_009",
+      "b": "Block_DamageLower_013",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0394
+    },
+    {
+      "a": "Block_DamageLower_010",
+      "b": "Block_DamageLower_011",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2451
+    },
+    {
+      "a": "Block_DamageLower_010",
+      "b": "Block_DamageLower_012",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0375
+    },
+    {
+      "a": "Block_DamageLower_010",
+      "b": "Block_DamageLower_013",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.262
+    },
+    {
+      "a": "Block_DamageLower_010",
+      "b": "Block_DamageLower_014",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0409
+    },
+    {
+      "a": "Block_DamageLower_011",
+      "b": "Block_DamageMiddle_009",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2387
+    },
+    {
+      "a": "Block_DamageLower_011",
+      "b": "Block_DamageLower_013",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0433
+    },
+    {
+      "a": "Block_DamageLower_011",
+      "b": "Block_DamageLower_014",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2468
+    },
+    {
+      "a": "Block_DamageLower_011",
+      "b": "Block_DamageMiddle_012",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0369
+    },
+    {
+      "a": "Block_DamageMiddle_009",
+      "b": "Block_DamageMiddle_010",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2547
+    },
+    {
+      "a": "Block_DamageMiddle_009",
+      "b": "Block_DamageLower_014",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.038
+    },
+    {
+      "a": "Block_DamageMiddle_009",
+      "b": "Block_DamageMiddle_012",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.253
+    },
+    {
+      "a": "Block_DamageMiddle_009",
+      "b": "Block_DamageMiddle_013",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0374
+    },
+    {
+      "a": "Block_DamageMiddle_010",
+      "b": "Block_DamageMiddle_011",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2543
+    },
+    {
+      "a": "Block_DamageMiddle_010",
+      "b": "Block_DamageMiddle_012",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0379
+    },
+    {
+      "a": "Block_DamageMiddle_010",
+      "b": "Block_DamageMiddle_013",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2501
+    },
+    {
+      "a": "Block_DamageMiddle_010",
+      "b": "Block_DamageMiddle_014",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0377
+    },
+    {
+      "a": "Block_DamageMiddle_011",
+      "b": "Block_DamageTop_003",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.251
+    },
+    {
+      "a": "Block_DamageMiddle_011",
+      "b": "Block_DamageMiddle_013",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0374
+    },
+    {
+      "a": "Block_DamageMiddle_011",
+      "b": "Block_DamageMiddle_014",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2521
+    },
+    {
+      "a": "Block_DamageMiddle_011",
+      "b": "Block_DamageTop_004",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.0382
+    },
+    {
+      "a": "Block_DamageTop_003",
+      "b": "Block_RuinBase_016",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.2497
+    },
+    {
+      "a": "Block_DamageTop_003",
+      "b": "Block_DamageMiddle_014",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.0377
+    },
+    {
+      "a": "Block_DamageTop_003",
+      "b": "Block_DamageTop_004",
+      "kind": "contact",
+      "strength": 0.5628,
+      "area": 0.2551
+    },
+    {
+      "a": "Block_DamageTop_003",
+      "b": "Block_RuinBase_018",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.0372
+    },
+    {
+      "a": "Block_RuinBase_016",
+      "b": "Block_DamageTop_004",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.0382
+    },
+    {
+      "a": "Block_RuinBase_016",
+      "b": "Block_RuinBase_018",
+      "kind": "contact",
+      "strength": 0.861,
+      "area": 0.2486
+    },
+    {
+      "a": "Block_RuinBase_017",
+      "b": "Block_DamageLower_012",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2479
+    },
+    {
+      "a": "Block_RuinBase_017",
+      "b": "Block_RuinBase_019",
+      "kind": "contact",
+      "strength": 0.861,
+      "area": 0.2603
+    },
+    {
+      "a": "Block_RuinBase_017",
+      "b": "Block_DamageLower_015",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0491
+    },
+    {
+      "a": "Block_DamageLower_012",
+      "b": "Block_DamageLower_013",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2452
+    },
+    {
+      "a": "Block_DamageLower_012",
+      "b": "Block_RuinBase_019",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0379
+    },
+    {
+      "a": "Block_DamageLower_012",
+      "b": "Block_DamageLower_015",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2508
+    },
+    {
+      "a": "Block_DamageLower_012",
+      "b": "Block_DamageLower_016",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0416
+    },
+    {
+      "a": "Block_DamageLower_013",
+      "b": "Block_DamageLower_014",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2519
+    },
+    {
+      "a": "Block_DamageLower_013",
+      "b": "Block_DamageLower_015",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0404
+    },
+    {
+      "a": "Block_DamageLower_013",
+      "b": "Block_DamageLower_016",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2552
+    },
+    {
+      "a": "Block_DamageLower_013",
+      "b": "Block_DamageLower_017",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0381
+    },
+    {
+      "a": "Block_DamageLower_014",
+      "b": "Block_DamageMiddle_012",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2458
+    },
+    {
+      "a": "Block_DamageLower_014",
+      "b": "Block_DamageLower_016",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0382
+    },
+    {
+      "a": "Block_DamageLower_014",
+      "b": "Block_DamageLower_017",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2537
+    },
+    {
+      "a": "Block_DamageLower_014",
+      "b": "Block_DamageMiddle_015",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0378
+    },
+    {
+      "a": "Block_DamageMiddle_012",
+      "b": "Block_DamageMiddle_013",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2486
+    },
+    {
+      "a": "Block_DamageMiddle_012",
+      "b": "Block_DamageLower_017",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0385
+    },
+    {
+      "a": "Block_DamageMiddle_012",
+      "b": "Block_DamageMiddle_015",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2504
+    },
+    {
+      "a": "Block_DamageMiddle_012",
+      "b": "Block_DamageMiddle_016",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0382
+    },
+    {
+      "a": "Block_DamageMiddle_013",
+      "b": "Block_DamageMiddle_014",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2482
+    },
+    {
+      "a": "Block_DamageMiddle_013",
+      "b": "Block_DamageMiddle_015",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0464
+    },
+    {
+      "a": "Block_DamageMiddle_013",
+      "b": "Block_DamageMiddle_016",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2494
+    },
+    {
+      "a": "Block_DamageMiddle_013",
+      "b": "Block_DamageMiddle_017",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.041
+    },
+    {
+      "a": "Block_DamageMiddle_014",
+      "b": "Block_DamageTop_004",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.2427
+    },
+    {
+      "a": "Block_DamageMiddle_014",
+      "b": "Block_DamageMiddle_016",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0378
+    },
+    {
+      "a": "Block_DamageMiddle_014",
+      "b": "Block_DamageMiddle_017",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2521
+    },
+    {
+      "a": "Block_DamageMiddle_014",
+      "b": "Block_DamageTop_005",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.0398
+    },
+    {
+      "a": "Block_DamageTop_004",
+      "b": "Block_RuinBase_018",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.2397
+    },
+    {
+      "a": "Block_DamageTop_004",
+      "b": "Block_DamageMiddle_017",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.0382
+    },
+    {
+      "a": "Block_DamageTop_004",
+      "b": "Block_DamageTop_005",
+      "kind": "contact",
+      "strength": 0.5628,
+      "area": 0.2552
+    },
+    {
+      "a": "Block_DamageTop_004",
+      "b": "Block_RuinBase_020",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.0383
+    },
+    {
+      "a": "Block_RuinBase_018",
+      "b": "Block_DamageTop_005",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.0389
+    },
+    {
+      "a": "Block_RuinBase_018",
+      "b": "Block_RuinBase_020",
+      "kind": "contact",
+      "strength": 0.861,
+      "area": 0.2486
+    },
+    {
+      "a": "Block_RuinBase_019",
+      "b": "Block_DamageLower_015",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2482
+    },
+    {
+      "a": "Block_RuinBase_019",
+      "b": "Block_RuinBase_021",
+      "kind": "contact",
+      "strength": 0.861,
+      "area": 0.2481
+    },
+    {
+      "a": "Block_RuinBase_019",
+      "b": "Block_DamageLower_018",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0399
+    },
+    {
+      "a": "Block_DamageLower_015",
+      "b": "Block_DamageLower_016",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2515
+    },
+    {
+      "a": "Block_DamageLower_015",
+      "b": "Block_RuinBase_021",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0371
+    },
+    {
+      "a": "Block_DamageLower_015",
+      "b": "Block_DamageLower_018",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2523
+    },
+    {
+      "a": "Block_DamageLower_015",
+      "b": "Block_DamageLower_019",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.038
+    },
+    {
+      "a": "Block_DamageLower_016",
+      "b": "Block_DamageLower_017",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2478
+    },
+    {
+      "a": "Block_DamageLower_016",
+      "b": "Block_DamageLower_018",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0378
+    },
+    {
+      "a": "Block_DamageLower_016",
+      "b": "Block_DamageLower_019",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.254
+    },
+    {
+      "a": "Block_DamageLower_016",
+      "b": "Block_DamageLower_020",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0412
+    },
+    {
+      "a": "Block_DamageLower_017",
+      "b": "Block_DamageMiddle_015",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2436
+    },
+    {
+      "a": "Block_DamageLower_017",
+      "b": "Block_DamageLower_019",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0473
+    },
+    {
+      "a": "Block_DamageLower_017",
+      "b": "Block_DamageLower_020",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2547
+    },
+    {
+      "a": "Block_DamageLower_017",
+      "b": "Block_DamageMiddle_018",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0469
+    },
+    {
+      "a": "Block_DamageMiddle_015",
+      "b": "Block_DamageMiddle_016",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2428
+    },
+    {
+      "a": "Block_DamageMiddle_015",
+      "b": "Block_DamageLower_020",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0403
+    },
+    {
+      "a": "Block_DamageMiddle_015",
+      "b": "Block_DamageMiddle_018",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2504
+    },
+    {
+      "a": "Block_DamageMiddle_015",
+      "b": "Block_DamageMiddle_019",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.037
+    },
+    {
+      "a": "Block_DamageMiddle_016",
+      "b": "Block_DamageMiddle_017",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2481
+    },
+    {
+      "a": "Block_DamageMiddle_016",
+      "b": "Block_DamageMiddle_018",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0458
+    },
+    {
+      "a": "Block_DamageMiddle_016",
+      "b": "Block_DamageMiddle_019",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2471
+    },
+    {
+      "a": "Block_DamageMiddle_016",
+      "b": "Block_DamageMiddle_020",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0373
+    },
+    {
+      "a": "Block_DamageMiddle_017",
+      "b": "Block_DamageTop_005",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.2629
+    },
+    {
+      "a": "Block_DamageMiddle_017",
+      "b": "Block_DamageMiddle_019",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0371
+    },
+    {
+      "a": "Block_DamageMiddle_017",
+      "b": "Block_DamageMiddle_020",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2635
+    },
+    {
+      "a": "Block_DamageMiddle_017",
+      "b": "Block_DamageTop_006",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.0401
+    },
+    {
+      "a": "Block_DamageTop_005",
+      "b": "Block_RuinBase_020",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.2502
+    },
+    {
+      "a": "Block_DamageTop_005",
+      "b": "Block_DamageMiddle_020",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.0394
+    },
+    {
+      "a": "Block_DamageTop_005",
+      "b": "Block_DamageTop_006",
+      "kind": "contact",
+      "strength": 0.5628,
+      "area": 0.2562
+    },
+    {
+      "a": "Block_DamageTop_005",
+      "b": "Block_RuinBase_022",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.0386
+    },
+    {
+      "a": "Block_RuinBase_020",
+      "b": "Block_DamageTop_006",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.0383
+    },
+    {
+      "a": "Block_RuinBase_020",
+      "b": "Block_RuinBase_022",
+      "kind": "contact",
+      "strength": 0.861,
+      "area": 0.2577
+    },
+    {
+      "a": "Block_RuinBase_021",
+      "b": "Block_DamageLower_018",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2459
+    },
+    {
+      "a": "Block_RuinBase_021",
+      "b": "Block_RuinBase_023",
+      "kind": "contact",
+      "strength": 0.861,
+      "area": 0.2481
+    },
+    {
+      "a": "Block_RuinBase_021",
+      "b": "Block_RuinBase_024",
+      "kind": "contact",
+      "strength": 1.134,
+      "area": 0.0424
+    },
+    {
+      "a": "Block_DamageLower_018",
+      "b": "Block_DamageLower_019",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2483
+    },
+    {
+      "a": "Block_DamageLower_018",
+      "b": "Block_RuinBase_023",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0405
+    },
+    {
+      "a": "Block_DamageLower_018",
+      "b": "Block_RuinBase_024",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2523
+    },
+    {
+      "a": "Block_DamageLower_018",
+      "b": "Block_RuinBase_025",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0378
+    },
+    {
+      "a": "Block_DamageLower_019",
+      "b": "Block_DamageLower_020",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2535
+    },
+    {
+      "a": "Block_DamageLower_019",
+      "b": "Block_RuinBase_024",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.038
+    },
+    {
+      "a": "Block_DamageLower_019",
+      "b": "Block_RuinBase_025",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.254
+    },
+    {
+      "a": "Block_DamageLower_019",
+      "b": "Block_RuinBase_026",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.038
+    },
+    {
+      "a": "Block_DamageLower_020",
+      "b": "Block_DamageMiddle_018",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2556
+    },
+    {
+      "a": "Block_DamageLower_020",
+      "b": "Block_RuinBase_025",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.039
+    },
+    {
+      "a": "Block_DamageLower_020",
+      "b": "Block_RuinBase_026",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2583
+    },
+    {
+      "a": "Block_DamageLower_020",
+      "b": "Block_RuinBase_027",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0388
+    },
+    {
+      "a": "Block_DamageMiddle_018",
+      "b": "Block_DamageMiddle_019",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2401
+    },
+    {
+      "a": "Block_DamageMiddle_018",
+      "b": "Block_RuinBase_026",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0384
+    },
+    {
+      "a": "Block_DamageMiddle_018",
+      "b": "Block_RuinBase_027",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2567
+    },
+    {
+      "a": "Block_DamageMiddle_018",
+      "b": "Block_RuinBase_028",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0379
+    },
+    {
+      "a": "Block_DamageMiddle_019",
+      "b": "Block_DamageMiddle_020",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.2441
+    },
+    {
+      "a": "Block_DamageMiddle_019",
+      "b": "Block_RuinBase_027",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0434
+    },
+    {
+      "a": "Block_DamageMiddle_019",
+      "b": "Block_RuinBase_028",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.2471
+    },
+    {
+      "a": "Block_DamageMiddle_019",
+      "b": "Block_RuinBase_029",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0394
+    },
+    {
+      "a": "Block_DamageMiddle_020",
+      "b": "Block_DamageTop_006",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.2514
+    },
+    {
+      "a": "Block_DamageMiddle_020",
+      "b": "Block_RuinBase_028",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0481
+    },
+    {
+      "a": "Block_DamageMiddle_020",
+      "b": "Block_RuinBase_029",
+      "kind": "contact",
+      "strength": 0.7216,
+      "area": 0.26
+    },
+    {
+      "a": "Block_DamageMiddle_020",
+      "b": "Block_RuinBase_030",
+      "kind": "contact",
+      "strength": 0.9504,
+      "area": 0.0399
+    },
+    {
+      "a": "Block_DamageTop_006",
+      "b": "Block_RuinBase_022",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.2526
+    },
+    {
+      "a": "Block_DamageTop_006",
+      "b": "Block_RuinBase_029",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.0391
+    },
+    {
+      "a": "Block_DamageTop_006",
+      "b": "Block_RuinBase_030",
+      "kind": "contact",
+      "strength": 0.5628,
+      "area": 0.2562
+    },
+    {
+      "a": "Block_DamageTop_006",
+      "b": "Block_RuinBase_031",
+      "kind": "contact",
+      "strength": 0.7413,
+      "area": 0.0385
+    },
+    {
+      "a": "Block_RuinBase_022",
+      "b": "Block_RuinBase_030",
+      "kind": "contact",
+      "strength": 1.134,
+      "area": 0.0386
+    },
+    {
+      "a": "Block_RuinBase_022",
+      "b": "Block_RuinBase_031",
+      "kind": "contact",
+      "strength": 0.861,
+      "area": 0.2479
+    },
+    {
+      "a": "Block_RuinBase_023",
+      "b": "Block_RuinBase_024",
+      "kind": "contact",
+      "strength": 1.134,
+      "area": 0.2567
+    },
+    {
+      "a": "Block_RuinBase_024",
+      "b": "Block_RuinBase_025",
+      "kind": "contact",
+      "strength": 1.134,
+      "area": 0.2523
+    },
+    {
+      "a": "Block_RuinBase_025",
+      "b": "Block_RuinBase_026",
+      "kind": "contact",
+      "strength": 1.134,
+      "area": 0.2559
+    },
+    {
+      "a": "Block_RuinBase_026",
+      "b": "Block_RuinBase_027",
+      "kind": "contact",
+      "strength": 1.134,
+      "area": 0.2562
+    },
+    {
+      "a": "Block_RuinBase_027",
+      "b": "Block_RuinBase_028",
+      "kind": "contact",
+      "strength": 1.134,
+      "area": 0.2525
+    },
+    {
+      "a": "Block_RuinBase_028",
+      "b": "Block_RuinBase_029",
+      "kind": "contact",
+      "strength": 1.134,
+      "area": 0.2484
+    },
+    {
+      "a": "Block_RuinBase_029",
+      "b": "Block_RuinBase_030",
+      "kind": "contact",
+      "strength": 1.134,
+      "area": 0.2547
+    },
+    {
+      "a": "Block_RuinBase_030",
+      "b": "Block_RuinBase_031",
+      "kind": "contact",
+      "strength": 1.134,
+      "area": 0.2423
+    }
+  ],
+  "anchors": [
+    "Block_RuinBase_000",
+    "Block_RuinBase_001",
+    "Block_RuinBase_002",
+    "Block_RuinBase_003",
+    "Block_RuinBase_004",
+    "Block_RuinBase_005",
+    "Block_RuinBase_006",
+    "Block_RuinBase_007",
+    "Block_RuinBase_008",
+    "Block_RuinBase_009",
+    "Block_RuinBase_010",
+    "Block_RuinBase_011",
+    "Block_RuinBase_012",
+    "Block_RuinBase_013",
+    "Block_RuinBase_014",
+    "Block_RuinBase_015",
+    "Block_RuinBase_016",
+    "Block_RuinBase_017",
+    "Block_RuinBase_018",
+    "Block_RuinBase_019",
+    "Block_RuinBase_020",
+    "Block_RuinBase_021",
+    "Block_RuinBase_022",
+    "Block_RuinBase_023",
+    "Block_RuinBase_024",
+    "Block_RuinBase_025",
+    "Block_RuinBase_026",
+    "Block_RuinBase_027",
+    "Block_RuinBase_028",
+    "Block_RuinBase_029",
+    "Block_RuinBase_030",
+    "Block_RuinBase_031"
+  ],
+  "block_counts": {}
+}

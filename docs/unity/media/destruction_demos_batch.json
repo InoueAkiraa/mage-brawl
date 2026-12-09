@@ -1,0 +1,495 @@
+{
+  "ok": true,
+  "jobs": 14,
+  "passed": 14,
+  "results": [
+    {
+      "stem": "wall_stone_42",
+      "scenario": "A",
+      "exit": 0,
+      "report": {
+        "ok": true,
+        "scenario": "A",
+        "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/wall_stone_42.fbx",
+        "broken_chunks": 7,
+        "removed_meshes": 7,
+        "total_chunks": 43,
+        "before": "/agent/repos/mage-brawl/docs/unity/media/wall_stone_42_destruction_before.png",
+        "after": "/agent/repos/mage-brawl/docs/unity/media/wall_stone_42_destruction_after.png",
+        "meta": {
+          "scenario": "A",
+          "point": [
+            -0.012249999999999983,
+            -0.00015000000000000083,
+            1.37645
+          ],
+          "radius": 0.75,
+          "intensity": 36.0,
+          "localized": true
+        },
+        "localized": true,
+        "collapse": false,
+        "proxy": true,
+        "note": "Headless Blender mesh-removal demo \u2014 not PhysX PlayMode proof"
+      },
+      "ok": true
+    },
+    {
+      "stem": "wall_stone_42",
+      "scenario": "B",
+      "exit": 0,
+      "report": {
+        "ok": true,
+        "scenario": "B",
+        "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/wall_stone_42.fbx",
+        "broken_chunks": 22,
+        "removed_meshes": 22,
+        "total_chunks": 43,
+        "before": "/agent/repos/mage-brawl/docs/unity/media/wall_stone_42_destruction_b_before.png",
+        "after": "/agent/repos/mage-brawl/docs/unity/media/wall_stone_42_destruction_b_after.png",
+        "meta": {
+          "scenario": "B",
+          "point": [
+            0.9975,
+            0.0161,
+            1.3597
+          ],
+          "radius": 0.65,
+          "hit1": 5,
+          "hit2": 3,
+          "successive": true
+        },
+        "localized": false,
+        "collapse": false,
+        "proxy": true,
+        "note": "Headless Blender mesh-removal demo \u2014 not PhysX PlayMode proof"
+      },
+      "ok": true
+    },
+    {
+      "stem": "pillar_11",
+      "scenario": "C",
+      "exit": 0,
+      "report": {
+        "ok": true,
+        "scenario": "C",
+        "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/pillar_11.fbx",
+        "broken_chunks": 5,
+        "removed_meshes": 5,
+        "total_chunks": 71,
+        "before": "/agent/repos/mage-brawl/docs/unity/media/pillar_11_destruction_c_before.png",
+        "after": "/agent/repos/mage-brawl/docs/unity/media/pillar_11_destruction_c_after.png",
+        "meta": {
+          "scenario": "C",
+          "killed_foundations": [
+            "pillar_0000000b_0000",
+            "pillar_0000000b_0001",
+            "pillar_0000000b_0002",
+            "pillar_0000000b_0003",
+            "pillar_0000000b_0004"
+          ],
+          "collapse": true
+        },
+        "localized": false,
+        "collapse": true,
+        "proxy": true,
+        "note": "Headless Blender mesh-removal demo \u2014 not PhysX PlayMode proof"
+      },
+      "ok": true
+    },
+    {
+      "stem": "pillar_11",
+      "scenario": "E",
+      "exit": 0,
+      "report": {
+        "ok": true,
+        "scenario": "E",
+        "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/pillar_11.fbx",
+        "broken_chunks": 71,
+        "removed_meshes": 71,
+        "total_chunks": 71,
+        "before": "/agent/repos/mage-brawl/docs/unity/media/pillar_11_destruction_e_before.png",
+        "after": "/agent/repos/mage-brawl/docs/unity/media/pillar_11_destruction_e_after.png",
+        "meta": {
+          "scenario": "E",
+          "killed_anchors": [
+            "pillar_0000000b_0004",
+            "pillar_0000000b_0010",
+            "pillar_0000000b_0006",
+            "pillar_0000000b_0002",
+            "pillar_0000000b_0001",
+            "pillar_0000000b_0009",
+            "pillar_0000000b_0007",
+            "pillar_0000000b_0000",
+            "pillar_0000000b_0008",
+            "pillar_0000000b_0005",
+            "pillar_0000000b_0003"
+          ],
+          "collapse": true
+        },
+        "localized": false,
+        "collapse": true,
+        "proxy": true,
+        "note": "Headless Blender mesh-removal demo \u2014 not PhysX PlayMode proof"
+      },
+      "ok": true
+    },
+    {
+      "stem": "wizard_tower_99",
+      "scenario": "D",
+      "exit": 0,
+      "report": {
+        "ok": true,
+        "scenario": "D",
+        "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/wizard_tower_99.fbx",
+        "broken_chunks": 125,
+        "removed_meshes": 125,
+        "total_chunks": 267,
+        "before": "/agent/repos/mage-brawl/docs/unity/media/wizard_tower_99_destruction_d_before.png",
+        "after": "/agent/repos/mage-brawl/docs/unity/media/wizard_tower_99_destruction_d_after.png",
+        "meta": {
+          "scenario": "D",
+          "killed_base": [
+            "tower_00000063_0003",
+            "tower_00000063_0004",
+            "tower_00000063_0005",
+            "tower_00000063_0006",
+            "tower_00000063_0007",
+            "tower_00000063_0008",
+            "tower_00000063_0088"
+          ],
+          "collapse": true
+        },
+        "localized": false,
+        "collapse": true,
+        "proxy": true,
+        "note": "Headless Blender mesh-removal demo \u2014 not PhysX PlayMode proof"
+      },
+      "ok": true
+    },
+    {
+      "stem": "wizard_tower_99",
+      "scenario": "E",
+      "exit": 0,
+      "report": {
+        "ok": true,
+        "scenario": "E",
+        "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/wizard_tower_99.fbx",
+        "broken_chunks": 183,
+        "removed_meshes": 183,
+        "total_chunks": 267,
+        "before": "/agent/repos/mage-brawl/docs/unity/media/wizard_tower_99_destruction_e_before.png",
+        "after": "/agent/repos/mage-brawl/docs/unity/media/wizard_tower_99_destruction_e_after.png",
+        "meta": {
+          "scenario": "E",
+          "killed_anchors": [
+            "tower_00000063_0006",
+            "tower_00000063_0010",
+            "tower_00000063_0003",
+            "tower_00000063_0002",
+            "tower_00000063_0001",
+            "tower_00000063_0005",
+            "tower_00000063_0007",
+            "tower_00000063_0009",
+            "tower_00000063_0008",
+            "tower_00000063_0011",
+            "tower_00000063_0000",
+            "tower_00000063_0004",
+            "tower_00000063_0088"
+          ],
+          "collapse": true
+        },
+        "localized": false,
+        "collapse": true,
+        "proxy": true,
+        "note": "Headless Blender mesh-removal demo \u2014 not PhysX PlayMode proof"
+      },
+      "ok": true
+    },
+    {
+      "stem": "bridge_21",
+      "scenario": "C",
+      "exit": 0,
+      "report": {
+        "ok": true,
+        "scenario": "C",
+        "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/bridge_21.fbx",
+        "broken_chunks": 8,
+        "removed_meshes": 8,
+        "total_chunks": 97,
+        "before": "/agent/repos/mage-brawl/docs/unity/media/bridge_21_destruction_c_before.png",
+        "after": "/agent/repos/mage-brawl/docs/unity/media/bridge_21_destruction_c_after.png",
+        "meta": {
+          "scenario": "C",
+          "killed_foundations": [
+            "bridge_00000015_0000",
+            "bridge_00000015_0001",
+            "bridge_00000015_0002",
+            "bridge_00000015_0003",
+            "bridge_00000015_0004",
+            "bridge_00000015_0005",
+            "bridge_00000015_0006",
+            "bridge_00000015_0007"
+          ],
+          "collapse": true
+        },
+        "localized": false,
+        "collapse": true,
+        "proxy": true,
+        "note": "Headless Blender mesh-removal demo \u2014 not PhysX PlayMode proof"
+      },
+      "ok": true
+    },
+    {
+      "stem": "bridge_21",
+      "scenario": "F",
+      "exit": 0,
+      "report": {
+        "ok": true,
+        "scenario": "F",
+        "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/bridge_21.fbx",
+        "broken_chunks": 20,
+        "removed_meshes": 20,
+        "total_chunks": 97,
+        "before": "/agent/repos/mage-brawl/docs/unity/media/bridge_21_destruction_f_before.png",
+        "after": "/agent/repos/mage-brawl/docs/unity/media/bridge_21_destruction_f_after.png",
+        "meta": {
+          "scenario": "F",
+          "killed_piers": [
+            "bridge_00000015_0000",
+            "bridge_00000015_0001",
+            "bridge_00000015_0002",
+            "bridge_00000015_0003",
+            "bridge_00000015_0004",
+            "bridge_00000015_0005",
+            "bridge_00000015_0006",
+            "bridge_00000015_0007",
+            "bridge_00000015_0008",
+            "bridge_00000015_0009",
+            "bridge_00000015_0010",
+            "bridge_00000015_0011",
+            "bridge_00000015_0012",
+            "bridge_00000015_0013",
+            "bridge_00000015_0014",
+            "bridge_00000015_0015",
+            "bridge_00000015_0016",
+            "bridge_00000015_0017",
+            "bridge_00000015_0018",
+            "bridge_00000015_0019"
+          ],
+          "collapse": true
+        },
+        "localized": false,
+        "collapse": true,
+        "proxy": true,
+        "note": "Headless Blender mesh-removal demo \u2014 not PhysX PlayMode proof"
+      },
+      "ok": true
+    },
+    {
+      "stem": "wall_wood_07",
+      "scenario": "G",
+      "exit": 0,
+      "report": {
+        "ok": true,
+        "scenario": "G",
+        "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/wall_wood_07.fbx",
+        "broken_chunks": 9,
+        "removed_meshes": 9,
+        "total_chunks": 77,
+        "before": "/agent/repos/mage-brawl/docs/unity/media/wall_wood_07_destruction_g_before.png",
+        "after": "/agent/repos/mage-brawl/docs/unity/media/wall_wood_07_destruction_g_after.png",
+        "meta": {
+          "scenario": "G",
+          "point": [
+            0.01969999999999994,
+            0.0,
+            1.39
+          ],
+          "radius": 0.7,
+          "intensity": 22,
+          "material_contrast": true
+        },
+        "localized": true,
+        "collapse": false,
+        "proxy": true,
+        "note": "Headless Blender mesh-removal demo \u2014 not PhysX PlayMode proof"
+      },
+      "ok": true
+    },
+    {
+      "stem": "glass_03",
+      "scenario": "G",
+      "exit": 0,
+      "report": {
+        "ok": true,
+        "scenario": "G",
+        "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/glass_03.fbx",
+        "broken_chunks": 23,
+        "removed_meshes": 23,
+        "total_chunks": 46,
+        "before": "/agent/repos/mage-brawl/docs/unity/media/glass_03_destruction_g_before.png",
+        "after": "/agent/repos/mage-brawl/docs/unity/media/glass_03_destruction_g_after.png",
+        "meta": {
+          "scenario": "G",
+          "point": [
+            0.0,
+            0.0,
+            0.91
+          ],
+          "radius": 0.7,
+          "intensity": 22,
+          "material_contrast": true
+        },
+        "localized": false,
+        "collapse": false,
+        "proxy": true,
+        "note": "Headless Blender mesh-removal demo \u2014 not PhysX PlayMode proof"
+      },
+      "ok": true
+    },
+    {
+      "stem": "house_55",
+      "scenario": "A",
+      "exit": 0,
+      "report": {
+        "ok": true,
+        "scenario": "A",
+        "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/house_55.fbx",
+        "broken_chunks": 1,
+        "removed_meshes": 1,
+        "total_chunks": 218,
+        "before": "/agent/repos/mage-brawl/docs/unity/media/house_55_destruction_before.png",
+        "after": "/agent/repos/mage-brawl/docs/unity/media/house_55_destruction_after.png",
+        "meta": {
+          "scenario": "A",
+          "point": [
+            0.0,
+            0.924,
+            2.55
+          ],
+          "radius": 0.75,
+          "intensity": 36.0,
+          "localized": true
+        },
+        "localized": true,
+        "collapse": false,
+        "proxy": true,
+        "note": "Headless Blender mesh-removal demo \u2014 not PhysX PlayMode proof"
+      },
+      "ok": true
+    },
+    {
+      "stem": "house_55",
+      "scenario": "H",
+      "exit": 0,
+      "report": {
+        "ok": true,
+        "scenario": "H",
+        "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/house_55.fbx",
+        "broken_chunks": 27,
+        "removed_meshes": 27,
+        "total_chunks": 218,
+        "before": "/agent/repos/mage-brawl/docs/unity/media/house_55_destruction_h_before.png",
+        "after": "/agent/repos/mage-brawl/docs/unity/media/house_55_destruction_h_after.png",
+        "meta": {
+          "scenario": "H",
+          "door_ids": [
+            "house_00000037_0196",
+            "house_00000037_0197",
+            "house_00000037_0198",
+            "house_00000037_0193",
+            "house_00000037_0194",
+            "house_00000037_0195",
+            "house_00000037_0199",
+            "house_00000037_0200",
+            "house_00000037_0201",
+            "house_00000037_0190",
+            "house_00000037_0191",
+            "house_00000037_0192",
+            "house_00000037_0202",
+            "house_00000037_0203",
+            "house_00000037_0204",
+            "house_00000037_0050",
+            "house_00000037_0051",
+            "house_00000037_0049",
+            "house_00000037_0002",
+            "house_00000037_0003",
+            "house_00000037_0048",
+            "house_00000037_0052",
+            "house_00000037_0001",
+            "house_00000037_0047",
+            "house_00000037_0004",
+            "house_00000037_0053",
+            "house_00000037_0000"
+          ],
+          "doorway": true
+        },
+        "localized": true,
+        "collapse": false,
+        "proxy": true,
+        "note": "Headless Blender mesh-removal demo \u2014 not PhysX PlayMode proof"
+      },
+      "ok": true
+    },
+    {
+      "stem": "gate_33",
+      "scenario": "A",
+      "exit": 0,
+      "report": {
+        "ok": true,
+        "scenario": "A",
+        "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/gate_33.fbx",
+        "broken_chunks": 1,
+        "removed_meshes": 1,
+        "total_chunks": 76,
+        "before": "/agent/repos/mage-brawl/docs/unity/media/gate_33_destruction_before.png",
+        "after": "/agent/repos/mage-brawl/docs/unity/media/gate_33_destruction_after.png",
+        "meta": {
+          "scenario": "A",
+          "point": [
+            -0.6,
+            -0.105,
+            1.512
+          ],
+          "radius": 0.75,
+          "intensity": 36.0,
+          "localized": true
+        },
+        "localized": true,
+        "collapse": false,
+        "proxy": true,
+        "note": "Headless Blender mesh-removal demo \u2014 not PhysX PlayMode proof"
+      },
+      "ok": true
+    },
+    {
+      "stem": "gate_33",
+      "scenario": "H",
+      "exit": 0,
+      "report": {
+        "ok": true,
+        "scenario": "H",
+        "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/gate_33.fbx",
+        "broken_chunks": 14,
+        "removed_meshes": 14,
+        "total_chunks": 76,
+        "before": "/agent/repos/mage-brawl/docs/unity/media/gate_33_destruction_h_before.png",
+        "after": "/agent/repos/mage-brawl/docs/unity/media/gate_33_destruction_h_after.png",
+        "meta": {
+          "scenario": "H",
+          "door_ids": [
+            "gate_00000021_0062",
+            "gate_00000021_0063"
+          ],
+          "doorway": true
+        },
+        "localized": true,
+        "collapse": false,
+        "proxy": true,
+        "note": "Headless Blender mesh-removal demo \u2014 not PhysX PlayMode proof"
+      },
+      "ok": true
+    }
+  ]
+}

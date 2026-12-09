@@ -1,0 +1,24 @@
+{
+  "schema": 2,
+  "method": "Unity Test Framework EditMode+PlayMode + Lab suite T after Personal license",
+  "license": "missing",
+  "overall_ok": false,
+  "blocker": "Unity Editor license entitlement unavailable",
+  "personal_path": "Hub Personal → UnityEntitlementLicense.xml (not .ulf) OR UNITY_EMAIL+UNITY_PASSWORD activate",
+  "install": "python3 tools/unity_pipeline/unity_personal_license.py activate",
+  "secret": "UNITY_EMAIL + UNITY_PASSWORD (preferred); or UNITY_LICENSE = entitlement XML / legacy .ulf",
+  "windows_store_hub": "%LOCALAPPDATA%\\Packages\\UnityTechnologies.UnityHub_*\\LocalCache\\Local\\Unity\\licenses\\UnityEntitlementLicense.xml",
+  "after_license": [
+    "python3 tools/unity_pipeline/unity_personal_license.py status",
+    "python3 tools/unity_pipeline/destruction_physx_gate.py",
+    "OR local (Hub already logged in): tools/unity_pipeline/run_physx_gate_local.ps1"
+  ],
+  "artifacts": {
+    "lab_suite_t": "docs/unity/destruction_lab_suite_t.json",
+    "metrics": "docs/unity/destruction_test_m_physx_metrics.json",
+    "summary": "docs/unity/destruction_test_m_physx.json",
+    "editmode": "art-review/unity-migration/editmode.xml",
+    "playmode": "art-review/unity-migration/playmode.xml"
+  },
+  "note": "Modern Hub Personal uses entitlement XML, not .ulf. Copying XML alone often fails headless without access token. Headless Bullet ≠ PhysX."
+}

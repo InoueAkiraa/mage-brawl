@@ -1,311 +1,557 @@
 {
- "id": "sky",
- "name": "Ruínas no Céu",
- "order": 3,
- "desc": "Ilhas soltas no céu. Plataformas vão e voltam entre elas: pule na hora certa.",
- "radius": 35,
- "killY": -16,
- "floors": [
-  {
-   "shape": "cyl",
-   "x": 0,
-   "z": 0,
-   "r": 8
-  },
-  {
-   "shape": "cyl",
-   "x": 28.0,
-   "z": 0.0,
-   "r": 6.5
-  },
-  {
-   "shape": "cyl",
-   "x": 15.0,
-   "z": 0.0,
-   "r": 3.0,
-   "move": {
-    "x": 3.3,
-    "z": 0.0,
-    "period": 12,
-    "phase": 0.0
-   }
-  },
-  {
-   "shape": "cyl",
-   "x": 0.0,
-   "z": 28.0,
-   "r": 6.5
-  },
-  {
-   "shape": "cyl",
-   "x": 0.0,
-   "z": 15.0,
-   "r": 3.0,
-   "move": {
-    "x": 0.0,
-    "z": 3.3,
-    "period": 12,
-    "phase": 1.57
-   }
-  },
-  {
-   "shape": "cyl",
-   "x": -28.0,
-   "z": 0.0,
-   "r": 6.5
-  },
-  {
-   "shape": "cyl",
-   "x": -15.0,
-   "z": 0.0,
-   "r": 3.0,
-   "move": {
-    "x": -3.3,
-    "z": 0.0,
-    "period": 12,
-    "phase": 3.14
-   }
-  },
-  {
-   "shape": "cyl",
-   "x": -0.0,
-   "z": -28.0,
-   "r": 6.5
-  },
-  {
-   "shape": "cyl",
-   "x": -0.0,
-   "z": -15.0,
-   "r": 3.0,
-   "move": {
-    "x": -0.0,
-    "z": -3.3,
-    "period": 12,
-    "phase": 4.71
-   }
+  "id": "sky",
+  "name": "Ru\u00ednas no C\u00e9u",
+  "order": 3,
+  "desc": "Ilhas soltas no c\u00e9u. Plataformas v\u00e3o e voltam entre elas: pule na hora certa.",
+  "radius": 35,
+  "killY": -16,
+  "floors": [
+    {
+      "shape": "cyl",
+      "x": 0,
+      "z": 0,
+      "r": 8
+    },
+    {
+      "shape": "cyl",
+      "x": 28.0,
+      "z": 0.0,
+      "r": 6.5
+    },
+    {
+      "shape": "cyl",
+      "x": 15.0,
+      "z": 0.0,
+      "r": 3.0,
+      "move": {
+        "x": 3.3,
+        "z": 0.0,
+        "period": 12,
+        "phase": 0.0
+      }
+    },
+    {
+      "shape": "cyl",
+      "x": 0.0,
+      "z": 28.0,
+      "r": 6.5
+    },
+    {
+      "shape": "cyl",
+      "x": 0.0,
+      "z": 15.0,
+      "r": 3.0,
+      "move": {
+        "x": 0.0,
+        "z": 3.3,
+        "period": 12,
+        "phase": 1.57
+      }
+    },
+    {
+      "shape": "cyl",
+      "x": -28.0,
+      "z": 0.0,
+      "r": 6.5
+    },
+    {
+      "shape": "cyl",
+      "x": -15.0,
+      "z": 0.0,
+      "r": 3.0,
+      "move": {
+        "x": -3.3,
+        "z": 0.0,
+        "period": 12,
+        "phase": 3.14
+      }
+    },
+    {
+      "shape": "cyl",
+      "x": -0.0,
+      "z": -28.0,
+      "r": 6.5
+    },
+    {
+      "shape": "cyl",
+      "x": -0.0,
+      "z": -15.0,
+      "r": 3.0,
+      "move": {
+        "x": -0.0,
+        "z": -3.3,
+        "period": 12,
+        "phase": 4.71
+      }
+    }
+  ],
+  "spawns": [
+    [
+      29.5,
+      0.2,
+      0.0
+    ],
+    [
+      0.0,
+      0.2,
+      29.5
+    ],
+    [
+      -29.5,
+      0.2,
+      0.0
+    ],
+    [
+      -0.0,
+      0.2,
+      -29.5
+    ]
+  ],
+  "structures": [
+    {
+      "id": "s0",
+      "kind": "column",
+      "shape": "cyl",
+      "x": 29.11,
+      "z": 7.26,
+      "h": 3.6,
+      "hp": 100,
+      "r": 0.8
+    },
+    {
+      "id": "s1",
+      "kind": "statue",
+      "shape": "cyl",
+      "x": 28.74,
+      "z": -6.64,
+      "h": 3.4,
+      "hp": 120,
+      "r": 0.9
+    },
+    {
+      "id": "s2",
+      "kind": "wall",
+      "shape": "box",
+      "x": 25.2,
+      "z": 0.0,
+      "h": 2.4,
+      "hp": 140,
+      "w": 4.0,
+      "d": 0.9,
+      "ry": 1.57
+    },
+    {
+      "id": "s3",
+      "kind": "column",
+      "shape": "cyl",
+      "x": -7.26,
+      "z": 29.11,
+      "h": 3.6,
+      "hp": 100,
+      "r": 0.8
+    },
+    {
+      "id": "s4",
+      "kind": "crystal",
+      "shape": "cyl",
+      "x": 6.64,
+      "z": 28.74,
+      "h": 2.6,
+      "hp": 40,
+      "r": 0.8
+    },
+    {
+      "id": "s5",
+      "kind": "wall",
+      "shape": "box",
+      "x": 0.0,
+      "z": 25.2,
+      "h": 2.4,
+      "hp": 140,
+      "w": 4.0,
+      "d": 0.9,
+      "ry": 0.0
+    },
+    {
+      "id": "s6",
+      "kind": "column",
+      "shape": "cyl",
+      "x": -29.11,
+      "z": -7.26,
+      "h": 3.6,
+      "hp": 100,
+      "r": 0.8
+    },
+    {
+      "id": "s7",
+      "kind": "statue",
+      "shape": "cyl",
+      "x": -28.74,
+      "z": 6.64,
+      "h": 3.4,
+      "hp": 120,
+      "r": 0.9
+    },
+    {
+      "id": "s8",
+      "kind": "wall",
+      "shape": "box",
+      "x": -25.2,
+      "z": 0.0,
+      "h": 2.4,
+      "hp": 140,
+      "w": 4.0,
+      "d": 0.9,
+      "ry": -1.57
+    },
+    {
+      "id": "s9",
+      "kind": "column",
+      "shape": "cyl",
+      "x": 7.26,
+      "z": -29.11,
+      "h": 3.6,
+      "hp": 100,
+      "r": 0.8
+    },
+    {
+      "id": "s10",
+      "kind": "crystal",
+      "shape": "cyl",
+      "x": -6.64,
+      "z": -28.74,
+      "h": 2.6,
+      "hp": 40,
+      "r": 0.8
+    },
+    {
+      "id": "s11",
+      "kind": "wall",
+      "shape": "box",
+      "x": -0.0,
+      "z": -25.2,
+      "h": 2.4,
+      "hp": 140,
+      "w": 4.0,
+      "d": 0.9,
+      "ry": -3.14
+    },
+    {
+      "id": "s12",
+      "kind": "column",
+      "shape": "cyl",
+      "x": 3.54,
+      "z": 3.54,
+      "h": 4.0,
+      "hp": 100,
+      "r": 0.8
+    },
+    {
+      "id": "s13",
+      "kind": "column",
+      "shape": "cyl",
+      "x": -3.54,
+      "z": 3.54,
+      "h": 4.0,
+      "hp": 100,
+      "r": 0.8
+    },
+    {
+      "id": "s14",
+      "kind": "column",
+      "shape": "cyl",
+      "x": -3.54,
+      "z": -3.54,
+      "h": 4.0,
+      "hp": 100,
+      "r": 0.8
+    },
+    {
+      "id": "s15",
+      "kind": "column",
+      "shape": "cyl",
+      "x": 3.54,
+      "z": -3.54,
+      "h": 4.0,
+      "hp": 100,
+      "r": 0.8
+    },
+    {
+      "id": "s16",
+      "kind": "crystal",
+      "shape": "cyl",
+      "x": 0,
+      "z": 0,
+      "h": 2.6,
+      "hp": 40,
+      "r": 0.8
+    },
+    {
+      "id": "s17",
+      "kind": "ruin",
+      "shape": "box",
+      "x": 26.4,
+      "z": 4.2,
+      "h": 2.2,
+      "hp": 120,
+      "w": 2.8,
+      "d": 2.2,
+      "ry": 0.6
+    },
+    {
+      "id": "s18",
+      "kind": "ruin",
+      "shape": "box",
+      "x": -26.4,
+      "z": -4.2,
+      "h": 2.2,
+      "hp": 120,
+      "w": 2.8,
+      "d": 2.2,
+      "ry": -2.5
+    },
+    {
+      "id": "s19",
+      "kind": "parapet",
+      "shape": "box",
+      "x": 4.2,
+      "z": 26.4,
+      "h": 1.8,
+      "hp": 110,
+      "w": 3.4,
+      "d": 0.8,
+      "ry": 0.0
+    },
+    {
+      "id": "s20",
+      "kind": "parapet",
+      "shape": "box",
+      "x": -4.2,
+      "z": -26.4,
+      "h": 1.8,
+      "hp": 110,
+      "w": 3.4,
+      "d": 0.8,
+      "ry": 3.14
+    },
+    {
+      "id": "s21",
+      "kind": "wall",
+      "shape": "box",
+      "x": 10,
+      "z": 4,
+      "h": 2.5,
+      "hp": 150,
+      "w": 3.6,
+      "d": 0.85,
+      "ry": 0.3
+    },
+    {
+      "id": "s22",
+      "kind": "wall",
+      "shape": "box",
+      "x": -14,
+      "z": -6,
+      "h": 2.5,
+      "hp": 150,
+      "w": 3.6,
+      "d": 0.85,
+      "ry": 1.1
+    },
+    {
+      "id": "s23",
+      "kind": "parapet",
+      "shape": "box",
+      "x": 6,
+      "z": -16,
+      "h": 1.4,
+      "hp": 90,
+      "w": 3.2,
+      "d": 0.55,
+      "ry": 0.0
+    },
+    {
+      "id": "s24",
+      "kind": "parapet",
+      "shape": "box",
+      "x": -8,
+      "z": 14,
+      "h": 1.4,
+      "hp": 90,
+      "w": 3.2,
+      "d": 0.55,
+      "ry": 0.7
+    },
+    {
+      "id": "s25",
+      "kind": "house",
+      "shape": "box",
+      "x": 2.5,
+      "z": -2.0,
+      "h": 4.0,
+      "hp": 170,
+      "w": 5.0,
+      "d": 4.4,
+      "ry": 0.4
+    },
+    {
+      "id": "s26",
+      "kind": "bridge",
+      "shape": "box",
+      "x": 14.0,
+      "z": 0.0,
+      "h": 1.4,
+      "hp": 130,
+      "w": 7.5,
+      "d": 2.0,
+      "ry": 0.0
+    },
+    {
+      "id": "s27",
+      "kind": "curtain",
+      "shape": "box",
+      "x": 0.0,
+      "z": 14.0,
+      "h": 3.2,
+      "hp": 140,
+      "w": 5.5,
+      "d": 0.8,
+      "ry": 1.57
+    },
+    {
+      "id": "s28",
+      "kind": "gate",
+      "shape": "box",
+      "x": 0.0,
+      "z": -14.0,
+      "h": 3.8,
+      "hp": 150,
+      "w": 4.5,
+      "d": 1.1,
+      "ry": 0.0
+    },
+    {
+      "id": "s_wall_ashlar_pf_0",
+      "kind": "wall",
+      "shape": "box",
+      "x": 38.0,
+      "z": 0.0,
+      "h": 2.4,
+      "w": 3.2,
+      "d": 0.55,
+      "hp": 120,
+      "yaw": 90.0,
+      "y": 0,
+      "rotY": 0.0,
+      "fixed": false
+    },
+    {
+      "id": "s_wall_ashlar_pf_1",
+      "kind": "wall",
+      "shape": "box",
+      "x": 24.37,
+      "z": 30.71,
+      "h": 2.4,
+      "w": 3.2,
+      "d": 0.55,
+      "hp": 120,
+      "yaw": 90.0,
+      "y": 0,
+      "rotY": 51.6,
+      "fixed": false
+    },
+    {
+      "id": "s_wall_ashlar_pf_2",
+      "kind": "wall",
+      "shape": "box",
+      "x": -9.18,
+      "z": 39.34,
+      "h": 2.4,
+      "w": 3.2,
+      "d": 0.55,
+      "hp": 120,
+      "yaw": 90.0,
+      "y": 0,
+      "rotY": 103.1,
+      "fixed": false
+    },
+    {
+      "id": "s_wall_ashlar_pf_3",
+      "kind": "wall",
+      "shape": "box",
+      "x": -37.61,
+      "z": 17.78,
+      "h": 2.4,
+      "w": 3.2,
+      "d": 0.55,
+      "hp": 120,
+      "yaw": 90.0,
+      "y": 0,
+      "rotY": 154.7,
+      "fixed": false
+    },
+    {
+      "id": "s_wall_ashlar_pf2_0",
+      "kind": "wall",
+      "shape": "box",
+      "x": 21.58,
+      "z": -34.86,
+      "h": 2.4,
+      "w": 3.2,
+      "d": 0.55,
+      "hp": 115,
+      "yaw": 90.0,
+      "rotY": 301.8,
+      "fixed": false
+    },
+    {
+      "id": "s_wall_ashlar_pf2_1",
+      "kind": "wall",
+      "shape": "box",
+      "x": 42.28,
+      "z": 1.42,
+      "h": 2.4,
+      "w": 3.2,
+      "d": 0.55,
+      "hp": 115,
+      "yaw": 90.0,
+      "rotY": 2.0,
+      "fixed": false
+    },
+    {
+      "id": "s_wall_ashlar_pf2_2",
+      "kind": "wall",
+      "shape": "box",
+      "x": 20.41,
+      "z": 38.53,
+      "h": 2.4,
+      "w": 3.2,
+      "d": 0.55,
+      "hp": 115,
+      "yaw": 90.0,
+      "rotY": 62.1,
+      "fixed": false
+    }
+  ],
+  "theme": {
+    "skyTop": "1b3a78",
+    "skyHorizon": "ffc9a8",
+    "groundHorizon": "8aa6d8",
+    "groundBottom": "2a3e6e",
+    "fog": "c7d3f0",
+    "fogDensity": 0.004,
+    "sun": "fff0d0",
+    "sunEnergy": 1.3,
+    "rim": "a8c4ff",
+    "ambient": 0.75,
+    "stoneA": "a8a3b8",
+    "stoneB": "817c94",
+    "rune": "ffd36b",
+    "rock": "6b6584",
+    "skyRock": "6b6584",
+    "skyRockTop": "7fa36d",
+    "below": "clouds",
+    "belowY": -22,
+    "fx": "none"
   }
- ],
- "spawns": [
-  [
-   29.5,
-   0.2,
-   0.0
-  ],
-  [
-   0.0,
-   0.2,
-   29.5
-  ],
-  [
-   -29.5,
-   0.2,
-   0.0
-  ],
-  [
-   -0.0,
-   0.2,
-   -29.5
-  ]
- ],
- "structures": [
-  {
-   "id": "s0",
-   "kind": "column",
-   "shape": "cyl",
-   "x": 29.11,
-   "z": 7.26,
-   "h": 3.6,
-   "hp": 100,
-   "r": 0.8
-  },
-  {
-   "id": "s1",
-   "kind": "statue",
-   "shape": "cyl",
-   "x": 28.74,
-   "z": -6.64,
-   "h": 3.4,
-   "hp": 120,
-   "r": 0.9
-  },
-  {
-   "id": "s2",
-   "kind": "wall",
-   "shape": "box",
-   "x": 25.2,
-   "z": 0.0,
-   "h": 2.4,
-   "hp": 140,
-   "w": 4.0,
-   "d": 0.9,
-   "ry": 1.57
-  },
-  {
-   "id": "s3",
-   "kind": "column",
-   "shape": "cyl",
-   "x": -7.26,
-   "z": 29.11,
-   "h": 3.6,
-   "hp": 100,
-   "r": 0.8
-  },
-  {
-   "id": "s4",
-   "kind": "crystal",
-   "shape": "cyl",
-   "x": 6.64,
-   "z": 28.74,
-   "h": 2.6,
-   "hp": 40,
-   "r": 0.8
-  },
-  {
-   "id": "s5",
-   "kind": "wall",
-   "shape": "box",
-   "x": 0.0,
-   "z": 25.2,
-   "h": 2.4,
-   "hp": 140,
-   "w": 4.0,
-   "d": 0.9,
-   "ry": 0.0
-  },
-  {
-   "id": "s6",
-   "kind": "column",
-   "shape": "cyl",
-   "x": -29.11,
-   "z": -7.26,
-   "h": 3.6,
-   "hp": 100,
-   "r": 0.8
-  },
-  {
-   "id": "s7",
-   "kind": "statue",
-   "shape": "cyl",
-   "x": -28.74,
-   "z": 6.64,
-   "h": 3.4,
-   "hp": 120,
-   "r": 0.9
-  },
-  {
-   "id": "s8",
-   "kind": "wall",
-   "shape": "box",
-   "x": -25.2,
-   "z": 0.0,
-   "h": 2.4,
-   "hp": 140,
-   "w": 4.0,
-   "d": 0.9,
-   "ry": -1.57
-  },
-  {
-   "id": "s9",
-   "kind": "column",
-   "shape": "cyl",
-   "x": 7.26,
-   "z": -29.11,
-   "h": 3.6,
-   "hp": 100,
-   "r": 0.8
-  },
-  {
-   "id": "s10",
-   "kind": "crystal",
-   "shape": "cyl",
-   "x": -6.64,
-   "z": -28.74,
-   "h": 2.6,
-   "hp": 40,
-   "r": 0.8
-  },
-  {
-   "id": "s11",
-   "kind": "wall",
-   "shape": "box",
-   "x": -0.0,
-   "z": -25.2,
-   "h": 2.4,
-   "hp": 140,
-   "w": 4.0,
-   "d": 0.9,
-   "ry": -3.14
-  },
-  {
-   "id": "s12",
-   "kind": "column",
-   "shape": "cyl",
-   "x": 3.54,
-   "z": 3.54,
-   "h": 4.0,
-   "hp": 100,
-   "r": 0.8
-  },
-  {
-   "id": "s13",
-   "kind": "column",
-   "shape": "cyl",
-   "x": -3.54,
-   "z": 3.54,
-   "h": 4.0,
-   "hp": 100,
-   "r": 0.8
-  },
-  {
-   "id": "s14",
-   "kind": "column",
-   "shape": "cyl",
-   "x": -3.54,
-   "z": -3.54,
-   "h": 4.0,
-   "hp": 100,
-   "r": 0.8
-  },
-  {
-   "id": "s15",
-   "kind": "column",
-   "shape": "cyl",
-   "x": 3.54,
-   "z": -3.54,
-   "h": 4.0,
-   "hp": 100,
-   "r": 0.8
-  },
-  {
-   "id": "s16",
-   "kind": "crystal",
-   "shape": "cyl",
-   "x": 0,
-   "z": 0,
-   "h": 2.6,
-   "hp": 40,
-   "r": 0.8
-  }
- ],
- "theme": {
-  "skyTop": "1b3a78",
-  "skyHorizon": "ffc9a8",
-  "groundHorizon": "8aa6d8",
-  "groundBottom": "2a3e6e",
-  "fog": "c7d3f0",
-  "fogDensity": 0.004,
-  "sun": "fff0d0",
-  "sunEnergy": 1.3,
-  "rim": "a8c4ff",
-  "ambient": 0.75,
-  "stoneA": "a8a3b8",
-  "stoneB": "817c94",
-  "rune": "ffd36b",
-  "rock": "6b6584",
-  "skyRock": "6b6584",
-  "skyRockTop": "7fa36d",
-  "below": "clouds",
-  "belowY": -22,
-  "fx": "none"
- }
 }

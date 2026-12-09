@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "mode": "blender",
+  "fbx": "unity/Assets/BrawlArcano/Art/Generated/Buildings/glass_03.fbx",
+  "manifest": "unity/Assets/BrawlArcano/Art/Generated/Buildings/glass_03.manifest.json",
+  "chunks": 46,
+  "bonds": 161,
+  "seed": 3,
+  "type": "glass_panel"
+}

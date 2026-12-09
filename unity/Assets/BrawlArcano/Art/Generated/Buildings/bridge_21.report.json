@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "mode": "blender",
+  "fbx": "unity/Assets/BrawlArcano/Art/Generated/Buildings/bridge_21.fbx",
+  "manifest": "unity/Assets/BrawlArcano/Art/Generated/Buildings/bridge_21.manifest.json",
+  "chunks": 97,
+  "bonds": 379,
+  "seed": 21,
+  "type": "bridge"
+}

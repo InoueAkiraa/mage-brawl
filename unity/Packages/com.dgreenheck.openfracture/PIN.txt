@@ -1,0 +1,5 @@
+commit: 6d0ddff64173193f024638c2de2dbeb8a2525965
+date: 2024-07-17
+license: MIT
+source: https://github.com/dgreenheck/OpenFracture
+contents: Runtime/Scripts only (no Samples/Audio/Textures)

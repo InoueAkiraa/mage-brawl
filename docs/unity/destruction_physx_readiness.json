@@ -1,0 +1,30 @@
+{
+  "schema": "destruction.physx_readiness.v1",
+  "generated_at_utc": "2026-12-09T05:09:45.541872+00:00",
+  "headless_ready": true,
+  "license_ok": false,
+  "physx_artifacts_present": false,
+  "overall_ready": false,
+  "checks": {
+    "coverage_v6_true_ashlar": true,
+    "goal_audit_headless": true,
+    "bullet_d_tip": true,
+    "reference_compile_script": true,
+    "lab_scene": true,
+    "lab_smoke_playmode": true,
+    "gate_script": true,
+    "metrics_path_const": true,
+    "lab_suite_artifact": true,
+    "metrics_artifact": false,
+    "editmode_xml": false,
+    "playmode_xml": false,
+    "unity_license": false
+  },
+  "blockers": [
+    "Hub Personal already logged in (Microsoft Store ok): powershell -ExecutionPolicy Bypass -File tools/unity_pipeline/run_physx_gate_local.ps1 (UnityEntitlementLicense.xml \u2014 not .ulf). Optional cloud: UNITY_EMAIL+UNITY_PASSWORD activate."
+  ],
+  "next": [
+    "On Windows with Hub Personal signed in: powershell -ExecutionPolicy Bypass -File tools/unity_pipeline/run_physx_gate_local.ps1",
+    "Entitlement path (Store Hub): %LOCALAPPDATA%\\Packages\\UnityTechnologies.UnityHub_*\\LocalCache\\Local\\Unity\\licenses\\UnityEntitlementLicense.xml"
+  ]
+}

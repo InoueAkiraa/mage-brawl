@@ -13,9 +13,15 @@ const client = new Client(`ws://localhost:${process.env.PORT}`);
 const room: any = await client.joinOrCreate("brawl", { mode: "2v2", name: "Tester" });
 
 const seen: Record<string, number> = {};
+const structPayloads: any[] = [];
 for (const t of ["cast_rejected","reaction","wall_placed","wall_break","cataclysm","cataclysm_impact"]) room.onMessage(t,()=>{});
-for (const type of ["hit", "impact", "kill", "knock", "respawn", "heal", "match_end", "struct_hit", "struct_break"]) {
-  room.onMessage(type, () => { seen[type] = (seen[type] ?? 0) + 1; });
+let destructionSync: any = null;
+for (const type of ["hit", "impact", "kill", "knock", "respawn", "heal", "match_end", "struct_hit", "struct_break", "destruction_sync"]) {
+  room.onMessage(type, (payload: any) => {
+    seen[type] = (seen[type] ?? 0) + 1;
+    if (type === "struct_hit" || type === "struct_break") structPayloads.push(payload);
+    if (type === "destruction_sync") destructionSync = payload;
+  });
 }
 const knocks: { x: number; y: number; z: number }[] = [];
 room.onMessage("knock", (k: any) => knocks.push(k));
@@ -56,6 +62,49 @@ for (let i = 0; i < 40 && room.state.structures.get(column.id).hp > 0; i++) {
 }
 const colHp = room.state.structures.get(column.id).hp;
 console.log(`column ${column.id} hp after rocks: ${colHp}`);
+const destructionHit = structPayloads.find(
+  (p) => p && p.id === column.id && typeof p.intensity === "number" && Array.isArray(p.brokenChunkIds) && p.brokenChunkIds.length > 0,
+) || structPayloads.find((p) => p && p.id === column.id && typeof p.intensity === "number");
+if (!destructionHit) fail("struct_hit/break for column must include destruction intensity");
+for (const key of ["ox", "oy", "oz", "dx", "dz", "intensity", "radius", "impulse", "element", "spellId"]) {
+  if (destructionHit[key] === undefined || destructionHit[key] === null) fail(`destruction payload missing ${key}`);
+}
+if (destructionHit.element !== "rock") {
+  fail(`struct_hit element should be spell element 'rock', got ${destructionHit.element}`);
+}
+if (destructionHit.spellId !== "rock") {
+  fail(`struct_hit spellId should be 'rock', got ${destructionHit.spellId}`);
+}
+if (!Array.isArray(destructionHit.brokenChunkIds) || destructionHit.brokenChunkIds.length < 1) {
+  fail("struct_hit must include brokenChunkIds for authoritative holes");
+}
+if (!String(destructionHit.brokenChunkIds[0]).startsWith("Block_")) {
+  fail(`brokenChunkIds[0] should be Block_* got ${destructionHit.brokenChunkIds[0]}`);
+}
+if (!Array.isArray(destructionHit.brokenCenters) || destructionHit.brokenCenters.length < 1) {
+  fail("struct_hit must include brokenCenters for authored ashlar mapping");
+}
+if (destructionHit.brokenCenters.length !== destructionHit.brokenChunkIds.length) {
+  fail("brokenCenters must align 1:1 with brokenChunkIds");
+}
+const c0 = destructionHit.brokenCenters[0];
+if (typeof c0?.x !== "number" || typeof c0?.y !== "number" || typeof c0?.z !== "number") {
+  fail("brokenCenters[0] must be {x,y,z}");
+}
+console.log(`destruction payload ok intensity=${destructionHit.intensity} radius=${destructionHit.radius} chunks=${destructionHit.brokenChunkIds.length} centers=${destructionHit.brokenCenters.length}`);
+
+// Late-join ferry: second client must receive destruction_sync with prior structure hits.
+const late: any = await client.joinOrCreate("brawl", { mode: "2v2", name: "LateJoin" });
+let lateSync: any = null;
+late.onMessage("destruction_sync", (p: any) => { lateSync = p; });
+await wait(400);
+if (!lateSync || !Array.isArray(lateSync.events) || lateSync.events.length < 1) {
+  fail("late join must receive destruction_sync with prior events");
+}
+const syncHasColumn = lateSync.events.some((e: any) => e && e.id === column.id && typeof e.intensity === "number");
+if (!syncHasColumn) fail("destruction_sync must include prior column destruction");
+console.log(`destruction_sync ok events=${lateSync.events.length}`);
+await late.leave();
 
 room.send("fill_bots");
 await wait(300);

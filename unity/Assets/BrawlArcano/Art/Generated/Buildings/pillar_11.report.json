@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "mode": "blender",
+  "fbx": "unity/Assets/BrawlArcano/Art/Generated/Buildings/pillar_11.fbx",
+  "manifest": "unity/Assets/BrawlArcano/Art/Generated/Buildings/pillar_11.manifest.json",
+  "chunks": 71,
+  "bonds": 486,
+  "seed": 11,
+  "type": "pillar"
+}

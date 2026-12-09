@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "mode": "blender",
+  "fbx": "unity/Assets/BrawlArcano/Art/Generated/Buildings/wall_stone_42.fbx",
+  "manifest": "unity/Assets/BrawlArcano/Art/Generated/Buildings/wall_stone_42.manifest.json",
+  "chunks": 43,
+  "bonds": 36,
+  "seed": 42,
+  "type": "stone_wall"
+}

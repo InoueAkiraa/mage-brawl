@@ -1,0 +1,4987 @@
+{
+  "schema": "destruction.manifest.v1",
+  "schema_version": 1,
+  "generator": "foundation",
+  "generator_version": 2,
+  "art_style": "citadel",
+  "params": {
+    "seed": 2,
+    "width": 4.0,
+    "height": 0.55,
+    "thickness": 4.0,
+    "tile": 0.5,
+    "role": "foundation"
+  },
+  "input_hash": "3e76806953d617da",
+  "chunks": [
+    {
+      "id": "foundation_000",
+      "name": "Block_Damage_000",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.7454396572811075,
+        -1.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_001",
+      "name": "Block_Damage_001",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.7455217251294064,
+        -1.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_002",
+      "name": "Block_Damage_002",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.754434486322732,
+        -1.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_003",
+      "name": "Block_Damage_003",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.7541512800484107,
+        -1.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_004",
+      "name": "Block_Damage_004",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.7466450112187055,
+        -0.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_005",
+      "name": "Block_Damage_005",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.7476403001093148,
+        -0.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_006",
+      "name": "Block_Damage_006",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.7483026959855978,
+        -0.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_007",
+      "name": "Block_Damage_007",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.7519186354241085,
+        -0.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_008",
+      "name": "Block_Damage_008",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.7489405583432154,
+        0.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_009",
+      "name": "Block_Damage_009",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.7489319826635916,
+        0.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_010",
+      "name": "Block_Damage_010",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.74918795982888,
+        0.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_011",
+      "name": "Block_Damage_011",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.7534161712974519,
+        0.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_012",
+      "name": "Block_Damage_012",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.7506933035970873,
+        1.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_013",
+      "name": "Block_Damage_013",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.7510646817979463,
+        1.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_014",
+      "name": "Block_Damage_014",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.7477698791876253,
+        1.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_015",
+      "name": "Block_Damage_015",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.7450518043705026,
+        1.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_016",
+      "name": "Block_Damage_016",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.2455060452690676,
+        -1.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_017",
+      "name": "Block_Damage_017",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.2495582295257068,
+        -1.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_018",
+      "name": "Block_Damage_018",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.2505514581127415,
+        -1.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_019",
+      "name": "Block_Damage_019",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.2523175925835066,
+        -1.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_020",
+      "name": "Block_Damage_020",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.2546407567060713,
+        -0.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_021",
+      "name": "Block_Damage_021",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.2547255514290918,
+        -0.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_022",
+      "name": "Block_Damage_022",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.250351061379027,
+        -0.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_023",
+      "name": "Block_Damage_023",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.2518153487214632,
+        -0.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_024",
+      "name": "Block_Damage_024",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.251199850780993,
+        0.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_025",
+      "name": "Block_Damage_025",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.246082105421717,
+        0.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_026",
+      "name": "Block_Damage_026",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.2497424723085397,
+        0.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_027",
+      "name": "Block_Damage_027",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.249394896389735,
+        0.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_028",
+      "name": "Block_Damage_028",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.2526387659288494,
+        1.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_029",
+      "name": "Block_Damage_029",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.254761419208592,
+        1.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_030",
+      "name": "Block_Damage_030",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.2517485707123883,
+        1.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_031",
+      "name": "Block_Damage_031",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -1.2536330260701354,
+        1.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_032",
+      "name": "Block_Damage_032",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.749897761541628,
+        -1.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_033",
+      "name": "Block_Damage_033",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.7450131643180745,
+        -1.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_034",
+      "name": "Block_Damage_034",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.7482552030265412,
+        -1.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_035",
+      "name": "Block_Damage_035",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.7531815650317686,
+        -1.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_036",
+      "name": "Block_Damage_036",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.7460642846341701,
+        -0.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_037",
+      "name": "Block_Damage_037",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.7470324007857836,
+        -0.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_038",
+      "name": "Block_Damage_038",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.7476559830810602,
+        -0.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_039",
+      "name": "Block_Damage_039",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.7459340635010244,
+        -0.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_040",
+      "name": "Block_Damage_040",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.7473711451616692,
+        0.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_041",
+      "name": "Block_Damage_041",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.7471025236253823,
+        0.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_042",
+      "name": "Block_Damage_042",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.7514621302215839,
+        0.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_043",
+      "name": "Block_Damage_043",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.7451902342692788,
+        0.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_044",
+      "name": "Block_Damage_044",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.7453809906210177,
+        1.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_045",
+      "name": "Block_Damage_045",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.7533881534669599,
+        1.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_046",
+      "name": "Block_Damage_046",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.7474599592834813,
+        1.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_047",
+      "name": "Block_Damage_047",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.7478484910176255,
+        1.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_048",
+      "name": "Block_Damage_048",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.2503859330225802,
+        -1.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_049",
+      "name": "Block_Damage_049",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.24969644283876555,
+        -1.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_050",
+      "name": "Block_Damage_050",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.2500998607814981,
+        -1.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_051",
+      "name": "Block_Damage_051",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.2457516792790543,
+        -1.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_052",
+      "name": "Block_Damage_052",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.24999158937369345,
+        -0.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_053",
+      "name": "Block_Damage_053",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.24668475510208188,
+        -0.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_054",
+      "name": "Block_Damage_054",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.25146075795131284,
+        -0.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_055",
+      "name": "Block_Damage_055",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.24617149081418746,
+        -0.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_056",
+      "name": "Block_Damage_056",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.24600299411243373,
+        0.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_057",
+      "name": "Block_Damage_057",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.25038987835118365,
+        0.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_058",
+      "name": "Block_Damage_058",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.24932294929579757,
+        0.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_059",
+      "name": "Block_Damage_059",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.2457966956080807,
+        0.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_060",
+      "name": "Block_Damage_060",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.24776227046127983,
+        1.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_061",
+      "name": "Block_Damage_061",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.25013391445138417,
+        1.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_062",
+      "name": "Block_Damage_062",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.2527818898900899,
+        1.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_063",
+      "name": "Block_Damage_063",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        -0.251753327562311,
+        1.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_064",
+      "name": "Block_Damage_064",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.25199571638070245,
+        -1.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_065",
+      "name": "Block_Damage_065",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.24666069685494127,
+        -1.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_066",
+      "name": "Block_Damage_066",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.25407940496626097,
+        -1.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_067",
+      "name": "Block_Damage_067",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.24768137512899815,
+        -1.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_068",
+      "name": "Block_Damage_068",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.2541137783586805,
+        -0.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_069",
+      "name": "Block_Damage_069",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.2480956312494946,
+        -0.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_070",
+      "name": "Block_Damage_070",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.2545736171155616,
+        -0.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_071",
+      "name": "Block_Damage_071",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.25206205806367604,
+        -0.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_072",
+      "name": "Block_Damage_072",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.25004248816983315,
+        0.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_073",
+      "name": "Block_Damage_073",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.2501774775614855,
+        0.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_074",
+      "name": "Block_Damage_074",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.2515141439896679,
+        0.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_075",
+      "name": "Block_Damage_075",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.25087944711794485,
+        0.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_076",
+      "name": "Block_Damage_076",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.24811844324551,
+        1.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_077",
+      "name": "Block_Damage_077",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.24707818474537926,
+        1.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_078",
+      "name": "Block_Damage_078",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.25011891658355284,
+        1.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_079",
+      "name": "Block_Damage_079",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.25434154359133776,
+        1.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_080",
+      "name": "Block_Damage_080",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.7512326508672588,
+        -1.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_081",
+      "name": "Block_Damage_081",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.7457537536907405,
+        -1.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_082",
+      "name": "Block_Damage_082",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.7532039999471202,
+        -1.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_083",
+      "name": "Block_Damage_083",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.752259492874773,
+        -1.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_084",
+      "name": "Block_Damage_084",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.7540765362095132,
+        -0.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_085",
+      "name": "Block_Damage_085",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.7469140273330411,
+        -0.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_086",
+      "name": "Block_Damage_086",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.7524478272427736,
+        -0.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_087",
+      "name": "Block_Damage_087",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.7455875889639866,
+        -0.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_088",
+      "name": "Block_Damage_088",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.7515290992743455,
+        0.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_089",
+      "name": "Block_Damage_089",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.7477309973233714,
+        0.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_090",
+      "name": "Block_Damage_090",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.7472661652924476,
+        0.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_091",
+      "name": "Block_Damage_091",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.7537549117144824,
+        0.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_092",
+      "name": "Block_Damage_092",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.7460626598264553,
+        1.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_093",
+      "name": "Block_Damage_093",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.7502236266535893,
+        1.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_094",
+      "name": "Block_Damage_094",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.7535394300718488,
+        1.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_095",
+      "name": "Block_Damage_095",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        0.7474483197796902,
+        1.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_096",
+      "name": "Block_Damage_096",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.2471047893869565,
+        -1.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_097",
+      "name": "Block_Damage_097",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.2538058175936628,
+        -1.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_098",
+      "name": "Block_Damage_098",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.249229176483897,
+        -1.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_099",
+      "name": "Block_Damage_099",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.2521696109890497,
+        -1.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_100",
+      "name": "Block_Damage_100",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.2453187307012674,
+        -0.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_101",
+      "name": "Block_Damage_101",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.2486235691130325,
+        -0.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_102",
+      "name": "Block_Damage_102",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.2467188099212574,
+        -0.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_103",
+      "name": "Block_Damage_103",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.2517276544141354,
+        -0.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_104",
+      "name": "Block_Damage_104",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.2458290317740457,
+        0.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_105",
+      "name": "Block_Damage_105",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.2545456216534574,
+        0.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_106",
+      "name": "Block_Damage_106",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.245253447148269,
+        0.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_107",
+      "name": "Block_Damage_107",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.252294235074418,
+        0.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_108",
+      "name": "Block_Damage_108",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.2452114486972314,
+        1.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_109",
+      "name": "Block_Damage_109",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.2475569005405744,
+        1.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_110",
+      "name": "Block_Damage_110",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.2531335438740228,
+        1.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_111",
+      "name": "Block_Damage_111",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.2465711828868677,
+        1.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_112",
+      "name": "Block_Damage_112",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.7468373880925097,
+        -1.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_113",
+      "name": "Block_Damage_113",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.751914954260136,
+        -1.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_114",
+      "name": "Block_Damage_114",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.7488556588135256,
+        -1.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_115",
+      "name": "Block_Damage_115",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.745431609957975,
+        -1.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_116",
+      "name": "Block_Damage_116",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.754900015462028,
+        -0.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_117",
+      "name": "Block_Damage_117",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.7465142010875656,
+        -0.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_118",
+      "name": "Block_Damage_118",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.7453626899424342,
+        -0.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_119",
+      "name": "Block_Damage_119",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.748442010055368,
+        -0.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_120",
+      "name": "Block_Damage_120",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.7511523948332486,
+        0.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_121",
+      "name": "Block_Damage_121",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.752424596231258,
+        0.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_122",
+      "name": "Block_Damage_122",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.7461311490301807,
+        0.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_123",
+      "name": "Block_Damage_123",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.7483721377319665,
+        0.75,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_124",
+      "name": "Block_Damage_124",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.745308108576267,
+        1.25,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_125",
+      "name": "Block_Damage_125",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.749486532624923,
+        1.25,
+        0.41250000000000003
+      ]
+    },
+    {
+      "id": "foundation_126",
+      "name": "Block_Damage_126",
+      "role": "foundation",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.7526596993658807,
+        1.75,
+        0.1375
+      ]
+    },
+    {
+      "id": "foundation_127",
+      "name": "Block_Damage_127",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 1,
+      "strength": 1.4,
+      "density": 2400,
+      "bevel": 0.02,
+      "size": [
+        0.475,
+        0.475,
+        0.2585
+      ],
+      "center": [
+        1.752399466637207,
+        1.75,
+        0.41250000000000003
+      ]
+    }
+  ],
+  "bonds": [
+    {
+      "a": "foundation_000",
+      "b": "foundation_016",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_000",
+      "b": "foundation_002",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_000",
+      "b": "foundation_001",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_001",
+      "b": "foundation_017",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_001",
+      "b": "foundation_003",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_002",
+      "b": "foundation_018",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_002",
+      "b": "foundation_004",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_002",
+      "b": "foundation_003",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_003",
+      "b": "foundation_019",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_003",
+      "b": "foundation_005",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_004",
+      "b": "foundation_020",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_004",
+      "b": "foundation_006",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_004",
+      "b": "foundation_005",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_005",
+      "b": "foundation_021",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_005",
+      "b": "foundation_007",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_006",
+      "b": "foundation_022",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_006",
+      "b": "foundation_008",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_006",
+      "b": "foundation_007",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_007",
+      "b": "foundation_023",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_007",
+      "b": "foundation_009",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_008",
+      "b": "foundation_024",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_008",
+      "b": "foundation_010",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_008",
+      "b": "foundation_009",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_009",
+      "b": "foundation_025",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_009",
+      "b": "foundation_011",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_010",
+      "b": "foundation_026",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_010",
+      "b": "foundation_012",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_010",
+      "b": "foundation_011",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_011",
+      "b": "foundation_027",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_011",
+      "b": "foundation_013",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_012",
+      "b": "foundation_028",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_012",
+      "b": "foundation_014",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_012",
+      "b": "foundation_013",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_013",
+      "b": "foundation_029",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_013",
+      "b": "foundation_015",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_014",
+      "b": "foundation_030",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_014",
+      "b": "foundation_015",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_015",
+      "b": "foundation_031",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_016",
+      "b": "foundation_032",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_016",
+      "b": "foundation_018",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_016",
+      "b": "foundation_017",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_017",
+      "b": "foundation_033",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_017",
+      "b": "foundation_019",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_018",
+      "b": "foundation_034",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_018",
+      "b": "foundation_020",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_018",
+      "b": "foundation_019",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_019",
+      "b": "foundation_035",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_019",
+      "b": "foundation_021",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_020",
+      "b": "foundation_036",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_020",
+      "b": "foundation_022",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_020",
+      "b": "foundation_021",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_021",
+      "b": "foundation_037",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_021",
+      "b": "foundation_023",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_022",
+      "b": "foundation_038",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_022",
+      "b": "foundation_024",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_022",
+      "b": "foundation_023",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_023",
+      "b": "foundation_039",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_023",
+      "b": "foundation_025",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_024",
+      "b": "foundation_040",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_024",
+      "b": "foundation_026",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_024",
+      "b": "foundation_025",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_025",
+      "b": "foundation_041",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_025",
+      "b": "foundation_027",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_026",
+      "b": "foundation_042",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_026",
+      "b": "foundation_028",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_026",
+      "b": "foundation_027",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_027",
+      "b": "foundation_043",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_027",
+      "b": "foundation_029",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_028",
+      "b": "foundation_044",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_028",
+      "b": "foundation_030",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_028",
+      "b": "foundation_029",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_029",
+      "b": "foundation_045",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_029",
+      "b": "foundation_031",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_030",
+      "b": "foundation_046",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_030",
+      "b": "foundation_031",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_031",
+      "b": "foundation_047",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_032",
+      "b": "foundation_048",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_032",
+      "b": "foundation_034",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_032",
+      "b": "foundation_033",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_033",
+      "b": "foundation_049",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_033",
+      "b": "foundation_035",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_034",
+      "b": "foundation_050",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_034",
+      "b": "foundation_036",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_034",
+      "b": "foundation_035",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_035",
+      "b": "foundation_051",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_035",
+      "b": "foundation_037",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_036",
+      "b": "foundation_052",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_036",
+      "b": "foundation_038",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_036",
+      "b": "foundation_037",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_037",
+      "b": "foundation_053",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_037",
+      "b": "foundation_039",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_038",
+      "b": "foundation_054",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_038",
+      "b": "foundation_040",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_038",
+      "b": "foundation_039",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_039",
+      "b": "foundation_055",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_039",
+      "b": "foundation_041",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_040",
+      "b": "foundation_056",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_040",
+      "b": "foundation_042",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_040",
+      "b": "foundation_041",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_041",
+      "b": "foundation_057",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_041",
+      "b": "foundation_043",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_042",
+      "b": "foundation_058",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_042",
+      "b": "foundation_044",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_042",
+      "b": "foundation_043",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_043",
+      "b": "foundation_059",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_043",
+      "b": "foundation_045",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_044",
+      "b": "foundation_060",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_044",
+      "b": "foundation_046",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_044",
+      "b": "foundation_045",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_045",
+      "b": "foundation_061",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_045",
+      "b": "foundation_047",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_046",
+      "b": "foundation_062",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_046",
+      "b": "foundation_047",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_047",
+      "b": "foundation_063",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_048",
+      "b": "foundation_064",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_048",
+      "b": "foundation_050",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_048",
+      "b": "foundation_049",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_049",
+      "b": "foundation_065",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_049",
+      "b": "foundation_051",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_050",
+      "b": "foundation_066",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_050",
+      "b": "foundation_052",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_050",
+      "b": "foundation_051",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_051",
+      "b": "foundation_067",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_051",
+      "b": "foundation_053",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_052",
+      "b": "foundation_068",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_052",
+      "b": "foundation_054",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_052",
+      "b": "foundation_053",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_053",
+      "b": "foundation_069",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_053",
+      "b": "foundation_055",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_054",
+      "b": "foundation_070",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_054",
+      "b": "foundation_056",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_054",
+      "b": "foundation_055",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_055",
+      "b": "foundation_071",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_055",
+      "b": "foundation_057",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_056",
+      "b": "foundation_072",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_056",
+      "b": "foundation_058",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_056",
+      "b": "foundation_057",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_057",
+      "b": "foundation_073",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_057",
+      "b": "foundation_059",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_058",
+      "b": "foundation_074",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_058",
+      "b": "foundation_060",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_058",
+      "b": "foundation_059",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_059",
+      "b": "foundation_075",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_059",
+      "b": "foundation_061",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_060",
+      "b": "foundation_076",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_060",
+      "b": "foundation_062",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_060",
+      "b": "foundation_061",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_061",
+      "b": "foundation_077",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_061",
+      "b": "foundation_063",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_062",
+      "b": "foundation_078",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_062",
+      "b": "foundation_063",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_063",
+      "b": "foundation_079",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_064",
+      "b": "foundation_080",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_064",
+      "b": "foundation_066",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_064",
+      "b": "foundation_065",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_065",
+      "b": "foundation_081",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_065",
+      "b": "foundation_067",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_066",
+      "b": "foundation_082",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_066",
+      "b": "foundation_068",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_066",
+      "b": "foundation_067",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_067",
+      "b": "foundation_083",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_067",
+      "b": "foundation_069",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_068",
+      "b": "foundation_084",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_068",
+      "b": "foundation_070",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_068",
+      "b": "foundation_069",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_069",
+      "b": "foundation_085",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_069",
+      "b": "foundation_071",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_070",
+      "b": "foundation_086",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_070",
+      "b": "foundation_072",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_070",
+      "b": "foundation_071",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_071",
+      "b": "foundation_087",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_071",
+      "b": "foundation_073",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_072",
+      "b": "foundation_088",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_072",
+      "b": "foundation_074",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_072",
+      "b": "foundation_073",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_073",
+      "b": "foundation_089",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_073",
+      "b": "foundation_075",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_074",
+      "b": "foundation_090",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_074",
+      "b": "foundation_076",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_074",
+      "b": "foundation_075",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_075",
+      "b": "foundation_091",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_075",
+      "b": "foundation_077",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_076",
+      "b": "foundation_092",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_076",
+      "b": "foundation_078",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_076",
+      "b": "foundation_077",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_077",
+      "b": "foundation_093",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_077",
+      "b": "foundation_079",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_078",
+      "b": "foundation_094",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_078",
+      "b": "foundation_079",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_079",
+      "b": "foundation_095",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_080",
+      "b": "foundation_096",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_080",
+      "b": "foundation_082",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_080",
+      "b": "foundation_081",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_081",
+      "b": "foundation_097",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_081",
+      "b": "foundation_083",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_082",
+      "b": "foundation_098",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_082",
+      "b": "foundation_084",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_082",
+      "b": "foundation_083",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_083",
+      "b": "foundation_099",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_083",
+      "b": "foundation_085",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_084",
+      "b": "foundation_100",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_084",
+      "b": "foundation_086",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_084",
+      "b": "foundation_085",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_085",
+      "b": "foundation_101",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_085",
+      "b": "foundation_087",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_086",
+      "b": "foundation_102",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_086",
+      "b": "foundation_088",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_086",
+      "b": "foundation_087",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_087",
+      "b": "foundation_103",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_087",
+      "b": "foundation_089",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_088",
+      "b": "foundation_104",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_088",
+      "b": "foundation_090",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_088",
+      "b": "foundation_089",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_089",
+      "b": "foundation_105",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_089",
+      "b": "foundation_091",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_090",
+      "b": "foundation_106",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_090",
+      "b": "foundation_092",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_090",
+      "b": "foundation_091",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_091",
+      "b": "foundation_107",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_091",
+      "b": "foundation_093",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_092",
+      "b": "foundation_108",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_092",
+      "b": "foundation_094",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_092",
+      "b": "foundation_093",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_093",
+      "b": "foundation_109",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_093",
+      "b": "foundation_095",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_094",
+      "b": "foundation_110",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_094",
+      "b": "foundation_095",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_095",
+      "b": "foundation_111",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_096",
+      "b": "foundation_112",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_096",
+      "b": "foundation_098",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_096",
+      "b": "foundation_097",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_097",
+      "b": "foundation_113",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_097",
+      "b": "foundation_099",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_098",
+      "b": "foundation_114",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_098",
+      "b": "foundation_100",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_098",
+      "b": "foundation_099",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_099",
+      "b": "foundation_115",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_099",
+      "b": "foundation_101",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_100",
+      "b": "foundation_116",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_100",
+      "b": "foundation_102",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_100",
+      "b": "foundation_101",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_101",
+      "b": "foundation_117",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_101",
+      "b": "foundation_103",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_102",
+      "b": "foundation_118",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_102",
+      "b": "foundation_104",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_102",
+      "b": "foundation_103",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_103",
+      "b": "foundation_119",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_103",
+      "b": "foundation_105",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_104",
+      "b": "foundation_120",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_104",
+      "b": "foundation_106",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_104",
+      "b": "foundation_105",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_105",
+      "b": "foundation_121",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_105",
+      "b": "foundation_107",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_106",
+      "b": "foundation_122",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_106",
+      "b": "foundation_108",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_106",
+      "b": "foundation_107",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_107",
+      "b": "foundation_123",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_107",
+      "b": "foundation_109",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_108",
+      "b": "foundation_124",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_108",
+      "b": "foundation_110",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_108",
+      "b": "foundation_109",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_109",
+      "b": "foundation_125",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_109",
+      "b": "foundation_111",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_110",
+      "b": "foundation_126",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_110",
+      "b": "foundation_111",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_111",
+      "b": "foundation_127",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_112",
+      "b": "foundation_114",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_112",
+      "b": "foundation_113",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_113",
+      "b": "foundation_115",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_114",
+      "b": "foundation_116",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_114",
+      "b": "foundation_115",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_115",
+      "b": "foundation_117",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_116",
+      "b": "foundation_118",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_116",
+      "b": "foundation_117",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_117",
+      "b": "foundation_119",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_118",
+      "b": "foundation_120",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_118",
+      "b": "foundation_119",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_119",
+      "b": "foundation_121",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_120",
+      "b": "foundation_122",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_120",
+      "b": "foundation_121",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_121",
+      "b": "foundation_123",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_122",
+      "b": "foundation_124",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_122",
+      "b": "foundation_123",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_123",
+      "b": "foundation_125",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_124",
+      "b": "foundation_126",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_124",
+      "b": "foundation_125",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    },
+    {
+      "a": "foundation_125",
+      "b": "foundation_127",
+      "kind": "mortar",
+      "strength": 1.3,
+      "area": 0.08
+    },
+    {
+      "a": "foundation_126",
+      "b": "foundation_127",
+      "kind": "mortar",
+      "strength": 1.35,
+      "area": 0.1
+    }
+  ],
+  "anchors": [
+    "foundation_000",
+    "foundation_001",
+    "foundation_002",
+    "foundation_003",
+    "foundation_004",
+    "foundation_005",
+    "foundation_006",
+    "foundation_007",
+    "foundation_008",
+    "foundation_009",
+    "foundation_010",
+    "foundation_011",
+    "foundation_012",
+    "foundation_013",
+    "foundation_014",
+    "foundation_015",
+    "foundation_016",
+    "foundation_017",
+    "foundation_018",
+    "foundation_019",
+    "foundation_020",
+    "foundation_021",
+    "foundation_022",
+    "foundation_023",
+    "foundation_024",
+    "foundation_025",
+    "foundation_026",
+    "foundation_027",
+    "foundation_028",
+    "foundation_029",
+    "foundation_030",
+    "foundation_031",
+    "foundation_032",
+    "foundation_033",
+    "foundation_034",
+    "foundation_035",
+    "foundation_036",
+    "foundation_037",
+    "foundation_038",
+    "foundation_039",
+    "foundation_040",
+    "foundation_041",
+    "foundation_042",
+    "foundation_043",
+    "foundation_044",
+    "foundation_045",
+    "foundation_046",
+    "foundation_047",
+    "foundation_048",
+    "foundation_049",
+    "foundation_050",
+    "foundation_051",
+    "foundation_052",
+    "foundation_053",
+    "foundation_054",
+    "foundation_055",
+    "foundation_056",
+    "foundation_057",
+    "foundation_058",
+    "foundation_059",
+    "foundation_060",
+    "foundation_061",
+    "foundation_062",
+    "foundation_063",
+    "foundation_064",
+    "foundation_065",
+    "foundation_066",
+    "foundation_067",
+    "foundation_068",
+    "foundation_069",
+    "foundation_070",
+    "foundation_071",
+    "foundation_072",
+    "foundation_073",
+    "foundation_074",
+    "foundation_075",
+    "foundation_076",
+    "foundation_077",
+    "foundation_078",
+    "foundation_079",
+    "foundation_080",
+    "foundation_081",
+    "foundation_082",
+    "foundation_083",
+    "foundation_084",
+    "foundation_085",
+    "foundation_086",
+    "foundation_087",
+    "foundation_088",
+    "foundation_089",
+    "foundation_090",
+    "foundation_091",
+    "foundation_092",
+    "foundation_093",
+    "foundation_094",
+    "foundation_095",
+    "foundation_096",
+    "foundation_097",
+    "foundation_098",
+    "foundation_099",
+    "foundation_100",
+    "foundation_101",
+    "foundation_102",
+    "foundation_103",
+    "foundation_104",
+    "foundation_105",
+    "foundation_106",
+    "foundation_107",
+    "foundation_108",
+    "foundation_109",
+    "foundation_110",
+    "foundation_111",
+    "foundation_112",
+    "foundation_113",
+    "foundation_114",
+    "foundation_115",
+    "foundation_116",
+    "foundation_117",
+    "foundation_118",
+    "foundation_119",
+    "foundation_120",
+    "foundation_121",
+    "foundation_122",
+    "foundation_123",
+    "foundation_124",
+    "foundation_125",
+    "foundation_126",
+    "foundation_127"
+  ],
+  "materials": [
+    "CitadelAshlar",
+    "CitadelTrim",
+    "BrokenInterior"
+  ]
+}

@@ -10,6 +10,12 @@ tools/art_pipeline/__pycache__/
 tools/art_pipeline/source/*.blend1
 art-review/
 
+# Unity license request/response files (machine-bound; never commit)
+*.alf
+*.ulf
+UnityEntitlementLicense.xml
+**/UnityEntitlementLicense.xml
+
 # Unity local/editor products
 unity/Library/
 unity/Temp/
@@ -31,3 +37,8 @@ tools/triposr/.venv/
 tools/triposr/TripoSR/
 tools/triposr/output/
 tools/triposr/*.log
+
+tools/asset_factory/**/__pycache__/
+unity/Assets/BrawlArcano/Art/Generated/Buildings/factory_cache.json
+unity/Assets/BrawlArcano/Art/Generated/Buildings/batch_report.json
+Temp/

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "citadel",
+  "source": "docs/ART_BIBLE.md",
+  "player_capsule_m": { "radius": 0.45, "height": 1.8, "camera_y": 1.62 },
+  "palette_srgb": {
+    "CitadelAshlar": "#918479",
+    "CitadelRecess": "#596573",
+    "CitadelTrim": "#C1B09B",
+    "Bronze": "#AC7940",
+    "Patina": "#577E73",
+    "Wood": "#78513B",
+    "Moss": "#626747",
+    "Crystal": "#55C9C2",
+    "Amber": "#FFBD6C",
+    "BrokenInterior": "#6E6358"
+  },
+  "bevel_m": 0.042,
+  "mortar_gap_m": 0.022,
+  "ashlar_irregularity": 0.034,
+  "uv_scale": 0.72,
+  "silhouette": "robust_octagons_broad_stone_readable_sky",
+  "detail_density": "medium_chamfer_not_dense_microgeo",
+  "wear": {
+    "edge_chip_probability": 0.22,
+    "height_jitter_m": 0.028,
+    "interior_darken": 0.26,
+    "mortar_erosion": 0.11,
+    "silhouette_noise": 0.02
+  },
+  "destruction_visual": {
+    "broken_interior": "#6E6358",
+    "dust_tint": "#918479",
+    "splinter_wood": "#78513B"
+  }
+}

@@ -66,7 +66,7 @@ export interface StructureDef {
   w?: number;       // box: width along local X
   d?: number;       // box: depth along local Z
   ry?: number;      // box: rotation around Y (Unity convention)
-  fixed?: boolean;  // indestructible (forest border trees, trap obelisks)
+  fixed?: boolean;  // rare indestructible flag — bigtree/obelisk are destructible ashlar
   spell?: string;   // obelisk: the spell its trap casts (colors the client model)
 }
 

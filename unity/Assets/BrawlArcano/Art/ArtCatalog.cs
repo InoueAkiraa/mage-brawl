@@ -18,7 +18,15 @@ namespace BrawlArcano.Art {
         public ReflectionEntry[] reflections;
         public Cubemap Reflection(string arena){if(reflections!=null)foreach(var r in reflections)if(r.arena==arena)return r.cube;return null;}
         public Texture2D Panorama(string arena)=>arena=="island"?skyPanorama:arena=="forest"?skyForest:arena=="sky"?skyRuins:arena=="glacier"?skyDay:arena=="traps"?skySanctuary:arena=="volcano"?skyVolcano:null;
-        public GameObject Model(string key){foreach(var a in models)if(a.key==key)return a.model;return null;}
+        public GameObject Model(string key){
+            if(models!=null)foreach(var a in models)if(a.key==key)return a.model;
+            // Ashlar kits ship under Resources so damage_* resolves without a licensed ProjectBuilder rebuild.
+            if(!string.IsNullOrEmpty(key)&&key.StartsWith("damage_",System.StringComparison.Ordinal)){
+                var fromResources=Resources.Load<GameObject>("Destruction/DamageKits/"+key);
+                if(fromResources)return fromResources;
+            }
+            return null;
+        }
         public Material Material(string key){foreach(var a in materials)if(a.key==key)return a.material;return null;}
         public AudioClip Audio(string key){foreach(var a in audio)if(a.key==key)return a.clip;return null;}
         public GameObject InstantiateModel(string key,Transform parent)

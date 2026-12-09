@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "scenario": "G",
+  "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/glass_03.fbx",
+  "broken_chunks": 23,
+  "removed_meshes": 23,
+  "total_chunks": 46,
+  "before": "/agent/repos/mage-brawl/docs/unity/media/glass_03_destruction_g_before.png",
+  "after": "/agent/repos/mage-brawl/docs/unity/media/glass_03_destruction_g_after.png",
+  "meta": {
+    "scenario": "G",
+    "point": [
+      0.0,
+      0.0,
+      0.91
+    ],
+    "radius": 0.7,
+    "intensity": 22,
+    "material_contrast": true
+  },
+  "localized": false,
+  "collapse": false,
+  "proxy": true,
+  "note": "Headless Blender mesh-removal demo \u2014 not PhysX PlayMode proof"
+}

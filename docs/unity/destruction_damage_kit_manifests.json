@@ -1,0 +1,140 @@
+{
+  "kits": [
+    {
+      "kind": "arcade",
+      "chunks": 69,
+      "bonds": 237
+    },
+    {
+      "kind": "astral_buttress",
+      "chunks": 82,
+      "bonds": 559
+    },
+    {
+      "kind": "basalt",
+      "chunks": 71,
+      "bonds": 528
+    },
+    {
+      "kind": "bigtree",
+      "chunks": 92,
+      "bonds": 639
+    },
+    {
+      "kind": "boulder",
+      "chunks": 61,
+      "bonds": 487
+    },
+    {
+      "kind": "bridge",
+      "chunks": 70,
+      "bonds": 295
+    },
+    {
+      "kind": "column",
+      "chunks": 71,
+      "bonds": 528
+    },
+    {
+      "kind": "crystal",
+      "chunks": 56,
+      "bonds": 414
+    },
+    {
+      "kind": "curtain",
+      "chunks": 163,
+      "bonds": 552
+    },
+    {
+      "kind": "glacier_buttress",
+      "chunks": 82,
+      "bonds": 563
+    },
+    {
+      "kind": "glacier_portal",
+      "chunks": 227,
+      "bonds": 681
+    },
+    {
+      "kind": "house",
+      "chunks": 144,
+      "bonds": 313
+    },
+    {
+      "kind": "icepillar",
+      "chunks": 71,
+      "bonds": 528
+    },
+    {
+      "kind": "parapet",
+      "chunks": 81,
+      "bonds": 255
+    },
+    {
+      "kind": "reliquary",
+      "chunks": 68,
+      "bonds": 123
+    },
+    {
+      "kind": "ruin",
+      "chunks": 102,
+      "bonds": 261
+    },
+    {
+      "kind": "sanctuary_brazier",
+      "chunks": 52,
+      "bonds": 296
+    },
+    {
+      "kind": "sanctuary_portal",
+      "chunks": 227,
+      "bonds": 681
+    },
+    {
+      "kind": "shrine",
+      "chunks": 75,
+      "bonds": 297
+    },
+    {
+      "kind": "sky_winch",
+      "chunks": 69,
+      "bonds": 458
+    },
+    {
+      "kind": "statue",
+      "chunks": 63,
+      "bonds": 409
+    },
+    {
+      "kind": "tower",
+      "chunks": 183,
+      "bonds": 312
+    },
+    {
+      "kind": "tree",
+      "chunks": 72,
+      "bonds": 525
+    },
+    {
+      "kind": "volcano_portal",
+      "chunks": 227,
+      "bonds": 681
+    },
+    {
+      "kind": "wall",
+      "chunks": 69,
+      "bonds": 194
+    },
+    {
+      "kind": "observatory_gate",
+      "chunks": 119,
+      "bonds": 402
+    },
+    {
+      "kind": "wing_wall",
+      "chunks": 51,
+      "bonds": 152
+    }
+  ],
+  "contact_pad": 0.12
+}

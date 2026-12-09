@@ -1,0 +1,6 @@
+{
+  "ready": false,
+  "issues": [
+    "roles_unassigned:provide --roles-json for production readiness"
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schema": "destruction.runtime_plan.v1",
+  "kind": "crystal",
+  "generator": "glass_panel",
+  "seed": 3,
+  "chunks": [
+    {
+      "id": "glass_00000003_0020",
+      "name": "Block_Damage_020",
+      "role": "beam_primary",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.9,
+      "center": [
+        0.0,
+        0.0,
+        1.84
+      ],
+      "size": [
+        1.5,
+        0.1,
+        0.08
+      ]
+    },
+    {
+      "id": "glass_00000003_0021",
+      "name": "Block_Damage_021",
+      "role": "foundation",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "strength": 0.9,
+      "center": [
+        0.0,
+        0.0,
+        -0.04
+      ],
+      "size": [
+        1.5,
+        0.1,
+        0.08
+      ]
+    },
+    {
+      "id": "glass_00000003_0022",
+      "name": "Block_Damage_022",
+      "role": "pillar",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.9,
+      "center": [
+        -0.74,
+        0.0,
+        0.9
+      ],
+      "size": [
+        0.08,
+        0.1,
+        1.8
+      ]
+    },
+    {
+      "id": "glass_00000003_0023",
+      "name": "Block_Damage_023",
+      "role": "pillar",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "strength": 0.9,
+      "center": [
+        0.74,
+        0.0,
+        0.9
+      ],
+      "size": [
+        0.08,
+        0.1,
+        1.8
+      ]
+    }
+  ],
+  "anchors": [
+    "glass_00000003_0021"
+  ]
+}

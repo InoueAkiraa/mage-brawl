@@ -46,6 +46,45 @@ namespace BrawlArcano.World {
             if(!preserveOrigin)model.transform.localPosition-=new Vector3(after.center.x,after.min.y,after.center.z);
             return model;
         }
+        /// <summary>
+        /// Resolve art key while preserving Citadel/biome hero identity (URP look).
+        /// Damage_* ashlar kits fill gaps without heroes; StructureDestructibleBootstrap
+        /// + Resources plans still supply Block_* for localized holes on hero meshes.
+        /// </summary>
+        static string ResolveStructureArtKey(ArtCatalog art,StructureSpec spec,bool citadel,string biome,bool forestTree,bool ancientForestTree){
+            string kind=spec.kind??"";
+            if(ancientForestTree)return "hero_forest_oak";
+            if(forestTree)
+                return "forest_tree_medium_"+((spec.id[spec.id.Length-1]%2)+1);
+
+            // 1) Biome / Citadel heroes first — never replace with generic ashlar kits.
+            if(biome=="forest"&&kind=="column"&&art.Model("hero_forest_pier"))return "hero_forest_pier";
+            if(biome=="forest"&&kind=="crystal"&&art.Model("hero_forest_crystal"))return "hero_forest_crystal";
+            if(biome=="sky"&&kind=="column"&&art.Model("hero_sky_pier"))return "hero_sky_pier";
+            if(biome=="sky"&&kind=="crystal"&&art.Model("hero_sky_relic"))return "hero_sky_relic";
+            if(biome=="sky"&&kind=="sky_winch")return "hero_sky_winch";
+            if(biome=="glacier"&&kind=="glacier_portal")return "hero_glacier_gateway";
+            if(biome=="glacier"&&kind=="glacier_buttress")return "hero_glacier_wing";
+            if(biome=="glacier"&&kind=="icepillar"&&art.Model("hero_glacier_pier"))return "hero_glacier_pier";
+            if(biome=="volcano"&&kind=="volcano_portal")return "hero_volcano_gateway";
+            if(biome=="volcano"&&kind=="column"&&art.Model("hero_volcano_ward"))return "hero_volcano_ward";
+            if(biome=="volcano"&&kind=="basalt"&&art.Model("hero_volcano_column"))return "hero_volcano_column";
+            if(biome=="traps"&&kind=="sanctuary_portal")return "hero_sanctuary_gateway";
+            if(biome=="traps"&&kind=="column"&&art.Model("hero_sanctuary_pier"))return "hero_sanctuary_pier";
+            if(biome=="traps"&&kind=="sanctuary_brazier")return "hero_sanctuary_brazier";
+            if(biome=="traps"&&kind=="obelisk")return "hero_sanctuary_obelisk_"+spec.id.Substring(1);
+            if(citadel&&kind=="tower"&&art.Model("hero_observatory"))return "hero_observatory";
+            if(citadel&&kind=="column"&&art.Model("hero_column"))return "hero_column";
+            if(citadel&&kind=="astral_buttress")return "hero_buttress";
+            if(citadel&&kind=="statue")
+                return Mathf.Abs(spec.x)>1?"hero_guardian_astrolabe":"hero_guardian_crystal";
+
+            // 2) Authored damage kits when no hero claims this kind.
+            if(art.Model("damage_"+kind))return "damage_"+kind;
+            if(kind=="wall"&&!string.IsNullOrEmpty(biome)&&biome!="island"&&art.Model("damage_wing_wall"))
+                return "damage_wing_wall";
+            return kind;
+        }
         static void ObservatoryAlloys(ArtCatalog art,Transform root){
             foreach(var renderer in root.GetComponentsInChildren<MeshRenderer>(true)){
                 var materials=renderer.sharedMaterials;bool changed=false;
@@ -71,23 +110,7 @@ namespace BrawlArcano.World {
             }else{
                 bool forestTree=biome=="forest"&&(spec.kind=="tree"||spec.kind=="bigtree");
                 bool ancientForestTree=forestTree&&spec.id.StartsWith("forest_ancient_tree");
-                string key=ancientForestTree?"hero_forest_oak":forestTree?"forest_tree_medium_"+((spec.id[spec.id.Length-1]%2)+1):
-                    biome=="forest"&&spec.kind=="column"?"hero_forest_pier":
-                    biome=="forest"&&spec.kind=="crystal"?"hero_forest_crystal":
-                    biome=="sky"&&spec.kind=="column"?"hero_sky_pier":
-                    biome=="sky"&&spec.kind=="crystal"?"hero_sky_relic":
-                    biome=="sky"&&spec.kind=="sky_winch"?"hero_sky_winch":
-                    biome=="glacier"&&spec.kind=="glacier_portal"?"hero_glacier_gateway":
-                    biome=="glacier"&&spec.kind=="glacier_buttress"?"hero_glacier_wing":
-                    biome=="glacier"&&spec.kind=="icepillar"?"hero_glacier_pier":
-                    biome=="volcano"&&spec.kind=="volcano_portal"?"hero_volcano_gateway":
-                    biome=="volcano"&&spec.kind=="column"?"hero_volcano_ward":
-                    biome=="volcano"&&spec.kind=="basalt"?"hero_volcano_column":
-                    biome=="traps"&&spec.kind=="sanctuary_portal"?"hero_sanctuary_gateway":
-                    biome=="traps"&&spec.kind=="column"?"hero_sanctuary_pier":
-                    biome=="traps"&&spec.kind=="sanctuary_brazier"?"hero_sanctuary_brazier":
-                    biome=="traps"&&spec.kind=="obelisk"?"hero_sanctuary_obelisk_"+spec.id.Substring(1):citadel&&spec.kind=="tower"?"hero_observatory":citadel&&spec.kind=="column"?"hero_column":citadel&&spec.kind=="astral_buttress"?"hero_buttress":citadel&&spec.kind=="statue"?(Mathf.Abs(spec.x)>1?"hero_guardian_astrolabe":"hero_guardian_crystal"):art.Model("damage_"+spec.kind)?"damage_"+spec.kind:
-                    biome!=""&&biome!="island"&&spec.kind=="wall"?"damage_wing_wall":spec.kind;
+                string key=ResolveStructureArtKey(art,spec,citadel,biome,forestTree,ancientForestTree);
                 if(forestTree){
                     // Root pivot is at the base of the actual trunk; retain the broader overhead crown.
                     float width=spec.kind=="bigtree"?spec.h*.88f:spec.h*.64f;
@@ -157,6 +180,10 @@ namespace BrawlArcano.World {
                 if(t.name=="RuinBase")st.ruin=t;
                 if(t.name=="Celestial instrument")st.instrument=t;
             }
+            // All non-fixed constructions (incl. temporary ice walls) join Destruction Engine at spawn.
+            // Bind adopts Block_* colliders for local playable holes; StructureView keeps HP authority.
+            if(!spec.@fixed)
+                BrawlArcano.Destruction.StructureDestructibleBootstrap.TryBind(st);
             return st;
         }
         public static ArenaRuntime Create(ArenaSpec spec,ArtCatalog art,Func<string,Mesh,Mesh> saveTerrain)

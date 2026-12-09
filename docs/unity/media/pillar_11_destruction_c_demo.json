@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "scenario": "C",
+  "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/pillar_11.fbx",
+  "broken_chunks": 5,
+  "removed_meshes": 5,
+  "total_chunks": 71,
+  "before": "/agent/repos/mage-brawl/docs/unity/media/pillar_11_destruction_c_before.png",
+  "after": "/agent/repos/mage-brawl/docs/unity/media/pillar_11_destruction_c_after.png",
+  "meta": {
+    "scenario": "C",
+    "killed_foundations": [
+      "pillar_0000000b_0000",
+      "pillar_0000000b_0001",
+      "pillar_0000000b_0002",
+      "pillar_0000000b_0003",
+      "pillar_0000000b_0004"
+    ],
+    "collapse": true
+  },
+  "localized": false,
+  "collapse": true,
+  "proxy": true,
+  "note": "Headless Blender mesh-removal demo \u2014 not PhysX PlayMode proof"
+}

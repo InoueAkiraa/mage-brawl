@@ -276,7 +276,20 @@ namespace BrawlArcano.EditorTools {
             var result=Asset<ArtCatalog>(Baked+"Data/ArtCatalog.asset");result.diskMesh=Disk();
             var generated=JsonUtility.FromJson<GeneratedInventory>(File.ReadAllText(Generated+"asset_catalog.json"));
             var paths=generated.assets.Select(x=>x.output).OrderBy(x=>x,StringComparer.Ordinal).ToArray();
-            result.models=paths.Where(x=>x.StartsWith("Models/")&&x.EndsWith(".fbx")).Select(p=>new ModelEntry{key=Path.GetFileNameWithoutExtension(p),model=Load<GameObject>(Generated+p)}).ToArray();
+            var fromGenerated=paths.Where(x=>x.StartsWith("Models/")&&x.EndsWith(".fbx")).Select(p=>new ModelEntry{key=Path.GetFileNameWithoutExtension(p),model=Load<GameObject>(Generated+p)});
+            // Tracked ashlar kits (Art/Generated/DamageKits) — survive gitignore of Generated/.
+            const string kitDir="Assets/BrawlArcano/Art/Generated/DamageKits";
+            var fromKits=Directory.Exists(kitDir)
+                ?Directory.GetFiles(kitDir,"*.fbx").Select(p=>{
+                    var key=Path.GetFileNameWithoutExtension(p);
+                    return new ModelEntry{key=key,model=Load<GameObject>(kitDir+"/"+Path.GetFileName(p))};
+                })
+                :Enumerable.Empty<ModelEntry>();
+            result.models=fromGenerated.Concat(fromKits)
+                .GroupBy(m=>m.key,StringComparer.Ordinal)
+                .Select(g=>g.First())
+                .OrderBy(m=>m.key,StringComparer.Ordinal)
+                .ToArray();
             // Explicit triangulation in Blender is only half of the contract.
             // Confirm the engine imported every face, rather than silently
             // discarding a twisted polygon at FBX import.

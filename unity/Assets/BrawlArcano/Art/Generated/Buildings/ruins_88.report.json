@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "mode": "blender",
+  "fbx": "unity/Assets/BrawlArcano/Art/Generated/Buildings/ruins_88.fbx",
+  "manifest": "unity/Assets/BrawlArcano/Art/Generated/Buildings/ruins_88.manifest.json",
+  "chunks": 116,
+  "bonds": 249,
+  "seed": 88,
+  "type": "ruins"
+}

@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "mode": "blender",
+  "fbx": "unity/Assets/BrawlArcano/Art/Generated/Buildings/roof_19.fbx",
+  "manifest": "unity/Assets/BrawlArcano/Art/Generated/Buildings/roof_19.manifest.json",
+  "chunks": 143,
+  "bonds": 275,
+  "seed": 19,
+  "type": "roof"
+}

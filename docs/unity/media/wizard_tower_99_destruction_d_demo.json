@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "scenario": "D",
+  "fbx": "/agent/repos/mage-brawl/unity/Assets/BrawlArcano/Art/Generated/Buildings/wizard_tower_99.fbx",
+  "broken_chunks": 125,
+  "removed_meshes": 125,
+  "total_chunks": 267,
+  "before": "/agent/repos/mage-brawl/docs/unity/media/wizard_tower_99_destruction_d_before.png",
+  "after": "/agent/repos/mage-brawl/docs/unity/media/wizard_tower_99_destruction_d_after.png",
+  "meta": {
+    "scenario": "D",
+    "killed_base": [
+      "tower_00000063_0003",
+      "tower_00000063_0004",
+      "tower_00000063_0005",
+      "tower_00000063_0006",
+      "tower_00000063_0007",
+      "tower_00000063_0008",
+      "tower_00000063_0088"
+    ],
+    "collapse": true
+  },
+  "localized": false,
+  "collapse": true,
+  "proxy": true,
+  "note": "Headless Blender mesh-removal demo \u2014 not PhysX PlayMode proof"
+}

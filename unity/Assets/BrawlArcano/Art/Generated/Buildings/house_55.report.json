@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "mode": "blender",
+  "fbx": "unity/Assets/BrawlArcano/Art/Generated/Buildings/house_55.fbx",
+  "manifest": "unity/Assets/BrawlArcano/Art/Generated/Buildings/house_55.manifest.json",
+  "chunks": 218,
+  "bonds": 634,
+  "seed": 55,
+  "type": "medieval_house"
+}

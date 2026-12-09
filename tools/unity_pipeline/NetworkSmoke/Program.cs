@@ -7,8 +7,9 @@ static class Program{
     static async Task Main(string[] args){
         using var cts=new CancellationTokenSource(TimeSpan.FromSeconds(55));
         using var a=new ColyseusSession();using var b=new ColyseusSession();
-        int patches=0,impacts=0; a.StateChanged+=_=>Interlocked.Increment(ref patches);
+        int patches=0,impacts=0,destructionJoins=0; a.StateChanged+=_=>Interlocked.Increment(ref patches);
         a.Message+=e=>{if(e.Type=="impact")Interlocked.Increment(ref impacts);};
+        a.DestructionJoined+=_=>Interlocked.Increment(ref destructionJoins);
         a.Error+=x=>Console.WriteLine("a error "+x);b.Error+=x=>Console.WriteLine("b error "+x);
         var endpoint=new Uri(args[0]);var request=new JoinRequest{name="Unity C# host",mode="ffa",loadout=Spells,ultimate="astral_shift"};
         await a.JoinAsync(endpoint,request,cts.Token);
@@ -22,6 +23,8 @@ static class Program{
             Console.WriteLine("PASS "+name);
         }
         await Until(()=>a.State!=null&&a.State.players.Count==2&&b.State!=null&&b.State.players.Count==2,"two real C# sessions decoded");
+        if(destructionJoins<1)throw new Exception("DestructionJoined hook missing after Colyseus join");
+        Console.WriteLine("PASS destruction join hook");
         async Task Delay(int milliseconds){
             var until=DateTime.UtcNow.AddMilliseconds(milliseconds);
             while(DateTime.UtcNow<until){a.Pump();b.Pump();await Task.Delay(25,cts.Token);}

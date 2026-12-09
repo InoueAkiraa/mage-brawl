@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "method": "blender_bullet_rigidbody",
+  "type": "wizard_tower",
+  "seed": 99,
+  "scenario": "E",
+  "frames": 36,
+  "killed_supports": [
+    "tower_00000063_0000",
+    "tower_00000063_0001",
+    "tower_00000063_0002",
+    "tower_00000063_0003",
+    "tower_00000063_0004",
+    "tower_00000063_0005",
+    "tower_00000063_0006",
+    "tower_00000063_0007",
+    "tower_00000063_0008",
+    "tower_00000063_0009",
+    "tower_00000063_0010",
+    "tower_00000063_0011",
+    "tower_00000063_0104"
+  ],
+  "bodies": 206,
+  "active": 206,
+  "fallen": 20,
+  "bonds": 376,
+  "com_before": [
+    -0.013,
+    -0.0396,
+    4.896
+  ],
+  "com_after": [
+    0.062,
+    0.0011,
+    3.9175
+  ],
+  "com_drop_m": 0.9785,
+  "tip_deg_approx": 1.0,
+  "lever_m": 0.0854,
+  "note": "Blender Bullet evidence \u2014 Unity PhysX PlayMode still required for destruction_physx_gate.py",
+  "blender": "4.3.2",
+  "renders": null
+}

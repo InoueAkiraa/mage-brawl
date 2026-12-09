@@ -16,7 +16,7 @@ namespace BrawlArcano.Networking {
         public event Action<WireEvent> Message;
         public event Action<string> Disconnected;
         public event Action<string> Error;
-        static readonly string[] EventTypes={"respawn","knock","hit","heal","impact","reaction","struct_hit","struct_break","wall_placed","wall_break","cast_rejected","trap","kill","match_end","cataclysm","cataclysm_impact"};
+        static readonly string[] EventTypes={"respawn","knock","hit","heal","impact","reaction","struct_hit","struct_break","destruction_sync","wall_placed","wall_break","cast_rejected","trap","kill","match_end","cataclysm","cataclysm_impact"};
         public async Task JoinAsync(Uri endpoint,JoinRequest request,CancellationToken cancellation){
             if(disposed)throw new ObjectDisposedException(nameof(ColyseusSession));
             if(endpoint==null||(endpoint.Scheme!="ws"&&endpoint.Scheme!="wss"&&endpoint.Scheme!="http"&&endpoint.Scheme!="https"))
@@ -37,7 +37,15 @@ namespace BrawlArcano.Networking {
                 candidate.OnMessage<Dictionary<string,object>>(t,payload=>{if(room==candidate)Message?.Invoke(new WireEvent(t,payload));});
             }
             if(candidate.State!=null)StateChanged?.Invoke(candidate.State);
+            // Auto-wire destruction net bridge (Networking→Runtime) without Runtime→Networking cycle.
+            OnlineDestructionBootstrap.NotifyJoined(this);
+            AnyDestructionJoined?.Invoke(this);
+            DestructionJoined?.Invoke(this);
         }
+        /// <summary>Fired after JoinAsync succeeds so hosts can Bind DestructionSessionHook.</summary>
+        public event Action<IOnlineSession> DestructionJoined;
+        /// <summary>Optional extra listeners (tests / custom hosts).</summary>
+        public static event Action<IOnlineSession> AnyDestructionJoined;
         Room<BrawlState> RequireRoom()=>room??throw new InvalidOperationException("Not connected.");
         public Task Move(MoveCommand m)=>RequireRoom().Send("move",new Dictionary<string,object>{{"x",m.x},{"y",m.y},{"z",m.z},{"ry",m.ry}});
         public Task Cast(CastCommand c)=>RequireRoom().Send("cast",new Dictionary<string,object>{{"spell",c.spell},{"x",c.x},{"y",c.y},{"z",c.z}});

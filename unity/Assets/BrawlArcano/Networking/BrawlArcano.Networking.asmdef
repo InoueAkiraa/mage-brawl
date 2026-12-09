@@ -1,1 +1,8 @@
-{"name":"BrawlArcano.Networking","rootNamespace":"BrawlArcano.Networking","references":["ColyseusSDK"]}
+{
+  "name": "BrawlArcano.Networking",
+  "rootNamespace": "BrawlArcano.Networking",
+  "references": [
+    "ColyseusSDK",
+    "BrawlArcano.Runtime"
+  ]
+}

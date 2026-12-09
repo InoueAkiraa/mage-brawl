@@ -1,0 +1,2848 @@
+{
+  "schema": "destruction.manifest.v1",
+  "schema_version": 1,
+  "generator": "floor",
+  "generator_version": 2,
+  "art_style": "citadel",
+  "params": {
+    "seed": 27,
+    "width": 5.0,
+    "depth": 5.0,
+    "thickness": 0.28,
+    "tile": 0.55
+  },
+  "input_hash": "38ccb8acc473470f",
+  "chunks": [
+    {
+      "id": "floor_000",
+      "name": "Block_Damage_000",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2772383471471229,
+        0.5333333333333333
+      ],
+      "center": [
+        -2.21717331674294,
+        0.13861917357356146,
+        -2.2222222222222223
+      ]
+    },
+    {
+      "id": "floor_001",
+      "name": "Block_Damage_001",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2630992870544685,
+        0.5333333333333333
+      ],
+      "center": [
+        -2.206682624131848,
+        0.13154964352723425,
+        -1.6666666666666665
+      ]
+    },
+    {
+      "id": "floor_002",
+      "name": "Block_Damage_002",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.28067920803955043,
+        0.5333333333333333
+      ],
+      "center": [
+        -2.2369996682191493,
+        0.14033960401977522,
+        -1.1111111111111112
+      ]
+    },
+    {
+      "id": "floor_003",
+      "name": "Block_Damage_003",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.26802649214980195,
+        0.5333333333333333
+      ],
+      "center": [
+        -2.2278979560671655,
+        0.13401324607490098,
+        -0.5555555555555554
+      ]
+    },
+    {
+      "id": "floor_004",
+      "name": "Block_Damage_004",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2627333735506199,
+        0.5333333333333333
+      ],
+      "center": [
+        -2.2115167842364247,
+        0.13136668677530994,
+        0.0
+      ]
+    },
+    {
+      "id": "floor_005",
+      "name": "Block_Damage_005",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2713527458891092,
+        0.5333333333333333
+      ],
+      "center": [
+        -2.2082930529685587,
+        0.1356763729445546,
+        0.5555555555555558
+      ]
+    },
+    {
+      "id": "floor_006",
+      "name": "Block_Damage_006",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.283298746277778,
+        0.5333333333333333
+      ],
+      "center": [
+        -2.2367967569602034,
+        0.141649373138889,
+        1.1111111111111112
+      ]
+    },
+    {
+      "id": "floor_007",
+      "name": "Block_Damage_007",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2598044994317166,
+        0.5333333333333333
+      ],
+      "center": [
+        -2.2197402727569178,
+        0.1299022497158583,
+        1.666666666666667
+      ]
+    },
+    {
+      "id": "floor_008",
+      "name": "Block_Damage_008",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2792948215641185,
+        0.5333333333333333
+      ],
+      "center": [
+        -2.2107105212011975,
+        0.13964741078205925,
+        2.2222222222222223
+      ]
+    },
+    {
+      "id": "floor_009",
+      "name": "Block_Damage_009",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.27601078967083625,
+        0.5333333333333333
+      ],
+      "center": [
+        -1.6585009109045648,
+        0.13800539483541813,
+        -2.2222222222222223
+      ]
+    },
+    {
+      "id": "floor_010",
+      "name": "Block_Damage_010",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2579388991628624,
+        0.5333333333333333
+      ],
+      "center": [
+        -1.6499146888959642,
+        0.1289694495814312,
+        -1.6666666666666665
+      ]
+    },
+    {
+      "id": "floor_011",
+      "name": "Block_Damage_011",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.27559694634525705,
+        0.5333333333333333
+      ],
+      "center": [
+        -1.650536011677886,
+        0.13779847317262853,
+        -1.1111111111111112
+      ]
+    },
+    {
+      "id": "floor_012",
+      "name": "Block_Damage_012",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2747484315270618,
+        0.5333333333333333
+      ],
+      "center": [
+        -1.6750667421270709,
+        0.1373742157635309,
+        -0.5555555555555554
+      ]
+    },
+    {
+      "id": "floor_013",
+      "name": "Block_Damage_013",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.27580880006528796,
+        0.5333333333333333
+      ],
+      "center": [
+        -1.6721803687557026,
+        0.13790440003264398,
+        0.0
+      ]
+    },
+    {
+      "id": "floor_014",
+      "name": "Block_Damage_014",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2722785423453689,
+        0.5333333333333333
+      ],
+      "center": [
+        -1.6597222662541251,
+        0.13613927117268446,
+        0.5555555555555558
+      ]
+    },
+    {
+      "id": "floor_015",
+      "name": "Block_Damage_015",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2685743449170476,
+        0.5333333333333333
+      ],
+      "center": [
+        -1.6803095625203779,
+        0.1342871724585238,
+        1.1111111111111112
+      ]
+    },
+    {
+      "id": "floor_016",
+      "name": "Block_Damage_016",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2785835103026265,
+        0.5333333333333333
+      ],
+      "center": [
+        -1.6733974443848887,
+        0.13929175515131326,
+        1.666666666666667
+      ]
+    },
+    {
+      "id": "floor_017",
+      "name": "Block_Damage_017",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.27931829178210626,
+        0.5333333333333333
+      ],
+      "center": [
+        -1.6520049542788846,
+        0.13965914589105313,
+        2.2222222222222223
+      ]
+    },
+    {
+      "id": "floor_018",
+      "name": "Block_Damage_018",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.26236510289958137,
+        0.5333333333333333
+      ],
+      "center": [
+        -1.110074652865542,
+        0.13118255144979069,
+        -2.2222222222222223
+      ]
+    },
+    {
+      "id": "floor_019",
+      "name": "Block_Damage_019",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2650216079348918,
+        0.5333333333333333
+      ],
+      "center": [
+        -1.1040547749529328,
+        0.1325108039674459,
+        -1.6666666666666665
+      ]
+    },
+    {
+      "id": "floor_020",
+      "name": "Block_Damage_020",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2624414611467243,
+        0.5333333333333333
+      ],
+      "center": [
+        -1.0942030403253244,
+        0.13122073057336214,
+        -1.1111111111111112
+      ]
+    },
+    {
+      "id": "floor_021",
+      "name": "Block_Damage_021",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2580213700939563,
+        0.5333333333333333
+      ],
+      "center": [
+        -1.0951910114793355,
+        0.12901068504697816,
+        -0.5555555555555554
+      ]
+    },
+    {
+      "id": "floor_022",
+      "name": "Block_Damage_022",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2672980081566485,
+        0.5333333333333333
+      ],
+      "center": [
+        -1.1016009400915168,
+        0.13364900407832425,
+        0.0
+      ]
+    },
+    {
+      "id": "floor_023",
+      "name": "Block_Damage_023",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.26924273498817947,
+        0.5333333333333333
+      ],
+      "center": [
+        -1.1085925207387681,
+        0.13462136749408973,
+        0.5555555555555558
+      ]
+    },
+    {
+      "id": "floor_024",
+      "name": "Block_Damage_024",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2698551807495063,
+        0.5333333333333333
+      ],
+      "center": [
+        -1.1176419625357081,
+        0.13492759037475316,
+        1.1111111111111112
+      ]
+    },
+    {
+      "id": "floor_025",
+      "name": "Block_Damage_025",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2674757744755984,
+        0.5333333333333333
+      ],
+      "center": [
+        -1.1003738819881526,
+        0.1337378872377992,
+        1.666666666666667
+      ]
+    },
+    {
+      "id": "floor_026",
+      "name": "Block_Damage_026",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2794801718609877,
+        0.5333333333333333
+      ],
+      "center": [
+        -1.1158393827941386,
+        0.13974008593049386,
+        2.2222222222222223
+      ]
+    },
+    {
+      "id": "floor_027",
+      "name": "Block_Damage_027",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2676071004674266,
+        0.5333333333333333
+      ],
+      "center": [
+        -0.5665134677292565,
+        0.1338035502337133,
+        -2.2222222222222223
+      ]
+    },
+    {
+      "id": "floor_028",
+      "name": "Block_Damage_028",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2720858581347678,
+        0.5333333333333333
+      ],
+      "center": [
+        -0.5549960449364341,
+        0.1360429290673839,
+        -1.6666666666666665
+      ]
+    },
+    {
+      "id": "floor_029",
+      "name": "Block_Damage_029",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2790040493710568,
+        0.5333333333333333
+      ],
+      "center": [
+        -0.5667770647210922,
+        0.1395020246855284,
+        -1.1111111111111112
+      ]
+    },
+    {
+      "id": "floor_030",
+      "name": "Block_Damage_030",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2601605366033948,
+        0.5333333333333333
+      ],
+      "center": [
+        -0.5559249335940936,
+        0.1300802683016974,
+        -0.5555555555555554
+      ]
+    },
+    {
+      "id": "floor_031",
+      "name": "Block_Damage_031",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2592015798375476,
+        0.5333333333333333
+      ],
+      "center": [
+        -0.5610510687416589,
+        0.1296007899187738,
+        0.0
+      ]
+    },
+    {
+      "id": "floor_032",
+      "name": "Block_Damage_032",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.26080072564821744,
+        0.5333333333333333
+      ],
+      "center": [
+        -0.5608684133352473,
+        0.13040036282410872,
+        0.5555555555555558
+      ]
+    },
+    {
+      "id": "floor_033",
+      "name": "Block_Damage_033",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2731652825494822,
+        0.5333333333333333
+      ],
+      "center": [
+        -0.5639076019329575,
+        0.1365826412747411,
+        1.1111111111111112
+      ]
+    },
+    {
+      "id": "floor_034",
+      "name": "Block_Damage_034",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2659949435709732,
+        0.5333333333333333
+      ],
+      "center": [
+        -0.5491111687246172,
+        0.1329974717854866,
+        1.666666666666667
+      ]
+    },
+    {
+      "id": "floor_035",
+      "name": "Block_Damage_035",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.27197013387148,
+        0.5333333333333333
+      ],
+      "center": [
+        -0.5567981179413377,
+        0.13598506693574,
+        2.2222222222222223
+      ]
+    },
+    {
+      "id": "floor_036",
+      "name": "Block_Damage_036",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.28299448189719856,
+        0.5333333333333333
+      ],
+      "center": [
+        0.002918903058504418,
+        0.14149724094859928,
+        -2.2222222222222223
+      ]
+    },
+    {
+      "id": "floor_037",
+      "name": "Block_Damage_037",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2792543153924783,
+        0.5333333333333333
+      ],
+      "center": [
+        -0.009635598733455463,
+        0.13962715769623915,
+        -1.6666666666666665
+      ]
+    },
+    {
+      "id": "floor_038",
+      "name": "Block_Damage_038",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.28264689189136366,
+        0.5333333333333333
+      ],
+      "center": [
+        0.0018452239368047945,
+        0.14132344594568183,
+        -1.1111111111111112
+      ]
+    },
+    {
+      "id": "floor_039",
+      "name": "Block_Damage_039",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.25770890365087157,
+        0.5333333333333333
+      ],
+      "center": [
+        0.0062937796422219755,
+        0.12885445182543578,
+        -0.5555555555555554
+      ]
+    },
+    {
+      "id": "floor_040",
+      "name": "Block_Damage_040",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.27991993741773047,
+        0.5333333333333333
+      ],
+      "center": [
+        -0.015045085618807817,
+        0.13995996870886523,
+        0.0
+      ]
+    },
+    {
+      "id": "floor_041",
+      "name": "Block_Damage_041",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.27479758859232783,
+        0.5333333333333333
+      ],
+      "center": [
+        -0.006930536346242054,
+        0.13739879429616392,
+        0.5555555555555558
+      ]
+    },
+    {
+      "id": "floor_042",
+      "name": "Block_Damage_042",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2733402944254982,
+        0.5333333333333333
+      ],
+      "center": [
+        -0.01369871155104142,
+        0.1366701472127491,
+        1.1111111111111112
+      ]
+    },
+    {
+      "id": "floor_043",
+      "name": "Block_Damage_043",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.270496693860171,
+        0.5333333333333333
+      ],
+      "center": [
+        -0.0030381303327994325,
+        0.1352483469300855,
+        1.666666666666667
+      ]
+    },
+    {
+      "id": "floor_044",
+      "name": "Block_Damage_044",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.282680481401488,
+        0.5333333333333333
+      ],
+      "center": [
+        -0.016882044403672095,
+        0.141340240700744,
+        2.2222222222222223
+      ]
+    },
+    {
+      "id": "floor_045",
+      "name": "Block_Damage_045",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.27837988523547924,
+        0.5333333333333333
+      ],
+      "center": [
+        0.5672507086873286,
+        0.13918994261773962,
+        -2.2222222222222223
+      ]
+    },
+    {
+      "id": "floor_046",
+      "name": "Block_Damage_046",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.26395208575924717,
+        0.5333333333333333
+      ],
+      "center": [
+        0.5596690775670959,
+        0.13197604287962358,
+        -1.6666666666666665
+      ]
+    },
+    {
+      "id": "floor_047",
+      "name": "Block_Damage_047",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.28106123618558615,
+        0.5333333333333333
+      ],
+      "center": [
+        0.545077297598938,
+        0.14053061809279307,
+        -1.1111111111111112
+      ]
+    },
+    {
+      "id": "floor_048",
+      "name": "Block_Damage_048",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.26834331411076073,
+        0.5333333333333333
+      ],
+      "center": [
+        0.549753644814337,
+        0.13417165705538037,
+        -0.5555555555555554
+      ]
+    },
+    {
+      "id": "floor_049",
+      "name": "Block_Damage_049",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.26725615975546524,
+        0.5333333333333333
+      ],
+      "center": [
+        0.5684757421059881,
+        0.13362807987773262,
+        0.0
+      ]
+    },
+    {
+      "id": "floor_050",
+      "name": "Block_Damage_050",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.26273697068208035,
+        0.5333333333333333
+      ],
+      "center": [
+        0.5723203737727424,
+        0.13136848534104018,
+        0.5555555555555558
+      ]
+    },
+    {
+      "id": "floor_051",
+      "name": "Block_Damage_051",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.26584458523479526,
+        0.5333333333333333
+      ],
+      "center": [
+        0.5675092680238777,
+        0.13292229261739763,
+        1.1111111111111112
+      ]
+    },
+    {
+      "id": "floor_052",
+      "name": "Block_Damage_052",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2705463313589674,
+        0.5333333333333333
+      ],
+      "center": [
+        0.5432213986422271,
+        0.1352731656794837,
+        1.666666666666667
+      ]
+    },
+    {
+      "id": "floor_053",
+      "name": "Block_Damage_053",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2604694588728922,
+        0.5333333333333333
+      ],
+      "center": [
+        0.5665869246175944,
+        0.1302347294364461,
+        2.2222222222222223
+      ]
+    },
+    {
+      "id": "floor_054",
+      "name": "Block_Damage_054",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2815629809249238,
+        0.5333333333333333
+      ],
+      "center": [
+        1.1143367766098475,
+        0.1407814904624619,
+        -2.2222222222222223
+      ]
+    },
+    {
+      "id": "floor_055",
+      "name": "Block_Damage_055",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2713462751009826,
+        0.5333333333333333
+      ],
+      "center": [
+        1.0951436514056863,
+        0.1356731375504913,
+        -1.6666666666666665
+      ]
+    },
+    {
+      "id": "floor_056",
+      "name": "Block_Damage_056",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.27068830444505604,
+        0.5333333333333333
+      ],
+      "center": [
+        1.1047289205124788,
+        0.13534415222252802,
+        -1.1111111111111112
+      ]
+    },
+    {
+      "id": "floor_057",
+      "name": "Block_Damage_057",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.26984060638643353,
+        0.5333333333333333
+      ],
+      "center": [
+        1.1223710395565893,
+        0.13492030319321677,
+        -0.5555555555555554
+      ]
+    },
+    {
+      "id": "floor_058",
+      "name": "Block_Damage_058",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2632970570256033,
+        0.5333333333333333
+      ],
+      "center": [
+        1.104446534392829,
+        0.13164852851280165,
+        0.0
+      ]
+    },
+    {
+      "id": "floor_059",
+      "name": "Block_Damage_059",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.261806555874074,
+        0.5333333333333333
+      ],
+      "center": [
+        1.1218860241654478,
+        0.130903277937037,
+        0.5555555555555558
+      ]
+    },
+    {
+      "id": "floor_060",
+      "name": "Block_Damage_060",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2854771964901678,
+        0.5333333333333333
+      ],
+      "center": [
+        1.1184347186399912,
+        0.1427385982450839,
+        1.1111111111111112
+      ]
+    },
+    {
+      "id": "floor_061",
+      "name": "Block_Damage_061",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.28283268537484485,
+        0.5333333333333333
+      ],
+      "center": [
+        1.1176310003911145,
+        0.14141634268742242,
+        1.666666666666667
+      ]
+    },
+    {
+      "id": "floor_062",
+      "name": "Block_Damage_062",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2746264259966913,
+        0.5333333333333333
+      ],
+      "center": [
+        1.098360986596697,
+        0.13731321299834565,
+        2.2222222222222223
+      ]
+    },
+    {
+      "id": "floor_063",
+      "name": "Block_Damage_063",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.25981965782966565,
+        0.5333333333333333
+      ],
+      "center": [
+        1.6703398494355954,
+        0.12990982891483283,
+        -2.2222222222222223
+      ]
+    },
+    {
+      "id": "floor_064",
+      "name": "Block_Damage_064",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2661728172154928,
+        0.5333333333333333
+      ],
+      "center": [
+        1.6644133724580867,
+        0.1330864086077464,
+        -1.6666666666666665
+      ]
+    },
+    {
+      "id": "floor_065",
+      "name": "Block_Damage_065",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2688167178161523,
+        0.5333333333333333
+      ],
+      "center": [
+        1.6539570367399712,
+        0.13440835890807615,
+        -1.1111111111111112
+      ]
+    },
+    {
+      "id": "floor_066",
+      "name": "Block_Damage_066",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.28336265619482837,
+        0.5333333333333333
+      ],
+      "center": [
+        1.6526189317707956,
+        0.14168132809741418,
+        -0.5555555555555554
+      ]
+    },
+    {
+      "id": "floor_067",
+      "name": "Block_Damage_067",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2728826784597937,
+        0.5333333333333333
+      ],
+      "center": [
+        1.6553080805014793,
+        0.13644133922989685,
+        0.0
+      ]
+    },
+    {
+      "id": "floor_068",
+      "name": "Block_Damage_068",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2581684111211236,
+        0.5333333333333333
+      ],
+      "center": [
+        1.673794111399746,
+        0.1290842055605618,
+        0.5555555555555558
+      ]
+    },
+    {
+      "id": "floor_069",
+      "name": "Block_Damage_069",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2833502693639326,
+        0.5333333333333333
+      ],
+      "center": [
+        1.6816709794136158,
+        0.1416751346819663,
+        1.1111111111111112
+      ]
+    },
+    {
+      "id": "floor_070",
+      "name": "Block_Damage_070",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": false,
+      "level": 2,
+      "strength": 0.88,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.27218988266376365,
+        0.5333333333333333
+      ],
+      "center": [
+        1.6693952436570108,
+        0.13609494133188182,
+        1.666666666666667
+      ]
+    },
+    {
+      "id": "floor_071",
+      "name": "Block_Damage_071",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2744526159928735,
+        0.5333333333333333
+      ],
+      "center": [
+        1.6785885022314269,
+        0.13722630799643676,
+        2.2222222222222223
+      ]
+    },
+    {
+      "id": "floor_072",
+      "name": "Block_Damage_072",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.283641317307428,
+        0.5333333333333333
+      ],
+      "center": [
+        2.21276597523174,
+        0.141820658653714,
+        -2.2222222222222223
+      ]
+    },
+    {
+      "id": "floor_073",
+      "name": "Block_Damage_073",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2732359456535748,
+        0.5333333333333333
+      ],
+      "center": [
+        2.2121130615396982,
+        0.1366179728267874,
+        -1.6666666666666665
+      ]
+    },
+    {
+      "id": "floor_074",
+      "name": "Block_Damage_074",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.27905320326404676,
+        0.5333333333333333
+      ],
+      "center": [
+        2.223794219398981,
+        0.13952660163202338,
+        -1.1111111111111112
+      ]
+    },
+    {
+      "id": "floor_075",
+      "name": "Block_Damage_075",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.27537606804720394,
+        0.5333333333333333
+      ],
+      "center": [
+        2.217654266767112,
+        0.13768803402360197,
+        -0.5555555555555554
+      ]
+    },
+    {
+      "id": "floor_076",
+      "name": "Block_Damage_076",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2770845420818183,
+        0.5333333333333333
+      ],
+      "center": [
+        2.2123109403036705,
+        0.13854227104090916,
+        0.0
+      ]
+    },
+    {
+      "id": "floor_077",
+      "name": "Block_Damage_077",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2673892131711426,
+        0.5333333333333333
+      ],
+      "center": [
+        2.2107231746320766,
+        0.1336946065855713,
+        0.5555555555555558
+      ]
+    },
+    {
+      "id": "floor_078",
+      "name": "Block_Damage_078",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2779388893083618,
+        0.5333333333333333
+      ],
+      "center": [
+        2.222940471132045,
+        0.1389694446541809,
+        1.1111111111111112
+      ]
+    },
+    {
+      "id": "floor_079",
+      "name": "Block_Damage_079",
+      "role": "floor",
+      "material": "CitadelTrim",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.28456224998414587,
+        0.5333333333333333
+      ],
+      "center": [
+        2.236108741488917,
+        0.14228112499207293,
+        1.666666666666667
+      ]
+    },
+    {
+      "id": "floor_080",
+      "name": "Block_Damage_080",
+      "role": "floor",
+      "material": "CitadelAshlar",
+      "structural": true,
+      "anchored": true,
+      "level": 2,
+      "strength": 1.05,
+      "density": 2200,
+      "bevel": 0.021,
+      "size": [
+        0.5333333333333333,
+        0.2594530304048439,
+        0.5333333333333333
+      ],
+      "center": [
+        2.2212191483324153,
+        0.12972651520242195,
+        2.2222222222222223
+      ]
+    }
+  ],
+  "bonds": [
+    {
+      "a": "floor_000",
+      "b": "floor_009",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_000",
+      "b": "floor_001",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_001",
+      "b": "floor_010",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_001",
+      "b": "floor_002",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_002",
+      "b": "floor_011",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_002",
+      "b": "floor_003",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_003",
+      "b": "floor_012",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_003",
+      "b": "floor_004",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_004",
+      "b": "floor_013",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_004",
+      "b": "floor_005",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_005",
+      "b": "floor_014",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_005",
+      "b": "floor_006",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_006",
+      "b": "floor_015",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_006",
+      "b": "floor_007",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_007",
+      "b": "floor_016",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_007",
+      "b": "floor_008",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_008",
+      "b": "floor_017",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_009",
+      "b": "floor_018",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_009",
+      "b": "floor_010",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_010",
+      "b": "floor_019",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_010",
+      "b": "floor_011",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_011",
+      "b": "floor_020",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_011",
+      "b": "floor_012",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_012",
+      "b": "floor_021",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_012",
+      "b": "floor_013",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_013",
+      "b": "floor_022",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_013",
+      "b": "floor_014",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_014",
+      "b": "floor_023",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_014",
+      "b": "floor_015",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_015",
+      "b": "floor_024",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_015",
+      "b": "floor_016",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_016",
+      "b": "floor_025",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_016",
+      "b": "floor_017",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_017",
+      "b": "floor_026",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_018",
+      "b": "floor_027",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_018",
+      "b": "floor_019",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_019",
+      "b": "floor_028",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_019",
+      "b": "floor_020",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_020",
+      "b": "floor_029",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_020",
+      "b": "floor_021",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_021",
+      "b": "floor_030",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_021",
+      "b": "floor_022",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_022",
+      "b": "floor_031",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_022",
+      "b": "floor_023",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_023",
+      "b": "floor_032",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_023",
+      "b": "floor_024",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_024",
+      "b": "floor_033",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_024",
+      "b": "floor_025",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_025",
+      "b": "floor_034",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_025",
+      "b": "floor_026",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_026",
+      "b": "floor_035",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_027",
+      "b": "floor_036",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_027",
+      "b": "floor_028",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_028",
+      "b": "floor_037",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_028",
+      "b": "floor_029",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_029",
+      "b": "floor_038",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_029",
+      "b": "floor_030",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_030",
+      "b": "floor_039",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_030",
+      "b": "floor_031",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_031",
+      "b": "floor_040",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_031",
+      "b": "floor_032",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_032",
+      "b": "floor_041",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_032",
+      "b": "floor_033",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_033",
+      "b": "floor_042",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_033",
+      "b": "floor_034",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_034",
+      "b": "floor_043",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_034",
+      "b": "floor_035",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_035",
+      "b": "floor_044",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_036",
+      "b": "floor_045",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_036",
+      "b": "floor_037",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_037",
+      "b": "floor_046",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_037",
+      "b": "floor_038",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_038",
+      "b": "floor_047",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_038",
+      "b": "floor_039",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_039",
+      "b": "floor_048",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_039",
+      "b": "floor_040",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_040",
+      "b": "floor_049",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_040",
+      "b": "floor_041",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_041",
+      "b": "floor_050",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_041",
+      "b": "floor_042",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_042",
+      "b": "floor_051",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_042",
+      "b": "floor_043",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_043",
+      "b": "floor_052",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_043",
+      "b": "floor_044",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_044",
+      "b": "floor_053",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_045",
+      "b": "floor_054",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_045",
+      "b": "floor_046",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_046",
+      "b": "floor_055",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_046",
+      "b": "floor_047",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_047",
+      "b": "floor_056",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_047",
+      "b": "floor_048",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_048",
+      "b": "floor_057",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_048",
+      "b": "floor_049",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_049",
+      "b": "floor_058",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_049",
+      "b": "floor_050",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_050",
+      "b": "floor_059",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_050",
+      "b": "floor_051",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_051",
+      "b": "floor_060",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_051",
+      "b": "floor_052",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_052",
+      "b": "floor_061",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_052",
+      "b": "floor_053",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_053",
+      "b": "floor_062",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_054",
+      "b": "floor_063",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_054",
+      "b": "floor_055",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_055",
+      "b": "floor_064",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_055",
+      "b": "floor_056",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_056",
+      "b": "floor_065",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_056",
+      "b": "floor_057",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_057",
+      "b": "floor_066",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_057",
+      "b": "floor_058",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_058",
+      "b": "floor_067",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_058",
+      "b": "floor_059",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_059",
+      "b": "floor_068",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_059",
+      "b": "floor_060",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_060",
+      "b": "floor_069",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_060",
+      "b": "floor_061",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_061",
+      "b": "floor_070",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_061",
+      "b": "floor_062",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_062",
+      "b": "floor_071",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_063",
+      "b": "floor_072",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_063",
+      "b": "floor_064",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_064",
+      "b": "floor_073",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_064",
+      "b": "floor_065",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_065",
+      "b": "floor_074",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_065",
+      "b": "floor_066",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_066",
+      "b": "floor_075",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_066",
+      "b": "floor_067",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_067",
+      "b": "floor_076",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_067",
+      "b": "floor_068",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_068",
+      "b": "floor_077",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_068",
+      "b": "floor_069",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_069",
+      "b": "floor_078",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_069",
+      "b": "floor_070",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_070",
+      "b": "floor_079",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_070",
+      "b": "floor_071",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_071",
+      "b": "floor_080",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_072",
+      "b": "floor_073",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_073",
+      "b": "floor_074",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_074",
+      "b": "floor_075",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_075",
+      "b": "floor_076",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_076",
+      "b": "floor_077",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_077",
+      "b": "floor_078",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_078",
+      "b": "floor_079",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    },
+    {
+      "a": "floor_079",
+      "b": "floor_080",
+      "kind": "mortar",
+      "strength": 1.05,
+      "area": 0.15555555555555559
+    }
+  ],
+  "anchors": [
+    "floor_000",
+    "floor_001",
+    "floor_002",
+    "floor_003",
+    "floor_004",
+    "floor_005",
+    "floor_006",
+    "floor_007",
+    "floor_008",
+    "floor_009",
+    "floor_017",
+    "floor_018",
+    "floor_026",
+    "floor_027",
+    "floor_035",
+    "floor_036",
+    "floor_044",
+    "floor_045",
+    "floor_053",
+    "floor_054",
+    "floor_062",
+    "floor_063",
+    "floor_071",
+    "floor_072",
+    "floor_073",
+    "floor_074",
+    "floor_075",
+    "floor_076",
+    "floor_077",
+    "floor_078",
+    "floor_079",
+    "floor_080"
+  ],
+  "materials": [
+    "CitadelAshlar",
+    "CitadelTrim",
+    "BrokenInterior"
+  ]
+}
