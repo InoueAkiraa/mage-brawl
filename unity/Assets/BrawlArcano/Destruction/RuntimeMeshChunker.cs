@@ -25,10 +25,11 @@ namespace BrawlArcano.Destruction {
             public float[] SizeArr=>size.ToArray();
         }
 
-        public static int EnsureChunks(Transform visualRoot,string kind="stone",float cell=.55f,int maxChunks=64,StructureSpec spec=null){
+        public static int EnsureChunks(Transform visualRoot,string kind="stone",float cell=.55f,int maxChunks=-1,StructureSpec spec=null){
             if(!visualRoot)return 0;
             int authored=CountBlocks(visualRoot);
             if(authored>=4)return authored;
+            if(maxChunks<4)maxChunks=StructureDestructionPolicy.BudgetForKind(kind);
 
             var renderers=visualRoot.GetComponentsInChildren<Renderer>(true);
             if(renderers==null||renderers.Length==0)return 0;
@@ -39,25 +40,27 @@ namespace BrawlArcano.Destruction {
             }
             if(world.size.sqrMagnitude<.01f)return 0;
 
-            // Trees/statues keep hero meshes; ice walls replace fx monolith with tinted ashlar so holes are visible.
-            bool keepVisual=kind=="tree"||kind=="bigtree"||kind=="statue";
-            if(!keepVisual)HideMonolith(renderers);
+            // Trees/statues used to keep the hero monolith (holes invisible). Hide once ashlar Block_* exist.
+            bool heroKind=kind=="tree"||kind=="bigtree"||kind=="statue";
+            if(!heroKind)HideMonolith(renderers);
             Material mat=PickMaterial(renderers,kind);
             if(IsIceKind(kind))mat=IceAshlarMaterial(mat);
 
             // Net-sync path: same envelope as server destructionChunks.destructibleEnvelope.
             // PreferFactory kinds (tower/house/ruin) → Factory hero before thin DamageKit drums.
             // Else DamageKits FBX → Factory → KitLayouts → Plans → grid.
+            int spawned=0;
             if(spec!=null){
                 var env=EnvelopeFromSpec(spec);
-                if(env.size.sqrMagnitude>.01f){
-                    int synced=TrySpawnAshlarPipeline(visualRoot,kind,env,mat,cell,maxChunks);
-                    if(synced>=4)return synced;
-                }
+                if(env.size.sqrMagnitude>.01f)
+                    spawned=TrySpawnAshlarPipeline(visualRoot,kind,env,mat,cell,maxChunks);
             }
-
-            Bounds layout=DestructibleVisualBounds(world,kind);
-            return TrySpawnAshlarPipeline(visualRoot,kind,layout,mat,cell,maxChunks);
+            if(spawned<4){
+                Bounds layout=DestructibleVisualBounds(world,kind);
+                spawned=TrySpawnAshlarPipeline(visualRoot,kind,layout,mat,cell,maxChunks);
+            }
+            if(spawned>=4&&heroKind)HideMonolith(renderers);
+            return spawned;
         }
 
         /// <summary>Dense factory ashlar before thin damage_* kits.

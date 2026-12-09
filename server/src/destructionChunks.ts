@@ -71,6 +71,69 @@ const PREFER_FACTORY_STEM: Record<string, string> = {
   icepillar: "pillar_11",
 };
 
+/**
+ * Per-kind chunk budget — must cover full structural PreferFactory / KitLayout counts.
+ * Mirrors Unity StructureDestructionPolicy.BudgetFor. Silent 64-clip is forbidden for dense ashlar.
+ */
+export function chunkBudgetFor(kind: string | undefined | null): number {
+  const raw = (kind || "").trim().toLowerCase();
+  const key = planKeyFor(raw) || raw;
+  switch (key) {
+    case "tower":
+      return 200; // wizard_tower structural 183
+    case "curtain":
+      return 180; // 163
+    case "house":
+      return 160; // 144
+    case "ruin":
+      return 120; // 102
+    case "bridge":
+      return 96; // 70
+    case "column":
+    case "pillar":
+    case "basalt":
+    case "icepillar":
+      return 80; // pillar_11 / kits 71
+    case "wall":
+    case "arcade":
+      return 80; // wall kit 69 / arcade 69
+    case "parapet":
+      return 96; // 81
+    case "tree":
+    case "bigtree":
+      return 100; // bigtree 92 / tree 72
+    case "statue":
+      return 80; // 63
+    case "crystal":
+      return 64; // 56
+    case "footprint":
+      return 48; // 32
+    case "astral_buttress":
+    case "glacier_buttress":
+      return 96; // 82
+    case "glacier_portal":
+    case "sanctuary_portal":
+    case "volcano_portal":
+      return 240; // 227
+    case "shrine":
+    case "reliquary":
+    case "sky_winch":
+    case "sanctuary_brazier":
+    case "boulder":
+      return 96;
+    default:
+      return 96;
+  }
+}
+
+export function preferFactoryKind(kind: string | undefined | null): boolean {
+  const k = (kind || "").trim().toLowerCase();
+  if (!k) return false;
+  if (PREFER_FACTORY_STEM[k]) return true;
+  const key = planKeyFor(k);
+  return !!(key && PREFER_FACTORY_STEM[key]);
+}
+
 const planCache = new Map<string, RuntimePlan | null>();
 const kitCache = new Map<string, RuntimePlan | null>();
 const damageKitCache = new Map<string, RuntimePlan | null>();
@@ -287,8 +350,9 @@ function gridCounts(sizeX: number, sizeY: number, sizeZ: number, kind: string, m
 }
 
 /** Same nested loop order as Unity RuntimeMeshChunker.SpawnGrid (y,z,x). */
-export function layoutChunks(sd: StructureDef, maxChunks = 64): ChunkCell[] {
-  return layoutChunksWithSize(sd, maxChunks).map(({ name, x, y, z, strength }) => ({ name, x, y, z, strength }));
+export function layoutChunks(sd: StructureDef, maxChunks?: number): ChunkCell[] {
+  const budget = maxChunks ?? chunkBudgetFor(sd.kind);
+  return layoutChunksWithSize(sd, budget).map(({ name, x, y, z, strength }) => ({ name, x, y, z, strength }));
 }
 
 function layoutCacheKey(sd: StructureDef, maxChunks: number): string {
@@ -308,6 +372,8 @@ function layoutFromSource(
   plan: RuntimePlan,
   maxChunks: number,
   preserveNames: boolean,
+  /** PreferFactory / dense kits: never silently clip then re-stretch into the envelope. */
+  unclipped = false,
 ): SizedCell[] | null {
   if (!plan?.chunks || plan.chunks.length < 4) return null;
 
@@ -346,7 +412,9 @@ function layoutFromSource(
     if (pa !== pb) return pa - pb;
     return a.name.localeCompare(b.name);
   });
-  if (locals.length > maxChunks) locals.length = maxChunks;
+  let budget = maxChunks;
+  if (unclipped && locals.length > budget) budget = locals.length;
+  if (locals.length > budget) locals.length = budget;
   for (const c of locals) {
     minX = Math.min(minX, c.lx - c.sx * 0.5);
     maxX = Math.max(maxX, c.lx + c.sx * 0.5);
@@ -366,7 +434,7 @@ function layoutFromSource(
   const mortar = 0.035;
 
   const cells: SizedCell[] = [];
-  for (let i = 0; i < locals.length && i < maxChunks; i++) {
+  for (let i = 0; i < locals.length && i < budget; i++) {
     const c = locals[i];
     const wx = env.minX + (c.lx - minX) * scaleX;
     const wy = env.minY + (c.ly - minY) * scaleY;
@@ -393,20 +461,21 @@ function layoutFromFactory(sd: StructureDef, maxChunks: number): SizedCell[] | n
   if (!stem) return null;
   const plan = loadFactoryManifest(stem);
   if (!plan) return null;
-  return layoutFromSource(sd, plan, maxChunks, true);
+  // Full structural factory ashlar — never clip-then-stretch.
+  return layoutFromSource(sd, plan, maxChunks, true, true);
 }
 
 function layoutFromDamageKit(sd: StructureDef, maxChunks: number): SizedCell[] | null {
   const kind = (sd.kind || "").trim().toLowerCase();
   const key = planKeyFor(kind);
   // PreferFactory kinds skip thin DamageKits when factory ashlar is available.
-  if (PREFER_FACTORY_STEM[kind] || (key && PREFER_FACTORY_STEM[key])) {
+  if (preferFactoryKind(kind)) {
     const fromFactory = layoutFromFactory(sd, maxChunks);
     if (fromFactory && fromFactory.length >= 4) return fromFactory;
   }
   const kit = (kind ? loadDamageKit(kind) : null) || (key ? loadDamageKit(key) : null);
   if (!kit) return null;
-  return layoutFromSource(sd, kit, maxChunks, true);
+  return layoutFromSource(sd, kit, maxChunks, true, preferFactoryKind(kind));
 }
 
 function layoutFromKit(sd: StructureDef, maxChunks: number): SizedCell[] | null {
@@ -414,7 +483,8 @@ function layoutFromKit(sd: StructureDef, maxChunks: number): SizedCell[] | null 
   if (!key) return null;
   const kit = loadKit(key);
   if (!kit) return null;
-  return layoutFromSource(sd, kit, maxChunks, true);
+  // KitLayouts for PreferFactory kinds are full structural ashlar — keep unclipped.
+  return layoutFromSource(sd, kit, maxChunks, true, preferFactoryKind(sd.kind) || key === "tower");
 }
 
 /** Authored contact bonds for the active layout source (DamageKit → KitLayout). */
@@ -488,22 +558,23 @@ function layoutFromGrid(sd: StructureDef, maxChunks: number): SizedCell[] {
 }
 
 /** Half-extents of each cell (DamageKits → KitLayouts → Plans → grid). */
-export function layoutChunksWithSize(sd: StructureDef, maxChunks = 64): SizedCell[] {
-  const key = layoutCacheKey(sd, maxChunks);
+export function layoutChunksWithSize(sd: StructureDef, maxChunks?: number): SizedCell[] {
+  const budget = maxChunks ?? chunkBudgetFor(sd.kind);
+  const key = layoutCacheKey(sd, budget);
   const hit = layoutCache.get(key);
   if (hit) return hit;
-  const fromDamage = layoutFromDamageKit(sd, maxChunks);
+  const fromDamage = layoutFromDamageKit(sd, budget);
   if (fromDamage && fromDamage.length >= 4) {
     layoutCache.set(key, fromDamage);
     return fromDamage;
   }
-  const fromKit = layoutFromKit(sd, maxChunks);
+  const fromKit = layoutFromKit(sd, budget);
   if (fromKit && fromKit.length >= 4) {
     layoutCache.set(key, fromKit);
     return fromKit;
   }
-  const fromPlan = layoutFromPlan(sd, maxChunks);
-  const cells = fromPlan && fromPlan.length >= 4 ? fromPlan : layoutFromGrid(sd, maxChunks);
+  const fromPlan = layoutFromPlan(sd, budget);
+  const cells = fromPlan && fromPlan.length >= 4 ? fromPlan : layoutFromGrid(sd, budget);
   layoutCache.set(key, cells);
   return cells;
 }
@@ -737,7 +808,7 @@ export function applySoftenBondCuts(
   if (amount <= 0) return;
   const bondDmg = softenBondDamageForElement(element, amount);
   const cells = layoutChunksWithSize(sd);
-  const adj = bondAdjacencyFor(sd, 64, cells);
+  const adj = bondAdjacencyFor(sd, chunkBudgetFor(sd.kind), cells);
   if (!adj || adj.size === 0) return;
   const r2 = (Math.max(0.35, radius) * 1.35) ** 2;
   const inRadius = new Set<string>();
@@ -810,7 +881,7 @@ export function predictBrokenChunks(
   }
   const allBroken = new Set<string>(priorBroken ?? []);
   for (const n of hitNames) allBroken.add(n);
-  const adj = filterBondAdjacency(bondAdjacencyFor(sd, 64, cells), severedBonds);
+  const adj = filterBondAdjacency(bondAdjacencyFor(sd, chunkBudgetFor(sd.kind), cells), severedBonds);
   for (const c of unsupportedAfterBreaks(cells, allBroken, adj)) {
     if (hitNames.has(c.name)) continue;
     hits.push(c);

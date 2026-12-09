@@ -19,9 +19,10 @@ namespace BrawlArcano.Destruction {
         [Header("Chunking defaults")]
         public float defaultCell=.58f;
         public float towerCell=.48f;
-        /// <summary>Match server layoutChunksWithSize default (64) so walls keep RuinBase anchors.</summary>
-        public int defaultBudget=64;
-        public int towerBudget=96;
+        /// <summary>Fallback when kind is unknown — covers dense kits (≥69). Prefer BudgetFor(kind).</summary>
+        public int defaultBudget=96;
+        /// <summary>Deprecated scalar; BudgetFor(tower) returns 200 to match server chunkBudgetFor.</summary>
+        public int towerBudget=200;
 
         public bool ShouldBind(StructureView st){
             if(!st||st.spec==null||st.spec.@fixed)return false;
@@ -41,9 +42,44 @@ namespace BrawlArcano.Destruction {
             return kind=="tower"||kind=="column"?towerCell:defaultCell;
         }
 
-        public int BudgetFor(StructureView st){
-            var kind=st?.spec?.kind??"";
-            return kind=="tower"?towerBudget:defaultBudget;
+        public int BudgetFor(StructureView st)=>BudgetForKind(st?.spec?.kind);
+
+        /// <summary>Parity with server destructionChunks.chunkBudgetFor — full structural ashlar, no 64-clip.</summary>
+        public static int BudgetForKind(string kind){
+            if(string.IsNullOrEmpty(kind))return 96;
+            kind=kind.Trim().ToLowerInvariant();
+            var key=RuntimeMeshChunker.PlanKeyFor(kind);
+            if(string.IsNullOrEmpty(key))key=kind;
+            switch(key){
+                case "tower": return 200;
+                case "curtain": return 180;
+                case "house": return 160;
+                case "ruin": return 120;
+                case "bridge": return 96;
+                case "column":
+                case "pillar":
+                case "basalt":
+                case "icepillar": return 80;
+                case "wall":
+                case "arcade": return 80;
+                case "parapet": return 96;
+                case "tree":
+                case "bigtree": return 100;
+                case "statue": return 80;
+                case "crystal": return 64;
+                case "footprint": return 48;
+                case "astral_buttress":
+                case "glacier_buttress": return 96;
+                case "glacier_portal":
+                case "sanctuary_portal":
+                case "volcano_portal": return 240;
+                case "shrine":
+                case "reliquary":
+                case "sky_winch":
+                case "sanctuary_brazier":
+                case "boulder": return 96;
+                default: return 96;
+            }
         }
     }
 }

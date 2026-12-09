@@ -28,22 +28,27 @@ public sealed class StructureDestructionPolicyTests {
         Object.DestroyImmediate(p);
     }
 
-    [Test] public void Policy_ExcludesKindsAndUsesTowerBudgets(){
+    [Test] public void Policy_ExcludesKindsAndUsesFullAshlarBudgets(){
         var p=ScriptableObject.CreateInstance<StructureDestructionPolicy>();
         p.excludeKinds=new[]{"sanctuary_portal"};
         p.defaultCell=.6f;p.towerCell=.5f;
-        p.defaultBudget=40;p.towerBudget=80;
         var portal=Make("sanctuary_portal");
         var tower=Make("tower");
         var wall=Make("wall");
+        var house=Make("house");
         Assert.That(p.ShouldBind(portal),Is.False);
         Assert.That(p.CellFor(tower),Is.EqualTo(.5f));
-        Assert.That(p.BudgetFor(tower),Is.EqualTo(80));
+        // Parity with server chunkBudgetFor — full structural PreferFactory ashlar (not 64-clip).
+        Assert.That(p.BudgetFor(tower),Is.EqualTo(200));
+        Assert.That(p.BudgetFor(house),Is.EqualTo(160));
         Assert.That(p.CellFor(wall),Is.EqualTo(.6f));
-        Assert.That(p.BudgetFor(wall),Is.EqualTo(40));
+        Assert.That(p.BudgetFor(wall),Is.EqualTo(80));
+        Assert.That(StructureDestructionPolicy.BudgetForKind("curtain"),Is.EqualTo(180));
+        Assert.That(StructureDestructionPolicy.BudgetForKind("ruin"),Is.EqualTo(120));
         Object.DestroyImmediate(portal.gameObject);
         Object.DestroyImmediate(tower.gameObject);
         Object.DestroyImmediate(wall.gameObject);
+        Object.DestroyImmediate(house.gameObject);
         Object.DestroyImmediate(p);
     }
 

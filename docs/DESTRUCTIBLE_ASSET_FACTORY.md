@@ -59,7 +59,7 @@ blender --background --factory-startup --python tools/asset_factory/convert_exte
 - Editor: **Building Studio** (`Brawl Arcano/Destruction/Building Studio`) + menus `Generate/*` (17 tipos Lab), NL, Bake hierarchy, `DestructiblePrefabBuilder`, `DestructionLabBuilder`, **Sync → Resources** / **Export Arena/Biome Damage Kits** / **Run Coverage Report (headless)** / **Run Goal Audit**
 - Lab: `Brawl Arcano/Destruction/Create / Refresh Laboratory Scene` (Tree/Crystal/Statue para probes de magia)
 - Softener online: server aplica prep (força + corte de bonds) **antes** de `predictBrokenChunks` — parity com `ApplyElementPrep` → `ApplyImpact`
-- PreferFactory: `tower`/`house`/`ruin`/`curtain`/`bridge`/`column`/`basalt`/`icepillar` usam ashlar Factory denso (`pillar_11` / heroes) antes dos DamageKits; fallback DamageKits FBX é regenerado de KitLayouts via `export_damage_kits_from_layouts.py` (paridade Block_*). `arcade` fica off PreferFactory — art key `damage_arcade` exige paridade layout↔FBX
+- PreferFactory: `tower`/`house`/`ruin`/`curtain`/`bridge`/`column`/`basalt`/`icepillar` usam ashlar Factory denso (`pillar_11` / heroes) antes dos DamageKits; `chunkBudgetFor` / `BudgetForKind` preservam o conjunto estrutural completo online (sem clip 64). Fallback DamageKits FBX é regenerado de KitLayouts via `export_damage_kits_from_layouts.py` (paridade Block_*). `arcade` fica off PreferFactory — art key `damage_arcade` exige paridade layout↔FBX
 - Arte: `ArtStyleProfile` em `tools/asset_factory/art_style/citadel_profile.json`
 - Arquitetura: `docs/unity/DESTRUCTION_ARCHITECTURE.md`
 - Aceitação (EditMode graph): `DestructionAcceptanceTests` (A/C/E/G/J/K + load/poses)

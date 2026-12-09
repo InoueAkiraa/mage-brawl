@@ -3,6 +3,8 @@ import {
   predictBrokenChunkIds,
   predictBrokenChunks,
   layoutChunks,
+  chunkBudgetFor,
+  preferFactoryKind,
   destructibleEnvelope,
   intactSolidAt,
   sweepStructureSolid,
@@ -239,6 +241,20 @@ const tower: StructureDef = {
 };
 const towerCells = layoutChunks(tower);
 if (towerCells.length < 20) fail(`tower factory uplift too sparse: ${towerCells.length}`);
+if (!preferFactoryKind("tower")) fail("tower must be PreferFactory");
+if (chunkBudgetFor("tower") < 183) fail(`tower budget ${chunkBudgetFor("tower")} < structural 183`);
+if (towerCells.length < 183) {
+  fail(`tower must keep full structural ashlar (≥183), got ${towerCells.length} — 64-clip regression`);
+}
+// Mid-tower hit must not vaporize the whole dense set.
+{
+  const mid = towerCells[Math.floor(towerCells.length * 0.45)];
+  const hit = predictBrokenChunks(tower, mid.x, mid.y, mid.z, 0.55, 40, null, "rock");
+  if (hit.ids.length >= towerCells.length * 0.75) {
+    fail(`tower mid-hit too global: broke ${hit.ids.length}/${towerCells.length}`);
+  }
+  if (hit.ids.length < 1) fail("tower mid-hit must break at least one chunk");
+}
 
 const house: StructureDef = {
   id: "s_house_1",
@@ -253,6 +269,9 @@ const house: StructureDef = {
 };
 const houseCells = layoutChunks(house);
 if (houseCells.length < 20) fail(`house factory uplift too sparse: ${houseCells.length}`);
+if (houseCells.length < 144) {
+  fail(`house must keep full structural ashlar (≥144), got ${houseCells.length}`);
+}
 if (!houseCells.some((c) => c.name.includes("RuinBase") || c.name.includes("Damage"))) {
   fail("house factory ashlar needs Block_* names");
 }
@@ -270,6 +289,9 @@ const ruin: StructureDef = {
 };
 const ruinCells = layoutChunks(ruin);
 if (ruinCells.length < 20) fail(`ruin factory uplift too sparse: ${ruinCells.length}`);
+if (ruinCells.length < 102) {
+  fail(`ruin must keep full structural ashlar (≥102), got ${ruinCells.length}`);
+}
 
 // Tree multi-wedge ashlar: impact should leave intact wedges (localized sector, not whole trunk).
 if (treeHit.length >= layoutChunks(tree).length) fail("tree hit must not erase every trunk wedge");
