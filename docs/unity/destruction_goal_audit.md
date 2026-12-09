@@ -1,6 +1,6 @@
 # Destruction Goal Audit (Headless Evidence)
 
-- Generated at (UTC): `2026-12-08T23:49:41.114145+00:00`
+- Generated at (UTC): `2026-12-08T23:59:49.003249+00:00`
 - Overall headless OK: **True**
 
 ## Tests
@@ -8,8 +8,12 @@
 - `✅` `python3 tools/asset_factory/tests/test_bake_hierarchy.py` (exit=0)
 - `✅` `python3 tools/asset_factory/tests/test_acceptance_am.py` (exit=0)
 - `✅` `python3 tools/asset_factory/tests/test_structure_fidelity.py` (exit=0)
+- `✅` `python3 tools/asset_factory/tests/test_structure_coverage.py` (exit=0)
+- `✅` `python3 tools/asset_factory/tests/test_generators.py` (exit=0)
+- `✅` `python3 tools/asset_factory/tests/test_fracture.py` (exit=0)
 - `✅` `python3 tools/asset_factory/stress_destruction.py` (exit=0)
 - `✅` `python3 tools/asset_factory/structure_coverage_report.py` (exit=0)
+- `✅` `python3 tools/unity_pipeline/compile_references.py` (exit=0)
 - `✅` `python3 tools/asset_factory/simulate_rigid_collapse.py --type wizard_tower --seed 99 --scenario both --out docs/unity/destruction_rigid_collapse.json` (exit=0)
 - `✅` `python3 tools/unity_pipeline/write_factory_import_meta.py --check` (exit=0)
 - `✅` `python3 tools/unity_pipeline/sync_damage_kits_to_resources.py --check` (exit=0)

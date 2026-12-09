@@ -24,7 +24,7 @@ Pedidos de muro, torre, casa, ponte, ruína, portão, parede cortina, conversão
 6. Unity: Building Studio / `DestructiblePrefabBuilder` / Lab; magias via `DestructionSpellRouter` → `DestructionImpact`
    - Sem ProjectBuilder: `sync_factory_buildings_to_resources.py` (default: todos os FBX) + `sync_damage_kits_to_resources.py` + `kit_layout.py` → `FactoryRuntimeSpawn`
    - Studio também tem **Run Coverage Report** / **Run Goal Audit**
-7. Online: `ColyseusSession.JoinAsync` → `OnlineDestructionBootstrap.NotifyJoined`; late join recebe `destruction_sync`; icewall: `wall_placed`/`struct_hit` — sem mudar schema `StructureState`
+7. Online: `ColyseusSession.JoinAsync` → `OnlineDestructionBootstrap.NotifyJoined` (seed `state.walls`); late join `destruction_sync` aplica furos sem reviver walls mortas (ox-only); icewall: `wall_placed`/`struct_hit` (pose `x/w/h`) / TTL→`wall_break` — sem mudar schema `StructureState`
 8. Evidência visual headless A/C/D/E: `batch_destruction_demos.py`; colapso Bullet D/E/F: `simulate_blender_phys_collapse.py --render-dir docs/unity/media`
 9. Lab Unity: menu **Create / Refresh Laboratory Scene** (ver `unity/Assets/BrawlArcano/Sandbox/README.md`); `FireAt` usa o mesmo router elemental do combate
 10. Fidelidade de cover: `authored_damage_blocks` > `factory_kit_layout_runtime` > Plans > grid (`structure_coverage_report.py`). `factory_prefab_available=0` com kits presentes é esperado (Citadel/biome heroes preservados).
@@ -37,7 +37,7 @@ Pedidos de muro, torre, casa, ponte, ruína, portão, parede cortina, conversão
 - Online: DamageKits FBX ashlar → KitLayouts → Plans → grid; ids `Block_DamageLower_*`; `brokenCenters` fallback.
 - Layouts: `kit_layout.py` + `sync_damage_kits_to_resources.py` (FBX em Resources para bind sem ProjectBuilder).
 - Colapso físico headless: `simulate_blender_phys_collapse.py` (Bullet, `--render-dir` → stills D/E/F) + proxy cinemático; **não** substitui PhysX PlayMode.
-- Muros de gelo temporários (`icewall`): ashlar tintada no cliente + `brokenChunks`/`struct_hit` no servidor (mesmo contrato de furos que cover permanente).
+- Muros de gelo temporários (`icewall`): ashlar tintada no cliente + `brokenChunks`/`struct_hit` (com pose) no servidor; TTL emite `wall_break`; sync não cria fantasmas ox-only.
 - PhysX PlayMode exige Unity Personal via **Hub** → copiar `Unity_lic.ulf` para a VM → `unity_personal_license.py install-lic` (ALF manual não cobre Personal no Unity 6; secret de app publish não chega nesta VM). Gate: `destruction_physx_gate.py` → EditMode+PlayMode + Lab suite T (`destruction_lab_suite_t.json`) + `destruction_test_m_physx.json`.
 - Runtime chunk order: DamageKits FBX → Factory Buildings FBX → KitLayouts → Plans → grid (`RuntimeMeshChunker`).
 - CoACD só se colliders de chunk forem insuficientes; OpenFracture atrás de `IFractureBackend` (corta o maior chunk legível na laje).
